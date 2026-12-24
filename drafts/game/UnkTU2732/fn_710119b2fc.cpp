@@ -1,6 +1,6 @@
 // Unit 2732 (tools/tu_map.py): hands the captured controller states to every listener as button
 // events, empties the capture table, and when nothing was pressed lets an animated camera know.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkCameraCtrl.h"

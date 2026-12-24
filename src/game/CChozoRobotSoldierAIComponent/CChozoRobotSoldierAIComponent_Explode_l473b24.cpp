@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit: the soldier's explosion. Clears a timeline entry of the owner, then
 // fills a shock wave description from the soldier's tunables, the owner's position and its elite flag and
-// spawns it for the owner. Names and layouts are placeholders.
+// spawns it for the owner. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

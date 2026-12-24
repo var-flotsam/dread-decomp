@@ -1,7 +1,7 @@
 // Unit 42 of tools/tu_map.py: a filtered walk over a sorted array of object pointers. The cursor
 // (+0x18) steps through the slice, objects whose flags pass the iterator's mask/filter get their
 // vf_0x18 called with a {token, context} pair, and the walk stops once the call bumped the token
-// (+0x8). Names and layouts are placeholders.
+// (+0x8). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkWalkVisit.h"
 #include "types.h"
 

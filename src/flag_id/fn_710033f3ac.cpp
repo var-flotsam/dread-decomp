@@ -1,4 +1,5 @@
 // Calls virtual slot 0xa0 with 1, then a follow-up helper.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVObj_33f3ac {

@@ -1,5 +1,6 @@
 // CAutclastChargeAttack's unit: gets a switch object effect for a path, from the model manager's pool for
-// it or else newly created in the render pool and put on a layer. Names and layouts are placeholders.
+// it or else newly created in the render pool and put on a layer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilitySonar.h"

@@ -1,5 +1,5 @@
 // Unit 42: returns the slot of the first object whose key is not below a value, using the list's sorted
-// key table. Names and layouts are placeholders.
+// key table. Inferred names, layouts and comments are unchecked unless marked.
 // The index is worked out in a local before list->data is read, so that the load stays below the empty test.
 #include "game/UnkWalkList.h"
 #include <algorithm>

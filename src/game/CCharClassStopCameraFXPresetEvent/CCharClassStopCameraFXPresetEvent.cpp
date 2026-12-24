@@ -1,6 +1,6 @@
 // CCharClassStopCameraFXPresetEvent (unit 2302 of tools/tu_map.py): when the event names a preset (the string id
-// at +0x10 is not the empty string), hands it to the game manager's fn_7100e03a78. Names and layouts are
-// placeholders.
+// at +0x10 is not the empty string), hands it to the game manager's fn_7100e03a78.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

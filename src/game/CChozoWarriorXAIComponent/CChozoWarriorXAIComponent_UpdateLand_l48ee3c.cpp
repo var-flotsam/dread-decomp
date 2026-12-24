@@ -1,6 +1,6 @@
 // CChozoWarriorXAIComponent's unit: after the base update, while both ends of the land attack and its
 // beams are present, the four effect parts follow the two ends as a timer runs; otherwise they are
-// reset. Names and layouts are placeholders.
+// reset. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

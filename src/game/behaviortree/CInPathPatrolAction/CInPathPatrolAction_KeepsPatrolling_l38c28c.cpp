@@ -1,6 +1,6 @@
 // behaviortree::CInPathPatrolAction's unit: whether the patrol goes on although there is a target: the target is
 // far enough away, or (when the target may change the path) it touches the owner's box while the owner faces away
-// from it, or the AI's +0x121e flag is not 1. Names and layouts are placeholders.
+// from it, or the AI's +0x121e flag is not 1. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

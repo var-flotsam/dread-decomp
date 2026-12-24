@@ -1,7 +1,7 @@
 // CCharClassTakumakuDashAttack's unit (tools/tu_map.py): the attack's range (+0x40). When it is
 // positive and the actor's AI component (+0x240) is a CTakumakuAIComponent, -1 when the component's
 // flag at +0x14758 is set, else the smaller of the range and the distance the component reports
-// (fn_71010fc778). Names and layouts are placeholders.
+// (fn_71010fc778). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

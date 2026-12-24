@@ -1,7 +1,8 @@
 // CCharClassLiquidPoolComponent's unit (tools/tu_map.py unit 1394): an actor leaves the pool (after the base
 // trigger's handler, fn_7100a45cf0). For the player while the pool is in state 1, the player info is told and
 // the surface ripple placed at the position; otherwise a moving actor is told, the ripple placed and the
-// splash played, or an AI is put in mode 1 by the pool's kind. Names and layouts are placeholders, as in
+// splash played, or an AI is put in mode 1 by the pool's kind.
+// Inferred names, layouts and comments are unchecked unless marked, as in
 // CCharClassLiquidPoolComponent_Pool_ovb0075.cpp (fn_7100901dd4, the entering twin).
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"

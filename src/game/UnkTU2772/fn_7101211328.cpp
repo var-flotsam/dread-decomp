@@ -1,5 +1,5 @@
 // nn::atk unit: checks the main object and every object in its list with fn_71012068bc; true when all pass.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

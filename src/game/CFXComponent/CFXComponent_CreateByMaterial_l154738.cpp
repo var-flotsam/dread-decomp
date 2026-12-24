@@ -1,6 +1,7 @@
 // CFXComponent's unit: creates the effects a description's path stands for, one per material of the floor. A
 // description without a name shows only the current material's; one with a name adds them all, each under the
-// name with its material's appended, and records them as a group. Names and layouts are placeholders.
+// name with its material's appended, and records them as a group.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

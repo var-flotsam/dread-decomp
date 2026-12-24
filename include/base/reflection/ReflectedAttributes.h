@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Reflection attributes: (key, typed value) pairs attached to a type (CType+0x80), a member field, a function or

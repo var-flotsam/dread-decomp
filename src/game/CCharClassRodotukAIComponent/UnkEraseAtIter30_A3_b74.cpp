@@ -1,7 +1,7 @@
 // CCharClassRodotukAIComponent's unit (tools/tu_map.py): reflected collection slot 0x128, erase the 0x30-byte
 // entry an index iterator names, with the erase inlined: the tail is moved down one entry (memcpy) and the count
 // (+0x8) drops. The index goes through a 64-bit byte offset and a pointer difference, as
-// src/base/UnkUnit2640/UnkEraseAtIter50_A6_b67.cpp. Names are placeholders.
+// src/base/UnkUnit2640/UnkEraseAtIter50_A6_b67.cpp. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntry_Rodotuk30_A3_b74 {

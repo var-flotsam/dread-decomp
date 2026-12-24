@@ -1,7 +1,7 @@
 // Copies of fn_7100c073f0 (src/game/SCameraRailNode/fn_7100c073f0.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7101059bfc.
 // The element class here is the copy's own (vtable 0x7101cac938), named apart from the original's.
 // Constructor of an array of 0x50-byte polymorphic elements with the given allocator flags,
-// reserving `n` elements up front.
+// reserving `n` elements up front. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkMovedArray.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CCharClassStartPointComponent's unit static initialiser: the class registrations, the checkpoint offset
-// class type and the "LastCheckpointOffset" property. Names and layouts are placeholders.
+// class type and the "LastCheckpointOffset" property.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"

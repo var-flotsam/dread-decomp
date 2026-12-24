@@ -1,6 +1,7 @@
 // CCollider's unit (2503): erases the node a string id names from a chained hash map (hashed by the two words
 // at +0x30 of the id's string): the node is unlinked from its bucket chain and from the list of all nodes, its
-// refcounted value and id are released and it is freed; returns the node before it. Names and layouts are placeholders.
+// refcounted value and id are released and it is freed; returns the node before it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

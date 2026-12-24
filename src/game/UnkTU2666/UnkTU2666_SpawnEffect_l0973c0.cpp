@@ -1,5 +1,6 @@
 // Unit 2666: gets an effect for a path, from the cache's pool for it or else newly created in the
-// render pool and added to the render manager on a layer. Names and layouts are placeholders.
+// render pool and added to the render manager on a layer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"

@@ -1,6 +1,7 @@
 // The debug, legend and scroll menu entry item renderers' units (GUI::CDebugMenuEntryItemRenderer,
 // GUI::CLegendMenuEntryItemRenderer, GUI::CScrollMenuEntryItemRenderer): pass their arguments on to
-// fn_71011d9e90 when the last flag is set, else to fn_71011cff5c. Names are placeholders.
+// fn_71011d9e90 when the last flag is set, else to fn_71011cff5c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkTU2747.h"
 #include "types.h"

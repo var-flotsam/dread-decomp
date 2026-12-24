@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: one step of a walk along navmesh cell sides, a callback over a side: moves the
 // position towards the side's far point by the distance left and records the point and the side's normal.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // GUI::IDisplayObjectTrack's unit: writes a bool under a pointer-sized key into a keyed stream,
-// at the key's recorded position or at a new one with a new record (kind 'b'). Names and layouts are
-// placeholders.
+// at the key's recorded position or at a new one with a new record (kind 'b').
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "game/UnkKeyedStream.h"

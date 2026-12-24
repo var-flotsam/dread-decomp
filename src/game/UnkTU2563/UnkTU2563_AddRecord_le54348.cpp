@@ -1,6 +1,6 @@
 // The CMinimapData unit (unit 2563): appends a key and a copy of a 0x60-byte record (an array of 3D
 // vectors, an array of u16 and four words) to an array of records with a pointer array alongside.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkFreedVectorPair.h"
 #include "game/UnkTU2563.h"

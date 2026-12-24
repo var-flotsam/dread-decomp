@@ -1,5 +1,6 @@
 // Looks up an object in a chained hash map at +0xd0 (keyed by the object pointer, hashed by
 // two words of the object) and returns its value, inserting a newly built one if missing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkStruct_71003327a4_Value.h"

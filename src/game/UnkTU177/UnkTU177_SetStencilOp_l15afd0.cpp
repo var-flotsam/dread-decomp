@@ -1,6 +1,6 @@
 // UnkTU177: sets three global operation values (0-7). When any changes, records them, maps each
 // into a second numbering and passes the mapped triple to a global callback for two faces.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU176.h"
 #include "game/UnkTU177.h"
 #include "types.h"

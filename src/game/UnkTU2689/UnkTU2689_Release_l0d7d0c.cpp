@@ -1,7 +1,7 @@
 // Unit 2689 (the player movement): fn_71010d7d0c ends the held state (+0x18b0): unregisters the item at
 // +0x18d8 from the item list, unlocks the owner's input, plays the timeline id of `kind` (after telling a
-// "frozen" animation to leave it) and removes the unit's key from g_unk_71726af0a8. Names and layouts are
-// placeholders.
+// "frozen" animation to leave it) and removes the unit's key from g_unk_71726af0a8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

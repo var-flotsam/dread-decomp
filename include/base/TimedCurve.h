@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::TimedCurve (the name is inferred: no RTTI, reflected type or string names it): a value that runs from `start` to

@@ -1,6 +1,6 @@
 // CCutSceneDef's unit (tools/tu_map.py unit 2200): grows two parallel arrays (0x18-byte records of two
 // string ids and a word, and a string id per record) that share a count, a capacity and allocation
-// flags, moving the old elements over. Names and layouts are placeholders.
+// flags, moving the old elements over. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

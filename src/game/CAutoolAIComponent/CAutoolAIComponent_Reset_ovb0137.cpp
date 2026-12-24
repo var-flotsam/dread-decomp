@@ -1,5 +1,5 @@
 // CAutoolAIComponent's unit (tools/tu_map.py): the AI's reset, its collider and effect switches, and the reserve of its two parallel point arrays.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

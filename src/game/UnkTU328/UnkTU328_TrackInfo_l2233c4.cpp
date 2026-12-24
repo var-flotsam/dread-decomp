@@ -1,6 +1,6 @@
 // Unit 328: reads one track's format from a movie extractor (its mime type, bit rate, duration,
 // language, and the video or audio parameters and codec) into a track description.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/MediaData.h"
 #include "types.h"

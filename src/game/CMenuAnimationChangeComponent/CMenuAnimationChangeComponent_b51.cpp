@@ -1,4 +1,5 @@
 // CMenuAnimationChangeComponent (unit 1423): hooking the component up to the object its owner tracks.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game_s2/WeakHandle.h"

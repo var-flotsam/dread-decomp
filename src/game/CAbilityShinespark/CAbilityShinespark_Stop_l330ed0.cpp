@@ -1,7 +1,7 @@
 // CAbilityShinespark unit: stops the shinespark. Unless the sub-state (+0x6b0, 6 when unset) is 1 or 6 and the
 // ability is not in state 6, updates the player's timeline: in sub-states 3 to 5 sets one id when `on` and resets
 // two more on the actor; in sub-state 2 runs fn_710032e220; when not `on`, swaps the ids back. Then
-// fn_71002f9460(self, 0). Names and layouts are placeholders.
+// fn_71002f9460(self, 0). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbility.h"
 #include "game/CAbilityShinespark.h"

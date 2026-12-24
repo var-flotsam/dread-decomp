@@ -1,7 +1,7 @@
 // CCharClassPickableComponent's unit (tools/tu_map.py unit 1491): the constructor (fn_71009cc968): the
 // base constructor fn_71011acd10, the vtable, an empty path at +0x58 and an empty id at +0x60, four
 // "Energy Fragment acquired." ids (+0x68 to +0x80), "Tank Unknown" at +0x88, then the vtable's slot
-// at +0x18 on itself. Names and layouts are placeholders.
+// at +0x18 on itself. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

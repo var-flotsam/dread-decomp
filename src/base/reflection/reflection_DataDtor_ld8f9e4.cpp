@@ -1,6 +1,6 @@
 // Unit 2525 (base::reflection): the destruction of a 0x3a8-byte record of the environment tables:
 // its name id, a file path id and thirteen arrays of polymorphic elements, destroyed in reverse
-// order. Names and layouts are placeholders.
+// order. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

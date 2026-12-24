@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::math::Vector3: three f32 (x, y, z) with a user-provided copy constructor and assignment that

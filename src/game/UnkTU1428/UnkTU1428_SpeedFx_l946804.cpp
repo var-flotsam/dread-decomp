@@ -1,5 +1,5 @@
 // CMorphBallMovement's unit: shows the two speed effects while the ball moves at half its speed limit or
-// faster, and switches them off otherwise. Names and layouts are placeholders.
+// faster, and switches them off otherwise. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,5 @@
-// Unit 239 (no reflected class): a render target's tracked memory block and its counters. Names and
-// layouts are placeholders.
+// Unit 239 (no reflected class): a render target's tracked memory block and its counters.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU182.h"
 #include "types.h"

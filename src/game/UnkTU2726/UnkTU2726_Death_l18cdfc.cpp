@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the player's death as the in-game menu handles it. It fades the
 // music out, plays a sound, stops the rumble, asks the script for the death overrides and tells the player's
-// animation and timeline about the death. Names and layouts are placeholders.
+// animation and timeline about the death. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

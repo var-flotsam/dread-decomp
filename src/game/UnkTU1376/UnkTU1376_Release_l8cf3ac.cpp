@@ -1,6 +1,6 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): releases four sets of lists,
 // last first; each set clears the slots its first list points at, empties its lists and frees their arrays.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

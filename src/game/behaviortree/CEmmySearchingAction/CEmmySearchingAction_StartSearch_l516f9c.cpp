@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (unit 805): the search's start. Resets the action's state, plays the
 // two search sounds the AI's blackboard asks for at the actor's position (else forgets the animations they go
-// with) and tells the AI it searches. Names and layouts are placeholders.
+// with) and tells the AI it searches. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

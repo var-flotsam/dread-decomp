@@ -1,6 +1,6 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100eece10 reapplies the manager's mask to every
 // sub-area, clears the environment manager's pending state, restarts the screen fade and steps on.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection.h"

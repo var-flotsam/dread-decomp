@@ -2,7 +2,7 @@
 
 // UnkTU2726: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2726,
 // 0x71011868fc-0x71011902d4), and the in-game menu's shared statics. One declaration per symbol: include this
-// instead of declaring one. Names and layouts are placeholders.
+// instead of declaring one. Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkItemBase_71011a91c4.h"
 #include "types.h"

@@ -1,4 +1,5 @@
-// Unit 2622 (no reliable name): the scenario load request's entries (clear, append, reserve) and the directory iterator step. Names and layouts are placeholders.
+// Unit 2622 (no reliable name): the scenario load request's entries (clear, append, reserve) and the directory iterator step.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

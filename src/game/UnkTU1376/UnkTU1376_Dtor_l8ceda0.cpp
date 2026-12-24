@@ -1,7 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376): the door's destructor (constructor fn_71008ce828).
 // Releases the overcharge effects when the door was overcharged, drops its navigation links, stops the first
 // timer, then destroys the members last first and runs the life component base's destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCountedArray.h"
 #include "base/DeferredSet.h"

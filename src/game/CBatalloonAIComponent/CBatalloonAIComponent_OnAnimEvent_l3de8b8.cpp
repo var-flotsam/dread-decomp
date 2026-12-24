@@ -1,6 +1,7 @@
 // CBatalloonAIComponent's unit: answers an animation event. Events 6 and 12 clear the sync state; event 11
 // sends a request to the animation and, when it is taken, gives every other Batalloon of the spawn group that is
-// not already in sync a random delay and marks it synced. Names and layouts are placeholders.
+// not already in sync a random delay and marks it synced.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"

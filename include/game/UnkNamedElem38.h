@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkNamedElem38: one definition for the 3 sources that each wrote it out. Name and layout are placeholders.
+// UnkNamedElem38: one definition for the 3 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CCooldownXBossFireBallDef's unit (tools/tu_map.py): the copy assignment of its array of 0x18-byte
 // polymorphic elements (base/global/CRntVector.h): unless assigned to itself, destroy the elements,
 // reserve the other's capacity, then append a copy of each element.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "reflected/CCooldownXBossFireBallDef.h"
 #include "types.h"

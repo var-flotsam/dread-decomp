@@ -2,7 +2,7 @@
 // src/reflection/CCharClassCapsuleUsableComponent.cpp), the shape of fn_7100254584
 // (src/game/CActorComponentDef/CActorComponentDef_ReflCtor_b59.cpp): the base constructor (fn_7100a7ff04), the
 // vtable, three string ids (+0x1d8, +0x1e0, +0x1e8) set to the empty id, then the object's own vtable slot 3.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

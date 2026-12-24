@@ -1,6 +1,6 @@
 // CCharacterMovement's unit: the navigation hit at the owner's position (virtual 0x2e0, from the
 // actor's position at +0x44/+0x54/+0x64), or an empty hit when virtual 0x2d0 gives no target.
-// UnkNavMeshHit is game/UnkNavMeshHit.h. Names are placeholders.
+// UnkNavMeshHit is game/UnkNavMeshHit.h. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkNavMeshHit.h"

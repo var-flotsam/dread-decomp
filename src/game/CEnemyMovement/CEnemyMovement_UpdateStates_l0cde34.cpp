@@ -1,6 +1,6 @@
 // CEnemyMovement unit: updates a movement state machine (states 0 to 6). Applies a pending state change, then
 // updates the current state and applies the changes it asks for, at most ten times.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CScorpiusTailSmashAttack: when the owner's AI component is a CScorpiusAIComponent whose value at
 // +0x14cd4 exceeds the sum of the two values at +0x5a0 and +0x5a4 of its character class, asks the
-// component (fn_7100696088). Names and layouts are placeholders.
+// component (fn_7100696088). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

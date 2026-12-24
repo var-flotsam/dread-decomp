@@ -1,7 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): reorders a list of candidate attacks (at least two) for
 // `id`: drops the ones with no entry for it, moves one picked at random by weight to the front, drops the
 // ones the recent-attack history has repeated too often, sends a boss's overused attack to the back and
-// brings forward one not used for long enough. Names and layouts are placeholders.
+// brings forward one not used for long enough. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CRntVector.h"

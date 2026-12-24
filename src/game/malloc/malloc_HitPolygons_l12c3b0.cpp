@@ -1,5 +1,5 @@
 // malloc unit (tools/tu_map.py unit 110): a segment against every edge of a set of 2D polygons, adding
-// each contact to a list of at most 16. Names and layouts are placeholders.
+// each contact to a list of at most 16. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"

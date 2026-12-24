@@ -2,7 +2,7 @@
 // arrays of string ids at +0x14898 and +0x14848 and of id records at +0x14870, a refcounted pointer at +0x14830, a callback
 // list (base::UnkCallbackListShort) at +0x147e8, the members at +0x14760 (fn_7100624974, a
 // refl_LinkedDtor instance in src/clones/clones_02.cpp) and +0x146c8 (fn_710060b114), then the base's
-// destructor fn_7100369380. Names are placeholders.
+// destructor fn_7100369380. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

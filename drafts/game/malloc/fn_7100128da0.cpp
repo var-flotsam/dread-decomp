@@ -1,6 +1,6 @@
 // malloc unit: a circle against an oriented box. Tests the circle against each of the box's four sides
 // and merges the contacts into the caller's list; with none and `flag` set, gives a contact at the
-// box's centre or the circle's centre. Names and layouts are placeholders.
+// box's centre or the circle's centre. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkCircle2D.h"

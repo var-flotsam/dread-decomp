@@ -1,7 +1,7 @@
 // CHydrogigaAIComponent (the name from reflection, tools/tu_map.py): whether the AI may act now.
 // Once its timer at +0x149c8 has reached the tunable at +0x554 of its parameters (+0x149a0), it
 // may when its target has no helper at +0x208, or the helper is neither busy (fn_71009e6f9c) nor
-// fn_71009e6434. Names and layout are placeholders.
+// fn_71009e6434. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
 #include "types.h"

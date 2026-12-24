@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): records the entity's transform with the name of its current
-// collision shape in a ring of 100 records (+0x27724). Names and layouts are placeholders.
+// collision shape in a ring of 100 records (+0x27724).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

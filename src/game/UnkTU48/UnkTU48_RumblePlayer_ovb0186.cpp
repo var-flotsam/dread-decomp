@@ -1,7 +1,7 @@
 // Unit 48 of tools/tu_map.py (the vibration player of src/base/input/UnkRumblePlayer.cpp, derived
 // from nn::hid::VibrationPlayer): its constructor (the SDK base, the game's vtable, the two node
 // connections, the fade and gain defaults, then the mutex) and the setter that stops or plays it
-// and starts a fade towards the new state. Names and layouts are placeholders.
+// and starts a fade towards the new state. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDefaultAllocator.h"

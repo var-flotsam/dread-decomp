@@ -1,6 +1,6 @@
 // Unit 1130: plans a navigation path for an actor to its goal, starting from the cell the actor stands on
 // (or the floor found below it), and retries or reports when no path is found.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CCharacterMovement.h"

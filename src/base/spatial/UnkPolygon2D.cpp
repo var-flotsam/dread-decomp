@@ -3,7 +3,7 @@
 // 0x48-byte layout is in include/base/spatial/UnkPolygon2D.h) to a point, with an
 // optional filter on the closest points and a callback for every edge measured.
 // Holds fn_7100117f98 (the distance) and fn_7100117ba0 (the squared distance), and the bounding box
-// update fn_7100119b88.
+// update fn_7100119b88. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <functional>

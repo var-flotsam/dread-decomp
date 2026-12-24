@@ -1,7 +1,7 @@
 // GUI::CDebugMenuEntryItemRenderer's unit (tools/tu_map.py): the renderer's set-up. After its base part it creates
 // the two buttons of a row, the entry's ("IDButton", +0x230) and its value's ("ValueButton", +0x238), neither of
-// which takes the focus, and gives each the "Background" sprite and the "Label" label it lacks. Names and layouts
-// are placeholders.
+// which takes the focus, and gives each the "Background" sprite and the "Label" label it lacks.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

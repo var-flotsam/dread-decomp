@@ -1,6 +1,6 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py unit 2544): records the level times of a finished
 // boss rush or dread rush, keeps them as the best times when they beat the record, and saves the record to
-// the user data. Names and layouts are placeholders.
+// the user data. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

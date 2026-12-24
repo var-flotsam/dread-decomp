@@ -2,8 +2,8 @@
 // (fn_7100a632e8 destroys one, fn_7100083c00 frees it; src/game/CTriggerComponent/CTriggerComponent_Record_ovb0067.cpp).
 // fn_7100a63f40 frees an array of them; fn_7100a6371c move-assigns a (key, record) pair into a
 // two-state variant that holds either the pair itself (state 1) or pointers to a pair kept elsewhere
-// (state 2), the variant of src/game/CTriggerComponent/CTriggerComponent_OwnedIterSync_b56.cpp. Names
-// and layouts are placeholders.
+// (state 2), the variant of src/game/CTriggerComponent/CTriggerComponent_OwnedIterSync_b56.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CTriggerComponent.h"
 #include "types.h"

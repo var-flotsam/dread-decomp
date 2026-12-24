@@ -1,6 +1,6 @@
 // CTriggerComponent's unit (tools/tu_map.py unit 1578): drops an actor from the trigger, if it has a record
 // there. The record is removed, the actor's list of triggers and, for the player, the game manager are
-// updated. Names and layouts are placeholders.
+// updated. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/global/CStrId.h"
 #include "game/CPlayerInfo.h"

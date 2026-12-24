@@ -1,5 +1,5 @@
 // Destructor of an attack (vtable 0x7101a55fa8): its string id (+0x78), its listener (+0x30),
-// then CAttack's.
+// then CAttack's. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 
 extern void* g_unk_7101a55fa8[];  // the attack's vtable

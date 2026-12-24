@@ -2,7 +2,7 @@
 
 // UnkTU92: functions and globals of this translation unit that other files use (tools/tu_map.py unit 92,
 // 0x71000edfc0-0x71000ef534). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"

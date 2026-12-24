@@ -1,6 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): appends a default record
 // (a pair of empty string ids and 8 bytes of data) to an engine array and returns the last element.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

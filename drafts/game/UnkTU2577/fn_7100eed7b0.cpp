@@ -1,7 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eed7b0 applies a mask to the
 // sub-area of the array at +0x860 that is named by an id (found by the pooled string's hash): it stores the
-// first flag in the sub-area and hands it to fn_7100fac120. Nothing happens when none is found. Names and
-// layouts are placeholders.
+// first flag in the sub-area and hands it to fn_7100fac120. Nothing happens when none is found.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "base/global/CStrId.h"

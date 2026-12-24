@@ -1,6 +1,6 @@
 // Unit 2573: the constructor of the objects CTunableShotManager's resize builds: default values, two
 // empty vectors, the identity transform, five parts and the liquid-splash sound preset.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkPathIdsFromText.h"

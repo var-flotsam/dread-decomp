@@ -1,7 +1,7 @@
 // CChozoZombieXAIComponent's unit (tools/tu_map.py): after the AI component's fn_7101105c94, when `actor` is the owner's
 // (+0x30) actor (fn_7100d7c990) and the owner's animation component (+0x220) plays none of four track
 // classes (fn_710117b348), sends the animation component a fixed hash with mode 0 (UnkSpitSend).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

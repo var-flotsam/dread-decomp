@@ -1,6 +1,6 @@
 // UnkTU2739 (unit 2739): drops every queued item whose resource has the given id from the manager's
 // queue at +0xc8, freeing its node and handing the item to fn_71011a91c4 without deferring.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

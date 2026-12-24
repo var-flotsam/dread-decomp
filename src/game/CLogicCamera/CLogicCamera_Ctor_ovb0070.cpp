@@ -1,4 +1,4 @@
-// CLogicCamera's unit (tools/tu_map.py unit 2655). Names and layouts are placeholders.
+// CLogicCamera's unit (tools/tu_map.py unit 2655). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

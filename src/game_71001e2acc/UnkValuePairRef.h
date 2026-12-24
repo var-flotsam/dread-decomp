@@ -1,5 +1,6 @@
 // Pairs of values held either in place or by reference (state 2) and their assignments, as in
 // src/game_s7/fn_71000d1fec.cpp (whose header-less copy this is, for this folder's copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 #include <new>
 

@@ -1,7 +1,7 @@
 // CMorphBallMovement unit (tools/tu_map.py, the name from reflection): after fn_7100978f58, probes
 // from the actor's position (fn_71010d15d0, with the radius at +0x60 of the actor's +0x228 shape and
 // a cleared result); on a hit it runs virtual slot 0x318 when the flag at +0xf9 is set, then slot
-// 0x380. Names and layouts are placeholders.
+// 0x380. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"

@@ -2,6 +2,7 @@
 // the listener at +0x40 and drops the handle, clears two flags, runs the base reset (fn_710051db44),
 // hands a default parameter block to the owner's target (+0x298) and, if the owner's object at +0x1f0 is
 // an enemy movement, clears the two words at +0x19e0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CEmmyStateAction.h"

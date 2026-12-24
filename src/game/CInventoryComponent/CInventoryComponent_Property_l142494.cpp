@@ -1,6 +1,6 @@
 // CInventoryComponent's unit (tools/tu_map.py unit 2710): the property handler. Two properties read an item
-// name from the stream and write back whether its amount is above zero, or the amount. Names and layouts are
-// placeholders.
+// name from the stream and write back whether its amount is above zero, or the amount.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

@@ -2,7 +2,7 @@
 // (destroyed by fn_7100014e88) above a base (vtable unk_7101a1cd10) holding an array at 0x10
 // (data, count at 0x18, capacity at 0x1c, allocator at 0x30): fn_710014a86c and fn_710014a8cc.
 // The deleting one frees the array without resetting its capacity. fn_71006fc63c is the same for
-// a larger class.
+// a larger class. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

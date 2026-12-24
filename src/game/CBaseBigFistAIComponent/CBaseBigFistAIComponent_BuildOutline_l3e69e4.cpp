@@ -1,6 +1,6 @@
 // CBaseBigFistAIComponent's unit (tools/tu_map.py unit 591): builds the outline of the fist's attack at a
 // position: the corners of a band above it, widened by the fist's sizes, then a quarter-circle arc
-// (fn_71003e6530) on the side it faces. Names and layouts are placeholders.
+// (fn_71003e6530) on the side it faces. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU108.h"

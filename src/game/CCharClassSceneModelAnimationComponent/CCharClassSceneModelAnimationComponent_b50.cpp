@@ -1,7 +1,7 @@
 // CCharClassSceneModelAnimationComponent unit (tools/tu_map.py, name from reflection): the destructor
 // of a class with vtable g_unk_7101a8a658 (fn_71009f1e64). It destroys the 0x50-byte entries of the
 // array at +0x60 (fn_71009f26a0), frees it, releases the string id at +0x58 and runs the base
-// destructor (fn_71011acd74). Names and layouts are placeholders.
+// destructor (fn_71011acd74). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassSceneModelAnimationComponent.h"

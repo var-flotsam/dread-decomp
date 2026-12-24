@@ -1,7 +1,8 @@
 // A unit with no known name (tools/tu_map.py unit 210, 0x710016e75c-0x7100170300): a GPU particle
 // system's emitters. fn_7100170184 ages an emitter's particles (the ones whose age has reached their
 // lifetime are swapped out of the live range) and hands its two buffers back to the free list;
-// fn_710016e910 creates the 0x400 resource slots and their handles. Names and layouts are placeholders.
+// fn_710016e910 creates the 0x400 resource slots and their handles.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU182.h"

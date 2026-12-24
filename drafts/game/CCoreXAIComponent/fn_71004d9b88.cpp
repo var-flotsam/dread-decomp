@@ -1,6 +1,7 @@
 // CCoreXAIComponent unit (tools/tu_map.py unit 759): follows the linked actor (at a model node of its
 // own when it names one), then turns the aim direction towards the target by at most a speed that
-// grows with the angle, and rebuilds the frame from the body's axis. Names and layouts are placeholders.
+// grows with the angle, and rebuilds the frame from the body's axis.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

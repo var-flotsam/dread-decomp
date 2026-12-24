@@ -1,7 +1,7 @@
 // CGroundShockerAIComponent unit: fn_71005a4be8 answers whether the AI is busy: with an animation (+0x220 of
 // the owner), a timer (+0x14738) above 0.001 or the animation playing class fn_7100c368d8; otherwise whether
 // the frost-bite component (+0x2c8) is frozen (fn_71007f9f20) and not yet thawing (fn_71007f9fd0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAnimationComponent.h"

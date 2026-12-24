@@ -1,6 +1,6 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): when the swarm is within 200 units of
 // its path's last point, sends it (fn_7100656f3c) along x, away from the side the target is moving to.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkVec3Result.h"

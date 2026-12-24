@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A reference-counted object released through vf_0x10. The count is a union member (no

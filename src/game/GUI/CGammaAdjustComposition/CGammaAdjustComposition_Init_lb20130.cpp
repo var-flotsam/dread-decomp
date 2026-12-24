@@ -1,6 +1,6 @@
 // GUI::CGammaAdjustComposition's unit (tools/tu_map.py unit 1678): the composition's set-up: runs the base
 // set-up, finds the "Content" container once, and in it the gamma slider's bar and handle sprites; then sets
-// the slider's step count. Names and layouts are placeholders.
+// the slider's step count. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

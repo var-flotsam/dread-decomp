@@ -2,7 +2,7 @@
 // the game manager doesn't treat as the player goes to the base handler (fn_7101134f04) with state 2. For
 // the player, unless it is out of reach (grabbed, dead, in a cutscene or already the sub-area manager's
 // target), the E.M.M.I. is set to chase it and the attack the global name picks is started when its check
-// passes. Names and layouts are placeholders.
+// passes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

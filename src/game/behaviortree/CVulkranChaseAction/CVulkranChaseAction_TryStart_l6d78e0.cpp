@@ -1,6 +1,6 @@
 // behaviortree::CVulkranChaseAction's unit (tools/tu_map.py unit 1082): starts the chase's action once the
-// class can play all four of the set's animations, and turns the owner back if the side changed. Names and
-// layouts are placeholders.
+// class can play all four of the set's animations, and turns the owner back if the side changed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"

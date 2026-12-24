@@ -2,8 +2,7 @@
 
 // An object that holds another through a pointer at +0x18 and releases it on destruction
 // (vtable via GOT 0x7101cbc318: destructors fn_7100084260/fn_71000842bc, then fn_710008434c,
-// fn_7100084314, fn_7100084364, fn_7100084374). Names and layout are placeholders inferred
-// from the code.
+// fn_7100084314, fn_7100084364, fn_7100084374). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // From unit 330 of tools/tu_map.py (0x7100224d44-0x710022554c, no reflected class): under the
 // object's mutex (+0x960), calls fn_710021b8a4 on each entry of the array at +0x60, tells the
-// object at +0xad8 (its vf_0x40, with null) and calls fn_71002207bc on the part at +0xae0. Names and
-// layouts are placeholders.
+// object at +0xad8 (its vf_0x40, with null) and calls fn_71002207bc on the part at +0xae0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

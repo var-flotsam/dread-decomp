@@ -2,7 +2,7 @@
 // repeats at other addresses: fn_7100248514.
 // Replaces the array stored under a key in a hash map (keyed by object pointers, hashed by the
 // two words at +0x30 of the object): when the key is present, its array is move-assigned from
-// `value`; otherwise nothing happens.
+// `value`; otherwise nothing happens. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkArrayMap.h"
 #include "game/UnkArrayMapNode.h"

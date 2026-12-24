@@ -1,6 +1,6 @@
 // CFXComponent's unit: switches on or off the effects of the named group whose material matches the
 // current one; when the message asks for it, also releases the group's effects and erases the group.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CFXComponent.h"

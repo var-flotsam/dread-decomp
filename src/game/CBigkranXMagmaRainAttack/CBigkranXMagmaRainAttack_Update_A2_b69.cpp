@@ -1,7 +1,7 @@
 // CBigkranXMagmaRainAttack's unit (the name from reflection): the attack's update. After the base update
 // (fn_71003609a8) the pending state (+0x34) becomes current (+0x30); state 2 counts its timer (+0x58) down by `dt`
 // and moves to state 3 (fn_71003ea6d8) when it runs out, else (and in state 1) runs fn_71003ea960.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 

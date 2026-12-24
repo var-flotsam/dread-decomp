@@ -1,6 +1,6 @@
 // base::reflection (unit 81): copy-assigns one reflected value from another, in place when the
 // target already holds a compatible type, else by resetting and rebuilding it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"

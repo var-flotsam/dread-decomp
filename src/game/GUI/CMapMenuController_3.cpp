@@ -1,6 +1,6 @@
 // The GUI::CMapMenuController unit (tools/tu_map.py, unit 1689): changes the marker under the cursor
 // (fn_7100b43b30), sets the flag at +0x4b4 and, when the id is empty, runs fn_7100eb7358 on the
-// object at +0x618. Names and layouts are placeholders.
+// object at +0x618. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU1689.h"

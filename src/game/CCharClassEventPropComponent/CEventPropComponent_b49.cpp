@@ -2,7 +2,7 @@
 // flags (+0x78 under g_unk_717271ebc0, "EventLaunched" +0x79, "EventFinished" +0x7a) from the current
 // scenario's blackboard section (keys at +0x58, count +0x60, values at +0x50; lookup as in
 // CEventScenarioComponent_b46.cpp), then resumes: a finished event calls vtable slot 0x178, a started one
-// not yet launched slot 0x168. Names and layouts are placeholders.
+// not yet launched slot 0x168. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventPropComponent.h"

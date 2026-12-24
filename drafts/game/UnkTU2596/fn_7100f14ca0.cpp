@@ -1,4 +1,4 @@
-// scratch
+// scratch. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

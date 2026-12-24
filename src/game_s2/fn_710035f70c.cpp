@@ -1,6 +1,6 @@
 // Appends an element to a growable array whose elements have an out-of-line destructor
 // (fn_71002874dc): the array grows to the next multiple of its step first, moving the elements over one
-// by one.
+// by one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkElem.h"

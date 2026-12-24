@@ -1,5 +1,5 @@
 // The CMinimapData unit (unit 2563): moves a record into the entry a keyed flat map holds under an 8-byte key,
-// if there is one. Names and layouts are placeholders.
+// if there is one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

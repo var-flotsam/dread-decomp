@@ -1,7 +1,7 @@
 // CCharClassFanComponent unit (tools/tu_map.py, unit 1336): the update. After the base update, when either effect
 // (+0xae8, +0xaf0) is missing, takes the owner's (+0x30) object at +0x280 into +0xae0 and, when there is one,
 // creates them (fn_710087f138, fn_710087f22c); starts both effects on it (fn_7101152c0c), then runs the four
-// per-frame steps. Names and layouts are placeholders.
+// per-frame steps. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CFXComponent.h"
 #include "types.h"

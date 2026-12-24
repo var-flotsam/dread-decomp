@@ -1,6 +1,6 @@
 // Shrink-to-fit of a container of two parallel arrays (records and their string ids) sharing a
 // count and capacity: both are reallocated to the count, the elements moved over (each source
-// destroyed) and the old arrays freed.
+// destroyed) and the old arrays freed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

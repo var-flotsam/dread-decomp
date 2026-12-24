@@ -1,6 +1,6 @@
 // CScourgeAIComponent's unit: casts a circle as wide as `width` from `pos` along `forward` turned by `angle`
 // degrees (towards `up`'s side) through the collision tree and writes how far it gets (-1 when it cannot
-// be cast). Names and layouts are placeholders.
+// be cast). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"

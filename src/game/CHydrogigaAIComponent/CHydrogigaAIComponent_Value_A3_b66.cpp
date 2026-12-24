@@ -1,7 +1,7 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): fn_71005bf060 reports the value at
 // +0x149d8 as "Value" in the property bag at +0x80 of the owner's +0x220 component (when there is
-// one), then moves the value towards zero by twice `dt`, without crossing it. Names and layouts
-// are placeholders.
+// one), then moves the value towards zero by twice `dt`, without crossing it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "types.h"

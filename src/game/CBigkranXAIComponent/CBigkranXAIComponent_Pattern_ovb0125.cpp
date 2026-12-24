@@ -3,7 +3,7 @@
 // +0x14ba0, plus the angle between the owner's x axis and the world's, and the entry's two other values) and
 // the pattern update (fn_71003f49a8: takes the pattern fn_71003f62a8 picks, notes whether the owner's y
 // angle is negative, and when the timer at +0x14b4c runs out tries the next entry with fn_71003f50d0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
@@ -16,7 +16,7 @@
 // CBigkranXAIComponent's destructor (fn_71003f46b0): releases the string id at +0x14b80, frees the
 // array at +0x14b58, destroys the spit attack at +0x14a20 (fn_71003f39a8) and the magma rain attack at
 // +0x149c0 (its listener at +0x38, then CAttack's part), then the base component (fn_71003e59d0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 
 struct UnkSpitAttackDtor;

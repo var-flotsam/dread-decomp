@@ -1,5 +1,6 @@
 // Reflection fields and functions of CCutsceneComponent. Written from the refl_attrs draft; one
 // return-type getter lives in this class's translation unit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CType.h"

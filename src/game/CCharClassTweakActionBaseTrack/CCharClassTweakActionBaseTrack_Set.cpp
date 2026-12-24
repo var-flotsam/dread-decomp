@@ -1,7 +1,8 @@
 // CCharClassTweakActionBaseTrack unit (tools/tu_map.py, the name from reflection): a property setter.
 // The byte picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
 // kind 1) picks the track's maintain_frame_unit, fraction or frames: the setter of bMaintainFrameUsePercentage.
-// Returns an empty result of kind 2. The argument and result layouts are placeholders.
+// Returns an empty result of kind 2. The argument and result
+// inferred names, layouts and comments are unchecked unless marked.
 #include "reflected/CCharClassTweakActionBaseTrack.h"
 #include "types.h"
 

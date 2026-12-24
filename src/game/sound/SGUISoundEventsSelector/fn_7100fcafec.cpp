@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of an object holding an array of (8 bytes, string id) entries: restores
 // the vtable, releases the ids and frees the array, then runs the base destructor (which resets
 // and destroys its name string, fn_710007ed40 and CRntString's destructor) and frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

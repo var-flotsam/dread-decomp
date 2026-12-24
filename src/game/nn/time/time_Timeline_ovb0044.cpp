@@ -1,7 +1,7 @@
 // From unit 45 of tools/tu_map.py (named after nn::time; the timeline code of
 // src/base/global/UnkTimelineTracks.cpp): searches over an array of timeline entries (a vtable, a
 // 64-bit id, a start and an end time) by id and time, and the narrow-to-UTF-32 text conversion
-// src/base/global/UnkWideTextMethods.cpp calls. Names and layouts are placeholders.
+// src/base/global/UnkWideTextMethods.cpp calls. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../../game_s7/UnkIter.h"

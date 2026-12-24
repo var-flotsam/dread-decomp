@@ -1,5 +1,5 @@
 // UnkTU46: maps a single pad button bit to its button id (0 when unknown).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // Unit 2602: looks a string id up in a hashed table, then in the music manager's table (+0x1c0, the manager
-// is created on first use); gives the entry's value or null. Names and layouts are placeholders.
+// is created on first use); gives the entry's value or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/sound/CMusicManager.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkVec3Zero.h"
 #include "types.h"

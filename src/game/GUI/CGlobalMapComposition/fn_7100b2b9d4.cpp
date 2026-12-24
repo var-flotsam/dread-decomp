@@ -1,4 +1,5 @@
 // Releases two string ids of an object, in the given order. Three objects.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // CPowerBombBlockLifeComponent's unit (tools/tu_map.py): the block's death. Sends the "destroyed" id,
 // makes the "_BREAK" colliders solid, stores "Dead" in the scenario's blackboard section, plays the
 // break on the timeline and animation (or breaks the model's parts when neither plays it), then runs
-// the base life component's handler. Names and layouts are placeholders.
+// the base life component's handler. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

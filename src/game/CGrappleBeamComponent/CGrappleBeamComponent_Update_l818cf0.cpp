@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit (tools/tu_map.py unit 1277): the beam's update. Aims along the owner's bone, runs
 // the state machine at +0x480 and, in state 4, asks for state 1 when the aim turned by more than a quarter of pi.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

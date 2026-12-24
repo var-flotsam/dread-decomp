@@ -1,6 +1,7 @@
 // Unit 2584 (tools/tu_map.py; no reflected class): fn_7100f04434 updates the object by the frame time (fn_7100f04520),
 // then hands every listener in its list (data +0x8, count +0x10) a pair built from +0x30 and the word at
-// +0x38 (fn_7100f035dc, in the CHearingSensor unit). Names and layouts are placeholders.
+// +0x38 (fn_7100f035dc, in the CHearingSensor unit).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkHearingEvent_b49.h"
 #include "types.h"
 

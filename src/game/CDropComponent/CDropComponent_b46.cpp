@@ -1,8 +1,8 @@
 // A drop component check (tools/tu_map.py: the CDropComponent unit): when the actor's life pair at
 // +0x1b8 (+0x50, +0x54) is full and the inventory holds the most missiles it can
 // (ITEM_WEAPON_MISSILE_CURRENT >= ITEM_WEAPON_MISSILE_MAX), sets the fourth weight of the drop table
-// at +0x14728 so that it takes the tunable's share (+0x40 of the drop tunable) of the total. Names
-// and layouts are placeholders.
+// at +0x14728 so that it takes the tunable's share (+0x40 of the drop tunable) of the total.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CDropComponent.h"
 #include "game/CInventoryComponent.h"

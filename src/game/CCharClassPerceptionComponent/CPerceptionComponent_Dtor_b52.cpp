@@ -2,7 +2,7 @@
 // (CXParasiteDropComponent_Dtor_b49a3.cpp) with their own vtable and base. The vtable, the list of
 // owned objects at +0x58 (the layout of game_s2/UnkOwnedList.h, but each element destroyed
 // through its vtable slot at +0x8) destroyed, then the base destructor fn_71011acd74;
-// fn_71009c7d24 also frees the object. Names and layouts are placeholders.
+// fn_71009c7d24 also frees the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassPerceptionComponent.h"
 #include "game/UnkComponent.h"

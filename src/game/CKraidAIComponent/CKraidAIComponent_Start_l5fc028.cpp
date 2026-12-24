@@ -1,7 +1,7 @@
 // The CKraidAIComponent unit. fn_71005fc028, the start step: after the base's step, refreshes the two areas
 // (+0x14ce0, +0x14d30) from the boxes of the objects their links resolve to, sets up the fight's state, sends
 // the animation a fixed request with mode 2, silences the layer node and hooks the listener (+0x14e08) to
-// the animation. Names and layouts are placeholders.
+// the animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"

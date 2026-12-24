@@ -1,7 +1,7 @@
 // Unit 110 (2D geometry): two circles against each other. Coincident circles of one radius, and with
 // `inside` one circle holding the other's centre, give one contact at a centre; touching circles give
 // one contact and crossing circles two, each with the normals towards both centres.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

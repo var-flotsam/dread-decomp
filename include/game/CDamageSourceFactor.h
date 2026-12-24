@@ -2,7 +2,7 @@
 
 // CDamageSourceFactor: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1371,
 // 0x71008c1b48-0x71008c31c0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRobotSoldierTable_A2_b69;

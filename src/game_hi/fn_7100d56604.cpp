@@ -1,5 +1,6 @@
 // Dispatches a query against a collision shape by the shape's type, forwarding to the
 // type-specific query; one type is handled inline with the query box moved into the shape's space.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"

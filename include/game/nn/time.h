@@ -2,7 +2,7 @@
 
 // time: functions and globals of this translation unit that other files use (tools/tu_map.py unit 45,
 // 0x710006b6a4-0x710006d2a0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/global/CRntString.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CBTObserverComponent's unit: when the argument's words at +0x0 and +0x10 are equal, hand every entry of
 // the list at +0x90 whose flag at +0x14 is set to fn_7100ca3498 (as fn_7100caad50 does); always
-// returns false. Names are placeholders.
+// returns false. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "types.h"
 

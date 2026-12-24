@@ -3,8 +3,8 @@
 // The camera controller current in the camera holder fn_7100defcec gives (game/UnkGameManager.h):
 // a reflected object (its class at vtable slot 0) that callers test against CBossCameraCtrl
 // (src/game/CChozoCommanderKiGrabAttack/fn_7100430830.cpp) and CAnimatedCameraCtrl (src/game/CSubAreaManager.cpp), both
-// CCameraCtrl classes in reflection. Only the fields those callers read are laid out; names are
-// placeholders.
+// CCameraCtrl classes in reflection. Only the fields those callers read are laid out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

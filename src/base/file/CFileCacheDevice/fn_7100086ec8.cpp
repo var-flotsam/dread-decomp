@@ -1,6 +1,6 @@
 // base::file::CFileCacheDevice unit: answers a query from the size cache at +0x18 when it holds the file,
-// otherwise (or for more detailed queries) passes it to the wrapped device. Names and layouts are
-// placeholders.
+// otherwise (or for more detailed queries) passes it to the wrapped device.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCachePathData_l086ec8 {

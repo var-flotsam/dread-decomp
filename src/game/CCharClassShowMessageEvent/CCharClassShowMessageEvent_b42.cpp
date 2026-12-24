@@ -1,6 +1,6 @@
 // CCharClassShowMessageEvent's unit (tools/tu_map.py): its constructor, on the event base
 // (fn_7100067ea4): the vtable, two copies of the empty string id (base::global::CStrId::Empty()) and a set flag.
-// Names and the layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // base::core::CAsset's unit (unit 24 of tools/tu_map.py): the resource a string id and a file-path id
 // name, when both are set (fn_710002038c in the resource registry); an empty reference otherwise.
 // This unit holds fn_710001737c, inlined here: a resource whose last reference goes is handed back to
-// the registry (fn_7100020468). Names are placeholders.
+// the registry (fn_7100020468). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/core/CAsset.h"

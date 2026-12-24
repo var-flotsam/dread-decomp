@@ -1,6 +1,6 @@
 // Destructor of the class copied by fn_71007abba4: releases the sub-object's refcounted handle,
 // destroys and frees its array of 16-byte type-erased values, releases the string id and
-// frees the byte buffer.
+// frees the byte buffer. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"

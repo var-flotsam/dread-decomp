@@ -1,5 +1,5 @@
 // CAnimationComponent unit: samples an action's translation at each of its frames, turns each by a
-// quarter turn and writes the average into `out`. Names and layouts are placeholders.
+// quarter turn and writes the average into `out`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkMtx44_b46a2.h"

@@ -1,5 +1,6 @@
 // Constructor of a node: runs its base constructor, sets the vtable, names a string id and builds a
 // runtime string from the empty string, then finishes in vtable slot 0x18 of the node.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

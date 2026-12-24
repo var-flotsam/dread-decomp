@@ -1,7 +1,7 @@
 // Unit 99 (the sound system's): stop a playing voice. The voice must be in one of the system's two
 // lists of live voices (at +0x3f0 with a flag, command 1; at +0x418, command 3); it is queued for the
 // sound thread, taken out of the list (a base::global::CRntVector), its key use and slot counters are dropped and it goes back to
-// the voice pool. Names and layouts are placeholders.
+// the voice pool. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // UnkTU2666 (lua bindings): pushes to Lua a table describing the player's gun: whether an ability is in
 // state 6, the gun's kind, primary or secondary, each gun's id and whether it is unlocked, the gun count
-// and the current gun's name. Names and layouts are placeholders.
+// and the current gun's name. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdio>
 
 #include "base/global/CStrId.h"

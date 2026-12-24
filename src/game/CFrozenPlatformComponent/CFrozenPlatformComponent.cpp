@@ -2,7 +2,7 @@
 // fn_71010c4148, the vtable, a link at +0x40 (0, the component and the callback fn_71009d6098), a
 // callback list at +0x58 (base vtable with an empty array of callables: step 10, flags 0xf; then the
 // list's vtable and cleared fields), then the post-construction virtual call (slot 3). The fields are
-// addressed by offset. Names and layouts are placeholders.
+// addressed by offset. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"

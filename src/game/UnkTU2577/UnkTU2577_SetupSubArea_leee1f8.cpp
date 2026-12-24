@@ -1,6 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eee1f8 applies the setup an id
 // names to a sub-area (the default one for the reserved id, else the one the id's key names) and, when it is the
-// current one, refreshes its settings and picks the sub-area the camera is in. Names and layouts are placeholders.
+// current one, refreshes its settings and picks the sub-area the camera is in.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CStrId.h"

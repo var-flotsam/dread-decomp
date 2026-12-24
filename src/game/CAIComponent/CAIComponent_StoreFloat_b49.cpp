@@ -1,6 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702, medium confidence): fn_7101110d98 stores a float under a
 // fixed property in a fixed section of the blackboard at +0x1260 of `owner`, unless the blackboard is
-// locked (the setter as in src/game/CDoorLifeComponent.cpp). Names and layouts are placeholders.
+// locked (the setter as in src/game/CDoorLifeComponent.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

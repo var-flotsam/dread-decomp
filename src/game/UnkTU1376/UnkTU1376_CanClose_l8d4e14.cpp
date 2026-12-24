@@ -1,5 +1,5 @@
 // UnkTU1376 (CDoorLifeComponent's unit): whether the door may close, that is, nobody stands in or near it and
-// its collision shape touches nothing. Names and layouts are placeholders.
+// its collision shape touches nothing. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

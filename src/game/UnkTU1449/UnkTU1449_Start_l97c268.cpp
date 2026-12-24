@@ -1,7 +1,7 @@
 // Unit 1449 (tools/tu_map.py): starts the component's grapple state: stores the target point, hands the
 // grapple tunable's parameters to the grapple state, faces the movement towards the target, then requests
-// state 3 or 2 on the state machine at +0x30 (last state 4, "none" 5) and applies it. Names and layouts are
-// placeholders.
+// state 3 or 2 on the state machine at +0x30 (last state 4, "none" 5) and applies it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkGrappleParams_b65a6.h"

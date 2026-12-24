@@ -1,7 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): restores the door from the
 // scenario blackboard after the base step: reads its flags and state from the section the game manager
 // names, applies the pending flags, starts or stops the animation and the state machine accordingly.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game/UnkSmRequest_A5_b73.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/TypeObject.h"

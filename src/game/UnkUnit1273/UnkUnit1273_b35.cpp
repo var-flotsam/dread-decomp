@@ -1,6 +1,6 @@
 // A function in an unnamed unit (tu_map unit 1273, 0x710080f9e0-0x710080fc8c): equality of two keyed
 // values. Both need the same kind (+0x14); kind 1 compares the ids at +0x10, kind 0 also the pointers
-// at +8, and other kinds never compare equal. Names and layouts are placeholders.
+// at +8, and other kinds never compare equal. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game_s2/UnkKey.h"
 

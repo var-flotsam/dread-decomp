@@ -1,7 +1,8 @@
 // CReserveTankInfo's unit (tools/tu_map.py unit 2593): constructors of objects holding two
 // qualified ids (game/UnkGameBlackboard.h) copied from two property definitions, each id built on
 // first use before the object is: the base constructor (fn_7101043904), the base vtable
-// 0x7101caa4d0, the two ids, then the class's vtable. Names and layouts are placeholders.
+// 0x7101caa4d0, the two ids, then the class's vtable.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

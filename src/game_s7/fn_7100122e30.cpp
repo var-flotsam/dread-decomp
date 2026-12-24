@@ -1,6 +1,6 @@
 // Static initialiser of the unit of base::spatial::CEditorSegment, base::spatial::CPolygon2D,
 // base::spatial::SSegmentData and others: the header ids, then the unit's own statics and
-// registrations (helpers in UnkStaticInitS7.h). Layouts are placeholders.
+// registrations (helpers in UnkStaticInitS7.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"

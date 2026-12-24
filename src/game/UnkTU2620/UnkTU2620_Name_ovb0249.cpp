@@ -1,7 +1,7 @@
 // Unit 2620 (tools/tu_map.py): the copy in this unit of the reflected-object reader's name step
 // (as fn_710104b540, src/game/CBlackboard/CBlackboard_Sections_ovb0026.cpp): reads the object's name id, and, for a
 // pointer, the id of the type it points to (the registered type replaces the object's own when there is one), then
-// reads the object as that type. Names and layouts are placeholders.
+// reads the object as that type. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

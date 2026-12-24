@@ -1,6 +1,6 @@
 // Unit 197 of tools/tu_map.py (0x710016931c-0x710016947c): an object of three 3-float vectors (0x24
-// bytes) that builds a 4x4 matrix from them (fn_71000797b4) into a target at +0x20. Names and
-// layouts are placeholders.
+// bytes) that builds a 4x4 matrix from them (fn_71000797b4) into a target at +0x20.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec3_197 {

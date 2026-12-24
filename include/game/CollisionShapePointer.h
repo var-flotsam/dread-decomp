@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells an owned collision shape as a member (CLogicShapeComponent's pLogicShape). A member of it needs no more

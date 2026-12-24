@@ -1,5 +1,5 @@
 // CCutSceneDef's unit (2200): the move assignment of an iterator value over records of two string ids and a
-// value keyed by string ids (no self-check). Names and layouts are placeholders.
+// value keyed by string ids (no self-check). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

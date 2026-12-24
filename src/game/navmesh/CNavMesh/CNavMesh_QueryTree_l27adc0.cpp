@@ -1,5 +1,5 @@
 // navmesh::CNavMesh: walks a flat box tree and collects the cells whose boxes overlap a query box
-// and that pass the query's filters. Names and layouts are placeholders.
+// and that pass the query's filters. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU367.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"

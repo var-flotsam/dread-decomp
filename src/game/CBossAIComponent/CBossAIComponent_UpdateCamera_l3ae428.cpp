@@ -1,6 +1,6 @@
 // CBossAIComponent's unit (tools/tu_map.py unit 549): hands the camera to the boss's camera controller, or back to the
 // default one when the boss does not hold it, and locks the boss's doors on the way. While a door is still open the
-// camera is left for later. Names and layouts are placeholders.
+// camera is left for later. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

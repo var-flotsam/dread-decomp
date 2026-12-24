@@ -3,7 +3,7 @@
 // bytes, or owned objects that are deleted), and the count (at 0x10) is zeroed. The arrays
 // themselves are kept.
 // Also the tables' Begin and End, which point an iterator value at the first key and value or
-// one past the last.
+// one past the last. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkKeyedStrIds.h"

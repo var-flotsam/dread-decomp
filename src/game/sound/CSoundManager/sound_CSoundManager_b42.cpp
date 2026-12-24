@@ -2,7 +2,7 @@
 // constructor of fn_71002f75ac (src/base/UnkUnit27/UnkBucketTable_Ctor_b41.cpp): a base::global::CRntVector of
 // bucket pointers (step 10, the given flags, the given or default allocator), a word -1, a cleared
 // pointer, the allocator again, the flags and the pair (0, 1), then the buckets resized to 11 cleared
-// ones. Names and layouts are placeholders.
+// ones. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

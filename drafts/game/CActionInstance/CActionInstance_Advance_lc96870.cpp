@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): advances an action instance by a time step: walks the events and segments it
 // passes (stopping where an event changed the action), gathers the motion on the way and hands both on; an
-// action that is over ends. Names and layouts are placeholders.
+// action that is over ends. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

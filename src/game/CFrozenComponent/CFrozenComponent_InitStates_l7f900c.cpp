@@ -1,6 +1,7 @@
 // CFrozenComponent's unit (tools/tu_map.py unit 1260): after the base component's step succeeds, caches
 // the owner at +0x10 when it is a CCharClassFrozenComponent, then registers the four frozen states on the
-// state machine at +0x228 and binds their callbacks. Names and layouts are placeholders.
+// state machine at +0x228 and binds their callbacks.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFrozenComponent.h"

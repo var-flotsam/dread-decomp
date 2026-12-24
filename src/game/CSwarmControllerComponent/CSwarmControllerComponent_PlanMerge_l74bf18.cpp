@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit: every so often looks for the group nearest to a given one, on the same path and
 // small enough to join it, and sets up the merge of the two (which fn_710074c180 then carries out).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <stdlib.h>
 

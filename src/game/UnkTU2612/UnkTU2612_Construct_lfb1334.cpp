@@ -1,6 +1,6 @@
 // Unit 2612 of tools/tu_map.py (no name hint): the construct slot of a reflected array of nine string ids
-// (0x48 bytes): each id starts empty, creating the pool first when there is none. Names and layouts are
-// placeholders.
+// (0x48 bytes): each id starts empty, creating the pool first when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

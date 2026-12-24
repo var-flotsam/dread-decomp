@@ -1,7 +1,7 @@
 // CObsydomithonAIComponent's unit (tools/tu_map.py): when the owner (+0x30) has a controller (+0x220) and a
 // movement object (+0x1f0), takes the x of the object's vector (virtual slot 0x210) and sends ids 4 and 8
 // (swapped by sign, past +-0.001) through fn_71011785a8 and fn_7101178564 (as
-// CShakernautAIComponent_Flip_b53.cpp). Names and layouts are placeholders.
+// CShakernautAIComponent_Flip_b53.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"

@@ -2,7 +2,7 @@
 // first; failing that, the facing (the source's direction against the actor's transform) chooses
 // between the front and back sets, a tweak track of the matching class may fill the request, and
 // otherwise one of the named animations is taken. `state` remembers the side (1, 2 front, 3 back).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

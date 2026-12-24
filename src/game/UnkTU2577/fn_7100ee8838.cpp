@@ -1,5 +1,6 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): the lists a change of area loads and unloads, built from
-// the lists at +0xa0 of the two areas. With `all`, they are the whole lists. Names and layouts are placeholders.
+// the lists at +0xa0 of the two areas. With `all`, they are the whole lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResPathVec.h"

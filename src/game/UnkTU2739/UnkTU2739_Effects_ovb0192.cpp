@@ -1,8 +1,8 @@
 // Unit 2739 of tools/tu_map.py (0x71011a7f34-0x71011abbd0, no reflected class), the effect cache that
 // game/UnkModelManager.h's manager owns: preloading effect pools by kind (the four fill/preload pairs and
 // the dispatcher over them), the map of pools' destructor, the creator of the 0x2a0-byte switch object, the
-// release of the pending items and pools, and the unit's static initialiser. Names and layouts are
-// placeholders.
+// release of the pending items and pools, and the unit's static initialiser.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

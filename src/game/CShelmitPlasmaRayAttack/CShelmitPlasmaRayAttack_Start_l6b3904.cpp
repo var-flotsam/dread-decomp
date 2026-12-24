@@ -1,6 +1,7 @@
 // CShelmitPlasmaRayAttack's unit: the attack's start. Listens to the owner's animation, clears the ray's state and
 // keeps the owner's pose; then, by the Shelmit AI's mode, picks the first state and plays its action: turning
-// towards the target when it is behind, aiming, or firing at once. Names and layouts are placeholders.
+// towards the target when it is behind, aiming, or firing at once.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

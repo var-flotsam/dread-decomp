@@ -1,6 +1,6 @@
 // Unit 2648: looks up the entry of a string-id map for a resource key (as fn_710103edc0 turns it into an
 // id); unless the entry is locked, notifies it and erases it. Returns whether there was one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"

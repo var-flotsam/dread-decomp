@@ -1,7 +1,8 @@
 // CCollisionComponent's unit: the collision container's update. After the base update (fn_71010c424c) and
 // fn_71008615b4, when both flags +0xc9 and +0xc8 are set, goes over the records (game/UnkCollisionRecord.h): a
 // flagged record (+0x18) whose object's vf_0x58 holds is refreshed through the container's vf_0x170 with 1, any
-// other flagged record has its word at +0x1c cleared. Names are placeholders.
+// other flagged record has its word at +0x1c cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkCollisionRecord.h"

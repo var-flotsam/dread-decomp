@@ -3,7 +3,7 @@
 // group) and the tiles' state changes. The group is probably the reflected CBreakableTileGroup; the
 // names and layouts here are placeholders.
 // Holds fn_7100c9e2a8 (whether a tile may respawn), fn_7100c9e6ac (a tile's state change) and
-// fn_7100ca2978 (the tiles a shape touches).
+// fn_7100ca2978 (the tiles a shape touches). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"

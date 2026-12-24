@@ -1,5 +1,5 @@
 // UnkTU211: reads one of two 16-byte colour records of an indexed entry into a colour; false when the
-// selector names neither (the colour is then zero). Names and layouts are placeholders.
+// selector names neither (the colour is then zero). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

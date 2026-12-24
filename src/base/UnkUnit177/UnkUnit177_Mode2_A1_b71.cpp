@@ -1,7 +1,7 @@
 // tools/tu_map.py unit 177 (the graphics state of game/UnkGraphicsState.h): sets a global mode; when
 // it changes, marks two dirty flags and stores the mode's mapped value, which is then overwritten
-// with 7 and, when the flag fn_710015a760 keeps is set, passed to the NVN callback it uses. Names are
-// placeholders.
+// with 7 and, when the flag fn_710015a760 keeps is set, passed to the NVN callback it uses.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU176.h"
 #include "game/UnkTU177.h"

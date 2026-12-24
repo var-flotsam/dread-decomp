@@ -1,7 +1,7 @@
 // In unit 437 (CAimComponent's neighbourhood): the aim component's destructor body. Drops the counted
 // references, the reference list and the string ids, detaches the two listeners and the input listener,
 // resets the four embedded sub-objects and the one at +0x40, then runs the base destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

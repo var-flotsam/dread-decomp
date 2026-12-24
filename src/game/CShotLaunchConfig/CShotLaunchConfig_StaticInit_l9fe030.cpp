@@ -1,6 +1,6 @@
 // Static initialiser of CShotLaunchConfig's unit: the class, the key element value types of the vector of
 // unique_ptrs, the vector itself and the conversion between the unique_ptr and pointer types.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

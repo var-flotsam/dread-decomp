@@ -1,6 +1,7 @@
 // CCreditsMode::CTunableCredits's unit (tools/tu_map.py unit 2724): builds the credits screen. Holds the credits
 // composition, creates the four "CreditsSprite_%i" sprites and the forty "Header_%i" lines, fills the lines with
-// the first texts and holds the skip-cinematic composition. Names and layouts are placeholders.
+// the first texts and holds the skip-cinematic composition.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"

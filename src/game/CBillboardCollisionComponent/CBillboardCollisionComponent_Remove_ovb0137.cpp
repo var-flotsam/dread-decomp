@@ -1,5 +1,5 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): taking an entry out of the flat map at +0x140 (as src/game/CBillboardCollisionComponent/CBillboardCollisionComponent_Move_b66a4.cpp moves one) and the per-frame placement of the colliders.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkBroadphaseObject.h"

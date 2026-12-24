@@ -1,5 +1,5 @@
 // Unit 222 (0x710019b5ec-0x710019bd2c): a one-shot shutdown over two arrays (0x98-byte entries,
-// then the owner's child pointers). Names and layouts are placeholders.
+// then the owner's child pointers). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU221.h"
 #include "game/UnkTU222.h"
 #include "types.h"

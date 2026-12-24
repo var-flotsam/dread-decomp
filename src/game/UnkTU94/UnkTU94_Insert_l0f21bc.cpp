@@ -1,6 +1,6 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): ends the innermost context of the writer's
 // stack, first inserting its value into the enclosing context's collection at that context's key.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/UnkClassGetters.h"

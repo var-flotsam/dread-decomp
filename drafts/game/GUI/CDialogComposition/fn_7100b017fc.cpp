@@ -1,5 +1,6 @@
 // GUI::CDialogComposition's unit: fn_7100b017fc binds input events 0x11 and 0x12 of the composition to the
-// handler that passes them to the label or closes the page. Names and layouts are placeholders.
+// handler that passes them to the label or closes the page.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "types.h"

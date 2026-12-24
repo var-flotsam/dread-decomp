@@ -1,6 +1,6 @@
 // CAttackComponent (unit 2706): the base collision handler. A hit on another actor's CCollisionComponent
 // goes to the owner's CProjectileMovement (fn_7100ac62c8) or else to the owner's attack listener; it is
-// taken when that answers 1 or 4. Names and layouts are placeholders.
+// taken when that answers 1 or 4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkEmmyAttackComponent_A3_b64.h"

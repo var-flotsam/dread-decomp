@@ -1,7 +1,7 @@
 // UnkTU437 (the CAimComponent unit): lets go of the aim after `gun` has fired. Per the aim state's kind it
 // steers the angle, sends the animation the current action again from the player's position when the gun asks
-// for it, and in state 3 points the camera effect from the owner to the aimed object. Names and layouts are
-// placeholders.
+// for it, and in state 3 points the camera effect from the owner to the aimed object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

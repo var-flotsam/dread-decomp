@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: one step of a walk along navmesh cell sides, as a callback over a side: moves the
 // walk's position to the side's far point (or as far towards it as the distance left allows) and records
-// the point and the side's normal. Names and layouts are placeholders.
+// the point and the side's normal. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

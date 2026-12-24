@@ -1,8 +1,8 @@
 // CDoorEmmyFXComponent unit (tools/tu_map.py). fn_71007b6be4 adds the unit's key
 // (g_unk_717271a598) to the key list at +0x70 (fn_710002fd10) or removes it (fn_710002ffb4), unless
 // the player's component at +0x200 has +0x7b9 and +0x7ba both set; +0x120 is cleared, and when the
-// list's state (fn_710002fb70) changed the effect is refreshed (fn_71007b5f58). Names and layouts
-// are placeholders.
+// list's state (fn_710002fb70) changed the effect is refreshed (fn_71007b5f58).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkGuiRoot.h"

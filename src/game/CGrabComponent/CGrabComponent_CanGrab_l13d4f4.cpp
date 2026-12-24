@@ -1,6 +1,6 @@
 // CGrabComponent unit (unit 2709): whether a grab request accepts another actor, from the two actors'
 // facing, the boss AI's flag, the grab bone's offset bounds, the ground flags and the drop depths.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

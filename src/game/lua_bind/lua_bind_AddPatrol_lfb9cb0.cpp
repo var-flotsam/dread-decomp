@@ -1,6 +1,6 @@
 // lua_bind's unit (tools/tu_map.py): the script binding AddPatrol, which files a new patrol under an id with an
 // entity's world graph (fn_710055b104) and, when the shape component it names holds one polygon, links every graph
-// node inside it to its neighbours inside it. Names and layouts are placeholders.
+// node inside it to its neighbours inside it. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../../lib/lua/lua.h"

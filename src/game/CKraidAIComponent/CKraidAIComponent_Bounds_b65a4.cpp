@@ -1,7 +1,7 @@
 // CKraidAIComponent's unit (tools/tu_map.py): the area box. While the word at +0x1140 is clear or the
 // slot at +0x14e38 is set, the base component's box (fn_71011063a4); otherwise a box around the target actor
-// (fn_7100d7c990 of the owner at +0x30): 100 left of it to 1400 right, 100 below to 100 above. Names
-// and layouts are placeholders.
+// (fn_7100d7c990 of the owner at +0x30): 100 left of it to 1400 right, 100 below to 100 above.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"

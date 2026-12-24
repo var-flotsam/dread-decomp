@@ -1,6 +1,6 @@
 // Unit 1141's static initialiser (helpers in game/UnkTUInit.h): the header, then nine motion-part
 // rules (game/UnkMotionRule.h), each two sets of motion parts (bits 1, 2 and 4; none or all of them, or one)
-// and a mode. Names and layouts are placeholders.
+// and a mode. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkMotionRule.h"

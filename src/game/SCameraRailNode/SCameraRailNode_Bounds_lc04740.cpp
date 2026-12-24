@@ -1,5 +1,6 @@
 // Unit SCameraRailNode: the bounds of the node's points (0x58-byte polymorphic elements, slot 3 answers a
-// position), recomputed when the dirty flag is set; answers the box. Names and layouts are placeholders.
+// position), recomputed when the dirty flag is set; answers the box.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAabb.h"
 #include "game/UnkVec3.h"
 #include "types.h"

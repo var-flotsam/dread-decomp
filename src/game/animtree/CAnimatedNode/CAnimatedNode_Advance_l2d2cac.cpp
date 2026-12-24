@@ -1,7 +1,7 @@
 // animtree::CAnimatedNode's unit (tools/tu_map.py, unit 397): applies a motion rule to the node's track
 // (its bone filter, +0x70): the weights, then the time, by the rule's mode (0 advances it by the
-// owner's rate, 2 restarts it, others hold it), wrapping a looping track. Names and layouts are
-// placeholders.
+// owner's rate, 2 restarts it, others hold it), wrapping a looping track.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"

@@ -2,6 +2,7 @@
 // component, stores the tunable fn_7100552e3c picks for it at 0x6b8 and 0x6bc and, when that
 // component's object at +0x10 is a character-class Emmy AI component, sets 0x6c8 to
 // 2 / (the value at 0x120 of the object its slot 0xd8 returns) * the picked value + 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEmmyGrabSamusAttack.h"

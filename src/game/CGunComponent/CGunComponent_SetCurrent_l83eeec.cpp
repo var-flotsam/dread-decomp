@@ -1,6 +1,6 @@
 // CGunComponent unit (unit 1304): a weapon was made current. A grapple beam ends the pending grapple, the
 // weapon is equipped, the gun mode is brought up to date and, with `notify`, the weapon's id is sent to the
-// game manager's listeners. Names and layouts are placeholders.
+// game manager's listeners. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

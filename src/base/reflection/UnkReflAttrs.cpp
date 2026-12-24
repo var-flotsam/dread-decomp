@@ -2,7 +2,7 @@
 // src/game_s1/fn_7100094300.cpp, registers the "base::reflection::EAttributeTarget" enum): a
 // reflected element's attributes (Attributes, base/reflection/ReflectedAttributes.h), values keyed
 // by the attribute key's name, and the insertion every attribute registration goes through
-// (fn_71000934b8). Names and layouts are placeholders.
+// (fn_71000934b8). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

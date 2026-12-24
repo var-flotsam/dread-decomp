@@ -1,7 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): the node's end. Clears the dash's
 // blackboard record and the commander's flag; a dash that was under way resets the owner's effect sink
 // and drops the weak handle at +0xa0, and unless the node ended with status 5 the owner's timeline gets
-// its id with the mask of all timeline layers. Names and layouts are placeholders.
+// its id with the mask of all timeline layers. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

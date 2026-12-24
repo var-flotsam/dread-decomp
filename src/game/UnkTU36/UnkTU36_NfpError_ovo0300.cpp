@@ -1,4 +1,4 @@
-// The NFP error classifier of unit 36.
+// The NFP error classifier of unit 36. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"
 #include "types.h"
 

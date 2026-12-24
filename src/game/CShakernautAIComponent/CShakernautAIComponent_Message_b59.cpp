@@ -2,7 +2,7 @@
 // (fn_7101111dc8), a message with its flag at +0x20 set, when the owner (+0x30) has a timeline
 // (+0x2e8) and its character class (+0x220) is missing or does not hold the track
 // 0x6fbe6074ed7fc71d, sets the id g_unk_710164a6b0 to the all-flags mask (as
-// src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are placeholders.
+// src/game/CKraidAIComponent/fn_7100600c98.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

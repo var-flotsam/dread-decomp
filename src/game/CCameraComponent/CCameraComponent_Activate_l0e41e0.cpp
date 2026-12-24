@@ -1,8 +1,8 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): makes a camera controller the active one.
 // Every registered controller is marked inactive; the controller is (re)inserted into the
 // component's stack by priority, the one it displaces is suspended (and dropped when it asks to
-// be), and when the change is immediate the scene camera takes the new top's settings. Names and
-// layouts are placeholders.
+// be), and when the change is immediate the scene camera takes the new top's settings.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"

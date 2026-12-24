@@ -1,6 +1,6 @@
 // CBatalloonAIComponent's unit (tools/tu_map.py unit 583): clears the component's sync state, then copies it from
 // the first other Batalloon of the spawn group that is synced or plays animation kind 11.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,6 @@
 // base::animation::CBlendSpace1D's unit (unit 13): the blend's phase, recomputed when its dirty flag (bit 2
 // of +0x40) is set: the weighted sum of each input source's vf_0x38, snapped up to the next whole number when
-// within 0.01 of it. Names and layouts are placeholders.
+// within 0.01 of it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpace1D.h"
 #include "types.h"
 

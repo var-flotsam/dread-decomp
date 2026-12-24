@@ -1,7 +1,7 @@
 // CCameraFX_RandShake's reflected construction, as fn_71009b747c
 // (src/game/CCharClassGrapplePointComponent/fn_71009b747c.cpp): the class's constructor, inlined (the
 // base constructor, the virtual table, an empty sFunction and the other members zeroed), then the virtual
-// call in slot 3.
+// call in slot 3. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "reflected/CCameraFX_RandShake.h"

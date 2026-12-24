@@ -1,6 +1,6 @@
 // Unit 811: reads an item id from the component's settings object, and when it names the ice missile or the
 // power bomb, grants the item's tank, then hands the id to the inventory, ability and menu services.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

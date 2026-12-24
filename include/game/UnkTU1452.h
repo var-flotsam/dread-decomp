@@ -2,7 +2,7 @@
 
 // UnkTU1452: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1452,
 // 0x710098008c-0x71009826c4). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit1452_b56;

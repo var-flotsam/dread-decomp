@@ -2,7 +2,7 @@
 // attack at +0x220 and a component at +0x2a8 whose flag at 0x128 is clear, and its object at
 // +0x270 reacts to the global named id (set to the default id on first use), asks the attack for
 // a fixed hashed action and, on success, clears the byte at 0x6a1 and posts a message with the
-// owner's direction to the global dispatcher.
+// owner's direction to the global dispatcher. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

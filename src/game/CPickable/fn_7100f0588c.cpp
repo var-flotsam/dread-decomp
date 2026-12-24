@@ -1,5 +1,5 @@
 // CPickable unit: a constructor. Base constructor, vtable, cleared fields, a copy of the empty string id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

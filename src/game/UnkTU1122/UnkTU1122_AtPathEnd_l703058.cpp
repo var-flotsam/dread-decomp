@@ -1,6 +1,6 @@
 // Unit 1122 of tools/tu_map.py: whether the owner's movement is within two units of the end of the path it goes
 // to, the first point or, going backwards, the last leg's end; true when the path has no legs.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1122.h"

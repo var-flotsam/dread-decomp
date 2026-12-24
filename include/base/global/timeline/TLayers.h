@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::timeline::TLayers: a set of timeline layers. The engine reflects it as a flag set over a u32 with a

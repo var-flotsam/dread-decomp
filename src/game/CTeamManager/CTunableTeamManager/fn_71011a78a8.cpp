@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of three objects that each hold a list of reference nodes:
 // restore the vtable, release each node's reference and free the node through the list's
 // allocator, then empty the list (the deleting ones free the object instead).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

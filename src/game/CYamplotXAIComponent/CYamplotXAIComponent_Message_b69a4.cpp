@@ -1,6 +1,6 @@
 // CYamplotXAIComponent unit (tools/tu_map.py): fn_71006f2fdc, copy of fn_71005ccb5c (CInfesterAIComponent):
 // after the base handler, a message with its flag at +0x20 set clears the bool property "bCombat" of the
-// blackboard section g_unk_71726b7cb8. Names are placeholders.
+// blackboard section g_unk_71726b7cb8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

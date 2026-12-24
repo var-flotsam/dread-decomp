@@ -1,6 +1,7 @@
 // CPoisonFlyDiveAttack's unit: aims the dive. A direction flatter than the tunable's angle is bent to that angle
 // (kept only when the swept body hits nothing on the way), then the owner's navigation is sent a point target:
-// the owner's position plus the dive's length along the direction. Names and layouts are placeholders.
+// the owner's position plus the dive's length along the direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

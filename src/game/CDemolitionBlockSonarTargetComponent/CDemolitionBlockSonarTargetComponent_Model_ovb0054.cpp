@@ -5,7 +5,7 @@
 // render pool's creator for a 0x160-byte model (fn_710014569c constructs it with its name), loaded
 // from `path` by fn_7100a0fff0 unless the path is empty (a failed load deletes it), then added to the
 // pool's chained hash set keyed by its scene node (+8) and returned as that node; `out` gets the model.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

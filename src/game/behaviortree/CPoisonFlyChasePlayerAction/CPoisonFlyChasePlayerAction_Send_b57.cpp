@@ -2,7 +2,7 @@
 // (+0x18) sub-object at +0x220 the hash of "chase" under the usual track kind with mode 0 (UnkSpitSend,
 // src/game_s2/UnkSpitSend.h); when that sub-object is then in a track of the class of fn_7100cfd938, the
 // owner's AI component (+0x240), cast to the class of fn_7100638be0, gets fn_710111094c with 1 and the
-// action runs fn_7100634174. It returns 2. Names are placeholders.
+// action runs fn_7100634174. It returns 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // CAbilityEnergyWave's unit (the name from reflection): the reflected invoker of fn_71002fda50 (two bool
 // arguments, read from the argument values; the first parameter is unused); returns the empty value.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityEnergyWave.h"

@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): calls vf_0xe0 on every object of the list at +0x2690
-// that is not named "MainCamera" and drops it from the list. Names and layouts are placeholders.
+// that is not named "MainCamera" and drops it from the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntString.h"
 #include "types.h"

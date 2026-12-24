@@ -1,5 +1,5 @@
 // UnkTU2544 (boss rush survival configuration): computes the remaining survival bonus value.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2544.h"
 #include "types.h"
 

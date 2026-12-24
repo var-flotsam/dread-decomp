@@ -1,7 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376): the door's update. Opens or closes it when the
 // "ForceOpenOnDisabled" key changes, plays the shield animations and clears the shield flags, starts the
 // opening blend, sends the actor's animation the open request, resets both sound handles and enters state 1
-// when the door is told to. Names and layouts are placeholders.
+// when the door is told to. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CLifeComponent.h"
 #include "game/CModelUpdaterComponent.h"

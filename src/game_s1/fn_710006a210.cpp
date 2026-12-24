@@ -1,6 +1,7 @@
 // Static initialiser registering 2 enum types: for each, builds the enum info object, registers
 // its destructor with atexit, adds it to the registry, then fills two handler records and
 // registers both. Enums: EEventProps, TEventPropsFlags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

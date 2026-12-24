@@ -1,6 +1,6 @@
 // A navigation mesh cell (tools/tu_map.py unit 367, game/UnkNavMeshCell.h): the crossing test
 // (fn_71002afcd8) of the cell's edge on side `*index` (the lookup of fn_71002afbe4 inlined).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU367.h"
 #include "types.h"

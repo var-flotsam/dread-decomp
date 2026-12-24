@@ -1,5 +1,5 @@
 // Unit 2640: copies a 0x18-byte record (a file-path id, a word and a half-word) in at an index of an
-// engine array, moving the later records up. Names and layouts are placeholders.
+// engine array, moving the later records up. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

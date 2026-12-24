@@ -1,5 +1,6 @@
 // The default allocator's own functions: construction, the memory split between its four
 // sub-allocators, and the slots that look a pointer up in them (newest sub-allocator first).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkDefaultAllocator.h"
 

@@ -1,6 +1,6 @@
 // Unit 1428 (CMorphBallMovement's neighbourhood): queries the collision tree with the owner's shape, shrunk to
 // 97% for the query, placed one radius back from the start of a ray, and returns the closest hit.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

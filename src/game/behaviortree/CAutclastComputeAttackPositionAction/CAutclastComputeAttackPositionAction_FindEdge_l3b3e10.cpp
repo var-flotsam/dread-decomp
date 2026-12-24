@@ -1,6 +1,6 @@
 // behaviortree::CAutclastComputeAttackPositionAction's unit: walks a polygon's edges and keeps the nearest
 // mostly axis-aligned edge to the target whose nearer end is a usable attack position.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

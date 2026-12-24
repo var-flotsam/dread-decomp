@@ -1,6 +1,6 @@
 // Unit 1176 (CCentralUnitComponent): saves the central unit, drops its deferred-set registration and, in
 // mode 6, resets every linked door lock and opens the unit's own door (or its central door's stay-opened
-// state). Names and layouts are placeholders.
+// state). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

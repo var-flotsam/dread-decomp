@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): the beam's hit handler (the hit's object at +0x10 of
-// +0x10 of its first word, the position at +0x14, the material at +0x40 when bit 6 of +0x3c is set). Names and
-// layouts are placeholders.
+// +0x10 of its first word, the position at +0x14, the material at +0x40 when bit 6 of +0x3c is set).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"

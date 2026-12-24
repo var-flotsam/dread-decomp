@@ -1,7 +1,8 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): the dive's start (fn_71004e997c). After the base
 // start it aims at the target's "Chest001" collider (or the target itself when it has +0x210 or its helper
 // is ready), rounds the point (fn_710007b4b0), records the owner's position at +0x40 and the flat
-// direction to the point at +0x58, and enters its first state (fn_71004e9b20 with 0). Names and layouts are placeholders.
+// direction to the point at +0x58, and enters its first state (fn_71004e9b20 with 0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"

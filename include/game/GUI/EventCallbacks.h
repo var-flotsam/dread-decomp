@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // GUI::Event (inferred name; no reflection type, RTTI or string names the class): what the GUI root hands from object to

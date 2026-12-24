@@ -1,6 +1,6 @@
 // nn::atk unit 2772: fills a stream sound's information (tracks, pitch, sends) from the sound archive's info
 // block. Fields the file's version does not have yet get their defaults. Answers whether the id is a stream.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkNamedTable;

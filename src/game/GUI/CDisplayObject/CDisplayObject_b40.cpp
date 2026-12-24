@@ -1,6 +1,6 @@
 // GUI::CDisplayObject unit (tools/tu_map.py, the name from reflection): a reflected function that
 // passes its float and bool arguments to the virtual at 0x70 of the object at 8 and returns the empty
-// value. Names are placeholders.
+// value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: entering a state. The first state starts its timer and picks the blend for
 // the current mode; others, in phase 2, fire an attack once the owner is in range; the second state clears
-// a flag when the target is behind the owner. Names and layouts are placeholders.
+// a flag when the target is behind the owner. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassLifeComponent.h"

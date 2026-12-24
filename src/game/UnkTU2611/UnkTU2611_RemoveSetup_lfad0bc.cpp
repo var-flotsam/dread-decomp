@@ -1,6 +1,6 @@
 // Unit 2611 (tools/tu_map.py): drops an id from a setup state's list of current setups and applies the setups
-// that are left again, handing every kind over where the setup is the one in use. Names and layouts are
-// placeholders.
+// that are left again, handing every kind over where the setup is the one in use.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

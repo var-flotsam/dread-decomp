@@ -1,5 +1,6 @@
 // CAutoolAIComponent: picks the autool of the group's members with the lowest pending wait (this one
-// without a group) and arms it, optionally adding the tunable delay. Names and layouts are placeholders.
+// without a group) and arms it, optionally adding the tunable delay.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CChozoWarriorXAIComponent's unit (tools/tu_map.py): runs the base's facing update (fn_7100498db8) and,
 // while the counter at +0x149cc is set, sends the owner's (+0x30) sub-object at +0x220 a zero under the
-// hash held at +0x30 of the object fn_710049b3cc describes. Names are placeholders.
+// hash held at +0x30 of the object fn_710049b3cc describes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoWarriorAIComponent.h"

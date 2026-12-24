@@ -1,6 +1,6 @@
 // Unit 1434: picks the owner's locomotion animation (idle, walk, turn or stop)
 // from how it moves and which animation plays, and writes its key and the new state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // behaviortree::CTargetIsInHightPositionCondition (tools/tu_map.py, the name from reflection): true when
 // the owner (+0x18) has a target, its AI component is a CShakernautAIComponent and the target stands
-// higher than the owner (the y of fn_7100d7b7a8's positions). Names and layouts are placeholders.
+// higher than the owner (the y of fn_7100d7b7a8's positions).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

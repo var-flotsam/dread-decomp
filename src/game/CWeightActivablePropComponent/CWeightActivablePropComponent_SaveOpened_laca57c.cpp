@@ -1,6 +1,6 @@
 // CWeightActivablePropComponent's unit: stores whether the prop is in state 2 under "Opened"
 // (g_unk_7172755b08) in the blackboard section of the current scenario, unless the blackboard is locked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

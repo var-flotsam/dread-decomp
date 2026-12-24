@@ -2,7 +2,7 @@
 
 // CBlendSpaceResource: functions and globals of this translation unit that other files use (tools/tu_map.py unit 14,
 // 0x710000928c-0x7100011758). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflValue.h"

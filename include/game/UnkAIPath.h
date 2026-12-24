@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_710035e5f8 is declared with it in both; both views are 0x50 bytes, the members both name agree). Names and layouts are placeholders.
+// One object that 2 files viewed in part (fn_710035e5f8 is declared with it in both; both views are 0x50 bytes, the members both name agree).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/UnkSegment2D.h"
 

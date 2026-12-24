@@ -1,6 +1,6 @@
 // CChozoCommanderKiCounterAttack's unit: the region the counter attack covers, as a box. While it waits
-// it grows the given box to the point ahead of the owner; once active it spans owner and player. Names and
-// layouts are placeholders.
+// it grows the given box to the point ahead of the owner; once active it spans owner and player.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"

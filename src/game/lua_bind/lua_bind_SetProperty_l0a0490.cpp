@@ -1,6 +1,7 @@
 // lua_bind's unit (unit 2675): the script binding that stores a value (fourth argument) under a property
 // (second argument) of a section (first argument) of the blackboard at +0xeb8 of the game manager, as the type the third argument names
-// ("b", "f", "i" or "s"), unless the property already has another type. Names and layouts are placeholders.
+// ("b", "f", "i" or "s"), unless the property already has another type.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/global/CRntString.h"

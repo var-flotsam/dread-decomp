@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit: settles the morph ball on a hit. While it moves, its shape is tested against
 // the hit object's and a close contact replaces the hit; the ball is placed one radius off and the floor
-// hit is kept. Names and layouts are placeholders.
+// hit is kept. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

@@ -1,6 +1,5 @@
 // From unit 2656 of tools/tu_map.py (0x7101053650-0x7101053e24, no reliable name): the screen fade
-// (src/game/UnkScreenFade.cpp) set-up. Names and
-// layouts are placeholders.
+// (src/game/UnkScreenFade.cpp) set-up. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"

@@ -2,7 +2,7 @@
 
 // The bounding-volume tree's sweep test (unit 2510, game/logic/collision/UnkBvhTree.h has the layouts):
 // whether the shape placed by `xf` and moved by `delta` hits anything on the layers of `mask`.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTree;

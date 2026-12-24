@@ -1,7 +1,7 @@
 // CKraidAIComponent: the box the camera keeps Kraid in. With no phase set at +0x1140, or when the
 // object at +0x158 of the area data is there, it is the area's two corners widened by fixed
 // margins; otherwise the phase's corners, the top pushed up to keep the target (with the height
-// of its movement, fn_7100977bec) in view. Names and layouts are placeholders.
+// of its movement, fn_7100977bec) in view. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "types.h"

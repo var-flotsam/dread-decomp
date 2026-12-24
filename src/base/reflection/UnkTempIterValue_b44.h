@@ -5,7 +5,7 @@
 // slots (CCollectionType +0x160, +0x168) build as a temporary and move-assign to the output. Because
 // the owned-pair branch of the assignment passes the temporary's address to an out-of-line
 // constructor, the temporary stays on the stack: its reference is reloaded after the output's
-// owned pair is destroyed, as in the original. Names and roles are placeholders.
+// owned pair is destroyed, as in the original. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

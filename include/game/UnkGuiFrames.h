@@ -3,7 +3,7 @@
 // The GUI's frames: an array of 0x48-byte records at +0x40 of the object g_unk_717271e8f8 points to,
 // each with its key at +0x8 and scale and offset words from +0x24. The helpers next to the GUI
 // manager (src/game/GUI/CGUIManager/fn_71011b7f48.cpp) find a frame by key (it must exist: the
-// search does not stop) and scale a 2D value by it. Names and layouts are placeholders.
+// search does not stop) and scale a 2D value by it. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

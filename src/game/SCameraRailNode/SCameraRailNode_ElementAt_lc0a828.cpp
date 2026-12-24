@@ -1,5 +1,6 @@
 // SCameraRailNode's unit: the 0x50-byte element at an index of an array of them, growing the array up
-// to it with default elements when the index is past the end. Names and layouts are placeholders.
+// to it with default elements when the index is past the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

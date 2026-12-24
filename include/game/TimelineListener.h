@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // TimelineListener (inferred name; no reflection type, RTTI or string names it): the registration of an object

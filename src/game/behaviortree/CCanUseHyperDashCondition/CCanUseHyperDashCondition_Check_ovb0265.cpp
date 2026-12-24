@@ -1,7 +1,7 @@
 // behaviortree::CCanUseHyperDashCondition's unit (tools/tu_map.py unit 663): the condition. False while the owner is on a
 // hyper dash track or has no ground-attack Chozo Commander AI; otherwise true when the attack's distance from the
-// owner's value exceeds the AI tunable's and no sentence sphere is among the tracked entries. Names and layouts are
-// placeholders.
+// owner's value exceeds the AI tunable's and no sentence sphere is among the tracked entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"

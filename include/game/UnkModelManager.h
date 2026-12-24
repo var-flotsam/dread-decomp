@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The manager that fn_71011a870c builds (0x1e8 bytes, created lazily through g_unk_71726b0cd8 by

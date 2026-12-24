@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CAnimationComponent_SendActionToTrack (0x7101176690) with its flags and its layers by value, as the game's

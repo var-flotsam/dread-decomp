@@ -1,5 +1,5 @@
 // Unit 1442 of tools/tu_map.py: whether the owner, standing at an end of an edge of its AI's polygon, should
-// turn onto the next edge, and the yaw it then has. Names and layouts are placeholders.
+// turn onto the next edge, and the yaw it then has. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

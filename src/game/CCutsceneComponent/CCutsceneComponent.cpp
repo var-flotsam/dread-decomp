@@ -1,5 +1,6 @@
 // The reflected End of an engine array (base/global/CRntVector.h) of 0x88-byte elements destroyed out of
 // line by fn_71007a8eec; the same shape as fn_71000d5f4c (src/game_s1/fn_71000d5888.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::IBuffer: a block of bytes behind a virtual interface. The name and the method names are inferred: no

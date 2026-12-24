@@ -1,6 +1,6 @@
 // An object of unit 251 (tools/tu_map.py, initialiser fn_71001bde20) with a sphere at +0x20
 // (game/UnkSphere.h; its destructor is src/game_s1/fn_71001bd92c.cpp) that follows the object at
-// +0x78. Holds fn_71001bdc3c.
+// +0x78. Holds fn_71001bdc3c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkTU227.h"
 #include "game/UnkTU251.h"

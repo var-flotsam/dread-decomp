@@ -1,4 +1,5 @@
 // Static initialiser of CXParasiteAIComponent's unit (with the CXParasiteAIComponent::EXParasiteBehaviorType enum).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"

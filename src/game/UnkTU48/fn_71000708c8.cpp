@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/input/UnkHidVibration.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"

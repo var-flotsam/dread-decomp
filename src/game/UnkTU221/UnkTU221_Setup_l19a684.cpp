@@ -1,6 +1,6 @@
 // Unit 221: sets the billboard drawable up from its description (a transform, a size, a direction and a
 // list of sources, one per entry), then builds each entry's buffers.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

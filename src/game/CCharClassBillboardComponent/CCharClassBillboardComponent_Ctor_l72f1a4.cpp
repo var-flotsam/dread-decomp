@@ -1,6 +1,6 @@
 // CCharClassBillboardComponent unit: fn_710072f1a4 is a component's constructor on the component base
 // (fn_71011acd10): the vtable, its default distances and scales, empty file-path and string ids, and
-// two growable arrays (allocation flags 0xf). Names and layouts are placeholders.
+// two growable arrays (allocation flags 0xf). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

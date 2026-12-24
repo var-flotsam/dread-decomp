@@ -1,6 +1,6 @@
 // animtree::CAnimTreeDef's unit (tools/tu_map.py unit 401): steps an iteration cursor (+0xa0) over
 // the 16-byte entries of the array at +0x78 (count +0x80): hands out the current entry and advances,
-// or gives null and false at the end. Names are placeholders.
+// or gives null and false at the end. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntry401 {

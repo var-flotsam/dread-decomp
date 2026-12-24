@@ -2,8 +2,8 @@
 // owner's (+0x8) AI component (+0x240) when it is a CObsydomithonAIComponent, sets the pair at +0x50 to (0, 1)
 // and hooks the callback fn_710062ae0c (link at +0x30, handle at +0x48) up to the object the owner tracks
 // (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp; then sets the pair at +0x58
-// to (-1, -1), clears the two flags at +0x60 and calls fn_710062cd74 with 15 on the AI component. Names and
-// layouts are placeholders.
+// to (-1, -1), clears the two flags at +0x60 and calls fn_710062cd74 with 15 on the AI component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit: takes every CHydrogigaGrabCameraCtrl out of the camera list at +0x58
 // (count, head, tail, allocator), stopping the front one and starting the next as the other camera owners
-// do. Names and layouts are placeholders.
+// do. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

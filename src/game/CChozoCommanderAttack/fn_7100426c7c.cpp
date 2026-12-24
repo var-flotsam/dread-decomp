@@ -1,7 +1,7 @@
 // Asks the aim action of the actor's target whether the actor can shoot ("DC_Shot") at the aim
 // angle held in the component (in radians at 0x28), passing the target's position (values at
 // 0x44, 0x54 and 0x64). When the action accepts, returns the (possibly adjusted) angle in radians,
-// otherwise 0.
+// otherwise 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

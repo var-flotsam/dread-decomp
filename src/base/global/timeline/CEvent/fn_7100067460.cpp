@@ -1,5 +1,5 @@
 // Wide-string counterpart of fn_710007fb9c: whether a wide string (data pointer at 8) contains a
-// substring. Its only caller is fn_7101185904.
+// substring. Its only caller is fn_7101185904. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/Char32.h"
 #include "types.h"

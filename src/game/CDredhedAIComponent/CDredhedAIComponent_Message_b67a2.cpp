@@ -1,7 +1,7 @@
 // CDredhedAIComponent unit (tools/tu_map.py, the name from reflection): a message handler override. After the
 // base AI component's handler (fn_710036974c), whose result it returns: with the message's flag (+8) set and the
 // owner's (+0x30) +0x220 object and +0x278 object present, and fn_7101136308 accepting the latter, calls
-// fn_7101176be4 on the former. Names and layouts are placeholders.
+// fn_7101176be4 on the former. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttackComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "types.h"

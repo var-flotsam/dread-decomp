@@ -2,7 +2,7 @@
 // sound::CMusicManager::CTunableMusicManager by reflection; the constructor is
 // src/game/sound/CMusicManager.cpp): reading the music manager's reflected object from its file.
 // The file reader's types repeat src/game/sound/UnkMusicPresets.cpp's (the same names and
-// layouts); names and layouts are placeholders.
+// layouts); inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100fd51a0 and fn_7100fd6f74 (whether a music request is already playing).
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"

@@ -4,7 +4,7 @@
 // fn_71003f2710 (state 2) and fn_71003f28c8 (state 1) in src/game_s2/ run: its owner actor at
 // +0x8, its data block at +0x28, the current state at +0x30 and the requested one at +0x34, and
 // the timers and the table index of the later members. Only the members those functions touch are
-// spelled out; the names and the layout are placeholders.
+// spelled out; inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkActor.h"
 #include "types.h"

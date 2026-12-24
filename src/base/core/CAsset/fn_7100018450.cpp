@@ -1,6 +1,7 @@
 // Grows a list of file-path ids (base/UnkResPathVec.h): a larger array is allocated through the
 // list's allocator, each id is moved over bitwise (the source is left holding the empty id, then
 // released), and the old array is freed. The string-id list's copy is src/base/UnkStrIdVec.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 
 using base::global::CFilePathStrId;

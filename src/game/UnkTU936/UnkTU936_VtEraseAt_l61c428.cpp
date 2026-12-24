@@ -1,6 +1,6 @@
 // UnkTU936: reflected collection erase slot over a base::global::CRntVector of 0x20-byte polymorphic
 // {vtable, string id, 16-byte value} elements: destroy the entry an index names, then move each later
-// entry down one. Names and layouts are placeholders.
+// entry down one. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

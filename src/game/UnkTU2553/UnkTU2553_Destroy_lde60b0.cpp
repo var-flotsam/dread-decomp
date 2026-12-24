@@ -1,6 +1,6 @@
 // CGameManager's unit: the game manager's destructor. It drops the scenario, the loaded objects and the modes,
-// destroys the managers fn_7100deacd0 created (marking each as gone), then every member, last first. Names and
-// layouts are placeholders.
+// destroys the managers fn_7100deacd0 created (marking each as gone), then every member, last first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockPool.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkLinkedList.h"

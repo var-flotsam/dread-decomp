@@ -1,5 +1,6 @@
 // CBreakableTileGroupComponent's unit: (re)builds the component's tile group from its entries, adding
-// one tile per entry at the owner's position plus the entry's grid offset. Names and layouts are placeholders.
+// one tile per entry at the owner's position plus the entry's grid offset.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CBTObserverComponent.h"

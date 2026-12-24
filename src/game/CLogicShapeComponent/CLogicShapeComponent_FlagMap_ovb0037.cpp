@@ -6,7 +6,7 @@
 // fn_71007531f8). Also the component's load (after the base read fn_710024fc0c, a collision reader
 // builds the shape at +0x30; a shape of kind 0x10 gets its flag at +0x98 set) and a reflected
 // invoker answering whether an object lies in the shape (the test of
-// CLogicShapeComponent_Test_A5_b68.cpp). Names and layouts are placeholders.
+// CLogicShapeComponent_Test_A5_b68.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"

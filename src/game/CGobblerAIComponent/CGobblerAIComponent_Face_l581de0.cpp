@@ -2,7 +2,7 @@
 // (+0x30) slot +0x398 holds a CGobblerSpawnPointComponent, its door link (+0x3b8) has the door face the side the
 // owner looks to (fn_71008db24c or fn_71008db440, then fn_71008d498c), its second link's (+0x3f8) model shows
 // the flag for that side and hides the other, and the owner's model (+0x228) hides both. Then fn_7100581f88.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

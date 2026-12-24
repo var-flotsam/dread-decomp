@@ -4,7 +4,7 @@
 // value and fn_710000f850 (or fn_710000f750, from a root node) parses the file into it through the
 // caller's callbacks. Used by src/base/UnkReflObjectRead.cpp, the skip helper of
 // src/base/animation/CBlendSpaceResource.cpp and the file loaders under src/game/ (for example
-// src/game/UnkObjectFileRead.cpp). Names and layouts are placeholders.
+// src/game/UnkObjectFileRead.cpp). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

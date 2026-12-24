@@ -1,6 +1,6 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): the per-frame update. It keeps the movement's last non-zero
-// velocity, rearms the jump once the owner leaves its area and times the active state. Names and layouts are
-// placeholders.
+// velocity, rearms the jump once the owner leaves its area and times the active state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"

@@ -2,7 +2,8 @@
 // its effect object (+0xc50), as the fan's pair (src/game/CCharClassFanComponent/CFanComponent_Effects_A4_b75.cpp):
 // drops the old one (fn_7101153c6c), creates it from the description's (+0xc78) file path id (fn_71011520a8, kind 0),
 // places it with the default offsets (fn_710115217c), starts it (fn_7101152c0c) and switches it off (fn_7100146e60).
-// The second one tests the field at +0xc58 instead of the new effect. Names and layouts are placeholders.
+// The second one tests the field at +0xc58 instead of the new effect.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFXComponent.h"

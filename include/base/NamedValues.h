@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Values that named askers have set for one number, of which the newest name's applies (the name is inferred: no RTTI,

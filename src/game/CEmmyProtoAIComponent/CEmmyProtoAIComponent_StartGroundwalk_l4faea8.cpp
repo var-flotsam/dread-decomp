@@ -1,5 +1,6 @@
 // CEmmyProtoAIComponent's unit (tools/tu_map.py unit 791): sends the owner "groundwalk", resets the slots of its
-// model and registers the component with the kind-3 entry of the targeted actor. Names and layouts are placeholders.
+// model and registers the component with the kind-3 entry of the targeted actor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/DeferredSet.h"
 #include "base/UnkCountedArray.h"

@@ -1,6 +1,6 @@
 // Unit 1461 (CSamusGrappleMovementState's tunables): builds the grapple movement state: the movement state
 // base, the vtable, a four-state machine with each state registered once by id, a cleared handle, an
-// identity matrix and cleared trailing members. Names and layouts are placeholders.
+// identity matrix and cleared trailing members. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "types.h"

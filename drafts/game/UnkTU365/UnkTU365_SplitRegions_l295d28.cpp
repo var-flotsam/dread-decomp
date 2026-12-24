@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): splits a set of outlines into regions: the
-// outermost outline and those that lie directly inside it move into a new region, until none is left. Names and
-// layouts are placeholders.
+// outermost outline and those that lie directly inside it move into a new region, until none is left.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

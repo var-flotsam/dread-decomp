@@ -1,4 +1,5 @@
-// CSamusGrappleMovementState's unit: copies five words into the state at +0xb74. Names are placeholders.
+// CSamusGrappleMovementState's unit: copies five words into the state at +0xb74.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGrappleParams_b65a6.h"
 #include "types.h"
 

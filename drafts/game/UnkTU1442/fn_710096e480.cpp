@@ -1,6 +1,6 @@
 // Unit 1442: turns the walker to `angle` along its path, stepping to the next or previous edge of the polygon it
 // follows, moves it by its speed, recomputes its direction and the normal that faces its owner, and resets its
-// segment to its new position. Names and layouts are placeholders.
+// segment to its new position. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

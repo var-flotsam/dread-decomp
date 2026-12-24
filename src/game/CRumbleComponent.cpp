@@ -1,7 +1,7 @@
 // CRumbleComponent's unit (its reflection is src/reflection/CRumbleComponent.cpp): the component
 // that plays controller rumbles through the rumble manager (base/input/UnkRumbleManager.h) and
 // keeps a record of each one it started.
-// Holds fn_71009dacbc (start a rumble). Names and layouts are placeholders.
+// Holds fn_71009dacbc (start a rumble). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

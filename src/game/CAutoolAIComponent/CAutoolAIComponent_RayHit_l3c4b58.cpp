@@ -1,6 +1,6 @@
 // CAutoolAIComponent: casts a ray from the smart object's use position along its up axis and returns
 // the nearest point where it crosses an edge of the AI's path (closed into a loop in mode 3), or the origin.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

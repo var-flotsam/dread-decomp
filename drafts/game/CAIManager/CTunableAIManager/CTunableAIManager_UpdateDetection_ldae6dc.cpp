@@ -1,6 +1,6 @@
 // CTunableAIManager unit: switches the "emmydetection" effect of the owner's effect component on or off:
-// off for levels below 2 or the maximum, or when a listed object blocks it. Names and layouts are
-// placeholders.
+// off for levels below 2 or the maximum, or when a listed object blocks it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

@@ -1,5 +1,5 @@
 // Unit 370 of tools/tu_map.py (no reflected class): stores a positive value (1 when it is not) and its
-// reciprocal. Names and layouts are placeholders.
+// reciprocal. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkScaled370_b66a2 {

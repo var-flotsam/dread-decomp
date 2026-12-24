@@ -1,7 +1,7 @@
 // Unit 1702 (tools/tu_map.py): sets up a screen from the game manager's string at +0x7f0: copies it into the
 // screen's (+0x288) and, unless the screen's mode (+0x280) is 8, remembers the parent object (+0x270), finds the list
 // "Content.ListComposition" below it and sets its two flags (+0x262 unless the mode is 3, +0x263) before fn_7100b364dc.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -80,7 +80,7 @@ void SetUpFileMenuListComposition(UnkListOwner_b0249* owner, UnkListScreen_b0249
 // Unit 1702 (tools/tu_map.py): a timer (+0x10, counting up from when it is started, -1 while stopped) that, once it
 // reaches one second, stops, clears the profile's "ShowNewItemPopUp" flag, saves the profile, removes a key from the
 // GUI root's list and shows the pop-up "#GUI_FILEMENU_PROMPT_NEWCHOZOMEMORIES" on the other object's pop-up
-// composition (+0x540). Names and layouts are placeholders.
+// composition (+0x540). Inferred names, layouts and comments are unchecked unless marked.
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;

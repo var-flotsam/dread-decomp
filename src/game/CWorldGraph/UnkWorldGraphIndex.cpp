@@ -1,5 +1,5 @@
 // In CWorldGraph's unit: the index of an element in the array of 0x80-byte elements at +0x30, found
-// by address; -1 when it isn't one of them. Names and the layout are placeholders.
+// by address; -1 when it isn't one of them. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkWorldGraphNode {

@@ -1,7 +1,7 @@
 // CBreakableTileGroupComponent's unit (tools/tu_map.py): reads the group's tile states ("TileStates", a
 // string of '0', '1' and '2', one per tile) from the current scenario's blackboard section and sets each
 // tile's state, then stores the "FakeHusks" flag there unless the blackboard is locked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

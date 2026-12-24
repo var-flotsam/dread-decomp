@@ -4,7 +4,7 @@
 // initialisers add their types to: "curve", "anim" and "blendspace", src/base/animation/CAnimationResource/fn_7100005700.cpp
 // and fn_71000113b0.cpp) and a factory object, three string ids and two callbacks; fn_710001fc00
 // registers the three, each with a factory created on first use (their deleting destructors are in
-// src/game_s1/fn_7100022518.cpp). Names and layouts are placeholders.
+// src/game_s1/fn_7100022518.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistryCallback.h"
 #include "base/UnkRegistryEntryHead.h"
 #include "base/global/CRntSmallDictionary.h"

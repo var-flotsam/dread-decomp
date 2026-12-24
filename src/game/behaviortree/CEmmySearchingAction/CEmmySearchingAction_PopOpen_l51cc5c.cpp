@@ -1,5 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit: pops the best node (lowest cost + estimate) off the
-// search's open list, a heap at the start of the search. Names and layouts are placeholders.
+// search's open list, a heap at the start of the search.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <new>
 

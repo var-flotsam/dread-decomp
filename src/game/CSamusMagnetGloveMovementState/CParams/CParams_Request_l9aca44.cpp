@@ -1,6 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit: builds the action request of the current surface kind (+0x1c0),
 // turning the mover's facing on the way, and sends it to the owner's animation component (+0x220).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVectorOps.h"
 #include "game/ActionInsertRequest.h"

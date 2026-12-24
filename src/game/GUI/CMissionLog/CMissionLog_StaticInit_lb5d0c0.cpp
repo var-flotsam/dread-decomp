@@ -1,6 +1,7 @@
 // Static initialiser of GUI::CMissionLog's unit: the header statics, the reflected
 // CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries> iterator value types and the TMissionLogEntries
-// vector type, then the unit's string ids (widget names, events and captions). Names and layouts are placeholders.
+// vector type, then the unit's string ids (widget names, events and captions).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CMissionLog.h"
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // Sets the translation of a transform node (include/game/UnkXformNode.h) when any component
 // differs from the current one by more than 0.001, passes it to the sphere at +0x80
 // (fn_7100216978) and copies the node's matrix into the target's model (+0x78, matrix at +0x28).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

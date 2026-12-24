@@ -1,4 +1,5 @@
 // msapi::material unit: lookup of a 0x60-byte entry by its id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMaterialEntry_0x60 {

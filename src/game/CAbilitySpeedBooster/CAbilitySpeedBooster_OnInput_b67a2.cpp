@@ -1,7 +1,8 @@
 // CAbilitySpeedBooster unit (tools/tu_map.py, the name from reflection): for a positive amount while the state
 // at +0x3b8 is in mode 2 or 3 and the owner actor's (+0x30 of +0xc0) +0x210 object is present with its +0x3a8
 // flag clear, ends the boost (fn_710033cd50 with 1) when the input points against the facing direction (the
-// constant at 0x7101647920, or 0x71016478d0 when the byte at +0x3a0 is set). Names and layouts are placeholders.
+// constant at 0x7101647920, or 0x71016478d0 when the byte at +0x3a0 is set).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "types.h"

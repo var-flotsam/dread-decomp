@@ -1,6 +1,6 @@
 // CKraidAIComponent unit: Kraid's per-frame update. Runs the boss and mouth updates, keeps two timers, tracks
 // whether the target is in reach, steps the morph-ball launcher track and sends the owner's +0x220 sub-object a
-// request when the target newly comes within reach. Names and layouts are placeholders.
+// request when the target newly comes within reach. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBossAIComponent.h"
 #include "game/CMagmaKraidScenarioControllerComponent.h"

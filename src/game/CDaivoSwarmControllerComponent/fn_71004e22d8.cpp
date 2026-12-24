@@ -1,6 +1,7 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): the arrival check. When the swarm's goal
 // (fn_710064fef8) is within 200 of the path's last point, the goal is kept at +0x478, the swarm is sent along
-// the path towards fn_7100739c64's target (vf_0x2f8) and the state becomes 2. Names and layouts are placeholders.
+// the path towards fn_7100739c64's target (vf_0x2f8) and the state becomes 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkVec3Result.h"

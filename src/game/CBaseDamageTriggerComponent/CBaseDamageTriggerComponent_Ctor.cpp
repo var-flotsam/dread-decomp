@@ -1,6 +1,6 @@
 // CBaseDamageTriggerComponent's constructor (fn_7100a45a30): on the trigger base (fn_7100a46a68), its
 // vtable, the damage request at +0xac0 (fn_71008c0c74) and cleared timing fields, with the damage cap
-// at +0xbd4 at the largest float. Names and layouts are placeholders.
+// at +0xbd4 at the largest float. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

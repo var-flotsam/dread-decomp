@@ -2,6 +2,7 @@
 // ("sources" first, and no word stored), the class registered, and the resource type (class name,
 // file extension and source extension) added to a registry under a category, the registry being
 // destroyed at exit (as at the end of fn_7100e72680 in ../game_s7/fn_7100e72680.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/curves/CCurveResource.h"

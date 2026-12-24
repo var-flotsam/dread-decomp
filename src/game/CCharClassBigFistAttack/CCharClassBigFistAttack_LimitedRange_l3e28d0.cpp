@@ -1,6 +1,7 @@
 // CCharClassBigFistAttack's unit (tools/tu_map.py unit 586): a value of the target's AI (+0x240) that is no less
 // than the attack's own (+0x44, the tunable's when negative): the AI's value while the one fn_71010fc68c finds is
-// within ten of zero, else the attack's; zero when there is none. Names and layouts are placeholders.
+// within ten of zero, else the attack's; zero when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBigFistAttack.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape's unit: a query box against every edge of every
-// polygon of a collection; every hit goes to the query's sink. Names and layouts are placeholders.
+// polygon of a collection; every hit goes to the query's sink.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkContact2D.h"

@@ -1,5 +1,5 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): appends a u32 key and a copy of a 0x118-byte record to the
-// keyed array, growing it by its step when full. Names and layouts are placeholders.
+// keyed array, growing it by its step when full. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

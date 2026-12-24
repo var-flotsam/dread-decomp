@@ -1,5 +1,5 @@
 // behaviortree::CCanDoAttackCondition's unit (tools/tu_map.py): the condition's check (the attack query as src/game/behaviortree/CCheckCancelAttackOrderAction/CCheckCancelAttackOrderAction_Run_ovb0128.cpp builds it).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttack.h"

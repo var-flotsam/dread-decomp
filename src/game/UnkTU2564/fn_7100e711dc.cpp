@@ -1,5 +1,5 @@
 // Unit 2564 (CMinimapDef hint): appends a string-id keyed 0x18-byte record to a keyed array, growing it when full.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

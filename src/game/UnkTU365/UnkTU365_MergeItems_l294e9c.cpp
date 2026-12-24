@@ -1,6 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): the "MergeNavMeshItems" pass: chains the segments of the region's
 // items into polygons, keeps the ones that touch no polygon of the region, cuts them out of the collision
-// object and adds the outlines that are left to `out`. Names and layouts are placeholders.
+// object and adds the outlines that are left to `out`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

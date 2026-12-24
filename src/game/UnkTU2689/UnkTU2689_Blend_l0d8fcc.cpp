@@ -1,6 +1,6 @@
 // Unit 2689 (CPlayerMovement): when the movement's checks at vf_0x3e8 and fn_71010d9058 pass, runs
-// vf_0x3f0 and moves the pose's second position halfway towards its first. Names and layouts are
-// placeholders.
+// vf_0x3f0 and moves the pose's second position halfway towards its first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMovement_l0d8fcc {

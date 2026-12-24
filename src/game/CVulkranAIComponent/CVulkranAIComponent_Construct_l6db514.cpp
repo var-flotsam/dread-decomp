@@ -1,5 +1,6 @@
 // CVulkranAIComponent unit: the constructor. Runs the behaviour-tree base, sets the vtable, then
-// clears the fields, three arrays and an empty string id. Names and layouts are placeholders.
+// clears the fields, three arrays and an empty string id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

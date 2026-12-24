@@ -2,7 +2,7 @@
 // a few flags, empty arrays and records) and constructs three members before finishing with the
 // vtable's slot at +0x18 on itself.
 //
-// The fields are addressed by offset.
+// The fields are addressed by offset. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"

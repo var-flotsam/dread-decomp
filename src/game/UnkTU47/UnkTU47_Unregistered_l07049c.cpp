@@ -1,5 +1,6 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Sets the flag at +0x9e of the
-// player given when the table holds no player under it (or a null one). Names and layouts are placeholders.
+// player given when the table holds no player under it (or a null one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRumblePlayer_l07049c {

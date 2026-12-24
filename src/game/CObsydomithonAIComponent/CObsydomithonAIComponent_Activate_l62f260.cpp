@@ -1,5 +1,6 @@
 // CObsydomithonAIComponent's unit: once the owner's animation plays the idle track, faces the owner toward
-// its target, sends the activation action and sets the flags. Names and layouts are placeholders.
+// its target, sends the activation action and sets the flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkActionSend.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // One effect CCharClassFXComponent has loaded ahead (the name is inferred: no RTTI, reflected type or string names

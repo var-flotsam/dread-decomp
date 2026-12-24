@@ -1,5 +1,5 @@
 // Constructor: base, vtable, a name member built from a literal (the empty string), a -1 default,
-// then a virtual initialisation call (slot 3).
+// then a virtual initialisation call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkName {

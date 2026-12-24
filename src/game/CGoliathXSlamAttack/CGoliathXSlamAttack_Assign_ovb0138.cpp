@@ -1,7 +1,7 @@
 // CGoliathXSlamAttack's unit (tools/tu_map.py): copy assignment of the attack's data: plain fields
 // at +0x8, the name at +0x40, two words at +0x50, the weak reference to the target at +0x60 (it takes
-// the weak handle of what the other refers to, created on first use) and a word at +0x68. Names and
-// layouts are placeholders.
+// the weak handle of what the other refers to, created on first use) and a word at +0x68.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

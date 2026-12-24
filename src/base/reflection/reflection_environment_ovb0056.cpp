@@ -2,7 +2,8 @@
 // src/game/UnkUnit2525/UnkUnit2525_SetResource_b51.cpp (g_unk_7101d47368, 0x4c8 bytes): its constructor
 // (fn_7100d8ced8), copy-assignment (fn_7100d90624), deferral flags, environment sound and music, the
 // fade reset of its visuals (fn_7100d8f0b4), the destroy step of one table's map values (fn_7100d90304,
-// fn_7100d90460) and a pair of 11-bucket maps (fn_7100d8d670). Names and layouts are placeholders.
+// fn_7100d90460) and a pair of 11-bucket maps (fn_7100d8d670).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkChainedMap.h"

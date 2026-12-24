@@ -1,6 +1,6 @@
 // Unit 69 (base::reflection): registers every attribute key with the attribute registry, then the
 // handlers of the three keys that need one (CreateElement, XmlAttribute, DefaultValue).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdRecord18B.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"

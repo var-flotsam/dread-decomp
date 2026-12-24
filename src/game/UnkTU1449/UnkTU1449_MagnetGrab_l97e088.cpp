@@ -1,6 +1,6 @@
 // Unit 1449 (tools/tu_map.py): on an event of kind 1, releases the grapple's target, then asks the movement's
 // magnet-glove state (when the owner holds ITEM_MAGNET_GLOVE) to grab and hands it the request; otherwise
-// it falls back to the object's virtual at +0x70. Names and layouts are placeholders.
+// it falls back to the object's virtual at +0x70. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

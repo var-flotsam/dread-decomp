@@ -1,7 +1,7 @@
 // CCharClassCutsceneOnInputCallbackEvent unit (tools/tu_map.py unit 2229): unless the GUI object
 // (g_unk_7101d47330) answers fn_7101198688, counts a use of the event's target (+0x10, its +0x44)
 // and passes the event's id (+0xc) with the target's +0x10 on to the GUI object (fn_7101199544).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "types.h"

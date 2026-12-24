@@ -2,7 +2,7 @@
 // (CAbility's state, 7 deferring to the ability at +0x20), starts it (fn_71002fa070) when the owner actor has no
 // character class (+0x220) or the charge (+0x398) has reached the threshold: the list value at +0x5a8
 // (fn_7100030dec) when the list is not empty, else the tunable's +0x2c (g_tunable_ability_speed_booster).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilitySpeedBooster.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbility.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CRntVector's Insert as the arrays of entries with their own copy, move or destructor have it: growing moves

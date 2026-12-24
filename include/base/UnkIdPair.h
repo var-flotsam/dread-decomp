@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A value with a u32 at +8 and a string id at +0x10, copy-assigned member by member

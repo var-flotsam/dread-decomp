@@ -1,7 +1,7 @@
 // CActorDef's unit (tools/tu_map.py unit 345): loads an actor definition from its file (the "actordef"
 // category and the path `key`): reads its name and its class, then loads the given object, or a new one
-// of that class, through a load request. An object that fails to load is released. Names and layouts
-// are placeholders.
+// of that class, through a load request. An object that fails to load is released.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CActorDef.h"
 
 #include "base/UnkCache.h"

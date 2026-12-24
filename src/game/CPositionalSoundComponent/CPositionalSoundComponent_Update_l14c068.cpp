@@ -1,6 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py unit 2711): its update. While the listener is within the
 // component's range of the owner the playing sound follows the owner (or a model joint) and is stopped when
-// it drifts out; otherwise it is started after the repeat delay. Names and layouts are placeholders.
+// it drifts out; otherwise it is started after the repeat delay.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

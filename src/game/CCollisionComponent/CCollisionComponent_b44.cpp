@@ -1,6 +1,6 @@
 // CCollisionComponent (tools/tu_map.py; the name from reflection): the first collider whose shape
 // is enabled (+0x6a) and whose layer mask (vf_0x58) meets `mask`; an entry flagged at +0x18 is
-// handed to vf_0x170 first. Null when none. Names and layout are placeholders.
+// handed to vf_0x170 first. Null when none. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkColliderShape_b44a2 {

@@ -1,6 +1,6 @@
 // CAbilityGhostAura's unit (tools/tu_map.py unit 430): the ghost aura's destructor. Drops its counted
 // reference, frees its list, unlinks its callback and its listener, then CAbility's members and the base
-// destructor fn_7101043934. Names and layouts are placeholders.
+// destructor fn_7101043934. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

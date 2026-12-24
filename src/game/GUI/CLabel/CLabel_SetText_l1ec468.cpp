@@ -1,6 +1,6 @@
 // Unit 2752 (GUI::CLabel by reflection): sets the label's text and builds the text it shows, each
 // localization key between '#' and '#' (or '+') replaced by the language's text for it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

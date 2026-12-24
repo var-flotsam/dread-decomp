@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkIdMap_b0213.h"
 #include "types.h"
 

@@ -2,8 +2,8 @@
 // (fn_7100394bd0), hands the owner's (+0x18) navigation object (+0x298) a kind-5 parameter block
 // (game_s2/UnkParams.h, as fn_71006b6dc8 in CShelmitPlasmaRayAttack_Nav_b65a4.cpp, with 0), sets +0x50 to 1 and
 // +0x54 to -1, then hooks the callback fn_71006b7db4 (link at +0x30, handle at +0x48) up to the owner's
-// character class (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and
-// layouts are placeholders.
+// character class (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"

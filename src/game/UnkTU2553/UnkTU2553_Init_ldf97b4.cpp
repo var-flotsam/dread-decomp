@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): sets the game manager up for a new
 // profile name: resets its blackboards, runs the script's default settings, stamps the build number into the
-// archive blackboard, copies the defaults down and optionally saves. Names and layouts are placeholders.
+// archive blackboard, copies the defaults down and optionally saves.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

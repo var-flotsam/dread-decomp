@@ -1,5 +1,6 @@
 // Unit 811 (hint CEmmyAIComponent): the base side check (fn_710110f3cc) refused when the navmesh cell's
-// edge on that side (fn_71002afbe4) points up steeply. Names and layouts are placeholders.
+// edge on that side (fn_71002afbe4) points up steeply.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2702.h"
 #include "types.h"
 #include "base/global/CRntVector.h"

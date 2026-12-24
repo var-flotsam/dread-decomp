@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): when a ratio on the component leaves 0..1, runs the component's
 // slot 0x668 unless the owner is frozen or (unless forced) the owner's target has no active
-// component. Names and layouts are placeholders.
+// component. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFrozenComponent.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // media::CMovieAudioStreamNx (unit 326): the constructor. After the media::CMovieStreamNx part
 // (fn_710022586c) it sets the stream's defaults and creates its two movie::Buffer arrays with room
-// for 64 buffers each. Names and layouts are placeholders.
+// for 64 buffers each. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

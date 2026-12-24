@@ -1,6 +1,6 @@
 // CSpawnPointComponent unit (unit 2704): moves a holder (0x40 bytes, polymorphic) into the holder array at an
 // index, shifting the later entries up one place (growing the array first when it is full):
-// CRntVector::Insert written out. Names and layouts are placeholders.
+// CRntVector::Insert written out. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

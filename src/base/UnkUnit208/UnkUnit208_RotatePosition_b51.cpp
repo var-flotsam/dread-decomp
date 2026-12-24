@@ -1,6 +1,6 @@
 // Unit 208: turns particle `index`'s position (or those of a list of indices) by a matrix's rotation (fn_7100077c04), storing
 // the change in a second target's array (velocities, by the look of it) and the new position.
-// Names and layouts are placeholders inferred from the code.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"

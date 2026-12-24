@@ -3,7 +3,8 @@
 // set, else counter), the rest come from a table; -1 sends nothing and returns false. The request carries
 // the value, or the default block (g_anim_time_ref_start) for -1, with first descriptor g_action_blend_time_zero.
 // Returns whether it applied. fn_710043251c is the same with its own table, sending to the player's
-// character class (fn_7100dec788 of the game manager). Names are placeholders.
+// character class (fn_7100dec788 of the game manager).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "../../game_s2/UnkSpitSend.h"

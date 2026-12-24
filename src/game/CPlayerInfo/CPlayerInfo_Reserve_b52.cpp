@@ -1,7 +1,8 @@
 // CPlayerInfo unit (tools/tu_map.py unit 2592): a copy of fn_7100093dd0 (UnkReflAttrs_Reserve_b49.cpp),
 // the reserve of a pair of arrays (UnkPropertyArrays' layout: 0xb0-byte values and their keys' string
 // ids). Each value is copied (fn_710002f588) and destroyed (fn_710002f67c), each key moved over (the
-// old one left empty, then released), and the old arrays freed. Names are placeholders.
+// old one left empty, then released), and the old arrays freed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkTU39.h"

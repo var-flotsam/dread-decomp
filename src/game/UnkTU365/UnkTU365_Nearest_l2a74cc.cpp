@@ -1,7 +1,7 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): a nearest-target visitor: a candidate replaces
 // the best one when there is none or it lies nearer to the point at +0x58; at equal distance, when a direction
 // is set, the one whose own direction (words 7 to 9) points further along it wins. Result 1 when taken, else
-// the guarded "skip" 0. Names and layouts are placeholders.
+// the guarded "skip" 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU365.h"

@@ -1,7 +1,7 @@
 // Logic-action destructors (tools/tu_map.py: the CSaveSnapshotToCheckpointLogicAction,
 // CSaveGameLogicAction and CMarkMinimapLogicAction units): the class vtable, then the members in reverse order (callback lists,
 // whose vtables are g_unk_7101a20950 over g_unk_7101a20998, and string ids), then the logic-action base
-// destructor (fn_7100a55ab8). Names are placeholders.
+// destructor (fn_7100a55ab8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CMarkMinimapLogicAction.h"

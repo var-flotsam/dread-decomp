@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: the update. After the base step, counts down the timer at +0x2534 and,
 // while the boost flag (+0x2542) is set, sets the boost (+0x2634) to how far the horizontal speed
 // exceeds the mode's limit (capped by the config's +0xcc) along the normalised velocity, then runs
-// the two follow-up steps. Names and layouts are placeholders.
+// the two follow-up steps. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CAbilitySpeedBooster.h"

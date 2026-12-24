@@ -1,5 +1,5 @@
 // base::tunable::CTunable's unit (unit 111): the move assignment of a registry entry (three string
-// ids taken over, the string assigned). Names and layouts are placeholders.
+// ids taken over, the string assigned). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CChozoCommanderKiStrikeAttack's unit (tools/tu_map.py): the strike position, from the Chozo Commander AI
-// component's distances (fn_71010fc778, fn_71010fc39c) and the definition's range (+0xf4, +0xf8). Names
-// and layouts are placeholders.
+// component's distances (fn_71010fc778, fn_71010fc39c) and the definition's range (+0xf4, +0xf8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

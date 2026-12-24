@@ -1,6 +1,6 @@
 // Unit 208 of tools/tu_map.py (0x710016b51c-0x710016e03c): particle emitter objects and their per-particle
 // updates. Emitters keep an owner (+0x8) whose scene allocates per-particle arrays on first use.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/math/Matrix44.h"

@@ -1,5 +1,6 @@
 // base::animation::CSkeletalAnimation unit (tools/tu_map.py, the name from reflection): passes two
-// arguments on to the virtual at slot 0x30 of the object held at +0x8. Names are placeholders.
+// arguments on to the virtual at slot 0x30 of the object held at +0x8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSkeletalTarget_b65a1 {

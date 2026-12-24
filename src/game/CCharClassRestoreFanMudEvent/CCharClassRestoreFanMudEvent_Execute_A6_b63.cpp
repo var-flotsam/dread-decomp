@@ -1,6 +1,7 @@
 // CCharClassRestoreFanMudEvent (unit 1837 of tools/tu_map.py, the name from reflection): finds the entity
 // "fan_cooldown_000" in the game manager (fn_7100debbc8, kind g_unk_71727bebb8) and, when it has its timeline
-// (+0x2e8), sets "restore" on it to the all-flags mask. Names and layouts are placeholders.
+// (+0x2e8), sets "restore" on it to the all-flags mask.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkGameManager.h"

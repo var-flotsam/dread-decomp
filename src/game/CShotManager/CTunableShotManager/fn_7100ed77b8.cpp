@@ -1,5 +1,6 @@
 // Refers a weak reference to another object's weak handle, as fn_7100b42be0
 // (src/game/GUI/CDialogComposition/fn_7100b021fc.cpp): fn_7100ed77b8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkWeakRef1268 {

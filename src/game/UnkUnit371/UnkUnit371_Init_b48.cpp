@@ -1,6 +1,6 @@
 // Unit 371 (tools/tu_map.py): initialises a timed scale record: the id and a value, a scale of
 // `rate` (1 when not positive) with its inverse, cleared counters, a capacity of 10, a step of 15
-// and the default allocator (fn_7100083990). Names and layouts are placeholders.
+// and the default allocator (fn_7100083990). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkWaterPuzzle_b43a3.h"

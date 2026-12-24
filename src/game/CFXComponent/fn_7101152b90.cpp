@@ -1,7 +1,7 @@
 // In CFXComponent's unit (unit 2712 of tools/tu_map.py): the effect an owner keeps under a name's hash,
 // from its parallel arrays at +0x50 (0x20-byte entries whose first word is the effect) and +0x58 (the
 // names, whose hash is at +0x30 of the string), or null; and switching that effect on or off
-// (fn_710114fe8c). Names and layouts are placeholders.
+// (fn_710114fe8c). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "game/UnkTU132.h"
 #include "types.h"

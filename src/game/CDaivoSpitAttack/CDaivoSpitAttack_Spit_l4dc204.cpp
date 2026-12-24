@@ -2,7 +2,7 @@
 // by g_unk_71726d93f8); when it is an entity, places it 50 units ahead of the Daivo's mouth along its
 // facing, sets its movement going, hands its controller three of the AI component's tracked parts, adds it
 // to the game manager's list and launches it from there. The attack is marked done (+0x88) either way.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

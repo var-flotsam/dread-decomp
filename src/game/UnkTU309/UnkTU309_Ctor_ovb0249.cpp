@@ -1,5 +1,5 @@
 // Unit 309 (tools/tu_map.py): a constructor: sets the vtable (g_unk_7101a20240 + 0x10), a point list (flags 8) that
-// reserves room for ten points, and a flag. Names and layouts are placeholders.
+// reserves room for ten points, and a flag. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // CAbilityEnergyWave unit: when the message's stream has data, reads three names from it and stores them
-// as the string ids at +0x390, +0x398 and +0x3a0; returns whether it did. Names and layouts are placeholders.
+// as the string ids at +0x390, +0x398 and +0x3a0; returns whether it did.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU56.h"

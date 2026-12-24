@@ -1,5 +1,6 @@
 // CInfesterBallAIComponent's unit (898): probes below the ball along its up axis; on a floor edge like the
-// stored one the ball turns, otherwise it keeps the new edge and rolls to the hit. Names are placeholders.
+// stored one the ball turns, otherwise it keeps the new edge and rolls to the hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

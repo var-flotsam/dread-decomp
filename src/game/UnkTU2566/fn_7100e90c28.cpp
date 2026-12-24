@@ -1,6 +1,7 @@
 // Unit 2566 (tools/tu_map.py; hint CMinimapManager::CTunableMinimapManager): rebuilds the minimap's scene
 // objects, one per shape of the map data: the old ones come off layer 6, a new one per shape is created
-// in the render pool, put on layer 6 and handed the shape's lists. Names and layouts are placeholders.
+// in the render pool, put on layer 6 and handed the shape's lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

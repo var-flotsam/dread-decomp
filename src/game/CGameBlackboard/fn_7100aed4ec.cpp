@@ -1,6 +1,7 @@
 // Two copies of the move constructor of an iterator value (base::UnkIterValue's layout) over a
 // map from string ids to arrays with a second pointer array alongside: the key is taken over
 // (the source is left holding the empty id) and the array's storage is taken over.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: the component's destructor: the string ids, the three arrays (the first one's
 // entries point to slots that are cleared), the listener at +0xa8, the "MELEE_INPUT" input listener at +0x40,
-// then the component base's destructor. Names and layouts are placeholders.
+// then the component base's destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

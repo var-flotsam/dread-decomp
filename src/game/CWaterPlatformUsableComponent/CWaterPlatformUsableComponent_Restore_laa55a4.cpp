@@ -1,7 +1,7 @@
 // CWaterPlatformUsableComponent's unit (tools/tu_map.py): after the base step, when the navigation manager
 // knows "SP_Emmy", hands every item of every source of the owner's navmesh item to the block at +0x5c8
-// (fn_71002b2bac); then the component reads the game blackboard (vtable slot 0x140). Names and layouts are
-// placeholders.
+// (fn_71002b2bac); then the component reads the game blackboard (vtable slot 0x140).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

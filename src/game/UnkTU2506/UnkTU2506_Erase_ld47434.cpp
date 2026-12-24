@@ -1,5 +1,6 @@
 // Unit 2506: erases one group (and its handle) from a group array, moving the last group and handle into
-// its place; returns the group now at the erased position. Names and layouts are placeholders.
+// its place; returns the group now at the erased position.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"
 #include "types.h"

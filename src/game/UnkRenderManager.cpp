@@ -1,7 +1,7 @@
 // The render manager's unit (tools/tu_map.py: unit 315; include/game/UnkRenderManager.h): its
 // creation with the second render singleton, the pass-parameter and view accessors that forward
 // to the pass list at +0x220, and the sweep that releases the scene nodes whose renderable has
-// finished.
+// finished. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkSList.h"

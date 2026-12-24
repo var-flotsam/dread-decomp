@@ -1,7 +1,8 @@
 // CTutoExitLogicAction unit (tools/tu_map.py): after the base step (fn_7100a55ac8), switches the entity at
 // +8 off, resolves the lazily resolved handle at +0x48 (source at +0x18; state at +0x40 is 1 until the
 // handle takes its value and 2 after; the shape of CMagmaKraidScenarioControllerComponent_b45.cpp's
-// fn_710091793c) and switches the entity the handle names off too. Names and layouts are placeholders.
+// fn_710091793c) and switches the entity the handle names off too.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU341.h"

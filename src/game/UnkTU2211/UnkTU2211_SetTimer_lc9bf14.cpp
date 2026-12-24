@@ -1,5 +1,5 @@
 // UnkTU2211: blocks the player's input for `time`, then stores the clamped time and flags it when non-zero.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CInputComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

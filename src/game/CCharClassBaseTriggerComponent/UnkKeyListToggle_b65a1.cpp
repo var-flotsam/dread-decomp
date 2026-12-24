@@ -1,6 +1,7 @@
 // Adds a string id to, or removes it from, the key list `self` (game/UnkGuiRoot.h's UnkGuiKeyList:
 // fn_710002fd10 adds, fn_710002ffb4 removes); the same shape as
 // src/game/CAimComponent/UnkAimKeyListToggle_b43.cpp. Called by CCharClassBaseTriggerComponent_b43.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"
 

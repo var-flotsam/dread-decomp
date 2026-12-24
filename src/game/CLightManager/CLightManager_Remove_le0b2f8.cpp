@@ -1,6 +1,7 @@
 // CLightManager's unit (2556): removes the entry an object's file path names from the manager's map of
 // path-keyed entries, when the entry is not in use: it is released (fn_7100019fc0), unlinked from its bucket
-// chain and from the list of all entries, destroyed and freed. Names and layouts are placeholders.
+// chain and from the list of all entries, destroyed and freed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCache.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/file/CThreadSafeDevice.h"

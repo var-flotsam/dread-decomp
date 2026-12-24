@@ -1,6 +1,6 @@
 // CLogicCameraComponent's unit (tools/tu_map.py unit 1399): the component's destructor, with its
 // CLogicCamera member at +0x30 (vtable g_unk_7101a81678, src/game/CLogicCamera/CLogicCamera_Ctor_ovb0070.cpp)
-// destroyed inline. Names and layouts are placeholders.
+// destroyed inline. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CActorComponent.h"
 #include "game/CGameObject.h"

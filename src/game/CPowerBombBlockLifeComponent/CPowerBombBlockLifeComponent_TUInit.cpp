@@ -1,7 +1,7 @@
 // Per-TU static initialisers of three components, each with its id, one bool property and one more
 // string id in the unit's data (shape of fn_7100acb290 in src/base/reflection/fn_7100adcf10.cpp):
 // CPowerBombBlockLifeComponent, CMagnetSurfaceHuskComponent and
-// CWeightActivatedPlatformSmartObjectComponent.
+// CWeightActivatedPlatformSmartObjectComponent. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CPowerBombBlockLifeComponent.h"

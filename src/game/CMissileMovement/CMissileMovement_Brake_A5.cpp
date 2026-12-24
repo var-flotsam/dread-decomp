@@ -1,6 +1,7 @@
 // CMissileMovement's unit (tools/tu_map.py): CProjectileMovement's brake vector (fn_7100ac419c,
 // src/game/CProjectileMovement/CProjectileMovement_Brake_b46.cpp) with its z cleared while the sound
-// player (g_unk_71726af0b0) has an object from fn_7100ed77a0. Names and layouts are placeholders.
+// player (g_unk_71726af0b0) has an object from fn_7100ed77a0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkXformNode.h"

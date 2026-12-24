@@ -1,5 +1,5 @@
 // nn::atk-ish unit 2772: loads every item of a group listed in a bank's data (as wave indices or whole files).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"

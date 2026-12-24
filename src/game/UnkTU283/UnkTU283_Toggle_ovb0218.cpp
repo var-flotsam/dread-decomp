@@ -1,7 +1,7 @@
 // Unit 283 (tools/tu_map.py, no name hint): sets the shown flag of a toggle item (as fn_710020ac34, game/UnkToggle.h)
 // and, when it changes, reports the new state to the listener; switching it off also hands the style
-// source's block (+0x80) to fn_710016ae30, and the float at +0x124 is cleared. Names and layouts are
-// placeholders.
+// source's block (+0x80) to fn_710016ae30, and the float at +0x124 is cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkTU207.h"
 #include "types.h"

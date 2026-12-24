@@ -1,5 +1,5 @@
-// behaviortree::CBaseCondition's unit (tools/tu_map.py): the condition's description. Names and layouts are
-// placeholders.
+// behaviortree::CBaseCondition's unit (tools/tu_map.py): the condition's description.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU57.h"

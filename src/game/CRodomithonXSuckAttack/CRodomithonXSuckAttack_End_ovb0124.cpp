@@ -1,7 +1,7 @@
 // CRodomithonXSuckAttack's unit (tools/tu_map.py unit 986): the attack's end. After the shared attack reset
 // (fn_71003609b8) and the AI component's own (fn_71010fa790), unless the owner's frozen component (+0x2c8,
-// fn_71007f9f20) holds, the owner's +0x220 is sent a zero under a fixed hash (refl_EmitU32). Names and
-// layouts are placeholders.
+// fn_71007f9f20) holds, the owner's +0x220 is sent a zero under a fixed hash (refl_EmitU32).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAttack.h"

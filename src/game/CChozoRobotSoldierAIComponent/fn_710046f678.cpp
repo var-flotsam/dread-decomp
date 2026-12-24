@@ -1,4 +1,5 @@
 // Node routine that calls fn_71003ace0c and initialises or clears fields.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

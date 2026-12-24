@@ -3,8 +3,8 @@
 // plays a melee track (fn_710092b604) sets the id g_unk_710164a780 on the owner's (+0x30) timeline
 // (+0x2e8) to the all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp) and hits; anything
 // else goes to the base test fn_7100ac4ec0 (as in
-// src/game/CKraidAcidBlobsMovementComponent/CKraidAcidBlobsMovementComponent.cpp). Names and layouts
-// are placeholders.
+// src/game/CKraidAcidBlobsMovementComponent/CKraidAcidBlobsMovementComponent.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CMeleeComponent.h"
 #include "game/CProjectileMovement.h"

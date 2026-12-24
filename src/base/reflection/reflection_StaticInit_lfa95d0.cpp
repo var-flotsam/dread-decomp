@@ -1,7 +1,7 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): the unit's static initialiser. It builds the header
 // data, then registers CSubareaInfo, the two iterator value types of CRntVector<std::unique_ptr<CSubareaInfo>>,
 // the vector type itself and a converter between unique_ptr<CSubareaInfo> and CSubareaInfo*.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

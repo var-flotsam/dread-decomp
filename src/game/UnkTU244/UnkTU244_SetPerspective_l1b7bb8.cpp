@@ -1,5 +1,5 @@
 // UnkTU244: sets a view's projection (field of view, near/far) and places it at a position looking down -z.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU311.h"

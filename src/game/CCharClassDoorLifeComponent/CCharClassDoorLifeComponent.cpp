@@ -1,8 +1,8 @@
 // CCharClassDoorLifeComponent: its constructor (fn_71008b2cb4). The base constructor fn_71008b4c88, a
 // flag at +0x11c, the floats 0 and 300 at +0x120, the vtable, seven cleared bytes at +0x128, eight
 // float defaults from +0x130, then the class-entry pass of base::core::CBaseObject (fn_7100023854).
-// fn_71008b2bbc is the same without the class-entry pass (the vtable stored first). Names and layouts
-// are placeholders.
+// fn_71008b2bbc is the same without the class-entry pass (the vtable stored first).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "types.h"
 

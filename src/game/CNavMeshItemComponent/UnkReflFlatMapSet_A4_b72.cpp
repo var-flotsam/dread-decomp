@@ -1,7 +1,8 @@
 // CNavMeshItemComponent unit: a reflected flat map's "set by key" slots (CCollectionType +0x148 move, +0x140
 // copy; src/reflection_types/collection_types_00.cpp), copies of the CBreakableTileGroupComponent pair
 // (src/game/CBreakableTileGroupComponent/UnkReflFlatMapMoveSet_A5_b71.cpp) with 8-byte elements in the copied
-// arrays. Keys are 8-byte words, values 0x28-byte growable arrays. Names and layouts are placeholders.
+// arrays. Keys are 8-byte words, values 0x28-byte growable arrays.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

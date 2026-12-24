@@ -1,6 +1,6 @@
 // CPlaythroughDef's unit (tools/tu_map.py unit 425): the first entry pointer of the array at +0x68
 // (count +0x70) whose id (+0x10) is `*id`, or null; the same shape as fn_7100255368
-// (src/game/CActorDef/CActorDef_FindById.cpp). Names are placeholders.
+// (src/game/CActorDef/CActorDef_FindById.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPlaythroughEntry425 {

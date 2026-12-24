@@ -1,6 +1,6 @@
 // CEscapeSequenceExplosionComponent unit (tools/tu_map.py): after the base step, registers the component
-// with the game manager under the static id of its explosion kind (+0x40, 0 to 2). Names and layouts are
-// placeholders.
+// with the game manager under the static id of its explosion kind (+0x40, 0 to 2).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
 #include "game/CEscapeSequenceExplosionComponent.h"

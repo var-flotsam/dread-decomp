@@ -1,7 +1,7 @@
 // behaviortree::CTakumakuChaseAction's unit (tools/tu_map.py unit 1076): the start (fn_71006d1260): the
 // base start, the actor's Takumaku AI (+0x30) and its char class (+0x38), the actor's position (+0x40) and
-// the char class's direction (+0x4c), which sets or clears the AI's flag at +0x14758. Names and layouts
-// are placeholders.
+// the char class's direction (+0x4c), which sets or clears the AI's flag at +0x14758.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

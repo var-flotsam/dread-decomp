@@ -1,5 +1,6 @@
 // Unit 2666 (lua_bind): walks the actor definition factory's chained hash map from its iterator
-// position to the end; the logging the walk fed is compiled out. Names and layouts are placeholders.
+// position to the end; the logging the walk fed is compiled out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU344.h"
 #include "types.h"
 

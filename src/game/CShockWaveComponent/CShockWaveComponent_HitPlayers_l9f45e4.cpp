@@ -1,6 +1,6 @@
 // CShockWaveComponent's unit (1505): the wave reaches the actors of one kind. For each that it can hit, it drains
 // the special energy and the energy, sends a damage request unless the actor is speed-boosting or shinesparking,
-// and ends its optic camouflage. Names and layouts are placeholders.
+// and ends its optic camouflage. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"

@@ -1,7 +1,7 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py): unless the cutscene playing (g_unk_7101d47330's +0x58) is
 // "0003firstcomunicationfakeadam" or that manager's flag at +0xb14 is set, either marks the component
 // (+0x518) when the game manager's effect player (+0x1040) answers fn_7101053a0c, or runs fn_7101164cc0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"

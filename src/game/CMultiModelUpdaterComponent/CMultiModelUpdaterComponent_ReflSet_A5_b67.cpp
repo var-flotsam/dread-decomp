@@ -3,7 +3,8 @@
 // from the flag at +0x218, stores it and passes it to the bool setter of the object at +0x138 of the +0x50 object;
 // it returns the int 1. fn_7100939440 selects the model named by the string id argument: when it differs from the
 // current one (+0x210) and the model map (entries of 0x20 at +0x1e8, keys at +0x1f0, count at +0x1f8) has it, and
-// fn_7100938fcc accepts the entry, it takes the name; it returns whether it did. Names are placeholders.
+// fn_7100938fcc accepts the entry, it takes the name; it returns whether it did.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
 #include "base/UnkCloneCalls.h"

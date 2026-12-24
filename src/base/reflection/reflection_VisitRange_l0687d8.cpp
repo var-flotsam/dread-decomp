@@ -1,6 +1,6 @@
 // Unit 42: sends the walk's arguments to each object of a range that passes the walk's filter (with
 // `skipFlagged`, never to one of kind 1). Stops behind the object whose call changed the token and returns
-// true. Names and layouts are placeholders.
+// true. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkWalkVisit.h"
 
 bool fn_71000687d8(UnkWalk_ovb0274* self, UnkWalkObject_ovb0274** begin, UnkWalkObject_ovb0274** end,

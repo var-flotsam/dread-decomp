@@ -1,5 +1,6 @@
 // Unit 110 (2D geometry): an aligned box against a circle: every side of the box against it, and with `inside`
-// a single point when one of the two holds the other. Names and layouts are placeholders.
+// a single point when one of the two holds the other.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBox2D.h"

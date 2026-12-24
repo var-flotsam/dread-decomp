@@ -1,7 +1,7 @@
 // CPlayerInfo unit (tools/tu_map.py unit 2592): fn_7100f0cc48 picks the slot (0x38 bytes each) that the
 // Input tunable's word at +0x40 names, resetting that word to 0 when it is past the slot count at +0x10,
 // then returns the value paired with `key` in the slot's list (pointer at +0x24, count at +0x2c; 16-byte
-// entries, key at +0x8, value at +0xc), or 0. Names and layouts are placeholders.
+// entries, key at +0x8, value at +0xc), or 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 

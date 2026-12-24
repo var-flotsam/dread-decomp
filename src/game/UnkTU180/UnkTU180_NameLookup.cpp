@@ -8,7 +8,7 @@
 // same reason (its guard lies between fn_710015dc04's and the first string), although tu_map.py
 // draws the boundary to unit 181 before it.
 //
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU57.h"

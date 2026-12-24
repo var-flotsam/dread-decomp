@@ -1,6 +1,6 @@
 // Unit 2596: when neither effect state is busy, hides the end screen's display objects, stops its music and
 // shows the next of its named sprites (state 0x10 with a fade started), or goes on to state 0x40 when there is
-// none left. Names and layouts are placeholders.
+// none left. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"

@@ -1,5 +1,6 @@
 // CCharClassLiquidPoolComponent's unit: copies a 16-byte record into the entry keyed by `key` in the
-// flat map (values at +0, u64 keys at +8, count at +0x10), when the key is there. Names are placeholders.
+// flat map (values at +0, u64 keys at +8, count at +0x10), when the key is there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkLiquidPoolRecord_A5_b66 {

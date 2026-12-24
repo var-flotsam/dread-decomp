@@ -1,6 +1,6 @@
 // Unit 112 (the tunables' registry): tells a group's listeners, last to first, that a tunable changed,
 // detaching those that answer true, then applies the removals and additions made meanwhile.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU112.h"

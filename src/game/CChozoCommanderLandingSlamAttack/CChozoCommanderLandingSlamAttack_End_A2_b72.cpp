@@ -1,7 +1,7 @@
 // CChozoCommanderLandingSlamAttack's unit (tools/tu_map.py): after fn_7100437c44, hands the owner's (+0x8)
 // navigation object (+0x298) a parameter block of the vtable-0x7101a25b38 kind (fn_71006f4b0c) with the
 // optional at +0x10 set to 1.0 and the word at +0x34 to 1; the block's reflected value (+0x70) is
-// destroyed afterwards. Names and layouts are placeholders.
+// destroyed afterwards. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderLandingSlamAttack.h"
 #include "game_s2/UnkParams.h"

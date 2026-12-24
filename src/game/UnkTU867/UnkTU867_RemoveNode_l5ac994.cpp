@@ -1,5 +1,5 @@
 // UnkTU867: removes the first node holding `value` from a singly linked list and frees it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

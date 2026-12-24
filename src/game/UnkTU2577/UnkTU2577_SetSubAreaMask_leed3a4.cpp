@@ -1,5 +1,6 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100eed3a4 sets or clears the mask on the sub-area
-// found by its name's key while no change is running; clearing it reapplies the settings. Names are placeholders.
+// found by its name's key while no change is running; clearing it reapplies the settings.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

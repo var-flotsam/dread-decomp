@@ -1,7 +1,7 @@
 // GUI::CPowerDescriptionButton's unit (tools/tu_map.py unit 1710, named by reflection): the
 // constructor, on GUI::CButton's (fn_71011bf0ec): the vtable, two empty strings (+0x2a8, +0x2d8; the
-// string's default constructor fn_710007e6c4), two empty string ids and three cleared words. Names and
-// layouts are placeholders.
+// string's default constructor fn_710007e6c4), two empty string ids and three cleared words.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CButton.h"
 #include "game/GUI/CPowerDescriptionButton.h"

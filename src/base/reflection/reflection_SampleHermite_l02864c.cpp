@@ -1,6 +1,6 @@
 // Unit 34 of tools/tu_map.py (keyed float curves): samples a curve of f32 times and keys with an
 // incoming and an outgoing tangent as a cubic Hermite spline; before the first and after the last
-// time the end value holds. Names and layouts are placeholders.
+// time the end value holds. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHermiteKey {

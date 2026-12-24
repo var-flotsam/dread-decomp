@@ -1,8 +1,8 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_7101119b7c stores the group's flag (+0x138)
 // in the given blackboard, in the section of the current scenario, under its property (the name looked up
 // in the key list at +0x3f8, count +0x400, values at +0x3f0), unless the blackboard is locked. The shape of
-// CLogicActionTriggerComponent_b48.cpp's fn_710090f894; the setter as in CDoorLifeComponent.cpp. Names and
-// layouts are placeholders.
+// CLogicActionTriggerComponent_b48.cpp's fn_710090f894; the setter as in CDoorLifeComponent.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

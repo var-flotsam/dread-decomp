@@ -1,6 +1,7 @@
 // CAccessPointComponent unit (tools/tu_map.py, unit 1581): the access point's destructor body. It releases
 // its members in reverse: the name, the registry map, the arrays, the listener, the registration, the four
-// states, the state machine, the chained map, three string ids and the callback set. Names and layouts are placeholders.
+// states, the state machine, the chained map, three string ids and the callback set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkChainedMap.h"
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"

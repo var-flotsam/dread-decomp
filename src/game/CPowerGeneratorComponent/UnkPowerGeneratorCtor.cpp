@@ -3,8 +3,8 @@
 // the member at +0x80 (fn_7100a7f434), two containers at +0xb8 and +0xf8 (base vtable, empty array
 // with step 10 and flags 0xf, allocator, final vtable), a listener at +0x140, then the
 // post-construction virtual call (slot 3). The containers' fields are written out flat (as
-// sub-objects, Clang addresses a byte store from the container's base). Names and layouts are
-// placeholders.
+// sub-objects, Clang addresses a byte store from the container's base).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"

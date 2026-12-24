@@ -1,5 +1,6 @@
 // Unit 98: (re)starts the sound controller on a sound: stops what was playing, hands the sound to both
-// players, zeroes their positions and resets the controller's state. Names and layouts are placeholders.
+// players, zeroes their positions and resets the controller's state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSimd.h"
 #include "game/UnkTU2771.h"
 #include "game/UnkTU2772.h"

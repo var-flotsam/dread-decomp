@@ -1,6 +1,7 @@
 // UnkTU2689 (CPlayerMovement's unit): fn_71010db138 applies the game manager's active pull (a centre at +0x144
 // and a direction at +0x160) to a movement step: it damps the movement's speeds, pushes the step's velocities
-// along the pull, probes the way ahead and bounces or slows the velocities. Names and layouts are placeholders.
+// along the pull, probes the way ahead and bounces or slows the velocities.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

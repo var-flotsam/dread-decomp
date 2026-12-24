@@ -1,6 +1,6 @@
 // CAutsharpAIComponent unit (572): whether the Autsharp has come to a gap it can drop through: no floor under it
 // or a step ahead, but walls ahead of and behind the point below it, 100 or 200 units apart. Keeps the gap's width
-// and where to go. Names and layouts are placeholders.
+// and where to go. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

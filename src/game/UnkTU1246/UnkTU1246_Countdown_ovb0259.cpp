@@ -1,7 +1,7 @@
 // Unit 1246's functions (tools/tu_map.py hint "CEvacuationCountDown"): the countdown's staged
 // timeline keys, each played once when the elapsed share of the total passes its threshold, and the
-// remaining-time label ("mm:ss") with the events at the three remaining-time marks. Names and
-// layouts are placeholders.
+// remaining-time label ("mm:ss") with the events at the three remaining-time marks.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkLeftoverReg.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CFilePathStrId.h"

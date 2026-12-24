@@ -1,5 +1,6 @@
 // CEnemyLifeComponent unit (2714): fn_710115d410 plays an enemy's death effects (a model effect turned along the
-// hit, an effect on the owner's FX component, then the death timeline ids). Names and layouts are placeholders.
+// hit, an effect on the owner's FX component, then the death timeline ids).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,5 @@
 // CDemolitionBlockSonarTargetComponent's unit: whether a point is within `tolerance` of the nearer side of the
-// block's bounds on both axes. Names and layouts are placeholders.
+// block's bounds on both axes. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CActorComponent.h"

@@ -1,7 +1,7 @@
 // CSamusAnalogAimMovementState unit (tools/tu_map.py): after the base state's step (fn_71009b0ce4),
 // when the movement's (+0x38) shape (fn_7100976588) is of the type in g_unk_717273b390 and
-// fn_71009e84e4 fails, feeds the movement's virtual at +0x2a8 into its +0x2b0. Names and layouts are
-// placeholders.
+// fn_71009e84e4 fails, feeds the movement's virtual at +0x2a8 into its +0x2b0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkTU1501.h"

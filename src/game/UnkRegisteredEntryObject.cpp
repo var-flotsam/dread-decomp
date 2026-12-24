@@ -1,7 +1,7 @@
 // An unidentified polymorphic object (vtable unk_7101a1d2c0, destroyed by fn_710014c790) that
 // is registered under a string id and holds two inline fixed-capacity arrays of records:
 // its constructor, and the resize of the first array (16 records of 0x58 bytes, each starting
-// with a string id).
+// with a string id). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

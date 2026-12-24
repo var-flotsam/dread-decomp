@@ -1,4 +1,4 @@
-// The CPoisonFlyDiveAttack unit (tools/tu_map.py). Names and layouts are placeholders.
+// The CPoisonFlyDiveAttack unit (tools/tu_map.py). Inferred names, layouts and comments are unchecked unless marked.
 // fn_710063208c, the attack's start: after the base (fn_71003608ac) the direction (+0x48) is cleared,
 //   state 1 (+0x54) set with the flag at +0x58, the word at +0x5c cleared and the owner's (+0x8) AI
 //   (+0x240, as a CPoisonFlyAIComponent) given value 1 (fn_710111094c); then the side (+0x60) and the

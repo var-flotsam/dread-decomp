@@ -1,5 +1,5 @@
 // The CBreakableTileGroup unit (see CBreakableTileGroup.cpp): a group of 0xa8-byte tiles in an
-// array at +0x48, counted at +0x40. Names and layouts are placeholders.
+// array at +0x48, counted at +0x40. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTileGroupTile {

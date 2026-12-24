@@ -5,8 +5,8 @@
 // node pool; fn_7100ec3068 grows the registry's parallel arrays (16-byte values, name ids) to a
 // capacity; fn_7100ec1644 and fn_7100ec154c ask whether two cells (given as ids or as points)
 // can reach each other; fn_7100ec1710 finds which of a list of candidate points is nearest to a goal
-// by running a navigation query from each (creating the manager on first use). Names and layouts
-// are placeholders.
+// by running a navigation query from each (creating the manager on first use).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"

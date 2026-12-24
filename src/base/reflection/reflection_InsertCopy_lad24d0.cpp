@@ -1,5 +1,5 @@
 // Unit 1629 (hint base::reflection): puts a copy of a 0x80-byte object into an array of them at an index, moving
-// the later ones up one place. Names and layouts are placeholders.
+// the later ones up one place. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorInsertElement.h"
 #include "game/UnkTU1629.h"

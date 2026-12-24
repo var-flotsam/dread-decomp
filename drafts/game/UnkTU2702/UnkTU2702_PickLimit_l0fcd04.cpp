@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): picks where an AI component heads: one of the two limits of its path (widened by the
 // owner's height and `margin`), by the way `mode` asks for, or an end of the route it is linked to. Returns false
-// when no point fits. Names and layouts are placeholders.
+// when no point fits. Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

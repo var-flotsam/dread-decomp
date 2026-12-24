@@ -1,5 +1,5 @@
 // Unit 243: an object with per-slot owned buffers and a counted resource that selects the loaded
-// decal. Names and layouts are placeholders.
+// decal. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

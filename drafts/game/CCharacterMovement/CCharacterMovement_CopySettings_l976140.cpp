@@ -1,6 +1,6 @@
 // CCharacterMovement's unit (tools/tu_map.py, unit 1445): copies the settings of another entity's movement (two
-// assigned slots, thirteen words) and the object it refers to, when that movement is a CCharacterMovement too. Names and
-// layouts are placeholders.
+// assigned slots, thirteen words) and the object it refers to, when that movement is a CCharacterMovement too.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

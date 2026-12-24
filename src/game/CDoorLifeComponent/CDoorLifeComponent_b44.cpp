@@ -1,7 +1,7 @@
 // CDoorLifeComponent (tools/tu_map.py; the name from reflection): adds a key to the key list at
 // +0xaf8 (fn_710002fd10) or removes it (fn_710002ffb4); when the list's state (fn_710002fb70)
 // changed, the door opens (fn_71008d0ef4) or closes (fn_71008d498c), as CMagnetSlidingBlockComponent
-// does with its list. Names and layout are placeholders.
+// does with its list. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU39.h"

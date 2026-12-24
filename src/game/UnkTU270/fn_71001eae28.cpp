@@ -1,5 +1,6 @@
 // Unit 270: puts a pool entry into (or takes it out of) the table of its kind and records its index there.
-// Returns false for a null entry or one that is not from the pool's own array. Names and layouts are placeholders.
+// Returns false for a null entry or one that is not from the pool's own array.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 constexpr u32 kPoolSize_l1eae28 = 25000;

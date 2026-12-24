@@ -1,7 +1,7 @@
 // CCharClassSetMaterialPropertyBonePositionEvent's unit (tools/tu_map.py unit 1854): finds the target actor
 // (the event's own when it names none), reads the named bone's position and writes it, with two weights, into
-// the target's material table: the entry of the one named material, or of every material of the part. Names
-// and layouts are placeholders.
+// the target's material table: the entry of the one named material, or of every material of the part.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

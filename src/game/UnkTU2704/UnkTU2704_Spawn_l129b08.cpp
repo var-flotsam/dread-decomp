@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit (tools/tu_map.py unit 2704): spawns the point's actor, tells the group and the
 // actor's parts of it, and sometimes makes it come from an X cell (an X parasite that turns into it). Returns
-// the actor, or null. Names and layouts are placeholders.
+// the actor, or null. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The request CBigkranXSpitAttack's functions send to the sub-object at +0x220 of their owner

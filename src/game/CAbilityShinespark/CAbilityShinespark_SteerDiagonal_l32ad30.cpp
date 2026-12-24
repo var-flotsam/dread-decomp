@@ -1,6 +1,7 @@
 // CAbilityShinespark unit: steers a diagonal spark that touched something. A slope is followed through the shared
 // steering helper; against a wall or a floor, segments from the body's centre and its two edges are cast towards
-// the surface, and the spark stops when one of them hits something solid. Names and layouts are placeholders.
+// the surface, and the spark stops when one of them hits something solid.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

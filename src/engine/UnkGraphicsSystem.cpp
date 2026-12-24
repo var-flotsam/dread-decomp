@@ -3,7 +3,7 @@
 // one-line wrappers at 0x7100150bxx-0x7100150fxx. It wraps the device layer (fn_7100159xxx-fn_7100160xxx):
 // render states, the viewport, the display modes the device offers, a table of named vectors and
 // per-frame state. tools/tu_map.py: unit 259 (0x71001c6960-0x71001d948c, initialiser fn_71001d9350).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/core/CAsset.h"

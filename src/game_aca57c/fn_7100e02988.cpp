@@ -1,6 +1,6 @@
 // Eight setters of an object's weak-handle slots (0x2240 to 0x2278): each stores the weak
 // handle of the given target (created on first use; none for a null target) and releases the
-// handle it replaces.
+// handle it replaces. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

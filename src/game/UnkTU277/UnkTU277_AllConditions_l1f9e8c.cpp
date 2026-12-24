@@ -1,4 +1,5 @@
-// UnkTU277: true when every condition of a list holds for the owner. Names and layouts are placeholders.
+// UnkTU277: true when every condition of a list holds for the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMapOwnerA_A1b71;

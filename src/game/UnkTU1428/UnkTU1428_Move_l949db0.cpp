@@ -2,7 +2,7 @@
 // (the shape, the layers, the three callbacks and the up direction for the current mode, negated),
 // the probe (time step, start, angles and the ball's vectors) and runs it; the out transform takes
 // the position the probe ends at and the ball its new vectors, then the hits are handed on.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"

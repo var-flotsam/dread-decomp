@@ -1,6 +1,6 @@
 // behaviortree::CShelmitIsShelteredCondition (tools/tu_map.py unit 1052, the name from reflection): true
 // when the owner's (+0x18) component at +0x240 is a CShelmitAIComponent and fn_71006bc178 says no for it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CShelmitAIComponent.h"

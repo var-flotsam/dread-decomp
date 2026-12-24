@@ -1,6 +1,6 @@
 // Unit 46 of tools/tu_map.py: the deleting destructor of the object holding the flat map of
 // src/base/input/UnkInputMap_Dtor_A1_b76.cpp (vtable unk_7101a1a2b0): frees every value, the two arrays, then itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU46.h"
 #include "types.h"

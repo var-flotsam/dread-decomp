@@ -1,6 +1,6 @@
 // Unit 1036: where a Scourge attacks from. The two half circles around its target are followed for the point its
 // own path meets closest to the target; the nearer of the two is taken. Without one the place is the actor's own
-// (or its movement's), and the result is false. Names and layouts are placeholders.
+// (or its movement's), and the result is false. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

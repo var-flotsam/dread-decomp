@@ -1,6 +1,7 @@
 // Two identical constructors in the CAutsniperShootAttack unit (fn_71003d377c, fn_71003d84a8): the
 // base constructor fn_710036069c, the vtable, cleared words, a member at +0x28 whose vtable is set
-// at +0x30, and the sub-object at +0xd0 (fn_71002acfe4). Names and layouts are placeholders.
+// at +0x30, and the sub-object at +0xd0 (fn_71002acfe4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CAutsniperShootAttack.h"

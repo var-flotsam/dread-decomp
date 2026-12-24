@@ -1,5 +1,5 @@
 // Unit 2553 (CGameManager): ducks the music, a sound channel and the rumble while a mode is on, and
-// restores them when it goes off. Names and layouts are placeholders.
+// restores them when it goes off. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"

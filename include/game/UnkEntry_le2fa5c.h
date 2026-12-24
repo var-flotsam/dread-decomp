@@ -1,7 +1,7 @@
 #pragma once
 
 // The dropped-item manager's paired array: 0x78-byte entries (three id pairs at +0x30) and their 8-byte keys.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "game/UnkTU32.h"
 #include "types.h"

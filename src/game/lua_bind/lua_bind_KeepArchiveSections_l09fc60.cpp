@@ -1,6 +1,6 @@
 // lua_bind's unit: a script binding that turns its list of names into string ids and removes every
 // section of the game manager's second blackboard (the archive flags) not named there.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"

@@ -1,7 +1,7 @@
 // A function in the CCharClassStartCentralUnitProtoEvent unit: fn_7100be1e0c, given a context that holds an
 // object, starts (fn_710077561c) every central unit (the list fn_7100772c98 returns, each entry's object at
-// +0x10) whose definition (+0x18) is named "PRP_CV_CentralUnitProto" (its id at +0x30). Names and layouts are
-// placeholders.
+// +0x10) whose definition (+0x18) is named "PRP_CV_CentralUnitProto" (its id at +0x30).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1176.h"
 #include "types.h"

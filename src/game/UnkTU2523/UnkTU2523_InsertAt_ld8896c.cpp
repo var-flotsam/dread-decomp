@@ -1,6 +1,7 @@
 // UnkTU2523 (tools/tu_map.py unit 2523): inserts a copy of a callback set at an index of a
 // base::global::CRntVector of them, moving the later entries up one place (growing the array first when it
-// is full); inserting at the end appends through fn_7100d8865c. Names and layouts are placeholders.
+// is full); inserting at the end appends through fn_7100d8865c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

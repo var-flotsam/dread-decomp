@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py unit 1047): picks the animation to play next. While the
 // owner's attack (+0x278) is active, sets the two flags at 0x1488c from the AI component's facing and the
-// current animation (kind 0xf4061ff25a2163d6), and returns one of four ids. Names and layouts are placeholders.
+// current animation (kind 0xf4061ff25a2163d6), and returns one of four ids.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

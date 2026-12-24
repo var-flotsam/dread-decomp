@@ -1,5 +1,5 @@
 // CBombMovement's unit (tools/tu_map.py): the bomb's position, hit handling and explosion requests.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

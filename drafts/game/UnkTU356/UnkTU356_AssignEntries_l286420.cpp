@@ -1,4 +1,5 @@
-// Unit 356: assignment of an in-place counted array of 12-byte entries. Names and layouts are placeholders.
+// Unit 356: assignment of an in-place counted array of 12-byte entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"

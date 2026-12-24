@@ -2,7 +2,7 @@
 
 // CDialogComposition: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1665,
 // 0x7100b0115c-0x7100b02b4c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkDlgId_ovb0069.h"
 #include "types.h"

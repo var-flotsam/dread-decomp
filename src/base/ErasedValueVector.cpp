@@ -1,5 +1,6 @@
 // The type-erased array's clear (base/ErasedValueVector.h), in unit 1632 of tools/tu_map.py: destroys
 // each value that holds one and empties the array, keeping its buffer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 
 void fn_7100ad3588(ErasedValueVector* self) {

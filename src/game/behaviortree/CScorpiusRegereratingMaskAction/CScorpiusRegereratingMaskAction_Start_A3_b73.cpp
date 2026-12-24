@@ -3,7 +3,7 @@
 // character class (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp; sets +0x2c
 // to whether the class's track 0xf4061ff25a2163d6 (fn_7101177d2c) has the kind 0x9f3eb4d219b29df9, clears +0x30,
 // puts 1.0 into the class's bag (+0x80) under the key g_unk_7172703bd8 and sets +0xac of the tunable
-// g_tunable_char_class_tweak_play_rate_track to 1. Names and layouts are placeholders.
+// g_tunable_char_class_tweak_play_rate_track to 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

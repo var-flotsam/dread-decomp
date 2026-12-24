@@ -1,8 +1,8 @@
 // CMorphBallMovement's unit: the ball's movement step. Runs the base motion and the step functions
 // on the step state at +0x280, resets the link at +0x24d0 unless vf_0x178 holds, lets vf_0x190
 // adjust the end position, then turns the ball's bone control to the angles of its transform,
-// steering towards the target at +0x84 (halfway past it while fn_710033e288 holds). Names and
-// layouts are placeholders.
+// steering towards the target at +0x84 (halfway past it while fn_710033e288 holds).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

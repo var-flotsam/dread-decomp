@@ -1,5 +1,6 @@
 // SLogicPathNode unit (2657): the nearest point to p on one point list: the segment it lies on, the
-// parameter along that segment and (optionally) the distance. Names and layouts are placeholders.
+// parameter along that segment and (optionally) the distance.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

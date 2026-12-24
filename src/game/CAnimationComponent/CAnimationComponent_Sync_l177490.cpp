@@ -1,5 +1,6 @@
 // CAnimationComponent's unit: gives another track's blend skeleton transformer the animation (or blend
-// space) an action plays and moves it to the given time. Names and layouts are placeholders.
+// space) an action plays and moves it to the given time.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // This unit calls its own copy of libc++'s std::__throw_bad_function_call, at 0x710117c420, so it is
 // declared under that address before <functional> defines it.

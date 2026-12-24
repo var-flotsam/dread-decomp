@@ -2,6 +2,7 @@
 // u32 at +0x60 in descending order. The comparator takes its arguments by value, so every
 // comparison copies (and releases) both references. std::__sort itself (fn_710117c430) differs from
 // libc++ 9.0.1, so its body is the adapted copy in lib/libcxx/sort.h.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "../../../lib/libcxx/sort.h"
 #include "game/UnkAssetRef_117d4d0.h"

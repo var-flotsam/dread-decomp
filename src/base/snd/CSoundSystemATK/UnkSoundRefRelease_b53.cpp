@@ -1,6 +1,6 @@
 // base::snd::CSoundSystemATK (unit 99): releases one reference on a sound entry; when the last
 // reference goes (or when forced), the entry's resource loses a reference too and the entry leaves
-// the active list (swap with the last). Names and offsets are placeholders.
+// the active list (swap with the last). Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "types.h"

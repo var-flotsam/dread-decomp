@@ -1,6 +1,7 @@
 // The CEmmyAIComponent unit: fn_710055b61c. For an event whose two indices (+0x2, +0x1e) are set
 // and whose id (+0x38) is empty, it follows the event's +0xf8 object to a door lock (fn_71002af860)
-// and hands that to the object at +0x2a268 (fn_7100705bfc). Names and layouts are placeholders.
+// and hands that to the object at +0x2a268 (fn_7100705bfc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU367.h"
 #include "types.h"

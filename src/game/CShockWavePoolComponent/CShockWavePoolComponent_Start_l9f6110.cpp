@@ -1,7 +1,8 @@
 // CShockWavePoolComponent unit. fn_71009f6110: starts the pool from its parameters: drops the start
 // point onto the floor below, offsets it along the segment's normal, places the owner there, and loads
 // the pool's model turned to the floor's slope with its two extents set as shader parameters; on a
-// floor too steep (or a refused start) it hides the model instead. Names and layouts are placeholders.
+// floor too steep (or a refused start) it hides the model instead.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

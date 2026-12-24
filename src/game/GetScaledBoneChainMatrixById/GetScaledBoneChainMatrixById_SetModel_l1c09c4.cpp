@@ -1,7 +1,7 @@
 // Unit 253: gives a model owner another model, or none. The old model and its transformer go; the new one is
 // made for `model`, the owner's sphere is set around its nodes, the bones start from the model's own matrices
-// or from its animation, and each part is shown as the scene's settings say. Names and layouts are
-// placeholders.
+// or from its animation, and each part is shown as the scene's settings say.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x71001c3330, so it is declared under that address before <functional> defines it.

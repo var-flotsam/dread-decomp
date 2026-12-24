@@ -1,7 +1,6 @@
 // Unit 1277 (0x7100816e70-0x7100821f40), whose reflected class is CGrappleBeamComponent. Holds
 // fn_710081b434, a test the grapple code makes before it goes on (the Flash Shift ability's unit
-// calls it on the grapple beam gun's component). Names and layouts are placeholders inferred from
-// the code.
+// calls it on the grapple beam gun's component). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"

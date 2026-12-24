@@ -1,5 +1,6 @@
 // Unit 2612 of tools/tu_map.py: the constructor of a block of nine string ids from a list of ids: every id
-// starts empty, then, when the list fits, each of its ids is copied in order. Names and layouts are placeholders.
+// starts empty, then, when the list fits, each of its ids is copied in order.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <initializer_list>
 
 #include "base/global/CStrId.h"

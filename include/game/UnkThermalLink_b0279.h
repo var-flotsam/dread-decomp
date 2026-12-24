@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkThermalLink_b0279: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkThermalLink_b0279: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

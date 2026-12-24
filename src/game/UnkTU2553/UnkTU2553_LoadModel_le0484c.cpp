@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): makes sure a model is loaded for a file
 // path: when the map at +0x29c8 has none and the registry knows the file, creates the model, puts it on layer 0
-// and keeps it under the path. False when the file is unknown. Names and layouts are placeholders.
+// and keeps it under the path. False when the file is unknown.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkRegistry.h"

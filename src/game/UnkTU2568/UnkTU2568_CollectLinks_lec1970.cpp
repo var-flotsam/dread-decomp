@@ -1,5 +1,6 @@
 // Unit 2568: walks the links of a navigation cell, recursively, noting the cells already visited, and
-// collects a candidate from each link whose cell is not walked through. Names and layouts are placeholders.
+// collects a candidate from each link whose cell is not walked through.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2568.h"

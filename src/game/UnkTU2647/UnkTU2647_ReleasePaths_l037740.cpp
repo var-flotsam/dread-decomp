@@ -1,6 +1,6 @@
 // Unit 2647 (sound::CAudioPreset): unless the preset's field 0x54 is set, hands every file-path id of
-// the first list of each of its sixteen list pairs back to the sound system. Names and layouts are
-// placeholders.
+// the first list of each of its sixteen list pairs back to the sound system.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"

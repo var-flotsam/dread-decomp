@@ -1,5 +1,5 @@
 // Unit 259 (the graphics system): the graphics system's destructor body, its members destroyed
-// last to first. Names and layouts are placeholders.
+// last to first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

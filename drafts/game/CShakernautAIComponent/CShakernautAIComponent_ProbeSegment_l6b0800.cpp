@@ -1,5 +1,6 @@
 // CShakernautAIComponent: tests a segment from a point's plane projection along a stored 2D direction,
-// 4000 units long, against the collision tree with mask 0x20. Names and layouts are placeholders.
+// 4000 units long, against the collision tree with mask 0x20.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

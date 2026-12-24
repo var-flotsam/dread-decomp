@@ -1,6 +1,6 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): whether the spawn group's collider touches the
-// player's. Without a collider of its own, true unless the game manager's check holds. Names and layouts are
-// placeholders.
+// player's. Without a collider of its own, true unless the game manager's check holds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharacterMovement.h"

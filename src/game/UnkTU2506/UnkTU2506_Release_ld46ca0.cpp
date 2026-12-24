@@ -1,6 +1,6 @@
 // Unit 2506: releases an entry of the owner's object list: queued while the owner is busy, otherwise
 // a collider is handed back to its owner, the object deleted and its node unlinked and freed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

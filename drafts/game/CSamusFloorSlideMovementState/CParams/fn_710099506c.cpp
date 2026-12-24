@@ -1,6 +1,7 @@
 // CSamusFloorSlideMovementState::CParams unit (unit 1459): on an event of kind 1 the floor slide state reacts
 // to the owner's animation tracks: starts the slide's 45/26/flat animation, hands the slide end's movement
-// transition on, falls on a fall-init track or checks the slide track. Names and layouts are placeholders.
+// transition on, falls on a fall-init track or checks the slide track.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

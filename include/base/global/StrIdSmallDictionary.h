@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells the reflected small dictionaries whose keys and values are string ids or file paths as members

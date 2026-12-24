@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): runs every attack check of the AI's list on a query built from the
-// AI's attack parameters and reports whether any of them held. Names and layouts are placeholders.
+// AI's attack parameters and reports whether any of them held.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"

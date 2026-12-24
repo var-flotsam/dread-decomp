@@ -1,7 +1,8 @@
 // CDoorShieldLifeComponent unit (tools/tu_map.py, the name from reflection): runs the base step
 // (fn_710115fe1c), passes the game manager's blackboard (+0x968) to virtual slot 0x140, then, when the
 // actor at +0x30 has its flag at +0x1b5 set, sends message 0xa6a4b8f65b760be7 to what it resolves to
-// (fn_71002b3b84, fn_71009c0f1c); otherwise it runs fn_71008de628. Names are placeholders.
+// (fn_71002b3b84, fn_71009c0f1c); otherwise it runs fn_71008de628.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLifeComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkGameManager.h"

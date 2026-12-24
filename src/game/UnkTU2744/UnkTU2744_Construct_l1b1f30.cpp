@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root's constructor (its destructor is fn_71011b2638): its name
 // list, layer dictionary, object arrays, two maps, focus links, strings, profile and message lists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/BlockPool.h"

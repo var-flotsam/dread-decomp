@@ -1,6 +1,7 @@
 // Dispatches on two checks of the same pair of objects, then always follows up with
 // fn_7100310164 (distance 800) and fn_71003104e8 (given a zeroed out value). The dispatch picks
 // fn_710030dff4 when the first check passes and the second fails, fn_710030ed9c otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

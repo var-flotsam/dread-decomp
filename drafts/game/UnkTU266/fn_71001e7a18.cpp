@@ -1,6 +1,6 @@
 // Unit 266: rebuilds a camera's view and projection from its parameter block, then pushes them to its
 // render target (or, when the target is not driven directly, through the target's setters).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU244.h"

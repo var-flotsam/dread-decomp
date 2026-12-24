@@ -1,5 +1,6 @@
 // The string pool's buffer compared with a C string: true when they differ. The buffer is
 // a pointer and a 32-bit length; a null or empty string equals any other null or empty one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/StringPoolInternals.h"

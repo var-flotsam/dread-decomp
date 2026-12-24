@@ -1,6 +1,7 @@
 // behaviortree::CAutoolGoToRepairPointAction's unit (tools/tu_map.py): the action's constructor. After the
 // action base constructor it builds six numbered value holders, the cleared object at +0x2d0 and the
-// listener at +0x380, then calls the node's slot 0x18. Names and layouts are placeholders.
+// listener at +0x380, then calls the node's slot 0x18.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/behaviortree/CAutoolGoToRepairPointAction.h"

@@ -2,7 +2,7 @@
 
 // CPhotoModeCameraCtrl: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1490,
 // 0x71009ca6f0-0x71009cbfb8). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

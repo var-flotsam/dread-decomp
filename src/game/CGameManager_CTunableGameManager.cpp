@@ -1,5 +1,5 @@
 // Unit 2553 (CGameManager::CTunableGameManager by reflection hint): an object holding a list of
-// strings behind a mutex. Names and layouts are placeholders inferred from the code.
+// strings behind a mutex. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

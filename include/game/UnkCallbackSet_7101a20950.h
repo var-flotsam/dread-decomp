@@ -3,7 +3,8 @@
 // The callback set of vtable 0x7101a20950 and move constructor fn_71002458a4 (0x40 bytes): the
 // shared base and the refcounted owner. The address is in the name because other set classes share
 // the layout under other vtables (game/UnkCallbackBase.h); one placeholder name for both would give
-// their constructors and vtables two addresses (tools/port_addresses.py). Names are placeholders.
+// their constructors and vtables two addresses (tools/port_addresses.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/ErasedValueVector.h"
 #include "game/UnkCallbackBase.h"

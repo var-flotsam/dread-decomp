@@ -1,6 +1,7 @@
 // Unit 2726 (the in-game menu's): makes sure the compositions the game manager refers to exist (the pop-up, the
 // transport prompt, the dialog, the tutorial and the subtitles). A missing one is loaded by name, hidden, put at
-// the back of the GUI root's menu and handed to the manager. Names and layouts are placeholders.
+// the back of the GUI root's menu and handed to the manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

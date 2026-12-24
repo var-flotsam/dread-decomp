@@ -2,7 +2,8 @@
 // sub-object at +0x220 and fn_710117ae38 says no for a fixed hash, sends it that hash with mode 0
 // (as UnkSpitSend, src/game_s2/UnkSpitSend.h). fn_710088bbbc (same unit) does the same with
 // another hash, then gives the owner's weak target (fn_71002b3b84) the id 0xa2f2cc13b58b67b4
-// (fn_71009c0f1c) and copies the word at +0x46c to +0x468. Names are placeholders.
+// (fn_71009c0f1c) and copies the word at +0x46c to +0x468.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: counts down the timer of every active member of one swarm group by `dt`,
-// and hands each member whose timer runs out to fn_710074b680. Names and layouts are placeholders.
+// and hands each member whose timer runs out to fn_710074b680.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkTU1159.h"
 #include "types.h"

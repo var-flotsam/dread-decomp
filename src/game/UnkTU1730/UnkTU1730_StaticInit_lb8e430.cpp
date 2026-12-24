@@ -1,7 +1,7 @@
 // Static initialiser of unit 1730 (tools/tu_map.py): the header statics, the reflected action enums
 // (EActionProps, EActionPlayMode, EOnActionEnd, EActionSegmentType, EActionInsertFlags) and the
 // TActionInsertFlagset flag set with their conversions, then the unit's transition blend settings.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/ActionInsertRequest.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // ActionInsertRequest (inferred name; no reflection type, RTTI or string names it): the 0x30-byte request to

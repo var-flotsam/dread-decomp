@@ -1,7 +1,8 @@
 // The CRodotukSuckAttack unit's update: after the base update, in state 1 (+0x60): when the owner's (+0x8)
 // AI component (+0x240) has its flag at +0x121e set, the attack's slot 0xe8 runs with dt; otherwise the
 // owner's sub-object at +0x220 is sent 0x4f36c2305fee37d4 under the usual track kind with mode 0
-// (UnkSpitSend, src/game_s2/UnkSpitSend.h) and slot 0xf0 runs with 3. Names are placeholders.
+// (UnkSpitSend, src/game_s2/UnkSpitSend.h) and slot 0xf0 runs with 3.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"

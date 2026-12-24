@@ -8,6 +8,7 @@
 // fn_71000da2e8, fn_71000da974), or holding both, after 16 plain bytes or not (fn_710001c1f4,
 // fn_710001c720; fn_710001d3cc, fn_710001da74). Move-assignments of the latter (fn_710001d658)
 // and of values holding a word, a file path id and a counted resource (fn_710000da34).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/core/CAsset.h"
 #include "base/UnkFreedVectorPair.h"

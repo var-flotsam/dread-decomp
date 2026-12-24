@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/UnkTU218.h"
 // ---- 7100540290

@@ -1,5 +1,5 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): sets the nine sub-area group prefixes and builds each
-// group's name from its prefix and "_". Names and layouts are placeholders.
+// group's name from its prefix and "_". Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2577.h"

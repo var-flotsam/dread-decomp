@@ -2,8 +2,8 @@
 // object at 8. One sets the file-path id at +0x198 (a counted copy); when it changes and the flag at
 // +0x184 is clear, it sets the flag and runs the virtual at 0xa0. The other resolves a frame from the
 // argument (fn_71011f8750; null when it has no type, INT_MAX for none), stores it at +0x1dc and
-// passes it to fn_71001c39c8 on the model at +0x190. Both return the empty value. Names are
-// placeholders.
+// passes it to fn_71001c39c8 on the model at +0x190. Both return the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

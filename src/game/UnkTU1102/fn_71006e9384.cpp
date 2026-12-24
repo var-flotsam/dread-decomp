@@ -1,7 +1,7 @@
 // Unit 1102 (CXParasiteAIComponent): enters the state `mode` asks for. Leaving for 2 lets go of the grabbed
 // object; 3 notes the owner's position in the blackboard, 4 takes a target and locks on to the grabbed
-// object's partner, 5 locks on to the partner of the object at +0x147a0, 7 drops the lock. Names and
-// layouts are placeholders.
+// object's partner, 5 locks on to the partner of the object at +0x147a0, 7 drops the lock.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

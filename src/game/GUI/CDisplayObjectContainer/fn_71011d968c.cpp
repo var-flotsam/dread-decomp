@@ -1,6 +1,6 @@
 // GUI::CDisplayObjectContainer: adds a child at the back of the container's list unless a child with its id is
 // listed already, then hands it to the GUI root (fn_71011d93e4 is the same at the front).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkSList.h"
 #include "game/UnkGuiDisplayObject.h"

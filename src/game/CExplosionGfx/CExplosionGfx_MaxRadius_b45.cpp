@@ -1,5 +1,5 @@
 // CExplosionGfx's unit (tools/tu_map.py): the largest of fLength and the two vRandomDelay bounds, never below
-// zero.
+// zero. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CExplosionGfx.h"
 #include "game/CExplosionGfxLayout.h"
 #include "types.h"

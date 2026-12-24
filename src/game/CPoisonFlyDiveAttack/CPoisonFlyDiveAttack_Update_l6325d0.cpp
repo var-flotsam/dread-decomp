@@ -1,6 +1,7 @@
 // CPoisonFlyDiveAttack's unit (tools/tu_map.py unit 950): the attack's update. By its state it turns the fly toward
 // the target, steers the dive, ends the dive once the fly is close to where it dives to or may stop, looks for a hit
-// until then, and turns the fly the way its body points at the end. Names and layouts are placeholders.
+// until then, and turns the fly the way its body points at the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

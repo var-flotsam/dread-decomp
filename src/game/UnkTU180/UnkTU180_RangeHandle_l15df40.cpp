@@ -1,6 +1,6 @@
 // UnkTU180: looks up the uniform range a key object names in one of three tables and writes its
-// handle (an index plus 15) to `out`; false when absent or its block is empty. Names and layouts
-// are placeholders.
+// handle (an index plus 15) to `out`; false when absent or its block is empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "game/UnkUniformTables.h"
 #include "types.h"

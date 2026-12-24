@@ -1,6 +1,6 @@
 // CCharClassAIComponent unit (tools/tu_map.py, the name from reflection): true when the flag at +0x3b0 is
 // set, or the first id is in the list at +0x3b8 (count +0x3c0), or the second in the list at +0x3e0
-// (count +0x3e8). Names and layouts are placeholders.
+// (count +0x3e8). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkIdList_b66a2 {

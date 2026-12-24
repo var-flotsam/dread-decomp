@@ -2,7 +2,8 @@
 
 // The 0x70-byte registry that the GUI script loader (src/game_hi/fn_71011b69d8.cpp) creates on
 // first use. Its vtable is at GOT 0x7101cbc3d8; the layout is inferred from the constructor
-// fn_7100087388 and the names are placeholders: an allocator and flags word (0xe), a pointer
+// fn_7100087388 and inferred names, layouts and comments are unchecked unless marked:
+// an allocator and flags word (0xe), a pointer
 // vector (base/global/CRntVector.h, flags 0xe, reserved to 11 entries through its own allocator) and six
 // zeroed words.
 

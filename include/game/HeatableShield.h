@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // HeatableShield (inferred name; the script functions "CreateShield", "AddShieldCollider" and "SetTimeToStartHeatRecover"

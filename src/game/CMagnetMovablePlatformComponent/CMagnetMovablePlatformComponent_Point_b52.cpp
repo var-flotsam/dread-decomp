@@ -2,7 +2,7 @@
 // platform's path, fn_710091ad8c. The path (+0x40 of what fn_7100382150 finds for the actor at
 // +0x30) is walked to the eased time's share of its length (fn_7100076850, fn_7101059514,
 // fn_7101059794), the point of that segment taken (fn_71010596ac) and, when fn_7100deabe4 says so,
-// moved by the actor's position. Names and layouts are placeholders.
+// moved by the actor's position. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkActor.h"

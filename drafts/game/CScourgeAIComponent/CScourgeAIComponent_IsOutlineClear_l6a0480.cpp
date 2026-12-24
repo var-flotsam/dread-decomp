@@ -1,6 +1,6 @@
 // CScourgeAIComponent's unit (tools/tu_map.py unit 1035): builds a polygon-collection shape from `outline` and
 // reports whether the collision tree finds nothing overlapping it under the owner's collision mask.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"

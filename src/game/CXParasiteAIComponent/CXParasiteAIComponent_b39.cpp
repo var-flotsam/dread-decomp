@@ -2,7 +2,7 @@
 // handle at +0x14798) is there, the owner (+0x30) is placed (vtable slot 0xd0, with `true`) at the point at
 // +0x15c4 of the prey's AI component (its +0x240), when it has one; otherwise state 7 (+0x146e0) runs
 // fn_71006e77b8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkTU1102.h"

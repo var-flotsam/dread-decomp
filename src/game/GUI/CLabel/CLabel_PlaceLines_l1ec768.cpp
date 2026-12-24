@@ -1,6 +1,6 @@
 // GUI::CLabel (tools/tu_map.py unit 2752): places the label's laid-out runs and their glyphs for the current
-// frame, shows the runs of the current page and reveals their characters up to the label's limit. Names and
-// layouts are placeholders.
+// frame, shows the runs of the current page and reveals their characters up to the label's limit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,7 +1,7 @@
 // CSaveGameLogicAction's unit (tools/tu_map.py): its constructor, on the logic-action base
 // (fn_7100a55aa4): the vtable, an empty string id at +0x18, then a callback set at +0x20 built through
 // its base (a vtable, an empty array with allocator flags 0xf, a cleared word) before its own vtable
-// and a cleared owner. Names and layouts are placeholders.
+// and a cleared owner. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

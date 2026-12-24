@@ -2,7 +2,7 @@
 // iterator class), sorted by the second string id's text with strcmp. An entry holds three
 // pooled string ids and a string with 0x100 bytes of its own storage; its move assignment
 // (fn_7100133054) and destructor (fn_7100133be4) are out of line. The comparator is internal,
-// so the helpers take no comparator argument. Names and layouts are placeholders.
+// so the helpers take no comparator argument. Inferred names, layouts and comments are unchecked unless marked.
 //
 // None match yet. The original reuses the second id's pointer, read for the comparison, when a
 // swap moves that entry; ours reads it again. That needs the alias analysis to know the swap's

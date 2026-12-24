@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<SFXInstanceData, false>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<SFXInstanceData, false>>::TKeyElementConstIterator::value_type, base::global::CRntVector<SFXInstanceData, false>, SFXInstanceData reflected types.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"

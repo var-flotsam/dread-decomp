@@ -1,5 +1,6 @@
 // CShakernautPiercingLaserAttack: whether the target is in front of the actor and, in a given state,
-// its height lies within a window around the movement's limit. Names and layouts are placeholders.
+// its height lies within a window around the movement's limit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"

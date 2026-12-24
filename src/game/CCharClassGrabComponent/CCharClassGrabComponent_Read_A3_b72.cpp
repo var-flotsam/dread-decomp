@@ -1,6 +1,6 @@
 // CCharClassGrabComponent unit (tools/tu_map.py, the name from reflection): fn_7100790cbc reads a record from
 // a file (fn_710007c714): two 12-byte vectors, two words and two bools; each set bool sets bit 2 of the flags
-// at +0x20 or +0x24. Names and layouts are placeholders.
+// at +0x20 or +0x24. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "types.h"
 

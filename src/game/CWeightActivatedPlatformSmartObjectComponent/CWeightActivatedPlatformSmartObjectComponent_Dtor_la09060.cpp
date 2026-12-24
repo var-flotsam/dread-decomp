@@ -1,7 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): the component's destructor.
 // Clears and frees the id table at +0x570, releases the string id at +0x568, unregisters the watch at +0x540,
 // destroys the seven states (last first) and the state machine at +0x180, releases the track name at +0x178 and
-// runs the base destructor (fn_7100a02c54). Names and layouts are placeholders.
+// runs the base destructor (fn_7100a02c54). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

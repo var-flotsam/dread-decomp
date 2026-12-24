@@ -1,5 +1,6 @@
 // Unit 32: the constructor of a member that holds four cleared words, a 0x5c-byte record (+0x28), an
-// identity 4x4 matrix (+0x84), an index of -1 and three flags. Names and layouts are placeholders.
+// identity 4x4 matrix (+0x84), an index of -1 and three flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkInitRecord_0x5c.h"
 #include "game/UnkTU32.h"
 #include "types.h"

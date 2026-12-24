@@ -4,7 +4,7 @@
 // (as src/game/CKraidAIComponent/fn_7100600c98.cpp); any other one either passes fn_7100605790 with a4 (when it
 // has no part at +0x240 or +0x200) or must not be playing a CCharClassMorphBallLauncherMovementTrack,
 // and then must pass the base test fn_7100ac4ec0. A hit through the held one or the base test clears
-// +0x4b8, +0x4c0 and +0x108. Names and layouts are placeholders.
+// +0x4b8, +0x4c0 and +0x108. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

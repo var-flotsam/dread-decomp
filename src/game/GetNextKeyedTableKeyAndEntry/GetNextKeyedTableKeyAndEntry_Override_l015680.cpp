@@ -1,6 +1,6 @@
 // Unit 23: walks a table of matrices with its cursor and copies each one over the matrix another table holds
 // under the same key; a source whose last element isn't 1 leaves the target's last column as it was, with 1 at
-// its end. Names and layouts are placeholders.
+// its end. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkMatrixCursorTable.h"
 #include "types.h"

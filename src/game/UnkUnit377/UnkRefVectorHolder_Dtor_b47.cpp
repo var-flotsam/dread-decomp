@@ -1,6 +1,6 @@
 // Unit 377 (tools/tu_map.py): the destructor of a holder of a growable array (+0x10, base/global/CRntVector.h)
-// and an intrusively counted object (+0x0): frees the array, then releases the object. Names are
-// placeholders.
+// and an intrusively counted object (+0x0): frees the array, then releases the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU377.h"

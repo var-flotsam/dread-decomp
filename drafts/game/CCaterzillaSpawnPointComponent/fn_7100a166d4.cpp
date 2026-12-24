@@ -1,7 +1,7 @@
 // CCaterzillaSpawnPointComponent's unit (tools/tu_map.py unit 1527): whether the spawn point may spawn. After
 // the base check, a pending spawn answers by whether the point is enabled; otherwise the owner or the linked
-// spawn point's owner must be usable, and then the owner or one of the linked entities. Names and layouts are
-// placeholders.
+// spawn point's owner must be usable, and then the owner or one of the linked entities.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

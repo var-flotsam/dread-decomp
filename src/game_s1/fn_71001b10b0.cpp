@@ -1,5 +1,6 @@
 // The static initialiser of msapi::res::CProgramResource's TU (helpers in game/UnkTUInit.h): the header, the
 // class, and the static "_nx.bshdat" extension id, destroyed at exit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

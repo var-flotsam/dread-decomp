@@ -1,7 +1,7 @@
 // CXParasiteGoTransformBehavior's unit (tools/tu_map.py unit 1228): a deleting destructor (vtable 0x7101a71818)
 // of a class holding a callback set at +0x20 (game/UnkCallbackSetVector.h's set class: its owner is released,
-// then its callbacks) and an array of 0x40-byte polymorphic elements at +0x60. Names and layouts are
-// placeholders.
+// then its callbacks) and an array of 0x40-byte polymorphic elements at +0x60.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CXParasiteGoTransformBehavior.h"

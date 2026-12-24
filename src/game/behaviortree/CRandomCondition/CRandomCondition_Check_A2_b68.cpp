@@ -1,6 +1,6 @@
 // behaviortree::CRandomCondition's unit (tools/tu_map.py, the name from reflection): holds with the probability at
 // +0x38, which a set blackboard property (+0x40, a string id) overrides through fn_7100394e2c; a random value in
-// 0..1 is compared with it. Names and layouts are placeholders.
+// 0..1 is compared with it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2772.h"
 #include "game/behaviortree/CBehavior.h"

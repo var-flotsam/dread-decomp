@@ -1,6 +1,6 @@
 // Unit 437 (aim component): whether a hit is accepted: none of the listed colliders is the hit's
-// collider, and the collider's owner plays none of the listed animation classes. Names and layouts
-// are placeholders.
+// collider, and the collider's owner plays none of the listed animation classes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"

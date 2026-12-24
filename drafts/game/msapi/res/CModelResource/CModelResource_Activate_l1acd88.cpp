@@ -1,6 +1,6 @@
 // msapi::res::CModelResource's unit: brings a loaded model to life once: creates its vertex and index buffers
 // (unpacking the compressed ones first), builds its nodes' matrices and finds the animation resource beside it,
-// the model's path with the animation's extension. Names and layouts are placeholders.
+// the model's path with the animation's extension. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAssetResRef.h"
 #include "base/UnkResType.h"
 #include "base/UnkTunableLine.h"

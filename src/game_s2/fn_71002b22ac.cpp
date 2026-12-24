@@ -1,6 +1,6 @@
 // Constructor of a named scale entry: copies the string id, stores the value, sets the bounds to one,
 // constructs the table at +0x18 (0x800 entries of 4 bytes) and then sets +0xc to the scale (one when it
-// is not positive) and +0x10 to its reciprocal.
+// is not positive) and +0x10 to its reciprocal. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

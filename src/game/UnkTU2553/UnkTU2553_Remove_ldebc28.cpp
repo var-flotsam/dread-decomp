@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): marks an actor as removed and queues it in the game
 // manager's removal list (once), drops it from three other lists and, for an entity, tells the team
-// manager and deactivates it. Names and layouts are placeholders.
+// manager and deactivates it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

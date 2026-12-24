@@ -5,7 +5,7 @@
 // destructor, then the key), frees it through the allocator, then empties the buckets and resets the count and the
 // list. Begin of the same maps: a temporary iterator starts at the map's first node and is advanced (fn_71000c2f58),
 // the result starts at the node it reached and is advanced in turn, and the temporary's cached entry (kind 1: a key and
-// a value) is destroyed.
+// a value) is destroyed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

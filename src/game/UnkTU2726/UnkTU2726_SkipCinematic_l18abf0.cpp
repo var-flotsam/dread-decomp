@@ -1,6 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): after the menus are opened, makes sure the skip-cinematic
 // composition is held by the menu: it takes an existing one from the GUI root's menu container or loads it,
-// sets it up and adds a loaded one to the container. Names and layouts are placeholders.
+// sets it up and adds a loaded one to the container.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"

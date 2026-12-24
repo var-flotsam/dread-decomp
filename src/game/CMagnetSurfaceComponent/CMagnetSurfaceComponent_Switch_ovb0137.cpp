@@ -1,5 +1,5 @@
 // CMagnetSurfaceComponent's unit (tools/tu_map.py): switching the surface on or off (its collider and glow material, as src/game/CMagnetSlidingBlockComponent/CMagnetSlidingBlockComponent_Slide_ovb0086.cpp fades the block's) and building its collider from the tracked shape.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"

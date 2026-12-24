@@ -1,6 +1,6 @@
 // Dropped-item manager's unit (2562): grows the paired array of 0x78-byte entries and their 8-byte keys
-// to hold at least `capacity`; each entry is moved and its three id pairs released. Names and layouts
-// are placeholders.
+// to hold at least `capacity`; each entry is moved and its three id pairs released.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkEntry_le2fa5c.h"
 #include "game/UnkTU2562.h"

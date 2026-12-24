@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): loads a scenario and a second
 // name-and-scenario pair: the plain load first (fn_7100df78cc), then, after setting the pending load's string
-// list and callback, the pair with both of the game manager's blackboards. Names and layouts are placeholders.
+// list and callback, the pair with both of the game manager's blackboards.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

@@ -3,7 +3,7 @@
 // +0x146c8 are both there, each sets the id its first getter returns for that object (fn_71006dabd8
 // or fn_71006dabec) to the all-flags mask, and while the object's word at +0x6e0 is zero also the id
 // of its second getter (fn_71006dac00 or fn_71006dac14). fn_71006dd25c is called from
-// CVulkranAIComponent_b40.cpp. Names and layouts are placeholders.
+// CVulkranAIComponent_b40.cpp. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

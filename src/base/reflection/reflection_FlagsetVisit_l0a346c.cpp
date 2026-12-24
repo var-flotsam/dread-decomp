@@ -1,5 +1,5 @@
 // Unit 82 (base::reflection): hands a flag-set value to a visitor by the width of its underlying
-// integer, as a u32 or a u64. Names and layouts are placeholders.
+// integer, as a u32 or a u64. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CFlagsetType.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

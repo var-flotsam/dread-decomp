@@ -1,6 +1,6 @@
 // base::global::timeline::CTrack's unit: reads a track from a file: its two times (tenths of a second),
 // then a count of reflected fields, each given by its name's hash and set from a value read as the
-// field's type says. Names and layouts are placeholders.
+// field's type says. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CName.h"
 #include "base/global/CRntFile.h"

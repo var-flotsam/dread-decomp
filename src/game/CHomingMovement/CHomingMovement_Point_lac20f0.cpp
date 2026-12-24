@@ -1,6 +1,6 @@
 // CHomingMovement unit (tools/tu_map.py unit 1622): the point to home in on. With a point name
 // (+0x5e0), the target's model (+0x228) answers where that point is (fn_710117364c, zero when it does
-// not); without one, it is the target's position. Names and layouts are placeholders.
+// not); without one, it is the target's position. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"

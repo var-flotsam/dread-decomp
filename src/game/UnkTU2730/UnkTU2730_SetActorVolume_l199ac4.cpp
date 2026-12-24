@@ -1,6 +1,6 @@
 // Unit 2730 (the cutscene manager): sets the volume of the sound of the actor with an id (its audio component,
 // positional sound or sound controller) over a time, keeping the volumes it had in a list the first time.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/RefCounted.h"

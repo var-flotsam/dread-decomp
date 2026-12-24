@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // UnkResFormat (base/UnkResType.h) with its members' own types, as its constructor

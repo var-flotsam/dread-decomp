@@ -1,7 +1,7 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): updates the tracked targets from the ones the pulse found:
 // lost ones are told (vf_0x20), new ones too (vf_0x18), up to 32 are kept and asked whether they react
 // (vf_0x8), the rest are told they were dropped (vf_0x28); then the two sounds fade by the result.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/reflection/ReflectedAttributes.h"

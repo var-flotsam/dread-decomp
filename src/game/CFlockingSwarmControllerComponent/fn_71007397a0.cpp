@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit: spreads a group's members around a circle: each takes one
 // sector from a random starting angle, a random angle within it, a random distance (as a fraction of
-// the group's radius) and phase, and a random height in [-25, 25]. Names and layouts are placeholders.
+// the group's radius) and phase, and a random height in [-25, 25].
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdlib>
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"

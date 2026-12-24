@@ -1,6 +1,6 @@
 // CElectricGeneratorComponent's unit: the level-change use. Runs the "Scenario.OnLevelChangeUse" script, asks
 // the user's movement for the interact state, fades the screen, then starts the use (fn_7100aa0b04) and
-// requests state 1. Names and layouts are placeholders.
+// requests state 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CUsableComponent.h"

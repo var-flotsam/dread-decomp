@@ -1,6 +1,6 @@
 // Unit 1115 (the registry of objects, as src/game/UnkTU1115/UnkTU1115_Registry_ovb0255.cpp): creates an
 // object with the given name and id, appends it to the registry's objects and files it by id in the
-// index. Names and layouts are placeholders.
+// index. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkLeftoverReg.h"

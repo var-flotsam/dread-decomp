@@ -2,7 +2,7 @@
 
 // CHyperBeamGun: functions of this translation unit that other files call (tools/tu_map.py unit 1305,
 // 0x71008424e4-0x71008495a4). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct CHyperBeamGunState_ovb0127;

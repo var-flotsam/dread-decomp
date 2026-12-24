@@ -1,6 +1,6 @@
 // CPickableItemComponent's unit: the pickup jingle. Sound group 5 and the groups in mask 0x20 are switched
 // on, the music manager plays the powerup, pickup or unknown pickup jingle and the matching rumble file is
-// played. Names and layouts are placeholders.
+// played. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

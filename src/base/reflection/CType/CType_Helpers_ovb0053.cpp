@@ -3,8 +3,8 @@
 // attribute lookup (fn_710009ddd4); the typed pointer of a held value (fn_710009ee40); assignment,
 // conversion and comparison of typed values through a type's functions and its conversion table at
 // +0xb8 (fn_710009d960, fn_710009da40, fn_710009d5d4); a type's parent and the types it refers to
-// (fn_710009d020, fn_710009d1ec); the "AssetHash" attribute (fn_710009ea3c). Names and layouts
-// are placeholders.
+// (fn_710009d020, fn_710009d1ec); the "AssetHash" attribute (fn_710009ea3c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

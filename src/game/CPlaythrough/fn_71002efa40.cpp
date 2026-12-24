@@ -11,7 +11,7 @@
 using namespace unk_static_init;
 
 // A small-buffer string static (0xc8 bytes): the string object, its inline buffer's vtable at +0x30
-// and two cleared words. Layout is a placeholder.
+// and two cleared words. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkBufferStr {
     u8 field_0x0[0x30];
     void** field_0x30;

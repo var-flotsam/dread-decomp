@@ -2,7 +2,8 @@
 // 0x40-byte entries, the same code as fn_7100246a94 (src/game/CActor/CActor_VectorCopy_b41.cpp) with
 // this unit's own entry move (fn_710111fd80) and append (fn_7101131b98): reset, copy the step, flags
 // and allocator, reserve the other's capacity (entries moved, the old ones destroyed through their
-// virtual destructor), then append a copy of each entry. Names and layouts are placeholders.
+// virtual destructor), then append a copy of each entry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkSpawnHolder.h"

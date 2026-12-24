@@ -1,7 +1,7 @@
 // In the CPickableItemComponent unit (unit 1493, name from reflection): fn_71009d0184 runs the base
 // step (fn_71009cd5c4), clears +0x1b4, registers the object with the game manager under the id
 // g_unk_717273ffc0 (fn_7100de9540) and hands the member at +0x168 a counted copy of the owner's
-// (+0x18) name id at +0x30 (fn_71009d023c). Names and layouts are placeholders.
+// (+0x18) name id at +0x30 (fn_71009d023c). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
@@ -77,7 +77,7 @@ bool fn_71009d377c(char* self) {
 
 // Unit 1493 (CPickableItemComponent): reads an item description from a file: two values, six strings
 // and a flag for fn_71009cfe98, then, while the file has data left, two flags, a handle by name and a
-// value. Names and layouts are placeholders.
+// value. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CRntFile;
 
 // A handle built in place from an id by fn_7100ae986c, released when it goes out of scope.

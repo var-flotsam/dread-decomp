@@ -1,7 +1,7 @@
 #pragma once
 
 // The Scorpius poisonous gas attack's tunable (g_tunable_char_class_scorpius_poisonous_gas_attack), as its unit's functions read it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkScorpiusTunable_ovb0127 {

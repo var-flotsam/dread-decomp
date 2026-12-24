@@ -1,6 +1,6 @@
 // Move constructor of a four-level animtree control definition: each level sets its vtable and takes its
 // members. The string id at 0x8 is copied; those at 0x10 and 0x40 are taken over, which leaves the other
-// with the empty string. Names and layouts are placeholders.
+// with the empty string. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

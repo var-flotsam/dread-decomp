@@ -1,6 +1,6 @@
 // CFreezeRoomComponent: the copy assignments of four reflected values of seven words (copied as one
-// block), the same shape as fn_71002ee83c (base/UnkUnit424/UnkUnit424Assign.cpp). Names and layouts
-// are placeholders.
+// block), the same shape as fn_71002ee83c (base/UnkUnit424/UnkUnit424Assign.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace {

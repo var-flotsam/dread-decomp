@@ -1,5 +1,6 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: moves the pending magnet target (+0x208) into the current
-// one (+0x1c0) and clears the pending one by assigning it a fresh target. Names and layouts are placeholders.
+// one (+0x1c0) and clears the pending one by assigning it a fresh target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU365.h"
 #include "game/malloc.h"

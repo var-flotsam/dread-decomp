@@ -1,6 +1,6 @@
 // Constructor: runs the base constructor, sets the vtable, builds an empty runtime string at 0x30,
 // makes the string id at 0x60 the empty string (creating the pool first when there is none) and
-// sets the 16-bit value at 0x68 to 1.
+// sets the 16-bit value at 0x68 to 1. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

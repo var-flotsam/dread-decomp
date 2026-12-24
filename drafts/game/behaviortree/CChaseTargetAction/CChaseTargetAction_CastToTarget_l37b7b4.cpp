@@ -1,6 +1,6 @@
 // behaviortree::CChaseTargetAction's unit (471): while the owner's AI chases, casts a segment from the owner
-// across to its target and keeps the first hit, unless it is a marked collision component. Names and layouts
-// are placeholders.
+// across to its target and keeps the first hit, unless it is a marked collision component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

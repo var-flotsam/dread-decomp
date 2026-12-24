@@ -1,7 +1,7 @@
 // Unit 2640 (tools/tu_map.py; no reliable name): arrays of file-path records and the groups that hold
 // them. A path record is a file-path id, a word and a u32; a group is a word, an array of path records
-// (at +0x8, assigned by fn_7100ffbad8), a run of plain fields, and an array of u64 ids (at +0x50). Names and layouts
-// are placeholders.
+// (at +0x8, assigned by fn_7100ffbad8), a run of plain fields, and an array of u64 ids (at +0x50).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

@@ -1,7 +1,7 @@
 // CCooldownXBossLavaCarpetDef's unit (tools/tu_map.py unit 740): the definition's constructor. The
 // CCharClassCooldownXBossAttack base (fn_71004a09b4), the vtable (0x7101a3dfc0), an empty array at +0x100 (growth
 // 10 at +0x110, a set flag at +0x114, flags 15 at +0x118, the default allocator), then 0.1 and 0.5 at +0x128 and
-// +0x12c. Names and layouts are placeholders.
+// +0x12c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassCooldownXBossAttack.h"
 #include "game/UnkTU740.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 // What a voice of the sound system's first list is started from (fn_71000fc98c, fn_71000fce40, both in
-// src/base/snd/CSoundSystemATK.cpp). Names and layout are placeholders.
+// src/base/snd/CSoundSystemATK.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

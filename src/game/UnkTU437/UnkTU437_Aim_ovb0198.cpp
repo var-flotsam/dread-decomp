@@ -1,5 +1,5 @@
 // Unit 437 (no reliable name; hint 'CAimComponent'): twelve aim helpers, each with its own comment below.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -30,7 +30,7 @@ using base::math::CVector3D;
 
 // Unit 437: whether an aim angle (atan2f of the second value over the absolute first) lies inside
 // the tunable limit band of the given region (0..6). Limits are read at +0xa4..+0xb8 of the aim
-// tunables (g_tunable_aim). Names are placeholders.
+// tunables (g_tunable_aim). Inferred names, layouts and comments are unchecked unless marked.
 struct UnkAimTunable;
 static inline f32 AimLimit(u64 offset) {
     return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_aim) + offset);
@@ -86,7 +86,8 @@ bool fn_7100342ee4(u32 region, f32 x, f32 y) {
 
 // Unit 437: turns the angle at out[0] toward the angle at out[1] at the speed of the object at
 // +0x2b0 (its +0x64) times `step`, taking the short way round and stopping on the target; wraps the
-// result. Without the flag at +0x570 only clears out[0]. Names and layouts are placeholders.
+// result. Without the flag at +0x570 only clears out[0].
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkAimSpeed_ovb0198g {
     u8 pad_0x0[0x64];
@@ -150,7 +151,8 @@ void fn_7100347a70(UnkAimTurn_ovb0198g* self, f32* out, f32 step, f32 b, bool fl
 
 // Unit 437: whether an aim target counts: false for a target whose slot 0xb flags have bit 12, true
 // for bit 7, else the player's inventory must hold ITEM_CENTRAL_UNIT_ENERGY and the target's
-// collision component's object must carry one of two ids. Names and layouts are placeholders.
+// collision component's object must carry one of two ids.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkInventory;
 struct UnkPlayer;
 
@@ -231,7 +233,7 @@ bool fn_710033fe10(UnkAimTarget_ovb0198f* target) {
 // snap band around +0x2c0..+0x2c4 (an eighth of a turn wider) the speed at +0x2cc is used and the
 // flag at +0x2d4 and the step at +0x2d0 are set. The result is wrapped to 0..2pi, and the owner's
 // object at +0x1f0 is told the side (sign of the value at +0x330, else of the transform's third
-// component). Names and layouts are placeholders.
+// component). Inferred names, layouts and comments are unchecked unless marked.
 struct UnkAim;
 
 struct UnkAimTunable_ovb0198p {
@@ -347,7 +349,7 @@ wrap:
 }
 
 // Unit 437: speed needed to cover the distance between two points beyond 50 units within `time`.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 f32 fn_7100351fe0(void* self, f32 time, const CVector3D* a, const CVector3D* b) {
     f32 dx = a->x - b->x;
@@ -373,7 +375,7 @@ f32 fn_7100351fe0(void* self, f32 time, const CVector3D* a, const CVector3D* b) 
 // src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp keeps the nearest by distance):
 // a candidate that passes the class filter at +0x78 replaces the best one (record at +0x8, flag at
 // +0x70) when there is none or it lies nearer to the point at +0x78 (x, y, z squared on both sides).
-// Result 1 when taken, else the guarded "skip" 0. Names and layouts are placeholders.
+// Result 1 when taken, else the guarded "skip" 0. Inferred names, layouts and comments are unchecked unless marked.
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
@@ -441,7 +443,7 @@ UnkVisitResult_b0040 fn_7100358bc4(UnkAimNearest_ovb0198l* self, UnkAimTarget* t
 // src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp keeps the nearest by distance):
 // a candidate that passes the class filter at +0x78 replaces the best one (record at +0x8, flag at
 // +0x70) when there is none or it lies nearer to the point at +0x78 (x, y, z squared on both sides).
-// Result 1 when taken, else the guarded "skip" 0. Names and layouts are placeholders.
+// Result 1 when taken, else the guarded "skip" 0. Inferred names, layouts and comments are unchecked unless marked.
 static inline UnkVisitResult_b0040 Skip_ovb0198m() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {
         if (__cxa_guard_acquire(&g_unk_71726a4780)) {
@@ -532,7 +534,8 @@ UnkVisitResult_b0040 fn_7100358f64(UnkAimNearest_ovb0198m* self, UnkAimTarget_ov
 // animation (+0x220 of the actor at +0x30) for a CCharClassUseDC_ShotOrientationTrack and, with its
 // record, takes the x axis of the node transform the id table's id at +0xd58 names on the entity
 // (+0x228); when the axis' z is below one and the record's flag (+0x18) is set the axis is flattened
-// and renormalised. Stores it at +0x984 and sets the flag. Names and layouts are placeholders.
+// and renormalised. Stores it at +0x984 and sets the flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 struct UnkEntity;
@@ -605,7 +608,7 @@ void fn_710034f374(UnkAimShot_ovb0198v* self) {
 
 // Unit 437: sets the on/off flag at +0x640; on a change releases the handle at +0x630 and every
 // handle of the array at +0x648 (count +0x650), then restores the saved block at +0x4f8..0x514 into
-// +0x510..0x528. Names and layouts are placeholders.
+// +0x510..0x528. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkRefCounted_ovb0198d {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -670,7 +673,7 @@ void fn_7100352a2c(UnkAimState_ovb0198d* self, bool on) {
 // Unit 437: adds an aim target to the fixed list of 64 (u32 count at +0x8, 0x48-byte records from
 // +0xc) when the class filter at +0x1210 (fn_7100354b34) accepts it, then sorts it in
 // (fn_7100354e10, with a copy of the filter's first three words). Result: 1 added, 2 full, 3 added
-// and now full, else the guarded 0. Names and layouts are placeholders.
+// and now full, else the guarded 0. Inferred names, layouts and comments are unchecked unless marked.
 static inline UnkVisitResult_b0040 Skip_ovb0198s() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {
         if (__cxa_guard_acquire(&g_unk_71726a4780)) {
@@ -747,7 +750,8 @@ UnkVisitResult_b0040 fn_7100354d04(UnkAimTargets_ovb0198s* self, const UnkAimTar
 }
 
 // Unit 437: appends a default-constructed 0x48-byte record to a fixed list (u32 count at +0x8,
-// records from +0xc). Result code: 1 added, 2 full, 3 added and now full. Names are placeholders.
+// records from +0xc). Result code: 1 added, 2 full, 3 added and now full.
+// Inferred names, layouts and comments are unchecked unless marked.
 // The record initialiser, called without a source (the original leaves its second argument alone).
 void InitRecord_ovb0198(void* self) asm("_Z12fn_7100331c7cPvPKv");
 

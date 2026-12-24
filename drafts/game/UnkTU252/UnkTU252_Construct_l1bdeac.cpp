@@ -1,6 +1,6 @@
 // Unit 252 (tools/tu_map.py): the constructor of a 0x1c0-byte object built like the decal projector (the
 // same header words and bounding sphere), with an identity matrix, an owner list and the "mp_vcolor"
-// resource. Names and layouts are placeholders.
+// resource. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkSphere.h"

@@ -1,6 +1,6 @@
 // behaviortree::CEmmyPatrolBaseAction unit (803): after the base step, forgets the Emmy AI's targets and the
-// watched set, plays a kind-5 block, and empties the action's and the AI's node lists. Names and layouts are
-// placeholders.
+// watched set, plays a kind-5 block, and empties the action's and the AI's node lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <atomic>
 
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // Unit 1454 (tools/tu_map.py): reads the stick, fires a direction once it was held for the tunable's time, runs the
-// state machine at +0xe0 with that input and hands the movement the parameters of the state it ends in. Names and layouts
-// are placeholders.
+// state machine at +0xe0 with that input and hands the movement the parameters of the state it ends in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

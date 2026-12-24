@@ -1,8 +1,8 @@
 // CDredhedAttackComponent's unit (tools/tu_map.py unit 776): the hit handler. When the hit's collider is a
 // CCollisionComponent whose owner is floor-sliding (and not vulnerable to it) or morphing (+0x210 or the
 // converting track) with its movement's +0xf9 clear, and the attacker's animation does not allow flag 0x200
-// (fn_7101178aec), the hit is ignored; otherwise the base handler (fn_7101137c8c) takes it. Names and
-// layouts are placeholders.
+// (fn_7101178aec), the hit is ignored; otherwise the base handler (fn_7101137c8c) takes it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"

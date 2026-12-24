@@ -1,7 +1,7 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py, unit 431): the multi-lockon ability's destructor. Shuts
 // the ability down (fn_7100318130), takes its lock-on marks off the render manager, releases its members
 // (last first), then destroys the CAbility part (its six value holders, the member at +0x10) and runs the
-// game object's destructor (fn_7101043934). Names and layouts are placeholders.
+// game object's destructor (fn_7101043934). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

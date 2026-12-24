@@ -1,6 +1,7 @@
 // Unit 294 of tools/tu_map.py (no name hint): collects the values (vf_0x88) of a source's nodes into a
 // list: unless `all` is set, only the nodes inside all six planes of the owner's plane set (each told whether it
-// is, through vf_0x60), with it, every node whose flag at 0xf5 is set. Names and layouts are placeholders.
+// is, through vf_0x60), with it, every node whose flag at 0xf5 is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSphere.h"

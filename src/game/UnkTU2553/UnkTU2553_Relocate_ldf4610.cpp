@@ -1,6 +1,6 @@
 // CGameManager unit (tools/tu_map.py). fn_7100df4610: moves the second tracked actor to where the first one
 // stands (plus the first one's movement offset), puts it on the ground below and hands it the first one's
-// attached children. Names and layouts are placeholders.
+// attached children. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

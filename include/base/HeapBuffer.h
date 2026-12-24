@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A heap buffer that owns one block from an allocator (vtable via GOT 0x7101cbc2b8, the only table of its

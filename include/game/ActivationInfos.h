@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The reflected value types that pair a link to an entity with the state it is put in: SActivatabledOnEventInfo

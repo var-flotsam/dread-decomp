@@ -6,7 +6,7 @@
 //
 // Each writer calls std::find_if(out->begin(), out->end(), UnkKeyIs{key}) in its own body: one inline helper
 // around it and the compiler rotates the search loop another way.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"

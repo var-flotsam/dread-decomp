@@ -1,5 +1,5 @@
 // Unit 2635: clears the flag at +0x30 of every entry of the inline pointer array at +0x54 (count at
-// +0x50). Names and layouts are placeholders.
+// +0x50). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFlaggedEntry_lfd0e74 {

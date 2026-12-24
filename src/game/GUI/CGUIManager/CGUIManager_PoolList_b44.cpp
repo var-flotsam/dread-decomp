@@ -1,6 +1,6 @@
 // CGUIManager's unit (gui/scripts/guimanager.lua, tools/tu_map.py): a pool-backed list's destructor and
 // its deleting destructor, copies of fn_71010f9660 and fn_7101115cb4 (CAIComponent_PoolList_b44.cpp) with
-// nodes linked at +0x8 and their own vtables. Names and layouts are placeholders.
+// nodes linked at +0x8 and their own vtables. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

@@ -3,7 +3,7 @@
 // copied): handing them to the GUI root (fn_71011d9264, fn_71011d90f4), taking one out
 // (fn_71011d932c), passing a call on to them (fn_71011d9e20) and creating a named child of a
 // reflected class (fn_71011d9780); and the erase of an 8-byte element from a (data, count) array
-// (fn_71011db990). Names and layouts are placeholders inferred from the code.
+// (fn_71011db990). Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <string.h>
 

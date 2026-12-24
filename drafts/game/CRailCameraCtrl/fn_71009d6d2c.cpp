@@ -1,6 +1,6 @@
 // CRailCameraCtrl unit (tools/tu_map.py, unit 1497): moves the camera's place on its rail toward the
 // requested segment and parameter, walking the segments in between and stopping where the speed-scaled
-// distance runs out. Names and layouts are placeholders.
+// distance runs out. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

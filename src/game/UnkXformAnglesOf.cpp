@@ -1,6 +1,7 @@
 // From unit 54 of tools/tu_map.py (the transform math of src/game/UnkXformAngles.cpp): the rotation
 // angles of the matrix fn_71000769f0 builds from three vectors and the constant g_unk_7101647790,
-// through fn_7100076acc, which reads only the matrix part of a transform. Names and parameter roles are placeholders.
+// through fn_7100076acc, which reads only the matrix part of a transform. Names and parameter
+// inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"

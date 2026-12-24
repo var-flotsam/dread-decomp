@@ -1,8 +1,8 @@
 // The language singleton (unit 2733; g_unk_7101d47358, 0x2068 bytes, created on first use by
 // fn_710119c020): the localized texts of the current language in a hash map keyed by string id,
 // and a cache of 1024 texts built from them. fn_710119cb44 loads a language's text file into the
-// map; fn_710119c208 empties the cache and, unless asked to keep them, the map. Names and layouts
-// are placeholders.
+// map; fn_710119c208 empties the cache and, unless asked to keep them, the map.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkHashStream.h"

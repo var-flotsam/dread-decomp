@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What a component gives the collision component to hear of what its colliders touch (the name is inferred: no RTTI,

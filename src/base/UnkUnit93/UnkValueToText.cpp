@@ -2,7 +2,7 @@
 // a 0x200-byte buffer at +0xc of the writer and report success: a bool as "true" or "false"
 // (fn_71000ef9cc), four floats (fn_71000efa94, fn_71000efb10) and an 8-bit colour stored blue
 // first, printed red first (fn_71000efb50).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include "game/UnkTextWriter_71000ef9cc.h"
 

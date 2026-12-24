@@ -1,6 +1,6 @@
 // CCharClassShootActivatorComponent unit: the shoot activator's destructor (fn_7100890010, the one
 // fn_710088fce4 constructs for): clears its four arrays, destroys its members last first, then runs the
-// base destructor (fn_71008e05e8). Names and layouts are placeholders.
+// base destructor (fn_71008e05e8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"

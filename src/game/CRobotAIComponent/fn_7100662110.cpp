@@ -2,7 +2,7 @@
 // component (+0x10 of the object at +0x1b8) is a CCharClassLifeComponent whose id for the owner is
 // empty: the character class (+0x220) gets fn_710117ab64 with 1 and g_unk_71726fd320, and the owner's
 // timeline (+0x2e8) gets the id the object at +0x146c8 names (vf_0xd8) set to the all-flags mask.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

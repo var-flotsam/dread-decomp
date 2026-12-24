@@ -1,6 +1,6 @@
 // CNavMeshItemComponent unit (tools/tu_map.py unit 1482): the component's constructor and start, its
-// reflected source invokers, and the container code of its reflected collections. Names and layouts are
-// placeholders.
+// reflected source invokers, and the container code of its reflected collections.
+// Inferred names, layouts and comments are unchecked unless marked.
 // - The constructor (fn_71009bf7f0) and the start (fn_71009c1180): the link objects' names go to the
 //   navigation-mesh manager, the source with the global descriptor's id is selected, and the listeners told.
 // - Reflected invokers that select a source (fn_71009c2c2c, as fn_71009c2d74 in fn_71009c2d74.cpp), pass it

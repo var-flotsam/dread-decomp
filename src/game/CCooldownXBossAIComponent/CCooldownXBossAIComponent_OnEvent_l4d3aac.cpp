@@ -1,7 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py): the event handler. After the base's step, one id ends the
 // phase (an action, fn_71004d0cf4 and fn_71004d3f44); the other picks a lava drop pattern (a tuned one, or a
 // random one of the attack's), plays the phase 2 action, sets the boss's life range for its phase and records
-// where the target stands. Names and layouts are placeholders.
+// where the target stands. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CStrId.h"

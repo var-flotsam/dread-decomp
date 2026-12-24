@@ -2,7 +2,8 @@
 // src/reflection/CShootDCBones.cpp) over a reflected array of 0x20-byte polymorphic elements holding
 // a string id, as base::refl_VtBegin / base::refl_VtEnd: the iterator syncs out of line
 // (fn_7100617f20, a refl_IterSync copy), then the temporary's owned value is destroyed inline (the
-// base vtable unk_7101a56178 stored, the id released). Names are placeholders.
+// base vtable unk_7101a56178 stored, the id released).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

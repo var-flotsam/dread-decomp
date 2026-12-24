@@ -1,6 +1,7 @@
 // CCharacterMovement's unit (tools/tu_map.py unit 1445): the update. After the base update, the collider
 // asked for by the animation's CCharClassChangeCharacterColliderTrack is looked up (kept at +0x3c0), and the
-// weak references at +0x3f8 count down, the dead or expired ones erased. Names and layouts are placeholders.
+// weak references at +0x3f8 count down, the dead or expired ones erased.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // UnkTU257: hands a label's changed position, scale, font data and text length to its screen object.
-// Control characters 1 to 9 and colour tags "{c<digit>}" are not counted. Names and layouts are
-// placeholders.
+// Control characters 1 to 9 and colour tags "{c<digit>}" are not counted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

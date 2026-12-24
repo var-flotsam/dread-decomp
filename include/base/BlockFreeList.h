@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The free list of a block pool (base/BlockPool.h): `count` blocks of `elem` bytes in one buffer of

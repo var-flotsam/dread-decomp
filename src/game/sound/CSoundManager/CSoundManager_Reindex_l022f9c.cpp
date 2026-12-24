@@ -1,5 +1,5 @@
 // sound::CSoundManager unit: rebuilds the index from string id to the owned objects whose tables hold
-// that id. Names and layouts are placeholders.
+// that id. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

@@ -1,5 +1,6 @@
 // Unit 2193: writes a colour, scaled by its intensity, into one constant slot of the selected model
-// node (or of every node), in the slot set the target's kind names. Names and layouts are placeholders.
+// node (or of every node), in the slot set the target's kind names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

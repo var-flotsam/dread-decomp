@@ -1,6 +1,6 @@
 // The map menu's icon kinds (tools/tu_map.py unit 2564, CMinimapDef): a dictionary from a map icon's name
-// ("#MAP_ICON_...") to the minimap icon kinds that show it, built on first use. Names and layouts are
-// placeholders inferred from the code.
+// ("#MAP_ICON_...") to the minimap icon kinds that show it, built on first use.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <initializer_list>
 #include <new>
 

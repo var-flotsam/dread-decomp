@@ -5,7 +5,7 @@
 // (+0x190) and offset (+0x18c), and grows back (fn_7100992724) when there is room. Without room the
 // state falls back to the morph ball when the inventory holds ITEM_MORPH_BALL. Also the transition
 // the state reports (fn_71009954ec, by the animation tracks it has) and the slide timing helpers.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

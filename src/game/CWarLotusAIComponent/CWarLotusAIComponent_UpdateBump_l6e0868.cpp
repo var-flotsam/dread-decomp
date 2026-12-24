@@ -1,6 +1,6 @@
 // CWarLotusAIComponent unit: after the base update, refreshes the bump tuning from the parameters and, once
 // the bump timer runs out, relaxes the impact factor towards zero and reports it to the property bag.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 #include <algorithm>

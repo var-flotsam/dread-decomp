@@ -1,7 +1,7 @@
 // CMinimapData's unit (tools/tu_map.py unit 2563, no reliable name): containers of the minimap data.
 // A clear of an array of list pairs, the layer built beside a keyed insert, a record copy-assignment, an erase
 // of a list pair, and a keyed insert of a default item.
-// Names and layouts are placeholders inferred from the code (siblings: src/game/CMinimapData_3.cpp,
+// Inferred names, layouts and comments are unchecked unless marked (siblings: src/game/CMinimapData_3.cpp,
 // src/game/CMinimapData/).
 #include <new>
 

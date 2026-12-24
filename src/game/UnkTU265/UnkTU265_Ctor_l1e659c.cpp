@@ -1,5 +1,5 @@
 // Unit 265: constructor of an object with a vtable, a transform and two pairs of empty arrays.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

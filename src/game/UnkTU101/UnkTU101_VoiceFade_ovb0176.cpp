@@ -1,4 +1,5 @@
-// Unit 101 (no reflected class): a sound voice's fade/volume state. Names and layouts are placeholders.
+// Unit 101 (no reflected class): a sound voice's fade/volume state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "game/UnkTU101.h"
 #include "types.h"

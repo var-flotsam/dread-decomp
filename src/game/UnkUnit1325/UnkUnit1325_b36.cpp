@@ -1,4 +1,4 @@
-// Unit 1325 of tools/tu_map.py. Names and layouts are placeholders.
+// Unit 1325 of tools/tu_map.py. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTimedNode {

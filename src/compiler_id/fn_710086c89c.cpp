@@ -1,4 +1,5 @@
 // True when every 0xd0-byte element has field_0xa1 == 1 (vacuously true when empty).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStruct_0xd0 {

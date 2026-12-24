@@ -1,5 +1,5 @@
 // Unit 2620 (tools/tu_map.py): reads a reflected collection's elements from the reader into the read target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReadCollection.h"
 #include "game/UnkTU2620.h"

@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit: looks up a slot by key in the component's flat map, takes the entry it
 // names, rolls a random chance against the entry's probability and, if the slot is free, returns it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern "C" int rand();

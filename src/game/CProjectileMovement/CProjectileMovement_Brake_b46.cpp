@@ -1,6 +1,6 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): the opposite of the velocity (+0x4b8),
 // its x and y scaled by the linked object's factors (+0x120, +0x124) times `t`, each capped at 1.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 
 struct UnkProjectileLink4_b46a3 {

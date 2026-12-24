@@ -1,5 +1,6 @@
 // Copies of fn_7100572360 (src/game_s2/fn_7100572360.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_71008c18b0, fn_7100217bb0.
 // Static initialiser of the unit of the EEmmyAlertLevel, EGrabEmmySamusQTEMode.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../game_s7/UnkStaticInitS7.h"
 #include "UnkStatics_7100572360.h"
 #include "base/reflection/TypeObject.h"

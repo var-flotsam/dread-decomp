@@ -1,5 +1,5 @@
 // CCameraComponent (unit 2691): the 2D box the view covers around the first object's position,
-// from the field of view; false when there is none. Names and layouts are placeholders.
+// from the field of view; false when there is none. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

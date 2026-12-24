@@ -1,7 +1,7 @@
 // Lua bindings (unit 2666 of tools/tu_map.py, 0x7101076e20-0x7101097e40, the lua_bind functions;
 // their names come from the bindings' registration strings). Each one here reads one setting of a
 // lazily created manager and pushes it with fn_71010c0b40, the unit's printf-style push ("b" for a
-// bool, "s" for a string). Layouts are placeholders.
+// bool, "s" for a string). Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7101078d20, fn_7101085e00, fn_7101087980, fn_710108da20, fn_710108eda0, fn_710108ee00,
 // fn_71010945d0 and fn_7101094e20.
 #include "../../lib/lua/lua.h"

@@ -1,6 +1,6 @@
 // CSubAreaManager unit: in state 1 (+0x110), when the current sub-area (+0x3f0) asks for it through
 // its flag at +0x181 or the mode at +0x108 is already 1, clears +0x10c and runs fn_7100ee62bc on it,
-// keeping the mode unchanged. Names and layouts are placeholders (the full ones are in
+// keeping the mode unchanged. Inferred names, layouts and comments are unchecked unless marked (the full ones are in
 // src/game/CSubAreaManager.cpp).
 #include "game/UnkTU2577.h"
 #include "types.h"

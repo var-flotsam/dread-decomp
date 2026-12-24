@@ -1,7 +1,7 @@
 // CDoorCentralUnitLifeComponent's unit: outside state 1 (+0xc08), opens the door part (fn_71008ca700 with false)
 // and sends the game manager the event "CENTRAL_UNIT_DOOR_IMPACT" with a zeroed argument (fn_7100e038b0, as
-// src/game/CDoorGrapplePointComponent/CDoorGrapplePointComponent_Attach_A5_b66.cpp). Returns false. Names are
-// placeholders.
+// src/game/CDoorGrapplePointComponent/CDoorGrapplePointComponent_Attach_A5_b66.cpp). Returns false.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/UnkGameManager.h"

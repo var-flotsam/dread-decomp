@@ -1,6 +1,6 @@
 // CQuetzoaChargeAttack: fn_7100644d0c ends the charge (fn_7100644780) when `target` is the actor the
 // owner (+0x8) acts against (fn_7100d7c990), unless the owner's part at +0x2c8 holds
-// (fn_71007f9f20). Names and layouts are placeholders.
+// (fn_71007f9f20). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFrozenComponent.h"
 #include "game/CQuetzoaChargeAttack.h"
 #include "game/UnkActor.h"

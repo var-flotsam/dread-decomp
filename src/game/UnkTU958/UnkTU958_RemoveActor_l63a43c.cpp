@@ -1,6 +1,6 @@
 // Unit 958: removes an actor that has an "AI" component from the record: drops its entry's reference,
 // takes it out of the list of weak references, and moves the record's current one to the list's first
-// entry (or clears it when the list is empty). Names and layouts are placeholders.
+// entry (or clears it when the list is empty). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkHandleList.h"

@@ -1,6 +1,6 @@
 // CCharClassEmmyDeathShowMessageEvent's unit: picks the scenario id of the E.M.M.I. area the owner's AI component
 // belongs to, calls the script's ShowMessage with it, then mutes the sound group, plays the power-up vibration
-// and starts the power-up jingle. Names and layouts are placeholders.
+// and starts the power-up jingle. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

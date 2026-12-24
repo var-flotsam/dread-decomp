@@ -1,5 +1,5 @@
 // From the CTakumakuAIComponent unit: when the object at +0x30's +0x258 reports busy
-// (fn_7101136308), returns a flag byte at +0x14746. Names and layouts are placeholders.
+// (fn_7101136308), returns a flag byte at +0x14746. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttackComponent.h"
 #include "types.h"
 

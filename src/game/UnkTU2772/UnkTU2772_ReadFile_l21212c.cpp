@@ -1,5 +1,6 @@
 // nn::atk unit 2772: opens a stream on an archive file and reads part of it into a buffer, in blocks when a
-// block size is given. Returns the size read, or 0 on failure. Names and layouts are placeholders.
+// block size is given. Returns the size read, or 0 on failure.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkLoader.h"
 #include "types.h"
 

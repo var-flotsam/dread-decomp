@@ -1,7 +1,7 @@
 // A constructor in the CCharClassAnimationNavMeshItemComponent unit, as the behaviour tree nodes' (for
 // example src/game/behaviortree/CSetStickySideWalkAnim/fn_7100372124.cpp): the base constructor
 // fn_71011acd10, the vtable, the flag at +0x58 set, an empty string id at +0x60, then the
-// post-construction virtual call (slot 3). Names and layouts are placeholders.
+// post-construction virtual call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // CSunnapAIComponent unit (tools/tu_map.py, the name from reflection); copy of fn_710082bec4
 // (src/game/CActionSwitcherOnPullGrapplePointComponent/CGrapplePointSend_b54.cpp): runs the AI
 // component's fn_7101105c94, then sends the owner's (+0x30) sub-object at +0x220 a fixed hash with
-// mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

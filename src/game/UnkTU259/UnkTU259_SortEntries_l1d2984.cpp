@@ -1,6 +1,6 @@
 // Unit 259: sorts the entries [lo, hi] of the pointer array at +0xc0140 by their key (+0x28), ascending:
 // a quicksort that finishes ranges of up to five entries with a bubble sort.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSortEntry_l1d2984 {

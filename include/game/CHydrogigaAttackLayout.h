@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CHydrogigaAttack's layout, for the 3 sources that each wrote it out (the unit header game/CHydrogigaAttack.h stays declarations only). Members are placeholders.

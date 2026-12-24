@@ -2,7 +2,7 @@
 // a blackboard. The section is the definition's own (+0x58 of +0x40) or, when that is the empty id,
 // the current scenario's; the entity (+0x30) is switched off (fn_7100232864) when the definition's bool
 // key (+0x60) holds true, its int key (+0x70) a positive value or its float key (+0x80) a positive value,
-// tried in that order and skipping empty keys. Names and layouts are placeholders.
+// tried in that order and skipping empty keys. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"

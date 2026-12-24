@@ -1,5 +1,6 @@
 // CObsydomithonAttack's unit (tools/tu_map.py unit 945): once, resets the owner's animation layers and samples
-// its aim action, then reads the collider-state track's ratio into a global. Names and layouts are placeholders.
+// its aim action, then reads the collider-state track's ratio into a global.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

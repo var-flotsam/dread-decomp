@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit: when the ability's check passes, tests the segment from the owner's position along
 // its direction (scaled by a tunable) against the collision tree and returns whether it hits.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"

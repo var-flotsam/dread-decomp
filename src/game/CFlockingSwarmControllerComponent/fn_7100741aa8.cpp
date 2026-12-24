@@ -1,7 +1,7 @@
 // CFlockingSwarmControllerComponent's unit (tools/tu_map.py 1158): the update step. Counts down the
 // lifetimes of the recorded positions, dropping each one that runs out, advances the clocks, then
 // refreshes every member's position and target before steering them (fn_710074124c).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

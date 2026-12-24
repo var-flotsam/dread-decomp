@@ -1,6 +1,7 @@
 // CBossRushSurvivalConfiguration's unit (no reliable name): the boss-rush survival object's constructor.
 // It builds the state machine at +0x8, the 13 levels, the score rows and records, the three states (ids
-// 1 to 3, bound to the object), then enters state 1 unless the machine is busy. Names and layouts are placeholders.
+// 1 to 3, bound to the object), then enters state 1 unless the machine is busy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"

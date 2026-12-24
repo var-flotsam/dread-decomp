@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): the owner of a drop component was killed: plays the death action or timeline,
 // stops its movement, shows the death effects where it stood and hands its drop to the X parasite that preys on
-// it or to its drop component. False when it has nothing to drop. Names and layouts are placeholders.
+// it or to its drop component. False when it has nothing to drop.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

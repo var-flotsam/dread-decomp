@@ -1,5 +1,6 @@
 // navmesh::CNavMesh's unit: tests a candidate cell's corners (or their centroid) against the query and, when it
-// passes, appends the cell's id to the query's result list. Names and layouts are placeholders.
+// passes, appends the cell's id to the query's result list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU108.h"

@@ -2,7 +2,8 @@
 // reflected 0xff0-byte value its descriptor points at: an array of 8-byte entries at +0x0 (data,
 // count, capacity, the allocator's flags at +0x18 and the allocator at +0x20; grown to the source's
 // capacity when smaller, then copied bitwise), eight words at +0x28, a hundred 0x28-byte records at
-// +0x48 (entry arrays, each assigned by fn_71001fdacc) and a word at +0xfe8. Names and layouts are placeholders.
+// +0x48 (entry arrays, each assigned by fn_71001fdacc) and a word at +0xfe8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU280.h"
 #include "types.h"

@@ -2,7 +2,7 @@
 
 // operator_new: functions of this translation unit that other files call (tools/tu_map.py unit 60,
 // 0x7100082c38-0x7100084240). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSoundVoice2_b56;

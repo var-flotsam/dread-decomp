@@ -1,6 +1,7 @@
 // CActor's unit (tools/tu_map.py unit 341): Begin and End (slots 0x160 and 0x168) of a reflected
 // array of owning pointers, as base::refl_Begin and refl_End (base/UnkCollectionIter.h). An owner
-// lets go of its object, which is told first (vf_0x90) and then deleted. Names are placeholders.
+// lets go of its object, which is told first (vf_0x90) and then deleted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

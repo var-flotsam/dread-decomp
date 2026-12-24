@@ -1,5 +1,6 @@
 // UnkTU2689 (player movement unit): takes the collision object of a contact, keeps a weak reference to
-// the user object found for it and lets that user handle the contact. Names and layouts are placeholders.
+// the user object found for it and lets that user handle the contact.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CElevatorUsableComponent.h"

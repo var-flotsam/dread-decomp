@@ -1,6 +1,6 @@
 // CScourgeAIComponent's unit: runs the AI's sweep (fn_710069fe28) with the owner's movement collision mask
 // and says whether it hit; the closest distance goes to `distance` (FLT_MAX when nothing is hit).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"

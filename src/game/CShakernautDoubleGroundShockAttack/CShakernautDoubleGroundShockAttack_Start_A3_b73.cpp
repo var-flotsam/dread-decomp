@@ -4,8 +4,8 @@
 // character class (+0x220) at +0x58, and sets +0x30 to 2 when the id it holds under the usual track kind
 // (fn_7101177ae8) is one of four ids (g_unk_71727057c0..d8), else 1; then hooks the callback fn_71006a5d94
 // (link at +0x38, handle at +0x50) up to the class, as
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and clears +0x60. Names and layouts are
-// placeholders.
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and clears +0x60.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CShakernautDoubleGroundShockAttack.h"
 #include "base/reflection/UnkClassGetters.h"

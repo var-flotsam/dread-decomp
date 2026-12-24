@@ -1,5 +1,5 @@
 // Unit 83: erase the 8-byte entry an index iterator names, later entries moved down one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntryArray83_8 {

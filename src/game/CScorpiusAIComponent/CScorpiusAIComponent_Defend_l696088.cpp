@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: whether a defensive attack can start (the character class allows it, the
 // target is not well in front of the actor, and the defensive attack's check passes on a fresh query).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/math/Matrix44.h"
 #include "game/CAttack.h"

@@ -1,5 +1,6 @@
 // Unit 2571: the element at an index of an array of (word, string id) records, growing the array up
-// to it with empty records (CRntVector::GrowAt written out). Names and layouts are placeholders.
+// to it with empty records (CRntVector::GrowAt written out).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

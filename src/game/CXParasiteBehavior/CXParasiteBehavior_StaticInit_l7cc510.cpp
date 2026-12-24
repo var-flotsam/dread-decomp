@@ -1,6 +1,6 @@
 // Static initialiser of CXParasiteBehavior's unit: the class, the conversion between its pointer and
 // unique_ptr types, the key element value types of the vector of unique_ptrs and the vector itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

@@ -1,4 +1,5 @@
 // Clears a record: resets its string id to the empty one and frees its array.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

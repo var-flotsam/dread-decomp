@@ -1,5 +1,6 @@
 // The "DefaultPasteValue" attribute key (CBreakableTileGroupComponent's unit), a copy of fn_7100075240
-// (src/base/reflection/UnkReflAttrKeyDefaultValue_b61.cpp): no value type and 2 at +0x10. Names are placeholders.
+// (src/base/reflection/UnkReflAttrKeyDefaultValue_b61.cpp): no value type and 2 at +0x10.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 
 using base::reflection::CType;

@@ -1,5 +1,5 @@
 // Unit 2744 (gui/scripts/guimanager.lua): creates a GUI object by class name, names it, applies its properties
-// and queues it for updating when it needs it. Names and layouts are placeholders.
+// and queues it for updating when it needs it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

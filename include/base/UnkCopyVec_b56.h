@@ -3,7 +3,7 @@
 // A growable array with base::global::CRntVector's layout whose Reserve stays out of line: each element type
 // specialises Reserve to call its own copy (unit 2601's fn_7100f86020 and fn_7100f85d24, the music manager's
 // path list's fn_7100456980). The copy constructor copies the settings, reserves the other's capacity and
-// appends each element with PushBack's growth. Names and layouts are placeholders.
+// appends each element with PushBack's growth. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

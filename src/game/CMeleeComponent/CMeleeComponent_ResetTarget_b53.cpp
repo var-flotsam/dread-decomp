@@ -1,7 +1,7 @@
 // CMeleeComponent unit (unit 1421 of tools/tu_map.py): drops the current melee target: fn_7100929298
 // with false, clears the flag at +0x98, unregisters the link at +0xa8 from the target the weak handle
 // at +0xc0 points to and releases the handle, resets the string id at +0xd8 and clears +0x164.
-// Names and layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

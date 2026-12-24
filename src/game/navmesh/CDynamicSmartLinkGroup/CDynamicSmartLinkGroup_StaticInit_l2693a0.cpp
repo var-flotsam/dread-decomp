@@ -1,7 +1,7 @@
 // Static initialiser of navmesh::CDynamicSmartLinkGroup's unit (tools/tu_map.py unit 351): the unit's
 // header data, then the reflected types of CRntVector<SDynamicSmartLinkRulesSet> (its two key
-// iterator value types and the vector), each noted in the unit's registry. Names and layouts are
-// placeholders.
+// iterator value types and the vector), each noted in the unit's registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeGlobals.h"

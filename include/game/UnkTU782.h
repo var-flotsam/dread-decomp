@@ -1,6 +1,6 @@
 #pragma once
 
-// Unit 782 of tools/tu_map.py. Declarations only; names are placeholders.
+// Unit 782 of tools/tu_map.py. Declarations only; inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"
 

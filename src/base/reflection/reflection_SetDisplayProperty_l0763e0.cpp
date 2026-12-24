@@ -1,6 +1,6 @@
 // Unit 2665 ("lua_lib"): __newindex of the scripts' display objects: hands the object the property the key names
-// with the assigned boolean, number or string. A vector is read too, but the original never hands it over. Names
-// and layouts are placeholders.
+// with the assigned boolean, number or string. A vector is read too, but the original never hands it over.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"

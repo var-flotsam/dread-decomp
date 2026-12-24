@@ -1,6 +1,6 @@
 // Unit 93 of tools/tu_map.py: the text writer for a string id: converts the typed value to a
 // base::global::CStrId and copies its text into the writer's 0x200-byte buffer at +0xc; false
-// when the value does not convert. Names and layouts are placeholders.
+// when the value does not convert. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkCloneHelpers.h"

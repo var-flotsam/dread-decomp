@@ -1,6 +1,7 @@
 // Unit 346 (base::reflection): collection slots of a reflected fixed array of three 0xc8-byte
 // values (constructed by fn_710025b068, assigned by fn_710025b7f4, destroyed by fn_710025ad0c):
-// slot 0x110 resets every value to a default-constructed one (fn_7100260f18). Names are placeholders.
+// slot 0x110 resets every value to a default-constructed one (fn_7100260f18).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "types.h"
 

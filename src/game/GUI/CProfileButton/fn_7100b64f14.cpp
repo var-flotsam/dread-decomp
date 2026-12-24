@@ -1,7 +1,7 @@
 // GUI::CProfileButton's unit (tools/tu_map.py unit 1712): the button's press on the main menu. A used
 // profile slot is loaded (fn_7100df78cc) when the button has a target (+0x2a4 not negative), then the
 // button's state step runs (fn_7100af65b4); an empty slot is created and the main menu goes to its page 8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

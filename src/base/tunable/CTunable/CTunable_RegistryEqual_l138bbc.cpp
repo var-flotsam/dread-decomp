@@ -1,6 +1,6 @@
 // base::tunable::CTunable's unit: equality of two registries of named objects: the same count, and every
 // key of the first is in the second (compared by fn_710007f120) with the same object pointer.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCompared_0x30.h"
 #include "game/UnkTU57.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Unit 2640: erases the 0x78-byte group at an index of an engine array (a word, an array of file-path
 // records, a block of settings and an array of ids): destroys it and moves the later groups down by one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

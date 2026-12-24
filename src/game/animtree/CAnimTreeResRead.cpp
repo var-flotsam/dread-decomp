@@ -1,7 +1,7 @@
 // From unit 405 of tools/tu_map.py (0x71002dfd50-0x71002e04c0, animtree::CAnimTreeRes by
 // reflection; its static initialiser is src/game/animtree/CAnimTreeRes/fn_71002e0370.cpp): reading an
 // animation tree resource from its file. The file reader's types repeat
-// src/base/animation/CBlendSpaceResource.cpp's; names and layouts are placeholders.
+// src/base/animation/CBlendSpaceResource.cpp's; inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71002e0090.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"

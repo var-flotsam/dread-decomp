@@ -1,5 +1,5 @@
 // base::reflection::CType's unit: appends the types derived directly from a type, then those of each
-// of them in turn. Names and layouts are placeholders.
+// of them in turn. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CType.h"
 #include "types.h"

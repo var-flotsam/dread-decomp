@@ -1,6 +1,6 @@
 // CAccessPointCommanderComponent's static initialiser: the unit header, a default pair of -1.0
 // values and a flag in the unit's data, the class's registration and three string ids built from
-// literals with compile-time hashes.
+// literals with compile-time hashes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "UnkStrIdHashedInit.h"
 #include "game/UnkTUInit.h"

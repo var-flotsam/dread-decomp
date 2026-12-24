@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): steps the AI's state machine unless the actor is frozen: runs the step
 // (fn_7101101dec) with the parameter block for the current mode, records the step's results, and reports
-// the old and new state (virtual 0x450) when it changed. Names and layouts are placeholders.
+// the old and new state (virtual 0x450) when it changed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CFrozenComponent.h"
 #include "types.h"

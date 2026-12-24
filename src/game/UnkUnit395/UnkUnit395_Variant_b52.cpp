@@ -2,7 +2,7 @@
 // CCharClassRodomithonXAIComponent_Variant_b49a3.cpp) in unit 395 of tools/tu_map.py (slot 0x38 of
 // two reflected classes): a small tagged value (kind at +0x18) built from another; kind 1 holds a
 // 4-byte value and 16 bytes, kind 2 holds pointers to them; the copy always holds kind 1, and any
-// other kind gives kind 0. Names and layouts are placeholders.
+// other kind gives kind 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace {

@@ -1,7 +1,8 @@
 // Unit 794 (no hint; its tunable is g_tunable_emmy_ai_component): when fn_7100500790 holds, hands over to
 // fn_7100500a50; otherwise reloads the timer (+0x18) and the delay (+0x1c, zero when the owner's
 // vf_0x2f8 holds) from the tunable, clears +0x24 and fades out (0.2, fn_7100105a80) the sound its
-// handle (+0x38, checked against the id at +0x40) still points at. Names and layouts are placeholders.
+// handle (+0x38, checked against the id at +0x40) still points at.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSound.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"

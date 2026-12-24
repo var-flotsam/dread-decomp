@@ -1,6 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py): plays a named rumble from a rumble definition, building
 // the rumble's parameters (its file, kind and tunables) and starting it with fn_71009da8f4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

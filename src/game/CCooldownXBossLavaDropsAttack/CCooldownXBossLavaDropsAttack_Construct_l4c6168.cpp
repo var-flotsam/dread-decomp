@@ -1,6 +1,7 @@
 // CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py unit 748): the attack's constructor. After the base's it
 // builds the state machine at +0x68 with its four states (ids 1 to 4, callbacks bound to the attack) and the
-// listener at +0x328, then enters state 1 unless the machine is busy. Names and layouts are placeholders.
+// listener at +0x328, then enters state 1 unless the machine is busy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

@@ -1,5 +1,6 @@
 // CYamplotXAIComponent's unit: whether the actor's target has something both above and below it: two segment
-// queries from its position, up and down by its radius plus 30. Names and layouts are placeholders.
+// queries from its position, up and down by its radius plus 30.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CYamplotXAIComponent.h"

@@ -1,6 +1,7 @@
 // The pack constructor of tools/tu_map.py unit 65 (the packs of src/base/file/CPackManagerDevice_3.cpp):
 // keeps the device, a copy of the path id (a CFilePathStrId) and the file, builds the reader at +0x28,
-// takes the next serial number and hands the file to the reader. Names and layouts are placeholders.
+// takes the next serial number and hands the file to the reader.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU65.h"
 #include <new>

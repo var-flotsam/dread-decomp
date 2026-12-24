@@ -1,5 +1,6 @@
 // CTeleporterUsableComponent's unit (tools/tu_map.py unit 1600): stops the effect of every mode in the
-// mode-to-effect table (the effects fn_7100a8e4c0 starts). Names and layouts are placeholders.
+// mode-to-effect table (the effects fn_7100a8e4c0 starts).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkFxId_b0233.h"

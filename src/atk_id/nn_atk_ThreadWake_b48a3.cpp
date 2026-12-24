@@ -1,6 +1,6 @@
 // nn::atk (tools/tu_map.py, library unit): while the thread state (+0x8, re-read each time) is 2, runs
 // fn_7101238990 on the member at 0x2d0, then, if the state is still set, posts 1 to the message queue at
-// 0x218. Names and layout are placeholders.
+// 0x218. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "types.h"

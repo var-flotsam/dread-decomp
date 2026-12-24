@@ -1,5 +1,6 @@
 // CSluggerSpitAttack's unit: whether the aim query fn_71006c1c04 succeeds against the actor's target,
-// aiming with the owner's angles (pitch mirrored when the target is behind). Names and layouts are placeholders.
+// aiming with the owner's angles (pitch mirrored when the target is behind).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CSluggerSpitAttack.h"
 #include "game/UnkActor.h"

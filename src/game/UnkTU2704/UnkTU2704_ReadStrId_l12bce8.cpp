@@ -1,5 +1,5 @@
 // CSpawnPointComponent's unit: looks a string property up by key in a property bag and reads it into a string id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

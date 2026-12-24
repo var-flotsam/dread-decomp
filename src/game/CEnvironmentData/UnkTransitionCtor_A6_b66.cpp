@@ -1,5 +1,5 @@
-// CEnvironmentData transition unit (tools/tu_map.py): constructor of a record with unit scales. Names and layouts
-// are placeholders.
+// CEnvironmentData transition unit (tools/tu_map.py): constructor of a record with unit scales.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTransitionInit_A6 {

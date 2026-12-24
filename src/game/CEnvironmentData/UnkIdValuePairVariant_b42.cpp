@@ -3,7 +3,7 @@
 // (0), owned (1) or referring to the iterator's key and element (2). Its move constructor leaves the
 // new value owned either way, the element copied by its copy constructor. Four copies, one per
 // element class: two in CEnvironmentData::SFogTransition's unit and two in unit 2601 (tools/tu_map.py).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkTU2599.h"

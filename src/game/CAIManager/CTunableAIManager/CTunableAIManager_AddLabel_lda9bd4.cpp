@@ -1,6 +1,7 @@
 // CTunableAIManager's unit (tools/tu_map.py unit 2540): when the AI tunables enable it, gives an object a
 // debug label: a pooled list node holding a weak handle to the object and a scene object drawn in the
-// "digital_small" font, scaled by the object's AI class (0.8 without one). Names and layouts are placeholders.
+// "digital_small" font, scaled by the object's AI class (0.8 without one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

@@ -2,8 +2,9 @@
 // its +0x220, they send it the hash of a short name with mode 0 under the same kind and
 // descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). fn_7100880938 ("start"),
 // fn_7100880a5c ("block") and fn_7100880b80 ("relax") are in the CCharClassFanCoolDownComponent
-// unit; fn_71007ddb9c ("open") in the CProfessorDoorComponent unit (tools/tu_map.py). Names are
-// placeholders. fn_71007dda00 (CProfessorDoorComponent's unit) first gives the owner's weak target
+// unit; fn_71007ddb9c ("open") in the CProfessorDoorComponent unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
+// fn_71007dda00 (CProfessorDoorComponent's unit) first gives the owner's weak target
 // (fn_71002b3b84) the id 0xb0c1699f8b57b14b (fn_71009c0f1c), then sends "open" with the other
 // second descriptor (UnkNamedSend_b54.h).
 #include "../../game_s2/UnkSpitSend.h"

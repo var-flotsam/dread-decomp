@@ -1,6 +1,6 @@
 // CFXComponent's unit: releases an effect the component holds: takes its entry out of the effect list at
 // +0x50 (fn_7101157dbc), stops it, restores its saved visibility and hands it back to the model manager.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkModelManager.h"

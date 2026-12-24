@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkTileStatesMap_ovb0028: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkTileStatesMap_ovb0028: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTileElem_ovb0028.h"

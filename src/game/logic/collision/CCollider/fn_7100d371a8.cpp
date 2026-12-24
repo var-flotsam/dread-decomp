@@ -1,5 +1,6 @@
 // game::logic::collision::CCollider unit: stores a flag byte and calls virtual slot 0xa8 on each
-// child in the inline array at +0x168 (count at +0x164). Names and layouts are placeholders.
+// child in the inline array at +0x168 (count at +0x164).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

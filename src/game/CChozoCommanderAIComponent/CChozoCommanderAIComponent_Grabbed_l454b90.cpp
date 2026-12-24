@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): fn_7100454b90 starts the grabbed state:
 // keys the owner's timeline, works out how far the owner is from the arena edge it faces, sends the grab
 // track to the owner's character class and then to its target's, and points the sound player at the
-// owner's grab collider. Names and layouts are placeholders.
+// owner's grab collider. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

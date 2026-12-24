@@ -1,5 +1,6 @@
 // CInventoryComponent unit: how many of a kind of tank (or tank shard) the inventory holds, read from its
-// dictionary of item amounts; 0 when the item has no amount. Names and layouts are placeholders.
+// dictionary of item amounts; 0 when the item has no amount.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameBlackboard.h"

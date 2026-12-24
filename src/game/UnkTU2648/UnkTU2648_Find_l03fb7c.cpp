@@ -1,5 +1,6 @@
 // Unit 2648: the entry of a string-id map for a resource key (as fn_710103edc0 turns it into an id),
-// or null when there is none or the key's type or path is empty. Names and layouts are placeholders.
+// or null when there is none or the key's type or path is empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"

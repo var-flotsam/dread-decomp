@@ -1,7 +1,7 @@
 // CCharClassStartPointComponent's unit (tools/tu_map.py unit 2717): stores the last checkpoint (the owner's
 // name, a position and an angle) under "LastCheckpointOffset" in the current scenario's section of the game
 // manager's blackboard at +0xd40, then hands the game manager the owner's name twice with `a` and the
-// flag (fn_7100dfc344). Names and layouts are placeholders.
+// flag (fn_7100dfc344). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

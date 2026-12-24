@@ -1,6 +1,6 @@
 // Unit 244: updates a camera view's projection terms from its field of view, places the eye from its
 // attachment when attached, then fills the projection parameters and recomputes the frustum.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkTU244.h"

@@ -2,7 +2,7 @@
 // owner (0x2b8 bytes, created on first use by src/game_aca57c/fn_7100dc8828.cpp and
 // src/game/CGameManager.cpp; its constructor is fn_710120320c), which starts scenario loads under
 // its mutex.
-// Holds fn_71012034b0 (start a load). Names and layouts are placeholders.
+// Holds fn_71012034b0 (start a load). Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

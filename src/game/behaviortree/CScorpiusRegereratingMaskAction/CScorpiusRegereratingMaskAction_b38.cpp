@@ -1,7 +1,8 @@
 // behaviortree::CScorpiusRegereratingMaskAction: ending the action. After the base step, hands the
 // owner's target (+0x298) a kind-5 block facing along the third column of the owner's matrix, stops
 // listening (the link at +0x38) through the weak handle at +0x50 and resets the tunable value at
-// +0xac of g_tunable_char_class_tweak_play_rate_track to 1. Names and layouts are placeholders.
+// +0xac of g_tunable_char_class_tweak_play_rate_track to 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/UnkActor.h"

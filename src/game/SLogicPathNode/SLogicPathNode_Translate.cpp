@@ -1,5 +1,6 @@
 // SLogicPathNode unit (unit 2657 of tools/tu_map.py): adds an offset to the position at +0x8 (the same code as
-// src/game/SCameraRailNode/SCameraRailNode_Translate.cpp). Names and layouts are placeholders.
+// src/game/SCameraRailNode/SCameraRailNode_Translate.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

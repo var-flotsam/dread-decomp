@@ -1,6 +1,6 @@
 // Unit 1119: appends a copy of a 0x48-byte record (copied by fn_7100331c7c) to a fixed list of ten and reports
 // whether it was the last free slot. Result code: 1 added, 2 full, 3 added and now full.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityShinespark.h"
 #include "types.h"
 

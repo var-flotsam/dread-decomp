@@ -1,7 +1,7 @@
 // base::reflection::CEnumType: looking an enumerator up by name in its list at +0xf0 (0x10-byte
 // entries, a name id and the value): whether it exists and its value (fn_7100099724), its value or
 // -1 (fn_710009976c), and the same stored through a reflected value's pointer at +0x8
-// (fn_710009996c). Names are placeholders.
+// (fn_710009996c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CTakumakuAIComponent unit: builds a request that weakly refers to two objects and copies twelve
 // settings; the flags get bit 10 when the second object is given.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "game_s2/WeakHandle.h"
 #include "types.h"

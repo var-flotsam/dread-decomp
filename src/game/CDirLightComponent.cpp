@@ -2,8 +2,8 @@
 // reflection): the light component's helper that creates its 0x140-byte scene object (constructor
 // fn_7100143b3c), gives it the resource, and enters it in its owner's chained hash map (keyed by
 // the object's base at +8; the layout of base/UnkHashMap.h). The same helper as
-// src/game/COmniLightComponent.cpp's fn_71008f2444 for a smaller object. Names and layouts are
-// placeholders.
+// src/game/COmniLightComponent.cpp's fn_71008f2444 for a smaller object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

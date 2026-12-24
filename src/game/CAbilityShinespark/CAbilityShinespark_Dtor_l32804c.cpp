@@ -1,6 +1,7 @@
 // CAbilityShinespark unit: the shinespark's destructor. Clears its state machine and five states, releases
 // its counted reference, string id and two buffers, unregisters its two listeners, then destroys CAbility's
-// members and runs the base destructor fn_7101043934. Names and layouts are placeholders.
+// members and runs the base destructor fn_7101043934.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

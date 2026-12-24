@@ -2,8 +2,8 @@
 // bomb movement's base (fn_7100aa9ee4, src/game/CBombMovement/CBombMovement_ctor.cpp) with a listener at
 // +0x4d0 (vtable g_unk_7101a77000) and a chained hash map at +0x4f0 whose nodes hold counted objects:
 // its constructor, destructor and the reset that empties the map and flashes the screen. Also the
-// reset of another movement of the unit that turns its owner's colliders off but one. Names and
-// layouts are placeholders.
+// reset of another movement of the unit that turns its owner's colliders off but one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkHashMap.h"

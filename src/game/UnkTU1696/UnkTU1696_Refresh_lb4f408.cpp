@@ -1,6 +1,7 @@
 ﻿// Unit 1696 of tools/tu_map.py: refreshes a file menu entry. Shows the hard mode button as unlocked from the
 // user data, sets the title label to the header text of the current mode, and switches the entry to
-// "NewContent" or "NoContent" from the main menu's rewards and archives. Names and layouts are placeholders.
+// "NewContent" or "NoContent" from the main menu's rewards and archives.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

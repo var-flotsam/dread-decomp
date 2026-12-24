@@ -1,7 +1,7 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): aims the shot. The direction is the one from the
 // attack's start (+0x58) to its target (+0x70) when it is within 0.2 of the owner's up axis, else that axis;
 // the aim point lies 2500 along it, cut short where a segment query hits something, and the flag is set when
-// the first query hits the target's body. Names and layouts are placeholders.
+// the first query hits the target's body. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <string.h>
 

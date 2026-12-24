@@ -1,7 +1,8 @@
 // CChozoWarriorDeflectorShieldAttack's unit (tools/tu_map.py): whether the attack may start. For a Chozo
 // Warrior AI owner the base check must pass, the AI's flag at +0x14999 be set, the distance it reads
 // (by facing) exceed the limit at +0x4c, the target lie ahead and the AI's fn_710049cbd8 be false.
-// `arg` and `mode` reach the base untouched in the original. Names and layouts are placeholders.
+// `arg` and `mode` reach the base untouched in the original.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

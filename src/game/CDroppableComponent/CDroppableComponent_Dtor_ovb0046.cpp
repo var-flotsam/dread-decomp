@@ -1,7 +1,8 @@
 // CDroppableComponent's unit (tools/tu_map.py, unit 1216): the component's destructor (vtable 0x7101a70cf0).
 // It detaches the shared object at +0xa0 (fn_71009cdc54 on its +0x10, when set) and drops its reference,
 // then destroys the id and path pair at +0x88 with its resource (fn_7100027044, then the resource's count)
-// and runs the base component destructor (fn_71010c4194). Names and layouts are placeholders.
+// and runs the base component destructor (fn_71010c4194).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdPathPair.h"
 #include "game/UnkComponent.h"
 #include "types.h"

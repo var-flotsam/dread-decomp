@@ -1,5 +1,6 @@
 // Unit 2739 (tools/tu_map.py), the effect cache: gets a switch model effect for a path, from the model
-// manager's pool for it or else newly created in the render pool and put on a layer. Names and layouts are placeholders.
+// manager's pool for it or else newly created in the render pool and put on a layer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkPooledFxCache.h"

@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): resets the E.M.M.I.'s AI state after the base reset: the saved
 // record, the navigation-mesh listeners, the reach check, the pending flags and the listener on the
-// owner's animation component. Names and layouts are placeholders.
+// owner's animation component. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

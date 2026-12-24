@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // UnkTU1730: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1730,

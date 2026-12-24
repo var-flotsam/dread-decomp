@@ -1,6 +1,6 @@
 // GUI::CHUD (unit 2751): unless the Hyper Suit is owned, starts a missile counter animation over the
-// given time from the current and maximum ammo, appended to the HUD's animations. Names and layouts
-// are placeholders.
+// given time from the current and maximum ammo, appended to the HUD's animations.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"

@@ -1,6 +1,6 @@
 // CHydrogigaGrabCameraCtrl (unit 1324): places the camera beside the player from how far they are from the
 // grab anchor: offset, direction and field of view are blended between a near, middle and far setting.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

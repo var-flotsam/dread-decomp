@@ -1,6 +1,6 @@
 // UnkTU437 unit (CAimComponent): the per-frame update with the frame time `dt`. Sends the pending aim
 // action, fades the camera flag and releases the gun once the clock passes their limits, then turns the
-// aim. Names and layouts are placeholders.
+// aim. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityComponent.h"
 #include "game/CAnimationComponent.h"

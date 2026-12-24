@@ -3,6 +3,7 @@
 // the begin iterators' file's.
 // A temporary iterator is advanced (fn_7100f5aff0 and its copy), the result starts at the node it reached and is
 // advanced in turn, and the temporary's cached entry (kind 1: a key and a value) is destroyed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection.h"

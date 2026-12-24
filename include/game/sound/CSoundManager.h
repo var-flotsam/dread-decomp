@@ -2,7 +2,7 @@
 
 // CSoundManager: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2646,
 // 0x710101facc-0x710102cba4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"

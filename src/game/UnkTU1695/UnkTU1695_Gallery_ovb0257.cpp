@@ -2,8 +2,8 @@
 // looks up the "EndingRewardsGalleryComposition" composition through the GUI registry and keeps the
 // object at +0x8 (as src/game_aca57c/fn_7100b4d0ec.cpp does for its compositions): it is hidden, unfocused
 // and given its value, vf_0x78(-1500, true) and 2, then handed to the main menu (when the game manager's
-// current menu is a GUI::CMainMenu-like class, else to nothing). Always true. Names and layouts are
-// placeholders.
+// current menu is a GUI::CMainMenu-like class, else to nothing). Always true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

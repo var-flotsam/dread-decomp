@@ -1,7 +1,7 @@
 // Unit 1102 (tools/tu_map.py; the X parasite AI component): the component's pick among its entries (the
 // table at +0x14740). Of the entries whose holder passes fn_710112a3bc and has an actor, it returns a counted
 // reference to the one whose actor is farthest from the actor fn_7100d7c990 gives for the owner, or nothing.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"

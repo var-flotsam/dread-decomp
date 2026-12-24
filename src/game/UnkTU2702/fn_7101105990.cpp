@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): appends an entry (an object, the game manager's current time and a
 // flag) to the AI's queue of recent entries, first dropping the oldest one while the queue holds ten.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

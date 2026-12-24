@@ -2,7 +2,7 @@
 // at +0x11d of a sound object and, when it changed, tells the helper fn_71000ffc98 through the
 // object at +0x78, with the new value and the two floats, which travel on untouched in s0/s1 (the
 // helper's value and fade time; tools/forwarded_args.py --calls). The signature is the one
-// src/game/UnkAdamDialog.cpp declares.
+// src/game/UnkAdamDialog.cpp declares. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU101.h"
 #include "types.h"
 

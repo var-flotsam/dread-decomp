@@ -3,7 +3,7 @@
 // A 0x150-byte entry of unit 2636 (tools/tu_map.py): eight of them in the object fn_7100fcfcdc constructs
 // (src/game_7100ece7fc/fn_7100fcfcdc.cpp), each built by fn_7100fd10cc and destroyed by fn_7100fd11e8
 // (src/game/UnkTU2636/). It holds a reflected value, two arrays and two blocks of settings, each with an
-// array of path records and a string id. Names and layout are placeholders inferred from the code.
+// array of path records and a string id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

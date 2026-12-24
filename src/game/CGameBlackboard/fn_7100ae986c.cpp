@@ -1,5 +1,6 @@
 // Builds a handle from a string id: stores a copy of the id and, unless it is empty, the
 // object fn_7100ae09a4 looks up for it in a global registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

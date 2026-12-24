@@ -1,7 +1,7 @@
 // From unit 79 of tools/tu_map.py (0x710009a5b4-0x710009bed8, base::reflection): the names of a
 // reflected enumeration's values. Each value is named by the string-id attribute that its own
 // attribute set (one 0x38-byte set per value, at +0x88) holds under the key at +0x1958 of the id
-// table (the empty id without one). Names and layouts are placeholders.
+// table (the empty id without one). Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_710009b050.
 #include <new>
 

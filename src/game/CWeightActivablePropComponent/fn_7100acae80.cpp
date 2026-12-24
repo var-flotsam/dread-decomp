@@ -1,6 +1,6 @@
 // CWeightActivablePropComponent's unit: a constructor; base part, vtable, several zeroed
 // members and sub-objects, the list at +0x200, then its own vf_0x18.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CComponent.h"
 #include "game/CWeightActivablePropComponent.h"

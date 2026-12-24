@@ -1,5 +1,6 @@
 // CXParasiteAIComponent unit (tools/tu_map.py, the name from reflection): stores a value at +0x14724,
-// raises the flag at +0x147b8 and passes the bool on to fn_71006ea3fc. Names are placeholders.
+// raises the flag at +0x147b8 and passes the bool on to fn_71006ea3fc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1102.h"
 #include "game/UnkXParasiteAI.h"
 #include "types.h"

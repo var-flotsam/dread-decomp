@@ -1,7 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the game is finished: adds the ending rewards the difficulty and
 // the play time earn to the profile's list ("<difficulty>_OK", "_GOOD" under eight hours, "_EXCELLENT" under
 // four), saves it, reports the ending, hides the hud and stops the music, the sounds and the rumble before the
-// credits. Names and layouts are placeholders.
+// credits. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

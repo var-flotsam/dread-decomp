@@ -2,7 +2,7 @@
 
 // CSabotoruTurnInDoorAttack: functions of this translation unit that other files call (tools/tu_map.py unit 994,
 // 0x7100672b90-0x71006743b4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSabotoruAttack_ovb0118;

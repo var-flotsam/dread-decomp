@@ -1,6 +1,6 @@
 // Unit 99 (CTunableSoundSystemATK): updates every sound of the id map by the frame time, reports each
 // one's value to the sound thread, and frees the sounds that have stopped, telling the thread their ids.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include <nn/os.h>

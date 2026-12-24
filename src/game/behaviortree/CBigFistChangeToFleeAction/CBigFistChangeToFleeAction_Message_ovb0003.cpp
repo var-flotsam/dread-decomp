@@ -1,5 +1,5 @@
 // CBigFistChangeToFleeAction's unit: a message handler that raises the flag at +0x60 when the message
-// (kind 1) carries the expected id. Names and layouts are placeholders.
+// (kind 1) carries the expected id. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBigFistAction.h"
 #include "game/UnkBigFistMsg.h"
 #include "game/UnkBigFistMsgData.h"

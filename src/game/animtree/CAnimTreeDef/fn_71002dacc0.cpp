@@ -1,4 +1,5 @@
 // Constructor of a pair of string ids, both the empty string (creating the pool first when there is none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

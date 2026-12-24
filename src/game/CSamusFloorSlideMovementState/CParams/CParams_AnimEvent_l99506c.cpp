@@ -1,5 +1,6 @@
 // CSamusFloorSlideMovementState (unit 1459): on an event of kind 1 starts the slide's next animation, asks the
-// movement for the slide end's action, or falls, by the track now playing. Names and layouts are placeholders.
+// movement for the slide end's action, or falls, by the track now playing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

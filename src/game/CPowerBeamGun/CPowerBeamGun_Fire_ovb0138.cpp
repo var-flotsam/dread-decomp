@@ -1,7 +1,8 @@
 // CPowerBeamGun's unit (tools/tu_map.py): firing a shot. Once the gun's slot 0x48 allows it, the
 // shot starts at the owner's position (or the point its component at +0x228 gives for the id table's
 // string id at +0xd58), goes along the direction of the animation component's current bone (fn_710034f54c) and plays
-// its sound (fn_7100ed6910, kind 4 for a charged shot). Names and layouts are placeholders.
+// its sound (fn_7100ed6910, kind 4 for a charged shot).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

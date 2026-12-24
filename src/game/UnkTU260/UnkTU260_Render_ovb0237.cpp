@@ -1,5 +1,6 @@
 // Unit 260 (render passes, no reliable name): passes that hand a string id to the render target at +0xf0 and run a
-// fixed run of its methods, plus one property query. Names and layouts are placeholders.
+// fixed run of its methods, plus one property query.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

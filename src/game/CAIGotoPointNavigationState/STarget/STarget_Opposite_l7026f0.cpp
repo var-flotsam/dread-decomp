@@ -1,6 +1,7 @@
 // CAIGotoPointNavigationState::STarget unit: after fn_7100703990 succeeds, checks whether two points lie in nearly
 // opposite directions (2D dot of the normalised offsets below -0.98) as seen from the object's position
-// at +0x38, and then writes that position to the output. Names and layouts are placeholders.
+// at +0x38, and then writes that position to the output.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/CVectorOps.h"
 #include "types.h"

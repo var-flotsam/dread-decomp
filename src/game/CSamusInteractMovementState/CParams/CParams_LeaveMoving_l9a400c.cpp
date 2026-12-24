@@ -1,6 +1,6 @@
 // CSamusInteractMovementState::CParams unit (tools/tu_map.py, unit 1465): once the movement's sideways speed (+0x7c)
 // is away from zero, asks the state machine for the ground state with the action for the side the movement faces
-// (+0x58). Names and layouts are placeholders.
+// (+0x58). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"

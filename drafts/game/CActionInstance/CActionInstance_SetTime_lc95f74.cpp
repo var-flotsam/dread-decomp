@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): moves an action instance to a time: applies its segment's blend, fires the
 // definition's entries the instance's mask allows, runs both event walks up to the new frame and restarts
-// the instance once a one-shot action has ended. Names and layouts are placeholders.
+// the instance once a one-shot action has ended. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1730.h"
 #include "game/UnkWalkVisit.h"
 #include "types.h"

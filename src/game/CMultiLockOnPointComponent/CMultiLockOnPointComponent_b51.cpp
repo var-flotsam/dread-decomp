@@ -1,7 +1,7 @@
 // CMultiLockOnPointComponent (unit 1340): a hit with flag 0x4 resolves the point's lazily resolved
 // handle (the shape of CTutoExitLogicAction_b47.cpp) and, when it names a block, passes it the
-// owner and the hit's flag 0x200, then updates the owner's two timeline keys. Names and layouts
-// are placeholders.
+// owner and the hit's flag 0x200, then updates the owner's two timeline keys.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU437.h"

@@ -1,6 +1,7 @@
 // Unit 2730 of tools/tu_map.py (the cutscene manager): walks the cutscene section of the game blackboard
 // from its newest property back, and lists the cutscenes not played yet (a "CutScenePlayed[<name>]" flag
-// of 0) by name, up to the first played one after them. Names and layouts are placeholders.
+// of 0) by name, up to the first played one after them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"

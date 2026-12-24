@@ -1,6 +1,6 @@
 // UnkTU1428 (CMorphBallMovement's unit): the ball's speed along a direction for one step: the boost
 // wears off, the input accelerates or brakes it, and the result is held to the state's top speed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

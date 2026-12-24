@@ -1,7 +1,7 @@
 // From unit 100 of tools/tu_map.py (0x71001043e4-0x7100104ef4): the copy constructor (reflection
 // slot 0x30 of class_descriptors_00.cpp) of a reflected 0x30-byte record: a word, then an array
 // (base::global::CRntVector's layout) of 12-byte trivially copied elements, grown to the source's capacity
-// and copied bitwise. Names and layouts are placeholders.
+// and copied bitwise. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

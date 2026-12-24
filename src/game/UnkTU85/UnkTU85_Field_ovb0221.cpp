@@ -3,8 +3,8 @@
 // pass over the attributes of a class entry that hands each one to the handler registered for its key
 // (fn_71000e7420); the typed pointer of a field of an object (fn_71000e7614) and its value (fn_71000e77dc), through
 // the field's accessor (+0x18) or from its storage at the offset (+0x8); a member field's constructor
-// (base::reflection::CVariable: no accessors, two empty attribute containers; fn_71000e6e4c). The other names and
-// layouts are placeholders.
+// (base::reflection::CVariable: no accessors, two empty attribute containers; fn_71000e6e4c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAssignedRecord_a1ba4.h"

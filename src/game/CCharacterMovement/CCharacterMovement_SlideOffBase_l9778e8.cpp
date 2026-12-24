@@ -1,5 +1,6 @@
 // CCharacterMovement unit: base contact handler. Runs the contact query, then removes from the
-// velocity (at +0x2c) its component into the contact normal (at +0x20). Names and layouts are placeholders.
+// velocity (at +0x2c) its component into the contact normal (at +0x20).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"
 #include "types.h"

@@ -2,7 +2,8 @@
 // unit, 9 plain string ids in another unit): a temporary iterator at (count, one past the last element), assigned to
 // the result, whose current value is re-pointed out of line (fn_7100ed8144, fn_7100fb0000), then
 // the temporary's value destroyed (an owned id is released in two steps). The shape of
-// base::refl_End (include/base/UnkCollectionIter.h). Names and layouts are placeholders.
+// base::refl_End (include/base/UnkCollectionIter.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkTU2612.h"

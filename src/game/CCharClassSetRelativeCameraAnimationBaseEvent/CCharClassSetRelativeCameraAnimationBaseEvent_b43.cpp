@@ -1,6 +1,6 @@
 // CCharClassSetRelativeCameraAnimationBaseEvent's unit (tools/tu_map.py): a second constructor with the
 // same body as fn_7100bdb3b4 (CCharClassSetRelativeCameraAnimationBaseEvent_b42.cpp), the same vtable and
-// fields. Names and the layout are placeholders.
+// fields. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

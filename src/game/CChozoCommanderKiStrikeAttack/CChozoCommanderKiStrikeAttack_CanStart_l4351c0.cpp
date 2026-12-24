@@ -1,5 +1,6 @@
 // CChozoCommanderKiStrikeAttack's unit: whether the Ki strike may start, from the base check, the cooldown,
-// the commander lists and the AI component's distances. Names and layouts are placeholders.
+// the commander lists and the AI component's distances.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"

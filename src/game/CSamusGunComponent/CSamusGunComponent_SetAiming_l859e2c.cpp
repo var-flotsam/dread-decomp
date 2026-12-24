@@ -1,7 +1,7 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): tells the callback set at +0x198 `true`, then,
 // when the owner's animation component is a CSamusAnimationComponent, sends it a 0x80 under the id of
-// fn_710085a1e8 or fn_710085961c, picked by `primary` (whether the primary gun fires) and the autofocus camera. Names and layouts are
-// placeholders.
+// fn_710085a1e8 or fn_710085961c, picked by `primary` (whether the primary gun fires) and the autofocus camera.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

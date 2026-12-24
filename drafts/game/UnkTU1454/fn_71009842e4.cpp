@@ -1,6 +1,6 @@
 // Unit 1454: measures where the target stands relative to a position: the flat offset to it, its
 // distance and direction, the facing projected on that direction and on its side, and which way to turn.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

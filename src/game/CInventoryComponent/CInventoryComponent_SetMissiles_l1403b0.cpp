@@ -1,6 +1,6 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): stores a missile amount, flags it in the game
 // blackboard and sets the current and maximum missile items of every inventory component to it, then
-// refreshes every missile gun of each one's owner. Names and layouts are placeholders.
+// refreshes every missile gun of each one's owner. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

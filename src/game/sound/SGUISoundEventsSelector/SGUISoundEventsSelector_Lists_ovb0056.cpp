@@ -1,7 +1,7 @@
 // sound::SGUISoundEventsSelector's unit (tools/tu_map.py): a sound list's destructors, the selector's
 // constructor and move-assignment, a selector's registration (fn_7100fc9084) and playing the sound a
-// selector picks (fn_7100fc9d78), and the selector's events as a string value (fn_7100fcbb3c). Names
-// and layouts are placeholders.
+// selector picks (fn_7100fc9d78), and the selector's events as a string value (fn_7100fcbb3c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

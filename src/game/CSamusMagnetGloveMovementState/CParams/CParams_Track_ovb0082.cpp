@@ -1,7 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: the track requests of the surface kind at +0x1c0
 // (wall, ceiling, ...): fn_71009ac4ac takes the id from the table g_unk_710164b3f8; fn_71009ac5f8 the id from
-// g_unk_710164b410 with its own time, then lets the current CCharClassToRelaxTrack fill it in. Names and layouts
-// are placeholders.
+// g_unk_710164b410 with its own time, then lets the current CCharClassToRelaxTrack fill it in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"

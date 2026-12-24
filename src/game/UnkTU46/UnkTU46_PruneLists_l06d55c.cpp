@@ -1,5 +1,5 @@
 // Unit 46: walks a dictionary of u32 lists and drops, from each list, the entries the owner's check rejects
-// (swap-with-last removal, scanning backwards). Names and layouts are placeholders.
+// (swap-with-last removal, scanning backwards). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"

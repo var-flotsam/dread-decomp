@@ -1,5 +1,5 @@
 // CYamplotXAIComponent's unit: the edge before the one a polygon handle names (the last edge for edge 0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"

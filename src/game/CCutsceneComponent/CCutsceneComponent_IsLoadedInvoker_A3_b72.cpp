@@ -1,7 +1,8 @@
 // CCutsceneComponent's unit (tools/tu_map.py): fn_71007ada28 is the reflected invoker of the component's
 // "is loaded" query (src/game/CCutsceneComponent/CCutsceneComponent_IsLoaded_b53.cpp, inlined): it asks the
 // cutscene manager (g_unk_7101d47330, fn_71011986e0) about the path id at +0x150 of the object the argument
-// holds at +8 and returns the answer as a reflected bool. Names are placeholders.
+// holds at +8 and returns the answer as a reflected bool.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

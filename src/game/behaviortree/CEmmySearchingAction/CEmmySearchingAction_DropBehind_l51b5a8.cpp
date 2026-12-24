@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): drops from a list of records those that lie
 // well behind the direction the path is heading in at a given step, unless the step before stands on them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

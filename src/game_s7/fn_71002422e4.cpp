@@ -3,6 +3,7 @@
 // The reflected collection functions Begin, End and Erase of arrays of reference-counted pointers
 // (base::refl_Begin/refl_End; the iterator's cached value releases an owned pointer), and the
 // move constructor of an iterator value over a map of such pointers keyed by string ids.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

@@ -1,5 +1,6 @@
 // Unit 2648: the entry of a string-id map for a resource key; when the map has none yet, reads the key's file
-// with this unit's parser, and returns the entry that makes (or null). Names and layouts are placeholders.
+// with this unit's parser, and returns the entry that makes (or null).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCache.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkResKey.h"

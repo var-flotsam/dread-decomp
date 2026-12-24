@@ -2,7 +2,7 @@
 // after the base attack's (fn_7101105c90): when the actor's spawn point (+0x398, its component at +0x10) is a
 // CSabotoruSpawnPointComponent whose link (+0x3b8, fn_71003b0c4c) names an actor, the request's direction
 // (+0x4c) is -x or +x as that actor lies right or left of the given one, with its flag (+0x49) set and 1.0 at
-// +0x50. Names and layouts are placeholders.
+// +0x50. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

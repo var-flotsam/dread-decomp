@@ -1,5 +1,5 @@
 // CPlayerMovement's unit (tools/tu_map.py): the low bit of the first word of the result (returned in
-// memory) of the virtual at +0x3d8. Names and layouts are placeholders.
+// memory) of the virtual at +0x3d8. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMovementResult_b45a3 {

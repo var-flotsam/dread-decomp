@@ -1,7 +1,7 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): decides a contact between two colliders: 1
 // when either collider's actor ignores the other by its collision-mask track and the other does not
-// collide against ignored colliders, else the result of the component's filter lists. Names and
-// layouts are placeholders.
+// collide against ignored colliders, else the result of the component's filter lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/reflection/UnkClassGetters.h"

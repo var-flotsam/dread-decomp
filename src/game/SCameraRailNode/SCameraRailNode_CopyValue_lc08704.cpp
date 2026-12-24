@@ -1,6 +1,6 @@
 // SCameraRailNode's unit (tools/tu_map.py): copy-constructs a cached (index, node) value from
 // another, which owns its pair (state 1) or refers to an index and a node (state 2); either way
-// the copy owns its own. Names and layouts are placeholders.
+// the copy owns its own. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/SCameraRailNode.h"

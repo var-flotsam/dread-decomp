@@ -1,6 +1,6 @@
 // Unit 93 of tools/tu_map.py: prints three floats as "x,y,z" into the writer's 0x200-byte text
 // buffer at +0xc and reports success (as fn_71000efa94 does for four).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include "game/UnkTextWriter_71000ef9cc.h"
 

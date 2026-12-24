@@ -2,7 +2,7 @@
 
 // UnkTU228: functions of this translation unit that other files call (tools/tu_map.py unit 228,
 // 0x710019fe7c-0x71001a12f4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

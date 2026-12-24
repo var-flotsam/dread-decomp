@@ -1,6 +1,6 @@
 // CAbility's unit (tools/tu_map.py unit 427): CAbility's constructor: the CGameObject base, the member at
 // +0x10, the state and flags, six value holders numbered 1 to 6, then virtual slot 3 (0x18) on itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbility.h"
 #include "game/CGameObject.h"

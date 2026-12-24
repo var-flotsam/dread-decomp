@@ -1,6 +1,6 @@
 // CCharClassIgnoreCollisionMaskTrack's unit (tools/tu_map.py): two setters of a string id (+0x18 and
 // +0x20) that bump the new name's use count and cache the kind fn_7100d4bc00 finds for its text
-// (+0x28 and +0x2c). Names and layouts are placeholders.
+// (+0x28 and +0x2c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

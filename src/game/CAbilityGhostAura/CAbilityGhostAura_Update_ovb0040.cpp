@@ -1,7 +1,8 @@
 // CAbilityGhostAura's unit (tools/tu_map.py): the ability's constructor (fn_7100314ac8), the resize of its
 // entry array (fn_7100314c88), the per-frame update (fn_7100309570) and dash/stop steps (fn_710030d260,
 // fn_710031410c, fn_7100314288), the reaction to a "ghost aura" message (fn_7100314508) and the target
-// visitor that keeps the closest target (fn_7100314e54). Names and layouts are placeholders.
+// visitor that keeps the closest target (fn_7100314e54).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/UnkClassGetters.h"

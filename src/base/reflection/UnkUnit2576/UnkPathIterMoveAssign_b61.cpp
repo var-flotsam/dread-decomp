@@ -1,7 +1,7 @@
 // Copies of fn_71000cff64 (src/base/reflection/UnkUnit83/UnkPathByIdIterMove_b60.cpp): move-assignment
 // of the (u64 index, string id) pair another iterator value holds or refers to, without a self check.
 // fn_7100edaebc (unit 2576, CShotManager::CTunableShotManager) on a file path id; fn_7100fb0d68
-// (unit 2612) on a string id.
+// (unit 2612) on a string id. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "types.h"

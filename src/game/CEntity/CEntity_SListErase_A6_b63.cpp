@@ -1,6 +1,6 @@
 // CEntity unit: collection slot 0x128 of a reflected singly linked list (base::UnkSList), the same code as
 // fn_7100240054 (src/game/CActor/CActor_SListAssign_b60.cpp): erase the value at an index, unlinking and
-// freeing its node. Names are placeholders.
+// freeing its node. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // Getters building a value of kind 2 (fn_71000a18d4 fills in the rest from the type the value is
 // described by): words of the translation unit's globals, a zero, flags of an object and a vector.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAngleSource.h"
 #include "base/UnkFlagSource.h"
 #include "base/UnkStateObject.h"

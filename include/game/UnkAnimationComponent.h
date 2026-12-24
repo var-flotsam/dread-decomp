@@ -9,7 +9,7 @@
 // of base::UnkKeyedValueLookup, keys are name hashes) of every track at +0xc8 and one of the
 // tracks now playing at +0xf0. An entry's track object is at its +0x70, and what that track plays
 // (an action: fn_7100426c7c tests one against CAIAimAction) is at the track's +0x28. Only the
-// members the callers share are spelled out; the names and the layout are placeholders.
+// members the callers share are spelled out; inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

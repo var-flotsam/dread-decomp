@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::math::CVector4D. The name comes from reflection (refl_GetType<base::math::CVector4D>,

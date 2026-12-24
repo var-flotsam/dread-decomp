@@ -1,7 +1,7 @@
 // CAbilityEnergyWave's unit (the name from reflection): every ability of the owner's list (+0x40, count +0x48)
 // whose definition (+0xc8) has the non-empty string id `id` at +0x20 is switched on (fn_71002f9694 with 1; the
 // list is re-read after each), then the id is passed on to the map data (fn_7100e8d8b0, fn_7100e9c43c).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbility.h"
 #include "game/CAbilityLayout.h"

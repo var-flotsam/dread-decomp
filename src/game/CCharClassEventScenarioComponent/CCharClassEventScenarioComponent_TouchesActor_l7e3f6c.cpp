@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent's unit (tools/tu_map.py unit 1251): whether the scenario's shape (+0xf8)
 // touches the named collision object of any actor in the manager's list, when the check is enabled. The boxes
-// are compared first, then the shapes are tested with the shape tester. Names and layouts are placeholders.
+// are compared first, then the shapes are tested with the shape tester.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

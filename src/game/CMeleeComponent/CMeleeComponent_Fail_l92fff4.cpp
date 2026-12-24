@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: a failed melee hit: plays the owner's melee-fail action, then turns the owner towards
 // the other actor or clears the player's horizontal velocity, and tells the other actor's AI.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

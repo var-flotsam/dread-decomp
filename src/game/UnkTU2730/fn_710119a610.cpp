@@ -1,6 +1,6 @@
 // Unit 2730 (tools/tu_map.py): the sub-id a qualified name keeps for a path, from its chained map at +0xd0 keyed by
-// string id (compared by the text's CRC-64); a missing one is built by fn_71003328ac and inserted. Names and
-// layouts are placeholders.
+// string id (compared by the text's CRC-64); a missing one is built by fn_71003328ac and inserted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

@@ -2,7 +2,7 @@
 
 // CSamusGunComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1315,
 // 0x7100857560-0x710085c568). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

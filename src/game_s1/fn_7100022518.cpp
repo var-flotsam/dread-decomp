@@ -4,6 +4,7 @@
 // object. fn_7100022518 (vtable unk_7101a19690, clear fn_7100022bd0), fn_71000217c4
 // (unk_7101a19630, fn_7100021e7c) and fn_7100020a68 (unk_7101a195b0, fn_7100021128).
 // fn_7100d95e40 is the complete destructor of a similar class. Called only through their vtables.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

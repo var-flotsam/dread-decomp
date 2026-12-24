@@ -1,7 +1,7 @@
 #pragma once
 
 // The owner of the shadowmap vector light pass (unit 264): its light, its camera and the pass's matrix and
-// target. Names and layouts are placeholders.
+// target. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CPlayerMovement unit (tools/tu_map.py, the name from reflection): a reflected function that reads
 // a bool (default true) from the argument's stream, passes it to the virtual at 0x348 of the object at
-// 8, and returns the int 0 as a reflected value. Names are placeholders.
+// 8, and returns the int 0 as a reflected value. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

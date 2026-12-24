@@ -1,6 +1,6 @@
 // CChozoCommanderTriComboAttack's unit: scales the attack's displacement by how far ahead of the
-// owner its target stands, while one of the combo's animations plays. Names and layouts are
-// placeholders.
+// owner its target stands, while one of the combo's animations plays.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"

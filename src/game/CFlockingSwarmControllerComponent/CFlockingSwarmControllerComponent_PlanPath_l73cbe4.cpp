@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit: plans a navigation path for the swarm between two points,
 // refusing when either point is off the mesh or when neither end's cell lies on the side the swarm
-// wants and both lie on the same one. Names and layouts are placeholders.
+// wants and both lie on the same one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkNavMeshCell.h"

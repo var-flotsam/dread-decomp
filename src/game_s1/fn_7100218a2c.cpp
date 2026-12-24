@@ -3,7 +3,7 @@
 // 0x238/0x240, allocator at 0x248; nodes link through +8): free the nodes and empty the list
 // (fn_7100218a2c, fn_7100218b04). The deleting one frees through __builtin_operator_delete, so
 // the stores emptying the list are dropped. fn_71010cf1e8 is the same for another object. Called
-// only through the vtable.
+// only through the vtable. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

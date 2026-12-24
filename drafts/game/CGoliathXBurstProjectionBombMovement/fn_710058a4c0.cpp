@@ -1,6 +1,6 @@
 // CGoliathXBurstProjectionBombMovement's unit: creates the movement's two sets of 128 effect objects
 // (+0x520 and +0x920) from the unit's two effect paths, puts each on render layer 0, scales it to half and
-// switches it off. Names and layouts are placeholders.
+// switches it off. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilitySonar.h"

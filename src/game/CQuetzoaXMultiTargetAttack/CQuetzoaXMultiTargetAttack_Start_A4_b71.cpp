@@ -2,7 +2,7 @@
 // clears the flag at +0x30 and the counter at +0x34, copies the value at +0xec of +0x28, picks a random
 // side (+-1.0) and, when the owner tracks an object (+0x220), hooks the callback fn_710063e878 up to it
 // (link at +0x40, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"

@@ -1,6 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): bends a limb of two bones so that its end reaches a target: the angles of its
 // root, its middle and its end, with a twist round the line to the target. A target out of reach is pulled in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkMatrix44Words.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"

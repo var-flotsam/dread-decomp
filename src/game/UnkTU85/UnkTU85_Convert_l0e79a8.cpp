@@ -1,6 +1,6 @@
 // Unit 85: gets a reflected field's value (through its accessor, or straight from the object at
 // a byte offset, typed by the field's type) and converts it into the destination typed reference.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

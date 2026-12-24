@@ -1,5 +1,5 @@
 // CCharClassPlayVibrationEvent's unit (tools/tu_map.py): the event's run, creating the effect (fn_7100d7c614) from a description as src/game/CHyperBeamGun.cpp builds one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

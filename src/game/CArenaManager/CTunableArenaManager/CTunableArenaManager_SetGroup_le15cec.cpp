@@ -1,7 +1,7 @@
 // CArenaManager::CTunableArenaManager's unit (tools/tu_map.py): makes `item` (a spawn group) the arena
 // entry's current group: stops the old one, points the entry at the new one, turns its members off and
 // back on by the blackboard flag, and stores the group's name in the scenario's section.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkNoArg.h"
 #include "base/UnkStrIdTable.h"

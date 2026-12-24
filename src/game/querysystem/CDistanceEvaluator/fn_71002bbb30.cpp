@@ -1,5 +1,6 @@
 // Constructor of a query-system parameter named "DIST": runs the base constructor, sets the vtable, initialises its fields
 // and names the parameter with the string id built from its tag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkQueryParam.h"
 #include "game/querysystem/CEvaluator.h"

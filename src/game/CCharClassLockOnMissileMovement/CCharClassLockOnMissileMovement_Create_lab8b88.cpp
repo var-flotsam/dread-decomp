@@ -1,6 +1,6 @@
 // CCharClassLockOnMissileMovement's unit: creates the lock-on marker at +0x858 when there is none, places it
-// on the owner, and sets it up from the movement's tunable (size, colour, visibility). Names and layouts are
-// placeholders.
+// on the owner, and sets it up from the movement's tunable (size, colour, visibility).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

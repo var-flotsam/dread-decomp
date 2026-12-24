@@ -1,5 +1,5 @@
 // UnkTU1386: clamps the colour stored in an object to be non-negative and stores it in the
-// data of its owner. Names and layouts are placeholders.
+// data of its owner. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

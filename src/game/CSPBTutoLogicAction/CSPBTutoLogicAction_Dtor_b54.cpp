@@ -3,7 +3,7 @@
 // registration in a component's +0x68 set (+0x198, {set, obj, fn}), the embedded CSPRTutoLogicAction-like
 // object (+0xa0, its destructor fn_7100a53508), the two lazily resolved references' callback lists
 // (+0x60 and +0x20, the list vtable g_unk_7101a20950 over g_unk_7101a20998), then the logic-action base
-// destructor (fn_7100a55ab8). Names are placeholders.
+// destructor (fn_7100a55ab8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"

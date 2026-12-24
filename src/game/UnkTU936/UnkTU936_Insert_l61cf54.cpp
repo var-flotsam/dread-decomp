@@ -1,6 +1,7 @@
 // Unit 936 (tools/tu_map.py): inserts a copy of a 0x20-byte polymorphic entry (a vtable, a string id and two
 // words) at an index of an array of them, moving the later entries up one place; inserting at the end is an
-// inlined push-back. Either way the array grows first when it is full. Names and layouts are placeholders.
+// inlined push-back. Either way the array grows first when it is full.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

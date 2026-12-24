@@ -1,6 +1,6 @@
 // CType (unit 81): the type a type is serialized as. Its "sSerializationType" attribute names it
 // by string id, looked up in the registry of types by hash; a type without one is its own.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

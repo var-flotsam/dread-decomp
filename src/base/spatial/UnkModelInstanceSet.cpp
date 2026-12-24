@@ -3,7 +3,7 @@
 // (fn_7100147c4c constructs one around the polymorphic node of unit 287 at +0x18) that holds a
 // counted resource, kept in a chained hash set of pointers like the registry of
 // src/base/spatial/UnkDecalProjector.cpp; and a list of shared (atomically counted) playing
-// instances dropped by state. Names and layouts are placeholders.
+// instances dropped by state. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

@@ -1,6 +1,6 @@
 // CAutsharpAIComponent unit: takes hold of the wall while the owner walks its path, once its target is near, level
 // with it and not playing the release animation, and the path toward the target ends within 5 of the path's end: it
-// sets the hold flag and switches the collider. Names and layouts are placeholders.
+// sets the hold flag and switches the collider. Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/global/CStrId.h"

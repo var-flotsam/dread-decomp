@@ -1,7 +1,7 @@
 // CCharClassLiquidPoolComponent (tools/tu_map.py; the name from reflection): after the base step
 // (fn_7100a45cac), passes vf_0x208 whether the pool is active (the game manager's flag at +0x2441,
 // else its own at +0xc11), moves its registration (+0xbe8) to the game manager's deferred set at
-// +0x1e28 and runs fn_7100900cf4. Names and layout are placeholders.
+// +0x1e28 and runs fn_7100900cf4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"

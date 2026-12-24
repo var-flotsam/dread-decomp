@@ -2,7 +2,7 @@
 // (fn_7100369c44) and two steps of its own, then, unless the rate (+0xdc of the block at +0x146c8) is within
 // 0.001 of zero, advances the block's value at +0xd4 by the rate times the frame time, clamped to the
 // range at +0x634/+0x638 of the block's object (reaching a bound stops the rate), and applies it
-// (fn_71006badf4). Ends with fn_71006ba90c.
+// (fn_71006badf4). Ends with fn_71006ba90c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CShelmitAIComponent.h"
 #include "types.h"
 #include "game/UnkBehaviorTree.h"

@@ -1,5 +1,6 @@
 // Unit 2742: writes an unsigned integer into a property bag under a key that has no record yet: the value
-// goes to the end of the stream and a record of kind 'u' is appended. Names and layouts are placeholders.
+// goes to the end of the stream and a record of kind 'u' is appended.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "game/PropertyBag.h"
 #include "game/UnkRecordLookup.h"

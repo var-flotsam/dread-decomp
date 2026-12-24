@@ -1,5 +1,5 @@
 // Unit 243: activates one slot of an object that draws quads, creating the slot's zeroed per-corner arrays and its
-// two pooled buffers, and counts the active slots. Names and layouts are placeholders.
+// two pooled buffers, and counts the active slots. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

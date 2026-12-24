@@ -1,8 +1,8 @@
 // CPowerBombMovement's unit (tools/tu_map.py unit 1612): the power bomb's update. Before it goes off it
 // runs the bomb movement's update; while the blast grows it eases its radius in, hurts what it reaches
 // and flashes the screen once it is full; then it pulls the X parasites outside it in, shrinks, and
-// lets them go when it is gone; once done it waits to remove its owner. Names and layouts are
-// placeholders.
+// lets them go when it is gone; once done it waits to remove its owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

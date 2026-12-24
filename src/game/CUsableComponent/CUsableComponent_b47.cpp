@@ -1,6 +1,6 @@
 // CUsableComponent unit (tools/tu_map.py, the name from reflection): sets the flag at +0xfb and gives the
 // owner, and the actor at +0xe0's +0x10 when there is one, one of two timeline keys for it, then runs
-// the update. Names and layouts are placeholders.
+// the update. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CUsableComponent.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The C++ runtime hooks the engine's static initialisers use: __cxa_atexit (fn_7100000250 in

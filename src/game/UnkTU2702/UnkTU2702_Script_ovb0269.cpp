@@ -3,8 +3,8 @@
 // name, builds "<name><suffix>" (the suffix is a global string whose use counter is bumped) and calls
 // the script function of that name with the owner. fn_710110fec0 turns the owner's effect object
 // (+0x218) to the owner's up axis (matrix column 1), sends it a parameter block whose two vectors are
-// the object's own direction (vtable slot 0x370), and clears the object's flag at +0x1a08. Names and
-// layouts are placeholders.
+// the object's own direction (vtable slot 0x370), and clears the object's flag at +0x1a08.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

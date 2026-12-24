@@ -1,6 +1,6 @@
 // engine::scene::CSceneSlot: forwarding a request to the object at 0xa0 (fn_7100202d9c, the handler
-// src/game_71001e2acc/fn_71001fd540.cpp calls), false when the slot has none. Layouts are
-// placeholders.
+// src/game_71001e2acc/fn_71001fd540.cpp calls), false when the slot has none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkItem_71001fd540;

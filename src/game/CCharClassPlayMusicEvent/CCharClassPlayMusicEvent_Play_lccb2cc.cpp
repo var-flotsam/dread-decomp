@@ -1,6 +1,6 @@
 // CCharClassPlayMusicEvent: plays the event's music file. A ".wav" file goes to the music manager as a
-// one-path request named "MusicEvent"; anything else is played directly by name. Names and layouts are
-// placeholders.
+// one-path request named "MusicEvent"; anything else is played directly by name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkCopyVec_b56.h"

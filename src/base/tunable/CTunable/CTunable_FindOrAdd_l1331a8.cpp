@@ -1,5 +1,6 @@
 // base::tunable::CTunable's unit: the record named `name` in the array; when there is none, one is added at
-// the end (cleared, then constructed by fn_7100133e28) and given the name. Names and layouts are placeholders.
+// the end (cleared, then constructed by fn_7100133e28) and given the name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CStrId.h"

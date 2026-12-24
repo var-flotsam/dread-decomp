@@ -1,6 +1,6 @@
 // sound::SGUISoundEventsSelector's unit: how well a selector's events fit a GUI display object. Each
 // event is tested from the last to the first against the object and then its parents; every parent
-// stepped over scales that event's share by 0.8. Names and layouts are placeholders.
+// stepped over scales that event's share by 0.8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

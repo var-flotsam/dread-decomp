@@ -1,6 +1,6 @@
 // Unit 2666 (Lua bindings): looks up the object named by argument "s" and returns a table ("t") mapping
 // the name of each entry in its trigger list to the name of the entry's character class ("" when it has
-// none). Names and layouts are placeholders.
+// none). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CStrId.h"

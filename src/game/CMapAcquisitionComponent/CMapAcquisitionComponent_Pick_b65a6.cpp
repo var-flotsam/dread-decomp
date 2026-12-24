@@ -1,5 +1,5 @@
 // CMapAcquisitionComponent's unit: picks one of two members of the object at +0x7f8 by a flag (+0x539 or
-// +0x7b9). Names are placeholders.
+// +0x7b9). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMapAcquisitionTarget_b65a6 {

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A component's table of blackboard ids for the properties a unit registers (the polymorphic property

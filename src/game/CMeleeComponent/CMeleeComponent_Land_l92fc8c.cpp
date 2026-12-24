@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: lands a melee hit on another actor: a damage request to its life component
 // (flag 0x40000 while the owner plays a dash melee track), else its AI is told, else its hit receiver, else an
-// item's life component takes 1000 damage. Names and layouts are placeholders.
+// item's life component takes 1000 damage. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"

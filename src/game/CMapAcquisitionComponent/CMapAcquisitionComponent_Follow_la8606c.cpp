@@ -1,6 +1,6 @@
 // CMapAcquisitionComponent's unit: when the owner (+0x30) has a timeline (+0x2e8) it is sent the id
 // g_unk_710164b588, then the component's listener (+0x820) follows that timeline and calls fn_7100a8860c.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"

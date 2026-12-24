@@ -1,4 +1,5 @@
 // Constructor: base constructor, then this class's vtable (external, so via the GOT under PIC).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBase_7100416db8 {

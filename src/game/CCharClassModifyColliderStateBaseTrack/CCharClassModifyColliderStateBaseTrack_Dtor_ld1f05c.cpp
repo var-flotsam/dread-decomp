@@ -1,6 +1,6 @@
 // From unit 2452 (CCharClassModifyColliderStateBaseTrack): the track's destructor, which releases
 // its six groups of string ids and id lists, last to first, then runs the base track's.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CTrack.h"

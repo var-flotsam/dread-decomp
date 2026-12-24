@@ -2,7 +2,7 @@
 // and maximum corners, the same shape as COBox2D's size setter (src/base/spatial/COBox2D_Setters.cpp,
 // fn_7100110a54): each reads a 2D vector out of a value holder (in place, or behind a pointer when the
 // holder is in mode 1 or its type is wider than 8 bytes) and answers a 0x18-byte status {0, 0, 2, 1}.
-// Names of the holder's parts are placeholders.
+// Names of the holder's parts are placeholders. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

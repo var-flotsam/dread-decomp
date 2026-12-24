@@ -1,6 +1,6 @@
 // CLightsDef's unit (tools/tu_map.py): copies a 0x60-byte record in at an index of the unit's array
-// (base::global::CRntVector's layout), moving the later records up one place. Names and layouts are
-// placeholders.
+// (base::global::CRntVector's layout), moving the later records up one place.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CSegmentLightComponent's unit (tools/tu_map.py): reflected colour setters of the light reached through the
 // owner's +0x58 object (+0x138, +0x78), each component kept at 0 or more, and a setter forwarding a float
-// argument to the +0x20 block of the +0x58 object. Names and layouts are placeholders.
+// argument to the +0x20 block of the +0x58 object. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

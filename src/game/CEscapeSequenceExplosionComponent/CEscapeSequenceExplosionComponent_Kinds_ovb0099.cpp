@@ -1,6 +1,6 @@
 // CEscapeSequenceExplosionComponent unit (tools/tu_map.py): the game manager's list of the objects
 // registered under the string id of an explosion kind. Kinds 0, 1 and 2 name the unit's three static
-// ids; any other kind keeps "SmallExplosion". Names and layouts are placeholders.
+// ids; any other kind keeps "SmallExplosion". Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CEscapeSequenceExplosionComponent.h"
 #include "game/UnkGameManager.h"

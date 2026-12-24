@@ -1,6 +1,6 @@
 // Unit 2510: registers an actor with the tracker. It keeps a weak reference to the actor, links the
 // actor back to the tracker and either refreshes the tracker or keeps a second weak reference, or
-// hands the actor to the tracker's records. Names and layouts are placeholders.
+// hands the actor to the tracker's records. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionComponent.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"

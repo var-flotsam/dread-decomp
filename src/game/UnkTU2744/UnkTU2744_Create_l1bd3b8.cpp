@@ -1,7 +1,7 @@
 // Unit 2744 (gui manager): the pool's creator for 0x160-byte tagged objects: the object is built, its
 // sub-object at +0x18 prepared and, for a non-empty path, loaded (one that fails is destroyed and freed);
-// the rest are added to the pool's chained hash set and returned, also through `out`. Names and layouts are
-// placeholders.
+// the rest are added to the pool's chained hash set and returned, also through `out`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

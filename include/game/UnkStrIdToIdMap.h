@@ -1,7 +1,7 @@
 #pragma once
 
 // A hash map from string id to string id whose nodes are also kept in a list (unit 2604 of tools/tu_map.py
-// erases from it: fn_7100f8ede4). Names and layouts are placeholders.
+// erases from it: fn_7100f8ede4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

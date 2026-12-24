@@ -1,5 +1,5 @@
 // Calls the base routine on the component, then fn_71004f0648 on the member at +0x2a700 with a
-// temporary copy of the other's string id (+0x30).
+// temporary copy of the other's string id (+0x30). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

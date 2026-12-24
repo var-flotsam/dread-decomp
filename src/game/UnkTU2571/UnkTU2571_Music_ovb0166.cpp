@@ -2,7 +2,8 @@
 // that can be stopped (fn_7100ec9a24) and started (fn_7100ec9640: its toggle, labels and music mode, via the
 // music manager created on first use as src/game/GUI/CPowerDescriptionComposition/
 // CPowerDescriptionComposition_Show_ovb0087.cpp), and a store of counters (enabled flag at +0x8) kept in the game manager's
-// blackboard (fn_7100ec78e8 writes true under a name). Names and layouts are placeholders.
+// blackboard (fn_7100ec78e8 writes true under a name).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

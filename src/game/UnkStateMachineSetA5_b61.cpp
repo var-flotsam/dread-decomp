@@ -2,7 +2,7 @@
 // src/game/UnkStateMachineSet_b60.cpp, copied here with _b61 names): the request stores the pending id,
 // gives up past the last state or while busy, and otherwise switches state. Larger caller shapes:
 // requests after a base call and before a virtual tail call, behind timers, behind message tests.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): the subarea-change message handler. It stops the running attack and sends the
-// owner the AI's drop track, unless a track of the attack keeps it. Names and layouts are placeholders.
+// owner the AI's drop track, unless a track of the attack keeps it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

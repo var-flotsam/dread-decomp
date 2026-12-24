@@ -2,7 +2,7 @@
 // takes the weak handle of its owner; the update copies the object's colour (+0xa0) when it is flagged
 // pending, then blends from it towards the target colour over the duration (fn_71011c1764 blends, the
 // result goes to the object through fn_71011cfc24) and, once the time is up, parks the timer
-// (elapsed 0, duration -1). Names and layouts are placeholders.
+// (elapsed 0, duration -1). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkFadeColor_b0242.h"
 #include "game/UnkTU2746.h"
 #include "game_s2/WeakHandle.h"

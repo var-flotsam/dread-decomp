@@ -1,5 +1,6 @@
 // Unit 2594 of tools/tu_map.py (no name hint): closes the slot whose key matches (counted at +0x30), clears
-// the key's link and tells each of the slot's parts (vtable slot 0x98). Names and layouts are placeholders.
+// the key's link and tells each of the slot's parts (vtable slot 0x98).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSlotObj_b256 {

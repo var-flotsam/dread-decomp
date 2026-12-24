@@ -1,6 +1,7 @@
 // Flushes a pending request: if the dirty flag is set, clears it, submits the two stored
 // requests to the manager singleton with the full mask, empties both path lists and resets
 // the two string ids to the global default and the priority to the maximum.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

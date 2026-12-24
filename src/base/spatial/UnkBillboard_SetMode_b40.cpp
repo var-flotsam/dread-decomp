@@ -1,7 +1,8 @@
 // From unit 243 of tools/tu_map.py (the billboard of src/base/spatial/UnkBillboard.cpp): sets the
 // blend mode (kept at 0x2f0) unless the billboard is locked (the byte at 0x375), writing the matching
 // words into its material at 0x1a8. The word at +0x18 has no type-based alias information (the
-// original reloads the material after storing it). Names and layouts are placeholders; fields are
+// original reloads the material after storing it). Inferred names, layouts and comments are unchecked unless marked;
+// fields are
 // written by offset.
 #include "types.h"
 

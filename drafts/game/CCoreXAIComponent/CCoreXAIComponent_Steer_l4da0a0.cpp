@@ -1,6 +1,7 @@
 // CCoreXAIComponent unit (tools/tu_map.py unit 759): steers the movement towards the target at the AI's speed,
 // turning by at most the turn limit once the turn delay has passed, and slows down along each axis near the bounds
-// of the area; it also plays the volley's timeline on a timer. Names and layouts are placeholders.
+// of the area; it also plays the volley's timeline on a timer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

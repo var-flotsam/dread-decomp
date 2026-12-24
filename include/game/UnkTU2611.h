@@ -2,7 +2,7 @@
 
 // UnkTU2611: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2611,
 // 0x7100fa99bc-0x7100fadb10). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMask.h"
 #include "base/global/CStrId.h"
 #include "types.h"

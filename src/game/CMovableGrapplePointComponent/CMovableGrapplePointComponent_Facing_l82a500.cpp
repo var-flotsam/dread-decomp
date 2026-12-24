@@ -1,5 +1,6 @@
 // CMovableGrapplePointComponent's unit: turns (x, 0) by the owner's y angle and picks one of two
-// parts of the large reflection singleton by the sign of the result. Names and layouts are placeholders.
+// parts of the large reflection singleton by the sign of the result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkXformNode.h"

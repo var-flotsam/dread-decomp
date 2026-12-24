@@ -1,4 +1,5 @@
 // Constructor with no base: vtable, two scalar fields, and a member built with arguments.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMember_710059c644 {

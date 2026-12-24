@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): enters a mode. When asked to come back to it, the mode is stored (+0x6f0)
 // and entry 4 is shown first; otherwise the mode's own entry is shown. Either way the state machine at +0x918 is
-// asked for the entry's state. Names and layouts are placeholders.
+// asked for the entry's state. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/UnkTU1689.h"
 #include "types.h"

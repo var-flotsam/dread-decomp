@@ -1,6 +1,6 @@
 // CCharClassAutclastAIComponent's unit (tools/tu_map.py): one of two string ids of the game manager's id
 // table (game/UnkGameManagerIdTable.h), +0x23b0 when the owner's AI (+0x218) is in state 4 (fn_71010cc3a4),
-// +0x23a8 otherwise. Names are placeholders.
+// +0x23a8 otherwise. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CEnemyMovement.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // base::reflection (unit 81): whether a reflected object's class (vtable slot 0) is `type` or
 // derives from it. As fn_710009d50c inlined, except that the object's class is not tested for
-// null before the first comparison.
+// null before the first comparison. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "types.h"
 

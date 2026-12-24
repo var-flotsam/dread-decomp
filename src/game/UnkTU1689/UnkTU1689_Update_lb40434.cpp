@@ -1,6 +1,6 @@
 // Unit 1689 (GUI::CMapMenuController area): steps a show/hide transition and, when shown, fades in
 // a caption object and a text label, then drives the transition toward the new state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/global/CRntString.h"
 #include "game/GUI/CLabel.h"

@@ -1,5 +1,6 @@
 // GUI::CMapMenuController unit (tools/tu_map.py): looks the string id at +0x4a8 up in the world held by the
-// game manager (fn_7100e94428) unless it is the empty id. Names and layouts are placeholders.
+// game manager (fn_7100e94428) unless it is the empty id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
 #include "types.h"

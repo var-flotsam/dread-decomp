@@ -1,6 +1,6 @@
 // CChozoWarriorAIComponent unit: a hit while the shield is up shows the target's melee hit effect at the hit
 // point, turned to the hit normal, and shows "Shield_SKN" on the owner at that point in the owner's frame;
-// otherwise the base handles the hit. Names and layouts are placeholders.
+// otherwise the base handles the hit. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkMatrix44Words.h"

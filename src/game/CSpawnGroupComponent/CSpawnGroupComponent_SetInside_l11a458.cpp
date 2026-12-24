@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit: fn_710111a458 sets whether the player is inside the group (+0x1b8).
 // Entering runs the trigger with a temporary list; leaving detaches the group's targets and objects,
 // releases both lists, calls the script's leave function and restarts the cooldown.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"

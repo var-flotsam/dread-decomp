@@ -1,6 +1,7 @@
 // Unit 2541 (the amiibo rewards): gives the reward of a scanned figure. The two "plus" figures raise the
 // maximum life or the missiles the first time; every figure refills one of them by a drawn amount, unless
-// its last scan's snapshot shows it was used already. Names and layouts are placeholders.
+// its last scan's snapshot shows it was used already.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntVector.h"

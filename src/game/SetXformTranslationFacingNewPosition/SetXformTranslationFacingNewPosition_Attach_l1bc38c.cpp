@@ -1,6 +1,6 @@
 // Unit 248 (tools/tu_map.py): drops the holder's pooled model, then, given an owner, creates a new one in the
 // scene registry's pool, reads its flags and steps from the model's keys and fits the holder's sphere around
-// the model's items. Names and layouts are placeholders.
+// the model's items. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <new>

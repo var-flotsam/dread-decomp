@@ -1,4 +1,4 @@
-// Static initialiser of CCubeMapComponent's unit.
+// Static initialiser of CCubeMapComponent's unit. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 

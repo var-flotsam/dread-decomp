@@ -1,6 +1,7 @@
 // UnkTU1428 (CMorphBallMovement's unit): the ball's rolling sounds for one step. Two states play a fixed
 // sound of their own (started on first need); the others keep the material's rolling sound in step with the
-// ground. The sound then fades in with the step and follows the owner. Names and layouts are placeholders.
+// ground. The sound then fades in with the step and follows the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

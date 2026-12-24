@@ -1,6 +1,6 @@
 // UnkTU257: the width of a label's text in its font. A control character 1 to 9 escapes the next
 // character (after 9 its code is a width of its own); colour tags "{c<digit>}" take no width.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU250.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

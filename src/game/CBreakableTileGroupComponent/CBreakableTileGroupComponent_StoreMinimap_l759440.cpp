@@ -1,6 +1,7 @@
 // CBreakableTileGroupComponent unit: brings the MINIMAP_TILES map (actor name -> the states of its tiles) of the
 // current scenario's blackboard section up to date with this group: its entry is replaced by the tiles as they
-// are now, or erased when the group shows on no minimap. Names and layouts are placeholders.
+// are now, or erased when the group shows on no minimap.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // Unit 2645: plays a sound file at a position through a sound player unless the player already holds
-// a sound for that path, with a sound description kept in a static. Names and layouts are placeholders.
+// a sound for that path, with a sound description kept in a static.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

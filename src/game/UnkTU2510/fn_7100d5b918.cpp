@@ -1,6 +1,6 @@
 // Unit 2510 (collision world): a shape swept by a 2D offset against every collider of a plain list (no
 // tree), keeping those whose layers and bounds overlap it and adding their sweep results.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkBvhBox.h"

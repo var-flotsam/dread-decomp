@@ -1,6 +1,6 @@
 // CNailongThornMovementComponent: fn_71006238ec sets up a damage request (fn_71008c1538) with one of
 // two tunable values of g_tunable_char_class_attack_component and copies the matching unit-static id into the request's
-// id at +0xb8, picked by the word at +0x5dc. Names and layouts are placeholders.
+// id at +0xb8, picked by the word at +0x5dc. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

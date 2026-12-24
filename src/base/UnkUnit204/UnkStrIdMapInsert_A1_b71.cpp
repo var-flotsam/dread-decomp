@@ -2,7 +2,7 @@
 // (the bucket is the string's 64-bit hash at +0x30, halves xored, modulo the bucket capacity): the
 // node holds a copy of the id and an 8-byte (unit 204) or 4-byte (unit 259) value, goes at the head of its bucket chain and the tail
 // of the list of all nodes (the layout of src/base/reflection/UnkUnit271_PairMapInsert_b61.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

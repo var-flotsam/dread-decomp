@@ -2,7 +2,7 @@
 // target body's object at +0x1f8 is not flagged and a shape query against the owner's entity at
 // +0x228 hits, the sign of the owner's facing is compared with the sign of the overlap along x; if
 // they agree and the owner is past the edge of the hit shape, the offset is added to both of two
-// fields of the output.
+// fields of the output. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/CModelUpdaterComponent.h"

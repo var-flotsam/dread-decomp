@@ -1,6 +1,6 @@
 // behaviortree::CChaseTargetAction's unit: whether the chaser has reached its target. Writes the answer to
-// *reached and returns false only when there is no owner, AI component or target. Names and layouts are
-// placeholders.
+// *reached and returns false only when there is no owner, AI component or target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

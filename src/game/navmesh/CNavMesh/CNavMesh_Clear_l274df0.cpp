@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: empties the mesh (cells, vertices, id maps, per-cell record arrays, items and links),
-// then hands the navmesh manager, created on first use, to fn_7100ebfa68. Names and layouts are placeholders.
+// then hands the navmesh manager, created on first use, to fn_7100ebfa68.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"

@@ -2,7 +2,7 @@
 // while the player's ghost aura (fn_7100308c74) is in states 3-6, its shinespark (fn_7100327d14) is
 // charged (state 4), or its movement stands on something (as fn_71007e8744 tests it). Otherwise, when
 // the sender is one of the two unit statics, sets the flag at +0xd0, else runs fn_71007e8374.
-// Returns 0. Names and layouts are placeholders.
+// Returns 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

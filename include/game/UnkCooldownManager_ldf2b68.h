@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkCooldownManager_ldf2b68: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkCooldownManager_ldf2b68: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBlackboard.h"
 #include "game/UnkTU39.h"
 #include "types.h"

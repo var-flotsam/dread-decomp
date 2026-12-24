@@ -1,5 +1,5 @@
 // CBaseBigFistAIComponent unit: true when the target's x lies within `range` of the owner's x and a
-// flag on the target is set. Names and layouts are placeholders.
+// flag on the target is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

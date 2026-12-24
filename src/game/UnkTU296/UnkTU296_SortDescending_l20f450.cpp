@@ -1,6 +1,6 @@
 // Unit 296: sorts a range of pointers (lo to hi, inclusive) in descending order of the key at +0xd0
 // of the objects, storing each object's new position in +0xd8: a quicksort around the middle key,
-// and a bubble sort for ranges of at most five. Names and layouts are placeholders.
+// and a bubble sort for ranges of at most five. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSorted_ovb0262t {

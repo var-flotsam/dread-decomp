@@ -1,6 +1,6 @@
 // CAbility and its subclasses (CAbilityShinespark, CAbilitySonar, CAbilitySpeedBooster): tests of
 // the ability's state at 0xb4, where state 7 defers to the state of the ability at 0x20 (and stays
-// 7 without one). The states' meanings are unknown; names are placeholders.
+// 7 without one). The states' meanings are unknown; inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAbilityState {

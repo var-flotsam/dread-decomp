@@ -1,5 +1,5 @@
 // Sets a menu's two string ids (0x780, 0x788), marks it changed (0x7a4) and sets its state at
-// 0x588 to 4.
+// 0x588 to 4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

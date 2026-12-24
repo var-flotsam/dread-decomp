@@ -1,6 +1,6 @@
 // Unit 426 (tools/tu_map.py): the resource manager registers itself, as the factory of three resource
-// types (the "playdef" and "playdata" types among them), with the global registry. Names and layouts
-// are placeholders.
+// types (the "playdef" and "playdata" types among them), with the global registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

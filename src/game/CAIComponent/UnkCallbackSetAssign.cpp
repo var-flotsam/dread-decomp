@@ -1,7 +1,8 @@
 // A copy of fn_7100a955cc (src/game/CCharClassWaterPoolComponent/CCharClassWaterPoolComponent_Assign.cpp)
 // for the callback-set array type of unit 2702 (tools/tu_map.py; hint CAIComponent): the copy assignment
 // truncates the array to nothing, reserves the source's capacity and pushes a copy of each source
-// element, through this type's own Truncate, Reserve and PushBack. Names are placeholders.
+// element, through this type's own Truncate, Reserve and PushBack.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkTU2702.h"
 

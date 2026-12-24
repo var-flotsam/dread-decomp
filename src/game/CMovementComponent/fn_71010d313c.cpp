@@ -1,6 +1,6 @@
 // CMovementComponent unit: probes the navigation mesh (fn_7100ebfa7c) along the segment from the owner's
 // position (+0x44/+0x54) in the horizontal direction of dir, reach long; on a hit stores the point found and
-// the cell and side. Returns whether it hit. Names and layouts are placeholders.
+// the cell and side. Returns whether it hit. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // The static initialiser of sound::CAudioPresets's unit (2648, helpers in game/UnkTUInit.h): the header with
 // its two floats and flag, the class, the preset dictionary's iterator value types and the dictionary itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

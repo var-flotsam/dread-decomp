@@ -2,7 +2,7 @@
 // src/base/reflection/CEnumType/fn_7100099468.cpp (fn_71000ce8b8, fn_71000d0f1c) and with its
 // types: the iterator refers to the element past the end when there is one, then is copied out
 // and synced out of line, and the temporary's id is released. fn_71000ce990 over the default
-// pool's ids, fn_71000d0ff4 over CFilePathStrId's. Names are placeholders.
+// pool's ids, fn_71000d0ff4 over CFilePathStrId's. Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCollectionIter.h"

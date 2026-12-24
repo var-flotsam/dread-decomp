@@ -1,7 +1,7 @@
 // CBlackboard unit (tools/tu_map.py, the name from reflection): the reflected CreateSection(sKey)
 // (game/CBlackboard.h): builds a section under the string-id argument as fn_71010472e0 does, without
 // looking for an existing one first, adds it through vf_0x28 and returns it as a reflected
-// CBlackboard::CSection pointer (fn_7101045d7c). Names and layouts are placeholders.
+// CBlackboard::CSection pointer (fn_7101045d7c). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/reflection/ReflectedAttributes.h"

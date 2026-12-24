@@ -1,6 +1,6 @@
 // CEnemyMovement unit: stops the movement. Runs the base step, unhooks the link at +0x1be8 from the
 // weak target and drops the handle, then requests state 0 ("none" 5) from the state machine at +0x838.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/CCharacterMovement.h"
 #include "game_s2/WeakHandle.h"

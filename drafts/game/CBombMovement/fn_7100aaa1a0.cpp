@@ -1,6 +1,6 @@
 // CBombMovement's unit (tools/tu_map.py unit 1610): the bomb's update. Moves the owner by its velocity, spins
 // it, runs the arm timer and the two charge ramps, explodes once the lifetime is up, and orbits the owner
-// around a followed shape as that shape turns. Names and layouts are placeholders.
+// around a followed shape as that shape turns. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

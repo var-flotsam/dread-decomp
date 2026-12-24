@@ -1,7 +1,7 @@
 // CPoisonFlyDiveAttack's unit: fn_7100631650, while the flag at +0x58 is set, keeps the owner at its distance
 // from its target. When it is too close (or crowded by the registry's other actors) its navigation is sent a
 // point away from the target, cut short where the swept body hits something; otherwise the owner is only
-// turned towards the target. Names and layouts are placeholders.
+// turned towards the target. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

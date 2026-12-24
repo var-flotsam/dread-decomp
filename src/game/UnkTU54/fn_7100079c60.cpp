@@ -1,5 +1,5 @@
 // Unit 54: a rotation frame from a direction and an up vector: rows side, corrected up, direction.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkMat4f.h"

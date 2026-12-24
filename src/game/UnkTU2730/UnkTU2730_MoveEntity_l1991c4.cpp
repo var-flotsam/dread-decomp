@@ -1,6 +1,6 @@
 // Unit 2730: takes an entity out of the pending list of weak handles and, unless the tracked list has it,
 // adds it back to the pending list in some cutscene states and to the tracked one otherwise.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

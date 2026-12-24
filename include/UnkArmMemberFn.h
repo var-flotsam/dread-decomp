@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Calls a pointer to member function that the game stored, in the ARM C++ ABI's encoding.

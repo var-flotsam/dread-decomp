@@ -1,6 +1,6 @@
 // Unit 2566 (tools/tu_map.py; hint CMinimapManager::CTunableMinimapManager): the hashed set's insert of a
-// new node for a key, whose value is four default minimap parts and an empty id. Names and layouts are
-// placeholders.
+// new node for a key, whose value is four default minimap parts and an empty id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/ChainedHashSet.h"

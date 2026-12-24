@@ -1,7 +1,7 @@
 // An object with a Transform at +0x84 (include/game/UnkXformNode.h). fn_71001bc8a4 sets its
 // rotation angles when the object is active (+0x81); fn_71001bc740 moves it, first turning it
 // to face the new position when +0x80 is set (direction to angles by fn_710007a7f0, plus 1.57
-// on x). Both mark it dirty (+0x82).
+// on x). Both mark it dirty (+0x82). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 

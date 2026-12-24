@@ -1,7 +1,7 @@
 // CLifeComponent's unit (tools/tu_map.py unit 2715): the property handler. Writes out the life (+0x50), a
 // flag for state 2, the shield (+0x54) and the shield's share of the life; reads three floats, a name and
-// runs a refresh. Other properties go to the base handler (fn_71010c4250). Names and layouts are
-// placeholders.
+// runs a refresh. Other properties go to the base handler (fn_71010c4250).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "game/CLifeComponent.h"

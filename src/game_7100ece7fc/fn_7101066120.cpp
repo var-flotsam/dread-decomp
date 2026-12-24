@@ -1,6 +1,7 @@
 // The destructor of the inline functor of a callback slot, out of line (the slot's own copies
 // inline it: src/game_7100ece7fc/fn_710106d7f8.cpp): restores the base vtable, detaches itself from
 // its object if attached, then releases the object (fn_7100232124).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBoundObj.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU341.h"

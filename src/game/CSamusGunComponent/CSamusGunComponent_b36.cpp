@@ -1,4 +1,5 @@
-// Functions in the CSamusGunComponent unit (tools/tu_map.py). Names and layouts are placeholders.
+// Functions in the CSamusGunComponent unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "types.h"
 

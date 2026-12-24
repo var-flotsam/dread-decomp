@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): places the icons of the records at +0xd643f0: refreshes each one, shows its
 // label and its two icons, pins the first icon to the view's edge when the record is out of sight, and draws the
-// three now or, for a held-back kind of icon, hands them to the second pass. Names and layouts are placeholders.
+// three now or, for a held-back kind of icon, hands them to the second pass.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkTU2566.h"

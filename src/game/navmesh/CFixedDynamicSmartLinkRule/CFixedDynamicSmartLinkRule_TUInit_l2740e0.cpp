@@ -1,6 +1,6 @@
 // Static initialiser of navmesh::CFixedDynamicSmartLinkRule's unit (helpers in game/UnkTUInit.h): the
 // header, twelve unit directions around the circle, the SMask class, its vector's iterator value
-// types and the vector type. Names and layouts are placeholders.
+// types and the vector type. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

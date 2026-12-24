@@ -1,5 +1,5 @@
 // CCharacterMovement (unit 1445): whether a shape, shrunk by `offset` for the query, overlaps anything in
-// the collision tracker at `pos`. Names and layouts are placeholders.
+// the collision tracker at `pos`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkBox2D.h"

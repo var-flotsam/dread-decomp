@@ -1,6 +1,6 @@
 // behaviortree::CGoToPointAction's unit: notes whether the owner is within the action's radius of its target
 // point (in the plane while its movement is in mode 1), then stops the navigation and, when the settings ask for
-// it, the enemy movement. Names and layouts are placeholders.
+// it, the enemy movement. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"

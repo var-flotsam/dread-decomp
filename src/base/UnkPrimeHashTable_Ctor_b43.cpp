@@ -1,5 +1,6 @@
 // More copies of fn_71001ee1f0 (src/base/UnkPrimeHashTable_Ctor_b42.cpp), the constructor of a hash table
-// whose bucket count is rounded up to a prime, in further units. Names and layouts are placeholders.
+// whose bucket count is rounded up to a prime, in further units.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

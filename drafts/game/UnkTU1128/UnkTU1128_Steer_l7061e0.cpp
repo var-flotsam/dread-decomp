@@ -1,6 +1,6 @@
 // UnkTU1128's unit (tools/tu_map.py): runs the walker's side search from the owner toward the navigation
 // target and sends the movement (+0x218) a steering request along the side found.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <cmath>
 #include <functional>

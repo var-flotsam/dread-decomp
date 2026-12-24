@@ -1,6 +1,7 @@
 // Unit 2702 (CAIComponent): the "move element to index" function of the callback-set array: an index past the
 // end of a growable array grows it first; the element at the index is then assigned from the given one, whose
-// callbacks are emptied and whose owner is released. Names and layouts are placeholders.
+// callbacks are emptied and whose owner is released.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "game/UnkFlatSetVector_7101a20950.h"

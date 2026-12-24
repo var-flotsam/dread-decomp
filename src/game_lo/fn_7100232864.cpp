@@ -1,5 +1,6 @@
 // Sets a boolean state flag on an object; when it changes, notifies the object through one of two
 // virtual hooks (on/off) unless the 0x1b0 flag is set with no 0x1a8 pointer, then always reports the new value through another one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStruct_7100232864;

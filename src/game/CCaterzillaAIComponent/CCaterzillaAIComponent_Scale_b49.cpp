@@ -1,7 +1,7 @@
 // CCaterzillaAIComponent (tools/tu_map.py): after the base routine (fn_7101111c24) fills `out`, scales
 // its two vectors (+0x60, +0x6c) by the component's factor (+0x14728) while +0x14724 is set. The
-// factor is read again for the second vector (a float store could change it). Names and layouts are
-// placeholders.
+// factor is read again for the second vector (a float store could change it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2702.h"
 #include "types.h"
 

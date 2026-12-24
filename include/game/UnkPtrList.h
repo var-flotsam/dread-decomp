@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkPtrList: one definition for the 7 sources that each wrote it out. Name and layout are placeholders.
+// UnkPtrList: one definition for the 7 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkPtrListNode.h"
 #include "types.h"

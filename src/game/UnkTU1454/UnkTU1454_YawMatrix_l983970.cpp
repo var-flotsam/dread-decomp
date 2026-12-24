@@ -1,6 +1,6 @@
 // Unit 1454: builds a rotation matrix that turns towards the direction of the target's local matrix
 // (in the frame of its transform with the translation dropped), optionally clamped by a grapple tunable.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

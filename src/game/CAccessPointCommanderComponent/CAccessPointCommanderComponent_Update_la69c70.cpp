@@ -2,7 +2,8 @@
 // elapsed timer (+0xa1c), runs the base update, and on the first frame (+0x9e1) puts the player at the owner's
 // anchor, sends its movement to the access state and starts the use. When the countdown (+0xa18) runs out it
 // resolves the lazily resolved handle (+0x9d8), reopens the sub-area manager around the cutscene's stop, asks
-// both state machines for state 1 and releases the dialog. Names and layouts are placeholders.
+// both state machines for state 1 and releases the dialog.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/CountedRef.h"

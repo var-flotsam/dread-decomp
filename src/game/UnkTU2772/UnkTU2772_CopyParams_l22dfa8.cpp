@@ -1,5 +1,6 @@
 // nn::atk unit 2772: reads one voice's volumes, send settings and channel mask and applies them to a player
-// (fn_710122db9c); the second send block only when the voice has sends. Names and layouts are placeholders.
+// (fn_710122db9c); the second send block only when the voice has sends.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

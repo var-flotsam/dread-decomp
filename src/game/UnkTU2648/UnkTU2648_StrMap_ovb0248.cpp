@@ -2,7 +2,7 @@
 // bucket is the string's 64-bit hash at +0x30, halves xored, modulo the bucket capacity) whose
 // 0x5f0-byte nodes hold the key, a polymorphic 0x5d0-byte value, the links of the list of all nodes
 // and the link of the bucket chain (base::global::CRntDictionary). Its clear, and its inserts by copy
-// and by move. Names and layouts are placeholders.
+// and by move. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2647.h"

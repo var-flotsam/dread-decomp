@@ -1,6 +1,7 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): gives a collider to one billboard near a point. The groups
 // come nearest first: in one that has no collider yet, a random free billboard takes it; failing that, in a wide
-// group that has one, a random free billboard near the one that holds it. Names and layouts are placeholders.
+// group that has one, a random free billboard near the one that holds it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdlib>
 
 #include "base/global/CRntVector.h"

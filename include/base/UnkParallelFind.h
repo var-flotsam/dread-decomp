@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The lookup of a map kept as two parallel arrays (values, then the ids that name them, then a

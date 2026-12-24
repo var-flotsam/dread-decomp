@@ -1,5 +1,6 @@
 // Fills a box (two corners, 0x18 bytes) around the object's position when it has a position
 // object: x +-1150, y raised by 600 and then +-650, and z kept as is for both corners.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

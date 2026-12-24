@@ -1,5 +1,6 @@
 // CNailongAIComponent's unit (tools/tu_map.py): the owner's (+0x30) controller (+0x220) is sent ids 4 and 8
-// (swapped by the sign of the movement object's (+0x1f0) vector, past +-0.001). Names and layouts are placeholders.
+// (swapped by the sign of the movement object's (+0x1f0) vector, past +-0.001).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"

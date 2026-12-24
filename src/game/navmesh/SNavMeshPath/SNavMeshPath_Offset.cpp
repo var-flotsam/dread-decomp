@@ -1,5 +1,5 @@
-// In the navmesh::SNavMeshPath unit: moves the point at +0xc by an offset. Names and layouts are
-// placeholders.
+// In the navmesh::SNavMeshPath unit: moves the point at +0xc by an offset.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

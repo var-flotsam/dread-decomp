@@ -2,7 +2,7 @@
 // 0xf8 for fn_71001eef58, at 0xf6 for fn_71001eef74) reports it through its owner, which
 // forwards the report to the delegate at its +8 as a tail call of one virtual for "on" and the
 // next for "off"; the virtual receives the delegate and the item, not the flag. Also the pass of a
-// flag to a scene group's items (fn_71001ef280).
+// flag to a scene group's items (fn_71001ef280). Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/UnkSceneGroupItem.h"
 #include "engine/scene/UnkToggle.h"
 

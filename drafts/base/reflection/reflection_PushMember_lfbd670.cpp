@@ -1,7 +1,8 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): __index of the typed values: pushes the member named `name` of a
 // reflected value. A class pushes the field of that name (or a closure calling its method of that name);
 // a collection pushes one of its methods, or the element under the name as a key or, failing that, at the
-// name read as an index; a pointer passes the lookup on to its pointee. Names and layouts are placeholders.
+// name read as an index; a pointer passes the lookup on to its pointee.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "../../../lib/lua/lauxlib.h"

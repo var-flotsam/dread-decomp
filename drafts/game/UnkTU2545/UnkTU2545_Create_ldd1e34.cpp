@@ -1,6 +1,6 @@
 // Unit 2545 of tools/tu_map.py: the boss rush result screen's constructor. It sets up its state machine
 // (eight states, each with its enter, update and leave callbacks), enters state 1, and names its five time
-// rows' description and value texts. Names and layouts are placeholders.
+// rows' description and value texts. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/global/CStrId.h"

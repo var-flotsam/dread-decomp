@@ -1,6 +1,6 @@
 // CSamusHangMovementState (unit 1463): entering the hang. Puts the movement at the ledge's position, hands the
 // ledge to the kind-6 state, plays the hang action for the way Samus moves, turns her to the ledge and
-// registers the state's listener with it. Names and layouts are placeholders.
+// registers the state's listener with it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/UnkSList.h"
 #include "base/math/Vector3.h"

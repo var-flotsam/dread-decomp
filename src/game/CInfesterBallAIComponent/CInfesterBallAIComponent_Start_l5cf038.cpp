@@ -1,6 +1,6 @@
 // CInfesterBallAIComponent's unit (tools/tu_map.py, unit 898): the start. It resets the roll state, picks the
 // roll direction from the body's matrix, queues the first request and resets the owner's timeline entry.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"

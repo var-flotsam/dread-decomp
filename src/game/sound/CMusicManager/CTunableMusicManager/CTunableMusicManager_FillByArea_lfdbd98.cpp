@@ -1,5 +1,5 @@
 // sound::CMusicManager::CTunableMusicManager's unit: fills two requests from the music definitions of the
-// current scenario and area for one kind of music. Names and layouts are placeholders.
+// current scenario and area for one kind of music. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

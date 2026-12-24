@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): puts the map menu's widgets in the state of the entry it enters (the area
 // map, the global map, a dialog over the map or the way between two modes): the button labels, and each widget
-// shown or hidden, at once or faded. Names and layouts are placeholders.
+// shown or hidden, at once or faded. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"

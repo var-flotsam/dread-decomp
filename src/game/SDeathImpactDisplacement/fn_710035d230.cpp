@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the ECutPathMode, EXpawnAngPolicy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "../../game_s7/UnkStatics_710035d230.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // CEnemyLifeComponent's unit: sends the owner's animation the hit's own animation when it names one, else the
 // "hit from behind" one when the attacker stands behind the owner, else the plain hit one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActionSend.h"

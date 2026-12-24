@@ -1,7 +1,7 @@
 // The records of base::core::CAsset's unit (tools/tu_map.py unit 24): base::core::AssetTypePaths
 // (base/core/AssetTypePaths.h), the values of an AssetPathTable. This file holds the record's destructor
 // (fn_7100017ce8); the table dictionary's reserve (fn_7100017948) is a draft
-// (drafts/base/core/CAsset/fn_7100017948.cpp).
+// (drafts/base/core/CAsset/fn_7100017948.cpp). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/core/AssetTypePaths.h"
 #include "base/global/CFilePathStrId.h"

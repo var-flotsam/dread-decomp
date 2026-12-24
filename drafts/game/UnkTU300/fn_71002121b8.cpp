@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct Unk1_71002121b8 {

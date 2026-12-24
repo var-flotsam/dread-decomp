@@ -1,6 +1,6 @@
 // The complete-object destructor beside fn_71006de820 (CVulkranAttackManager::CTunableVulkranAttackManager
 // unit): restore the vtable, destroy the member at +0x18 (fn_710059c7b8) and drop the counted reference
-// at +0x8. Names and layouts are placeholders.
+// at +0x8. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkTU852.h"
 #include "game_s2/WeakHandle.h"

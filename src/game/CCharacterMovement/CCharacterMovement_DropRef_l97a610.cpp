@@ -1,5 +1,5 @@
 // CCharacterMovement unit: drops the weak reference at +0x398 when it refers to `target`.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

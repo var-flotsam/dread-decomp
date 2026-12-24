@@ -1,5 +1,5 @@
 // Unit 169: evaluates four Hermite key-frame curves at a time and stores the four results.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHermiteKey {

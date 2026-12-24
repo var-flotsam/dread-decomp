@@ -1,6 +1,6 @@
 // CCharClassPullableGrapplePointComponent's unit (tools/tu_map.py): its constructor, on the grapple
 // point base (fn_7100816b28): the vtable, two copies of the empty string id (base::global::CStrId::Empty()); the shape of fn_7100be0368 (src/game/CCharClassShowMessageEvent/CCharClassShowMessageEvent_b42.cpp).
-// Names and the layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

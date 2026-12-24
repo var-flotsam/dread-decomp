@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // behaviortree::PendingNode (inferred name; no reflection type, RTTI or string names it): an entry of a behaviour

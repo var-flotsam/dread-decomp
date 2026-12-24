@@ -1,7 +1,7 @@
 // From unit 2604 of tools/tu_map.py (0x7100f8af0c-0x7100f92a44, no reflected class): an entry of
 // three string ids (a name, a file path and another name) with a hash map whose nodes hold pairs
 // of ids. fn_7100f8db84 empties the map: it hands every node to the map's allocator, zeroes the
-// buckets and the count. Names and layouts are placeholders.
+// buckets and the count. Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100f8da4c (the entry's destructor).
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

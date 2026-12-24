@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The constructor of CCharClassShootActivatorComponent, which its derived components call.

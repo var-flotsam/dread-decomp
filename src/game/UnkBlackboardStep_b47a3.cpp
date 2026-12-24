@@ -1,5 +1,6 @@
 // Unit of 0x7100ec78a0 (tools/tu_map.py, no name hint): when the flag at +8 is set, reads +0x30 of the game
-// manager's blackboard section named by g_unk_71729ce198 (0 when there is none). Names are placeholders.
+// manager's blackboard section named by g_unk_71729ce198 (0 when there is none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2571.h"

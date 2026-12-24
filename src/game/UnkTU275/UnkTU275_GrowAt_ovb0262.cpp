@@ -1,5 +1,6 @@
 // Unit 275: the element accessor of a growable array of 16-byte elements that are copied word by
-// word and start out zeroed (base/global/CRntVector.h, GrowAt). Names are placeholders.
+// word and start out zeroed (base/global/CRntVector.h, GrowAt).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

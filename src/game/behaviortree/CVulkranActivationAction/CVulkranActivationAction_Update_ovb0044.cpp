@@ -1,5 +1,5 @@
-// behaviortree::CVulkranActivationAction's unit (tools/tu_map.py unit 1081). Names and layouts are
-// placeholders.
+// behaviortree::CVulkranActivationAction's unit (tools/tu_map.py unit 1081).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActivationAction_ovb0044.h"

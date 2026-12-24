@@ -1,6 +1,6 @@
 // CInputComponent (tools/tu_map.py unit 1326): feeds a list of input values to the block at +0xad0 for a
 // positive time step (first resetting the component and clearing its held state when asked), and reads such
-// a list from a recorded stream. Names and layouts are placeholders.
+// a list from a recorded stream. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntFile.h"

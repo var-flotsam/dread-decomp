@@ -1,6 +1,6 @@
 // CPhotoModeCameraCtrl (the name from reflection), fn_71009ca94c: the plain constructor, the same stores as the
-// in-place one in CPhotoModeCameraCtrl_Ctor_A4_b72.cpp without its closing virtual call. Names and layouts are
-// placeholders.
+// in-place one in CPhotoModeCameraCtrl_Ctor_A4_b72.cpp without its closing virtual call.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // From unit 281 of tools/tu_map.py (no reflected class): two queries forwarded to the scene at +0xa0
 // when there is one: whether it holds the given key (fn_71001ef3f8), and passing a flag on to the
-// item with the given id (fn_71001efb44). Names and layouts are placeholders.
+// item with the given id (fn_71001efb44). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "types.h"
 

@@ -2,7 +2,7 @@
 
 // UnkTU327: functions and globals of this translation unit that other files use (tools/tu_map.py unit 327,
 // 0x7100222970-0x710022323c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkLeftoverReg.h"
 #include "types.h"
 

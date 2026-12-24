@@ -1,6 +1,6 @@
 // Constructor of a node: runs its base constructor, sets the vtable, names seven string ids,
 // initialises its flag and number fields, leaves an id as the empty string and builds a string
-// with inline storage.
+// with inline storage. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

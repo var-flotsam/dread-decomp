@@ -5,7 +5,7 @@
 // first two words are cleared and the hash 0xdec1d0efc9e2415f is sent under that key with mode 1
 // (as src/game_s2/UnkSpitSend.h). Then the timer at +0x4 counts down by `dt` and, when it runs out,
 // fn_71005fe760 sends again. The ids' counts at +0x44 are raised and never lowered, as in the
-// original. Names and layouts are placeholders.
+// original. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

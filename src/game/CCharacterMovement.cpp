@@ -2,7 +2,7 @@
 // the downward collision probe fn_7100977e50: from the centre of the owner's bounding box (lifted
 // to at most a step height above its bottom) it casts a segment along a direction through the
 // collision tracker of the game manager's +0x608 (fn_7100d5c518) and accepts the first hit whose
-// normal faces the direction closely enough.
+// normal faces the direction closely enough. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"

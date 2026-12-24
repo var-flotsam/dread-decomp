@@ -1,6 +1,6 @@
 // Constructor: stores the vtable, default-constructs eight arrays (allocator flags 0xf), an
 // allocator handle and a ninth array (flags 0xe), sizes that array to 11 zeroed entries, and
-// clears the remaining fields.
+// clears the remaining fields. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

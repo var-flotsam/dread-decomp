@@ -1,6 +1,7 @@
 // CObsydomithonAttack's unit (tools/tu_map.py unit 945): with an Obsydomithon AI component and a character
 // class on the owner, starts the charge animation when in a charge pose track and in reach (and marks +0x54),
-// else runs the next step (fn_710062a3e8) unless the state rules it out. Names and layouts are placeholders.
+// else runs the next step (fn_710062a3e8) unless the state rules it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

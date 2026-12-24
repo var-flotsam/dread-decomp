@@ -1,5 +1,6 @@
 // Move-assignments of engine arrays (base/global/CRntVector.h): the elements are destroyed, then the
 // other array's storage and settings are taken over. One element type per copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/UnkElem138.h"

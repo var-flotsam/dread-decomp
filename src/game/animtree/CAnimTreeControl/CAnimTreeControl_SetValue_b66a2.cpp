@@ -1,6 +1,7 @@
 // animtree::CAnimTreeControl unit (tools/tu_map.py, the name from reflection): stores a non-negative value
 // twice (+0x30 and +0x34), then switches the control on (vf_0x78) or off (vf_0x80) when its active state
-// (the source's +0x8 positive and +0x4c clear) differs from `on`. Names and layouts are placeholders.
+// (the source's +0x8 positive and +0x4c clear) differs from `on`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "types.h"

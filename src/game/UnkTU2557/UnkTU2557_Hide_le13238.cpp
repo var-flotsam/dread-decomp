@@ -1,6 +1,6 @@
 // Unit 2557 (loading screen): hides the loading screen. In the mode flagged at +0xb8 it unregisters
 // the screen's GUI and render objects, then clears the progress and hides the sixteen icon pairs.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGuiDisplayObject.h"

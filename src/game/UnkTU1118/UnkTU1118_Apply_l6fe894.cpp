@@ -1,6 +1,7 @@
 // Unit 1118 (no class hint): an AI state takes a parameter block; for blocks of kind 2 or 4 that carry a
 // ready target, it resets its tracked indices and path, and when the owner's navigation record names this
-// state it hands its own ready object on (fn_71006fc7c4). Names and layouts are placeholders.
+// state it hands its own ready object on (fn_71006fc7c4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAIComponent.h"
 #include "game/UnkReadyObject_l6fe894.h"
 #include "game/UnkTU1118.h"

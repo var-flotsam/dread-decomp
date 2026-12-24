@@ -2,6 +2,7 @@
 // Handlers taking reflected values and returning a status record {0, 0, 2, 1}: calls with a
 // value and an optional pointer, a bounds reset over point lists, a string-id array copy and
 // erasing an element of an array of 0x58-byte polymorphic records.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <utility>
 

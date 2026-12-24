@@ -1,6 +1,6 @@
 // CSamusStandMovementState::CParams' unit: picks the stand animation request (idle, turning or walking, from
 // the movement's speed and facing) and sends it to the owner's animation track.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"

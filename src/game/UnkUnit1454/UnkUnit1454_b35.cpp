@@ -1,6 +1,6 @@
 // A function in an unnamed unit (tu_map unit 1454, 0x7100982c7c-0x710098834c): when the absolute value of
 // the float at +0x20 of the argument is 1 within 1e-5, the flag at +0x3e8 is set. Always returns true.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit1454Owner {

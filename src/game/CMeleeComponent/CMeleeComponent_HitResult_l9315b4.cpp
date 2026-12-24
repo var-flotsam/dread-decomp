@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: what a melee hit message results in (3 blocked, 4 landed, 0xb a melee-damage track
 // hit through a clear line or a weapon that can be meleed, 0 otherwise, after the dash melee damage hook).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

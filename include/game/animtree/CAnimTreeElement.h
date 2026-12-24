@@ -2,7 +2,7 @@
 
 // CAnimTreeElement: functions of this translation unit that other files call (tools/tu_map.py unit 402,
 // 0x71002db7a4-0x71002dbcf0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAnimatedNode_ovb0138;

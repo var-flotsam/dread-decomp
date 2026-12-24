@@ -1,5 +1,5 @@
 // GUI::CNewGameButton's unit (tools/tu_map.py): the two new-game confirmations put up on the main menu's pop-up composition.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

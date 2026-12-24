@@ -1,6 +1,7 @@
 // CSpotLightComponent's unit: a reflected setter for the cone angle (degrees, kept within (0, 180])
 // of the light reached through the owner's +0x58 object (+0x138, +0x78): stores it at +0x84 and the
-// cosine of its half (in radians) at +0x8c. Answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// cosine of its half (in radians) at +0x8c. Answers the empty status {0, 0, 2, 1}.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkReflValue.h"

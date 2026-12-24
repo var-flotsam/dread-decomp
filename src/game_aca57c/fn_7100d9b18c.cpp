@@ -1,6 +1,6 @@
 // Two copies of a record's move constructor: two words, a string id that is copied, a string id
 // that is taken over (the source is left holding the empty id), seventeen words and three flags;
-// a fourth flag is cleared.
+// a fourth flag is cleared. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

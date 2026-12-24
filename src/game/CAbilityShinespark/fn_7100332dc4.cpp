@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit (433): stores a reflected value under a string id in a section's
 // property arrays: an existing entry takes the value through its type's assignment; otherwise the
-// id and a copy of the value are appended. Names and layouts are placeholders.
+// id and a copy of the value are appended. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

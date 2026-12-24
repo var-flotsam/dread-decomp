@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit: one movement step of a swarm member. Turns its heading (0 to 255
 // around the circle) towards its direction by at most the turn rate, speeds it up within 1.1 times the
-// controller's speed, moves it along its old heading, and restarts it once its time runs out. Names and
-// layouts are placeholders.
+// controller's speed, moves it along its old heading, and restarts it once its time runs out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

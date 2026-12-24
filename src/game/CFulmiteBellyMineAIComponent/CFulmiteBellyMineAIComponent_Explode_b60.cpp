@@ -2,7 +2,7 @@
 // block to the owner's (+0x30) +0x298 (fn_71006f4b0c), removes the id g_unk_7101649f70 from the
 // owner's timeline (+0x2e8) and sets g_unk_7101649f88 (when `flag`) or g_unk_7101649f80 to the
 // all-flags mask; then, when the actor at +0x146f0 has a CInfesterAIComponent (+0x240), clears its
-// +0x146e1. Names are placeholders.
+// +0x146e1. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -2,7 +2,7 @@
 
 // UnkTU182: functions and globals of this translation unit that other files use (tools/tu_map.py unit 182,
 // 0x710015f100-0x7100162a48). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGfxTexture;

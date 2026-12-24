@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py unit 1047): the destructor. The two vectors of counted
 // references at +0x14840 and +0x14818, the two attacks at +0x14738 and +0x146d0 (each with its listener),
-// then the base AI component's destructor (fn_7100661914). Names and layouts are placeholders.
+// then the base AI component's destructor (fn_7100661914).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"

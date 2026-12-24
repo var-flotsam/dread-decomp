@@ -1,6 +1,6 @@
 // CCharClassLightingComponent's unit (tools/tu_map.py): a per-light call over the array at +0x60 (as in
 // CCharClassLightingComponent_b36.cpp), the component's destructor and the setter of its light set's path
-// (fn_71008e756c). Names and layouts are placeholders.
+// (fn_71008e756c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

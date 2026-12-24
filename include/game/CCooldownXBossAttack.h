@@ -2,7 +2,7 @@
 
 // CCooldownXBossAttack: functions of this translation unit that other files call (tools/tu_map.py unit 745,
 // 0x71004c1614-0x71004c2418). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCooldownXBossAttack_b62a2;

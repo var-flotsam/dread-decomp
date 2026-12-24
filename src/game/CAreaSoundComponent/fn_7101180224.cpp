@@ -1,7 +1,7 @@
 // CAreaSoundComponent's unit (tools/tu_map.py): the constructor. After the base constructor it
 // sets the vtables (the primary and the listener's at +0xad0), three empty sound handles, three
 // empty sound paths and the volume defaults, then empties the second handle again.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

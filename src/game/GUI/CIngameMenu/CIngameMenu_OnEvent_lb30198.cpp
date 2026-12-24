@@ -1,6 +1,6 @@
 // CIngameMenu (unit 1681): the menu's GUI event handler. A state-index event switches the menu to the
 // index its property bag carries; the others open a state or pass the event to a virtual handler.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../../game_s7/UnkIter.h"

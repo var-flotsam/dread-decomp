@@ -2,7 +2,7 @@
 // base::global::CRntVector<CCooldownXBossLavaDropsMovementDef> (base/global/CRntVector.h): its begin
 // iterator, erase, grow-to-index and copy constructor. The element is 0x18 bytes: a vtable
 // (unk_7101a3e068) and three words, of which the default constructor sets the last two (3.5, 1.0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"

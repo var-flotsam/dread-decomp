@@ -1,5 +1,5 @@
 // Unit 2545 (no reflection hint): a constructor: two cleared words, then two empty string ids (+0x10,
-// +0x18), the id constructor inlined. Names and layouts are placeholders.
+// +0x18), the id constructor inlined. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

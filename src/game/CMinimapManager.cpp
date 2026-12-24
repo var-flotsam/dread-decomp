@@ -5,6 +5,7 @@
 // (fn_7100e90e6c), the frame start (fn_7100e91d68), the two draw passes (fn_7100e93e04), fitting the
 // viewport to the screen (fn_7100e8f6bc), the markers (fn_7100ea3f7c), the regions' points and
 // outlines (fn_7100ea4504) and showing a hidden icon kind again (fn_7100e9d1f8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../game_aca57c/UnkBufferString.h"

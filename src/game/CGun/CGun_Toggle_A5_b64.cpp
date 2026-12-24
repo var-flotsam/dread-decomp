@@ -3,7 +3,7 @@
 // while the id at +0x50 is empty. With the argument's flag (+4) set and its mode (+0) not 2, the entry at
 // +0x60 is set to the all-flags mask when the owner's timeline knows it; otherwise the timeline entry (+0x50
 // or, with the toggle at +0x4c set, +0x58) is replaced under the source id and the toggle flips.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

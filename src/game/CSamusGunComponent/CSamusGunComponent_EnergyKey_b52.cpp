@@ -2,7 +2,8 @@
 // fn_7100859798. Without the item ITEM_CENTRAL_UNIT_ENERGY in the owner's inventory (+0x30, +0x270;
 // fn_71011428bc) the key is 0x51865f70508a80d2; with it, 0x305528a169513e9c, unless the player's
 // (fn_7100defcec) object (fn_71010e37f4) is of the class fn_7100720464 names and not flagged
-// (+0x240): then one of two keys by the flag at +0x128. Names and layouts are placeholders.
+// (+0x240): then one of two keys by the flag at +0x128.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

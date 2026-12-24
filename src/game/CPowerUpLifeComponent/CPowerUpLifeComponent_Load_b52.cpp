@@ -3,7 +3,7 @@
 // is ready (+0x10). The id's use count (+0x44 of its data) is raised, the actordef factory
 // (g_unk_71726a0220) looks the entry up under the type id g_unk_7172a0ba48, fn_7100232864 is run
 // on it and fn_7100232f18 gives the object referenced (+8 counts its references; vtable slot 0x10
-// frees it). Names and layouts are placeholders.
+// frees it). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2729.h"

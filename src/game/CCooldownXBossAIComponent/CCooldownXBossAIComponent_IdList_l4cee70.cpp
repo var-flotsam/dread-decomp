@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): builds a list of up to four string ids
-// from an initializer list (all four start empty; a longer list leaves them so). Names and layouts are
-// placeholders.
+// from an initializer list (all four start empty; a longer list leaves them so).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <initializer_list>
 
 #include "base/global/CStrId.h"

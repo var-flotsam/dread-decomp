@@ -1,6 +1,6 @@
 // CCharClassSteamJetComponent's unit (tools/tu_map.py): the destructor (constructor fn_7100898fbc): the
 // string-id list, the two listeners, the two callback lists and the four arrays, last first, then the
-// base destructor (fn_7100877990). Names and layouts are placeholders.
+// base destructor (fn_7100877990). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

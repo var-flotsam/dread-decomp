@@ -1,4 +1,5 @@
 // Static initialiser of the unit of CChozoWarriorAIComponent and its ETransformationType enum.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"

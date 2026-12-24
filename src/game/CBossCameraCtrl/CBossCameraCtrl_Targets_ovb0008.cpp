@@ -4,7 +4,7 @@
 // approach speeds, each boss AI target's fn_71003b02ec, the first distance and the position from
 // the argument's node); its end (fn_710074f80c) and the music and area name it sets
 // (fn_710074f6c4), both through the music manager singleton; and whether every target's boss AI
-// lets the camera finish (fn_710074f91c). Names and layouts are placeholders.
+// lets the camera finish (fn_710074f91c). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

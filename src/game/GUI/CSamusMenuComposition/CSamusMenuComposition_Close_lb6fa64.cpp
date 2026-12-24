@@ -1,6 +1,6 @@
 // GUI::CSamusMenuComposition's unit (1714): closing the menu. Its two display objects are flagged, the
 // in-game menu's state set, the music and sound groups restored, and the Lua callback named by the
-// menu's string id (which is cleared first) is run. Names and layouts are placeholders.
+// menu's string id (which is cleared first) is run. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"

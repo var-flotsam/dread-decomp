@@ -1,6 +1,6 @@
 // Unit 244: recomputes a view's up and right axes from its direction: the up axis (a given one, or
-// world up), rolled about the direction, then made orthogonal to it. Names and layouts are
-// placeholders.
+// world up), rolled about the direction, then made orthogonal to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

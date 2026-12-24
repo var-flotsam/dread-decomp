@@ -1,6 +1,6 @@
 // CForcedMovementAreaComponent's unit (1256): finds or adds the record (a vector of weak handles) of the
 // toucher's id, appends the handle of the hit object and hooks the component's link into its link list.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,5 @@
 // CCaterzillaAIComponent: a state query over two flags and a byte at +0x146dc (+0x0 and +0x3d).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 bool fn_71003f6ff8(char* self) {

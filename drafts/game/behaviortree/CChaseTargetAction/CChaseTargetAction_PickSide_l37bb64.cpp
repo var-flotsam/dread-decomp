@@ -1,6 +1,6 @@
 // behaviortree::CChaseTargetAction's unit (471): picks the side of its target the chaser is to attack from. It
 // sweeps the chaser's circle up both sides of the target and keeps a side that is free and inside the AI's outline.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

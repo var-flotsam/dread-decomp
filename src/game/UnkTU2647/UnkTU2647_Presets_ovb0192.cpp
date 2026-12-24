@@ -1,6 +1,6 @@
 // A unit of tools/tu_map.py (2647, hint sound::CAudioPreset; no reliable name): a bank of sixteen presets, each
-// two lists of file-path ids (0x50 bytes), with the bank's string ids, defaults and copy. Names and layouts
-// are placeholders.
+// two lists of file-path ids (0x50 bytes), with the bank's string ids, defaults and copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

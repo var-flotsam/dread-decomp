@@ -1,6 +1,7 @@
 // CTriggerComponent unit (tools/tu_map.py): fn_7100a5e4f8 restores the trigger's saved state from the
 // blackboard: the unit's flag (g_unk_717274d6c8) from the current section, and each condition's done flag
-// (g_unk_717274d6f0, qualified by the trigger's name) from the scenario's section. Names and layouts are placeholders.
+// (g_unk_717274d6f0, qualified by the trigger's name) from the scenario's section.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"

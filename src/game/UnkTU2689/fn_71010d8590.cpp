@@ -1,6 +1,6 @@
 // Unit 2689 (CPlayerMovement?): the movement speed for the current input, picked by mode,
 // signed by the input direction and scaled by the input's factors.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

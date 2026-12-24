@@ -2,7 +2,7 @@
 // component as second argument, sets its state (+0xc8) to 1, gives its damage request the tunable's value
 // (+0xa0 of g_tunable_char_class_attack_component, fn_71008c1538), copies the unit's static string id into +0xb8, sets bit 26 of
 // the flags at +0xb4, then gives the request the direction (+-1, 1, 0) by the sign of the fragment's +0x40
-// (+0x4c, fn_710007b444) and flags it (+0x49). Names and layouts are placeholders.
+// (+0x4c, fn_710007b444) and flags it (+0x49). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

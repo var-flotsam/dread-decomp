@@ -1,6 +1,7 @@
 // Getters returning a copy of a constant three-word vector (unit 132 of tools/tu_map.py): two
 // return the zero vector g_unk_710164779c, one the vector after it. The result
-// is a class with a user-written copy constructor (returned through x8, copied word by word). Names are placeholders.
+// is a class with a user-written copy constructor (returned through x8, copied word by word).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkOneVector3.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"

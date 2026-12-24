@@ -1,6 +1,6 @@
 // From unit 2744 of tools/tu_map.py (the GUI scripts unit, gui/scripts/guimanager.lua): removes a
 // named entry from a map of owned objects keyed by string id, destroying and freeing the object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

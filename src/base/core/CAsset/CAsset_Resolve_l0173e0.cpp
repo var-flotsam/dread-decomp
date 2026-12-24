@@ -1,6 +1,6 @@
 // base::core::CAsset's unit (unit 24): the resource an asset id names. Its file path is used as it is when
 // the file registry knows it; otherwise the path is looked up by string id in the resolver's own table and
-// then in its fallback. Names and layouts are placeholders.
+// then in its fallback. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"

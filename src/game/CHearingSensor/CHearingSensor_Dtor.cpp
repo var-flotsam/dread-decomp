@@ -1,5 +1,6 @@
 // CHearingSensor unit (unit 2580 of tools/tu_map.py): a destructor that restores its vtable and releases a
-// shared object (+0x10) whose reference count sits at +0x30. Names and layouts are placeholders.
+// shared object (+0x10) whose reference count sits at +0x30.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CHearingSensor.h"
 #include "types.h"
 

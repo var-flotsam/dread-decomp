@@ -1,6 +1,7 @@
 // CHecathonAIComponent's unit (tools/tu_map.py unit 865): while armed (+0x147cd), tests whether the player's
 // movement body touches `shape`; on a touch, unless the player is speed-boosting or shinesparking (state 6),
-// sends the player's life component a damage request. Names and layouts are placeholders.
+// sends the player's life component a damage request.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

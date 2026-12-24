@@ -1,4 +1,5 @@
 // Bounds-checked lookup of a 0x50-byte element by index.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStruct_0x50_273218 {

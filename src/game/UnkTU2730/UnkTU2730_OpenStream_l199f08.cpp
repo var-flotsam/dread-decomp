@@ -1,5 +1,5 @@
 // Unit 2730: returns a counted reference to the pack loaded from a path, reusing one the pack manager already
-// lists or creating, loading and listing a new one. Names and layouts are placeholders.
+// lists or creating, loading and listing a new one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkPackRef_b0163.h"

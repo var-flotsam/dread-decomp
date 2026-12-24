@@ -1,6 +1,6 @@
 // SCameraRailNode's unit (tools/tu_map.py): appends a copy of a camera-rail node (0x58 bytes: vtable, three
 // words, a callback set) to an array of them, growing it first when it is full (each node moved over).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CCharacterMovement's unit (tools/tu_map.py unit 1445): on the frame after a contact, stops a body's two
 // velocities when the surface stops it; otherwise takes out the part of each along the surface's normal and
-// damps the rest by the surface's friction. Names and layouts are placeholders.
+// damps the rest by the surface's friction. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"

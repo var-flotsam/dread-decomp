@@ -2,7 +2,7 @@
 // camera-controller base (fn_7100763ed4), as fn_7100934724
 // (src/game/CMetroidCameraCtrl/CMetroidCameraCtrl_Ctor_b52.cpp): the vtable, a list (allocation flags
 // 0xf), cleared words, a scale of 1, three base fields, then the post-construction virtual call
-// (slot 3). Names are placeholders.
+// (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py): returns 1 when the third argument's flag
 // 0x1000 at +0xb4 is set and the fourth argument's chain (+0, +0x10, +0x10) is non-null; otherwise
-// falls back to fn_7101160894 (the base answer). Names are placeholders.
+// falls back to fn_7101160894 (the base answer). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 u32 fn_7101160894();

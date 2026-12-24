@@ -5,7 +5,7 @@
 // the owner (+0x10) cast to CCharClassPerceptionComponent at +0x40 and fills the map with a perceiver created by
 // each of that class's entries (+0x58, count at +0x60) under the entry's name (copied as raw bytes, then
 // referenced); fn_71009c86a0 grows the map, moving both arrays into new storage.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

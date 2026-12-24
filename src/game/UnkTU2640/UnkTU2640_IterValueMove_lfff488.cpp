@@ -1,5 +1,6 @@
 // Unit 2640: the move assignment of the iterator value over a keyed collection of (string id, record) pairs,
-// each record an array of 0x50-byte records and a string id. Names and layouts are placeholders.
+// each record an array of 0x50-byte records and a string id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "types.h"

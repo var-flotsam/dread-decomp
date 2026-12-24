@@ -1,4 +1,5 @@
-// Unit 289: stores a new 3-float position into the cursor and its target when it moved by more than 1e-4. Names and layouts are placeholders.
+// Unit 289: stores a new 3-float position into the cursor and its target when it moved by more than 1e-4.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

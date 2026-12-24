@@ -3,8 +3,8 @@
 // value at +0xec of the attack's +0x710 object and the attack owner's weak handle (+0x8, fn_7100d78378),
 // marks the attack (+0x133), drops the life (+0x54) by what the request leaves (+0xf8, virtual 0x168)
 // unless it is guarded (+0x5c) and not above it, calls fn_7100dcdc18 on g_unk_71726bc570 and returns
-// whether the life component's state (+0x70) is 2; true without a player or life component. Names and
-// layouts are placeholders.
+// whether the life component's state (+0x70) is 2; true without a player or life component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/CPlayerLifeComponent.h"

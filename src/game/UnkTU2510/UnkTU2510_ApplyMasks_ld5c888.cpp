@@ -1,5 +1,5 @@
 // Unit 2510: applies a target to a container's entries by two masks, or ORs its flags in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // The element at an index of a linked list whose first node is at +0x40, or null past the end (a
 // reflected collection's element access). Nodes hold the value at +0x8 and the next node at an
 // offset that depends on the value's size. One copy per list type, in units 83 (base::reflection),
-// 108, 271 and 341 (CActor) of tools/tu_map.py. Names and layouts are placeholders.
+// 108, 271 and 341 (CActor) of tools/tu_map.py. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <u32 NextOffset>

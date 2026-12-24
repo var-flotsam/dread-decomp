@@ -1,6 +1,6 @@
 // Unit 1159 (no name hint). fn_71007452d0: an object's position (+0x2c) plus its offset (+0xac); when
 // the mode at +0xd8 is not 1 and it has an owner (+0x10), scaled by the owner's scale (+0x28) and
-// moved by the owner's world position. Names and layouts are placeholders.
+// moved by the owner's world position. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkVec3_1161_b42.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

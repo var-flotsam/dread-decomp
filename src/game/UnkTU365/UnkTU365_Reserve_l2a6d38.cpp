@@ -1,6 +1,6 @@
 // Unit 365 (tools/tu_map.py; navmesh::CNavMeshGenerator's neighbours): two parallel arrays (counted
 // resource references, and a string id per reference) sharing a count, a capacity and allocation
-// flags. Grows both to a new capacity. Names and layouts are placeholders.
+// flags. Grows both to a new capacity. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

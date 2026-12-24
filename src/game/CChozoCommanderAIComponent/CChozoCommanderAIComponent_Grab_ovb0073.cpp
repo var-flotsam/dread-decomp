@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py): the commander's reaction to a hit through the
 // lazily created manager g_unk_71726af468 (fn_71004530fc), its bounds grown around the listed
 // entries (fn_7100455554), the end of its grab (fn_7100454fc8) and the push of its target along its
-// facing (fn_7100450ef0). Names and layouts are placeholders.
+// facing (fn_7100450ef0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

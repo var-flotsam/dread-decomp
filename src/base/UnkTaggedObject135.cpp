@@ -1,7 +1,7 @@
 // Unit 135 of tools/tu_map.py: the constructor of an object tagged for debugging, as in
 // src/base/UnkTaggedObject124.cpp: the flags word (0xff09f000), the live tag 0x600d600d, no counted
 // resource, the sub-object at +0x18 (fn_71001bcbec, with no argument), the self pointer, then the
-// flags' upper half set to 0x70c. Names and layouts are placeholders.
+// flags' upper half set to 0x70c. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTaggedObject135 {

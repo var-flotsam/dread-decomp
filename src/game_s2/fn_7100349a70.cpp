@@ -1,6 +1,6 @@
 // Destructor of an array of records (count at +0x8, each record 0x48 bytes starting at +0xc and
 // holding two reference-counted pointers at its start): sets its vtable, releases both pointers of
-// every record and empties the array.
+// every record and empties the array. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRecord.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"

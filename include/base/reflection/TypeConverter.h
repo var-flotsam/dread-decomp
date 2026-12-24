@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::reflection::TypeConverter, a conversion between two reflected types (the name is inferred; the engine's is

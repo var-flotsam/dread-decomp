@@ -1,6 +1,7 @@
 // CBigkranXSpitAttack's update: runs the base's part (fn_71003609a8), makes the requested state
 // (+0x34) the current one (+0x30), then runs that state: the state-2 update, or, in state 1, the
 // state-1 update and, once it reports it is done, the switch to state 3.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 

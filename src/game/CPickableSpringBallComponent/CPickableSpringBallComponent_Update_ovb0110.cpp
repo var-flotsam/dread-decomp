@@ -1,7 +1,7 @@
 // CPickableSpringBallComponent's unit (tools/tu_map.py unit 1494): after the base step (fn_71009d2558),
 // when the pickable names an item (+0x98) with a non-zero amount (+0xa8) and the player's inventory
 // (fn_7100df55e4) already holds some of it (fn_7101142928), the owner's entity state is switched off
-// (fn_7100232864). Names and layouts are placeholders.
+// (fn_7100232864). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

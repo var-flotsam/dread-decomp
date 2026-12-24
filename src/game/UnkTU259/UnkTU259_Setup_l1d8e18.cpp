@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system's unit): sets up three render passes of a filter, sizing their parameters
-// from the screen, the target sizes and the two given factors. Names and layouts are placeholders.
+// from the screen, the target sizes and the two given factors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"

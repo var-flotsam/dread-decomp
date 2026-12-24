@@ -1,6 +1,6 @@
 // CPolypFallPattern's unit (tools/tu_map.py unit 871): a constructor (fn_71005af734). The base
 // constructor (fn_71005aceb8), the vtable 0x7101a50368, a -1 and three fives, then three empty
-// arrays with flags 0xf. Names and layouts are placeholders.
+// arrays with flags 0xf. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CPolypFallPattern.h"
 #include "types.h"

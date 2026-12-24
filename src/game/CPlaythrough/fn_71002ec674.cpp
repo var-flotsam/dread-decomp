@@ -1,6 +1,6 @@
 // Unit 424 (CPlaythrough's neighbours): erases an owned record from an array with a string id per
 // record alongside, by moving the last record and id into its place. Returns the erased record's
-// place. Names and layouts are placeholders.
+// place. Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 #include <new>
 

@@ -1,6 +1,6 @@
 // Unit 253: picks the three values at +0x128 from the first entry of the owner's list whose name
 // contains neither "CH_" nor "DC_", or from the owner's own defaults when the global flag is clear or
-// no entry qualifies. Names and layouts are placeholders.
+// no entry qualifies. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"

@@ -1,5 +1,5 @@
 // CCharClassSetMaterialPropertyBonePositionEvent's unit (tools/tu_map.py): the event's copy assignment (a word, four string ids and 0x15 bytes of plain values).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

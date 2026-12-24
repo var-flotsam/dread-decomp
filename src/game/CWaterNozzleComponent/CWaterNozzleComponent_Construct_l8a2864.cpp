@@ -1,5 +1,6 @@
 // CWaterNozzleComponent's unit: its constructor: the component base, the member at +0x40, four value
-// holders from +0xf0, a callback list at +0x2b0, then a virtual call on the object. Names and layouts are placeholders.
+// holders from +0xf0, a callback list at +0x2b0, then a virtual call on the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // UnkSpitSend (src/game_s2/UnkSpitSend.h) with its second descriptor at 0x717276974c instead of

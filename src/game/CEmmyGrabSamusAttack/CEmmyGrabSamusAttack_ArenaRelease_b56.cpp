@@ -1,7 +1,7 @@
 // The release of an 8-byte inline arena in the CEmmyGrabSamusAttack unit, the same code as
 // src/base/UnkUnit25/UnkInlineArena_b42.cpp's Release (fn_710009fef0): when the nesting count drops
-// to zero, the cursor rewinds to the storage start if the pointer lies below it. Names and layout
-// are placeholders.
+// to zero, the cursor rewinds to the storage start if the pointer lies below it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace {

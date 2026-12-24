@@ -1,5 +1,5 @@
-// CChozoCommanderAuraScratchAttack's unit (tools/tu_map.py unit 645): where the scratch lands. Names and
-// layouts are placeholders.
+// CChozoCommanderAuraScratchAttack's unit (tools/tu_map.py unit 645): where the scratch lands.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

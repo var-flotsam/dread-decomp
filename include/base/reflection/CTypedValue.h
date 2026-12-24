@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::reflection::CTypedValue, a value with its type descriptor (0x18 bytes). The name is the engine's: the

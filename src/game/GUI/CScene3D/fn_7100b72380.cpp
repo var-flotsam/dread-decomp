@@ -1,5 +1,5 @@
 // GUI::CScene3D's unit: the constructor of the 3D model scene. It runs the base constructor, sets the
-// vtable and fills the members with their defaults. Names and layouts are placeholders.
+// vtable and fills the members with their defaults. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

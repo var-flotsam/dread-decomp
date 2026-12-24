@@ -2,7 +2,7 @@
 
 // UnkTU177: functions and globals of this translation unit that other files use (tools/tu_map.py unit 177,
 // 0x71001587e0-0x710015beec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFlags_b0237;

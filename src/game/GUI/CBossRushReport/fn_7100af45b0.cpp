@@ -1,5 +1,5 @@
 // GUI::CBossRushReport: formats a signed number of seconds as "[+-]HH:MM:SS" wide text.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/UnkWideStr_0x20.h"
 #include "game/UnkHms.h"
 #include "game/UnkTU58.h"

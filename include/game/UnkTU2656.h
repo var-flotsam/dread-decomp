@@ -2,7 +2,7 @@
 
 // UnkTU2656: functions of this translation unit that other files call (tools/tu_map.py unit 2656,
 // 0x7101053650-0x7101053e24). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

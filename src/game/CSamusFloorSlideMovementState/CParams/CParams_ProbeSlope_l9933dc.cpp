@@ -1,6 +1,6 @@
 // CSamusFloorSlideMovementState (unit 1459): looks at the floor ahead of Samus while she slides. A slope of
 // about 45 or 26 degrees, or no floor beyond her front edge, picks the action that starts or ends the slide on
-// a slope and the state to go to. Names and layouts are placeholders.
+// a slope and the state to go to. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

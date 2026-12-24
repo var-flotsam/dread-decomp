@@ -1,7 +1,7 @@
 // The constructor (fn_710059c5d8) of the class of translation unit 852 (no reflected class; built at +0x138
 // of the AI manager, src/game/CAIManager/CTunableAIManager/fn_7100da7e2c.cpp): its vtable, two containers
-// at +0x8 and +0x78 set up by fn_710059c644 (10 entries, flags 0x13), and a cleared field at +0xe8. Names
-// and layouts are placeholders.
+// at +0x8 and +0x78 set up by fn_710059c644 (10 entries, flags 0x13), and a cleared field at +0xe8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU852.h"
 #include "types.h"
 

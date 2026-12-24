@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The destructors of the reflected type objects, as the per-TU static initialisers register them

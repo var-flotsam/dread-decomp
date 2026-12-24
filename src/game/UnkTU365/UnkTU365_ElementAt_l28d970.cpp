@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): the element at an index of an array of 0x30-byte records,
-// growing the array up to it with zeroed records: CRntVector::GrowAt written out. Names and layouts
-// are placeholders.
+// growing the array up to it with zeroed records: CRntVector::GrowAt written out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "types.h"

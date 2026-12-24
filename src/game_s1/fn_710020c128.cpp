@@ -1,5 +1,6 @@
 // Sets the shown flag of a widget-like object; when it changes, tells the listener about the
 // enabled and the effective-visible state (two notifier calls, the second one a tail call).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/scene/UnkToggle.h"
 
 void fn_710020c128(UnkToggle* self, bool on) {

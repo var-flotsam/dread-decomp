@@ -1,6 +1,7 @@
 // CSwarmControllerComponent's unit: the controller's start. It resets every group, makes room for all their
 // members, sets the fill ratios, resolves the linked actor, gives each member its first value from the
-// tunables and registers the controller with the manager. Names and layouts are placeholders.
+// tunables and registers the controller with the manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

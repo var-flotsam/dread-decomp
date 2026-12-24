@@ -1,7 +1,7 @@
 // CThermalRoomConnectionFX unit (tools/tu_map.py, the name from reflection): stores the new factor
 // (+0x7c), refreshing first (virtual slot 0x88) when not enabled (+0x78); then shows the actor's
 // (+0x30) effect (fn_7100798eec, fn_710024fa0c) at a factor of 1 or more and hides it at 0 or less.
-// Two identical copies. Names and layouts are placeholders.
+// Two identical copies. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CActorComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "types.h"

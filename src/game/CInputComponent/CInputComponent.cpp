@@ -1,6 +1,6 @@
 // CInputComponent: forwards an input request (fn_7100872460). Optionally resets first
 // (fn_7100872268), then hands the argument to the block at +0xad0: fn_710086f870 when `enable`,
-// fn_7100870150 otherwise. Names and layouts are placeholders.
+// fn_7100870150 otherwise. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CInputComponent.h"
 #include "game/UnkInputComponent.h"
 #include "game/UnkTU1325.h"

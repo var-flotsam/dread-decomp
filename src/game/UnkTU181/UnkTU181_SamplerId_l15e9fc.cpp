@@ -1,6 +1,6 @@
 // Unit 181 (no reliable name): a sampler description's descriptor id. Descriptions are cached by a
 // 64-bit key packed from their modes; a new one builds its NVN sampler and registers it in the
-// sampler pool under the next free id. Names and layouts are placeholders.
+// sampler pool under the next free id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPairArrays.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

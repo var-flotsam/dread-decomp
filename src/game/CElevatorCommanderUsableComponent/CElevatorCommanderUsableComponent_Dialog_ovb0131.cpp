@@ -9,7 +9,8 @@
 // (fn_7100d8e0a0) and the player's input (+0x1d8) is switched off, else on (fn_7100872460). Then the plain
 // use (fn_7100aa2570), the user's (+0xe0) smart object (fn_710033dc00, fn_7100a0a08c), the owner's +0x2a0
 // object (fn_7100861148), the player's +0x1f0 object gets a fixed position (vtable slot 0x1b0) and the
-// owner's +0x228 object is switched off (fn_710024fa0c). Names and layouts are placeholders.
+// owner's +0x228 object is switched off (fn_710024fa0c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

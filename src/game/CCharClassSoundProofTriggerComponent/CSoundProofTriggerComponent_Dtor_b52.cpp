@@ -1,7 +1,7 @@
 // CSoundProofTriggerComponent unit (tools/tu_map.py unit 1544): two destructors, copies of
 // fn_710091d194 and fn_710091d244 (CHydrogigaZiplineComponent_Dtor_b51.cpp). Each frees an array of
 // 0x40-byte entries at +0xac0, then runs the base destructor fn_7100a46b64; fn_7100a2fedc also frees
-// the object. Names and layouts are placeholders.
+// the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassSoundProofTriggerComponent.h"

@@ -1,4 +1,4 @@
-// The heap buffer's out-of-line constructor.
+// The heap buffer's out-of-line constructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/HeapBuffer.h"
 
 using base::HeapBuffer;

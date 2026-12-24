@@ -1,7 +1,7 @@
 // Unit 1161 (no reflection hint; its only caller, fn_7100728df0, is in the CBillboardComponent unit): the
 // constructor of an object with a vtable, cleared fields, the default allocator at +0xd8, a member built by
-// fn_71007457cc at +0xe8 and a back pointer plus callback (fn_7100745fd8) at +0x138. Names and layouts are
-// placeholders.
+// fn_71007457cc at +0xe8 and a back pointer plus callback (fn_7100745fd8) at +0x138.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1160.h"
 #include "game/UnkTU1161.h"

@@ -1,5 +1,5 @@
 // CEntity: forwarding a call to every component of the entity (the components array at +0xa0,
-// its count at +0xb0) that is a CComponent.
+// its count at +0xb0) that is a CComponent. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

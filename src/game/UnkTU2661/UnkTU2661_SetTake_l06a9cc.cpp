@@ -1,6 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene): moves a cutscene to a take: runs the old take's exit script, tells the
 // director, sets the actors up for the take (at its frame when asked), asks the camera for the take's shot with the
-// blend times of the first and last takes, and runs the take's enter script. Names and layouts are placeholders.
+// blend times of the first and last takes, and runs the take's enter script.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

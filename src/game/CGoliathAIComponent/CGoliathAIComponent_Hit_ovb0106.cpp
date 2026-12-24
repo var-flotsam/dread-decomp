@@ -1,6 +1,7 @@
 // CGoliathAIComponent's unit (tools/tu_map.py): the hit check against the unit's static id, the super
 // Goliath's environment setup, and tunable values read and written by name through reflection (the
-// field whose name hash matches, among the tunable class's fields). Names and layouts are placeholders.
+// field whose name hash matches, among the tunable class's fields).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

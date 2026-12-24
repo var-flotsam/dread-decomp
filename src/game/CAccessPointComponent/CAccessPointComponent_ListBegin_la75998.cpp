@@ -1,5 +1,5 @@
 // CAccessPointComponent unit: the begin of a linked list iterator whose current pair is kept in a
-// three-state variant. Names and layouts are placeholders.
+// three-state variant. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAccessPointComponent.h"
 #include "types.h"
 

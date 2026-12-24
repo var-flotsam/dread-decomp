@@ -1,5 +1,6 @@
 // Static initialiser of an enum-type registration: builds the enum info object for
 // "base::reflection::ECollectionAccessMode", registers its destructor with atexit and adds it to the registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

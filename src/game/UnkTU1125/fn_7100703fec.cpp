@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMovementComponent.h"
 #include "types.h"
 #include "game/UnkTU2523.h"

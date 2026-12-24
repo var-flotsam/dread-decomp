@@ -2,6 +2,7 @@
 // for maps keyed by CFilePathStrId-pool string ids (g_file_path_pool): fn_71000741d4, fn_71011aa6a0.
 // Erase unlinks the node for `key` from its bucket chain and the list, releases the key and frees the
 // node, returning the next node in list order. Names and fields are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkFileHashMap.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

@@ -4,7 +4,7 @@
 // what the original's callers do. UnkMaskOf<Tag> is a kind's empty set and its full set (nine bits), each a
 // static built on first use. The music manager takes it twice: a request's kind (one bit, such as 1 << the
 // stack mode) and the mask it applies under (fn_7100fd7b44, fn_7100fd7c3c, fn_7100fd82dc; the loading screen
-// and the music events pass both). Names are placeholders.
+// and the music events pass both). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMask {

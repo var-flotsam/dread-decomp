@@ -1,5 +1,6 @@
 // nn::atk unit 2772: a sound-archive file's data, loaded into memory from the given heap and registered
-// with the loader unless the loader already holds it. Names and layouts are placeholders.
+// with the loader unless the loader already holds it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

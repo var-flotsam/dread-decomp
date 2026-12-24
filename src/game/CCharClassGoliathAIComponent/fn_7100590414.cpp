@@ -1,6 +1,6 @@
 // CCharClassGoliathAIComponent's unit (tools/tu_map.py unit 843): fn_7100590414 gives 4, unless the actor's AI
 // component is a CGoliathAIComponent whose vf_0x868 rejects the info's +0x60: then 5.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

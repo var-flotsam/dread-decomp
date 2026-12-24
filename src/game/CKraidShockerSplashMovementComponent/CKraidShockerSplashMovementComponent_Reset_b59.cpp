@@ -1,7 +1,8 @@
 // CKraidShockerSplashMovementComponent's unit (tools/tu_map.py): resets the owner's (+0x30) collision
 // component (+0x2a0, fn_7100861148), hands a given object to fn_7100ac82c0, sets the id
 // g_unk_710164a2a8 on the owner's timeline (+0x2e8) to the all-flags mask (as
-// src/game/CKraidAIComponent/fn_7100600c98.cpp) and clears +0x4b8 and +0x4c0. Names are placeholders.
+// src/game/CKraidAIComponent/fn_7100600c98.cpp) and clears +0x4b8 and +0x4c0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCollisionComponent.h"
 #include "game/CWeaponMovement.h"

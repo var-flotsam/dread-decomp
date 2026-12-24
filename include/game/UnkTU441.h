@@ -2,7 +2,7 @@
 
 // UnkTU441: functions and globals of this translation unit that other files use (tools/tu_map.py unit 441,
 // 0x710035d4e0-0x710035debc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -3,6 +3,7 @@
 // false (or null, nothing, 1.0) if it's absent. The handlers' argument types are placeholders.
 // The arguments between the array and the id reach the handlers untouched (fn_7100202eb0 hands x2-x4
 // on to fn_71001ef660; tools/forwarded_args.py --calls).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "game/UnkPtrArray.h"
 #include "game/UnkTU280.h"

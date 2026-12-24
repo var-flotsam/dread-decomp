@@ -1,5 +1,5 @@
 // Unit 1444: while the track's progress is past an entry's start, switches off the broadphase entry
-// that entry holds. Names and layouts are placeholders.
+// that entry holds. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU1444.h"

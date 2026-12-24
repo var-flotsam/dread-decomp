@@ -1,5 +1,5 @@
 // CCharClassChozoWarriorAIComponent's unit (tools/tu_map.py unit 732): the reaction to a hit
-// (fn_710049770c). Names and layouts are placeholders.
+// (fn_710049770c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

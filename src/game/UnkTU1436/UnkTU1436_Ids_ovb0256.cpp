@@ -1,6 +1,6 @@
 // Unit 1436 of tools/tu_map.py (no name hint): when the owner's target is in mode 1 its flag is raised, then
-// the two string ids at +0x48 and +0x50 are copied from the source's ids at +0x150 and +0x158. Names and
-// layouts are placeholders.
+// the two string ids at +0x48 and +0x50 are copied from the source's ids at +0x150 and +0x158.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

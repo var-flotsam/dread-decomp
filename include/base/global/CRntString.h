@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CRntString: a string value type (0x30 bytes). The name comes from reflection

@@ -1,8 +1,8 @@
 // Unit 1102 (data/tu_map.csv, hint CXParasiteAIComponent, no reliable name): parts of the X parasite
 // component. fn_71006e6d10 resets the state block (and the slot table's "interior" request), fn_71006e808c
 // hands the grab link over to the entry fn_71006eb7cc picks (the farthest one), fn_71006e8208 starts or stops the
-// state's effect, fn_71006e8a18 steps the state, fn_71006e9fcc takes a target. Names and layouts are
-// placeholders.
+// state's effect, fn_71006e8a18 steps the state, fn_71006e9fcc takes a target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/color/CColor4F.h"

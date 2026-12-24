@@ -1,5 +1,5 @@
 // Unit 2510: queries the collision tree along the segment between two 3D points (flattened to 2D)
-// and, on a hit, gives the hit. Names and layouts are placeholders.
+// and, on a hit, gives the hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

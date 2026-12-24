@@ -1,5 +1,6 @@
 // CBlendSpaceResource unit: reads a collection from the file: its size, then each element (a map's by
-// its key, else by index), parsed as its own type and added. Names and layouts are placeholders.
+// its key, else by index), parsed as its own type and added.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkFileReader.h"
 #include "base/animation/CBlendSpaceResource.h"

@@ -2,7 +2,7 @@
 // CSelector's (src/game/behaviortree/CSelector/CSelector_NextChild_A2_b68.cpp). Any state but 5 gives 6. In
 // state 5 the sequence moves to the next child (+0x58); past the last one the result is 5; a null child gives 6;
 // otherwise it is started on the tree (+0x10, fn_71003aab64), the state becomes 2 and the result is 4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBehaviorTree.h"

@@ -1,7 +1,7 @@
 // CArenaManager::CTunableArenaManager's unit (tools/tu_map.py): picks an arena entry's next spawn group (the one the
 // entry starts with, one that is not the current one, or, by a tunable chance, the one remembered in the scenario's
 // blackboard section), flips the entry's flag there, remembers the group that was next, and hands the entry on with
-// the new group. Names and layouts are placeholders.
+// the new group. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <stdlib.h>
 

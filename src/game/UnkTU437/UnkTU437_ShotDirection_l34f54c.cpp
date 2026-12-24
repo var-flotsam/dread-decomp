@@ -1,5 +1,6 @@
 // UnkTU437 (tools/tu_map.py unit 437, the CAimComponent unit): the direction a shot leaves in: the fixed one,
-// the "shot" node's while an orientation track plays, or the aim direction. Names and layouts are placeholders.
+// the "shot" node's while an orientation track plays, or the aim direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

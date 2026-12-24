@@ -1,7 +1,7 @@
 // CAINavigationComponent unit (tools/tu_map.py unit 1113): fn_71006f4450 registers the component's two
 // listeners (+0x68, +0x88) again with what the owner's enemy movement (+0x1f0, when it is a CEnemyMovement) and
 // its object at +0x258 now point at (as CAIAttackComponent's fn_7101133dc8); fn_71006f5104 finds the index of
-// the path point nearest the owner. Names and layouts are placeholders.
+// the path point nearest the owner. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

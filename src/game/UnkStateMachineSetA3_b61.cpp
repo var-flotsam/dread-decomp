@@ -2,7 +2,7 @@
 // src/game/UnkStateMachineSet_b60.cpp, repeated here under its own names so both units link): the request
 // stores the pending id, gives up past the last state or while busy, and otherwise switches state.
 // Batch 61 callers: CEmmyGrabSamusAttack (machine at +0x28, states 0..13, "none" 14) and
-// CHydrogigaAIComponent. Names and layouts are placeholders.
+// CHydrogigaAIComponent. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,7 @@
 // Two constructors in the CCharClassQuetzoaAIComponent unit: the boss constructor fn_710041a198,
 // the vtable, the members at +0x528 and +0x618 (fn_7100642cd0, fn_7100643980), a flag, the float
 // at +0x4e0 (0.8) and the two flag bytes at +0x4fc; the second then makes the post-construction
-// virtual call (slot 3). Names and layouts are placeholders.
+// virtual call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBossAIComponent.h"
 #include "types.h"
 

@@ -3,7 +3,7 @@
 // hands a kind-5 parameter block to the owner's +0x298 (fn_71006f4b0c), sets the id
 // g_unk_710164a120 on the owner's timeline (+0x2e8) to the all-flags mask, sends "death" to the
 // owner's +0x220 (as src/game_s2/UnkSpitSend.h) and schedules fn_7100d7b054 in 0.1 s.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBroadphaseObject.h"

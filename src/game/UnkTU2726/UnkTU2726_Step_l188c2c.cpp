@@ -1,5 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's per-frame update, a state machine over the
-// player's turn, the effect fades, the death and the game-over prompt. Names and layouts are placeholders.
+// player's turn, the effect fades, the death and the game-over prompt.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

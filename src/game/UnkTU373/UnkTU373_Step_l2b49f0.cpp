@@ -1,6 +1,6 @@
 // Unit 373 (tools/tu_map.py): one step of the A* search over navigation cells that fn_71002b497c runs: opens the
 // start cell, or closes the best open one and opens or updates its neighbours. Returns whether any cell is left
-// to look at. Names and layouts are placeholders.
+// to look at. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cmath>
 

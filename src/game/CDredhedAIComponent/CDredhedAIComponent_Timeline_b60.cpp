@@ -1,7 +1,7 @@
 // CDredhedAIComponent's unit (tools/tu_map.py): when the +0x14730 object is in state 1 (+0x600) and the
 // flag at +0x146c8 is set (it is cleared), on the owner's (+0x30) timeline (+0x2e8) removes the id
 // g_unk_7101649c98 when it is known and sets g_unk_7101649c88 to the all-flags mask.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CDredhedAIComponent.h"
 #include "game/UnkActor.h"

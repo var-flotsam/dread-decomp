@@ -1,5 +1,5 @@
 // Unit 260: the main render pass of the owner at +0xf0's target. It draws the scene into the ring of bound targets,
-// composes them and presents. Names and layouts are placeholders.
+// composes them and presents. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

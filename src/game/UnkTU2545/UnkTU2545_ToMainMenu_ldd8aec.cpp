@@ -1,6 +1,6 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer and, unless the game manager's
 // effect player vetoes it, moves the flow's state machine to state 1 and switches the game to "MAINMENU".
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"

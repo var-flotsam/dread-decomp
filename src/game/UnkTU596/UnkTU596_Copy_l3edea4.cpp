@@ -1,6 +1,6 @@
 // Unit 596: copy-constructs an array of 12-byte records: CRntVector's copy constructor written out
-// (take the source's settings and allocator, reserve its capacity, then append each record). Names
-// and layouts are placeholders.
+// (take the source's settings and allocator, reserve its capacity, then append each record).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

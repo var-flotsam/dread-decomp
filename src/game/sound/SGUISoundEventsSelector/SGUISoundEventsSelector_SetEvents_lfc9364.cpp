@@ -1,6 +1,6 @@
 // sound::SGUISoundEventsSelector's unit (tools/tu_map.py unit 2625): sets the events a selector answers to from
 // their names, separated by commas. A name after "@" is kept with kind 0 and any other with kind 1, the form
-// fn_7100fcbb3c writes them back in. Names and layouts are placeholders.
+// fn_7100fcbb3c writes them back in. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/BlockFreeList.h"

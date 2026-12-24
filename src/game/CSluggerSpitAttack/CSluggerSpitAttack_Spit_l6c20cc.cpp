@@ -1,6 +1,6 @@
 // CSluggerSpitAttack: works out the spit's launch direction (a cached unit vector at the tuned angle,
 // mirrored to the side the transformed up axis points to), its angle and two more tunables.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/Vector3.h"
 #include "base/math/UnkZeroVector3.h"

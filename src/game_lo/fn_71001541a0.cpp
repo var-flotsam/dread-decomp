@@ -1,6 +1,6 @@
 // Returns a pooled object to its pool: finalises it, frees its memory block from one of two
 // heaps (chosen by flag bit 0), and swaps it with the last live entry of the pool's slot table,
-// marking it unused (-1).
+// marking it unused (-1). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU170.h"
 #include "game/UnkTU174.h"
 #include "types.h"

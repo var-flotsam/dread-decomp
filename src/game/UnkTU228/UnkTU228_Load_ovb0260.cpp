@@ -1,5 +1,5 @@
 // Unit 228: loads the decal resources a manager needs (the error decal first, kept in a global) the first
-// time they are asked for. Names and layouts are placeholders.
+// time they are asked for. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU228.h"
 #include "types.h"

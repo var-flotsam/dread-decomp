@@ -1,6 +1,7 @@
 // CScenario unit: for the layer `index` of a scenario, finds the entry stored under `*key`, walks its links
 // from the last to the first, resolves each pending link to an actor and, for every live one, takes it off
-// the scenario's lists and registers it with the game manager. Names and layouts are placeholders.
+// the scenario's lists and registers it with the game manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/reflection.h"
 #include "game/CScenario.h"

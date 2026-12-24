@@ -2,7 +2,7 @@
 
 // UnkTU176: functions and globals of this translation unit that other files use (tools/tu_map.py unit 176,
 // 0x7100154770-0x71001587dc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGfxHeap;

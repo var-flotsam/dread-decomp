@@ -1,5 +1,6 @@
 // Copy constructor of a growable array of 0x50-byte elements: takes over the other array's step,
 // flag, flags and allocator, reserves its capacity and appends a copy of each element.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkItem50.h"
 
 struct UnkRange_4dcb40 {

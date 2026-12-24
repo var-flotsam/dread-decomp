@@ -2,6 +2,7 @@
 // repeats at other addresses: fn_71000d1fec, fn_71000d22fc, fn_7100a34d24, fn_7100a35018, fn_7100a35c04, fn_7100a35ef8, fn_71000d211c, fn_71000d3f30, fn_7100a34e54, fn_7100a35d34, fn_71000d21bc, fn_71000d3fd0, fn_7100a34ef4, fn_7100a35dd4, fn_7100121728, fn_710105ff64, fn_7100240d14, fn_71002410f4, fn_7100121684, fn_710105fec0, fn_7100ffe130, fn_7100ffe094.
 // Assignments of a pair of values held either in place or by reference (state 2), from another
 // such pair: read and written through the state-dependent accessors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkAssignedString.h"
 

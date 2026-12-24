@@ -1,7 +1,7 @@
 #pragma once
 
 // The unit of src/game/UnkTU395: its entries of 16 bytes and their list, whose copy and assignment are out of line there
-// (fn_71002cbc20, fn_71002cbddc). Names and layouts are placeholders.
+// (fn_71002cbc20, fn_71002cbddc). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

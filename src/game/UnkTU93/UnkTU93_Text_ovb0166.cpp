@@ -1,6 +1,6 @@
 // Unit 93 of tools/tu_map.py: writers that print a value as text into a 0x200-byte buffer at +0xc of
 // the writer and report success (see src/base/UnkUnit93/UnkValueToText.cpp): the name of an enum value and
-// the names of the set bits of a flag set. Names and layouts are placeholders.
+// the names of the set bits of a flag set. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <string.h>
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells the reflected collections of owned definitions CEmmyAIComponent holds as members

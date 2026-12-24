@@ -1,6 +1,6 @@
 // Unit 259: draws one render command: checks its render item against the system's mask and pass,
 // binds the item (or counts a repeat of the bound one), and draws the command's data, inside a
-// pushed blend state when the pass asks for one. Names and layouts are placeholders.
+// pushed blend state when the pass asks for one. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBlendStack.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU177.h"

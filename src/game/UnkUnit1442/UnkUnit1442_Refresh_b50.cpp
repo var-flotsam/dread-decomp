@@ -1,6 +1,7 @@
 // Unit 1442 (tools/tu_map.py, no name hint): rebuilds the object's entry list (fn_710096cdec without
 // its flag), runs the entry pass over the list at +0xb48 (fn_710096d788, with a cleared u64 and a
-// scratch u32, flag set) and finishes with fn_710096b8fc. Names are placeholders.
+// scratch u32, flag set) and finishes with fn_710096b8fc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1442.h"
 #include "types.h"
 

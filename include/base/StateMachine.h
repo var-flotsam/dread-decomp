@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // StateMachine and CallbackState (inferred names; no reflection type, RTTI or string names either): the engine's

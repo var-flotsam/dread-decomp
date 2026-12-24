@@ -1,7 +1,7 @@
 #pragma once
 
 // The movement component (tools/tu_map.py: the CMovementComponent unit) as its derived components'
-// updates call it. Names are placeholders.
+// updates call it. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

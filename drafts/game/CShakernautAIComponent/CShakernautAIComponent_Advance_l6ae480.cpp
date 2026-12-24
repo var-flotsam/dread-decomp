@@ -1,5 +1,6 @@
 // CShakernautAIComponent unit: moves one of the two tracked points a step along the x axis, towards where the
-// owner faces, checks the new point and records an impact for it. Names and layouts are placeholders.
+// owner faces, checks the new point and records an impact for it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "types.h"

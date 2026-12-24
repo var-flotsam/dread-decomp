@@ -2,7 +2,7 @@
 // for a component type (fn_7100253834 finds its class, which must derive from CActorComponentDef's type) and
 // gives it its name and type ids; fn_710025435c reads a definition's reflected object from a length-prefixed
 // block of a file (a reader copy parses it with this unit's callbacks, g_unk_71726a0058) and moves the file
-// past the block. Names and layouts are placeholders.
+// past the block. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"

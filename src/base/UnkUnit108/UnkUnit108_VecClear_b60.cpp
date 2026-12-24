@@ -1,6 +1,6 @@
 // Unit 108: collection slot 0x110 of a reflected array of 0x48-byte elements, each starting with
 // an array (base::global::CRntVector) freed on destruction: Clear destroys every element, keeping the
-// storage (fn_710011ec9c). Names are placeholders.
+// storage (fn_710011ec9c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

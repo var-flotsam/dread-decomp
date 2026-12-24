@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): stores a list of names and two points, then adds every side of the
-// navmesh cells around each point to the component's key table and hands the table on. Names and layouts are
-// placeholders.
+// navmesh cells around each point to the component's key table and hands the table on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"

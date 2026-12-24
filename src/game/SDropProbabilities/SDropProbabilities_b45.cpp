@@ -1,6 +1,6 @@
 // SDropProbabilities' unit (tools/tu_map.py; the name from reflection): one of two float settings
 // of the droppable tunable g_tunable_droppable_billboard (fTimeSpawningMelee when the state at +0x84 is 2, else fTimeSpawning).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"
 #include "types.h"

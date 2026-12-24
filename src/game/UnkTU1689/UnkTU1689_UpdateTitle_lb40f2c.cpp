@@ -1,6 +1,7 @@
 // The map menu's unit (tools/tu_map.py unit 1689, hint GUI::CMapMenuController): steps the title's fade and, once it
 // is faded out (or at once), shows the scenario waiting at +0x4a0: its name, its gamma-corrected colour and how much of
-// it is explored; then sets the three widgets' alpha. Names and layouts are placeholders.
+// it is explored; then sets the three widgets' alpha.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../game_s7/UnkGuiS7.h"

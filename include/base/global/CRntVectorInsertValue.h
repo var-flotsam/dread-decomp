@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CRntVector's Insert as the arrays of two-word plain entries have it (fn_7100668014, fn_710075f260 and

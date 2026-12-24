@@ -1,6 +1,7 @@
 // Unit 2666 (Lua bindings): calls the game manager's fn_7100df6be8 with the name in argument 1, the format
 // string in argument 2 ('b', 'f', 'i' and 's' letters) and a new property bag holding the arguments from the
-// third on, one per letter, under the names "Param1", "Param2"... Names and layouts are placeholders.
+// third on, one per letter, under the names "Param1", "Param2"...
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdio>
 #include <cstring>
 

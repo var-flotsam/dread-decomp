@@ -1,6 +1,6 @@
 // navmesh::CNavMesh unit (tools/tu_map.py, the name from reflection): passes `arg` to one of two
 // deferred callback sets (+0x190 when `first`, else +0x210) through the generated clone
-// fn_7100280c9c (base::refl_DeferredInvokePtr). Names and layouts are placeholders.
+// fn_7100280c9c (base::refl_DeferredInvokePtr). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

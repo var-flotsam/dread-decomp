@@ -1,7 +1,7 @@
 // CActionSet's unit (unit 1729): the action set's constructor and destructor (a string id at +0x58
 // and a chained hash map of actions at +0x68 with its node pool) and its file read (opens the set's
 // path "rb", skips 8 bytes, reads the id at +0x58, a word, and the action count, sizes the map and
-// reads each action with fn_7100b8c420). Names and layouts are placeholders.
+// reads each action with fn_7100b8c420). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/BlockFreeList.h"

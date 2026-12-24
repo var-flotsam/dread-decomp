@@ -1,5 +1,5 @@
 // behaviortree::CEmmyChaseAction (unit 801): movement callback; on a state change from 4 to 1,
-// restarts the chase (fn_710051327c). Names and layouts are placeholders.
+// restarts the chase (fn_710051327c). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // Unit 2557 (tools/tu_map.py): the loading screen singleton's creation (fn_7100e0f660): on first use it is
 // allocated (0x220 bytes, flags 0x3f) and constructed in place (the constructor fn_7100e0f89c inlined: an
 // array of 17 entries of 0x18 bytes, a few flags and a block of seven words), then the instance is handed
-// to fn_7100e0f77c. Names and layouts are placeholders.
+// to fn_7100e0f77c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU0.h"
 #include "types.h"

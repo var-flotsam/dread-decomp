@@ -1,6 +1,7 @@
 // base::snd::CSoundSystem's unit (tools/tu_map.py): updates the member at +0x8 (fn_71000fa028), then
 // takes each group flag from the global settings (g_tunable_sound_system from +0x21) as fn_7100107eb8 sets
-// one: a flag turned off also clears its group in the member. Names and layouts are placeholders.
+// one: a flag turned off also clears its group in the member.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSoundSettings_ovb0074.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU99.h"

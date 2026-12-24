@@ -1,5 +1,5 @@
 // The owner's bounds (fn_71005c00fc): the base bounds (fn_71011061d0), grown to take in the point
-// 1180 units above the owner's position.
+// 1180 units above the owner's position. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAabb.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3.h"

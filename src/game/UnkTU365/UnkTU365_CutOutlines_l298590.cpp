@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): cuts each outline of a list at the edge pairs that
 // see each other, keeps the parts the outline test accepts with a link for each edge, and says whether any part
-// was left out. Names and layouts are placeholders.
+// was left out. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"

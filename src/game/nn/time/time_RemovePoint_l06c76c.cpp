@@ -1,5 +1,6 @@
 // Unit 45 (hint nn::time): removes the point kept for a string id from a list of keyed 2D points and
-// notifies the listeners when the last point moved because of it. Names are placeholders.
+// notifies the listeners when the last point moved because of it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkKeyedPointList.h"
 #include "types.h"

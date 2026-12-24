@@ -1,7 +1,8 @@
 // CWaterPlatformUsableComponent unit (tools/tu_map.py, unit 1608): the update. Unless already in use, the
 // linked actor's "SMARTOBJECT" component (fn_710033dc00) must be a platform that holds (fn_7100a04768), or state 1
 // is requested from the component's state machine at +0x100 ("none" 8). A countdown at +0x5b8 restarts the curve
-// at +0x568 when it runs out, then fn_7100aa5e84 runs with whether to start. Names and layouts are placeholders.
+// at +0x568 when it runs out, then fn_7100aa5e84 runs with whether to start.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"

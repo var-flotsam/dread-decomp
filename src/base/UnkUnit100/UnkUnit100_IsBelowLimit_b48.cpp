@@ -1,6 +1,6 @@
 // Unit 100 (tools/tu_map.py): for the entry of `key` in a table of 12-byte entries (data +0x8,
 // count +0x10), whether its value is below its limit; without an entry, whether the default flag
-// (+0x0) is set. Names and layouts are placeholders.
+// (+0x0) is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit100Entry {

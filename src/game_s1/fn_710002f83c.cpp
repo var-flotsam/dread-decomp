@@ -2,7 +2,7 @@
 // (the comments are adapted from the original's): fn_710002f83c, fn_7100030c10, fn_710006c364, fn_7100087cf8; and of
 // fn_7100030300 (src/game_s7/fn_7100030300.cpp): fn_710006c974, fn_710008883c. Destructors (complete, and two deleting)
 // of objects that hold a list of string-id nodes: restore the vtable, release each node's id and free the node through
-// the list's allocator.
+// the list's allocator. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkIdListOwner.h"

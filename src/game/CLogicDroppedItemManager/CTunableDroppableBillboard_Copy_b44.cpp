@@ -1,5 +1,6 @@
 // A second copy of fn_7100e2f4bc (CTunableDroppableBillboard_Copy_b43.cpp) in CLogicDroppedItemManager::CTunableDroppableBillboard's unit:
 // the copy constructor of another billboard description of the same layout.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

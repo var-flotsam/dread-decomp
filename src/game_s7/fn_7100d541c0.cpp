@@ -1,6 +1,6 @@
 // Picks the pair handler for two shapes from the sum of their type bits, passing the shapes
 // (and their transforms) in the order the handler expects. Unhandled pairs give an empty
-// result. Names and layouts are placeholders.
+// result. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNoContext.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"

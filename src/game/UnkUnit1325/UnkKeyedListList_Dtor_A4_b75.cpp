@@ -1,7 +1,7 @@
 // Unit 1325 of tools/tu_map.py (no class hint): the destructor of a linked list (vtable g_unk_7101a7a548) whose nodes
 // hold a string id and an inner linked list (vtable g_unk_7101a46040) of plain nodes: frees every inner node, empties
 // the inner list, releases the id and frees the node through the outer list's allocator. Two identical copies
-// (fn_710086f394, fn_710086f4a0). Names and layouts are placeholders.
+// (fn_710086f394, fn_710086f4a0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CEmmyProtoAIComponent.h"

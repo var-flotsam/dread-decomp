@@ -1,6 +1,6 @@
 // Two prime helpers in unit 41 of tools/tu_map.py (base::global::timeline::CEvent's unit; the hash
 // tables size their bucket arrays with them): a primality test by trial division over odd divisors,
-// and the next prime at or above a number.
+// and the next prime at or above a number. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/CEvent.h"
 #include "types.h"
 

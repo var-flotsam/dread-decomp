@@ -1,5 +1,6 @@
 // nn::atk unit 2772: reads one entry from a packed record: the entry's leading byte and up to three data bytes,
-// or 0x7f and zeroed data when the record has no entry table. Names and layouts are placeholders.
+// or 0x7f and zeroed data when the record has no entry table.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "types.h"

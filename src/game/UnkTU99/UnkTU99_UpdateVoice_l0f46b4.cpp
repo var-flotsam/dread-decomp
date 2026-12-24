@@ -1,7 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK): a playing voice's per-frame update. Its volume and pitch fade
 // towards their targets, a voice faded out to silence is stopped, and the stream's loop points and play
 // position are tracked so that the voice moves on to its next entry once the entry's loops are done.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "game/UnkTU2772.h"

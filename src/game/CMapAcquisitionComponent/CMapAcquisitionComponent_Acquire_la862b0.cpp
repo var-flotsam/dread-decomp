@@ -1,6 +1,7 @@
 // CMapAcquisitionComponent unit (tools/tu_map.py): fn_7100a862b0 handles message 1: it hands the map menu a
 // callback (fn_7100a88628), sets its acquired flag (+0x539), stores it under the unit's property in its
-// blackboard section, and drops its timeline listener (+0x820). Names and layouts are placeholders.
+// blackboard section, and drops its timeline listener (+0x820).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

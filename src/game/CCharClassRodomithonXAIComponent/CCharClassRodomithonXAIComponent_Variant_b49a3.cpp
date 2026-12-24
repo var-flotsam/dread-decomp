@@ -2,7 +2,7 @@
 // kind 2 holds pointers to them; the copy always holds kind 1 (a copy of the values), and any other kind
 // gives kind 0. The same code is in CCharClassRodomithonXAIComponent's unit (987: fn_71006678f0,
 // fn_7100667b4c) and CBreakableTileGroupComponent's unit (1167: fn_710075e97c, fn_710075ebd8), one per
-// value type. Names and layouts are placeholders.
+// value type. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace {

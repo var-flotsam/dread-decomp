@@ -1,6 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): the component's record list (+0x48, a
 // base::global::CRntVector of 0x68-byte records; its shrink and resize) and the stop of the rumbles played
-// from a given file. Names and layouts are placeholders; the records
+// from a given file. Inferred names, layouts and comments are unchecked unless marked; the records
 // are the ones src/game/CRumbleComponent.cpp fills (UnkRumbleRecord there), seen here with their
 // default values and the two string ids released in two steps.
 #include <new>

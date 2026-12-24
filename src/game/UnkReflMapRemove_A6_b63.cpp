@@ -1,6 +1,6 @@
 // Copy of fn_7101004edc (src/game/UnkReflMapRemove_b41.cpp) in unit 2604 (no name hints): look the string-id
 // argument up in a map of the object at 8 and erase it with the map's own erase (fn_7100f8ede4).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

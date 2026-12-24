@@ -1,6 +1,7 @@
 // CAbilityEnergyWave unit: shows the rocket ball burst effects for whether the owner's gun is charging,
 // prepares the ice charge loop rumble while charging without one, and the charging effect while the
-// stored amount is above zero and the gun is not charging. Names and layouts are placeholders.
+// stored amount is above zero and the gun is not charging.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

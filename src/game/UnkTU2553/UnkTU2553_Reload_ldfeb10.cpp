@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): reloads the scenario named at +0x7f0
-// with the blackboard at +0xbf8, restoring the saved string list and callback first. Names and layouts are
-// placeholders.
+// with the blackboard at +0xbf8, restoring the saved string list and callback first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

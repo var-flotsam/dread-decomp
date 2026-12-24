@@ -1,6 +1,7 @@
 // CSamusGrappleMovementState unit (tools/tu_map.py, unit 1461): entering the state with a kind. It clears
 // the 2D direction at +0xba4 and its flags, then sets flags per kind; for kind 13 it takes the direction
-// from the movement's state of the kind fn_71009a60fc names. Names and layouts are placeholders.
+// from the movement's state of the kind fn_71009a60fc names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"

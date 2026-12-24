@@ -1,6 +1,7 @@
 // CChozoCommanderDropCameraCtrl unit (tools/tu_map.py, reflection hint). fn_7100798868: until the
 // controller's progress (+0x2c) reaches 0.85, the camera-boundary value (fn_7100765484, in the
-// CCameraBoundaryCtrl unit) plus the offset at +0x2ac; zero after. Names and layouts are placeholders.
+// CCameraBoundaryCtrl unit) plus the offset at +0x2ac; zero after.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkDropCameraCtrl_b43a2 {

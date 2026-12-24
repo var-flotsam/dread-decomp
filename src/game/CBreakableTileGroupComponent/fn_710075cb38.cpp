@@ -1,6 +1,6 @@
 // Copies of fn_71009c21d4, fn_71009c2110, fn_71009c49d8, fn_71009c4920 (src/game/CNavMeshItemComponent/fn_71009c2f58.cpp), which the binary
 // repeats at other addresses: fn_710075cb38, fn_710075cf90, fn_710075ca74, fn_710075cecc, fn_7100760ff4, fn_7100760f3c.
-// The holder is include/game/UnkHolder.h.
+// The holder is include/game/UnkHolder.h. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkHolder.h"

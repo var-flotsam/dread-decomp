@@ -3,7 +3,7 @@
 // copy the step, flags and allocator, reserve the other's capacity (each node moved over: its vtable,
 // three words and its callback set moved with fn_71002458a4; the old one destroyed through its vf_0x8),
 // then append a copy of each node (fn_7100c090cc). The shape of fn_7100246a94
-// (src/game/CActor/CActor_VectorCopy_b41.cpp). Names and layouts are placeholders.
+// (src/game/CActor/CActor_VectorCopy_b41.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/SCameraRailNode.h"
 #include "game/UnkRailNode_b43a3.h"

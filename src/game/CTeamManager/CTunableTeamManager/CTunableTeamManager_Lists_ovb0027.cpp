@@ -2,7 +2,7 @@
 // weak references to actors. The first (at +0x0) keeps one node per member with a value (a distance,
 // FLT_MAX when unknown) and a flag; the second (at +0x70) keeps the same members sorted by a comparator
 // object (or by value), rebuilt from the first. Both lists allocate their nodes from a block pool of
-// their own. Names and layouts are placeholders.
+// their own. Inferred names, layouts and comments are unchecked unless marked.
 #include <cfloat>
 #include <math.h>
 #include <new>

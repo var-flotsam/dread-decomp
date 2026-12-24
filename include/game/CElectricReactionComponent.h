@@ -2,7 +2,7 @@
 
 // CElectricReactionComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1233,
 // 0x71007cf880-0x71007d02dc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkElectricLight_ovb0130;

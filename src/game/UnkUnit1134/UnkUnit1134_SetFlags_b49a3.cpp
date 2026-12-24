@@ -1,6 +1,6 @@
 // Unit 1134 of tools/tu_map.py (no name hint). fn_710070d6f8: sets or clears the bits of `mask` in the
-// word at +0x170 and, when there is one, in the words at +0x50 and +0x98 of the object at +0x28. Names
-// and layouts are placeholders.
+// word at +0x170 and, when there is one, in the words at +0x50 and +0x98 of the object at +0x28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit1134Target_b49a3 {

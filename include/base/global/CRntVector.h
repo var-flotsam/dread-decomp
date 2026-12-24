@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The engine's growable array, base::global::CRntVector (the name reflection gives it), and the

@@ -1,6 +1,6 @@
 // CAutsharpAIComponent's unit (tools/tu_map.py): sends the owner's (+0x30) sub-object at +0x220 a zero
 // under the hash held at +0x30 of the object passed in (refl_EmitU32, base/reflection/UnkReflStatics.h).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // Unit 2200 (CCutSceneDef hint): copy-constructs a keyed array of cut-scene records (two string ids
-// and a word, plus string id keys). Names and layouts are placeholders.
+// and a word, plus string id keys). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

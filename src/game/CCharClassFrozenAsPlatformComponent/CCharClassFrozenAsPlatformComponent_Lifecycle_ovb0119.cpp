@@ -1,7 +1,7 @@
 // CCharClassFrozenAsPlatformComponent's unit (tools/tu_map.py unit 1261): fn_71007fc9d4, after the
 // base step (fn_71011ace94), appends the id table's string id at +0xec8 (the table fn_7100031894
-// builds) to the string-id list at +0xd8, and returns the base step's result. Names and layouts are
-// placeholders.
+// builds) to the string-id list at +0xd8, and returns the base step's result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"
@@ -36,8 +36,8 @@ bool fn_71007fc9d4(UnkFrozenAsPlatform_b0119* self, void* arg) {
 
 // CCharClassFrozenAsPlatformComponent's unit (tools/tu_map.py unit 1261): fn_71007fd04c resizes a
 // string-id vector (base::UnkStrIdVec) to `count` ids: growing reserves (fn_710000542c) and
-// constructs empty ids in place; shrinking releases the ids past the new end. Names are
-// placeholders.
+// constructs empty ids in place; shrinking releases the ids past the new end.
+// Inferred names, layouts and comments are unchecked unless marked.
 void fn_71007fd04c(base::UnkStrIdVec* self, u32 count) {
     if (self->count < count) {
         self->Reserve(count);
@@ -61,7 +61,7 @@ void fn_71007fd04c(base::UnkStrIdVec* self, u32 count) {
 // CCharClassFrozenAsPlatformComponent's unit (tools/tu_map.py unit 1261): its destructor
 // (fn_71007fc850): the string id at +0x108, the string-id vector at +0xd8 (freed through its
 // allocator), the string id at +0xd0 and the string at +0xa0 are released, then the base's
-// destructor runs (fn_71007ee5bc). Names and layouts are placeholders.
+// destructor runs (fn_71007ee5bc). Inferred names, layouts and comments are unchecked unless marked.
 extern char g_unk_7101a74408[];  // the class's vtable (reached through the GOT)
 
 struct UnkFrozenAsPlatformComponent_b0119 {
@@ -88,8 +88,8 @@ void fn_71007fc850(UnkFrozenAsPlatformComponent_b0119* self) {
 // CCharClassFrozenAsPlatformComponent's unit (tools/tu_map.py unit 1261): its constructor
 // (fn_71007fc694): the base's (fn_71007ee4c8), then the string "DAMAGE" at +0xa0, the empty id at
 // +0xd0, a string-id vector at +0xd8 (flags 0xf) reserved for 4, 100.0 at +0x100, the empty id at
-// +0x108 and (100, 100) at +0x110 (the class as the constructor sees it). Names and layouts are
-// placeholders.
+// +0x108 and (100, 100) at +0x110 (the class as the constructor sees it).
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkFrozenIceBase_b44a2;
 
 struct UnkFrozenAsPlatformInit_b0119 {

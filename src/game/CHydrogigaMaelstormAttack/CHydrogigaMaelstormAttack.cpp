@@ -1,6 +1,7 @@
 // CHydrogigaMaelstormAttack: its init with the AI component's class data (fn_71005b4998): the
 // CHydrogigaAttack init with CCharClassHydrogigaMaelstormAttack, then the ids "L01_Tentacle",
 // "L02_Tentacle", "R01_Tentacle" and "R02_Tentacle".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../CHydrogigaTentacleBashAttack/UnkHydrogigaAttackInit.h"
 #include "base/reflection/UnkClassGetters.h"
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // One collider of CDemolitionBlockSonarTargetComponent that the sonar can show (the name is inferred: no RTTI,

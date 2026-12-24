@@ -1,6 +1,6 @@
 // Unit 2563: its copy of the move assignment of the iterator value over a keyed collection of (string id,
 // array of string ids) pairs (game/UnkIdArray_la749e4.h; CAccessPointComponent's unit has the same,
-// fn_7100a749e4). Names and layouts are placeholders.
+// fn_7100a749e4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkIdArray_la749e4.h"
 #include "types.h"

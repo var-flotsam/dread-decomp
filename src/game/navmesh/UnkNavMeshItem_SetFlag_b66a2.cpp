@@ -1,5 +1,5 @@
 // From unit 372 of tools/tu_map.py (see UnkNavMeshItem.cpp): sets or clears bit 1 of the flags at +0x120.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkNavMeshItemFlags_b66a2 {

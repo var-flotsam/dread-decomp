@@ -1,5 +1,6 @@
 // Builds two axes perpendicular to an up vector: either from a rotation matrix around that
 // up vector (columns 0/1, re-orthogonalised with cross products) or from fixed unit axes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

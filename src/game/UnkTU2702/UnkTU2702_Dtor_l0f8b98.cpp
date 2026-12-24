@@ -1,5 +1,5 @@
 // Unit 2702 (hint CAIComponent): the AI component's destructor: its members, last first, then the base
-// component's destructor (fn_71010c4194). Names and layouts are placeholders.
+// component's destructor (fn_71010c4194). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"

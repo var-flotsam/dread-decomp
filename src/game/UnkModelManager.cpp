@@ -1,6 +1,7 @@
 // The constructor of the manager that owns the debug-overlay models (UnkModelManager.h): it sets
 // up two chained maps and two pooled containers, then loads the seven models from the file-path
 // pool, puts each on layer 0 of the render manager and enables it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/UnkModelManager.h"

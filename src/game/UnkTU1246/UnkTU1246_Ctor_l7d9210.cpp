@@ -1,5 +1,5 @@
 // Unit 1246 (CEvacuationCountDown's, tools/tu_map.py): the constructor of a tunable with six string ids: the
-// tunable base, its vtable, then each id empty. Names and layouts are placeholders.
+// tunable base, its vtable, then each id empty. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

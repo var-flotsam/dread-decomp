@@ -1,7 +1,7 @@
 // CAimComponent: a message handler. When the component's state (+0x50, its word at +0x10 with the
 // low bit cleared) is 2 and the message's type hash is 0xf4061ff25a2163d6, kind 2 copies +0x670
-// to +0x674 and kind 1 sets the flag at +0x6a2 when the sender's word at +0x14 is zero. Names and
-// layouts are placeholders.
+// to +0x674 and kind 1 sets the flag at +0x6a2 when the sender's word at +0x14 is zero.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAimComponent.h"
 #include "types.h"
 

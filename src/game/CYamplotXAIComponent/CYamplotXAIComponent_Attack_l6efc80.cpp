@@ -1,5 +1,6 @@
 // CYamplotXAIComponent's unit: fn_71006efc80 tries to start the chosen attack (the bite, kind 0, or the
-// step, kind 1) on the actor's target; when none starts, slot 0x220 is told. Names and layouts are placeholders.
+// step, kind 1) on the actor's target; when none starts, slot 0x220 is told.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"

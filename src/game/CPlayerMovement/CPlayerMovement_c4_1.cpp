@@ -1,4 +1,5 @@
 // CPlayerMovement unit: resetting the player's movement state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkKeyedPointList.h"

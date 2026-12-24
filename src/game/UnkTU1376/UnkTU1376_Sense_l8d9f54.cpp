@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's player sensing. Closes the door when the player's shape is
-// in the outer box and clear of the door's own shape, and re-arms once it is found further in. Names and
-// layouts are placeholders.
+// in the outer box and clear of the door's own shape, and re-arms once it is found further in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"

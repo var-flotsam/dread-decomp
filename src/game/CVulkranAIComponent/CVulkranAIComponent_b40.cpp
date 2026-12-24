@@ -2,7 +2,7 @@
 // registry at +0x368 of the lazily created manager (fn_71006ded20), and, when asked to and the owner has
 // its object at +0x220, resets its entries 0xb and 6 (fn_7101178e08) and sets entry 8 (fn_710117662c),
 // the third argument telling whether the object at +0x218 is in a state other than 4. Ends with
-// fn_71006dd25c. Names and layouts are placeholders.
+// fn_71006dd25c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"

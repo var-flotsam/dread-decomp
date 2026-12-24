@@ -1,5 +1,6 @@
 // Two-level handle lookup: bits 16..30 select a 0x48-byte slot, the low 16 bits
 // select a 12-byte entry in that slot's array; returns the entry's third word.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkPool_0x48.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // In unit 437 (CAimComponent): whether an aim target is accepted: its collider is none of the excluded ones, and
-// the collider's owner plays none of the listed animation classes. Names and layouts are placeholders.
+// the collider's owner plays none of the listed animation classes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

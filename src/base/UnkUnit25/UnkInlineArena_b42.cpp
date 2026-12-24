@@ -2,7 +2,7 @@
 // count), one instantiation per size and unit (unit 25 of tools/tu_map.py, base::reflection::CType's,
 // CRumbleManager's and CEmmyGrabSamusAttack's): whether a pointer lies in the storage, and the
 // release that, when the count drops to zero, rewinds the cursor to the storage start if the
-// pointer lies below it. Names and layouts are placeholders.
+// pointer lies below it. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <u32 N>

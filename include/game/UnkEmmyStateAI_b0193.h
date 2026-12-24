@@ -1,7 +1,7 @@
 #pragma once
 
 // The E.M.M.I.'s AI component (CEmmyAIComponent) as the functions that keep its state's sounds in step read
-// it. Names and layouts are placeholders.
+// it. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/snd/SoundHandle.h"
 #include "types.h"

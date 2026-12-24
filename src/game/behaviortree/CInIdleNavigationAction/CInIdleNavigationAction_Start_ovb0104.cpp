@@ -1,7 +1,7 @@
 // behaviortree::CInIdleNavigationAction's unit (unit 487): the action's start: after the base start,
 // caches the owner's navigation (+0x298); unless the owner's AI is in state 4 it sends the navigation
-// a kind-5 parameter block; then records whether the owner's animation has a turn track. Names and
-// layouts are placeholders.
+// a kind-5 parameter block; then records whether the owner's animation has a turn track.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"

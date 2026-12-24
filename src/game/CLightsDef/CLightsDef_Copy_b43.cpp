@@ -3,7 +3,8 @@
 // setters): reset (the assignment resizes to nothing, fn_7100da0870, instead), reserve the other's
 // capacity (fn_7100da1508), then append a copy of each element (fn_7100d9bffc) with the push-back
 // inlined, as base::global::CRntVector::PushBack. The shape of fn_7100c8b688
-// (src/game/CCutSceneDef/CCutSceneDef_CopyA0_b43.cpp). Names and layouts are placeholders.
+// (src/game/CCutSceneDef/CCutSceneDef_CopyA0_b43.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CLightsDef.h"
 #include "game/UnkLightsArray_b42a3.h"

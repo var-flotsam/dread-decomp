@@ -2,7 +2,7 @@
 // callback slot at 0x308, six counted references, the two record arrays, then the display object's
 // base destructor), the step that sends event 0x12 and points the record list's id and callback at
 // the list object (fn_7100b59f20), and the copy constructor of a pooled list of 0x10-byte nodes (fn_7100b59c4c; a source without a
-// pool only gives its allocator). Names and layouts are placeholders.
+// pool only gives its allocator). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkNamedRegistry.h"

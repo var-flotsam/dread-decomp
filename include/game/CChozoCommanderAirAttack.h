@@ -2,7 +2,7 @@
 
 // CChozoCommanderAirAttack: functions of this translation unit that other files call (tools/tu_map.py unit 642,
 // 0x7100424840-0x7100424de0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRequester;

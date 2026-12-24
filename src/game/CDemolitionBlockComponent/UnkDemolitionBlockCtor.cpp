@@ -1,8 +1,8 @@
 // Constructor of a component in the CDemolitionBlockComponent unit, built on the activatable
 // component of fn_7100878d24 (inlined; src/game/CCharClassActivatableComponent/): its own vtable,
 // the member at +0x80 (fn_71007b15f4), a listener at +0xc0 and two empty arrays (step 10, flags
-// 0xf, default allocator), then the post-construction virtual call (slot 3). Names and layouts are
-// placeholders.
+// 0xf, default allocator), then the post-construction virtual call (slot 3).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharClassActivatableComponent.h"

@@ -1,6 +1,6 @@
 // CChozoCommanderKiStrikeAttack's unit (tools/tu_map.py unit 653): grows a bounding box by the point the strike
 // is at: the Chozo Commander AI component's spot for the side the owner faces, eased in from the start point
-// over the attack's first 1.2 seconds. Names and layouts are placeholders.
+// over the attack's first 1.2 seconds. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,7 +1,8 @@
 // CCharClassAutclastAIComponent unit (tools/tu_map.py): a state code. The base code from fn_710041b180
 // (src/game/CCharClassRobotAIComponent/CCharClassRobotAIComponent_State.cpp) becomes 2 while the actor's
 // character class (+0x220) runs the class fn_7100ce9338 names, else 1 while it runs the class fn_7100bfca98
-// names (the same pattern as CCharClassShakernautAIComponent_b39.cpp). Names are placeholders.
+// names (the same pattern as CCharClassShakernautAIComponent_b39.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassRobotAIComponent.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,6 @@
 // From unit 211 of tools/tu_map.py, beside UnkUnit211Assign.cpp: the same pass for 12-byte entries
 // of the values' table (+0x20), set to the three words held at +0x10 of the pass, word by word as raw
-// copies (each word reread after every store). Names and layouts are placeholders.
+// copies (each word reread after every store). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit211Triple {

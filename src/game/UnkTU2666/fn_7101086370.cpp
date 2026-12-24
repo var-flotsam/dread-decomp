@@ -1,5 +1,5 @@
 // Unit 2666 (lua_bind): advances the first actor's current attack index to the next attack in its list
-// that has an enabled entry, wrapping to the start. Names and layouts are placeholders.
+// that has an enabled entry, wrapping to the start. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

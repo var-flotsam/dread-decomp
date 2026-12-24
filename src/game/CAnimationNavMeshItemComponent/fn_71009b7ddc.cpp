@@ -1,6 +1,6 @@
 // Creates a child object (0x110 bytes), constructed with its index in the owner's child array, and
 // appends it to that array of owning pointers. Four copies, one per owner type, each with its own
-// child constructor.
+// child constructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CNavMeshItemStage.h"
 

@@ -1,6 +1,6 @@
 // Unit 2506 (no reliable name): appends a group of records and a refcounted handle to the paired
 // arrays of the container also used by the reserve function, growing it first when full, and returns
-// the new group. Names and layouts are placeholders.
+// the new group. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"
 #include "types.h"

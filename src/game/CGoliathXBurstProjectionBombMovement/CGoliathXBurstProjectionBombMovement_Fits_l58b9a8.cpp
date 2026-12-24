@@ -1,6 +1,6 @@
 // CGoliathXBurstProjectionBombMovement's unit: whether a point (offset by the movement's own offset) lies in
 // the movement's bounds and a 50-unit circle there touches neither of the owner's two named colliders.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

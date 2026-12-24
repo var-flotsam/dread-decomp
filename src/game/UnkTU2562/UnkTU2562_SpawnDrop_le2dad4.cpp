@@ -1,6 +1,6 @@
 // Dropped-item manager's unit (2562): puts a drop in the first free slot (its pickup, its billboards with
-// random colours, where it moves), then adds it to the running group of its item. Names and layouts are
-// placeholders.
+// random colours, where it moves), then adds it to the running group of its item.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <stdlib.h>
 

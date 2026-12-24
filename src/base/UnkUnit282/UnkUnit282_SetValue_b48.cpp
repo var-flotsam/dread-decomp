@@ -1,6 +1,7 @@
 // Unit 282 (tools/tu_map.py, the widget of src/base/UnkTaggedObjectSubCtors_b40.cpp): sets a
 // three-component value through its own virtual slot 0x30, forwards it to the element at +0x108
-// (fn_71001b7bb8) and marks the widget dirty (+0xfb). Names and layouts are placeholders.
+// (fn_71001b7bb8) and marks the widget dirty (+0xfb).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit282Element;

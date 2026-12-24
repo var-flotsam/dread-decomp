@@ -1,6 +1,6 @@
 // base::reflection::CClass's unit (unit 72): adds a member field of type `type` to a class under the hash
 // of its name and returns it; a class whose "_EditorOnly" attribute is set marks the new field the same
-// way. Names and layouts are placeholders.
+// way. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAliasWord_71000dc190.h"
 #include "base/UnkValue_71000dc190.h"
 #include "base/animation/CBlendSpaceResource.h"

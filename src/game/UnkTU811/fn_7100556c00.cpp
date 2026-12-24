@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): starts a move on the AI's navigation object with a kind-7
 // parameter block (the two callbacks, the target or the AI's own one at +0x14718, an optional third
-// callback). Returns whether the move was handed over (UnkTU811.h declares it void). Names and layouts
-// are placeholders.
+// callback). Returns whether the move was handed over (UnkTU811.h declares it void).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAIComponent.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"

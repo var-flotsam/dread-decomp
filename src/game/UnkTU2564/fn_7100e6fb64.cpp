@@ -1,5 +1,6 @@
 // CMinimapDef's unit (2564): the copy assignment of the keyed array of 0xc8-byte records (three string
-// ids, a word, a string with 0x40 bytes of storage and plain values). Names and layouts are placeholders.
+// ids, a word, a string with 0x40 bytes of storage and plain values).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

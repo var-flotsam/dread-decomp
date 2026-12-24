@@ -1,6 +1,6 @@
 // CAbilityShinespark unit: the shinespark's constructor. After CAbility's it clears its fields, builds its two
 // listeners, buffers, target id, five states and the state machine, then binds the listeners' callbacks to
-// the ability. Names and layouts are placeholders.
+// the ability. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

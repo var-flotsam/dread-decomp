@@ -1,7 +1,8 @@
 // UnkTU2568 unit: one step of a walker along the sides of the navigation mesh, from the state its caller holds
 // by reference. First skips the sides that go on straight for less than the walker's shortest length; then,
 // when the walker has a distance to go and stands on a side, walks along that side (fn_7100ec2b34). In mode 1
-// it only does so round a corner that opens upwards. Names and layouts are placeholders.
+// it only does so round a corner that opens upwards.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 106: whether two 4-component float vectors are equal within 1e-5 per component
 // (fn_7100125b70 in src/game/malloc/UnkVec4NearlyEqual_b50.cpp with a smaller tolerance).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec4f_b54a1 {

@@ -1,5 +1,5 @@
 // nn::atk unit 2772: loads a sound-archive entry by the kind in the top byte of its id, holding the archive's lock.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

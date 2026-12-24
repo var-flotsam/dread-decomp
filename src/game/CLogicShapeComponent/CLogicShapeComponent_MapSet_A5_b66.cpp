@@ -1,5 +1,6 @@
 // CLogicShapeComponent's unit: sets the bool stored under a key in a flat map (bool values at +0,
-// pointer keys at +8, count at +0x10), when the key is there. Two identical copies. Names are placeholders.
+// pointer keys at +8, count at +0x10), when the key is there. Two identical copies.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkLogicShapeBoolMap_A5_b66 {

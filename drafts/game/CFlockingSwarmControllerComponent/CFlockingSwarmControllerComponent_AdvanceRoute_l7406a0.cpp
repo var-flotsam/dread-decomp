@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py unit 1158): moves every active member along its way (one
 // past its next node takes the node after it and turns to face it) and, once all of them are out of the groups, ends
-// what the swarm was doing. Names and layouts are placeholders.
+// what the swarm was doing. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

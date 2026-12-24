@@ -1,6 +1,7 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): restores the intact block: hides the model
 // parts and turns off the colliders whose names contain "_DEBRIS" (shows and turns on the rest), finds the
-// model's tracked node and resets it, then notifies the blackboard. Names and layouts are placeholders.
+// model's tracked node and resets it, then notifies the blackboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

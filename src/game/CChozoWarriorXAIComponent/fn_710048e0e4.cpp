@@ -1,6 +1,6 @@
 // Sets up a component's sub-components: casts the owner's object to the component's actor class,
 // then registers six state blocks (each added to a list in the component and initialised from
-// the actor's data).
+// the actor's data). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

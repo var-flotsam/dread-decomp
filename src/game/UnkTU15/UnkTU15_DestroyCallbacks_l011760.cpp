@@ -1,5 +1,5 @@
 // UnkTU15: static destructor, destroys a global array of two std::function curve callbacks, last first.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCurveCallbacks.h"
 
 void fn_7100011760() {

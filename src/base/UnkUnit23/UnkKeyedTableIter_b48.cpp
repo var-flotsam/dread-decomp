@@ -1,6 +1,6 @@
 // Unit 23 (tools/tu_map.py): steps a cursor over a keyed table of 0x40-byte entries (entries +0x8,
-// keys +0x10, count +0x18, cursor +0x30), returning the next key and entry. Names and layouts are
-// placeholders.
+// keys +0x10, count +0x18, cursor +0x30), returning the next key and entry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedEntry.h"
 #include "base/UnkKeyedTable_b48.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CEmmyLabAIComponent's unit (tools/tu_map.py unit 787): the update. After the base update it switches the
 // lab E.M.M.I. active while it moves off its marked place (and for a moment after it stops), marks where it
-// is now, and keeps the two lab effects on it. Names and layouts are placeholders.
+// is now, and keeps the two lab effects on it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/CFXComponent.h"

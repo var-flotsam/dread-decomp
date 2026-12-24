@@ -2,7 +2,7 @@
 
 // CDisplayObjectDef: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1669,
 // 0x7100b04a58-0x7100b0a450). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

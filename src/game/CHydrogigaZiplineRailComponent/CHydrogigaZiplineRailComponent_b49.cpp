@@ -2,7 +2,7 @@
 // the current scenario's blackboard section (through a string-id handle, fn_7100ae986c); when it is set,
 // the rail is marked (+0x3d) and updated (fn_710091d4bc). Then every linked entity (+0x40, 64 bytes each,
 // count +0x48; the object behind each link is +0x10 of what fn_71003b0c4c returns) has its component
-// (fn_71005c3084) told the mark (fn_710091c994). Names and layouts are placeholders.
+// (fn_71005c3084) told the mark (fn_710091c994). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"

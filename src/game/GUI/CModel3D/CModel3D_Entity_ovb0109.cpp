@@ -7,7 +7,7 @@
 // - fn_71011f4350 is the update: the display object's, the entity's two steps, the spin around +0x88,
 //   and after `idle_delay` seconds the idle event sent to the entity's animation (when it is in the
 //   state the id table names at +0x1d78).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

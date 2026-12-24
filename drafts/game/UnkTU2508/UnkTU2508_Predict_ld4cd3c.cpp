@@ -1,6 +1,6 @@
 // Unit 2508: fills a movement prediction from its state: the step over `time` (velocity and acceleration),
 // two rates per second, the predicted offset with its length and direction, and the offset extended by a
-// margin along that direction. Names and layouts are placeholders.
+// margin along that direction. Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

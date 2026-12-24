@@ -1,7 +1,8 @@
 // GUI::CDisplayObject's unit (tools/tu_map.py unit 2747): the unit's static initialiser. It builds the header
 // data, then registers the pointer types of CDisplayObject, the iterator types and key iterator value types of
 // CRntVector<CDisplayObject*> and CPooledList<CDisplayObject*>, the two collection types themselves, a
-// converter from CWeakPtr<CDisplayObject> to CDisplayObject* and the class. Names and layouts are placeholders.
+// converter from CWeakPtr<CDisplayObject> to CDisplayObject* and the class.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

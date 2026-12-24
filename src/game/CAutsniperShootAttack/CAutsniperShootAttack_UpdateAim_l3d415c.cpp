@@ -1,6 +1,6 @@
 // CAutsniperShootAttack unit: the step of aiming mode 0: takes the target position, checks that the shot is
-// blocked and out of reach of where the movement already goes, then fires, locks or re-aims. Names and layouts
-// are placeholders.
+// blocked and out of reach of where the movement already goes, then fires, locks or re-aims.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"
 #include "game/CAutsniperShootAttack.h"

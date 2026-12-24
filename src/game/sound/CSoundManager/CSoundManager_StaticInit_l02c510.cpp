@@ -1,6 +1,6 @@
 // Static initialiser of sound::CSoundManager's unit: the header ids, floats, flag and records, the
 // sound events classes, the rule and asset dictionaries' reflected types and the manager's own.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkAtExit.h"
 #include "base/reflection/CClass.h"

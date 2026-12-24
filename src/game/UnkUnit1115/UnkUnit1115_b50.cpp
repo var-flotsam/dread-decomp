@@ -1,7 +1,7 @@
 // Unit 1115 of tools/tu_map.py (no class name). fn_71006fadf0: when the shape at +0xa8 of the
 // object at +0x90 (taken when its vf_0x18 for the query reports kind 16) is hit by the query
-// (fn_7100116de0, 0, 1, scale 1), the query is handed on (fn_71006f9368). Names and layouts are
-// placeholders.
+// (fn_7100116de0, 0, 1, scale 1), the query is handed on (fn_71006f9368).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkQueryTag_b50.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1115.h"

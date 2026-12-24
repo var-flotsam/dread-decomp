@@ -1,7 +1,7 @@
 // CCoreXAIComponent's unit (tools/tu_map.py unit 759): the damage handler. After the boss handler, a
 // hit pushes the core back (away from its target or along the hit's normal) and, unless it is lethal
-// or the drop is cooling down, throws a fan of drops from in front of it. Names and layouts are
-// placeholders.
+// or the drop is cooling down, throws a fan of drops from in front of it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossAIComponent.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/CDropComponent.h"

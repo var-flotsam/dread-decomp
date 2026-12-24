@@ -1,7 +1,8 @@
 // From unit 2544 of tools/tu_map.py (CBossRushManager's unit, CBossRushSurvivalConfiguration by hint):
 // appends a u32 value under a u32 key to a keyed array (values at +0x0, keys at +0x8, count +0x10,
 // capacity +0x14, step +0x18, allocation flags +0x1c, allocator +0x20), growing both arrays by the
-// step when full (copied bitwise), and returns the new value. Names and layouts are placeholders.
+// step when full (copied bitwise), and returns the new value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"
 

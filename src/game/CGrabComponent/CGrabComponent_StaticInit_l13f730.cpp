@@ -1,6 +1,6 @@
 // Static initialiser of the CGrabComponent unit: its string ids, the class registration, the
 // CGrabComponent::ELinkMode enum and the registry of grabbing components (an empty list).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "base/UnkSList.h"

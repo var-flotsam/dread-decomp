@@ -1,6 +1,6 @@
 // CCharClassSteamJetComponent unit (tools/tu_map.py, unit 1350): sizes the jet's trigger box from its strength,
 // along the owner's rotation with the owner's scale divided out, and turns it by the owner's z angle.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

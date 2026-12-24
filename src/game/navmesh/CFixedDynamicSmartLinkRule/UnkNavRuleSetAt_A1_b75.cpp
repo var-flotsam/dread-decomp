@@ -1,4 +1,5 @@
 // Unit 354: slots 0x140 and 0x148 (set element at index) of the array in UnkNavRuleValues_A1_b75.h.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkNavRuleValues_A1_b75.h"
 
 void fn_7100273240(UnkNavRuleValues_A1_b75* self, const u32* index, const UnkNavRuleValue_A1_b75* value) {

@@ -1,6 +1,6 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit (673): launches the sphere once, along the facing
 // or towards the target when it is in front and near, and moves the owner one frame.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

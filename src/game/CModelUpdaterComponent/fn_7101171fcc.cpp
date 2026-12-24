@@ -1,7 +1,7 @@
 // CModelUpdaterComponent unit (tools/tu_map.py): the model updater's property handler. It reads the
 // layer, a hashed name, a stream seek, a random part shown among numbered ones, a visibility flag, two
 // model flags, a bounding sphere and a flag at +0x158; unknown keys go to the base handler
-// (fn_71010c4250). Names and layouts are placeholders.
+// (fn_71010c4250). Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "../../game_s7/UnkPropS7.h"

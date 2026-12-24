@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent's unit (977): probes the segment between two points against the swarm's
 // collision shape (vf_0x1b8) and against the navigation mesh, and gives the nearer of the two contacts.
-// Returns whether either was hit. Names and layouts are placeholders.
+// Returns whether either was hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityMultiLockon.h"
 #include "game/UnkNavMeshManager.h"

@@ -1,6 +1,6 @@
 // CBreakableTileGroup's unit: the tiles of the group a circle overlaps. With `each_contact`, each
 // contact point found becomes a hit (as in fn_7100ca2bac); otherwise each tile touched is written once.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBreakableTileHits.h"
 #include "game/UnkCircle2D.h"
 #include "types.h"

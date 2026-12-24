@@ -1,7 +1,7 @@
 // CShakernautPiercingLaserAttack unit (tools/tu_map.py unit 1042): switches the attack to a state and plays the
 // state's animation. State 5 fires the laser (its effect, turned along the laser, and the scaled part of the owner),
 // 3 and 6 switch the laser's collision on and off, and 7, on a walking enemy, turns the navigation and flips the
-// direction the AI faces. Names and layouts are placeholders.
+// direction the AI faces. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkCloneHelpers.h"

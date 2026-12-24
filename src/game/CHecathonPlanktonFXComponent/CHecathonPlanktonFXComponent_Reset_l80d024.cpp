@@ -1,6 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): resets the effect. Every point of the ten
 // emitters gets a render instance of the emitter's model at the origin, then the flags at +0x1288, the
-// four fade times and the layer toggle are set to their defaults. Names and layouts are placeholders.
+// four fade times and the layer toggle are set to their defaults.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkPlanktonFX_l808234.h"

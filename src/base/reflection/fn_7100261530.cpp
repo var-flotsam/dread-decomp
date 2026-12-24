@@ -1,6 +1,6 @@
 // The static initialiser of the actor layers' unit (helpers in game/UnkTUInit.h): CActorSublayer's dictionary,
 // CActorLayer and the array of layers indexed by EActorLayer, with their iterator value types, and the enum with
-// its converters to and from the integer types.
+// its converters to and from the integer types. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

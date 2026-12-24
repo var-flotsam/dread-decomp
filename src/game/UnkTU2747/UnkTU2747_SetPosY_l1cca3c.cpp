@@ -1,5 +1,5 @@
 // GUI::CDisplayObject y setter, mode 0 (unit 2747): stores y and marks the object changed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkGuiDisplayObject.h"

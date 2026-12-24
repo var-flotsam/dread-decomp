@@ -1,7 +1,7 @@
 // CChozoCommanderKiGrabAttack's unit (652): sends the hash for a kind (as fn_710043272c and
 // fn_710043251c pick it) under mode 10 first to the owner's character class and, when that applies, to
-// the player's. Returns false when either hash is -1 or the first send is refused. Names and layouts
-// are placeholders.
+// the player's. Returns false when either hash is -1 or the first send is refused.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "game/UnkGameManager.h"

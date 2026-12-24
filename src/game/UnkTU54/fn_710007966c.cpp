@@ -1,5 +1,5 @@
 // Unit 54: the rotation matrix about an axis (normalised here) by an angle in radians.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkTU54.h"

@@ -1,6 +1,7 @@
 // Unit 2557 (loading screen): advances the loading screen's pages by `dt`: fades the current page's
 // title and text out as its time runs down and places the text under the title, and with more than one
-// page lets the player turn to the next or previous one. Names and layouts are placeholders.
+// page lets the player turn to the next or previous one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_7101119768 restores the spawn group's saved state from
 // the current scenario's section of a blackboard: a flag (property g_unk_7172a065e0) that refills the group's list
-// (fn_710111b230) or resets it, and a count (property g_unk_7172a06608) that caps +0x194. Names and layouts are
-// placeholders.
+// (fn_710111b230) or resets it, and a count (property g_unk_7172a06608) that caps +0x194.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

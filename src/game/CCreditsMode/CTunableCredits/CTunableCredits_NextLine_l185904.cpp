@@ -1,6 +1,6 @@
 // CCreditsMode::CTunableCredits's unit (tools/tu_map.py unit 2724): puts the next credits text in a line that is
 // off the screen, below the last line, with the style its text or its kind asks for; once the texts have run out
-// it hides the last line. Names and layouts are placeholders.
+// it hides the last line. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/math/IsNear.h"
 #include "game/CBossAIComponent.h"

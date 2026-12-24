@@ -1,6 +1,6 @@
 // Unit 2615 (the dialogs with ADAM, src/game/UnkAdamDialog.cpp): the dialog's update. Once a page is done, the
 // next queued one opens (its text joins the mission log's entry and the speaker's name is set), or the dialog
-// target closes and the music comes back. Names and layouts are placeholders.
+// target closes and the music comes back. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

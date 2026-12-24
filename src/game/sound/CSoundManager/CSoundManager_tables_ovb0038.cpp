@@ -4,7 +4,7 @@
 // shrink, copy, append and swap-erase; an object owning one (destroyed by fn_710102796c) and an array of
 // owning pointers to such objects; iterators and value pairs over them; the sound events definition's
 // constructors and creation; the preset lookups of the sound manager's playback; and reading a reflected
-// resource from its file. Names and layouts are placeholders.
+// resource from its file. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h"
@@ -561,8 +561,8 @@ void fn_710102b828(UnkSoundPtrArray_b0038* self, UnkSoundIter_b0038<0>* out) {
 
 // Move-assignment of a pair of an id and a record, held in place (state 1) or by reference
 // (state 2), the shape of fn_7100e59270 (src/base/reflection/fn_7100adae44.cpp): the id is moved
-// (released, taken, the other's left empty) and the record assigned by fn_7100027118. Names and
-// layouts are placeholders.
+// (released, taken, the other's left empty) and the record assigned by fn_7100027118.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
 static inline void MoveAssign(UnkStrIdTwoStep* self,
@@ -610,8 +610,8 @@ UnkSoundU32OwnedPair_b0038* fn_710102ade4(UnkSoundU32OwnedPair_b0038* self, UnkS
 }
 
 // Begin and end slots of a CStrId-keyed flat map of 0x18-byte records (destroyed by fn_7100026f70),
-// the shape of src/game/CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h. Names and layouts are
-// placeholders.
+// the shape of src/game/CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct alignas(8) UnkSoundRecord18_b0038 {
     u8 data[0x18];

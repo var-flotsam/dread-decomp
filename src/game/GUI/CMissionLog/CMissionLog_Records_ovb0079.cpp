@@ -2,7 +2,7 @@
 // string id and an array of ids): its clear (fn_7100b5b8b8), its destructor body (fn_7100b55d4c), its
 // copy assignment (fn_7100b5c3e8, through the out-of-line reserve and push-back), the assignment of a
 // record held by value or by reference (fn_7100b5b158), and the lookup of the last record with a given
-// id (fn_7100b59b58). Names and layouts are placeholders.
+// id (fn_7100b59b58). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

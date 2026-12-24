@@ -1,6 +1,6 @@
 // media::CMovieAudioStreamNx (unit 326): feeds the oldest decoded audio buffer to the audio output
 // (upmixing and resampling it as needed), advances the movie clock and recycles the buffer.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <stddef.h>
 

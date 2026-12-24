@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 259 (no class hint): stores a flag of a large owner and, when it changes,
-// passes the new mode on to two setters. Names and layouts are placeholders.
+// passes the new mode on to two setters. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/malloc.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // Unit 1734 of tools/tu_map.py (no class hint): a menu's reveal, one step per call: step 0 brings in the title,
 // steps 1 to 12 each bring in one button of the two button lists (six each) and show its highlight, step 13
 // brings in one more object and step 14 the last two, applying the text style and playing the closing sound.
-// Afterwards the text block's transition runs while it is in use. Names and layouts are placeholders.
+// Afterwards the text block's transition runs while it is in use.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::file::CDeviceQueue (the name comes from reflection: its slot 0x0 returns the class that

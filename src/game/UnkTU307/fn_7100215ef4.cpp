@@ -1,4 +1,5 @@
-// Unit 307: the centre of a pool box, the midpoint of its paired f32 bounds. Names and layouts are placeholders.
+// Unit 307: the centre of a pool box, the midpoint of its paired f32 bounds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/UnkTU307.h"
 #include "types.h"

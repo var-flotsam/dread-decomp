@@ -1,6 +1,6 @@
 // Unit 83 (base::reflection): appends a record to an owner's two parallel arrays (the records and one
 // string id per record), growing them by their step when full, and flags the record when the editor
-// default is set. Names and layouts are placeholders.
+// default is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdRecord18B.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

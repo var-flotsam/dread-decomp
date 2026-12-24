@@ -1,5 +1,6 @@
 // CDropterDiveAttack (unit 778): checks whether the point ahead of the owner, past its movement
-// distance plus 120, lies outside the owner's current sub-area. Names and layouts are placeholders.
+// distance plus 120, lies outside the owner's current sub-area.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

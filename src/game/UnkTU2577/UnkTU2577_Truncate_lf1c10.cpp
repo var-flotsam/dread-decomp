@@ -1,6 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ef1c10 sets the count of an
 // array of 0x18-byte entries (two string ids and a word; base::global::CRntVector's layout), first destroying the
-// entries from the new count on. Names and layouts are placeholders.
+// entries from the new count on. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

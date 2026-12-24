@@ -1,6 +1,6 @@
 // CBlackboard (unit 2653): the destructor. The sections are cleared, each entry of the map at 0x30 is
 // deleted, the map is emptied, then the strings, the map and the section arrays are destroyed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkKeyedStrIds.h"

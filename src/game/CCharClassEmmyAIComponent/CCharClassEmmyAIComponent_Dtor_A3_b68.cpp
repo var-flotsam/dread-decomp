@@ -1,7 +1,7 @@
 // CCharClassEmmyAIComponent's destructor (tools/tu_map.py; the shape of base::refl_Dtor in
 // include/base/UnkDestructors.h, as the clone fn_7100910fcc in src/clones/clones_03.cpp): the vtable
-// (0x7101a480a8), the string ids at +0x618 and +0x608, the member at +0x510 (fn_7100504bcc), then the base destructor fn_7100416e80. Names are
-// placeholders.
+// (0x7101a480a8), the string ids at +0x618 and +0x608, the member at +0x510 (fn_7100504bcc), then the base destructor fn_7100416e80.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassEmmyAIComponent.h"

@@ -1,6 +1,6 @@
 // Unit 2565 (tools/tu_map.py; no reflected class): wraps a callback argument in a small visitor object (vtable
-// 0x7101aa9dd8) on the stack and hands it to fn_7100e791dc, whose item count it returns. Names and layouts are
-// placeholders.
+// 0x7101aa9dd8) on the stack and hands it to fn_7100e791dc, whose item count it returns.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2565.h"
 #include "types.h"
 

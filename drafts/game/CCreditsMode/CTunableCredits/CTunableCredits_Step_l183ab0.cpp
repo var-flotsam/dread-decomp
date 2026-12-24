@@ -1,5 +1,5 @@
 // CCreditsMode::CTunableCredits unit: steps a GUI position by whole pixels, nudging it until the frame's
-// pixel grid cell really changes. Names and layouts are placeholders.
+// pixel grid cell really changes. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"

@@ -1,7 +1,7 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit, see src/base/serialization/CTypedRefWriter.cpp): two
 // queries on the writer's context stack (a count and entries of 0xd8 bytes, each a context in use or
-// storage for one held in place, with the type of what the storage holds). Names and layouts are
-// placeholders.
+// storage for one held in place, with the type of what the storage holds).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

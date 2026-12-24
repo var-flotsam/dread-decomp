@@ -1,7 +1,7 @@
 // CGrappleBeamGun's unit (tools/tu_map.py unit 1301): drops the entity held at +0x1880 (running
 // fn_7100232c68 on it first) and the movement held at +0x1888, loads the actor definition named at
 // +0x1240 of the id table and, for an entity, holds it and its movement component, which is pointed
-// back at `self`. Names and layouts are placeholders.
+// back at `self`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

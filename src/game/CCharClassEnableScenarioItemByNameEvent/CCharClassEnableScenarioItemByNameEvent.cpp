@@ -1,6 +1,6 @@
 // CCharClassEnableScenarioItemByNameEvent (unit 2238 of tools/tu_map.py): switches the
 // target item's render layer (the word at +0x30 of the object at +0x10) on or off by the event's flag (+0x18)
-// through the render manager's fn_7100219ca4. Names and layouts are placeholders.
+// through the render manager's fn_7100219ca4. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
 #include "types.h"

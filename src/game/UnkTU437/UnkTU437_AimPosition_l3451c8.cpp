@@ -1,6 +1,7 @@
 // Unit 437 (aim component): gives the point to aim at from the first central unit of kind 5 (its source's
 // position, taking the source when it is due) or kind 6 (its target's position, or where the target's
-// movement aims, pushed 90 units when the segment from the owner is blocked). Names and layouts are placeholders.
+// movement aims, pushed 90 units when the segment from the owner is blocked).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

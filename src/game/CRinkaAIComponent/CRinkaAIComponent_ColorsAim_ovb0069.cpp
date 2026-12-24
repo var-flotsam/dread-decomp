@@ -5,7 +5,7 @@
 // (fn_7100d7c990): the unit direction from the owner to the target is stored in the owner's movement
 // (fn_710065e520, +0x6f0), the owner is turned to face it (its transform's z angle, the scale derived
 // first when only the matrix is valid), +0x3c0 is set, and the timeline (+0x2e8) gets the type id under
-// g_unk_710164a4a0. Names and layouts are placeholders.
+// g_unk_710164a4a0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CFXComponent.h"

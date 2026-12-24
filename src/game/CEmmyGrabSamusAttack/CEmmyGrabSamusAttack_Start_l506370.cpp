@@ -1,7 +1,7 @@
 // CEmmyGrabSamusAttack's unit: starts the grab. Tells the scenario script (CurrentScenario.OnEmmyGrabStart),
 // notes whether the E.M.M.I. can be countered and rolls its two chances, picks the grab's first state (3 for
 // the one-kind grab when the E.M.M.I. allows it, else 2), tells the player and the central-unit registry.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CRntVector.h"

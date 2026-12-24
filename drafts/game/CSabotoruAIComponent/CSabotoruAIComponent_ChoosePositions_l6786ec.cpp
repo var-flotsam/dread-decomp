@@ -1,6 +1,7 @@
 // CSabotoruAIComponent's unit (tools/tu_map.py): chooses where the Sabotoru goes. Reads the lengths of two of its
 // motions, takes the door of its spawn point and the nearer end of its path to it, picks a home position (from the
-// path search, or the farther end) and writes them to the blackboard. Names and layouts are placeholders.
+// path search, or the farther end) and writes them to the blackboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <string.h>
 

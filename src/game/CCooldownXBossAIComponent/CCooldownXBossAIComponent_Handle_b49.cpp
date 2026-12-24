@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent (tools/tu_map.py): switches the entity named by the lazily resolved handle
 // at +0x15748 (source +0x15718, state +0x15740; the shape of CTutoExitLogicAction_b47.cpp) on or off
-// (bit 0 of `on`, fn_7100232864). Names and layouts are placeholders.
+// (bit 0 of `on`, fn_7100232864). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU341.h"
 #include "base/UnkDestructors.h"

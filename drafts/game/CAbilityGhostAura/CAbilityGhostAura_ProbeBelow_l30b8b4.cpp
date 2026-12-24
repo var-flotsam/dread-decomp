@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: probes straight down from the given point with the owner's movement (slot 0x2a8 of
 // the object at +0x200 of the owner's actor); true when the probe hits something whose record has a link at
-// +0x10 and fn_71010d9638 does not accept the hit. Names and layouts are placeholders.
+// +0x10 and fn_71010d9638 does not accept the hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"

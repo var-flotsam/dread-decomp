@@ -1,6 +1,6 @@
 // CAbilityEnergyWave unit: the weapon boost damage multiplier tunable named "fWeaponBoostDamageMult_<name>"
 // (the name is the string at the start of `stats`), read through reflection; 1.0 when there is none.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/global/CFilePathStrId.h"

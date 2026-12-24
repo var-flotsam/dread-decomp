@@ -1,5 +1,6 @@
 // Unit 2505 (tools/tu_map.py, no reliable name): builds a 2D collision shape from the kind name in a
-// serialized description and lets it read its own data. Names and layouts are placeholders.
+// serialized description and lets it read its own data.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

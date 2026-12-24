@@ -2,8 +2,8 @@
 // value (+0x2b0): the label (+0x2a8) shows the new "true"/"false" text and is refreshed; when the
 // button is bound to a reflected object (+0x2b8) and field (+0x2c0), the field is set to the new
 // value (fn_71000e7a80, as src/base/UnkTunableRegistry.cpp's SetField); when it has a script name
-// (+0x2c8), that script function is called with the value (fn_7100000790, "b"). Names and layouts
-// are placeholders.
+// (+0x2c8), that script function is called with the value (fn_7100000790, "b").
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

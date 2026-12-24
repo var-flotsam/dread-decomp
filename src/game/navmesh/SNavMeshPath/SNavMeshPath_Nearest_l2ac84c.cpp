@@ -1,5 +1,5 @@
 // SNavMeshPath unit: finds the path segment nearest a point, with the fraction along it of the closest
-// point and the squared distance to it. Names and layouts are placeholders.
+// point and the squared distance to it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkTU53.h"

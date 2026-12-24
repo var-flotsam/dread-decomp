@@ -3,7 +3,7 @@
 // src/game/SCameraRailNode/SCameraRailNode_VectorCopy_b43.cpp: unless assigned to itself, destroy the
 // nodes (their vf_0x8), reserve the other's capacity (each node moved over: its vtable, three words and
 // its callback set moved with fn_71002458a4; the old one destroyed), then append a copy of each node
-// (fn_7100c090cc). Names and layouts are placeholders.
+// (fn_7100c090cc). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,5 @@
 // Unit 811 (CEmmyAIComponent hint): advances a timed phase of the AI by dt and ends it once its
-// tuned durations have passed. Names and layouts are placeholders.
+// tuned durations have passed. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/UnkTU811.h"
 

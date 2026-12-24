@@ -1,6 +1,7 @@
 // behaviortree::CVulkranChaseAction's unit (tools/tu_map.py unit 1082): once the chase is on and the owner's
 // movement can take it, looks for the next goal when the AI asks for one and, when there is one, tells the
-// navigation which way round to go (kind 6), called back through fn_71006d8494. Names and layouts are placeholders.
+// navigation which way round to go (kind 6), called back through fn_71006d8494.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CEnemyMovement.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game/behaviortree/CVulkranChaseAction.h"

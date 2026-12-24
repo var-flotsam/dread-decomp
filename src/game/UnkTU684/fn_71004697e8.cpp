@@ -1,7 +1,7 @@
 // Unit 684 (tools/tu_map.py; hint CChozoRobotSoldierDisruptionFieldAttack): fires the disruption field. A
 // shock wave description (fn_71009f35b0) is filled from the attack's tunables, the owner's position and
 // facing, and the effect and damage the AI component's mode picks, then spawned for the owner
-// (fn_71009f51f8) and destroyed. Names and layouts are placeholders.
+// (fn_71009f51f8) and destroyed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

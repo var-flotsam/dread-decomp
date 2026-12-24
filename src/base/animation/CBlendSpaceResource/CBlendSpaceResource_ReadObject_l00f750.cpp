@@ -1,6 +1,7 @@
 // CBlendSpaceResource unit: this unit's copy of the reader's object read (as fn_7100b09720): reads the
 // object's name id, and, for a pointer, the id of the type it points to (the registered type replaces
-// the object's own when there is one), then parses the object as that type. Names and layouts are placeholders.
+// the object's own when there is one), then parses the object as that type.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"

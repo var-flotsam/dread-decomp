@@ -1,5 +1,6 @@
 // CMainMenu (unit 1687): hides the current composition, enters the already chosen state, picks the panel that
-// goes with it and takes that panel's focus set; returns false when it did. Names and layouts are placeholders.
+// goes with it and takes that panel's focus set; returns false when it did.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

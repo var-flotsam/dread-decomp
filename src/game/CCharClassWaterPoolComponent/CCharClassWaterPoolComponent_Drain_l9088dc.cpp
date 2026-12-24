@@ -1,6 +1,6 @@
 // CCharClassWaterPoolComponent (unit 1396): for every 0x48-byte entry whose level is set and not above the
 // pool's level, resolves the entry's lazy handle and passes what it names to fn_71007e66bc.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "game/CCentralUnitAIComponent.h"

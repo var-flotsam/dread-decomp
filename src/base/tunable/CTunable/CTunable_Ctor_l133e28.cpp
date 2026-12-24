@@ -1,6 +1,6 @@
 // base::tunable::CTunable's unit: constructor of a record of three string ids (made the empty
 // string, creating the pool first when there is none) and a string with inline storage.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "types.h"

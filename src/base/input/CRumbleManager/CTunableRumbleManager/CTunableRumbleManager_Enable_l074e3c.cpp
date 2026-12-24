@@ -1,6 +1,6 @@
 // The rumble manager's unit (tools/tu_map.py unit 51, base::input::CRumbleManager::CTunableRumbleManager):
 // sets the enabled flag at +0x2209 and, when it is cleared (disabled), fades out (0.2 s) every effect playing on any
-// channel. Names and layouts are placeholders.
+// channel. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/input/UnkRumbleChannels.h"
 #include "base/input/UnkRumbleManager.h"

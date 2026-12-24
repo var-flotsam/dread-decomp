@@ -1,5 +1,5 @@
 // Unit 281 (tools/tu_map.py): calls forwarded to the object on top of a stack of pointers (+0x48,
-// count at +0x88).
+// count at +0x88). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit281Handler {

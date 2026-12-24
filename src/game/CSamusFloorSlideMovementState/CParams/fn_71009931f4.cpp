@@ -1,7 +1,7 @@
 // CSamusFloorSlideMovementState's unit (tools/tu_map.py unit 1459): the floor slide state's per-frame
 // update: turns the owner to face along the slide when grounded and looking against it, tracks the
 // distance slid since the last frame, runs the slide's helpers and counts down its timers.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CMovementComponent.h"

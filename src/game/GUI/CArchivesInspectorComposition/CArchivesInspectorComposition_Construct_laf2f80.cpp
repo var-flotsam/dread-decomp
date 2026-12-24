@@ -1,6 +1,6 @@
 // GUI::CArchivesInspectorComposition's unit: the constructor. After the display object base it sets two
 // callbacks on itself, the vtable, three empty arrays and a few fields, then calls its own vf_0x18.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

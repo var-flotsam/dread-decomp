@@ -1,6 +1,7 @@
 // CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): its constructor: the bomb
 // movement's base constructor, the vtable, three arrays (flags 0xf), the cleared effect model arrays
-// and fields, then the object's own slot 3 (vf_0x18). Names and layouts are placeholders.
+// and fields, then the object's own slot 3 (vf_0x18).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

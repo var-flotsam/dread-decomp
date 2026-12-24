@@ -1,6 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's per-frame update. It counts its timer up and, depending on its
 // mode, asks its state machine to close when the player leaves its box, plays its opening track, or closes it
-// again; then it tells the unit's lists whether the door is blocked. Names and layouts are placeholders.
+// again; then it tells the unit's lists whether the door is blocked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

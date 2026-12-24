@@ -1,6 +1,6 @@
 // CFXComponent's unit: releases the component's effects: stops every named effect, empties their dictionary and
 // hands the three overlay models back to the model manager.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"

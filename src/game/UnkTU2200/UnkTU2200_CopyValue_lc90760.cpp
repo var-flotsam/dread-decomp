@@ -1,5 +1,5 @@
 // Unit 2200: copies a value into the entry stored under a key in a keyed array (keys in one array, 0x18-byte values in
-// another): its two ids and word are copy-assigned. Names and layouts are placeholders.
+// another): its two ids and word are copy-assigned. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

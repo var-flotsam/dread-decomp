@@ -1,5 +1,6 @@
 // CDrop's unit: places a drop at an actor (its position, a model node's or an offset's shift, the drop
-// component's offset) and hands it to the dropped-item manager. Names and layouts are placeholders.
+// component's offset) and hands it to the dropped-item manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

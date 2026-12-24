@@ -1,5 +1,5 @@
 // nn::atk::SoundActor vtable slot 0x18: forwards its argument to the owned object when
-// active, else -1.
+// active, else -1. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkTarget {

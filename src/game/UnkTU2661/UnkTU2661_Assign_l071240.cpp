@@ -1,6 +1,6 @@
 // Unit 2661 (tools/tu_map.py, hint CCutscene::CTunableCutscene): the copy assignment of the object that
 // fn_71010673fc constructs: every member in turn, the counted media base keeping its own vtable and count.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

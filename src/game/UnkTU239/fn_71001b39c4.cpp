@@ -1,5 +1,5 @@
 // Unit 239: shifts the two tracked addresses of a block when its base moves from one address to another.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShiftBlock_l1b39c4 {

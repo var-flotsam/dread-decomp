@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::reflection::CFlagsetType: the descriptor of a flag set. The name comes from the kind

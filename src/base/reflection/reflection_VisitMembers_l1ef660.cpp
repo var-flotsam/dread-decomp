@@ -1,6 +1,6 @@
 // Unit 271 (base::reflection): looks up two types by their 64-bit ids in a registry's hash table and walks
 // the members of one of them (which one by the flag), each visited against the other type's members.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);

@@ -1,6 +1,6 @@
 // Unit 281 (base::reflection): finds the first active entry of a list, hands it to the target record
 // and applies it with the entry's vector (or the default one when that is all zero).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkApplyRecord_ovb0108;

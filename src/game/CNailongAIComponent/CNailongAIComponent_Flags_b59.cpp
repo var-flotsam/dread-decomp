@@ -3,7 +3,8 @@
 // the id's hash to it (fn_7101172764 or fn_7101172780, as in
 // src/game/CGooplotAIComponent/CGooplotAIComponent_Reset_b49.cpp); then, when the owner's timeline
 // (+0x2e8) knows its id (g_unk_710164a2f8 or g_unk_710164a2f0), sets that id to the all-flags mask
-// (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are placeholders.
+// (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTimelineCalls.h"

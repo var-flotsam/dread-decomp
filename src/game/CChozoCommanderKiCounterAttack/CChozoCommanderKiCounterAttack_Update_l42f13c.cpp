@@ -1,7 +1,8 @@
 // CChozoCommanderKiCounterAttack's unit (tools/tu_map.py): the update. After the base update, while the
 // owner is a Chozo Commander with a target, runs down the cooldown at +0x5c, sends the owner's class one of
 // two counter requests once the target is behind it or the time runs out, and while the flag at +0x5b is
-// set sends a closing request when the target is within reach. Names and layouts are placeholders.
+// set sends a closing request when the target is within reach.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

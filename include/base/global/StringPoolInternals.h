@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What the string pool's own functions (src/base/global/) share besides the pool's layout

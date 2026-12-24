@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): one step of the AI's state machine (fn_7101101c44 calls it): decides from the
 // parameters whether the AI may go for its target, keeps the reason when it may not, and picks the next state and
-// its timers. Names and layouts are placeholders.
+// its timers. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The init of CHydrogigaAttack's subclasses with the AI component's class data: the base init

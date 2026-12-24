@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): copies an outline's edges, snapped to the grid, onto the end of another
-// one; an edge along an axis that runs along a mesh-splitting actor is also cut every 100 units. Names and layouts
-// are placeholders.
+// one; an edge along an axis that runs along a mesh-splitting actor is also cut every 100 units.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

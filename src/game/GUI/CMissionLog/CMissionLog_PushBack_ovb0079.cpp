@@ -1,7 +1,7 @@
 // GUI::CMissionLog's unit (tools/tu_map.py): appends a record (a value, a string id and an array of
 // ids, copied with base::UnkStrIdVec's copy constructor) to an array of 0x38-byte records, reserving
 // through fn_7100b5c28c as base::UnkStrIdVec::PushBack does (the copy of fn_7100b5bfdc's element
-// type). Names and layouts are placeholders.
+// type). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

@@ -1,5 +1,5 @@
 // Unit 264: constructor of the shadowmap vector light pass's owner (fn_71001e54e4 renders it): a viewport,
-// an identity matrix and two empty arrays. Names and layouts are placeholders.
+// an identity matrix and two empty arrays. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CChozoRobotSoldierUppercutAttack's unit: the attack's update. After the base update, once (flag at +0x40) and
 // while neither of two tracks is playing, it sends the owner's animation one of two requests when the target
-// is in reach. Names and layouts are placeholders.
+// is in reach. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

@@ -1,5 +1,5 @@
 // base::tunable::CTunable's unit: removes the record named `name` from the array, when there is one.
-// Returns whether there was. Names and layouts are placeholders.
+// Returns whether there was. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/tunable/UnkTunableRecords.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // base::animation::CAnimationBlendSkeletonTransformer's unit (tools/tu_map.py unit 10): frees a pose
 // buffer's storage: its six growable arrays, then each entry's two arrays and the entry array itself,
-// resetting the other members on the way. Names and layouts are placeholders.
+// resetting the other members on the way. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU9.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CAbilityComponent's unit: the abilities' definitions, a table of seven built on first use (the class
-// id, the class name, three tunables and the item that unlocks it), looked up by class id. Names and
-// layouts are placeholders.
+// id, the class name, three tunables and the item that unlocks it), looked up by class id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"

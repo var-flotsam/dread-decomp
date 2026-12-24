@@ -1,8 +1,8 @@
 // game::logic::collision::CBroadphaseObject's unit (tools/tu_map.py): the destructor of the object whose handler
 // chain fn_7100d35cfc (fn_7100d35cfc.cpp) dispatches to: both vtables set (+0x0 and the second base at +0xf0), the
 // handler nodes (handler, mask, next; count +0xf8, head +0x100, tail +0x108) freed through the list's allocator
-// (+0x110), the name id at +0x20 released, then the base destructor fn_7101043934. Names and layouts are
-// placeholders.
+// (+0x110), the name id at +0x20 released, then the base destructor fn_7101043934.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"

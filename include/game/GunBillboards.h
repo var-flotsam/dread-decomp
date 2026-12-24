@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CGun's header needs beyond the reflected types: the billboards a gun draws. No RTTI, reflected type or

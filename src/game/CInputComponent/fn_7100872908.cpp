@@ -1,5 +1,6 @@
 // Removes the first node holding `value` from the singly linked list at +0xaa0 (count, head,
 // tail, allocator), clearing head and tail when it becomes empty, and frees the node.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

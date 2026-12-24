@@ -1,5 +1,6 @@
 // From the CSamusFloorSlideMovementState unit: whether the actor's animation component (+0x220 of the
-// object at +0x30) has a track of the class fn_7100cf7d58 gives. Names and layouts are placeholders.
+// object at +0x30) has a track of the class fn_7100cf7d58 gives.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 

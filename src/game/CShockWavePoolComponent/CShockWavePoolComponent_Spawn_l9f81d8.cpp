@@ -1,6 +1,6 @@
 // CShockWavePoolComponent's unit: spawns the pool's actor (the definition at +0x1b0); when it is an entity,
 // links it to the given actor's target, hands the pool to it and plays the pool's effect (+0x148) at the
-// spawned actor's place. Names and layouts are placeholders.
+// spawned actor's place. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // CSpitclawkAIComponent's unit (tools/tu_map.py unit 1067): after fn_71010ff2b8, every handle in the array at
 // +0x146f8 whose object is still there has that object deleted (fn_7100232c68), then all the handles are
-// released and the array emptied. Names and layouts are placeholders.
+// released and the array emptied. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"

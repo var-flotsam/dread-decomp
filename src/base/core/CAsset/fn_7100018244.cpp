@@ -1,7 +1,7 @@
 // Unit 24 (base::core::CAsset): reserves room for `capacity` entries in one of an AssetTypePaths record's
 // dictionaries of file paths to AssetIDs (base/core/AssetTypePaths.h; the dictionary fn_710001810c copies):
 // new storage for the values and the keys, each one moved over and the old one released, then the old
-// storage freed.
+// storage freed. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/AssetTypePaths.h"

@@ -1,5 +1,5 @@
 // Unit 346 (base::reflection): End of a reflected fixed array of three 0xc8-byte values, as an
-// iterator. Names and layouts are placeholders.
+// iterator. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "game/UnkBoundPair.h"
 #include "types.h"

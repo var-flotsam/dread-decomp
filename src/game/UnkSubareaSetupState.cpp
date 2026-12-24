@@ -4,7 +4,7 @@
 // manager's object at +0x608, kind 3 to a render layer (the id's hash) and kind 5 to the object at
 // +0x1af8. The state is probably src/game/CSubAreaManager.cpp's UnkSubArea (its name at +0x0, the
 // sub-area manager's current and previous ones are of this type, and fn_7100fac120 there walks
-// the kinds through fn_7100fac2d4). Names and layouts are placeholders.
+// the kinds through fn_7100fac2d4). Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100fac2d4 (switches one kind on or off), fn_7100facbe8 (hands one kind over between
 // two setups' ids) and fn_7100faba64 (applies the chain of setups the blackboard names).
 #include "base/BlockFreeList.h"

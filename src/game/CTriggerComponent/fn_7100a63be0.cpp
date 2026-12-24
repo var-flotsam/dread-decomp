@@ -1,6 +1,7 @@
 // CTriggerComponent unit (tools/tu_map.py): the set_move slot of the reflected array of owned activation
 // conditions (destroyed by fn_7100a632e8): grows the array up to the index with empty slots, then moves
-// the given pointer into that slot, destroying what it held. Names and layouts are placeholders.
+// the given pointer into that slot, destroying what it held.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CTriggerComponent.h"
 #include "types.h"

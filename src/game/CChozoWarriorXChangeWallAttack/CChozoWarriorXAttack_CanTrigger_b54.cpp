@@ -1,5 +1,5 @@
 // CChozoWarriorX attacks (ChangeWall fn_710048098c, Land fn_7100482a44, Spit fn_7100484a68): one
-// identical "can start" test per class. Names are placeholders.
+// identical "can start" test per class. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoWarriorAttack.h"

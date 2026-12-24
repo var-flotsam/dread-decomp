@@ -1,6 +1,6 @@
 // Unit 347: move constructor of a named map of bound objects: copies the other's name, builds an empty map
 // with eleven buckets, rebinds each of the other's objects to this map, then empties the other map.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

@@ -1,6 +1,6 @@
 // Unit 112 (the tunables' registry): finds a tunable object by name, either by its full name or, when
-// `qualified` is false, by the part of each stored name after its last '|'. Names and layouts are
-// placeholders.
+// `qualified` is false, by the part of each stored name after its last '|'.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"

@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent): looks through a list of nearby entities for a door shutter and, when one is
 // found, records its position and whether the E.M.M.I. should react to it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

@@ -2,7 +2,7 @@
 
 // GUI::CSprite (tools/tu_map.py unit 2756, named after the class by reflection) as the hand-written
 // screens use it: a display object (game/UnkGuiDisplayObject.h) that shows an image. Only the
-// setters the callers share are declared; the names are placeholders.
+// setters the callers share are declared; inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"

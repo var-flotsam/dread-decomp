@@ -1,5 +1,6 @@
 // Makes the weak reference at +0x29558 refer to the weak handle of `other` (created on first use), or
 // to nothing when `other` is null or has no handle slot, then runs fn_71005416bc on `self` with the flag set (a tail call: its result is this one's).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkSelf_541860 {

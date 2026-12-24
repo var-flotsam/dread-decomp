@@ -2,7 +2,7 @@
 
 // CGoliathXBurstProjectionBombMovement: functions and globals of this translation unit that other files use (tools/tu_map.py unit 840,
 // 0x7100589df0-0x710058cb00). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace unk_static_init {

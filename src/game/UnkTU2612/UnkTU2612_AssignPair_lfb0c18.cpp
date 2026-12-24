@@ -1,5 +1,5 @@
 // Unit 2612: assignment of a pair of a 64-bit value and a string id (held in place or by
-// reference, state 2) from another such pair. Names and layouts are placeholders.
+// reference, state 2) from another such pair. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

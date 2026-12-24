@@ -1,6 +1,7 @@
 // CCaterzillaAIComponent's unit: when the owner has an effect sink (+0x218), sends it an effect block and a
 // kind-6 block to the owner's +0x298, stores the owner's matrix column at +0x146e0 and a flag at +0x146e8;
-// then, when the flag at +0x146dc is set, gives the owner's timeline an id. Names and layouts are placeholders.
+// then, when the flag at +0x146dc is set, gives the owner's timeline an id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"

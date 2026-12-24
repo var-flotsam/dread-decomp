@@ -1,6 +1,6 @@
 // CGooplotAIComponent (unit 851): hands the owner's effect sink a kind-3 parameter block, runs the
 // behaviour-tree step, keeps only the owner's yaw, clears the jump points and takes the tunable's step off the
-// jumps left. Names and layouts are placeholders.
+// jumps left. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CCharClassGooplotAIComponent.h"

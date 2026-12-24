@@ -1,6 +1,6 @@
 // CSamusHangMovementState::CParams unit: starts the hang animation, from this movement's own position or, when it does
-// not fit there and the player has the morph ball, from the player's movement; keeps the position it ends at. Names and
-// layouts are placeholders.
+// not fit there and the player has the morph ball, from the player's movement; keeps the position it ends at.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"

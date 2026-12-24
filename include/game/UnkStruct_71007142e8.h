@@ -6,7 +6,7 @@
 
 // The motion fn_71007142e8 initialises and fn_71007143c8 resets: a transform (game/UnkXformNode.h), a
 // mode word of motion-part bits, a vector and one more word. Readers of its translation take column 3 of
-// the matrix (xform.m[i][3]). Names are placeholders.
+// the matrix (xform.m[i][3]). Inferred names, layouts and comments are unchecked unless marked.
 struct UnkStruct_71007142e8 {
     Transform xform;  // 0x0
     u32 mode;  // 0x5c

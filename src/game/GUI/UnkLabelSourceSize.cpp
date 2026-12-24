@@ -1,7 +1,7 @@
 // Unit 1722 of tools/tu_map.py (0x7100b81620-0x7100b84da4; its reflection registrations are
 // declared in src/game/CChangeStageNavMeshItemComponent/fn_71009ba9f0.cpp): the size of a label's
-// source in the frame `frame` names. src/game/GUI/CLabel.cpp lays the source out; names are
-// placeholders.
+// source in the frame `frame` names. src/game/GUI/CLabel.cpp lays the source out;
+// inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"

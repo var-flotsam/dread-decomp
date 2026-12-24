@@ -1,6 +1,6 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py, unit 431): releases the target of each of the five
 // aim slots, takes every lock-on mark off the render manager and empties the mark list.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // base::file::CFileCacheDevice unit: opens a file through the cache, asking the wrapped device and entering
-// the file in the cache on a miss, and hands back a new handle for the cache entry. Names and layouts are
-// placeholders.
+// the file in the cache on a miss, and hands back a new handle for the cache entry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

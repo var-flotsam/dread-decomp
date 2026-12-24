@@ -3,7 +3,8 @@
 // second pointer array alongside (UnkSecondPtrArray<UnkFreedVectorPair>, include/base/UnkFreedVectorPair.h) as
 // values, and the clear slot (+0x110) of such an array. The entry's pairs are destroyed (storage kept), then it
 // takes the given array's fields and leaves that one empty. The b72 shape
-// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp). Names and layouts are placeholders.
+// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFreedVectorPair.h"
 #include "types.h"
 

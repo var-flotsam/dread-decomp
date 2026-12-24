@@ -1,5 +1,5 @@
 // CMovementComponent unit: the constructor (component base, vtable, members, the reset values and the
-// virtual at +0x220). fn_71010d482c inlines it. Names and layouts are placeholders.
+// virtual at +0x220). fn_71010d482c inlines it. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkInitRecord_0x5c.h"

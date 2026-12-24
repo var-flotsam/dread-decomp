@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction: among the candidate nodes not yet visited, picks the one whose
 // direction from the searcher best lines up with a wanted direction, records it as visited and queues
-// a search target for it. Names and layouts are placeholders.
+// a search target for it. Inferred names, layouts and comments are unchecked unless marked.
 #include <cfloat>
 #include <new>
 

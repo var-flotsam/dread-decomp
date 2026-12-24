@@ -1,7 +1,7 @@
 // CTimelineComponent unit (tools/tu_map.py): the unit's static initialiser (game/UnkTUInit.h): the
 // header data, the CTimelineComponent::ENextPolicy enum type with its converters, the class list
-// entry, and a pool of 500 blocks of 0x178 bytes (fn_7100a2ddec) destroyed at exit. Names and
-// layouts are placeholders.
+// entry, and a pool of 500 blocks of 0x178 bytes (fn_7100a2ddec) destroyed at exit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkBlockArrayPool.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

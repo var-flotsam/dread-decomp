@@ -1,6 +1,6 @@
 // Unit 1689 (GUI::CMapMenuController area): the map menu's per-frame update: steps its state machine, updates its
-// parts and keeps two looping sounds playing, following the map's zoom and the scroll speed. Names and layouts
-// are placeholders.
+// parts and keeps two looping sounds playing, following the map's zoom and the scroll speed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/snd/SoundSlot.h"
 #include "game/GUI/CAmiiboComposition.h"

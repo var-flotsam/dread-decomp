@@ -1,6 +1,6 @@
 // CMetroidCameraCtrl unit: per-frame update that eases the controller's values towards their targets,
 // faster the further away they are, or hands over to a virtual reset when asked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkGameManager.h"

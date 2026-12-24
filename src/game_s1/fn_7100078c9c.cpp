@@ -1,5 +1,6 @@
 // A translation matrix: the 4x4 identity with (x, y, z) in elements [3], [7] and [11]. The scale
 // matrix counterpart is fn_7100079138. Called by fn_7100aa5e84 and fn_7100aa6a2c.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <math.h>
 

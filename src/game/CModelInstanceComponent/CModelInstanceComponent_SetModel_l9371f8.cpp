@@ -1,7 +1,8 @@
 // CModelInstanceComponent's unit (tools/tu_map.py): sets the component's model path (+0x48). A new path
 // releases the current instance (+0x50) from the render manager; a path the game manager cannot load
 // (fn_7100e0484c) falls back to a default one, and the instance is then created again when the
-// component allows it (fn_710024fbc8, fn_7100936da0). Names and layouts are placeholders.
+// component allows it (fn_710024fbc8, fn_7100936da0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CActorComponent.h"
 #include "game/UnkGameManager.h"

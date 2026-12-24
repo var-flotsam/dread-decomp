@@ -1,5 +1,5 @@
 // CIceMissileMovement's unit (tools/tu_map.py unit 1615): the missile's check against the lava pools and
-// the ice shards it scatters. Names and layouts are placeholders.
+// the ice shards it scatters. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/math/CVector.h"

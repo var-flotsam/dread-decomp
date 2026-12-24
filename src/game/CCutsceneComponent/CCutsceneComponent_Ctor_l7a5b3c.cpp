@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: a constructor over the base (fn_710024f694): seven empty arrays with flags
 // 15, an empty string id and file path, a sub-object built by fn_71007a8db0 and given its own vtable,
-// the default mask and cleared flags. Names and layouts are placeholders.
+// the default mask and cleared flags. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

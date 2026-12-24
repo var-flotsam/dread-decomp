@@ -1,5 +1,5 @@
 // CChozoWarriorDeflectorShieldAttack's unit (tools/tu_map.py, unit 729): the shield's height from its
-// animation. Names and layouts are placeholders.
+// animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

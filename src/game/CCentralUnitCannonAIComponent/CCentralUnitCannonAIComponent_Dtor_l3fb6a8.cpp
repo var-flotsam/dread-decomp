@@ -1,6 +1,7 @@
 // CCentralUnitCannonAIComponent unit (tools/tu_map.py): the destructor. The tracking listener at
 // +0x14a28, the state machine at +0x14978, its six states (value holders, +0x146d8 on, 0x70 apart),
-// then the base AI component's destructor (fn_71010f8b98). Names and layouts are placeholders.
+// then the base AI component's destructor (fn_71010f8b98).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/UnkCloneHelpers.h"
 #include "types.h"

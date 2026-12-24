@@ -1,7 +1,7 @@
 // CCharClassSceneModelAnimationComponent unit (tools/tu_map.py unit 1503): the definition's read. After
 // the base read it replaces the 0x50-byte entries at +0x60 with groups read from the file: a group name
-// and a count, then per entry a second id and a file path whose animation instance is made. Names and
-// layouts are placeholders.
+// and a count, then per entry a second id and a file path whose animation instance is made.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x71009f2970, so it is declared under that address before <functional> defines it.

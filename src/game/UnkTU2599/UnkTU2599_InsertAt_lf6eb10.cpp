@@ -1,7 +1,7 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): inserts a copy of a {vtable, string id, 24-byte
 // value} element (SVerticalFogTransition's vtable) at an index of an array of them, moving the later
 // elements up one place (growing the array first when it is full); appending is fn_7100f6e784.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkClone.h"

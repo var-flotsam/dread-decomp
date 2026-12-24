@@ -1,7 +1,7 @@
 // CCharClassSetCutsceneActorVolumeOverrideEvent's unit (tools/tu_map.py): the event's fire. The actor's
 // id (+0x20, the id table's default at +0xd90 when empty) picks a bit (fn_7100106820 of its text), and
 // the GUI (g_unk_7101d47330) gets the target (+0x10), that bit mask and the two volumes (+0x18, +0x1c)
-// through fn_7101199ac4. Names and layouts are placeholders.
+// through fn_7101199ac4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

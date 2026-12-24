@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CPooledList<T>, the name reflection gives the collection (GUI::CDisplayObjectContainer's

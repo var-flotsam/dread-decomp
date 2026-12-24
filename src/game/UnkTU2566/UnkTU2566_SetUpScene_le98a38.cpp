@@ -1,7 +1,7 @@
 // UnkTU2566 (the minimap's unit): sets the minimap's scene up for the map just taken: resets its viewport, makes
 // the map menu and shows the scenario in it, creates the draw objects with their depths and materials, applies the
-// three fade styles, then draws the shapes, loads the room's model and passes the colours on. Names and layouts are
-// placeholders.
+// three fade styles, then draws the shapes, loads the room's model and passes the colours on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

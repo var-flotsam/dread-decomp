@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): marks the current scenario as known to the named object the
 // id table's slot at +0x16a8 names, starts a load of kind 1 with both blackboards, and tells the script
-// "slots.SetDirtyByProfileID" the scenario. Names and layouts are placeholders.
+// "slots.SetDirtyByProfileID" the scenario. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

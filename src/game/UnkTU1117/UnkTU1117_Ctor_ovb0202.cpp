@@ -1,7 +1,7 @@
 // Unit 1117 of tools/tu_map.py (no class hint): the constructor of an object with a vtable
 // (g_unk_7101a6b858) and a sub-object (+0xb0, g_unk_7101a59f90) after its base (fn_7100703814, which
 // takes the id the constructor was given).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1124.h"
 #include "game/behaviortree/CQuetzoaFollowInPathAction.h"
 #include "types.h"

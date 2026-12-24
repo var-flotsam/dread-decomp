@@ -1,7 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack's unit (tools/tu_map.py): sends the owner's (+0x8) animation (+0x220) the
 // mode 2 under hash 0xc0f66394be5c6740 when that animation is playing it (fn_710117ae38), else 0 (descriptors
-// as UnkSpitSend), then clears +0x38, counts the shot at +0x40 and sets the flag pair at +0x5d. Names and
-// layouts are placeholders.
+// as UnkSpitSend), then clears +0x38, counts the shot at +0x40 and sets the flag pair at +0x5d.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

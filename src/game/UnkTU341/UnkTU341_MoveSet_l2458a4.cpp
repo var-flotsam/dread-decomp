@@ -1,6 +1,6 @@
 // UnkTU341 (tools/tu_map.py unit 341): the callback set's move constructor: a copy of the other
 // set, after which the other's callbacks are cleared and its owner released.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "types.h"

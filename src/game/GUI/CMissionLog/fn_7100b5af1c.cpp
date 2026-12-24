@@ -1,6 +1,7 @@
 // CMissionLog's unit (tools/tu_map.py): the mission log's constructor: the display object base constructor
 // (fn_71011d8d24), the vtable, two record arrays (flags 5, reserving 0x47 and 0xd entries), the cleared members
-// around the callback slots, then the object's own slot 3 (vf_0x18). Names and layouts are placeholders.
+// around the callback slots, then the object's own slot 3 (vf_0x18).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/GUI/CMissionLog.h"
 #include "game/UnkGuiDisplayObject.h"

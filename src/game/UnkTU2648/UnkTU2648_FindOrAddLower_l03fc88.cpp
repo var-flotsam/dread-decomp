@@ -1,6 +1,6 @@
 // Unit 2648: the value kept in a string-id map under the given id's text in lower case, added when there is
 // none: a new one is built, moved into the map and given the id (fn_710103fc88).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

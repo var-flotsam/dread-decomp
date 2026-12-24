@@ -1,7 +1,7 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py): fn_71008c5970 reads the block's flag
 // (g_unk_7172730c98) from the blackboard section of the current scenario, its name looked up in the key list
 // at +0x270 (count +0x278, values at +0x268) as in CEventScenarioComponent_b46.cpp. False when it is not
-// found. Names and layouts are placeholders.
+// found. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CDemolitionBlockLifeComponent.h"

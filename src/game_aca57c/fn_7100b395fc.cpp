@@ -2,7 +2,7 @@
 // a name holder at 0x70 (a string cleaned up out of line by fn_710007ed40 before it is
 // destroyed). One derived class (0x7101a9ca40) adds a string id at 0xf8, another (0x7101a9cb48)
 // a reference-counted pointer at 0xf0, and two classes derived from that (0x7101a9c938 and
-// 0x7101a9c888) a string id at 0xf8.
+// 0x7101a9c888) a string id at 0xf8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

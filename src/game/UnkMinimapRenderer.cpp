@@ -1,8 +1,8 @@
 // From unit 263 of tools/tu_map.py (0x71001e12dc-0x71001e5284, no reflected class; its strings name
 // the minimap's render passes, "MINIMAP_PASS", "MINIMAP_2D_PASS", "MINIMAP_MASK_PASS" and so on, and
 // shader constants such as "g_uBackgroundClr"): the minimap's renderer, a 0xfe0-byte polymorphic
-// object that fn_710020ffbc allocates and constructs with fn_71001e12dc. Names and layouts are
-// placeholders.
+// object that fn_710020ffbc allocates and constructs with fn_71001e12dc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

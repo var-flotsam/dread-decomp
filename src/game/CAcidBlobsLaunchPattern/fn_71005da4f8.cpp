@@ -1,7 +1,7 @@
 // Three more copies of stream 2's functions on arrays of owned-object lists (fn_71004a8bd4,
 // fn_71004a8ddc, fn_71004a8f10, fn_71004a9050, fn_71004a9570, fn_71004a972c, fn_71004a9990 and
 // fn_71004a9a90 in src/game_s2/), for other types: clear, compare, free, move-assign, erase,
-// grow-at, begin and end.
+// grow-at, begin and end. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "game_s2/UnkOwnedList.h"
 

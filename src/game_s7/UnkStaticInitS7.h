@@ -1,7 +1,7 @@
 #pragma once
 
 // Additions to slice 3's static-initialiser helpers (../game_5821e4/UnkStaticInit.h) for the
-// larger units. Names and layouts are placeholders.
+// larger units. Inferred names, layouts and comments are unchecked unless marked.
 //
 // The units here build each vector of ids from its list inside an immediately called lambda: in
 // the original each global has its own initialiser function, inlined into the unit's, and the
@@ -85,7 +85,7 @@ inline void InitConversion(TypeConverter* c, UnkEnumType* (*from_type)(),
 namespace unk_static_init {
 
 // The type object behind a named value: its hooks to set up a value (given the value's name) and
-// to tear one down. Layout is a placeholder.
+// to tear one down. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkValueType {
     u8 pad_0x0[0x30];
     void (*copy)(void* value, const void* from);
@@ -94,7 +94,7 @@ struct UnkValueType {
 };
 
 // A named value static: its type is fetched, any previous type's teardown is run, then the new
-// type's set-up gets the name. Layout is a placeholder.
+// type's set-up gets the name. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkNamedValue {
     u64 field_0x0;
     UnkValueType* type;
@@ -156,7 +156,8 @@ inline void InitFromNamedValue(T* obj, const UnkNamedValue& from,
 }
 
 // A static of 0x80 bytes: three floats, a string (base::global::CRntString) whose inline storage
-// starts at +0x40 (filled with "as"), and a few cleared words. Layout and roles are placeholders.
+// starts at +0x40 (filled with "as"), and a few cleared words.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkBufferParam {
     f32 field_0x0;
     f32 field_0x4;

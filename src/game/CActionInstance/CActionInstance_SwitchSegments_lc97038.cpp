@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): asks an action instance which segments to play next; when they differ from
 // the current ones, moves the segment event walk to theirs and plays the one the frame lies in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActionPlayback.h"
 #include "game/UnkTU0.h"
 #include "types.h"

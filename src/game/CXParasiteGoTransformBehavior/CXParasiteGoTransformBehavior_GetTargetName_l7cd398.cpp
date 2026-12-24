@@ -1,5 +1,5 @@
 // CXParasiteGoTransformBehavior's unit (tools/tu_map.py unit 1228): the name of the entity the behavior's
-// lazily resolved link leads to, or the empty id. Names and layouts are placeholders.
+// lazily resolved link leads to, or the empty id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"

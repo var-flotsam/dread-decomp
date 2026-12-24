@@ -1,8 +1,8 @@
 // From unit 2755 of tools/tu_map.py (0x71011f6044-0x71011f688c, no class hint; the next unit is
 // GUI::CSprite's): a GUI item's position from its anchoring. Each axis has a mode (0 keeps the
 // offset; 1 centres in the area; 2 and 3 subtract one of the item's two extents, from twice the
-// offset and from the area's size) and an offset; the extents come from fn_71011f638c. Names and
-// layouts are placeholders.
+// offset and from the area's size) and an offset; the extents come from fn_71011f638c.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71011f6044, fn_71011f61bc, fn_71011f6240 and fn_71011f6344.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

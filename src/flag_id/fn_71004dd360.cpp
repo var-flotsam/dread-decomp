@@ -1,4 +1,5 @@
 // Initialisation: base init, copy values from a source object, then finish.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 

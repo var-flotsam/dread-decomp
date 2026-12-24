@@ -1,7 +1,7 @@
 // CLifeComponent unit: taking and adding life by a fraction of the maximum (+0x50), as
 // CLifeComponent_HealDamage.cpp's fn_71011601b8 and fn_7101160348 do by an amount. The life at +0x54 moves
-// through vtable slot 0x168 with the new value and the old one (the maximum when healing); the result says whether it did. Names are
-// placeholders.
+// through vtable slot 0x168 with the new value and the old one (the maximum when healing); the result says whether it did.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLifeComponent.h"
 #include "types.h"
 

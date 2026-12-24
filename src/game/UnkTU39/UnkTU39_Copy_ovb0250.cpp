@@ -2,7 +2,7 @@
 // allocator and tag, then a deferred callback set at +0x30; nodes of {string id, float, float, next} from the
 // allocator). Each node of the source is copied (its id shared, its first float taken) and appended; the
 // callback set at +0x30 is then moved over by fn_710003017c (src/game/UnkTU39/UnkTU39_SetMove_ovb0250.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

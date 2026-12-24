@@ -1,5 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): snaps a facing angle that is off +-90 degrees to the side the actor
-// faces or, while hanging, to the side the current hang or grab state faces. Names and layouts are placeholders.
+// faces or, while hanging, to the side the current hang or grab state faces.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/math/IsNear.h"
 #include "base/reflection/UnkClassGetters.h"

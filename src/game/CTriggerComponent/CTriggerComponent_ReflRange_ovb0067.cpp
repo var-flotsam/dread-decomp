@@ -1,5 +1,5 @@
-// CTriggerComponent unit (tools/tu_map.py): a reflected setter of a string id. Names and layouts are
-// placeholders.
+// CTriggerComponent unit (tools/tu_map.py): a reflected setter of a string id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CTriggerComponent.h"

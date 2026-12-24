@@ -1,4 +1,5 @@
 // The game manager (CGameManager): the lookup that replaces a string id by another.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/IDevice.h"

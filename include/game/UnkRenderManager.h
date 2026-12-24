@@ -8,7 +8,7 @@
 // a layer, fn_7100219588 projects a position through a view, fn_7100219294 sets a pass parameter
 // by hash, fn_7100219d4c, fn_7100219cb0 and fn_7100219da4 switch a layer's flags, fn_71002199d8
 // hands an object to the pool and fn_7100219bb4 one to the pass list. Only the members the
-// hand-written files touch are spelled out; the names and the layout are placeholders, and the
+// hand-written files touch are spelled out; inferred names, layouts and comments are unchecked unless marked, and the
 // object's size is unknown (0x268 is the largest offset read so far).
 
 #include "types.h"
@@ -41,7 +41,8 @@ bool fn_71002199d8(UnkRenderManager* self, UnkItemBase_71011a91c4* item, u32 lay
 // payload at +0x10 whose layout depends on the type. fn_7100219ae0 puts a node on a layer, when
 // the manager's pass list knows the layer and it is a different one, and for an enabled node
 // hands its type-specific part to the pass list; the result says whether it did. Only the
-// members the defining file touches are spelled out; the names and the layout are placeholders.
+// members the defining file touches are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 struct UnkSceneNode {
     u32 bits;
     u8 type_at_3() const { return ((const u8*)this)[3]; }

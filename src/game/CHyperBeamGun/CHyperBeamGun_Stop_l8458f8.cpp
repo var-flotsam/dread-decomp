@@ -1,6 +1,6 @@
 // CHyperBeamGun unit: stops the hyper beam. While charging it sends the stop action to the owner's animation,
 // then switches the two beam objects off, updates the shot's timeline values, fades the sounds and the rumble
-// out and tells the game manager. Names and layouts are placeholders.
+// out and tells the game manager. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"

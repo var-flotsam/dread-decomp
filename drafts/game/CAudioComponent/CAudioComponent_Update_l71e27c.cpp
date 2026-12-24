@@ -1,6 +1,6 @@
 // CAudioComponent (tools/tu_map.py unit 1148): the component's update. Moves the listener, updates every sound slot
 // and link, then runs the audio presets' level fades; a fade that is back at 1 is dropped once no link uses its
-// preset. Names and layouts are placeholders.
+// preset. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU23.h"

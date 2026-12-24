@@ -1,6 +1,6 @@
 // nn::atk unit 2772: takes in a loaded group file: registers the files it embeds, then links the items it
 // lists; a group whose first file is not embedded has its items loaded one by one instead.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

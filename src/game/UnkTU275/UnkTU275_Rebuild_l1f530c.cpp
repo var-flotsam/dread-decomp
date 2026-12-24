@@ -1,7 +1,7 @@
 // Unit 275: rebuilds a ribbon trail for the frame: drops points from the last one to the current position,
 // keeps the newest ones that are far enough apart, turns each into a pair of vertices either side of the
-// trail and hands the strip to the model's hidden buffer, then swaps the two buffers. Names and layouts are
-// placeholders.
+// trail and hands the strip to the model's hidden buffer, then swaps the two buffers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/color/CColor4F.h"

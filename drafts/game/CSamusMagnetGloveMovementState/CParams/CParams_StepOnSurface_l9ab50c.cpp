@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams' unit (tools/tu_map.py unit 1466): one step of Samus on a magnet surface.
 // They let go when a moving surface pushes them into something, move along the edge as the stick says, go on to the
-// next edge at a corner, and get the animation for it. Names and layouts are placeholders.
+// next edge at a corner, and get the animation for it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/CountedRef.h"

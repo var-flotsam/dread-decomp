@@ -1,6 +1,6 @@
 // CCollisionComponent unit: tests a shape placed by a transform against the component's records whose
 // collider bounds overlap the shape's, until the query says stop; returns whether anything was hit.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"

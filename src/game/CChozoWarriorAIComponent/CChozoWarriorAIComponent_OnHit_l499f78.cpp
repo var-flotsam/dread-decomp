@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py): on a hit whose target object has the kind at 0x71726d1260,
 // sends the owner's +0x220 sub-object a fixed hash (UnkSpitSend) and, with no attack picked yet and the
 // owner's +0x278 object not busy, picks one of two (at random when +0x14999 is set); then defers to
-// fn_71011088e4. Names and layouts are placeholders.
+// fn_71011088e4. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAttackComponent.h"
 #include "game/CChozoWarriorAIComponent.h"

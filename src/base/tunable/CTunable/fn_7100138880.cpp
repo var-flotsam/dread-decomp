@@ -1,6 +1,6 @@
 // base::tunable::CTunable's unit: removes the object whose key equals `key` from a registry of named
 // objects: its key is destroyed, then the last entry is moved into its place.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU57.h"

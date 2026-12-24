@@ -1,5 +1,6 @@
 // Destructor body of a large owner object: releases its listeners, ref-counted pointers, node
 // list, handler and resource members and calls the destructors of its many embedded members.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntString.h"

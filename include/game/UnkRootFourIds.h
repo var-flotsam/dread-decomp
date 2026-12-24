@@ -4,7 +4,7 @@
 // two words at 8) and one class on it with four string ids from 0x18 (vtable g_unk_7101aa7c88; the
 // CCharClassModifyBumpedActionTrack unit constructs it). Used by
 // src/game/CCharClassFireActionTrack/fn_7100cf7214.cpp and by the draft of that unit's constructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CTrack.h"
 #include "types.h"

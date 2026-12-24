@@ -1,8 +1,8 @@
 #pragma once
 
 // Shared handles: an object hands out the slot (its vf_0x28) that holds its handle, a small
-// ref-counted object pointing back at it, created the first time someone asks. Names and
-// layouts are placeholders.
+// ref-counted object pointing back at it, created the first time someone asks.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

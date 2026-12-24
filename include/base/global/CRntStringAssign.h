@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CRntString: assigning a counted prefix of a C string. (CRntString.h has the

@@ -1,6 +1,7 @@
 // CEnemyMovementWalkingAnims' constructor: vtable g_unk_7101a38c40 + 0x10, then the seven animation ids "relax",
 // "walk", "back", "walkinit", "backinit", "walkend" and "backend" (as inlined in
-// src/game/CCharClassChozoRobotSoldierAIComponent/fn_710046e130.cpp). Names are placeholders.
+// src/game/CCharClassChozoRobotSoldierAIComponent/fn_710046e130.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

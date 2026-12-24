@@ -1,6 +1,7 @@
 // CSamusHangMovementState::CParams unit: on a CCharClassCheckHangShotEndEvent, unless the owner's gun is busy
 // or holds a ready hyper beam, or the game manager says so, sends the owner's animation component the shot-end
-// request (the stealth tweak track's, or the id table's default). Names and layouts are placeholders.
+// request (the stealth tweak track's, or the id table's default).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

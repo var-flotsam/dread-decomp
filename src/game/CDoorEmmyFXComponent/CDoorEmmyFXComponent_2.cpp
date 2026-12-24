@@ -1,8 +1,8 @@
 // In the CDoorEmmyFXComponent unit: switches the door's effect (fn_71007b6b38; fn_71007b70d8 is an
 // identical copy, declared elsewhere with one parameter). Hands the actor (+0x30) one of two timeline
 // ids chosen by the game manager's flag at +0x2441, adds or removes a unit-local id in the key list
-// at +0x70 (fn_710002fd10, fn_710002ffb4), passes the state on to fn_71007b5c48 and returns 0. Names and layouts
-// are placeholders.
+// at +0x70 (fn_710002fd10, fn_710002ffb4), passes the state on to fn_71007b5c48 and returns 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"

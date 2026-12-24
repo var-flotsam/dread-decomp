@@ -1,8 +1,8 @@
 // CScorpiusSpikeBallPrickAttack's unit (tools/tu_map.py unit 1022): fn_710068b9a0 starts the attack
 // (fn_7100686960 with g_unk_71727037a0) when the target is more than 150 outside the Scorpius path's first
 // and last points and the track allows it; fn_710068bad4 counts the attack down (+0x30): at 0 it plays the
-// track's value, at -1 it picks the next count from the target's distance and the AI's mode. Names and
-// layouts are placeholders.
+// track's value, at -1 it picks the next count from the target's distance and the AI's mode.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

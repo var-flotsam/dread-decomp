@@ -1,6 +1,6 @@
 // UnkTU19: finds the aim angle that points a posed frame best at a target: starts from the frame's own
 // angle to it (unless mirrored), steps a degree each way while the score improves, then refines with a
-// tenth of the gap between the two best. Names and layouts are placeholders.
+// tenth of the gap between the two best. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/animation/UnkSkeletonTransformerMember_b49a1.h"
 #include "base/math/CVector.h"

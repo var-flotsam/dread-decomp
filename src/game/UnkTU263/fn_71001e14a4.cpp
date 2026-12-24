@@ -1,6 +1,7 @@
 // Unit 263 (tools/tu_map.py): sets up a renderer's targets. Five 1280x720 textures and a 1024x512 one are
 // created (fn_710015c1e0) with a shared depth buffer; each target set draws into its own texture with that
-// depth, the viewport covers 1280x720, then the part at +0x3d0 is set up. Names and layouts are placeholders.
+// depth, the viewport covers 1280x720, then the part at +0x3d0 is set up.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU179.h"
 #include "types.h"

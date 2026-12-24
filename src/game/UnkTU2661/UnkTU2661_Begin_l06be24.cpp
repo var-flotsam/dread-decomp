@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): a loaded cutscene begins: its music and scripts start, the camera's
 // controller is taken, the actors and the cutscene's own track are set up and the cutscene manager is told.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

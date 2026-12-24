@@ -1,6 +1,6 @@
 // From SLogicPathNode's unit: calls one virtual function (slot 6) with the same argument on every
-// element of an array (+0x8, count at +0x10) of 0x20-byte polymorphic objects. Names and layouts
-// are placeholders.
+// element of an array (+0x8, count at +0x10) of 0x20-byte polymorphic objects.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPathElement {

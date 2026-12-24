@@ -1,5 +1,5 @@
 // Unit 2545 of tools/tu_map.py: refreshes a counter panel: its count text with a sound when non-zero, then
-// the panel children's alpha. Names and layouts are placeholders.
+// the panel children's alpha. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include "base/UnkStrIdPathRecord_b48.h"
 

@@ -1,7 +1,8 @@
 // Copy of fn_7100fedf08 (src/game/UnkStrIdMapErase_A6_b73.cpp): erasing a string-id key from a chained hash map
 // whose nodes keep the bucket chain at +0x40 and the list links at +0x30 / +0x38; the node is destroyed by
 // fn_7100a73ec8, freed through the map's allocator, and the node after it in the list is returned.
-// CAccessPointComponent unit (tools/tu_map.py, unit 1581). Names and layouts are placeholders.
+// CAccessPointComponent unit (tools/tu_map.py, unit 1581).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

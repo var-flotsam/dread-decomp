@@ -2,7 +2,8 @@
 // update (not matched yet). The set-up places the start (+0x38) 450 behind, 30 below and 200 in front of the player, looking
 // along the unit's direction (g_unk_7101a722c8, normalised in place) or its mirror; the update eases the
 // start position and direction (+0x38, +0x44) from the slide ones (+0x1dc, +0x1e8) over the slide time
-// (+0x1f4 of +0x1f8). The layout is CEmmyFloorSlideCameraCtrl_b44.cpp's. Names are placeholders.
+// (+0x1f4 of +0x1f8). The layout is CEmmyFloorSlideCameraCtrl_b44.cpp's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

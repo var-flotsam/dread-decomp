@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkGameManager.h"
 #include "game_s2/WeakHandle.h"

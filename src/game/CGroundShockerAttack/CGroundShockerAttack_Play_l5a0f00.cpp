@@ -1,6 +1,6 @@
 // CGroundShockerAttack unit: fn_71005a0f00 plays the attack's animation on the owner's
 // CGroundShockerAIComponent (fn_7101110964), starting at the timeline's last frame (at most 14) when asked,
-// and moves the attack to state 6. Names and layouts are placeholders.
+// and moves the attack to state 6. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

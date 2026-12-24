@@ -1,7 +1,7 @@
 // Unit 2702 (hint CAIComponent): the AI is disabled: tells the owner's timeline "ondisabled", takes the
 // owner off the team manager and the AI manager (unless the game manager says not to), drops the two
 // deferred entries, stops the owner's navigation, resets the target state at +0x68 and leaves the list
-// at +0x18a8. Names and layouts are placeholders.
+// at +0x18a8. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CName.h"

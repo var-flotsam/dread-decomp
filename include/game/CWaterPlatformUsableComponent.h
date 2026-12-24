@@ -2,7 +2,7 @@
 
 // CWaterPlatformUsableComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1608,
 // 0x7100aa4b74-0x7100aa71ac). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

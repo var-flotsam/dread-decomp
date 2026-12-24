@@ -1,6 +1,6 @@
 // CSoundSystemATK unit (tools/tu_map.py): builds a kind-1 command record on the stack (its head
-// cleared, then filled from the arguments) and hands it to fn_71000f44cc. Names and layouts are
-// placeholders.
+// cleared, then filled from the arguments) and hands it to fn_71000f44cc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 #pragma pack(push, 4)

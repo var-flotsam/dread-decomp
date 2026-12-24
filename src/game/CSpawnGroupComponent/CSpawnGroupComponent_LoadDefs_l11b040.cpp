@@ -1,5 +1,6 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): has every linked target of the component's list
-// whose type is the given id load its definition (fn_710112b96c). Names and layouts are placeholders.
+// whose type is the given id load its definition (fn_710112b96c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

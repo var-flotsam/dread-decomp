@@ -1,6 +1,6 @@
 // Static initialiser of the CCutscene::CTunableCutscene unit (2661): the header ids and records, then the
 // CCutscene, CCutscene::CActor and vector-of-them reflected types, the tunable and the "Cutscene" id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkAtExit.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

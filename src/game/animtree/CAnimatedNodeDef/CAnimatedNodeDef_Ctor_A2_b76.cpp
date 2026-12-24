@@ -3,7 +3,8 @@
 // (vtable g_unk_7101a21718, the empty string id copied to +0x8, as
 // src/game/animtree/CSamusLegsBoneControlDef/CSamusLegsBoneControlDef_Ctor_b67a2.cpp), then this class's vtable
 // and a word at +0x10 and two arrays (flags 0xf) at +0x18 and +0x40 (0x70 bytes). Defined under the `void()` symbol
-// src/reflection/animtree_CAnimatedNodeDef.cpp declares. Names and layouts are placeholders.
+// src/reflection/animtree_CAnimatedNodeDef.cpp declares.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

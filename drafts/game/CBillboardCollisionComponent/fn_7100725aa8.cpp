@@ -1,5 +1,5 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): taking every occurrence of an entry out of the
-// flat map at +0x140. Names and layouts are placeholders.
+// flat map at +0x140. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU67.h"

@@ -1,6 +1,6 @@
 // GUI::CPopUpGeneric unit. fn_7100b61748: shows the pop-up once: sets up the game's mode holder if
 // needed, focuses the given object, and fills the three labels from string ids (hidden when empty).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"

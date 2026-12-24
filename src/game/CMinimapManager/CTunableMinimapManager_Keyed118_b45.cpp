@@ -2,7 +2,7 @@
 // 0x118-byte records by u32 key (values at +0, keys at +8, count at +0x10, allocator at +0x20), as
 // fn_7100eaddf4 assigns into: its clear (CCollectionType +0x110), destructor (+0x40), Begin (+0x160)
 // and End (+0x168). Shaped like src/base/reflection/UnkReflKeyedB0_b44.cpp. The records are
-// destroyed by fn_7100ea7034. Names and layouts are placeholders.
+// destroyed by fn_7100ea7034. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../base/reflection/UnkTempIterValue_b44.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

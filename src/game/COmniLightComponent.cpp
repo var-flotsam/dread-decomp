@@ -1,7 +1,8 @@
 // From unit 1390 of tools/tu_map.py (0x71008efba0-0x71008f2680, COmniLightComponent by its
 // reflection): the light component's helper that creates its 0x220-byte scene object (constructor
 // fn_710014419c), gives it the resource, and enters it in its owner's chained hash map (keyed by
-// the object's base at +8; the layout of base/UnkHashMap.h). Names and layouts are placeholders.
+// the object's base at +8; the layout of base/UnkHashMap.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

@@ -1,6 +1,7 @@
 // Unit 2571: reads three counters back from the game manager's blackboard (section 0x229 of the
 // reflection id table), the names fn_7100ec6714 stores them under; the first two can be kept as they
-// are. Marks the counters loaded when all three were there. Names and layouts are placeholders.
+// are. Marks the counters loaded when all three were there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"

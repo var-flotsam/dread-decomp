@@ -1,6 +1,6 @@
 // Deleting destructor of a reflection class holding a chained hash set at 8 (as in fn_7100022518,
 // src/game_s1/fn_7100022518.cpp): vtable unk_7101a22398, clear fn_71002f6ac0; and five copies, each
-// with its own vtable and clear.
+// with its own vtable and clear. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

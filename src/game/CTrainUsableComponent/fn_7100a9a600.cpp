@@ -1,5 +1,6 @@
 // Copies of fn_7100434c90 (src/game/CChozoCommanderKiGrabAttack/fn_7100434c90.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100a9a600.
 // Static initialiser of the unit of CTrainUsableComponent and ETrainDirection.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"

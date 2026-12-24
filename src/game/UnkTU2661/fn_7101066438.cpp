@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/UnkGameManager.h"

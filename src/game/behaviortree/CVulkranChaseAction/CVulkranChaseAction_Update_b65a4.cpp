@@ -2,7 +2,7 @@
 // (+0x18) has a character class (+0x220), the flag at +0x59 is set and the one at +0x5a clear; then 3
 // while the class plays the first or the second of the animations named by the object at +0x38
 // (fn_71006dac28, fn_71006dac34: each a slot holding a record whose +0x30 is the animation id;
-// fn_710117ae38), else 7. Names and layouts are placeholders.
+// fn_710117ae38), else 7. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassVulkranAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

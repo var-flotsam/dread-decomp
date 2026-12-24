@@ -2,7 +2,7 @@
 
 // How a usable component asks its user's movement for the interact state: the parameters built on the stack
 // (CSamusInteractMovementState::CParams), the movement's state machine and the request itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkReflCast.h"

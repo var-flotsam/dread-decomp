@@ -1,6 +1,6 @@
 // From unit 47 of tools/tu_map.py (0x710006f390-0x7100070740, no class hint): the vibration thread's
 // loop, which runs the nn::hid vibration nodes' sampling once per sample interval until the thread
-// is told to stop. Names and layouts are placeholders.
+// is told to stop. Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_710006f390.
 #include "base/global/timeline/CEvent.h"
 #include "base/input/UnkHidVibration.h"

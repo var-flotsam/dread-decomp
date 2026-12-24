@@ -3,7 +3,7 @@
 // g_unk_71726e1f68) and runs fn_71005455e8; fn_71005540d8 tests the owner's heading against a path point;
 // fn_710055749c vets two navigation-mesh cells before forwarding to slot 0x568; fn_71005593f0 steps the
 // sound-handle state; fn_71005579b0, fn_71005592ac, fn_7100541e64, fn_710054782c and fn_7100545138 are queries
-// and resets of the AI's state. Names and layouts are placeholders.
+// and resets of the AI's state. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // UnkTU367: the crossing test of a navigation cell's edge: whether the cell on the other side stops the
 // crossing for the given flags (its tile's query state, a locked door among the tile's links, its own flag).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU1376.h"

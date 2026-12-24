@@ -2,7 +2,7 @@
 // minus the controller's step (signed by which side the target is on), clamped to the last entry of
 // the owner's limit table when it is past the first one, copies the owner's y, then compares the
 // remaining distance against the two ranges the controller reports. Returns false at once when the
-// controller's step at +0xf0 is -1.
+// controller's step at +0xf0 is -1. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkVec3.h"
 #include "types.h"

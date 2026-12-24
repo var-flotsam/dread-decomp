@@ -1,5 +1,6 @@
 // Unit navmesh::SNavMeshPath: the bounds of the path's inline elements (0x120-byte polymorphic, slot 3 answers a
-// position), recomputed when the dirty flag is set; answers the box. Names and layouts are placeholders.
+// position), recomputed when the dirty flag is set; answers the box.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAabb.h"
 #include "game/UnkVec3.h"
 #include "types.h"

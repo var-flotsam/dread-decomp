@@ -4,6 +4,7 @@
 // (keys and values side by side). A field with the attribute the reflection singleton keeps at
 // +0xda8 is handed to fn_71000e7a80 with that attribute's value; a field of a class type is
 // entered and its own fields walked with the field's object. Holds fn_71000e7b5c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/reflection.h"

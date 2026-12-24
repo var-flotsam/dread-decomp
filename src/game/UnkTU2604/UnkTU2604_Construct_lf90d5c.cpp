@@ -1,5 +1,5 @@
 // Unit 2604: the constructor of an object holding an empty string id, an empty file path, a second empty
-// string id and an array of 11 null slots. Names and layouts are placeholders.
+// string id and an array of 11 null slots. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

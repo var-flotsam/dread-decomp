@@ -1,5 +1,5 @@
 // CGameBlackboard unit: erases an owned set from the id-to-set map, by moving the last entry and id into its
-// place. Names and layouts are placeholders.
+// place. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

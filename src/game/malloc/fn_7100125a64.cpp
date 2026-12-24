@@ -1,5 +1,5 @@
 // malloc unit: the unit direction of a sweep's delta, or zero when its two points coincide.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/UnkScaleTolerance.h"

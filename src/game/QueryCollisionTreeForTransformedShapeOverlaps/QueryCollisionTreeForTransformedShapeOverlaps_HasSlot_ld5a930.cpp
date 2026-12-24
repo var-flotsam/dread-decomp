@@ -1,5 +1,5 @@
 // Unit 2510: whether the tracker has a record for the given collision object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkIter.h"
 #include "game/UnkTU2510.h"
 #include "types.h"

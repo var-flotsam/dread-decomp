@@ -1,7 +1,8 @@
 // CInfesterAIComponent's unit (tools/tu_map.py), fn_71005cb0b8: as fn_71006792e8
 // (src/game/CSabotoruAIComponent/CSabotoruAIComponent_PlayerPos_A3_b75.cpp): after the base update
 // (fn_7100369c44), unless the actor's +0x1b8 is in state 2, runs fn_71005cb1e4 while the state at +0x146d0 is 1
-// and stores the target's position as "vPlayerPos" in the blackboard. Names and layouts are placeholders.
+// and stores the target's position as "vPlayerPos" in the blackboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

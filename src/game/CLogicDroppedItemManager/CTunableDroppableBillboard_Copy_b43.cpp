@@ -1,7 +1,7 @@
 // CLogicDroppedItemManager::CTunableDroppableBillboard's unit (tools/tu_map.py): the copy constructor
 // of a billboard description: three words and a block of plain values, then three entries of a name, a
-// file path and a counted resource reference (taken from the other's when it has one). Names and
-// layouts are placeholders.
+// file path and a counted resource reference (taken from the other's when it has one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // CSamusMovement's unit (tools/tu_map.py unit 1501): while one of four animations plays, scales the
 // velocity's x (+0x60) and +0x6c down so the motion stays within a height above 38.5.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMotionRule.h"

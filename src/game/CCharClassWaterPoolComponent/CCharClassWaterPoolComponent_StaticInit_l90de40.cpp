@@ -1,7 +1,7 @@
 // CCharClassWaterPoolComponent's unit: its static initialiser. The header data, the component's id, its
 // "ChangeIdx" and "WATER_VOLUMES" properties, its classes, CWaterPoolComponent::FloatingEntitiesInfo and the
-// vector of them with its iterator value types, then CWaterPoolComponent's registered id. Names and layouts
-// are placeholders.
+// vector of them with its iterator value types, then CWaterPoolComponent's registered id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

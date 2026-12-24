@@ -1,5 +1,6 @@
 // Unit 101 (no reflected class): updates a playing sound for `dt` seconds: its delay and its stop, the fades of its
-// volume, pitch, pan and filter, how loud it is at the listener, and its end. Names and layouts are placeholders.
+// volume, pitch, pan and filter, how loud it is at the listener, and its end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

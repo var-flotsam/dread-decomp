@@ -1,6 +1,6 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py, unit 431): has the actordef factory load the five
 // lock-on missile marker definitions and, for each that is an entity, deactivates it and keeps its
-// weak handle in its aim slot. Names and layouts are placeholders.
+// weak handle in its aim slot. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

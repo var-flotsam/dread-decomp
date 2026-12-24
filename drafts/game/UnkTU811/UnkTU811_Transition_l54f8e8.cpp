@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): takes a pending state change once the target point is within the tuned
-// range of the enemy movement, or lies directly behind it. Names and layouts are placeholders.
+// range of the enemy movement, or lies directly behind it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

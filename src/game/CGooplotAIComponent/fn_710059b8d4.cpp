@@ -1,8 +1,8 @@
 // CGooplotAIComponent (tools/tu_map.py): a message handler. After the behaviour-tree AI's handler
 // (fn_710036974c): with the message's flag (+8) set, hands the owner's object at +0x218 a kind-3 parameter
 // block when it is in mode 3 or 2 and plays "gooplottail" on the owner's +0x280; otherwise, in mode 1, sends
-// the owner's animation (+0x220) a hash by the track it holds (4, 5 or its own). Names and layouts are
-// placeholders.
+// the owner's animation (+0x220) a hash by the track it holds (4, 5 or its own).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

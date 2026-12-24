@@ -1,5 +1,6 @@
 // Unit 2619 (a Lua table walker): moves the walk to the entry of the current table whose string key is `key`,
-// makes it the current key and records it as passed. Names and layouts are placeholders.
+// makes it the current key and records it as passed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/UnkCloneRecords.h"

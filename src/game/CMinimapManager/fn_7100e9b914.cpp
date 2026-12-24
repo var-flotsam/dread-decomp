@@ -1,5 +1,5 @@
 // From the minimap manager's unit: whether the id is in the array of ids at +0xd642c8 (count at
-// +0xd642d0) of the manager. Names and layouts are placeholders.
+// +0xd642d0) of the manager. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMinimapIds {

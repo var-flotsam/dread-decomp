@@ -2,8 +2,8 @@
 // base handler, and only while the current (or pending) entry is not entry 0: a message of kind 2 fades out the
 // two sounds, shows the widget at +0x2f8, refreshes the text block at +0x618, hands its items back to the GUI
 // root, clears their ids, leaves through fn_7100b3feb8 and drops the unit's two keys from the root's list; any
-// other message from one of the two buttons (+0x240, +0x238) goes on through fn_7100b3feb8. Names and layouts
-// are placeholders.
+// other message from one of the two buttons (+0x240, +0x238) goes on through fn_7100b3feb8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"
 #include "game/GUI/CDisplayObjectContainer.h"

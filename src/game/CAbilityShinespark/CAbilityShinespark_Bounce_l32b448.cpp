@@ -1,7 +1,7 @@
 // CAbilityShinespark's unit: while the sub-state is 4, picks the contact (of the ones the caller gathered) whose
 // normal faces against the ability's direction, checks the angle against the tunable range and the player's
 // movement, and either starts the bounce (moves the player, stops the charge, hands the movement a transition)
-// or falls back to the plain contact response. Names and layouts are placeholders.
+// or falls back to the plain contact response. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

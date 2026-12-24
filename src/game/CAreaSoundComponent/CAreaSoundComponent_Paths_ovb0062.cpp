@@ -1,8 +1,9 @@
 // CAreaSoundComponent's unit (tools/tu_map.py): the three sound paths at +0xb08..+0xb18, handed to
 // the sound manager after the base step (fn_7100a46e00) and back from it before the base
 // teardown (fn_710024f910), as CPositionalSoundComponent does with its four
-// (src/game/CPositionalSoundComponent/CPositionalSoundComponent_Sounds_ovb0056.cpp). Names and
-// layouts are placeholders. The component also forgets a finished sound: the first of its three
+// (src/game/CPositionalSoundComponent/CPositionalSoundComponent_Sounds_ovb0056.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
+// The component also forgets a finished sound: the first of its three
 // sound handles (+0xad8..+0xaf8) that still refers to it is emptied (fn_71011815a8, and
 // fn_7101181664 for the listener base at +0xad0).
 #include "base/global/CFilePathStrId.h"

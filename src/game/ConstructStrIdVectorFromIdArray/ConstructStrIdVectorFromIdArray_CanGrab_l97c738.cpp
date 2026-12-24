@@ -1,7 +1,7 @@
 // Unit 1449 (tools/tu_map.py): whether the grapple can turn into a magnet-glove grab: the owner holds
 // ITEM_MAGNET_GLOVE, the movement's glove state accepts the point, the surface it finds faces the grapple's
-// direction and is reached straight on. Writes the offset to the surface to *offset. Names and layouts are
-// placeholders.
+// direction and is reached straight on. Writes the offset to the surface to *offset.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

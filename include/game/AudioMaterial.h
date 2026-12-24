@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // sound::CAudioMaterial, a reflected class (0x50 bytes) with one reflected field, vFiles: the files of one material of a

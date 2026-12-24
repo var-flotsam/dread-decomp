@@ -1,6 +1,6 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): reads the component, then the name of the
 // actor whose logic shape it uses, and points the shape reference (+0x428) at that actor when the game
-// manager knows it. Names and layouts are placeholders.
+// manager knows it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "game/CTriggerComponent.h"

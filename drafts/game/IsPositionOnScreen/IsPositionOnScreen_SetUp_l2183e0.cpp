@@ -1,6 +1,6 @@
 // The render manager's unit (tools/tu_map.py unit 315): sets the manager up. It starts the graphics system, creates
 // the pool and the pass list, reads the display sizes, sets the pass parameters of mode 1, and hands the graphics
-// system the "mp_" files of rom:system/shd. Names and layouts are placeholders.
+// system the "mp_" files of rom:system/shd. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

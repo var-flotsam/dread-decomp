@@ -1,5 +1,6 @@
 // Unit 2543 (tools/tu_map.py): drops one reference to a path registered with the registry, and when it
-// was the last, unlinks its node, destroys it and frees it. Names and layouts are placeholders.
+// was the last, unlinks its node, destroys it and frees it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

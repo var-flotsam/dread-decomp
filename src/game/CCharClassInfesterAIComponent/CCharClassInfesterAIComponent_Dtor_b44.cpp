@@ -1,7 +1,7 @@
 // CCharClassInfesterAIComponent (tools/tu_map.py unit 891, the name from reflection): the
 // destructor and the deleting destructor. The members at +0x610 and +0x520 are destroyed by
 // out-of-line functions (fn_71005c4c5c, fn_71005c5048), then the string id at +0x510 is released
-// and the base destructor (fn_7100416e80) runs. Member types are placeholders.
+// and the base destructor (fn_7100416e80) runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 

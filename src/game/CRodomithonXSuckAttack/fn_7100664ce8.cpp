@@ -1,6 +1,7 @@
 // Copies of fn_71003be300 (src/game/CAutomperAutomaticIrradiationAttack/fn_71003be300.cpp) in the
 // CRodomithonXSuckAttack unit: the copy constructor of a layered class whose derived part has 20
 // bytes (fn_7100664ce8 and an identical fn_7100664d2c), with this unit's vtable for that part.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "types.h"
 

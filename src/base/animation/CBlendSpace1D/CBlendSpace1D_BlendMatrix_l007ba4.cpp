@@ -1,5 +1,6 @@
 // base::animation::CBlendSpace1D's unit: blends the matrices the blend space's two current inputs
-// produce over a time range, by the second input's weight. Names and layouts are placeholders.
+// produce over a time range, by the second input's weight.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpace1D.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"

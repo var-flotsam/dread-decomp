@@ -1,6 +1,6 @@
 // CCutscene unit: libc++'s __stable_sort for an array of node pointers, ordered by fn_710019536c's
 // value, largest first. Sorts in place, using the scratch buffer when it is large enough.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "types.h"
 

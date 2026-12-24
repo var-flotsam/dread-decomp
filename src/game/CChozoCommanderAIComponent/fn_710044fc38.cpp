@@ -1,6 +1,6 @@
 // Sets up a chozo commander AI component's sub-components: casts the owner's object to the
 // component's actor class, then registers sixteen state blocks (each added to a list in the
-// component and initialised from the actor).
+// component and initialised from the actor). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

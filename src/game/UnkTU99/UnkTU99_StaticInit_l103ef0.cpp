@@ -1,6 +1,6 @@
 // Unit 99 (tools/tu_map.py): the static initialiser of the sound system's unit: its path ids, the
 // ESoundSystemImGuiTabs enum, the CSoundSystemATK class and tunable, the atkprj resource type, the
-// engine heaps and the nn::atk objects. Names and layouts are placeholders.
+// engine heaps and the nn::atk objects. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

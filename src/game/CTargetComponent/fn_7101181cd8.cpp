@@ -1,5 +1,6 @@
 // CTargetComponent's unit (tools/tu_map.py): an update. After the base update, keeps a weak handle (+0x40)
-// to the current player unless the one it holds already points at it. Names and layouts are placeholders.
+// to the current player unless the one it holds already points at it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"

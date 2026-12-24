@@ -1,6 +1,6 @@
 // Unit 1130: one step of an actor walking a navmesh path: picks the next path node (or the actor's own spot),
 // lets the active mover step toward it and marks the walk done once the mover arrives at the last node.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"

@@ -3,7 +3,7 @@
 // that is released through the game manager (fn_7100232124) or deleted; the variants, arrays,
 // iterators and vectors of such values below destroy, copy and move them, and the weak references,
 // callback iterators, collision tracker teardown and a name test of the spawn point sit beside them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

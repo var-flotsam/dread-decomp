@@ -1,6 +1,6 @@
 // CPullOffGrapplePointComponent unit: fn_710082e5ec resolves the pulled actor's reference on first use, sends
 // it the given animation and remembers the animation id as "ActivatableObjectLastAnim" in the component's
-// blackboard section. Names and layouts are placeholders.
+// blackboard section. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

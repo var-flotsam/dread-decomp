@@ -1,6 +1,6 @@
 // UnkTU2566 (the minimap's unit): rebuilds the map's breakable tiles from the scenario's MINIMAP_TILES property:
 // for each tile group a cell with the boxes of its tiles, by kind once broken (or when the group's husks are
-// fake), and the bounds of them all. Names and layouts are placeholders.
+// fake), and the bounds of them all. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"

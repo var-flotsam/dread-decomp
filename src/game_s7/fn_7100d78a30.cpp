@@ -1,6 +1,7 @@
 // Caches a newly added component in the slot for its class (one slot per component class, from
 // CLifeComponent at +0x1b8 to CEmmyValveComponent at +0x300), when the component's owner id is
-// that class's kind id. Class names come from the getters' reflection names; layouts are placeholders.
+// that class's kind id. Class names come from the getters' reflection names;
+// inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

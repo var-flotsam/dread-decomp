@@ -4,7 +4,8 @@
 // +0x258 (fn_71007b4578), three value holders (+0xf0, +0x160, +0x1d0, as base::refl_ValueHolderDtor),
 // the zeroed member at +0x40, then the component base's destructor (fn_71010c4194). The deleting
 // destructor (fn_71007b4028) inlines the member's destructor (as fn_71007b4578 in
-// CCharClassEmmyValveComponent_b44.cpp) and frees the component. Names and layouts are placeholders.
+// CCharClassEmmyValveComponent_b44.cpp) and frees the component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"

@@ -5,8 +5,8 @@
 // the headers, the input labels, the item and EMMI counters and the navigation hints (each hint
 // moved right of its icon). Last it takes the two text styles of the unit (built by its
 // initialiser, src/game_s7/fn_7100b48ca0.cpp) and refreshes the text blocks they changed. The other
-// code of the map menu reads these slots (fn_7100b3e5ac uses the input labels). Names and layouts
-// are placeholders.
+// code of the map menu reads these slots (fn_7100b3e5ac uses the input labels).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

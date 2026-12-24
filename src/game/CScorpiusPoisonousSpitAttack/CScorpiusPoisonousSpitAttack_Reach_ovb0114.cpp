@@ -1,8 +1,8 @@
 // CScorpiusPoisonousSpitAttack's unit (tools/tu_map.py): whether the target is out of reach. After the
 // base check (fn_71006865a8), the Scorpius AI component gives a reference x and a facing x (vf_0x5e0);
 // the target's x distance from the reference, signed towards the facing, is compared with the attack
-// definition's reach (vf_0x28) plus the target's radius (fn_7100977b20 of its +0x200). Names and
-// layouts are placeholders.
+// definition's reach (vf_0x28) plus the target's radius (fn_7100977b20 of its +0x200).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"

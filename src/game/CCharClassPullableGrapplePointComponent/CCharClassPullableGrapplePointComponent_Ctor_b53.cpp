@@ -1,7 +1,7 @@
 // CCharClassPullableGrapplePointComponent's unit: the shape of fn_7100828940
 // (CCharClassPullableGrapplePointComponent_b43.cpp) followed by the post-construction virtual call
 // (slot 3): the grapple point base (fn_7100816b28), the vtable, two copies of the empty string id.
-// Names and the layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

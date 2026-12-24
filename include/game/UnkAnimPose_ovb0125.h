@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 #include "game/UnkAnimChannel_ovb0125.h"

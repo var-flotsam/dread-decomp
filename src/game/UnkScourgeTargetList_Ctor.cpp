@@ -2,7 +2,7 @@
 // list src/game/UnkScourgeTargetList.cpp reads; no reflected class of its own). The base
 // constructor fn_71006f3390, the class vtable, two containers set up by fn_710059c644 (at +0x260
 // and +0x2d8) around the cleared current-target handle at +0x2d0, and the float 645 at +0x258.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU852.h"
 #include "types.h"
 

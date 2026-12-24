@@ -1,6 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py): while the component is enabled
 // (+0x558), runs fn_7100a0a2dc when switched on and the object at +0x190 is not in state 6, or
-// fn_7100a09cd4 when switched off and there is no object or it is in state 6. Names are placeholders.
+// fn_7100a09cd4 when switched off and there is no object or it is in state 6.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "types.h"
 

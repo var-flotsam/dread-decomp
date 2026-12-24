@@ -1,6 +1,6 @@
 // behaviortree::CFleeFromTargetAction: picks the flee side from where the target lies relative to the
 // owner's facing and hands a kind-6 parameter block carrying it to the action's target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CEnemyMovement.h"

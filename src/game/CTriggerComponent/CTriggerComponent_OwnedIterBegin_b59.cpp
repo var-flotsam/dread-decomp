@@ -3,7 +3,7 @@
 // built and synced inline, copied to the output unless it is the output, the output synced out of line
 // (fn_7100a62a68, src/game/CTriggerComponent/CTriggerComponent_OwnedIterSync_b56.cpp) and the
 // temporary's variant reset (state 1 owns an object: fn_7100a632e8 destroys it, fn_7100083c00 frees
-// it). Names and layouts are placeholders.
+// it). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CTriggerComponent.h"
 #include "types.h"

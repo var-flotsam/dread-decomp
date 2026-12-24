@@ -1,5 +1,6 @@
 // Constructor of a node: runs its base constructor, sets the vtable, names two string ids,
 // leaves a third as the empty string and sets three flag bytes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

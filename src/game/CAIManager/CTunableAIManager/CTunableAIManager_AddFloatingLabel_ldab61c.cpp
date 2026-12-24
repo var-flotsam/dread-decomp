@@ -1,6 +1,6 @@
 // CTunableAIManager's unit: shows a number as a label that floats up from a world position for a second, in the colour
 // given. When every pooled label is in use, the one with the least time left makes room.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <wchar.h>
 
 #include <new>

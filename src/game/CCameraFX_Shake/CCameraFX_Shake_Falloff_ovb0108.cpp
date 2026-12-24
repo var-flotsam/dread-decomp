@@ -2,8 +2,8 @@
 // While enabled (+0x30) with a falloff range (inner +0x38, outer +0x3c), the distance from the
 // centre (+0x24) maps to 0..1 across the range, then to 1..factor (+0x40), and the curve named by
 // the string id at +0x48 shapes it (fn_7100076020, as in
-// src/game/querysystem/CEvaluator/CEvaluator_ShapedScore_A2_b68.cpp). Names and layouts are
-// placeholders.
+// src/game/querysystem/CEvaluator/CEvaluator_ShapedScore_A2_b68.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU53.h"
 #include "types.h"

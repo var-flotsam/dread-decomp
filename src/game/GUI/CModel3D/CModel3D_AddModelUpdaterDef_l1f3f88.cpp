@@ -1,5 +1,5 @@
 // GUI::CModel3D unit: creates the model updater component's def, names it "MODELUPDATER" and appends it
-// to the character class's component defs. Names and layouts are placeholders.
+// to the character class's component defs. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,5 @@
 // CMorphBallMovement's unit: the ball's per-step choice of its next mode from its velocity and the
-// state of its contact. Names and layouts are placeholders.
+// state of its contact. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU1428.h"
 #include "types.h"

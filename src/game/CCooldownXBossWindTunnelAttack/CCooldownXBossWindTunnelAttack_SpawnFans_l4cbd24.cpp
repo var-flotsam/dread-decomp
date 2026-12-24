@@ -1,6 +1,6 @@
 // CCooldownXBossWindTunnelAttack's unit: advances to the next step of the picked pattern, starts the wind and
 // the owner's action when the step asks for it, then spawns up to six fans from the last slot, each linked to
-// the one spawned before it. Names and layouts are placeholders.
+// the one spawned before it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCooldownXBossFireBallDef.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
 #include "game/UnkActionSend.h"

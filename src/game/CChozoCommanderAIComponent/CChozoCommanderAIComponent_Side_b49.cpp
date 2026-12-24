@@ -2,7 +2,8 @@
 // object behind one of the commander's two lazily resolved handles (left: +0x15e70, source +0x15e40,
 // state +0x15e68; right: +0x15eb0, source +0x15e80, state +0x15ea8; the shape of
 // fn_7100452608.cpp), chosen by which side of the commander's owner (+0x18) the player stands on, after
-// clearing the found object's flag (+0x521 of +0x200). Returns 1. Names and layouts are placeholders.
+// clearing the found object's flag (+0x521 of +0x200). Returns 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"

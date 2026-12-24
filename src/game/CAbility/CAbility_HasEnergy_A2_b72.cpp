@@ -1,6 +1,6 @@
 // CAbility's unit (tools/tu_map.py): whether the ability's amount (virtual 0xc0) covers `cost`: true when
-// the amount is zero within 0.001, else when the cost is above 1e-5 and at most the amount. Names are
-// placeholders.
+// the amount is zero within 0.001, else when the cost is above 1e-5 and at most the amount.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAbility_A2_b72 {

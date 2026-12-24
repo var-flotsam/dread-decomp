@@ -3,7 +3,7 @@
 // src/game/UnkObjectFileLoader.cpp loads (g_unk_7172757530, of type g_unk_7172756e50) from a file,
 // with this unit's parser callbacks and without asking the path registry first. The types below
 // repeat that file's (the same names and layouts; the reader types are in
-// base/reflection/UnkReflObjectRead.h); names and layouts are placeholders.
+// base/reflection/UnkReflObjectRead.h); inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7101062398.
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"

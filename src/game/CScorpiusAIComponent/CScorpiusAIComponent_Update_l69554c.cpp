@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit: the component's update. After the base and own steps it enters or leaves the stage as a
 // tunable says, times the regenerating mask track or starts the mask step while the owner faces its target, updates
-// the body's collider and orders the owner's and the target's layers by which stands to the right. Names and layouts
-// are placeholders.
+// the body's collider and orders the owner's and the target's layers by which stands to the right.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"

@@ -1,6 +1,6 @@
 // CSamusStandMovementState::CParams' unit: whether Samus, moving sideways, runs near a wall: against a steep
 // wall in front of her at a height her body spans, or else as the animation's run-near-wall track says.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1501.h"

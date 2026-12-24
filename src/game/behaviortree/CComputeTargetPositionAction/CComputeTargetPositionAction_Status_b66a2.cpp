@@ -1,5 +1,6 @@
 // behaviortree::CComputeTargetPositionAction unit (tools/tu_map.py, the name from reflection): the status
-// it reports, 6 while its flag at +0x2c is clear, else 5. Names and layouts are placeholders.
+// it reports, 6 while its flag at +0x2c is clear, else 5.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkComputeTargetPositionAction_b66a2 {

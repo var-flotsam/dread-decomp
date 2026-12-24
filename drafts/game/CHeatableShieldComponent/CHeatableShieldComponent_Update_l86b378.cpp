@@ -1,7 +1,7 @@
 // CHeatableShieldComponent unit (tools/tu_map.py unit 1322): updates every enabled shield. It gives the shield's
 // material its heat, breaks the shield (or asks the component's query) once it is hot through, cools it and follows
 // the heat with its sound and its particles while it is warm, and resets it once it is cold.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/color/CColor4F.h"

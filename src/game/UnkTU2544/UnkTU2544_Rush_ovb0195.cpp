@@ -1,5 +1,5 @@
 // CBossRushSurvivalConfiguration's unit (no reliable name): helpers of one boss-rush survival object
-// (levels, a small state machine at +0x8, a score). Names and layouts are placeholders.
+// (levels, a small state machine at +0x8, a score). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

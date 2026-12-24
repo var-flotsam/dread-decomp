@@ -1,5 +1,6 @@
 // CEnemyLifeComponent's unit: rebuilds the enemy's life bar, a scene object with a black backing quad and
-// a fill quad whose width and colour follow the life left. Names and layouts are placeholders.
+// a fill quad whose width and colour follow the life left.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkActor.h"

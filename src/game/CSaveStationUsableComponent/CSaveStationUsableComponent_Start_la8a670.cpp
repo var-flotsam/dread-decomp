@@ -1,6 +1,7 @@
 // CSaveStationUsableComponent's unit (tools/tu_map.py): the save station's start step with its user. Places
 // the user at the owner's anchor, keeps a weak handle to it (+0xe8), asks the user's movement for the interact
-// state, starts the use (fn_7100aa0b04) and requests state 6. Names and layouts are placeholders.
+// state, starts the use (fn_7100aa0b04) and requests state 6.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CGrabComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkInteractRequest.h"

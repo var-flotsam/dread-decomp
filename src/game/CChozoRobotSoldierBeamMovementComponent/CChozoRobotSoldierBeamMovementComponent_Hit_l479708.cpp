@@ -1,6 +1,7 @@
 // CChozoRobotSoldierBeamMovementComponent's unit (tools/tu_map.py unit 703): the beam's hit test. Skips its
 // own target, a nearly horizontal beam meeting a level-3 actor at the owner's height, and repeat hits; then
-// records the hit, tells a Chozo robot soldier AI and sets the timeline mask. Names and layouts are placeholders.
+// records the hit, tells a Chozo robot soldier AI and sets the timeline mask.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

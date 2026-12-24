@@ -1,5 +1,5 @@
 // Unit 208: samples a keyframed curve at a scaled time for each listed index and writes the values into the
-// owner's output array. Names and layouts are placeholders.
+// owner's output array. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCurveKey {

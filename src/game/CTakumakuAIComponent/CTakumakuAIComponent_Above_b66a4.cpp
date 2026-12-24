@@ -1,8 +1,8 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py): whether the owner (+0x30) stands at least the tuned
 // height (the f32 at g_unk_7101a67de8) above its target (fn_7100d7c990). The target's height is its
 // y, or the middle of the bounds its +0x200's cached component (fn_71010d7aac) keeps, refreshed
-// (vf_0x98) when flagged. False without the owner, its +0x220 or a target. Names and layouts are
-// placeholders.
+// (vf_0x98) when flagged. False without the owner, its +0x220 or a target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2689.h"

@@ -1,5 +1,6 @@
 // Copies of fn_71002b5698 (src/game_s2/fn_71002b5698.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7101002998.
 // Node routine that calls fn_71002b6094 and releases the string id at +0x0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

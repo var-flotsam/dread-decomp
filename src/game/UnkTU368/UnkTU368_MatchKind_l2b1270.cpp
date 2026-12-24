@@ -1,5 +1,5 @@
 // Unit 368: tests whether an object's query kind matches the first kind selected in a bit mask.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkTU368.h"
 #include "types.h"

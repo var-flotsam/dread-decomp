@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 224 (no class hint): a constructor over the base built by fn_710019e76c
 // (fn_710019c6c0): sets the vtable unk_7101a1e278, a run of unit and 0.1 floats, three empty arrays (flags 12),
 // two small ints (6, 7), a unit vector of four, an id of -1, an identity 4x4 matrix at +0x164 (zeroed, then the
-// diagonal set from the last element) and a count of 3. Names and layouts are placeholders.
+// diagonal set from the last element) and a count of 3.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -3,7 +3,7 @@
 // fn_71000dc190. Like refl_KeyedArrayCopy (base/UnkCloneCalls.h) without the key references. The
 // keys are copied through a word type that may alias the array, so the count and the key
 // pointers are reloaded as in the original; it is a struct because a may_alias typedef loses the
-// attribute as a template argument. Names are placeholders.
+// attribute as a template argument. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAliasWord_71000dc190.h"
 #include "base/UnkValue_71000dc190.h"
 #include "base/global/CRntSmallDictionary.h"

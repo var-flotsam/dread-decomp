@@ -1,6 +1,6 @@
 // CDoorEmmyFXComponent's unit: moves the door's Emmy effect to its current state (actions on the owner's
-// timeline), fast-forwarding it when it only starts now, then passes on whether it is on. Names and layouts
-// are placeholders.
+// timeline), fast-forwarding it when it only starts now, then passes on whether it is on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CRntString.h"

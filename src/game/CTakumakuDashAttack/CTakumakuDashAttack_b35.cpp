@@ -1,5 +1,6 @@
 // A CTakumakuDashAttack check: the base attack's check (fn_7100360b84) passes and the actor has a target
-// (fn_7100d7c990; the lookup runs whatever the base check says). Names and layouts are placeholders.
+// (fn_7100d7c990; the lookup runs whatever the base check says).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/CAttack.h"

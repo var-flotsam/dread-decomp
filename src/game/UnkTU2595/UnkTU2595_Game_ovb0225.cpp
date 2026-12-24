@@ -1,6 +1,6 @@
 // Unit 2595 (tools/tu_map.py; no class name known), see src/game/UnkUnit2595/UnkUnit2595_b49.cpp: functions that
-// act on the game manager through its lazily created singleton (fn_7100ec7aec, g_unk_71729dc210). Names and
-// layouts are placeholders.
+// act on the game manager through its lazily created singleton (fn_7100ec7aec, g_unk_71729dc210).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

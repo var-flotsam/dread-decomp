@@ -1,5 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape: tests one polygon edge against a sweep and hands
-// a hit to the listener, folding its answer into the query's flags. Names and layouts are placeholders.
+// a hit to the listener, folding its answer into the query's flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkContact2D.h"
 #include "game/UnkTU109.h"

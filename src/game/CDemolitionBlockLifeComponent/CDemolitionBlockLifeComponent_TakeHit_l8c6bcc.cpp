@@ -1,7 +1,8 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): a hit on the block. A hit on its husk breaks
 // the husk off (the collider, the sounds, the blackboard flag, the materials and an effect at each matching
 // part); a hit on the block itself counts down the hits left, moves the phase on and breaks the block with
-// the linked one at zero. Returns 1 when the hit counted. Names and layouts are placeholders.
+// the linked one at zero. Returns 1 when the hit counted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/CountedRef.h"

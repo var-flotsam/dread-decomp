@@ -1,5 +1,5 @@
 // CPickable unit: stores a position and moves each attached sub-object to a spread-out offset of it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPickable.h"
 #include "game/StartColorFadeFromToOverTime.h"
 #include "types.h"

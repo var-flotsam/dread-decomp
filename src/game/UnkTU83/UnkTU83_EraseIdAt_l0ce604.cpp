@@ -1,5 +1,6 @@
 // Unit 83: erases the string id an element pointer names from an id array, later ids moved down,
-// and returns the pointer to the element now at that position. Names and layouts are placeholders.
+// and returns the pointer to the element now at that position.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 1442 of tools/tu_map.py (no name hint; see UnkTU1442_Steps_ovb0243.cpp): the step after the base's: the
 // turn track check, the owner's navigation told it is blocked (a kind-5 parameter block) and the effect
-// sink and movement told of a new kind (a kind-2 block and the zero vector). Names and layouts are placeholders.
+// sink and movement told of a new kind (a kind-2 block and the zero vector).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAutsharpAIComponent.h"

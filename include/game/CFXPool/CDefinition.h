@@ -2,7 +2,7 @@
 
 // CDefinition: functions of this translation unit that other files call (tools/tu_map.py unit 2654,
 // 0x710104c238-0x7101050874). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHandler_71011a91c4;

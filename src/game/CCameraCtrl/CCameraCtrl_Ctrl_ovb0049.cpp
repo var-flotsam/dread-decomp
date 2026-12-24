@@ -1,8 +1,8 @@
 // CCameraCtrl (tools/tu_map.py unit 2693; the name from reflection): the camera controller's destructor
 // body (fn_71010ed260), its set-up from a target, a name and a pose (fn_71010ed5d4), the actor it follows
 // (fn_71010ed7e8), the reset that calls the script function named at +0xd0 (fn_71010edd64), the pose
-// snapshot (fn_71010ee0f8) and a distance factor towards the player (fn_71010ee560). Names and layouts
-// are placeholders.
+// snapshot (fn_71010ee0f8) and a distance factor towards the player (fn_71010ee560).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

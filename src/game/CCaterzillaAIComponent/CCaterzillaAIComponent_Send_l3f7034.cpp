@@ -1,5 +1,6 @@
 // CCaterzillaAIComponent's unit (tools/tu_map.py): sends the owner's (+0x30) animation (+0x220) a mode-1 request
-// (as src/game_s2/UnkSpitSend.h) under one of four ids, picked by the two flags. Names and layouts are placeholders.
+// (as src/game_s2/UnkSpitSend.h) under one of four ids, picked by the two flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

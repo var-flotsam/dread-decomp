@@ -1,5 +1,6 @@
 // Two identical assignment operators in the CDamageSourceFactor unit: unless the source is the object
-// itself, everything after the vtable (0x8-0x6c) is copied. Names and layouts are placeholders.
+// itself, everything after the vtable (0x8-0x6c) is copied.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkDamageSourceFactor_b35 {

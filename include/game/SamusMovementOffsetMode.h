@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // How a Samus movement state's parameters apply their offset when the state is entered

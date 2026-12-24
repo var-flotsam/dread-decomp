@@ -3,7 +3,7 @@
 // AfterPresetDeserialization; src/reflection/registration_02.cpp) and two maps of presets, whose
 // changes are passed on to the music manager (game/sound/CMusicManager.h) through fn_7100fd5348.
 // The file reader's types repeat src/game/UnkObjectFileLoader.cpp's (the same names and
-// layouts); names and layouts are placeholders.
+// layouts); inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100f89450 (reads the reflected global object from a file the path registry knows) and
 // fn_7100f89678 (empties both maps).
 #include "base/UnkDestructors.h"

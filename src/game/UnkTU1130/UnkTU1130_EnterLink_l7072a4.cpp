@@ -1,7 +1,7 @@
 // Unit 1130: an actor that walks a navmesh path has reached a node that links two cells. When the actor's component
 // lets it take the link, moves the walk's index on to the next link (or the last node) and sends the link to the
-// actor's movement, with whether the path goes on against the link's exit direction. Names and layouts are
-// placeholders.
+// actor's movement, with whether the path goes on against the link's exit direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"

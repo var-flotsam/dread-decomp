@@ -1,6 +1,7 @@
 // behaviortree::CEmmyChaseAction unit (tools/tu_map.py unit 801): moves the chase blend towards its target
 // (picked from the AI's list or the distance to the target), then lets an override-blend track drive it down
-// and hands the result to the animation's property bag. Names and layouts are placeholders.
+// and hands the result to the animation's property bag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

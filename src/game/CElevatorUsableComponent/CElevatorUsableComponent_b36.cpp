@@ -1,7 +1,7 @@
 // In the CElevatorUsableComponent unit: two getters like those of CTrainUsableComponent_b36.cpp
 // that pick one of two string ids of the CCharClassElevatorUsableComponent (the object at +0x10,
 // cast to that class) by the side at +0x54c. The class is not checked for null, as in the original.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

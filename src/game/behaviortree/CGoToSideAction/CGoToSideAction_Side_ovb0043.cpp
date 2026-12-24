@@ -1,5 +1,5 @@
 // behaviortree::CGoToSideAction's unit (tools/tu_map.py): fn_7100380e48 picks the side and sends the
-// navigation there. Names and layouts are placeholders.
+// navigation there. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,6 +1,6 @@
 // From unit 54 of tools/tu_map.py: an orthographic projection matrix (row-major, translation in the
 // fourth column) for the box left..right, bottom..top, near..far, mapping depth to [0, 1].
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

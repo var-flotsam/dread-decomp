@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBehaviorTree_l3aa8e0;

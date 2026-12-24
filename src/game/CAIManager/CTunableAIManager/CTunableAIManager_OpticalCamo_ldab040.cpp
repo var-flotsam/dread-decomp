@@ -1,5 +1,5 @@
 // CTunableAIManager's unit: on state 2, shows the optical camo pop-up, plays the power-up vibration and jingle
-// and hands the item id to the inventory services. Names and layouts are placeholders.
+// and hands the item id to the inventory services. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

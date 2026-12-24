@@ -2,7 +2,7 @@
 
 // UnkTU39: functions and globals of this translation unit that other files use (tools/tu_map.py unit 39,
 // 0x710002f4e4-0x7100065d24). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/color/CColor4F.h"

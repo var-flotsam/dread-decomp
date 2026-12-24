@@ -1,6 +1,6 @@
 // CSluggerSpitAttack's unit (unit 1060): spawns the spit projectile the slugger's character class names,
 // aims its projectile movement and keeps a weak handle to it, or drops it when it cannot be aimed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

@@ -1,5 +1,6 @@
 // Unit 2640: the record kept under a string id in a dictionary, added when there is none: an empty record
-// is built, moved into the dictionary and named after the id. Names and layouts are placeholders.
+// is built, moved into the dictionary and named after the id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

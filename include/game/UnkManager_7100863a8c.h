@@ -2,7 +2,7 @@
 
 // The collision manager (g_unk_71726a4788, 0x6b0 bytes, constructed by fn_7100d46804) as far as the
 // collision component's code touches it: the list of collider groups fn_71008625a0 creates, and the
-// flags the groups are allocated with. Names and layouts are placeholders.
+// flags the groups are allocated with. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "types.h"
 

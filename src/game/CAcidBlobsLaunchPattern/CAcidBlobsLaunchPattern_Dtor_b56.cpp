@@ -1,7 +1,8 @@
 // The destructors of CAcidBlobsLaunchPattern (fn_71005d6aa4) and CBouncingCreaturesLaunchPattern
 // (fn_71005dfdb0), whose constructors are in CAcidBlobsLaunchPattern.cpp: the vtable, the array of
 // owned-object lists after the string id freed (at +0x110 and +0xf8), the string id at +0xf0
-// released, then the shared base's destructor fn_71005dbe04. Names and layouts are placeholders.
+// released, then the shared base's destructor fn_71005dbe04.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAcidBlobsLaunchPattern.h"
 #include "game/CBouncingCreaturesLaunchPattern.h"

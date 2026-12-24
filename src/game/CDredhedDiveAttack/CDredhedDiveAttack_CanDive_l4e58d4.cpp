@@ -1,6 +1,6 @@
 // CDredhedDiveAttack's unit (tools/tu_map.py unit 772): whether the dive may start. It may when the AI's distance
 // is under 300, or when the target is within 500 along x on the side the owner faces and the room ahead is over
-// 300. Names and layouts are placeholders.
+// 300. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

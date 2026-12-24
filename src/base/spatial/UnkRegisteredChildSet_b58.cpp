@@ -2,7 +2,8 @@
 // entered in the registry g_unk_716e34c2e0 (as src/base/spatial/UnkDecalProjector.cpp's decal): the
 // old one is removed from the registry (fn_710019e100); with an owner, a new one (0x140 bytes, built
 // by fn_7100195680; 0x138 bytes, built by fn_7100196480) is allocated with flags 0x3b, given its
-// owner (fn_710019e95c) and entered in the registry. Names and layouts are placeholders.
+// owner (fn_710019e95c) and entered in the registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

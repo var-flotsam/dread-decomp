@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit: after the base step, on entering one of the component's states,
 // clears and rolls its flags; then stores how far away the target is in g_unk_7101a38b20, snapped to 550
-// or 1150. Names and layouts are placeholders.
+// or 1150. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "game/CBossAIComponent.h"

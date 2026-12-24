@@ -1,5 +1,5 @@
 // In the CEmergencyLightElectricReactionComponent unit: hands the actor (+0x30) one of two timeline ids
-// (fn_7100d7c828), chosen by `flag`. Names and layouts are placeholders.
+// (fn_7100d7c828), chosen by `flag`. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // CKraidFierceSwipeAttack's unit (unit 915): whether the attack can start, given the owner's Kraid AI
-// component and the place of two of its attacks in the request's list. Names and layouts are placeholders.
+// component and the place of two of its attacks in the request's list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAIComponent.h"

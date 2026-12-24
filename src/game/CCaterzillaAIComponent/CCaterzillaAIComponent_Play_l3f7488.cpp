@@ -1,6 +1,6 @@
 // CCaterzillaAIComponent's unit: hands the owner's +0x298 component a cleared kind-5 parameter block, then
 // sends the owner's animation component one of two actions by the flag; without it, the speed (time over
-// the duration at +0x14720) is stored first. Names and layouts are placeholders.
+// the duration at +0x14720) is stored first. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkParams.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"

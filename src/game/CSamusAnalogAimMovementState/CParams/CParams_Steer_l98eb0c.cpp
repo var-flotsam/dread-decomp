@@ -1,6 +1,7 @@
 // The CSamusAnalogAimMovementState::CParams unit: the horizontal steering while aiming. It picks the speed the
 // input asks for and lets a turn or a faster start through unless a push goes the same way; while the movement
-// is held, it only stops the player when a track asks for that. Names and layouts are placeholders.
+// is held, it only stops the player when a track asks for that.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Vector3.h"

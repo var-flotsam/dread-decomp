@@ -2,7 +2,7 @@
 // fn_71010c4148, the base class's vtable, the string-id list at +0x40 (fn_71007d762c), then its own
 // vtable, three cleared flags at +0x78, an allocator-backed object at +0x80 (base and own vtables,
 // three small defaults, the allocator from fn_7100083990), an object at +0xb8 (its vtable and three
-// cleared words), then the object's own vf_0x18. Names and layouts are placeholders.
+// cleared words), then the object's own vf_0x18. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CComponent.h"
 #include "game/CEmmyWakeUpComponent.h"

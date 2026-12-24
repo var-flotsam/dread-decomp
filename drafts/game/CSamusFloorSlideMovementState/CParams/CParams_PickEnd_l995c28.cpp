@@ -1,7 +1,7 @@
 // The CSamusFloorSlideMovementState::CParams unit: picks how the floor slide ends, 0 while it goes on. Sweeps the
 // slide's capsule ahead for a wall (2, or 1 when it is near) or a slope to stand on (4), checks whether there is
 // room to stand up past the slide's end (3), and otherwise ends it when the slide's distance has run out (1).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

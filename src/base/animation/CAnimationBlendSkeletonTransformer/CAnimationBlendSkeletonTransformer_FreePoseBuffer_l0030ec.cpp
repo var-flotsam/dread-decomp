@@ -1,5 +1,6 @@
 // base::animation::CAnimationBlendSkeletonTransformer's unit: frees a pose buffer's six arrays, resets the
-// other members, then frees each entry's two arrays and the entry array. Names and layouts are placeholders.
+// other members, then frees each entry's two arrays and the entry array.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU9.h"
 #include "types.h"
 

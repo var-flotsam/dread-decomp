@@ -1,6 +1,7 @@
 // The translation unit of base::res::CRes (its reflection is generated): the destructor of the
 // record a resource type is registered with (UnkResDesc, base/UnkResDesc.h). Its members release
 // themselves: the last file-path id, the list of file-path ids, the two file-path ids and the name.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkResDesc.h"
 #include "types.h"

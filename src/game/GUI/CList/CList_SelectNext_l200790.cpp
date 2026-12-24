@@ -1,5 +1,6 @@
 // GUI::CList (tools/tu_map.py unit 2759): moves the selection to the next selectable entry, wrapping
-// to the first one, and scrolls the visible window to keep it in view. Names and layouts are placeholders.
+// to the first one, and scrolls the visible window to keep it in view.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

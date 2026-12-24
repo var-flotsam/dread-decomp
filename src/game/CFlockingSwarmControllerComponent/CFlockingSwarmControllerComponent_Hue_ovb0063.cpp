@@ -3,7 +3,8 @@
 // CFlockingSwarmControllerComponent_Reset_A3_b72.cpp) while its velocity (+0x70) is not about zero. Mode
 // 1 of the tuning (+0x328, its +0x434) steps the hue towards one taken from the x speed (by 1, or by 5
 // when more than half the wheel away); mode 0 sets it from the heading's angle. The hue wraps at 255.
-// The class data is read without a check, as in the game. Names and layouts are placeholders.
+// The class data is read without a check, as in the game.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

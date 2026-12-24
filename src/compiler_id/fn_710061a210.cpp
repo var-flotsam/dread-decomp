@@ -1,5 +1,6 @@
 // Element-wise equality of two arrays of 64-bit values. The original walks both
 // arrays with a 64-bit down-counter and loads b's element before a's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkArray_u64 {

@@ -1,8 +1,8 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py unit 429): whether the ability is in state 4 (the state at
 // +0xb4, or while it is 7 the current state object's id at +0x20/+0x10) and the owner's inventory (+0xc0,
 // +0x30, +0x270) holds the item ITEM_CENTRAL_UNIT_ENERGY (fn_71011428bc), as
-// src/game/CSamusGunComponent/CSamusGunComponent_EnergyKey_b52.cpp tests it. Names and layouts are
-// placeholders.
+// src/game/CSamusGunComponent/CSamusGunComponent_EnergyKey_b52.cpp tests it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"

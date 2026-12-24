@@ -1,6 +1,6 @@
 // The camera rail's unit (SCameraRailNode): a rail holds an array of 0x58-byte polymorphic nodes
 // whose vf_0x18 gives the node's position. fn_7100c03dd0 finds the rail segment closest to a point.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU53.h"

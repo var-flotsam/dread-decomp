@@ -1,6 +1,6 @@
 // Unit 2506: files a target record under the group kept for its owner's weak handle, making the group first
 // when there is none: updates the record that reaches the same target, or appends a new one unless the group
-// is full. Names and layouts are placeholders.
+// is full. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkGroupArray_ovb0244.h"

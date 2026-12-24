@@ -1,6 +1,6 @@
 // CCameraBoundaryCtrl unit: keeps the camera's placement inside its area: follows the sub-area manager to a new
 // area, then pushes the box the camera sees at the target's depth out of the area's walls and moves the placement
-// with it. Names and layouts are placeholders.
+// with it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

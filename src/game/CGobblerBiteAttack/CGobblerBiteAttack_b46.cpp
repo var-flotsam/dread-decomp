@@ -1,6 +1,6 @@
 // CGobblerBiteAttack's unit (tools/tu_map.py unit 830): whether the attack can start: the base
 // attack's check (fn_7100360b84) holds, the owner (+8) has a target (fn_7100d7c990) and the bite's
-// own check (fn_710058033c) holds. Names and layouts are placeholders.
+// own check (fn_710058033c) holds. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 #include "game/CAttack.h"

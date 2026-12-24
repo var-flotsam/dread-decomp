@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"

@@ -2,7 +2,7 @@
 // SBaseContext, SObjectContext and SCollectionContext are named by the unit's static initialiser,
 // src/game_s1/fn_71000f3150.cpp). The writer keeps a stack of contexts; fn_71000f0648 resolves the
 // value of the innermost one. Which context type is which, and the names and layouts below, are
-// placeholders inferred from the code.
+// placeholders inferred from the code. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkClassGetters.h"

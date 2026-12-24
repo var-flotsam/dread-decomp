@@ -2,7 +2,7 @@
 // of an entry points at an object holding its owner at +0x10) and returns the 3-word value stored
 // for it in the table's second array (12 bytes per entry). Entries in state 1 are first reset: their
 // handle is replaced by a fresh one and the state becomes 2. When no entry is found the result is
-// the default value.
+// the default value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkNavMeshHit.h"
 #include "game_s2/WeakHandle.h"

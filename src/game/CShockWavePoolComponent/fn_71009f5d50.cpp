@@ -1,6 +1,6 @@
 // CShockWavePoolComponent's unit (tools/tu_map.py, unit 1506): the copy-assignment of a shock wave's
 // settings: the damage block, words, string ids, file paths, a string, a handle, vectors and a segment.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

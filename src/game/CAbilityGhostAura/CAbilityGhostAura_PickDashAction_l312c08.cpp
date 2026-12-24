@@ -1,6 +1,6 @@
 // CAbilityGhostAura's unit: picks the animation action a dash starts with from its side, its length and the
 // ability's flags; tells the short straight dashes, and the time the medium ones start at.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

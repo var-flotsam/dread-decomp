@@ -4,7 +4,7 @@
 // done (no +0x1b4, or +0x1b0 with nothing at +0x1a8) or the section already has it, that flag under
 // g_unk_7172714220 (keys at +0x7a8, count +0x7b0, values at +0x7a0, looked up as in
 // CEventScenarioComponent_b46.cpp; fn_71010474f4 is src/game/CBlackboard.cpp's, here given the section
-// itself). Names and layouts are placeholders.
+// itself). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

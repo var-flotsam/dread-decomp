@@ -1,5 +1,5 @@
 // CBTObserverComponent unit: a float tunable of the breakable tile manager (g_tunable_breakable_tile_manager) picked by
-// a type 1 to 9, or -1 for a type outside that. Names and layouts are placeholders.
+// a type 1 to 9, or -1 for a type outside that. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"
 
 struct UnkBreakableTunables : UnkTunable {

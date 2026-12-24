@@ -1,7 +1,7 @@
 // Unit 327's constructor (src/game/media/UnkMovieUnit327/UnkMovieUnit327_b50.cpp has the rest of the
 // unit): clears the worker thread's state, sets up the multi-wait over the stop event (kind 5) and the
 // queue event (kind 4), the mutex and the empty ring, then starts the worker thread
-// ("MovieDecoderEventHandler"). Names and layouts are placeholders.
+// ("MovieDecoderEventHandler"). Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include <stdint.h>
 

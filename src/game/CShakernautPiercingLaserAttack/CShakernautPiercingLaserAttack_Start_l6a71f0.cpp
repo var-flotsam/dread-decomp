@@ -1,6 +1,6 @@
 // CShakernautPiercingLaserAttack's unit: the attack's start. Records the side the AI component faces, the
 // start position and translation, picks the step from the animation's id and hooks the callback up to the
-// animation. Names and layouts are placeholders.
+// animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // Unit 108: moves every point of a polygon by an offset, passing each through a mapping function when
 // a filter is given, then marks the polygon dirty. The mapping function is a std::function whose layout is
-// written out here, so its callable's vtable is named by address. Names and layouts are placeholders.
+// written out here, so its callable's vtable is named by address.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 #include <new>
 

@@ -2,7 +2,7 @@
 // (the heap's layout is UnkAtkHeap in src/base/snd/CSoundSystemATK.cpp): allocates from the
 // sub-allocator at +0x8, keeps the result at +0x48, runs the hook (+0x50, argument +0x58) and
 // returns the kept result, which the hook may have replaced. The second entry is the same call
-// reached through the sub-allocator (this - 8). Names are placeholders.
+// reached through the sub-allocator (this - 8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU58.h"
 #include "types.h"

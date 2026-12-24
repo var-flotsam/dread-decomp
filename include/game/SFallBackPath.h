@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // SFallBackPath, the reflected value type of CAIComponent's tFallbackPaths: a link to the actor that holds a path, and

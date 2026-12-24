@@ -1,4 +1,5 @@
-// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee6ae4: takes the player as the follow actor and, unless the sub-area ids are equal, stores the anchor and the direction to the camera. Names and layouts are placeholders.
+// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee6ae4: takes the player as the follow actor and, unless the sub-area ids are equal, stores the anchor and the direction to the camera.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

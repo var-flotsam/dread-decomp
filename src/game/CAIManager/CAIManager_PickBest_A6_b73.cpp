@@ -3,7 +3,7 @@
 // object (+0x10) has its byte at +0x14b80 set and whose time stamp at +0x14b94 is no older than the
 // frame clock's (+0x2c of the frame source, within FLT_EPSILON). The winner's score goes to
 // fn_7100dae6dc twice: with the game manager's fn_7100defcd4 result, then with the target of its
-// handle at +0x29a0. Names and layouts are placeholders.
+// handle at +0x29a0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"

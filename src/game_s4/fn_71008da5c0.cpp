@@ -1,6 +1,7 @@
 // Destructors of static arrays of string ids (registered with atexit by their static
 // initialisers): the elements are released last to first, each only while the pool exists.
 // The same shape as slice 5's (src/game_aca57c/fn_7100c9c750.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCharClassComponent.h"

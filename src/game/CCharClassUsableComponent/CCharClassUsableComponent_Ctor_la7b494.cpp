@@ -1,7 +1,7 @@
 // CCharClassUsableComponent's unit (tools/tu_map.py): the constructor. On the char-class component base
 // (fn_71011acd10): the vtable, three empty strings, nineteen string ids built from the empty string, an
-// empty string id, two empty file paths and the defaults (5, then 1, 1, 1, 0.01 and 1). Names and layouts
-// are placeholders.
+// empty string id, two empty file paths and the defaults (5, then 1, 1, 1, 0.01 and 1).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

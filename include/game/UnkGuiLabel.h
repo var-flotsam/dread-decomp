@@ -2,7 +2,7 @@
 
 // GUI::CLabel (tools/tu_map.py unit 2752, named after the class by reflection) as the hand-written
 // screens and menus use it: a display object (game/UnkGuiDisplayObject.h) that shows a text. Only
-// the setters the callers share are declared; the names and the layout are placeholders.
+// the setters the callers share are declared; inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

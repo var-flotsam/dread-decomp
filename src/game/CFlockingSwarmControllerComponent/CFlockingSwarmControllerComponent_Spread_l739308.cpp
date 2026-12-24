@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py 1158): spreads the swarm's members along the
 // current path, one spacing apart from its first node, setting each member's position, segment and
-// direction before handing it to the component. Names and layouts are placeholders.
+// direction before handing it to the component. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

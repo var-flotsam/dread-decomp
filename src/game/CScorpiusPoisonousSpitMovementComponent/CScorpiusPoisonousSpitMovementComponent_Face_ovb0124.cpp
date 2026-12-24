@@ -1,7 +1,7 @@
 // CScorpiusPoisonousSpitMovementComponent's unit (tools/tu_map.py unit 1029): after the base movement update
 // (fn_71010d1a90) the owner (+0x30) is turned to face along the velocity at +0x4b8 (its z angle, offset by pi)
-// through its transform (+0x38) and its slot 0x118 (with mode 2), then its +0x3c0 is set. Names and layouts
-// are placeholders.
+// through its transform (+0x38) and its slot 0x118 (with mode 2), then its +0x3c0 is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkMovementComponent.h"

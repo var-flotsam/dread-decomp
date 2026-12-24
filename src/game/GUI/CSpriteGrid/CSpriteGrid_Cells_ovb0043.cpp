@@ -1,5 +1,6 @@
 // GUI::CSpriteGrid's unit (tools/tu_map.py): the frame getter as a string id (fn_71011fe3d8), the reset
-// (fn_71011fcc54) and the sizing to whole cells (fn_71011fdc78). Names and layouts are placeholders.
+// (fn_71011fcc54) and the sizing to whole cells (fn_71011fdc78).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

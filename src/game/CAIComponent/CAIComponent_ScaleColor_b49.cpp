@@ -1,6 +1,6 @@
 // CAIComponent unit (tools/tu_map.py unit 2702, medium confidence): fn_7101111c24 scales two groups of
 // three floats (+0x60 and +0x6c of `out`) by the factor at +0x14504 when the flag at +0x41a of the object
-// behind +0x1610 is set and the factor is positive. Names and layouts are placeholders.
+// behind +0x1610 is set and the factor is positive. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAIScaleFlags_b49 {

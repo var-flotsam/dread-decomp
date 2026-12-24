@@ -1,6 +1,6 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): whether any key of the billboard the query
 // names lies within reach (the shape's size plus the billboard's own margin) of the transform's position.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

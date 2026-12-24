@@ -4,7 +4,7 @@
 // slots, each with an id, at +0x78, and a list of the nine entries (an id and a kind each) that
 // fn_71001c2764 reorders after a request on the table succeeds. The request is blocked while the
 // flag of game/UnkGlobal_710b372a98.h is set. The object is defined in src/game_lo/; only the
-// members the callers share are spelled out, and the names and the layout are placeholders.
+// members the callers share are spelled out, and inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"

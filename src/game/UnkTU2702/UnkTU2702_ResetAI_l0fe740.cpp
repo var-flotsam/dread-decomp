@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): resets the AI after the base step: clears its flags, timers, path state, node
 // pool and string-id lists, takes the owner's position as home, measures the walk in four directions, listens to
-// the owner's animation component, resets every part and then runs vf_0x718. Names and layouts are placeholders.
+// the owner's animation component, resets every part and then runs vf_0x718.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

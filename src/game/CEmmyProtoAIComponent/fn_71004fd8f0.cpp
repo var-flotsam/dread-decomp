@@ -1,5 +1,5 @@
 // Static initialiser of the unit of CEmmyProtoAIComponent: its string ids, a property and the
-// class registration.
+// class registration. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"

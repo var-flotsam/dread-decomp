@@ -1,5 +1,5 @@
 // GUI::CSpriteGrid (unit 2757): pushes the grid's display state (visibility, position, tint) to
-// its sprite node, then refreshes it. Names and layouts are placeholders.
+// its sprite node, then refreshes it. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/color/CColor4F.h"
 #include "engine/scene/UnkToggle.h"

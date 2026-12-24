@@ -1,5 +1,5 @@
 // Unit 1126: whether the tracked target is within range of the body (or the controller is idle enough).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CEnemyMovement.h"

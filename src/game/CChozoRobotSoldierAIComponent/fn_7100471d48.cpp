@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): a message handler after the base's
 // (fn_71003adaf8). One kind of message turns the owner a quarter turn away from the side it faces; a hit
-// from the component's own attack is scaled by the tuning and sends the owner's timeline the type id. Names and layouts are
-// placeholders.
+// from the component's own attack is scaled by the tuning and sends the owner's timeline the type id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

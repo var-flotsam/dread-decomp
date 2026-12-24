@@ -1,7 +1,7 @@
 #pragma once
 
 // The rumble manager's state (CTunableRumbleManager): its table of players, the strength scale and the effects.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -2,8 +2,8 @@
 // action: after the base start (fn_7100394bd0) it moves to state 2 (telling the AI, +0x14518), clears its
 // counters, marks the Shakernaut AI (+0x148a1) and takes the chase range: the action's own pair (+0x6c,
 // +0x70) unless either is -1, else the path source's (the AI's +0x1610, vf_0x90); the AI's range object
-// (+0x1148) may override it (vf_0xb8), and the range is restored when both come back negative. Names and
-// layouts are placeholders.
+// (+0x1148) may override it (vf_0xb8), and the range is restored when both come back negative.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

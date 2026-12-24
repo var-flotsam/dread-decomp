@@ -1,7 +1,7 @@
 // Unit 2702 (hint CAIComponent): asks for a new path: unless path generation is blocked, resets the
 // path state at +0x68, fills a path request from the owner, its movement and the tunables at +0x1610,
-// runs it (fn_71010fb43c) and, when it succeeds, refreshes the path flags. Names and layouts are
-// placeholders.
+// runs it (fn_71010fb43c) and, when it succeeds, refreshes the path flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,8 @@
 // More callers that request a state from a component's small state machine (the template of
 // src/game/UnkStateMachineSet_b60.cpp, copied here: the machine of src/game/UnkStateMachineUpdate_b59.cpp
 // embedded at some offset, followed by a "busy" flag at +0xa8). One template per (last state, "none"
-// value), instantiated per component and machine offset. Names are placeholders.
+// value), instantiated per component and machine offset.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,6 +1,7 @@
 #pragma once
 
-// The move an actor's planner answers (fn_71010d43f8): a velocity, a scale and a weight. Names are placeholders.
+// The move an actor's planner answers (fn_71010d43f8): a velocity, a scale and a weight.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

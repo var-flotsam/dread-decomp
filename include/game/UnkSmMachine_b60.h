@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkSmMachine_b60: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkSmMachine_b60: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "game/UnkSmState_b60.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Engine unit 258 (graphics draw-pass handlers): draws one text object. Binds its state, draws its
 // shadow (one copy to the lower right) or its outline (ten copies around it), then the text, then its
-// glow (ten blended copies around it). Names and layouts are placeholders.
+// glow (ten blended copies around it). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

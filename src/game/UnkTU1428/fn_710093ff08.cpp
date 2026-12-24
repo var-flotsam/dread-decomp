@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (hint only): drops the ball's collision shape from `pos` straight down by up to
 // `distance` through the game manager's collision tree and gives where it stops (`pos` when nothing is in
-// the way), whether it hit, and the hit. Names and layouts are placeholders.
+// the way), whether it hit, and the hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"

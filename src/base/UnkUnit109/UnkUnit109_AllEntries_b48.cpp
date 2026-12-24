@@ -1,6 +1,6 @@
 // Unit 109 (tools/tu_map.py): runs fn_7100119c0c on every 0x48-byte entry of an array (data +0x0,
-// count +0x8) and returns whether all of them succeeded (every entry runs). Names and layouts are
-// placeholders.
+// count +0x8) and returns whether all of them succeeded (every entry runs).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit109Entry {

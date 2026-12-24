@@ -1,7 +1,8 @@
 // CNailongAIComponent's unit (tools/tu_map.py, the name from reflection): sets the slot colour through
 // the owner's +0x228 chain from a value, as CNailongAIComponent_b46.cpp's handler does: in state 2
 // (+0x148c8) white after the second call on its +0x138, with alpha from fn_71012399d0 (the value and
-// 4); else a grey of the squared value (not below 0), opaque. Names and layouts are placeholders.
+// 4); else a grey of the squared value (not below 0), opaque.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU253.h"

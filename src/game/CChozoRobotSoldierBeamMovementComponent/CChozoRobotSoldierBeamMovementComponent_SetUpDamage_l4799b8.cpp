@@ -1,6 +1,6 @@
 // CChozoRobotSoldierBeamMovementComponent's unit (703): fills the beam's damage request (strength, damage from
-// one of four tunables and the matching id) and, when the beam has a side, the push. Names and layouts are
-// placeholders.
+// one of four tunables and the matching id) and, when the beam has a side, the push.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/IsNear.h"
 #include "base/reflection/ReflectedAttributes.h"

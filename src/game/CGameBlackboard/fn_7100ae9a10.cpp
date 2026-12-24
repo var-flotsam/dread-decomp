@@ -1,5 +1,6 @@
 // Builds a qualified id for an object: joins a prefix id, the object's section id (GetSection) and
 // its name (GetName) with ':' (skipping empty parts), and stores the result and the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"

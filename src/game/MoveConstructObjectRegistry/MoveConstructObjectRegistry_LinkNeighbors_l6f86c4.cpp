@@ -1,6 +1,6 @@
 // Unit 1115: for every neighbour of an object's graph node, registers the neighbour's name and index
 // on the object unless the (node, neighbour) name pair is already listed, in either order.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The parameter block that a large family of component handlers builds on the stack and hands to

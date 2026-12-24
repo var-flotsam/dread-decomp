@@ -1,7 +1,8 @@
 #pragma once
 
 // behaviortree::CHyperDashAttackAction's node as its start (0x71004496a8) and its dash start (0x7100449bdc) read
-// it (tools/tu_map.py unit 662). Only the members those two use; names and layout are placeholders.
+// it (tools/tu_map.py unit 662). Only the members those two use;
+// inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"

@@ -1,5 +1,6 @@
 // CAbilityGhostAura unit: records the player's position in the trail and, when the player's shape is a
-// capsule, passes a copy of it scaled by 0.9 on to fn_710030def0. Names and layouts are placeholders.
+// capsule, passes a copy of it scaled by 0.9 on to fn_710030def0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

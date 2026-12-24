@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 #include "game/sound/CMusicManager/CTunableMusicManager.h"

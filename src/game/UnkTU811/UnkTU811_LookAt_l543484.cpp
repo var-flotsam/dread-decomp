@@ -1,6 +1,6 @@
 // CEmmyAIComponent unit (UnkTU811): points the emmy's look-at control (found in the owner's animation
 // component) a little below the target actor's position, or releases it when it can't look.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

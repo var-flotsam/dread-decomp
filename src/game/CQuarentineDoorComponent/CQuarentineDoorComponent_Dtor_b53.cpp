@@ -2,7 +2,8 @@
 // complete (fn_71007de318) and deleting (fn_71007de424) destructors. The vtable, three value holders
 // (+0x150, +0x1c0, +0x230; each clears its pairs, restores its vtable and destroys its reflected value,
 // as base::refl_ValueHolderDtor), the zeroed member at +0xa0 (as base::refl_ZeroedCtor builds it),
-// then the activatable component's destructor (fn_71007d70d8). Names and layouts are placeholders.
+// then the activatable component's destructor (fn_71007d70d8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"

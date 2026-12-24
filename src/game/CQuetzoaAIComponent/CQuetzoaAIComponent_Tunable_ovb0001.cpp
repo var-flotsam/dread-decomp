@@ -1,4 +1,5 @@
-// CQuetzoaAIComponent unit (tools/tu_map.py): one of two tuning values, picked by whether the character class's word at +0x708 is zero. Names and layouts are placeholders.
+// CQuetzoaAIComponent unit (tools/tu_map.py): one of two tuning values, picked by whether the character class's word at +0x708 is zero.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBlockableWarningRadius.h"
 #include "game/UnkAITunablesValue_ovb0001.h"
 #include "game/UnkAITunables_ovb0001.h"

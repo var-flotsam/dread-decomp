@@ -4,7 +4,7 @@
 // kind with mode 1, and on success hands the owner's +0x298 a query (the block of
 // src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_b38.cpp) facing one of two constant directions by the sign
 // of the owner's facing. Its sibling fn_71006cfab0 (once only, flag +0x75, mode 2) is not matched yet.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

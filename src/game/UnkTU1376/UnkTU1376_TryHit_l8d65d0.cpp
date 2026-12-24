@@ -1,6 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): whether a hit opens the door from one
 // side: it must come from the left or the right, its damage must be one the side accepts (charge beam damage only
-// with the charge beam), and the player must stand on that side. Names and layouts are placeholders.
+// with the charge beam), and the player must stand on that side.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

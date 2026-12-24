@@ -1,5 +1,6 @@
 // sound::SGUISoundEventsSelector: picks the sound event for a GUI event id, the candidate whose
-// condition scores highest among those that define the id. Names and layouts are placeholders.
+// condition scores highest among those that define the id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // Hash map node inserts: a node holding a string id and a value (a reference-counted pointer,
 // assigned, or a vector, moved in) is allocated, pushed onto the front of the key's bucket chain
 // and appended to the list of all nodes. The bucket comes from the key's two hash words modulo
-// the bucket count.
+// the bucket count. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

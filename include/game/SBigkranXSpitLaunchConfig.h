@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The pattern of balls of CCharClassBigkranXSpitAttack (its oOffsetPatternConfig): the reflected value types

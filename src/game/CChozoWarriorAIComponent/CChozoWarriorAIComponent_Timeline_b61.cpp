@@ -1,5 +1,6 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): records `on` at +0x1499a and sets g_unk_7101649a08 (on) or
-// g_unk_7101649a10 (off) on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask. Names are placeholders.
+// g_unk_7101649a10 (off) on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

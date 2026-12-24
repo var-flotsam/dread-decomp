@@ -1,6 +1,6 @@
 // Unit 69 (base::reflection::attr): reads what a collection field's "CreateElement" function needs: the
 // element class's fields (up to the first marked "XmlAttribute") and each parameter's name and "Required"
-// attribute. The results are not used. Names and layouts are placeholders.
+// attribute. The results are not used. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

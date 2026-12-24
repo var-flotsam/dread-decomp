@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): extends the search path by one
 // step, to the child of its last record that lies most along the direction the path is heading.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

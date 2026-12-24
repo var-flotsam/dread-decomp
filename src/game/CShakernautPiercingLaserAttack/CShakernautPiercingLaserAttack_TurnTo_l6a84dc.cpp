@@ -1,5 +1,5 @@
 // CShakernautPiercingLaserAttack: turns the laser's angle towards the one that aims it at a position, faster the
-// further it is off, and gives it to the animation. Names and layouts are placeholders.
+// further it is off, and gives it to the animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

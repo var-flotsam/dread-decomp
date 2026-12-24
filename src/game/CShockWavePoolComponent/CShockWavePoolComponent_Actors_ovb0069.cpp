@@ -4,7 +4,7 @@
 // in the list. fn_71009f7ec4 answers whether the actor is hit: a tracked actor only while active (+0x244)
 // with the timer (+0x320) at 0 or when forced; then always without a segment of points (+0x2a8), else
 // when the actor's box (fn_7100d7bc70), projected to 2D, touches the segment of the first two points
-// (fn_710012b2c0). Names and layouts are placeholders.
+// (fn_710012b2c0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

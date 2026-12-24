@@ -1,5 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): the destructor of an array of
-// nine string ids, which releases them last to first. Names and layouts are placeholders.
+// nine string ids, which releases them last to first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

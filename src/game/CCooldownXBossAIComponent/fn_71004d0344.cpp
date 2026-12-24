@@ -1,7 +1,7 @@
 // Initialisation: runs fn_71003ac8f4, keeps the owner's object at +0x10 when it is a Cooldown
 // X-boss AI component (null otherwise) and registers five embedded entries in the list at 0x161c,
 // each one initialised from its own fixed offset into that component. Returns bit 0 of the
-// first step's result.
+// first step's result. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

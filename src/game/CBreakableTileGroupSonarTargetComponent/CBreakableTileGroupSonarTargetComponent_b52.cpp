@@ -1,7 +1,7 @@
 // CBreakableTileGroupSonarTargetComponent unit (tools/tu_map.py unit 1517): runs the base step
 // (fn_71010c4228), then, when fn_71002a5a58 finds an object for the owner at +0x30, points the
 // counted weak reference at +0x40 at that object's weak handle (created on first use;
-// game_s2/WeakHandle.h). Names and layouts are placeholders.
+// game_s2/WeakHandle.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

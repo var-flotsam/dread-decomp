@@ -1,6 +1,7 @@
 // Destructor of a class holding a keyed array of 0x60-byte polymorphic values (string-id
 // keys) and two hashed node maps: the body clears all three, then each member's destructor
 // clears and frees its storage through its allocator.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkDestructors.h"

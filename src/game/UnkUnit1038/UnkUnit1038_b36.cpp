@@ -1,6 +1,6 @@
 // Unit 1038 of tools/tu_map.py: a copy of fn_7100daae64 (CAIManager_SetTarget.cpp) for another
 // owner; keeps a weak handle (+0x2d0) to `target` unless the one it holds still points at something.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

@@ -1,5 +1,5 @@
 // CGrapplePointComponent's unit: forwards to the virtual at slot 0x188, which returns a structure in
-// memory. Names are placeholders.
+// memory. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGrapplePointResult_A5_b65 {

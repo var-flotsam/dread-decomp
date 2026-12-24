@@ -1,5 +1,5 @@
 // base::reflection's unit (tools/tu_map.py, unit 2613): erasing an owned item from an object's array at
-// +0x10 (fn_7100fb5200). Names and layouts are placeholders.
+// +0x10 (fn_7100fb5200). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"

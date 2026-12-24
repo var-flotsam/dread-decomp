@@ -1,7 +1,7 @@
 // CGroundShockerAIComponent's unit (tools/tu_map.py): fn_71005a48b0 counts down the vulnerable timer (+0x14738)
 // while the owner is not frozen, then recomputes the vulnerable flag (+0x1473c) as fn_71005a4be8 does
 // (src/game/CGroundShockerAIComponent/CGroundShockerAIComponent_Busy_A3_b62.cpp), calling fn_71005a4510 when it
-// drops. Names and layouts are placeholders.
+// drops. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAnimationComponent.h"

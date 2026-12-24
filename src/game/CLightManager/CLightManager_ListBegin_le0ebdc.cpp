@@ -1,5 +1,5 @@
 // CLightManager unit: the begin of a linked list iterator whose current pair is kept in a
-// three-state variant. Names and layouts are placeholders.
+// three-state variant. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLightManager.h"
 #include "types.h"
 

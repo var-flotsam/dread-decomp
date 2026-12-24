@@ -1,7 +1,7 @@
 // Destructor of a pair of a file-path id and an object over the 0x58-byte base (fn_7100016f88):
 // the object restores its vtable, clears (fn_7100da0870) and frees its array, releases its own
 // file-path id and runs the base destructor; then the outer id is released. Three identical
-// copies.
+// copies. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CLightsDef.h"

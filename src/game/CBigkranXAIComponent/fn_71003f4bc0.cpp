@@ -1,6 +1,6 @@
 // Whether the object may go on (1 or 0): the target at +0x149b8 is still above -0.001 and the
 // value at +0x14ba4 is below 0.001, or the mode at +0x14518 is 2; and then the owner (+0x30) has
-// nothing at +0x258, or fn_7101136308 refuses it.
+// nothing at +0x258, or fn_7101136308 refuses it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttackComponent.h"
 #include "game/UnkSelf.h"
 #include "types.h"

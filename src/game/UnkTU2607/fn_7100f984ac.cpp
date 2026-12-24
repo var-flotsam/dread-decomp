@@ -1,6 +1,6 @@
 // From unit 2607 of tools/tu_map.py: starts the environment fade's channel 8 (three colours): each colour fades
 // from the light object's current colour, or from the first argument when there is no light object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

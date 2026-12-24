@@ -1,8 +1,8 @@
 // GUI::CText unit (tools/tu_map.py, the name from reflection): a reflected setter of the text's font
 // (a string id argument, null when it has no type): when fn_7100b879a0 knows the name, its text is
 // copied to +0x1c0 and the index stored at +0x1b8, and the object is marked dirty (+0x184, virtual at
-// 0xa0) once. Each read of the name bumps its use count. Returns the empty value. Names and layouts
-// are placeholders.
+// 0xa0) once. Each read of the name bumps its use count. Returns the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"

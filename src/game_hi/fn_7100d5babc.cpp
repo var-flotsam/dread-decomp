@@ -1,6 +1,6 @@
 // Queries a 2D bounding-volume tree and its sub-trees for objects overlapping a shape swept by a
 // 2D offset (the union of its bounds before and after the move), filtered by a layer mask;
-// returns whether anything reported a hit.
+// returns whether anything reported a hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"
 

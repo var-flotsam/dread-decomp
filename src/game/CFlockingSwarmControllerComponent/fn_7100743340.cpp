@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for a list of 8-byte entries (through its own iterator
 // class), ordered by key in two runs: keys above the reference entry's key come first, each run
 // ascending. The comparator has internal linkage, so std::__sort inlines __insertion_sort_3 as
-// the game's copy does. Names and layouts are placeholders.
+// the game's copy does. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "types.h"

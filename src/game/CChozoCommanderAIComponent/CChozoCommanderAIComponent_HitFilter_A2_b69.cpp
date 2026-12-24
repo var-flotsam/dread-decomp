@@ -2,7 +2,7 @@
 // src/game/CChozoWarriorAIComponent/CChozoWarriorAIComponent_HitFilter_b67a2.cpp). A hit whose info flags (+0xb4)
 // have 0x4000 set writes 0 to *out and returns 1, unless the component's +0x1140 is set and the owner's object
 // at +0x260 is missing or fn_710113d83c refuses it; everything else defers to fn_71011061ac.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CGrabComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

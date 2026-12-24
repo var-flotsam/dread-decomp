@@ -1,7 +1,7 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the unit's static initialiser (helpers in game/UnkTUInit.h).
 // The header ("sources" first, the word last) with its function records, GUI::CGUIManager and its
-// three containers' classes, and the property ids the manager's events use. Names and layouts are
-// placeholders.
+// three containers' classes, and the property ids the manager's events use.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

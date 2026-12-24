@@ -1,6 +1,7 @@
 // CSamusAction's unit (tools/tu_map.py unit 2208): chooses the animation for the direction Samus aims in
 // (its firing form while firing, else the plain one, else the default one) and the blend time into it
-// from the CCharClass*BlendTimeOverrideTrack tracks playing. Names and layouts are placeholders.
+// from the CCharClass*BlendTimeOverrideTrack tracks playing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

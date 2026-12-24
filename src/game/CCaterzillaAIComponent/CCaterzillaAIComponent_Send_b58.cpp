@@ -1,6 +1,6 @@
 // CCaterzillaAIComponent's unit (tools/tu_map.py): after the component's update steps (fn_71003695b8),
 // stops layers 12 and 6 of the owner's (+0x30) sub-object at +0x220 and sends it a one under the
-// "relax_spawn90" id (refl_EmitU32). Names are placeholders.
+// "relax_spawn90" id (refl_EmitU32). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"

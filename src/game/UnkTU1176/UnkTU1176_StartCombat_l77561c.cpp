@@ -1,8 +1,8 @@
 // Unit 1176 (hint 'CCentralUnitComponent'): starts the central unit's combat. In state 2 of the state machine
 // at +0x30, when the lazily resolved actor reference (source +0x978, state +0x9a0, handle +0x9a8) has a target
 // and the game manager allows it (fn_7100dfbe3c), hands the manager "<owner name>_startcombat" with the
-// target's name (and the id at +0x9b0 when it is not empty), then requests state 3 ("none" 8). Names and
-// layouts are placeholders.
+// target's name (and the id at +0x9b0 when it is not empty), then requests state 3 ("none" 8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"

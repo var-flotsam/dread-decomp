@@ -1,6 +1,7 @@
 // The descriptor constructor (refl_InitClass) of a reflected class whose getter is inlined into
 // fn_7100103ef0 (no name source yet): the shared CClass constructor instantiated with this class's
 // traits (size 0x400888, helpers fn_7100103bd8 to fn_7100103bfc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 
 DREAD_REFL_TAG(71000f56d4);

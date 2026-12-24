@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 2202: creates a 0x140-byte scene object (constructor fn_7100147eec), prepares
 // its holder, hands it the resource (also to its node, which is then updated) and enters it in the
-// pool's chained hash map. Names and layouts are placeholders.
+// pool's chained hash map. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "types.h"

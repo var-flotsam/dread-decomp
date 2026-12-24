@@ -1,5 +1,5 @@
 // Dropped-item manager's unit (2562): removes one 0x78-byte entry from the paired array of entries and
-// 8-byte keys, shifting the later ones down. Names and layouts are placeholders.
+// 8-byte keys, shifting the later ones down. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkEntry_le2fa5c.h"
 #include "game/UnkTU2562.h"
 #include "types.h"

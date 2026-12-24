@@ -2,7 +2,8 @@
 
 // CDrop: functions of this translation unit that other files call (tools/tu_map.py unit 1222,
 // 0x71007bf170-0x71007c0710). One declaration per function: include this instead of declaring one.
-// Names are placeholders; the drop's layout and its table's constructor (fn_71007bf550) are in
+// Inferred names, layouts and comments are unchecked unless marked;
+// the drop's layout and its table's constructor (fn_71007bf550) are in
 // game/CDropLayout.h.
 #include "types.h"
 

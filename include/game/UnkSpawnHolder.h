@@ -5,7 +5,8 @@
 // and a refcounted handle at +0x38, which is CGameLink<CActor>'s layout (include/game/CGameLink.h); its vtable
 // is g_unk_7101cb2880. Its move is fn_710111fd80, its append fn_7101131b98, its insert fn_7101131ea8. Other
 // views of it remain in src/game/UnkTU2704/UnkTU2704_SpawnLinks_ovb0171.cpp and
-// src/game/CSpawnGroupComponent/CSpawnGroupComponent_Holders_ovb0065.cpp. Names and layout are placeholders.
+// src/game/CSpawnGroupComponent/CSpawnGroupComponent_Holders_ovb0065.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "game/UnkTU2704.h"

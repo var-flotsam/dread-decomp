@@ -1,6 +1,7 @@
 // CGoliathXAIComponent's unit (tools/tu_map.py unit 838): after the base update (fn_7100590e68), records the
 // height of one animation's motion (+0x14cc0) and, while the boss mode flag is set, stops the owner's layers 12,
-// 6 and 11 and sends it "relax"; then updates the bombs attack at +0x14b60. Names and layouts are placeholders.
+// 6 and 11 and sends it "relax"; then updates the bombs attack at +0x14b60.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"

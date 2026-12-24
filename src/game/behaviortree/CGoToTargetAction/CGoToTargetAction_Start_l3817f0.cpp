@@ -1,6 +1,6 @@
 // behaviortree::CGoToTargetAction's unit: starts the walk to the target: the path is searched for (or copied from
 // the AI's), then the navigation gets a goto-point request for the target's position along it. Returns 6 when it
-// cannot start, else 2. Names and layouts are placeholders.
+// cannot start, else 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

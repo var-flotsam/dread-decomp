@@ -3,7 +3,8 @@
 // Samus's ground movement state, as the sources that take it see it: CSamusGroundMovementState::CParams' unit
 // (tools/tu_map.py unit 1462) sends ground requests on it (fn_710099db00), and the floor-slide state's unit
 // (unit 1459) passes its own state to that function, so both read the same object through this one layout.
-// Only the members those sources touch are spelled out. Names and layout are placeholders.
+// Only the members those sources touch are spelled out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

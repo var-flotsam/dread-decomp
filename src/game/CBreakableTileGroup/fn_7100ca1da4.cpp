@@ -1,5 +1,5 @@
 // CBreakableTileGroup's unit: sets the group's origin and places every tile (100 units a cell).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkQueryObj.h"

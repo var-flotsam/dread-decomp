@@ -1,6 +1,7 @@
 // Constructors (fn_7100563a0c, fn_710056264c) of an object made of two sub-objects, each with
 // its own vtable (rewritten by the second constructor step) and arrays created with allocator
 // flags 0xf. The two classes differ in their vtables and in how many arrays each sub-object has.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"

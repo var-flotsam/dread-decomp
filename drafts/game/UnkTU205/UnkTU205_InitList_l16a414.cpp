@@ -1,5 +1,5 @@
 // Unit 205: lazily creates a static list object (vtable, vector reserved for 20 entries) and registers its destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"

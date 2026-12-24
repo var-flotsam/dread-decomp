@@ -1,7 +1,7 @@
 // CFootstepPlatformComponent: fn_71007e8744 marks the flag at +0xc8 when the player's movement
 // (+0x208 of the player) stands on something: its current mode (+0x2d08) is the one of the kind
 // fn_71009a60fc reports and fn_71009ae798 accepts it, or else fn_71009e12d0 says so. Then it runs
-// the object's vf_0x168. Names and layouts are placeholders.
+// the object's vf_0x168. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkFootstepMode.h"
 #include "game/UnkFootstepMovement.h"

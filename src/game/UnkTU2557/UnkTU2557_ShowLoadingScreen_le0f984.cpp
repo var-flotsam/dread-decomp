@@ -1,5 +1,5 @@
 // Unit 2557: the loading screen's set-up: its camera (+8), the white fade texture (+0x20) on layer 3 and the
-// tips' labels. Names and layouts are placeholders.
+// tips' labels. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

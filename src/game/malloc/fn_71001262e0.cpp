@@ -1,5 +1,6 @@
 // Squared distance from a 2D point to a 2D segment, through the 3D version (z = 0); optionally
 // returns the closest point (x and y) and the segment parameter.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU53.h"
 #include "types.h"

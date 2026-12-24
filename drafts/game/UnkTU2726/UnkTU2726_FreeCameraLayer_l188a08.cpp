@@ -1,5 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): keeps the render manager's first layer flag on when the menu shows
-// with the free camera current, or is not showing at all. Names and layouts are placeholders.
+// with the free camera current, or is not showing at all.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkCameraCtrl.h"

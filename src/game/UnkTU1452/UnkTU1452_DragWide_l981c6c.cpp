@@ -1,6 +1,6 @@
 // Unit 1452: while the grapple point is a CCharClassGrapplePointComponent, plays the owner's wide drag action:
 // the one the point names, or the default one as the CCharClassTweakGrappleDragActionTrack changes it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

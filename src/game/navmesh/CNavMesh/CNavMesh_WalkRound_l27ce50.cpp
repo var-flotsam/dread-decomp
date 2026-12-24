@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: the walk round a corner of a cell. From side `side` to the next one; it ends on a
-// side facing `widths`, else goes on through an opening wide enough for `limit`. Names are placeholders.
+// side facing `widths`, else goes on through an opening wide enough for `limit`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "game/UnkNavMeshCell.h"

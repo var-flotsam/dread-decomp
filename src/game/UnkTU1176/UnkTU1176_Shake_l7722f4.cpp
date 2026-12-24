@@ -1,6 +1,6 @@
 // UnkTU1176: eases the central unit's effect strength toward the one fn_71007724c4 asks for and hands it
 // to the render manager's pass parameters, unless the unit's mode or the sub-area manager holds it back.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"

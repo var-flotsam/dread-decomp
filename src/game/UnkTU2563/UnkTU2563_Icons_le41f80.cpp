@@ -1,6 +1,6 @@
 // Unit 2563 (CMinimapData hint): collects the scenario's minimap icons: its doors, spawn groups, usable objects,
 // pickups, launchers, platforms and the ship, each with a position, a box and an icon id, and the labels and
-// connections some of them have. Names and layouts are placeholders.
+// connections some of them have. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

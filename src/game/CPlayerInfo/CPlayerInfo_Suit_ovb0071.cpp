@@ -1,6 +1,6 @@
 // CPlayerInfo unit (tools/tu_map.py unit 2592): fn_7100f0be58 sets (fn_710117662c) or resets
 // (fn_7101178e08) entry 1 on the target at +0x220 of the player (fn_7100defcd4) and of the object at
-// +0x10 of the game manager's +0x29a0 entry. Names and layouts are placeholders.
+// +0x10 of the game manager's +0x29a0 entry. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

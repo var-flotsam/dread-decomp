@@ -1,6 +1,6 @@
 // animtree::CAnimTreeDef's unit (tools/tu_map.py unit 401): moves a pair of string ids in at an index of
-// an array of them (base::global::CRntVector's layout), moving the later pairs up one place. Names and
-// layouts are placeholders.
+// an array of them (base::global::CRntVector's layout), moving the later pairs up one place.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/animtree/CAnimTreeDef.h"
 #include "types.h"

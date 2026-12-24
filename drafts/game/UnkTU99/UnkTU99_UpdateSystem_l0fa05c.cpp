@@ -1,6 +1,6 @@
 // Unit 99 (base::snd::CSoundSystemATK): the sound system's per-frame update. Under the system's mutex it updates
 // the voices, places the listener, moves the integer fades and the channel ramps, and queues the eight channels'
-// volumes when they changed. Names and layouts are placeholders.
+// volumes when they changed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/math/UnkSimd.h"
 #include "base/snd/UnkSoundSystemATK.h"

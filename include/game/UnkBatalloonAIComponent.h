@@ -1,6 +1,7 @@
 #pragma once
 
-// The batalloon AI component, as far as its update functions read it. Names and layouts are placeholders.
+// The batalloon AI component, as far as its update functions read it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAnimationComponent;

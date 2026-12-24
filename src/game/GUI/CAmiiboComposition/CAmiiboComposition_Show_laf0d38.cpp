@@ -1,6 +1,7 @@
 // GUI::CAmiiboComposition's unit (unit 1650): showing the composition. When the options blackboard already
 // has the amiibo first-use flag, it shows the composition's child and plays its "Rotate" animation; the first
-// time, it stores the flag and opens the "#GUI_AMIIBO_FTUE" message instead. Names and layouts are placeholders.
+// time, it stores the flag and opens the "#GUI_AMIIBO_FTUE" message instead.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

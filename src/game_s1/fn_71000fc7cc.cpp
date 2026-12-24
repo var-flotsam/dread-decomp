@@ -1,6 +1,7 @@
 // Copies of fn_71002f2974 (src/game/CPlaythroughDef/fn_71002f2974.cpp; base/UnkNodeOwner.h) for other
 // node types, naming their own vtables: fn_71000fc7cc (nodes linked at 0x148), fn_71000732d4 (nodes
 // linked at 0x30 and destroyed by fn_710007ecd4 alone).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNodeOwner.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "game/UnkTU99.h"

@@ -1,4 +1,5 @@
-// CSamusGunComponent unit (unit 1315 of tools/tu_map.py). Names and layouts are placeholders.
+// CSamusGunComponent unit (unit 1315 of tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // From units 296 and 297 of tools/tu_map.py (0x710020f450-0x710020ffbc): hands every occupied slot
 // of a fixed slot table (pointers from +8, the slot count after them) to a visitor's third virtual.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSlotVisitor {

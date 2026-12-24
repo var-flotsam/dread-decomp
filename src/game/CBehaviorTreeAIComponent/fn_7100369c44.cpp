@@ -3,6 +3,7 @@
 // CCharClassCrazyTrack it runs down a timer (only while a hashed condition holds) and fires
 // fn_71003697f0 when it expires. Otherwise it runs a one-shot virtual the first frame after the
 // flag at +6 was set, then updates an optional helper.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CFrozenComponent.h"

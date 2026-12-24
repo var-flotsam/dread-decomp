@@ -1,6 +1,6 @@
 // Unit 34 of tools/tu_map.py (keyed float curves): samples a Hermite curve of u16 times whose keys
 // are a value and one tangent.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedCurve.h"
 #include "types.h"
 

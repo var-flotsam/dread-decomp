@@ -1,6 +1,6 @@
 // CCharClassShotComponent's unit (tools/tu_map.py unit 1507): finds the first entry of the pointer
 // array at +0x58 (count at +0x60) whose key (+0x10) equals *key and stores it in *out; false when
-// there is none or no out. Names are placeholders.
+// there is none or no out. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShotEntry_b45a2 {

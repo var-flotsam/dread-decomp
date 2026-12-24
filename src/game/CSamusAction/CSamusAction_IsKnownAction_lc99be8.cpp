@@ -1,5 +1,5 @@
 // CSamusAction (unit 2208): whether an action id is one of six fixed names of the game manager's id table.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"

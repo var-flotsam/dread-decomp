@@ -1,6 +1,7 @@
 // CInputComponent's unit (tools/tu_map.py unit 1326): a reflected function's invoker (fn_710087412c) for the input
 // request of src/game/CInputComponent/CInputComponent.cpp (fn_7100872460, inlined): arguments `enable`, `reset`
-// and a pointer, with the object at +8; answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// and a pointer, with the object at +8; answers the empty status {0, 0, 2, 1}.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CInputComponent.h"
 #include "game/UnkInputComponent.h"

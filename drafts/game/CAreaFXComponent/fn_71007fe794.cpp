@@ -1,7 +1,7 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263). fn_71007fe794: captures the owner's state: the
 // playing track's time and action id when its movement is in state 4, else the facing built from the
 // movement's direction, the owner's angles and position, then sets three components' vf_0x98 to zero.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

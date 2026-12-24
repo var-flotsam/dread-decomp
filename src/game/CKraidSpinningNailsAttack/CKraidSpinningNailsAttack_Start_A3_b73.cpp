@@ -3,7 +3,7 @@
 // +0x48), then picks the list index (+0x50: the tunable's value at +0x24 unless it is -1, else a random one
 // below the pattern set's (+0x60) count at +0x120 or, when the owner's AI component, cast to
 // CKraidAIComponent, has +0x1140 clear, at +0xf8) with slot 0 (+0x54), as fn_71005f2cf0
-// (CKraidBouncingCreaturesAttack_Start_b62a4.cpp). Names and layouts are placeholders.
+// (CKraidBouncingCreaturesAttack_Start_b62a4.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

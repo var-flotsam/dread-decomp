@@ -1,5 +1,6 @@
 // Unit 2689: while the input's axis is outside +-0.001, adds the axis, weighted up to fn_7100f0e230 = 0.1 and times dt,
-// to the step's x values at +0x6c and +0x60, clearing what points the other way. Names are placeholders.
+// to the step's x values at +0x6c and +0x60, clearing what points the other way.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

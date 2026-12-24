@@ -1,7 +1,7 @@
 // Unit 252 of tools/tu_map.py (0x71001bdeac-0x71001c071c, no reflected class): loads a material by
 // path from the resource manager g_unk_716e352450 (as src/base/spatial/UnkBillboard.cpp does) into 0xe8
-// and the part's copy at 0x118, releases the one it replaced and returns the new one. Names and
-// layouts are placeholders.
+// and the part's copy at 0x118, releases the one it replaced and returns the new one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU228.h"

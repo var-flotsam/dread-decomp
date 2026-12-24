@@ -1,6 +1,6 @@
 // Unit 665 (CChozoCommanderAIComponent's neighbours): sends a message to every listener (newest first),
 // dropping those that report it handled, then applies the queued removals and additions.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

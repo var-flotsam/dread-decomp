@@ -2,8 +2,9 @@
 
 // CDrop (reflected, 0x4f0 bytes, base CGameObject; tools/tu_map.py unit 1222), as far as the hand-written
 // sources know it: one layout, grown by each source that reads a member it does not have yet. Reflection
-// registers none of its members (tools/gen_fields.py --class CDrop), so the names and the layout are
-// placeholders. The dropped-item manager (unit 2562) keeps its drops in arrays and fills each from a table
+// registers none of its members (tools/gen_fields.py --class CDrop), so
+// inferred names, layouts and comments are unchecked unless marked.
+// The dropped-item manager (unit 2562) keeps its drops in arrays and fills each from a table
 // of entries built on the stack.
 #include "base/UnkStrIdPathPair.h"
 #include "base/color/CColor4F.h"

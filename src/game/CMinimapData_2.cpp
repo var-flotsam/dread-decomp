@@ -1,6 +1,6 @@
 // A destructor in CMinimapData's unit: frees two arrays of words at 0x40 and 0x18, then releases the
-// string id at 0x10 (the shape of fn_710019506c, src/game_s1/fn_710019506c.cpp). Names and the
-// layout are placeholders.
+// string id at 0x10 (the shape of fn_710019506c, src/game_s1/fn_710019506c.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

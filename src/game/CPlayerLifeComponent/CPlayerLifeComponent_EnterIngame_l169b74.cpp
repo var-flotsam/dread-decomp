@@ -1,6 +1,6 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): switches the game to the INGAME gui, hides the
 // menu's hud flag, then reports the scenario as a record list to the report board and bumps a counter.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

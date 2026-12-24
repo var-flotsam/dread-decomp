@@ -1,5 +1,5 @@
 // In the CCharClassRodotukAIComponent unit: the constructor without the post-construction call (as
-// fn_71006707e8, CCharClassRodotukAIComponent.cpp). Names and layouts are placeholders.
+// fn_71006707e8, CCharClassRodotukAIComponent.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassRodotukAIComponent.h"

@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): samples a position at a fixed interval into a bounded history, keeps the
 // mean of the history and its spread (the largest squared distance from the mean), and times how long the
-// spread stays under two thresholds. Names and layouts are placeholders.
+// spread stays under two thresholds. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/math/CVector.h"
 #include "types.h"

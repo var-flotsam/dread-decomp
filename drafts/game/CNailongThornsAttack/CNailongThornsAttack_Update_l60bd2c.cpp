@@ -1,6 +1,7 @@
 // CNailongThornsAttack's unit: the attack's update, by state (+0x50). 1 winds up and passes the progress to the
 // owner's CNailongAIComponent; 2 waits, then picks the next string id or ends; 4 shoots from node to node, round
-// after round, at an interval that shortens with the rounds. Names and layouts are placeholders.
+// after round, at an interval that shortens with the rounds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

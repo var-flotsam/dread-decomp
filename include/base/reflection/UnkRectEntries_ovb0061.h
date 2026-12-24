@@ -2,7 +2,7 @@
 
 // Unit 281 ("base::reflection"): the rectangle entries of the owner src/base/reflection/reflection_rects_ovb0061.cpp
 // constructs (0x28 bytes each, in a growable array at the owner's +8), and the pointer arrays beside them. The
-// arrays have base/global/CRntVector.h's layout. Names and layouts are placeholders.
+// arrays have base/global/CRntVector.h's layout. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

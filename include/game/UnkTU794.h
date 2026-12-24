@@ -2,7 +2,7 @@
 
 // UnkTU794: functions and globals of this translation unit that other files use (tools/tu_map.py unit 794,
 // 0x71005005f8-0x7100501ea4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

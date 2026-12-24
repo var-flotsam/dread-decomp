@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

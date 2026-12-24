@@ -1,5 +1,6 @@
 // behaviortree::CIsInHightPositionCondition's unit (tools/tu_map.py unit 890): the condition's check of the
-// owner's target against the owner's height and facing. Names and layouts are placeholders.
+// owner's target against the owner's height and facing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"

@@ -1,6 +1,6 @@
 // CShockWaveComponent's unit (tools/tu_map.py unit 1505): the component's constructor: its base part
 // (fn_71008c0c74), then its flags, ranges, string ids ("shockwave" among them) and limits.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

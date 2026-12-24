@@ -1,7 +1,7 @@
 // The static initialiser of CNavMeshItemComponent's unit (helpers in game/UnkTUInit.h): the unit header, the
 // "NAVMESH_OCCLUDERS" property, the component's id, its "ColliderOffset" and "InitialStage" properties, the
 // component's class, the enabled occluder colliders map with its iterator value types, then the component's
-// registered id and the "_default" id. Names and layouts are placeholders.
+// registered id and the "_default" id. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../../src/game_5821e4/UnkStaticInit.h"

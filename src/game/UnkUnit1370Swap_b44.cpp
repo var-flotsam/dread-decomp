@@ -1,7 +1,7 @@
 // A swap of a blend's two ends in tools/tu_map.py unit 1370 (no class name known): the words at
 // +0x60 and +0x98, the two refcounted handles at +0x8 and +0x10 (through fn_710031d208 and a
-// counted copy), the vectors at +0x78 and +0x84, and the weight at +0x90 becomes 1 - weight. Names
-// and layout are placeholders.
+// counted copy), the vectors at +0x78 and +0x84, and the weight at +0x90 becomes 1 - weight.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "types.h"
 

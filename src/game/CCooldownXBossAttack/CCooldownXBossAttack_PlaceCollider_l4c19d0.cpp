@@ -1,6 +1,7 @@
 // CCooldownXBossAttack's unit (tools/tu_map.py): places the attack's box collider (created on first use in
 // the owner's collision container) along the node the owner's model aims with, or straight down from above
-// the owner when the model has no such node, and enables it. Names and layouts are placeholders.
+// the owner when the model has no such node, and enables it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

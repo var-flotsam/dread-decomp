@@ -1,7 +1,7 @@
 // CSamusAimAngToFrameAction's unit (tools/tu_map.py unit 2210): reads the float "Angle" (degrees) from the
 // owner's property bag (+0x220, the bag at +0x80), turns it into radians in [0, 2pi), sets the action's time to
 // that share of the length at +0x10 +0x28 (fn_7100c967c8) and refreshes the owner's +0x228 when there is one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

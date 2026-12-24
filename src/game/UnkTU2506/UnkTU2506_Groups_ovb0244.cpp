@@ -3,8 +3,8 @@
 // array of handles; the array header (groups, handles, count, capacity, step, flags, allocator) is shared by
 // the functions below: the group clear (fn_7100d48e50), the pop that default-constructs on an empty array
 // (fn_7100d4b4b0), the reserve (fn_7100d4b0f4), the pair appender of 8-byte values (fn_7100d47d1c), the
-// named-object creator (fn_7100d475ec) and a record initialiser (fn_7100d4a740). Names and layouts are
-// placeholders.
+// named-object creator (fn_7100d475ec) and a record initialiser (fn_7100d4a740).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

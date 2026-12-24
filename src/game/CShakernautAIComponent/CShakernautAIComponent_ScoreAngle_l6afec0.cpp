@@ -1,5 +1,5 @@
 // CShakernautAIComponent unit: scores a candidate aiming angle by how well the transform it gives
-// faces the owner's position, keeping the best one. Names and layouts are placeholders.
+// faces the owner's position, keeping the best one. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 #include "base/math/CVector.h"

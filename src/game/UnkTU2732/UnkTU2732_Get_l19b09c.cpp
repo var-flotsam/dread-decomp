@@ -1,5 +1,5 @@
 // UnkTU2732: creates the item list singleton on first use, then hands it to fn_710119b2fc.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"
 #include "game/UnkTU2732.h"

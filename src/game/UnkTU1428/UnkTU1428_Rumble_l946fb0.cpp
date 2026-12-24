@@ -1,7 +1,7 @@
 // Unit 1428 (CMorphBallMovement's neighbours): picks a kind (1 to 3) from the angle of the ball's
 // velocity when none is pending, then, unless a timer runs or the character class ignores it, passes
 // that kind to the game manager's fn_7100df31b8; always clears the pending kind and two flags.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

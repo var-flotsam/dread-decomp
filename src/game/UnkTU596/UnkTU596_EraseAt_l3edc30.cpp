@@ -1,5 +1,5 @@
 // Unit 596: erases the 12-byte entry an index iterator names, later entries moved down one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEntry108.h"
 #include "types.h"
 

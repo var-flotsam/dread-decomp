@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The 3D vector operations of base/math/CVectorOps.h for base::math::Vector3 (game/UnkXformNode.h), in the

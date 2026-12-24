@@ -1,6 +1,6 @@
 // Unit 282 (tools/tu_map.py): sets the translation of a transform node when it differs from the current one by more
 // than 0.001 on any axis: stores it, marks the node dirty and hands its position (the node's vf_0x98) to the sphere at
-// +0x80. Names and layouts are placeholders.
+// +0x80. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

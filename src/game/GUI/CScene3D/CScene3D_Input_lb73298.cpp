@@ -1,6 +1,6 @@
 // GUI::CScene3D's unit (tools/tu_map.py): applies the queued input events of a frame (scrubbing the camera
 // track or the model's value forward and back, and turning), then empties the queue.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CModel3D.h"
 #include "types.h"
 

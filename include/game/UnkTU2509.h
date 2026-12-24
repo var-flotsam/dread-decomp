@@ -2,7 +2,7 @@
 
 // UnkTU2509: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2509,
 // 0x7100d5134c-0x7100d5761c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

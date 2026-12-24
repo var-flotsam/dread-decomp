@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CBigkranXSpitAttack (reflection: size 0x128, a CAttack subclass): its default constructor,

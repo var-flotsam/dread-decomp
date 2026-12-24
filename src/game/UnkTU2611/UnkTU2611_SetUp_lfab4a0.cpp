@@ -1,5 +1,6 @@
 // UnkTU2611: takes a name and a list of sub-area entries, keeps the entry of the current sub-area, and gives each of
-// its empty ids that has a default the default text followed by the name. Names and layouts are placeholders.
+// its empty ids that has a default the default text followed by the name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

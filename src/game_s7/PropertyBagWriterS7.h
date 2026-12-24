@@ -2,7 +2,8 @@
 
 // Writing a value into a property bag (game/PropertyBag.h): the value goes to its id's recorded position in
 // the stream, or to a new one with a new record, and the id is remembered. Each value type's writer
-// (fn_710033187c for floats and its copies) is compiled into the unit that uses it. Names are placeholders.
+// (fn_710033187c for floats and its copies) is compiled into the unit that uses it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"

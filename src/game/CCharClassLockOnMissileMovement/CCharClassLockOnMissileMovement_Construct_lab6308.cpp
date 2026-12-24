@@ -1,5 +1,5 @@
 // CCharClassLockOnMissileMovement's unit: the lock-on missile movement's constructor (two states, their
-// machine, a list of 20 positions and the path). Names and layouts are placeholders.
+// machine, a list of 20 positions and the path). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

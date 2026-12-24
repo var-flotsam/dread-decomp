@@ -1,5 +1,6 @@
 // Unit 98: starts the controller's sound on its current player with a fade-in of `time` seconds and
-// sets the sound's volume and send; whether the start succeeded. Names and layouts are placeholders.
+// sets the sound's volume and send; whether the start succeeded.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

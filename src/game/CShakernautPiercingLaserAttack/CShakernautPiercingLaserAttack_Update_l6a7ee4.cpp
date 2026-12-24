@@ -1,7 +1,7 @@
 // CShakernautPiercingLaserAttack's unit: the attack's update. After the base update it reads the laser's origin;
 // state 3 aims the laser until its time is over (then state 4), state 5 sweeps the laser until its time is over (then
 // state 6) or it reaches the target, and state 6 fades the turn angle out (then state 7).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

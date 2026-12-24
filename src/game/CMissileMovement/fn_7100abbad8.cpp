@@ -1,6 +1,6 @@
 // CMissileMovement unit (tools/tu_map.py unit 1618): adds a hit record to the 32-record list, then sorts
 // the list nearest first with the list's comparator (std::sort, fn_7100abbd40).
-// Results: 1 added, 2 full, 3 added and now full. Names and layouts are placeholders.
+// Results: 1 added, 2 full, 3 added and now full. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityShinespark.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "types.h"

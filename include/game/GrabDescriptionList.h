@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The list of grabs CCharClassGrabComponent reads from its file (the name is inferred: no RTTI, reflected type or

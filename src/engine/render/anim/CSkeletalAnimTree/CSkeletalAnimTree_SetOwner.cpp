@@ -1,6 +1,6 @@
 // In the engine::render::anim::CSkeletalAnimTree unit: stores a pointer at +0x70 and passes it on to
 // every child (an array of pointers at +0x80, count at +0x88) through the child's slot 0x50.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSkeletalAnimTreeChild {

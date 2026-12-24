@@ -1,5 +1,5 @@
 // Unit 2730: the time step that keeps a cutscene with its sound: advances the frame timer and works out the
-// step from how far the sound has played. Names and layouts are placeholders.
+// step from how far the sound has played. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"

@@ -1,7 +1,7 @@
 // Unit 818: draws an enemy's vision cone. When its owner can act and the cone is shown, casts 41 rays
 // across the cone's arc against the collision tree (unless the owner's view ignores walls), builds a fan
 // of triangles from where they stop and loads it into the two cone models; otherwise hides them. Then
-// reports a change of the first model's visibility. Names and layouts are placeholders.
+// reports a change of the first model's visibility. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"

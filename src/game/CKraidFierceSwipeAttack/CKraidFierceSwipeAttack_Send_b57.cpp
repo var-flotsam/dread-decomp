@@ -4,7 +4,7 @@
 // fn_7100c39158, the sub-object is sent 0xcb39371b86897f5c under the usual track kind with mode 2, its
 // first descriptor a local record (-1, then the float 0.3 and its kind 1) in place of the global one
 // (as src/game/CScorpiusAIComponent/CScorpiusAIComponent_Send_b56.cpp; otherwise UnkSpitSend,
-// src/game_s2/UnkSpitSend.h). Names are placeholders.
+// src/game_s2/UnkSpitSend.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CKraidAttack.h"

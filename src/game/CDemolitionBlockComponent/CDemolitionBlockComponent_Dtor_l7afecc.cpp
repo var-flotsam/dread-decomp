@@ -1,7 +1,7 @@
 // A component of the CDemolitionBlockComponent unit (the one UnkDemolitionBlockCtor.cpp constructs):
 // its destructor. The two arrays at +0x108 and +0xe0, the listener at +0xc0, the string-id table at
-// +0x90 and the name at +0x88, then the activatable component's destructor (fn_71007b00cc). Names
-// and layouts are placeholders.
+// +0x90 and the name at +0x88, then the activatable component's destructor (fn_71007b00cc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"

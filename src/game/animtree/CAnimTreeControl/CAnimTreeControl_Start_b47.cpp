@@ -1,6 +1,7 @@
 // animtree::CAnimTreeControl unit (tools/tu_map.py unit 400): with a positive time at +0x34, starts once
 // (flag +0x4c): count 1 at +0x38, the time kept at +0x40, and the flag at +0x44 set unless the time is within
-// 0.001 of zero; otherwise clears the target's +0x8 and that flag. Names are placeholders.
+// 0.001 of zero; otherwise clears the target's +0x8 and that flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAnimTreeTarget_b47 {

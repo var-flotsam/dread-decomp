@@ -3,7 +3,7 @@
 // reads from the second id's name, sets the vtable, formats "<first>:/<second>" and passes it to
 // vtable slot 0x10. Each id read takes a reference that this function doesn't release.
 // fn_7100223318, from a source object: vtable slots 0x28 and 0x30 of the source give the two
-// values passed to slot 0x18.
+// values passed to slot 0x18. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdio>
 
 #include "game/UnkTU325.h"

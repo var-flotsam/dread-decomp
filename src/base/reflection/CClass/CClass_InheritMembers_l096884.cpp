@@ -1,6 +1,6 @@
 // base::reflection::CClass's unit (unit 72): a class takes its parent's part: the type attributes, then
 // each member field and function, merged into its own of the same name or copied and marked inherited.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAliasWord_71000dc190.h"
 #include "base/UnkValue_71000dc190.h"
 #include "base/global/CRntSmallDictionary.h"

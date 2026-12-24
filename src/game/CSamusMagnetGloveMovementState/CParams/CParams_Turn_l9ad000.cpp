@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState (unit 1466): what happens when she moves on along a segment of a magnet surface.
 // Facing the wrong way she falls off it; pushed back against her way she turns onto it, or runs off its end when
-// nothing is there; otherwise the request gets the action for the slope. Names and layouts are placeholders.
+// nothing is there; otherwise the request gets the action for the slope.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

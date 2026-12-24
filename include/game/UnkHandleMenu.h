@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A menu that keeps the handle of a composition it looked up through the GUI registry at

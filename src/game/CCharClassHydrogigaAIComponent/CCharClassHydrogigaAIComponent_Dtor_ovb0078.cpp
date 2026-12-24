@@ -1,7 +1,7 @@
 // CCharClassHydrogigaAIComponent's unit (tools/tu_map.py unit 880): the destructor (fn_71005b98f0; the
 // members of fn_71005b981c in reverse, the owned objects at +0x528, then the base destructor) and a hit
 // classifier (fn_71005b9a00: 3 when the collision container's id for the hit object is "polyp", else 7).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassBossAIComponent.h"

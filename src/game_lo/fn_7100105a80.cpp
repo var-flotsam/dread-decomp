@@ -1,5 +1,6 @@
 // Releases the pending callback object, then applies a queued request: either cancels a running
 // countdown, or stores a new value (clamped to 10) / starts a fresh one through the helper.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSound.h"
 #include "types.h"
 

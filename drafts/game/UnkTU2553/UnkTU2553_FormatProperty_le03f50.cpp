@@ -1,5 +1,5 @@
 // CGameManager's unit (tools/tu_map.py unit 2553): writes the value a property bag holds under a key into a
-// string, as text, whatever the value's type. Names and layouts are placeholders.
+// string, as text, whatever the value's type. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cstdio>
 

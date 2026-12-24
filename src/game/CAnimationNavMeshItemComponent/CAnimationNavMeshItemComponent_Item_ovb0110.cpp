@@ -1,6 +1,7 @@
 // CAnimationNavMeshItemComponent's unit (tools/tu_map.py unit 1473): the id of the animation the item
 // plays, and the navigation-mesh item's destructor (its layout as
-// src/game/CNavMeshItemComponent/CNavMeshItemComponent_Containers_ovb0100.cpp constructs it). Names and layouts are placeholders.
+// src/game/CNavMeshItemComponent/CNavMeshItemComponent_Containers_ovb0100.cpp constructs it).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -118,8 +119,8 @@ void fn_71009b8014(UnkNavMeshItemDtor_ov110* self) {
 
 // CAnimationNavMeshItemComponent's unit (tools/tu_map.py unit 1473): the update. After the base step, while
 // the owner's animation component plays the item's animation (fn_71009b7c9c), refreshes the navigation-mesh
-// item (fn_71009bffdc) whenever the animation's state flips, keeping that state at +0x1c8. Names and
-// layouts are placeholders.
+// item (fn_71009bffdc) whenever the animation's state flips, keeping that state at +0x1c8.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkAnimationNavMeshOwner_l9b7ba8 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220

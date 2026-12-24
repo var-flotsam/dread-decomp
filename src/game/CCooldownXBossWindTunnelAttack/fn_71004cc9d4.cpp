@@ -1,4 +1,4 @@
-// Copy constructor of a layered class.
+// Copy constructor of a layered class. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"

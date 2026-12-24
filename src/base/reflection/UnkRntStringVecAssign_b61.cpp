@@ -1,7 +1,7 @@
 // Copy of fn_71000e21e4 (src/base/reflection/UnkRntStringVecAssign_b59.cpp): the copy assignment of a
 // second reflected array of 0x30-byte strings (fn_71000e24b0, passed to the conversion set up in
 // fn_71000e2800), copy and swap through that array's out-of-line copy constructor fn_71000e25b8.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <utility>
 
 #include "base/global/CRntVector.h"

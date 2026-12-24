@@ -1,6 +1,7 @@
 // CEnemyMovement's unit: starts the owner's turn. While the owner already turns, the main track's action is
 // sent again with "_reverse" appended, for what is left of it; otherwise the AI turns, or the turn action
-// (of the tweak track, or of the AI's turn settings) is sent. Names and layouts are placeholders.
+// (of the tweak track, or of the AI's turn settings) is sent.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // An array of 12-byte elements (moved with a memcpy of the whole element) and the Insert that

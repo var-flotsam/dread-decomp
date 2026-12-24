@@ -1,5 +1,6 @@
 // CMapAcquisitionComponent's static initialiser: the unit header, the component's id, a plain and
 // an extended bool property, and the class's registration.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/CMapAcquisitionComponent.h"

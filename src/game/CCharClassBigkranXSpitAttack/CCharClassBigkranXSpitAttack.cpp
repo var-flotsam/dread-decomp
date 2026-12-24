@@ -1,6 +1,7 @@
 // In the CCharClassBigkranXSpitAttack unit: a constructor (vtable 0x7101a312d0) over the attack base
 // constructor fn_71003641fc: five floats at +0xec set to -1, an empty array at +0x148 (step 10,
 // flags 0xf, the default allocator) and an empty string id at +0x170. Layout placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

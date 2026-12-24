@@ -1,6 +1,6 @@
 // Unit 367 (data/tu_map.csv, no reliable name; game/UnkNavMeshCell.h): a navmesh cell's bounding box over its
-// vertices, empty (maximum and minimum floats) for a cell without vertices or mesh. Names and layouts are
-// placeholders.
+// vertices, empty (maximum and minimum floats) for a cell without vertices or mesh.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/navmesh/CNavMesh.h"

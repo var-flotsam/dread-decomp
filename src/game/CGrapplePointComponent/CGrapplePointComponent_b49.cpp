@@ -1,7 +1,7 @@
 // CGrapplePointComponent unit (tools/tu_map.py): fn_7100822888 restores the point from the given
 // blackboard's section of the current scenario: the flag (g_unk_71727235d0) goes to vtable slot 0x168
 // and the "Position" (a base::math::CVector3D) to slot 0x170, each only when it was read (keys looked up
-// as in CGrapplePointComponent_b48.cpp). Names and layouts are placeholders.
+// as in CGrapplePointComponent_b48.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CBlackboard.h"

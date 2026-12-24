@@ -1,5 +1,5 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): the destructor of an array of seven string ids, which releases them
-// last to first. Names and layouts are placeholders.
+// last to first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

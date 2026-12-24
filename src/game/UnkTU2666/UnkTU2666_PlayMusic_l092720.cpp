@@ -1,7 +1,7 @@
 // Unit 2666 Lua binding: plays a music stream by path ("s"). The sound system's group 1 fades over
 // 0.2 s (fn_7100108b0c), then a sound description (group 1) takes the path, the music manager's
 // volume for it (fn_7100fdc468) and its two words (fn_7100fdc3c4), and goes to the sound system
-// (fn_7100108620). Names and layouts are placeholders.
+// (fn_7100108620). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

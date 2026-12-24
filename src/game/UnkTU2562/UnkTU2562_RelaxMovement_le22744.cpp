@@ -1,6 +1,7 @@
 // Dropped-item manager (unit 2562, hint CLogicDroppedItemManager::CTunableDroppableBillboard): registers the
 // drops' relax movement with the billboard manager (fn_7100e1cfec): one upward offset per animation frame,
-// following a full sine wave scaled by the tunable's size. Names and layouts are placeholders.
+// following a full sine wave scaled by the tunable's size.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

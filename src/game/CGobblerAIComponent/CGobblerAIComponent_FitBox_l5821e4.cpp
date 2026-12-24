@@ -1,6 +1,6 @@
 // CGobblerAIComponent's unit: fits a collider's box between two model nodes (their x span, from 100
 // below the first to 100 above the second) and enables the collider when both nodes are found.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

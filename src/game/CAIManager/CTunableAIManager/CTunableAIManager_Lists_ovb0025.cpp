@@ -3,7 +3,8 @@
 // of registered items at +0x18 that its members at +0x80, +0x368, +0x3f0, +0x470 and +0x5e0 also hear
 // about, a keyed table of named points at +0xbc8, six slot arrays from +0xbf8 (three kinds, two sides)
 // and a timed weak reference at +0x2410. The pool lists of render items (0x18- and 0x20-byte nodes)
-// drop each node's item from the render manager before freeing it. Names and layouts are placeholders.
+// drop each node's item from the render manager before freeing it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkTU1501.h"

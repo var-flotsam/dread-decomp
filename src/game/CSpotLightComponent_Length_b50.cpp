@@ -1,6 +1,6 @@
 // CSpotLightComponent unit (tools/tu_map.py, the name from reflection): a reflected getter returning the
 // length of the vector at +0x30 of the light reached through the owner's +0x58 object (+0x138, +0x78)
-// as a float value. Names are placeholders.
+// as a float value. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/ReflectedAttributes.h"

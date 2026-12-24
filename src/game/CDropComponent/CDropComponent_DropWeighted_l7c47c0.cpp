@@ -1,5 +1,6 @@
 // CDropComponent (unit 1223): makes the component's tries at dropping something at a place. Each try that comes off
-// picks one of two kinds of drop by their weights and throws it. Names and layouts are placeholders.
+// picks one of two kinds of drop by their weights and throws it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CRntVector.h"

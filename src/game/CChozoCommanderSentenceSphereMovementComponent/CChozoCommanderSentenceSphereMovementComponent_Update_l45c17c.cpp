@@ -1,7 +1,7 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit: a per-frame update (fn_710045c17c). While held
 // (state 0) the owner sits on the holder's point plus an offset; once the owner's parts are ready it sends its
-// timeline an id and spawns its effect, once; and its height is eased back to zero. Names and layouts are
-// placeholders.
+// timeline an id and spawns its effect, once; and its height is eased back to zero.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"

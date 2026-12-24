@@ -1,7 +1,7 @@
 #pragma once
 
 // The reflected collection being read, as each unit's own copy of the collection reader takes it
-// (UnkReadCollection.h). Names and layouts are placeholders.
+// (UnkReadCollection.h). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/reflection.h"
 #include "types.h"

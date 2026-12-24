@@ -1,7 +1,7 @@
 // CWeightActivablePropComponent's unit (tools/tu_map.py): the same code as fn_71008e21fc
 // (src/game/CItemLifeComponent/CItemLifeComponent_b43.cpp): makes sure the owner's transform has its
 // angles cached, then fires the "destroyFX" effect in the owner's FX world and releases its part.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkXformNode.h"

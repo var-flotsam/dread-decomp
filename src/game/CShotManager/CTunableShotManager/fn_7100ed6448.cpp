@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager unit: picks a free shot (else the live one with the largest
-// travelled distance) and sets a value on it, marking it live. Names and layouts are placeholders.
+// travelled distance) and sets a value on it, marking it live.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShot_ed6448 {

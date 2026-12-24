@@ -1,6 +1,6 @@
 // base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66): puts a load request for a path,
 // a flag, a value and two words in the next slot of the pack sets object's request ring.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"

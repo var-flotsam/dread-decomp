@@ -1,6 +1,6 @@
 // A translation unit's static initialiser: the two header string ids every unit copies
 // ("binaries", "sources", after a u32 6), the end-screen statistic ids and the "EndScreen"
-// string, each registered for destruction.
+// string, each registered for destruction. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

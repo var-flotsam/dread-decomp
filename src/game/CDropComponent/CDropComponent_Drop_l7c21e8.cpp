@@ -1,5 +1,5 @@
 // CDropComponent (unit 1223): rolls the drop counts, then drops the items one try each, named from the
-// optional list in turn until the list is used up. Names and layouts are placeholders.
+// optional list in turn until the list is used up. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

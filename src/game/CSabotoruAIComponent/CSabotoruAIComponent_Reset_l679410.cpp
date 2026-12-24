@@ -1,6 +1,6 @@
 // CSabotoruAIComponent's unit (1001): fn_7100679410 returns the component to idle, unless the current sub-area
-// holds it: unlocks the spawn point's door, stops the movement and restarts the animation. Names and layouts
-// are placeholders.
+// holds it: unlocks the spawn point's door, stops the movement and restarts the animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

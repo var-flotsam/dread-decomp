@@ -1,6 +1,6 @@
 // The language singleton's unit (tools/tu_map.py, unit 2733): the game's language index for the
 // system's desired language code, or 0x7fffffff for a code it does not know (fn_710119c41c).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/oe.h>
 #include <nn/settings.h>
 

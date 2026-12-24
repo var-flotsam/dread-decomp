@@ -1,5 +1,6 @@
 // Multiplies the scale of a transform node (include/game/UnkXformNode.h) by `factor`, unless the
 // factor is 1 within fn_7100217f60's tolerance, and marks the node dirty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 
 bool fn_7100217f60(f32 a, f32 b);  // whether a and b differ

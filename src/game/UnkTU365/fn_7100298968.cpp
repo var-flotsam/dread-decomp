@@ -1,7 +1,7 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): links the shared edges of a list of polygons:
 // clears every polygon's edge links, then for each pair whose bounds (grown by 50) overlap, joins each edge
 // with the first edge of the other running the opposite way within a unit. Neither its first argument, which the
-// caller leaves unloaded, nor its last is read. Names and layouts are placeholders.
+// caller leaves unloaded, nor its last is read. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,7 +1,7 @@
 // CSpawnGroupComponent and lua_lib units: the object a handle refers to (its holder's +0x10), with
 // its dynamic type descriptor refined from the class getter as refl_PointeeTyped does
 // (include/base/reflection/UnkReflTypedPtr.h), or the class getter's descriptor and null when the
-// handle is empty. Names and layouts are placeholders.
+// handle is empty. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkHandleHolder.h"

@@ -1,5 +1,5 @@
 // CMovementComponent (unit 2688): the point the component would stand on below `pos`, probed at most
-// `depth` down, lifted by the shape's height. Names and layouts are placeholders.
+// `depth` down, lifted by the shape's height. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"

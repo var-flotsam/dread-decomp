@@ -1,8 +1,8 @@
 // CCameraFX_Shake's constructor (shaped as fn_7100823fe4,
 // src/game/CCharClassHangableGrappleSurfaceComponent/CCharClassHangableGrappleSurfaceComponent.cpp):
 // the base constructor fn_71010f0e04, the class vtable, four cleared words, an
-// empty string id, a cleared word and flag, then the object's own vf_0x18. Names and layouts are
-// placeholders.
+// empty string id, a cleared word and flag, then the object's own vf_0x18.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

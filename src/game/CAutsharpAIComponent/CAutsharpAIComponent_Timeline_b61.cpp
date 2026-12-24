@@ -1,6 +1,6 @@
 // CAutsharpAIComponent's unit (tools/tu_map.py): two switches on the owner's (+0x30) timeline (+0x2e8). Turning on
 // sets the first id to the all-flags mask; turning off removes it and sets the second id instead.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

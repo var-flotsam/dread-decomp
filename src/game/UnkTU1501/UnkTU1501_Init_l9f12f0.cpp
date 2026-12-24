@@ -1,7 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit, tools/tu_map.py unit 1501): the unit's static initialiser: its
 // string ids, the run sound preset's id and path, the CTunableSamusMovement and CSamusMovement
-// registrations, the tunable and the CSamusMovement::EUpdateCollisionsPhaseOrder enum. Names and
-// layouts are placeholders.
+// registrations, the tunable and the CSamusMovement::EUpdateCollisionsPhaseOrder enum.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_5821e4/UnkStaticInit.h"

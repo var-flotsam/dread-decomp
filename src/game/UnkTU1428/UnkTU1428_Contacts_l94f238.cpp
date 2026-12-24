@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: what the ball does with the contacts of a step. Hands them to the base and to
 // the owner's abilities, keeps the last contact when the step has none, and lands the ball on the contact, on
 // the surface it just jumped from or on the ground it finds by probing; without a contact it probes for the
-// ground and leaves the ground when there is none. Names and layouts are placeholders.
+// ground and leaves the ground when there is none. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CCharacterMovement.h"

@@ -1,5 +1,6 @@
 // CSluggerAIComponent unit: one-time setup of the acid ball attack (sends the attack at its notification's
-// time, samples the aim bones and initialises the four acid ball animations). Names and layouts are placeholders.
+// time, samples the aim bones and initialises the four acid ball animations).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkIter.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

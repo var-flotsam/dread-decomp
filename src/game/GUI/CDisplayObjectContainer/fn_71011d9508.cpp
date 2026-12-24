@@ -1,4 +1,5 @@
 // Finds a display object by a dotted path: splits the path on '.' and walks child containers by name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

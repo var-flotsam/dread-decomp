@@ -1,6 +1,6 @@
 // CInfesterBallAIComponent's unit (tools/tu_map.py, unit 898): starting to roll along the path (fn_71005cffd0)
 // or towards a point (fn_71005d1cf4), and whether the point ahead of the ball lies in the central unit's shape
-// (fn_71005d09a8). Names and layouts are placeholders.
+// (fn_71005d09a8). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

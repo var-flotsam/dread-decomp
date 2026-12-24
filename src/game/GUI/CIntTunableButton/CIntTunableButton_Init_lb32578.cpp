@@ -1,7 +1,7 @@
 // GUI::CIntTunableButton's setup (after its base step fn_71011bfd28): creates the "TunableLabel" label
 // as GUI::CDebugTunableButton's does, keeps it at +0x2a8 and shows the value (+0x2b0) in it: the
 // option's text from the list at +0x2b8 when there is one, the number otherwise; then tells the script
-// named at +0x2e0, if any, the value. Names and layouts are placeholders.
+// named at +0x2e0, if any, the value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

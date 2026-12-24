@@ -1,7 +1,8 @@
 // CQuetzoaXAIComponent's unit (tools/tu_map.py unit 962): the component's destructor (vtable 0x7101a58f80):
 // the linked listener at +0x14c08 (vtable 0x7101a22d48), a callback list (base::UnkCallbackListShort) at
 // +0x14b88, the member at +0x14b28 (vtable 0x7101a58d90: its own linked listener at +0x40, then
-// fn_71003606c0), then CQuetzoaAIComponent's destructor fn_7100649ca8. Names are placeholders.
+// fn_71003606c0), then CQuetzoaAIComponent's destructor fn_7100649ca8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CAbilityGhostAura.h"

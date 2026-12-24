@@ -1,7 +1,7 @@
 // Unit 182 of tools/tu_map.py: the colour setter of a per-group graphics slot (the setters of
 // src/engine/UnkGfxSlotSetters_b52.cpp): a packed RGBA colour at +0x34, unpacked into four floats
-// (0-1, red from the top byte) at +0x54 when it changes. The third argument is the group. Names are
-// placeholders.
+// (0-1, red from the top byte) at +0x54 when it changes. The third argument is the group.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "types.h"
 

@@ -2,7 +2,7 @@
 // is in state 2; when the environment manager is not yet set up for it, the music manager is asked whether the
 // new sub-area's music is playing (and its layers are switched off when not); the player's component is
 // disabled and its targeting reset, the follow actor is taken, and the screen fade starts at once or the next
-// step is taken. Names and layouts are placeholders.
+// step is taken. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,5 @@
 // Unit 2732 (tools/tu_map.py): takes an object out of the item list singleton, if it is listed, and
-// then runs the string base's teardown on it. Names and layouts are placeholders.
+// then runs the string base's teardown on it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"

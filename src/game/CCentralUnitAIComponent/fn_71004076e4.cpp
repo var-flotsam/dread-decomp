@@ -4,6 +4,7 @@
 //
 // The fields are addressed by offset: the original's stores are scheduled by the constant pool of
 // the whole function, which struct member stores don't reproduce.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"

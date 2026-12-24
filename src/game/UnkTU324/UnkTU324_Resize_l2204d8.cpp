@@ -1,6 +1,7 @@
 // Unit 324 of tools/tu_map.py: resizing an in-place array of 0xa0-byte records (a count, then the
 // records' storage at +4): new records are value-built (three limits, the shared empty file path, a
-// string with 0x20 bytes of storage), dropped ones destroyed. Names and layouts are placeholders.
+// string with 0x20 bytes of storage), dropped ones destroyed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

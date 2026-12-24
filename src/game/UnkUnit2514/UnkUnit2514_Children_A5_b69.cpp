@@ -1,6 +1,6 @@
 // Unit 2514 (no reflection hint): an owner with an inline list of child objects at +0xa8 (a u32
 // count followed directly by the pointers, so they sit at +0xac) and the calls it forwards to each
-// child. Names and layouts are placeholders.
+// child. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit2514Child_A5_b69 {

@@ -2,7 +2,8 @@
 // surface for a grapple message. When the actor's movement (+0x208) is in the state fn_71009e6434 tests, the
 // actor must be at least 200 units from the message's point; otherwise the movement's state of the kind
 // fn_71009a60fc names must accept the point (the one fn_7100825258 works out when the message comes from the
-// definition's grapple point) with a fresh request (fn_71009a64cc). Names and layouts are placeholders.
+// definition's grapple point) with a fresh request (fn_71009a64cc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // The first entry the component's action sets (+0x48, count at +0x50) hold under a key and each
 // id of the component's list at +0x4d0 in turn (fn_71002a6bdc of the entry's word), then under the
 // key and the id -1; null when none does. CAnimationComponent's unit; the action set's lookup is
-// src/game/CActionSet.cpp's. Names and layouts are placeholders.
+// src/game/CActionSet.cpp's. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CActionSet.h"
 #include "game/UnkTU365.h"
 #include "types.h"

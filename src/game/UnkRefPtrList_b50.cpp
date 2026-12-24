@@ -1,6 +1,7 @@
 // A list of reference-counted pointers at +0x14740 of an owner (tools/tu_map.py unit 1102, no
 // class name). fn_71006eb700 appends one: grow by the step, reserve (fn_71006ebe54), clear the new
-// slot, then assign it (take a reference, drop the old one). Names and layouts are placeholders.
+// slot, then assign it (take a reference, drop the old one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1102.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // The base::animation::CSkeletalAnimation unit: makes a playback of an animation resource, taken from the
-// unit's block pool and given back by its owner's deleter. Names and layouts are placeholders.
+// unit's block pool and given back by its owner's deleter.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 // This unit calls its own copy of libc++'s std::__throw_bad_function_call, at 0x7100014160, so it is

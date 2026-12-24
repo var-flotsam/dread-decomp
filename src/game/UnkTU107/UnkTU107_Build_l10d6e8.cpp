@@ -1,6 +1,6 @@
 // Unit 107 (the kd-tree builder's boxes): builds the box tree over a list of items, one box per item made
 // with its index, the tree's array first cleared and reserved for twice as many nodes as items.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkBoxVector_b0236.h"
 #include "game/UnkTU107.h"

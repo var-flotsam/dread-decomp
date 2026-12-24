@@ -1,7 +1,7 @@
 // CFreeCameraCtrl unit: the per-frame step of the free camera. It takes the speeds from the held
 // buttons, builds the right and up axes from the viewing direction, moves the camera along them,
 // turns the direction from the right stick (or the sound group's look input), clamps the height
-// around the player and stores the distance factor. Names and layouts are placeholders.
+// around the player and stores the distance factor. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,7 +1,7 @@
 // CEnemyMovement's unit (tools/tu_map.py): two directions, the 2D one and the 3D one, from the
 // object at +0x8e8 (fn_710096ee98, fn_71009704c8) while the owner's flag (+0x1c18, its +0x1b1) is
 // clear and the state at +0x848 is 1; straight up otherwise. Both are returned in memory (their copy
-// is written out). Names and layouts are placeholders.
+// is written out). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1442.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/UnkXformNode.h"

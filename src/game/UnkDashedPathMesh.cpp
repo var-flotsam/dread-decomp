@@ -2,7 +2,7 @@
 // dashed line along a path (the minimap's marker paths, src/game/CMinimapData.cpp, draw with it).
 // Each dash is a quad across the path's direction, or with `flags` bit 0 an arrow (a quad and a
 // tip), its vertices at the given depth; the mesh keeps the path's bounds grown by half the width.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100ebda30 and fn_7100ebc7f0 (a segment as a quad).
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

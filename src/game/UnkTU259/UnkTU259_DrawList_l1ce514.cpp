@@ -1,5 +1,6 @@
 // Unit 259 (graphics): walks the masked draw-list entries, binding each entry's command once (item,
-// program uniforms, matrix state) and drawing it with its own matrix. Names and layouts are placeholders.
+// program uniforms, matrix state) and drawing it with its own matrix.
+// Inferred names, layouts and comments are unchecked unless marked.
 // The parameter is this file's view of the graphics system (include/game/UnkTU259.h declares it so): a
 // cast inside from another view stops CodeGenPrepare sharing one base register for the 0x317a978 block.
 #include "base/math/CVector4D.h"

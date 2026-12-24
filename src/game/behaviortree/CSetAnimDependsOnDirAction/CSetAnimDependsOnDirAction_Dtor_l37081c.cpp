@@ -1,6 +1,6 @@
 // behaviortree::CSetAnimDependsOnDirAction unit: the node's destructor. Frees its string with
 // inline storage, releases its eight string ids, then runs the tree node base's destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/behaviortree/CBaseAction.h"

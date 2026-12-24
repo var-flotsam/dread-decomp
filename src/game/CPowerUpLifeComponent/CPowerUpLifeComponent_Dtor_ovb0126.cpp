@@ -2,7 +2,7 @@
 // handle at +0x3c8 refers to gets its slot-0xe0 call; then the members are destroyed: the string ids at
 // +0x3d8 and +0x3d0, the handle at +0x3c8, the callback list at +0x388 (its own vtable, its counted owner
 // at +0x3c0, the base vtable and the array of type-erased callables), and finally the life component's
-// destructor (fn_71008e05e8). Names and layouts are placeholders.
+// destructor (fn_71008e05e8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

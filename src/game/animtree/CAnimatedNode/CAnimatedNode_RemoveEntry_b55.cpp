@@ -1,6 +1,6 @@
 // The counterpart of fn_71002d2740: removes the entry whose value is the global source's +0x30
 // from the parallel arrays at +0xf0 of the object at +0x18 (the last entry is moved into its
-// slot). Names are placeholders.
+// slot). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPairArrays.h"
 #include "game/UnkPairData.h"
 #include "game/UnkPairOwner.h"

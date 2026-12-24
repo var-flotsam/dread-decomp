@@ -1,6 +1,6 @@
 // CItemLifeComponent's unit (tools/tu_map.py): the life component's constructor (fn_71008e04e8) and its
-// update (fn_71008e1174), which steps a colour towards its goal and hands it to a target object. Names
-// and layouts are placeholders.
+// update (fn_71008e1174), which steps a colour towards its goal and hands it to a target object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

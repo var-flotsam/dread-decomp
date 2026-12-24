@@ -1,7 +1,8 @@
 // Unit 2618: the reflected member calls made from Lua. fn_7100fbe580 reads the Lua arguments from `first` on as
 // reflected values, one for each type in the list, through the unit's argument reader; it stops at the first
 // missing argument. fn_7100fbe7b0 calls the member function `name` of a typed value with them (or with the
-// arguments handed over packed) and pushes the result. Names and layouts are placeholders.
+// arguments handed over packed) and pushes the result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../../lib/lua/lua.h"

@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): looks up the owner's damage-shapes track
 // and, for the first of its shape objects that touches the target's body, sends the target a damage request
-// named by the track. Names and layouts are placeholders.
+// named by the track. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // Destructor of a component: sets its vtable, destroys a member at +0x2a710 (fn_71004f11f8), frees two
 // arrays (+0x2a718, +0x2a710) through the allocator at +0x2a730, releases the string id at +0x2a708 and
 // finishes with the base destructor (fn_710053f510).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

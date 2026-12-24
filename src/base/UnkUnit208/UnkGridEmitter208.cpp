@@ -1,7 +1,7 @@
 // Unit 208 of tools/tu_map.py (0x710016b51c-0x710016e03c): a particle emitter that places each
 // particle on a cell of a grid picked by a sampler: index = sample * cell_count, cell =
-// cells[index], position = origin - (cell % columns, cell / columns). Names and layouts are
-// placeholders.
+// cells[index], position = origin - (cell % columns, cell / columns).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec2_208 {

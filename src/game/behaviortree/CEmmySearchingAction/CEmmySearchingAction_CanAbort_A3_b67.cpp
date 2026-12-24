@@ -2,7 +2,7 @@
 // false without the owner's movement (+0x218); true when the movement is in mode 4 (fn_71010cc3a4) and
 // the character class has no CCharClassCanBeAbortedTrack, or when the E.M.M.I. AI's timer at +0x29418
 // is running (fn_710002fb70) or its flag at +0x29f26 is set; else the movement's own answer
-// (fn_71010cab0c). Names and layouts are placeholders.
+// (fn_71010cab0c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"

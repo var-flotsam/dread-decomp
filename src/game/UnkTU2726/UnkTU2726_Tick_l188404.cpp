@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's tick: opens the main menu when asked, updates the
-// managers unless paused, makes the menu's items again when the language changes and fades its pictures in. Names
-// and layouts are placeholders.
+// managers unless paused, makes the menu's items again when the language changes and fades its pictures in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "engine/scene/UnkToggle.h"

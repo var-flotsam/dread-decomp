@@ -1,5 +1,5 @@
 // CMovementComponent unit: finds the ground below the owner and moves the owner there, lifted by a height,
-// then runs the pending-flag callback. Names and layouts are placeholders.
+// then runs the pending-flag callback. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

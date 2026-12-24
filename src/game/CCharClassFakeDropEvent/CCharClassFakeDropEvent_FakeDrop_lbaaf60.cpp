@@ -1,5 +1,6 @@
 // CCharClassFakeDropEvent unit: gives the player a fake drop, adding scaled missile ammo to the inventory and
-// healing the life component, then refreshes the missile gun. Names and layouts are placeholders.
+// healing the life component, then refreshes the missile gun.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassFakeDropEvent.h"
 #include "game/CInventoryComponent.h"

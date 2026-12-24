@@ -1,6 +1,7 @@
 // CChozoCommanderKiGrabAttack unit: works out where the grab happens. The grab point is kept inside the
 // Chozo Commander AI's limits, dropped onto the navigation mesh, and the two actors' hold points are set
-// above it by half their "Character" collider sizes. Names and layouts are placeholders.
+// above it by half their "Character" collider sizes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

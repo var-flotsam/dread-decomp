@@ -1,6 +1,7 @@
 // CBillboardComponent's unit (tools/tu_map.py, unit 1152): after the base component's step, caches the
 // owner as the billboard character class it should be and creates the two billboards its paths name (a
-// material for a ".bsmat" path, a texture otherwise). Names and layouts are placeholders.
+// material for a ".bsmat" path, a texture otherwise).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"

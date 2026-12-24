@@ -1,5 +1,5 @@
 // Unit 112: a copy of a string with every occurrence of one text replaced by another.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkTunableLine.h"

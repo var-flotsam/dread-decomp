@@ -1,5 +1,6 @@
 // Move assignment of an indexed entry (its array takes over the other's and the flag at 0x30 is
 // copied), on its own and on the entry stored under an index (fn_7100c0a828 finds or makes it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

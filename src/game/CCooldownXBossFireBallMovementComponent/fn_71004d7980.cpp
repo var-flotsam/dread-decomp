@@ -1,7 +1,7 @@
 // Points the object at +0x5e8 of `self` (through its weak handle) at nothing and links `self` to
 // `other` instead: the weak handle slot at +0x5e8 is made to refer to `other`'s handle (created on
 // first use), and when that leads to an object, that object's slot at +0x5f0 is made to refer to
-// the weak handle of `self`.
+// the weak handle of `self`. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkLinked_4d7980 : UnkWeakTarget {

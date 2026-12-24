@@ -1,6 +1,6 @@
 // CNailongThornsAttack's unit (tools/tu_map.py): a copy assignment of a record holding raw words, a weak reference
 // (+0x48, re-taken through the target's own weak handle, game_s2/WeakHandle.h), more words, a string id (+0x78) and a flag.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

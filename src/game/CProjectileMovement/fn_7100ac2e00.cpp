@@ -1,5 +1,6 @@
 // Destructor body of the component built by fn_7100ac2c5c: drops the bound callback, then
 // releases the member ids and reference-counted objects and runs the base destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

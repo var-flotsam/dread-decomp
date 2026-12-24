@@ -1,6 +1,6 @@
 // CCharClassBaseBigFistAIComponent unit (tools/tu_map.py): picks one of two adjacent 8-byte
 // entries (g_unk_71726c1278) by the sign of the x axis component of the owner transform's
-// matrix (+0x38). Names and layouts are placeholders.
+// matrix (+0x38). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 
 extern u64 g_unk_71726c1278[2] __attribute__((visibility("hidden")));

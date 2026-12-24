@@ -3,7 +3,7 @@
 // (fn_7100df5c38) and the flag at +0xae9 is set, the value the manager's +0x38 object gives for the
 // owner's character class (+0x30, its +0x28; +0x98 of it, fn_7100f0ec68) less the frame time
 // (g_unk_7101d47328's +0x30), at least zero, goes to fn_7100a45e00; then, when slot 0x1e8 says so,
-// slot 0x1f8 runs with the argument. Names and layouts are placeholders.
+// slot 0x1f8 runs with the argument. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassBaseTriggerComponent.h"
@@ -78,7 +78,7 @@ void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg) {
 // out it restarts and the player's (fn_7100dec788) component at +0x1c0, unless its +0x349 is set,
 // is hit: slot 0x1f8 with the player, the request's source handle (+0xac8) set to the owner's
 // (fn_7100d78378), a copy of the request sent (slot 0x188) and, with +0xae9 set, fn_710116a168
-// called with the owner's +0x30. Names and layouts are placeholders.
+// called with the owner's +0x30. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkPlayer;
 
 struct UnkFan_A4_b74;

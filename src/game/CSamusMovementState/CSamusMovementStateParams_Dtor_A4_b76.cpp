@@ -1,7 +1,7 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py), fn_71009b0800: a destructor. Its vtable (0x7101a87850),
 // the linked secondary base at +0x168 (refl_ReleaseLink), the refcounted pointer at +0x160, the member at +0x48
 // (fn_71009b08c8), then the inlined base: its vtable (0x7101a879b8) and the reflected value at +0x18
-// (fn_71000a1c60). Names are placeholders.
+// (fn_71000a1c60). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

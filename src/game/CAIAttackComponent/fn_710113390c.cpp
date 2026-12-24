@@ -1,6 +1,6 @@
 // CAIAttackComponent unit: the constructor. Runs the attack component base constructor, sets the
 // vtables, three named keys, the two timers to -1, an empty list with block size 5 and the empty string
-// id in three members, then a listener. Names and layouts are placeholders.
+// id in three members, then a listener. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

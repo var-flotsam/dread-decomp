@@ -3,7 +3,7 @@
 // collider and the cooldown at +0xe8); the probe that places its offset (+0xec) by testing the central unit's
 // shape; the emmy door logic (the turn it gives the player through fn_710116c128, the registration with the
 // manager g_unk_7101d47360, the check of the side the player walked through); a hit query of a named collider
-// and an overlap test of its bounds. Names and layouts are placeholders.
+// and an overlap test of its bounds. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/DeferredSet.h"

@@ -1,7 +1,7 @@
 // CKraidShockerSplashMovementComponent's unit: the hit test. A hit on the ground (not on an actor whose +0x240
 // or +0x200 is set) before the splash has started spawns two shock waves running out from the owner, one each
 // way, keeps weak handles to both and shows the splash's two beams at their fronts; anything else goes to the
-// base test fn_7100ac4ec0. Names and layouts are placeholders.
+// base test fn_7100ac4ec0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

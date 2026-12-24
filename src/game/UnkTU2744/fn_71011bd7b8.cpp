@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU138.h"
 #include "types.h"
 #include "base/core/AssetName.h"

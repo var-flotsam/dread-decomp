@@ -1,5 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: the music manager's entry for a name in its map at
-// +0x1c0, created (default-built, then named) when the map has none. Names and layouts are placeholders.
+// +0x1c0, created (default-built, then named) when the map has none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

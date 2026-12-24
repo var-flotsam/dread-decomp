@@ -1,6 +1,6 @@
 // Engine unit 259: draws the instanced batches of the current pass: binds each batch's item (or tests its
 // state in the plain path), uploads the instances' matrices once a frame and draws every range of the shape
-// for all instances. Names and layouts are placeholders.
+// for all instances. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/math/CVector.h"

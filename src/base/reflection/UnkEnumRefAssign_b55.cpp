@@ -1,6 +1,7 @@
 // base::reflection::CEnumRef's slot 0x58 (and its twin for the type next to it): assigns a value
 // of the given primitive type to the referenced enum through fn_710009d5d4, as (type, object)
 // references; the enum's own reference is built by fn_71000a174c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection.h"
 #include "base/reflection/CType.h"

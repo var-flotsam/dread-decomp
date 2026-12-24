@@ -1,6 +1,7 @@
 // Constructor of an object derived from fn_7100393e68's: sets its vtable, a pair of -1 floats and
 // a few zeroed members, constructs the sub-object at +0x50 (fn_71002acfe4), clears 17 bytes at
 // +0x12ad8, stores a second pair of -1 floats at +0x12aec and finishes in vtable slot 0x18.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBehaviorTree.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"

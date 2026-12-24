@@ -1,5 +1,5 @@
 // CEnemyMovement unit: tail-calls the virtual at slot 0x370 of its own object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEnemyMovement_l0cdc48 {

@@ -1,5 +1,5 @@
 // Unit 168: selects the entry at an index of a linked list and applies it, unless it is already selected.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkListNode168 {

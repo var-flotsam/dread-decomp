@@ -1,6 +1,7 @@
 // CCharClassGrabComponent unit (tools/tu_map.py, the name from reflection): the class's read. After the base
 // read, it empties the list of grabs at +0x58 and fills it again from the file: for each grab its kind ("Default",
-// "Grabber" or "Grabbed"), two names, its flags and two sets of limits. Names and layouts are placeholders.
+// "Grabber" or "Grabbed"), two names, its flags and two sets of limits.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkVtableList.h"

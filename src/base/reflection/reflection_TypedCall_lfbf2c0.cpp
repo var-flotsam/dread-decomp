@@ -1,5 +1,6 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): a typed value's method closure: calls the member named by the
-// upvalue on the value's pointee, by its class or collection kind. Names and layouts are placeholders.
+// upvalue on the value's pointee, by its class or collection kind.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"

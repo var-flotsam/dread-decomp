@@ -1,7 +1,8 @@
 // CBreakableTileGroupComponent unit (unit 1167): a reflected flat map's "set by key" move slot (CCollectionType
 // +0x148; src/reflection_types/collection_types_00.cpp). Keys are 8-byte words, values 0x28-byte growable arrays:
 // the entry is found by key and, unless it is the given array itself, emptied and the given array moved in (the
-// shape of src/game/CActor/UnkReflMapMoveSet_b44.cpp). Names and layouts are placeholders.
+// shape of src/game/CActor/UnkReflMapMoveSet_b44.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

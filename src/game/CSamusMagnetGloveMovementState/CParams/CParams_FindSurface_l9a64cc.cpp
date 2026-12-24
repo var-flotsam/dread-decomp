@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams' unit (tools/tu_map.py unit 1466): looks for a magnet surface around the
 // point and fills the request with it: which of the edges in reach she holds on to, whether it is a wall, a ceiling
-// or a slope, where on it she hangs and what it belongs to. Names and layouts are placeholders.
+// or a slope, where on it she hangs and what it belongs to.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

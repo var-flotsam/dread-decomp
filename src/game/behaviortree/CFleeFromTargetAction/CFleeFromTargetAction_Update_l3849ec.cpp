@@ -1,5 +1,6 @@
 // behaviortree::CFleeFromTargetAction's unit: updates the node. It keeps a flee position fresh, reports 6 while
-// the owner is within the radius of it, and can send the owner an animation action. Names and layouts are placeholders.
+// the owner is within the radius of it, and can send the owner an animation action.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

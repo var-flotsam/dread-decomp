@@ -1,5 +1,6 @@
 // CFlockingSwarmControllerComponent's unit (tools/tu_map.py unit 1158): dispatches on the state at
-// +0x390 to one of four virtuals (slots 0x268, 0x278, 0x288, 0x298). Names are placeholders.
+// +0x390 to one of four virtuals (slots 0x268, 0x278, 0x288, 0x298).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFlockingSwarm_b45a2 {

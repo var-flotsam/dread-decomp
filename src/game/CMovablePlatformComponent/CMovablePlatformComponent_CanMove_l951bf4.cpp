@@ -1,7 +1,7 @@
 // CMovablePlatformComponent unit: before the platform moves by `delta`, sweeps the player's collision shape
 // (backed off by one unit along the move) through the collision world against the move, ignoring the
 // platform's own collider; on a hit returns false with `out` cut short to the hit, otherwise true with `out`
-// the full move. Names and layouts are placeholders.
+// the full move. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"

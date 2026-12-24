@@ -1,6 +1,6 @@
 // A second copy of fn_71008c301c (CDamageSourceFactor.cpp) in the same unit: the copy constructor of
 // the object with vtable 0x7101a7e198 (the word at +0x8, then the 23 floats from +0x10 as a block).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/CDamageSourceFactor.h"

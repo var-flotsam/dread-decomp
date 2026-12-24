@@ -1,7 +1,7 @@
 // CCameraToRailLogicAction unit (tools/tu_map.py): takes every CRailCameraCtrl out of the camera list at
 // +0x58 (count, head, tail, allocator). When the one removed is the active (front) one, it is stopped first,
 // finished cameras behind it are dropped too, and the next one is started unless both carry the id table's
-// id at +0x1d30 and it has its +0x18 set. Names and layouts are placeholders.
+// id at +0x1d30 and it has its +0x18 set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

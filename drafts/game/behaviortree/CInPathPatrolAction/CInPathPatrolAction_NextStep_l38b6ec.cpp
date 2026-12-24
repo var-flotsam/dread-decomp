@@ -1,6 +1,6 @@
 // behaviortree::CInPathPatrolAction's unit: sends the navigation on the patrol's next step: along the path when it
 // can be followed and the character class is in mode 2, otherwise to a point of the path.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

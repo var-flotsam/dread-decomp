@@ -1,6 +1,6 @@
 // CTimelineComponent unit (tools/tu_map.py): follows the owner animation's current
 // CCharClassPlayTimelineTrack record: stops the timeline of the one kept at +0xe8 when it no longer
-// applies, and starts the new one's. Names and layouts are placeholders.
+// applies, and starts the new one's. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,7 +1,7 @@
 // CBaseBigFistAIComponent's unit (tools/tu_map.py unit 591): after the base's step (fn_71003ac9ec), sets
 // the reach (+0x1499c) to the owner's radius and adds how far sideways the two attack motions the
-// component names (its vf_0x840 and vf_0x848) carry it, measured upright. Names and layouts are
-// placeholders.
+// component names (its vf_0x840 and vf_0x848) carry it, measured upright.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CMultiLockOnBlockComponent keeps for each point of its block (the names are inferred: no RTTI, reflected type

@@ -9,6 +9,7 @@
 // the path pool. AssetName's two ids release in two steps (decrement, then re-read the count) and
 // share one base holding the string (include/base/core/AssetName.h, base/UnkPooledStrId.h), unlike CStrId and
 // CFilePathStrId (one-step release) and base::UnkStrIdMemberOf (string held as its own member).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/AssetName.h"

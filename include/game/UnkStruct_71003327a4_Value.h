@@ -1,8 +1,8 @@
 #pragma once
 
 // The chained map an object keeps at +0xd0 (src/game/CAbilityShinespark/fn_71003327a4.cpp, also read by
-// src/game/UnkTU2730/fn_710119a610.cpp): its value type and its bucket lookup. Names and layouts are
-// placeholders.
+// src/game/UnkTU2730/fn_710119a610.cpp): its value type and its bucket lookup.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

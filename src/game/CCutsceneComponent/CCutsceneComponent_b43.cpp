@@ -1,6 +1,6 @@
 // CCutsceneComponent unit (tools/tu_map.py). fn_71007a93cc: stops the component's player (+0x200)
 // through fn_7101069138; with the flag set it first clears the player's byte at +0x504 and afterwards
-// its word at +0x4c0. Names and layouts are placeholders.
+// its word at +0x4c0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCutscenePlayer.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CSpotLightComponent's destructor (tools/tu_map.py, the name from reflection): the vtable, the scene
 // object at +0x58 handed back to the render manager (fn_71002199d8), the counted resource at +0x60
-// released, then the light base destructor (fn_71008ef04c). Names and layouts are placeholders.
+// released, then the light base destructor (fn_71008ef04c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "game/CBaseLightComponent.h"
 #include "game/UnkRenderManager.h"

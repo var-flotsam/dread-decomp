@@ -1,5 +1,5 @@
 // Appends a 64-byte element (a 4x4 float matrix, copied word by word) to a fixed-capacity
-// array. Returns 0 when it is full.
+// array. Returns 0 when it is full. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 typedef u32 a_u32;

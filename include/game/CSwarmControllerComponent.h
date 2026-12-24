@@ -2,7 +2,7 @@
 
 // CSwarmControllerComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1163,
 // 0x71007469b0-0x710074eca4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

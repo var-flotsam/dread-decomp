@@ -1,6 +1,6 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): sets the amount of one item. It stores the amount, writes it to
 // the game blackboard, tells the player's gun listeners, and reports a first pick-up of a unique item or tank to the
-// report board. Names and layouts are placeholders.
+// report board. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

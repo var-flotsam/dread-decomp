@@ -1,6 +1,6 @@
 // Unit 376: builds a navigation link record from its parts: two ends (an id, a kind, a 2D and a 3D
 // position and a value each), a name, flags and floats, a list of 2-byte entries and three key
-// arrays. Names and layouts are placeholders.
+// arrays. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

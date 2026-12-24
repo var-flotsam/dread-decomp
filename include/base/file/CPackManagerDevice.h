@@ -2,7 +2,7 @@
 
 // CPackManagerDevice: functions of this translation unit that other files call (tools/tu_map.py unit 66,
 // 0x7100089284-0x710008b6d4). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/CDeviceQueue.h"

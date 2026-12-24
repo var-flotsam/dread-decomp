@@ -1,6 +1,6 @@
 // Unit 211 of tools/tu_map.py (no name hint): fn_71001922b0 builds the node for one description of a
 // track, by the description's kind: values, a range, two wrappers, an emitter over three value lists,
-// an eleven-value node, and the smaller emitters. Names and layouts are placeholders.
+// an eleven-value node, and the smaller emitters. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

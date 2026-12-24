@@ -2,7 +2,7 @@
 // (fn_710007e4e8) taking a size-prefixed blob (a 32-bit length, then the bytes) and the blob's total
 // size. When the length is positive and fits, the bytes are written at the file's position (room made
 // by fn_710007c514) and the position moved on; it answers the bytes consumed (length + 4), or 0, as
-// an 8-byte value (fn_7100010e58). Names are placeholders.
+// an 8-byte value (fn_7100010e58). Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/animation/CBlendSpaceResource.h"

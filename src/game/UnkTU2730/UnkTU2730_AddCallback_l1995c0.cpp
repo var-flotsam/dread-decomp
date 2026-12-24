@@ -1,5 +1,5 @@
 // Unit 2730 (tools/tu_map.py): registers a callback with the callback registry unless the same one (object and
-// function) is already listed. Names and layouts are placeholders.
+// function) is already listed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2730.h"
 #include "types.h"

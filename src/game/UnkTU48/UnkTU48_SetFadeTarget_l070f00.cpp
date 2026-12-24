@@ -1,5 +1,5 @@
 // Unit 48: sets a flag and starts a fade towards 0 (flag set) or 1 over `duration`, or jumps the
-// value at once when the duration is not positive. Names and layouts are placeholders.
+// value at once when the duration is not positive. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFader48 {

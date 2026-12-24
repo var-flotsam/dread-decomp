@@ -1,7 +1,7 @@
 #pragma once
 
 // A collider as CCollisionComponent (unit 1319) uses it, and the list of the groups it is in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCollisionNode_ovb0107;

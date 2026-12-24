@@ -1,6 +1,6 @@
 // Unit 372 (no reliable name): turns a set of navmesh cells into a triangle list (each cell a fan
 // from its first vertex) and its 2D bounds; false when the vertex limit is reached.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"

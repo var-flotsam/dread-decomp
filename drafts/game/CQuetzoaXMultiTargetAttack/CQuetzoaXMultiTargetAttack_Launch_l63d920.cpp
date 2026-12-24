@@ -1,6 +1,6 @@
 // CQuetzoaXMultiTargetAttack's unit (tools/tu_map.py unit 960): launches one multi-target projectile,
 // aimed from the launch node towards the target with a spread angle that alternates sides.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

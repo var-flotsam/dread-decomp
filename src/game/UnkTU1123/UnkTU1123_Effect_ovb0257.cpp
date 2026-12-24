@@ -3,7 +3,7 @@
 // src/game/CCharClassSetDesiredViewDirToPlayerEvent/CCharClassSetDesiredViewDirToPlayerEvent_Run_b49.cpp builds
 // one): a zero at +0x8 from two flags depending on whether the owner's AI is a CAutclastAIComponent, the
 // pair at +0xb8 when +0xc4 is set, a zero at +0x10 when both +0xea and +0xeb are set; the request flag
-// (+0xe9) is cleared afterwards. Names and layouts are placeholders.
+// (+0xe9) is cleared afterwards. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

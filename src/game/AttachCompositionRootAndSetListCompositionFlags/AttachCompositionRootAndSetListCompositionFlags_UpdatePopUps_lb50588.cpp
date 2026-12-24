@@ -1,6 +1,7 @@
 // Unit 1698 (tools/tu_map.py): the update of the GUI screen that announces unlocked modes. Once its delay has run
 // out, each "Show...PopUp" flag of the user data that is set is cleared and its pop-up opened with a sound; when
-// that sound has ended, the pop-up's prompt is shown. Names and layouts are placeholders.
+// that sound has ended, the pop-up's prompt is shown.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

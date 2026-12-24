@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkArgument: one definition for the 5 sources that each wrote it out. Name and layout are placeholders.
+// UnkArgument: one definition for the 5 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

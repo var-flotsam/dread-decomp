@@ -1,6 +1,6 @@
 // CCharClassFanComponent's unit (1336): pushes the caught missiles. A slow one turns towards the fan's side and,
 // once turned, is blown away and dropped from the list; a fast one that left the area is released.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"

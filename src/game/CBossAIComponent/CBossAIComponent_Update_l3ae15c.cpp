@@ -1,6 +1,7 @@
 // CBossAIComponent unit: the boss's update step. Unless the flag object at +0x14908 says otherwise, it
 // refreshes the life bar at +0x148f0, runs the boss's timers and helpers and counts how long the owner
-// stays near the arena's limit on its target's side, then runs the behaviour tree's step. Names and layouts are placeholders.
+// stays near the arena's limit on its target's side, then runs the behaviour tree's step.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"

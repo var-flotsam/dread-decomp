@@ -1,7 +1,7 @@
 // CThermalDeviceComponent's unit (tools/tu_map.py unit 1601): the unit's static initialiser. It builds the
 // header data, then registers the unit's reflected types: SDoorInfo, the component's class, the two iterator
 // value types of CRntVector<SDoorInfo>, the vector type itself and the enum CThermalDeviceComponent::EPipeGroup
-// with its two int converters. Names and layouts are placeholders.
+// with its two int converters. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

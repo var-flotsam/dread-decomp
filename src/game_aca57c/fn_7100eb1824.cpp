@@ -3,6 +3,7 @@
 // inner array) and reserve, which moves the inner arrays and the ids over. Its shrink-to-fit,
 // fn_7100eb166c, is the same code as fn_7100760bf0 and matches beside it in
 // src/game/CBreakableTileGroupComponent/CBreakableTileGroupComponent_Containers_ovb0028.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

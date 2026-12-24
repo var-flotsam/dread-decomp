@@ -1,6 +1,6 @@
 // Unit 1442 of tools/tu_map.py: turns the owner to face toward (or away from) the player, flipping its
 // facing when the player is behind it, and hands the new direction to the owner's navigation.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 #include "game/UnkSubId_7100fc4b34.h"

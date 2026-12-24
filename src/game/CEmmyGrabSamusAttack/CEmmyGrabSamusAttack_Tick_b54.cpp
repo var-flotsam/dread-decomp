@@ -1,7 +1,8 @@
 // CEmmyGrabSamusAttack unit (tools/tu_map.py, the name from reflection): two identical updates. Each adds
 // the elapsed time to the timer at +0x6b4, lowers the level at +0x6d4 by 0.8 per second (not below zero),
 // and restarts the effects (fn_710050f26c) with the timings at +0x6d0 and +0x6cc, the colours (0, 0.8, 0)
-// and (0, 1, 0) at that level's alpha, and an offset of 0.2. Names and layouts are placeholders.
+// and (0, 1, 0) at that level's alpha, and an offset of 0.2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkColorIn_710050f26c.h"
 #include "game/UnkRGB_710050f26c.h"

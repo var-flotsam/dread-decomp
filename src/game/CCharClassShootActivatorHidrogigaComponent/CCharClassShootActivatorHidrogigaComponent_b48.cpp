@@ -3,8 +3,8 @@
 // section of the current scenario (the property's name looked up in the key list at +0x490, count
 // +0x498, values at +0x488, as in CEventScenarioComponent_b46.cpp); when it is not set, fn_7100897458
 // runs; the flag ends up in +0x603. fn_7100897be8 runs the base's other step (fn_7100891b08), reads the
-// same flag and, when it is set, gives the owner (+0x30) the key g_unk_710164aef8 (fn_7100d7c828). Names
-// and layouts are placeholders.
+// same flag and, when it is set, gives the owner (+0x30) the key g_unk_710164aef8 (fn_7100d7c828).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassShootActivatorComponent.h"

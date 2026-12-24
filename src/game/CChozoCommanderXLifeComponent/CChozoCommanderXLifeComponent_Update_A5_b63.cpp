@@ -3,7 +3,8 @@
 // it turns on and removing it when it turns off. While active it clears the wanted flag, adds the time to
 // +0x26c and puts the +0x240 object's +0xa8 (at least 0.1) into +0x7c of the tunable g_tunable_char_class_tweak_play_rate_track;
 // otherwise it moves that value towards 1.3 at twice the time step. Then counts +0x274 down at twice the time
-// step and reports the owner's +0x220 bag value (fn_710033187c). Names are placeholders.
+// step and reports the owner's +0x220 bag value (fn_710033187c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/CCharClassTweakPlayRateTrack.h"

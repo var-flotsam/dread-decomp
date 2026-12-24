@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): starts the player info's timed effect once: records
 // its position, four values, a second position and a source, fades out any playing vibration and starts
-// the unit's looping one (g_unk_71729db988). Names and layouts are placeholders.
+// the unit's looping one (g_unk_71729db988). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/input/UnkRumbleManager.h"

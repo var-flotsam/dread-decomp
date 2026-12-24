@@ -1,5 +1,6 @@
 // Constructor of a component base (shared by 25 derived constructors): runs the base
 // constructor, sets the vtable, copies the default id and default-initialises the rest.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassProjectileMovement.h"

@@ -1,6 +1,7 @@
 // CMinimapManager unit (tools/tu_map.py): stores a flag at +0xd63d6b, passes it to the object at +0xd64548
 // (fn_7100eb7358), then copies that object's float at +8 into a unit global and hands it to the render manager's
-// pass parameter 0xe936254db735c615 (mode 2); the float is returned. Names and layouts are placeholders.
+// pass parameter 0xe936254db735c615 (mode 2); the float is returned.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkGuiS7.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"

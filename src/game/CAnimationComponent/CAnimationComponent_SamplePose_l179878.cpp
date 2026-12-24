@@ -1,6 +1,6 @@
 // CAnimationComponent (tools/tu_map.py unit 2720). fn_7101179878: samples the pose of an action at a frame
 // into a matrix, either the pose object's own matrix for `key`, or the bone `key` names composed with its
-// parents up to the model's root. Names and layouts are placeholders.
+// parents up to the model's root. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkActionPlayback.h"
 #include "game/UnkMtx44_b46a2.h"

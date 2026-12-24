@@ -1,5 +1,5 @@
 // SLogicPathNode's unit: Begin of a reflected array of 0x20-byte records, an iterator at index 0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

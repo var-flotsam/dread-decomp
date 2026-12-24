@@ -1,8 +1,8 @@
 // From unit 280 of tools/tu_map.py (0x71001fb9ac-0x71001fe698): the copy constructors (reflection
 // slots 0x30 and 0x38) of the reflected 0xff0-byte value whose assignments are in
 // UnkUnit280Assign.cpp, and the copy constructor of its 0x28-byte entry arrays (fn_71001fe260):
-// reserve the source's capacity, then append each entry with the out-of-line PushBack. Names and
-// layouts are placeholders.
+// reserve the source's capacity, then append each entry with the out-of-line PushBack.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU280.h"
 #include "types.h"

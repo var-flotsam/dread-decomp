@@ -1,7 +1,7 @@
 // CChozoCommanderZeroLaserAttack's unit: two identical copy constructors of a layered class (the three
 // bases of src/game/CChozoCommanderAirAttack/fn_7100424c08.cpp, then the last layer: two words, a word,
 // an array of 8-byte elements copied with its settings and reserved to the other's capacity, and four
-// words). Names and layouts are placeholders.
+// words). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAirAttack.h"

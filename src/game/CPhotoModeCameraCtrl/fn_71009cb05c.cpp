@@ -1,6 +1,6 @@
 // CPhotoModeCameraCtrl unit (tools/tu_map.py unit 1490): the controller's activation. Sets a flag in
 // the game blackboard, runs the base step, takes its tuning's values, resets its state and registers
-// itself with the item list singleton. Names and layouts are placeholders.
+// itself with the item list singleton. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

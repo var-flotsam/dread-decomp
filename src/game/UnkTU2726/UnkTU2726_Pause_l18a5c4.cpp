@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu opens its pause state: it fades the music,
 // clears the player's flag, darkens the fade screen and, in the main menu mode, starts the effect player once.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

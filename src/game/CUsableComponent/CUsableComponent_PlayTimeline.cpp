@@ -1,7 +1,7 @@
 // A property setter in the CUsableComponent unit (unit 1607 of tools/tu_map.py): the bool picked from
 // the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) chooses one of two
 // timeline ids (constants in .rodata) for the actor at +0x30 of the object at 8 (fn_7100d7c828). Returns
-// an empty result of kind 2. Names and layouts are placeholders.
+// an empty result of kind 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CUsableComponent.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): whether a circle swept from the owner to 50 units past the
 // target's "Chest001" point, level with the owner, hits a collider that belongs to the target's movement body.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "base/global/CStrId.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CLogicDroppedItemManager::CTunableDroppableBillboard's data (0x258 bytes), the tunable g_tunable_droppable_billboard

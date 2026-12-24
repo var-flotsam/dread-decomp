@@ -1,6 +1,6 @@
 // Unit 2517 of tools/tu_map.py (a box shape, see fn_7100d69570.cpp): loads its two corners from a file, each read
 // as one 8-byte element unless the file is at its end (then both stay zero), and stores the segment built from
-// them at +0xa8. Names and layouts are placeholders.
+// them at +0xa8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"

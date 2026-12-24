@@ -1,6 +1,6 @@
 // CInfesterShootAttack's unit (tools/tu_map.py, unit 887): which way the infester shoots. Off a wall it tells
 // whether the target is in front; on one it runs the AI's side search toward the target and compares where it ends
-// with the ends of the AI's path. Names and layouts are placeholders.
+// with the ends of the AI's path. Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // CAutclastChargeAttack (tools/tu_map.py): picks one of three Autclast tunable values (+0x30, +0x34, +0x38)
-// from a 2D direction: mostly sideways, mostly downwards, or anything else. Names and layouts are placeholders.
+// from a 2D direction: mostly sideways, mostly downwards, or anything else.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "types.h"

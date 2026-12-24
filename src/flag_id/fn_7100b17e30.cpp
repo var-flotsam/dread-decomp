@@ -1,4 +1,5 @@
 // Looks up (or creates) the slot for a key and stores a value in it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/IDisplayObjectTrack.h"
 #include "types.h"
 

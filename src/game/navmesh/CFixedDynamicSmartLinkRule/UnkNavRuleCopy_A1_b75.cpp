@@ -1,4 +1,5 @@
 // Unit 354: the copy constructor and copy assignment of the array in UnkNavRuleValues_A1_b75.h.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkNavRuleValues_A1_b75.h"
 
 void fn_71002726e8(UnkNavRuleValues_A1_b75* self, const UnkNavRuleValues_A1_b75* other) {

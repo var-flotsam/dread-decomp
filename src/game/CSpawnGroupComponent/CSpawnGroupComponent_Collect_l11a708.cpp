@@ -1,6 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): walks the group's spawn points from a start index
 // (random unless the flag at +0x142 is set) and collects what each one that accepts the timer spawns into `out`,
-// until enough were collected or the walk is back at its start. Names and layouts are placeholders.
+// until enough were collected or the walk is back at its start.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/CountedRef.h"

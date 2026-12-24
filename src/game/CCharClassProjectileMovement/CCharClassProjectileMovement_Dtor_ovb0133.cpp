@@ -2,8 +2,8 @@
 // g_unk_7101a96758): its three string ids (+0x110, +0x108, +0xf0) are released, then its base's
 // destructor (fn_7100589b94, src/game/CCharClassGoliathXBurstProjectionBombMovement/
 // CCharClassGoliathXBurstProjectionBombMovement.cpp) runs inlined: that vtable, the string id at +0xd8,
-// the two strings (+0x98, +0x68) and its own base destructor (fn_710097b294). Names and layouts are
-// placeholders.
+// the two strings (+0x98, +0x68) and its own base destructor (fn_710097b294).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -2,7 +2,7 @@
 
 // CBreakableTileGroup: functions of this translation unit that other files call (tools/tu_map.py unit 2213,
 // 0x7100c9da0c-0x7100ca3890). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CChozoCommanderTriComboAttack's unit: on a kind-1 event with one of three ids, sends the owner's character
 // class a request, sets a speed factor from how far ahead the target is (once), and drops the weak handle.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // Appends two type descriptors to the array at +8, as the generated fn_7100ef0840
 // (base::refl_PushPair) does: the getter's result, then a descriptor held in data. CStrId's type
 // and g_unk_7101d4ec50: fn_7100263ea8; the unsigned integer type and g_unk_7108b6da30:
-// fn_710011e050.
+// fn_710011e050. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU108.h"

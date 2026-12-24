@@ -1,5 +1,5 @@
 // Unit 2200: the move helper of the iterator value over a reflected array of 0x40-byte elements (ids and
-// words, moved out of the source). Names and layouts are placeholders.
+// words, moved out of the source). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU2200Elem_lc91f48.h"

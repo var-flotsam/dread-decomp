@@ -1,6 +1,6 @@
 // Unit 2618: a collection's methods called from Lua: the count, the element at an index, adding an element,
 // removing one by its key, clearing, and the first and last iterators. Only the count and the element are
-// returned to Lua. Names and layouts are placeholders.
+// returned to Lua. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

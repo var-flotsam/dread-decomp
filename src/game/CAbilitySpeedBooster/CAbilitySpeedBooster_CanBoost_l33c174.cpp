@@ -1,5 +1,5 @@
 // CAbilitySpeedBooster unit: whether the speed booster may run, from the owner's animation tracks and the
-// game manager's modes. Names and layouts are placeholders.
+// game manager's modes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CAnimationComponent.h"

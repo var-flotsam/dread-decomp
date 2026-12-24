@@ -1,6 +1,6 @@
 #pragma once
 
-// Unit 368's shared declarations. Names are placeholders.
+// Unit 368's shared declarations. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

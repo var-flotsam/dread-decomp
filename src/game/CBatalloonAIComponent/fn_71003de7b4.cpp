@@ -1,4 +1,5 @@
 // Checks the object behind +0x30 for a usable +0x208 and, if so, copies three of its values into `out`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU55.h"

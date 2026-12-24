@@ -1,6 +1,6 @@
 // CBTObserverComponent unit: removes the observer with a numeric id from the manager's parallel arrays
-// (the last one takes its place) and from every group's list, then releases it. Names and layouts are
-// placeholders.
+// (the last one takes its place) and from every group's list, then releases it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // sound::SGUISoundEventsSelector's unit (tools/tu_map.py unit 2625): the copy-assignment of an array of
-// (key, string id) events. Names and layouts are placeholders.
+// (key, string id) events. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

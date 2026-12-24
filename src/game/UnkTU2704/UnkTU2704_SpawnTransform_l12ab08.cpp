@@ -1,7 +1,7 @@
 // UnkTU2704 (CSpawnPointComponent's unit): where the spawn point spawns. The owner's position and angles,
 // unless the dynamic spawn position is on: then those of the object found earlier (+0x380), or else of the
 // link chosen by eDynamicSpawnPositionMode: nearest to the player, farthest from it, or one at random.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

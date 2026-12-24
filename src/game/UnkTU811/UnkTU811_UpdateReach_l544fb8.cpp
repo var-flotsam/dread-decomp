@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): works out whether the owner can reach its target over the
 // navigation mesh, stores the answer and, when the shown state changes, runs the update
-// fn_7100540dd0. Returns the stored answer. Names and layouts are placeholders.
+// fn_7100540dd0. Returns the stored answer. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassAIComponent.h"

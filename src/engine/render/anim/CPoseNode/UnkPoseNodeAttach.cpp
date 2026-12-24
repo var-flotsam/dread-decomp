@@ -1,6 +1,7 @@
 // In the animtree::CPoseNode unit: creates a 0x48-byte child object (its vtable, a cleared word and
 // a member copied, by fn_7100014dfc, from a temporary built by fn_7100014d94 with 0), registers it
-// with fn_71002dba54 and keeps what that returns at +0x28. Names and layouts are placeholders.
+// with fn_71002dba54 and keeps what that returns at +0x28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

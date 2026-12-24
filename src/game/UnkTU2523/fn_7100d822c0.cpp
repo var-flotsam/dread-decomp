@@ -1,5 +1,5 @@
 // Unit 2523 (CEntity): constructs the entity's state like its sibling constructor, then applies the
-// reflected default values and returns the object. Names and layouts are placeholders.
+// reflected default values and returns the object. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/core/CBaseObject.h"

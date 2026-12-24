@@ -1,6 +1,6 @@
 // Copy constructor of an unidentified class: a byte buffer (copied into an array of the other's
 // capacity), a string id, a sub-object holding a refcounted handle, a word and an array of
-// 16-byte values, and 11 bytes of plain fields.
+// 16-byte values, and 11 bytes of plain fields. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

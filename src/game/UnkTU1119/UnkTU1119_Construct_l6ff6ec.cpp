@@ -1,6 +1,6 @@
 // Unit 1119: constructor of an object derived from unit 1118's large AI object: runs that constructor, sets
-// the vtable and builds the member at +0x12ca8 (a derived kind of 1118's member). Names and layouts are
-// placeholders.
+// the vtable and builds the member at +0x12ca8 (a derived kind of 1118's member).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1118.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"

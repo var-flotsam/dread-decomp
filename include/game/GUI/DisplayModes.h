@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The modes the GUI's display objects are drawn in. The enums' names are inferred; so are the names of TextBorder's

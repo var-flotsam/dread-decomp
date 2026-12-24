@@ -1,5 +1,5 @@
 // CAutsharpAIComponent unit (unit 572): rolls the owner's bone control as it walks, by the distance covered
-// over the owner's circumference. Names and layouts are placeholders.
+// over the owner's circumference. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

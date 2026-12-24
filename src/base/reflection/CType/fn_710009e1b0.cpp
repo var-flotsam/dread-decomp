@@ -1,6 +1,7 @@
 // CType unit (81): hands a reflected value to a visitor by its type's id: primitives by pointer to their
 // own visit function, strings as text (or as a typed value when the visitor declines the text), dynamic
-// types with their object's class, anything else as a typed value. Names and layouts are placeholders.
+// types with their object's class, anything else as a typed value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CType.h"

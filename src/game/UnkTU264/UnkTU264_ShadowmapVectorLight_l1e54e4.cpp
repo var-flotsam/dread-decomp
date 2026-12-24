@@ -1,5 +1,5 @@
 // Unit 264: sets up and renders the shadowmap vector light pass of a light owner.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/UnkLightOwner_l1e54e4.h"

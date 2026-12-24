@@ -1,5 +1,5 @@
 // CFXComponent's unit: applies one fade entry (its item and its value) to the component.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "types.h"
 

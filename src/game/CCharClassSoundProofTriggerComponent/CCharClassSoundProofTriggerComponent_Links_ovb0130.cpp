@@ -1,5 +1,6 @@
 // CCharClassSoundProofTriggerComponent's unit (tools/tu_map.py, unit 1544): the trigger's links to actors,
-// resolved on first use as src/game/CActor/UnkLinkVectorEqual_b54.cpp does. Names and layouts are placeholders.
+// resolved on first use as src/game/CActor/UnkLinkVectorEqual_b54.cpp does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

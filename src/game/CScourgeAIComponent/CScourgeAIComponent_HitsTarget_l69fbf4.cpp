@@ -1,6 +1,6 @@
 // CScourgeAIComponent's unit: runs the AI's sweep (fn_710069fe28) with the owner's movement collision mask
 // plus 0x20 and says whether the hit object's collision component belongs to the owner's target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

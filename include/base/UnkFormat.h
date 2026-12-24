@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // vsnprintf with a bounded result (src/base/UnkFormat.cpp): the formatted length, or when the output

@@ -1,6 +1,6 @@
 // CGrabComponent (unit 2709): moves the grabbed actor for a frame while its grabber holds it. Its own movement gives
 // the step; the grab's push and the root motion of a CCharClassGrabAddRootMotionTrack are added, and the place is
-// probed. Names and layouts are placeholders.
+// probed. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_5821e4/UnkStatics_710113f730.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

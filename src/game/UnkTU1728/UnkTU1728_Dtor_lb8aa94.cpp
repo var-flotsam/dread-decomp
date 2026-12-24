@@ -1,6 +1,6 @@
 // Unit 1728 (timeline motion): destroys a part of a timeline (fn_7100b8b7e8 calls it at +0x30): four
 // arrays of owned objects, last first, then a table of owned objects with a second block it frees.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

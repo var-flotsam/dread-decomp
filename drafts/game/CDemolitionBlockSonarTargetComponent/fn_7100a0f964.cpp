@@ -1,7 +1,7 @@
 // CDemolitionBlockSonarTargetComponent's unit: the start. After the component base start (fn_71010c4228) it keeps
 // a weak handle (+0x40) to the owner's demolition block (fn_710031cd8c) and, for every collider the owner's
 // collision container (+0x2a0) lists under g_unk_71727438f8, appends a target built from the collider's
-// shape (fn_7100a0ed5c) to the list at +0x48. Names and layouts are placeholders.
+// shape (fn_7100a0ed5c) to the list at +0x48. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CComponent.h"

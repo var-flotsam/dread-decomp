@@ -1,6 +1,6 @@
 // CAbilityShinespark unit: whether a shinespark may start for the given direction and kind masks; with
-// the tunable set, only while "ExecutedCoolShinesparks" has nothing recorded under the actor's name. Names
-// and layouts are placeholders.
+// the tunable set, only while "ExecutedCoolShinesparks" has nothing recorded under the actor's name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"

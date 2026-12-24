@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 110: the distance from a point to a segment, the square root of
-// fn_71001262e0's squared distance (src/game/malloc/fn_71001262e0.cpp). Names are placeholders.
+// fn_71001262e0's squared distance (src/game/malloc/fn_71001262e0.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

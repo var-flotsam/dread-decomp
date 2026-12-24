@@ -1,7 +1,7 @@
 // CBillboardComponent unit (tools/tu_map.py): whether the billboard's entry (id at +0x48, -1 for none)
 // in the manager g_unk_71726da048 (created on first use, as in
 // src/game/CFingSwarmControllerComponent/fn_7100579d08.cpp) has the flag at +0x10d of its data clear.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/UnkTU2560.h"

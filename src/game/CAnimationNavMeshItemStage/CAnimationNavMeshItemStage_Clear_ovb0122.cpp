@@ -1,7 +1,7 @@
 // CAnimationNavMeshItemStage's unit (tools/tu_map.py unit 1474): the stage's teardown: back to its own
 // vtable (g_unk_7101a88a20), every id in its inline table (+0x4c entries from +0x50) and its name (+0x40)
 // released to the empty id, the table emptied, and the buffer at +0x10 handed back to its allocator
-// (+0x30). Names and layouts are placeholders.
+// (+0x30). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // behaviortree::CChaseTargetAction's unit (tools/tu_map.py, unit 471): the update. Follows the turn animation with
 // its state, finds the place to stand at beside the target, moves between idle and moving by how far the owner is
-// from it, and hands the navigation where to go and where to look. Names and layouts are placeholders.
+// from it, and hands the navigation where to go and where to look.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

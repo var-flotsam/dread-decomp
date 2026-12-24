@@ -1,7 +1,7 @@
 // A music trigger in unit 2538 of tools/tu_map.py (no class name known): its destructors (its vtable,
 // its string (0x68) and file path id (0x58) destroyed, then the music trigger base's destructor
-// fn_71011867d4), its path setter, its activation and a flag toggle. Names and layouts are
-// placeholders.
+// fn_71011867d4), its path setter, its activation and a flag toggle.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"

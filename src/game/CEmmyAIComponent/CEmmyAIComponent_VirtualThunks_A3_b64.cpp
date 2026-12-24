@@ -1,6 +1,7 @@
 // Forwarders that tail-call one virtual slot of the object with their own arguments (the slot's
 // register shows how many integer arguments are passed on): CEmmyAIComponent's unit and
-// behaviortree::CEmmyPatrolBaseAction's (tools/tu_map.py). Names and argument types are placeholders.
+// behaviortree::CEmmyPatrolBaseAction's (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVirtualThunkObj_A3_b64 {

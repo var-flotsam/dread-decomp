@@ -1,6 +1,7 @@
 // Shuts an object down once: every item in its list (linked through the node at +0x3d8 of each item)
 // is stopped (fn_710122bee4), set to state 3 and removed (fn_710122c958); then the two sub-objects and
-// the object itself are released with fn_710122ad74. Names and layouts are placeholders.
+// the object itself are released with fn_710122ad74.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

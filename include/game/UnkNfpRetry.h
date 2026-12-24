@@ -1,7 +1,8 @@
 #pragma once
 
 // The NFP worker's retrying calls (unit 36 of tools/tu_map.py): a call to the NFP library is tried again while the
-// library answers that it is busy, 200 ms after each such answer. Names are placeholders.
+// library answers that it is busy, 200 ms after each such answer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/nfp.h>
 #include <nn/os.h>
 

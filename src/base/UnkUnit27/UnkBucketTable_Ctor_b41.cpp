@@ -3,7 +3,7 @@
 // allocator or the default one) followed by a word -1, a cleared pointer, the allocator again (asked
 // for a second time when none was given), the flags and the pair (0, 1); the bucket array is then
 // resized to 11 cleared buckets (grown element by element; the copy loop counts in 32 bits beside a
-// 64-bit index). Names and layouts are placeholders.
+// 64-bit index). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

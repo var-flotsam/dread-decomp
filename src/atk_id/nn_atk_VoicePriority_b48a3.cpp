@@ -1,5 +1,6 @@
 // nn::atk (tools/tu_map.py, library unit): stores a voice's priority (+0xa4) and, when its audio voice
-// (+0x20) is valid, passes it on inverted (0xff maps to 0). Names and layout are placeholders.
+// (+0x20) is valid, passes it on inverted (0xff maps to 0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/audio.h>
 
 #include "types.h"

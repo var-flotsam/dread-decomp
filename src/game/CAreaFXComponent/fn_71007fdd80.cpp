@@ -1,7 +1,7 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): where a target on a slanted surface meets the rectangle
 // record: 0 for a surface along an axis or one facing away from the rectangle's centre, otherwise the target's
-// point moved along the surface by its angle, and 2 for a diagonal surface, 1 for any other. Names and
-// layouts are placeholders.
+// point moved along the surface by its angle, and 2 for a diagonal surface, 1 for any other.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAreaFXComponent.h"
 #include "game/UnkAreaFXPoint_ovb0081.h"
 #include "types.h"

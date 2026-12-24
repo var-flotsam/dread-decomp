@@ -1,6 +1,6 @@
 // Unit 219 (tools/tu_map.py): the constructor of a list of 16-byte entries owned by another object
 // (+0x28): growth step 10, allocator flags 0x32, room for 5 entries reserved up front and three flags set.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

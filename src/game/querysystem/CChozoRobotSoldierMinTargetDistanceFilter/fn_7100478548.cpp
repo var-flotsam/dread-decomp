@@ -1,7 +1,7 @@
 // Passes the pair on to fn_71002c46d4 unless the first object's target has a tracked entry (id
 // words not -1 and not 0xff) whose value at 0x4 lies more than 20 away from the first
 // object's value at 0x44; then the answer is 0. The entry is returned by vf_0x2d8 and destroyed
-// afterwards.
+// afterwards. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkTU362.h"
 #include "types.h"

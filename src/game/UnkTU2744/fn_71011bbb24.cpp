@@ -1,5 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): a keyed array of the GUI's render layers grows to a new
-// capacity; the layers are copied over and released, the keys moved. Names and layouts are placeholders.
+// capacity; the layers are copied over and released, the keys moved.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

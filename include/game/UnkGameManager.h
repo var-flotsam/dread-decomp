@@ -7,7 +7,7 @@
 // classes are CGameManager::CTunableGameManager and its siblings), and the hand-written files
 // pass it to them and read the members below. The pointer sits in base::global's .bss between
 // the string pools' holders (g_string_pool, g_file_path_pool). Only the members the
-// hand-written files touch are spelled out; the names and the layout are placeholders, and the
+// hand-written files touch are spelled out; inferred names, layouts and comments are unchecked unless marked, and the
 // object's size is unknown (0x29c0 is the largest offset read so far).
 
 #include "base/global/CFilePathStrId.h"
@@ -34,7 +34,7 @@ struct UnkGameManagerSub_0x1af8 {
 };
 
 // Two arrays of string ids that share a count: the ids a lookup answers with and, at the same
-// positions, the ids it matches (fn_7100dfbda4). The names are placeholders.
+// positions, the ids it matches (fn_7100dfbda4). Inferred names, layouts and comments are unchecked unless marked.
 struct UnkGameManagerIdMap {
     base::global::CStrId* values;
     base::global::CStrId* keys;

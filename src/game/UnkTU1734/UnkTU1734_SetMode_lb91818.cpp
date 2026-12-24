@@ -1,6 +1,6 @@
 // Unit 1734 (tools/tu_map.py): plays the menu's background effect, moves the menu's state machine to the state
 // the mode asks for (mode 0 passes through state 2 with the flag cleared) and plays the new state's sound.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"

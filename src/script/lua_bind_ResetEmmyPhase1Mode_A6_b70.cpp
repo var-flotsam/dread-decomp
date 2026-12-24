@@ -1,4 +1,5 @@
 // lua_bind::ResetEmmyPhase1Mode: resets every listed entity (the list fn_7100552d7c returns).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../lib/lua/lua.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU811.h"

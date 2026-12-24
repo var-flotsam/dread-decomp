@@ -1,7 +1,7 @@
 // A constructor in the ICharClassFXCreateAndLinkEvent unit: the base constructor fn_7100067ea4, the vtable,
 // an empty string id at +0x10, an empty file path at +0x20, an empty id at +0x30, then a transform (zero
 // position and angles, unit scale) at +0x38, an empty id at +0x60, a cleared flag at +0x68 and -1.0 at +0x6c.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

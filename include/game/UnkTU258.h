@@ -1,7 +1,7 @@
 #pragma once
 // UnkTU258: functions and globals that the unit 258 draw-pass handlers
 // (src/game/UnkTU258/) call and that no other header declares. One declaration per symbol: include
-// this instead of declaring one. Names and layouts are placeholders.
+// this instead of declaring one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "types.h"
 namespace base::math { struct Matrix44; }

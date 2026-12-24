@@ -2,7 +2,8 @@
 // damage request by the mode (+0x608) of the owner's (+0x8) AI component (+0x240, a CPoisonFlyAIComponent)
 // character class (+0x1610, a CCharClassPoisonFlyAIComponent): mode 0 takes the unit's first static id and
 // the tunable's value at +0x2b0, mode 1 the second id and the value at +0x6c (id at +0xb8, value through
-// fn_71008c1538); then the word at +0xc8 is set to 1. Names and layouts are placeholders.
+// fn_71008c1538); then the word at +0xc8 is set to 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

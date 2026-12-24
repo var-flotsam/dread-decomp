@@ -1,7 +1,7 @@
 // Unit 2509 (collision contacts): a polygon collection shape against an axis-aligned box shape. The
 // box is moved into the collection's frame and run through the collection's tree; when that finds
 // nothing, each polygon is tried by its first vertex (inside the box?) and by its outline around the
-// box's centre. Names and layouts are placeholders.
+// box's centre. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU108.h"

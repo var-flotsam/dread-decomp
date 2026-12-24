@@ -1,5 +1,6 @@
 // Unit 346 (base::reflection): erase slot of a reflected fixed array of three 0xc8-byte values: the value at the
-// given index is reset to a default-constructed one (fn_7100260fb8). Names and layouts are placeholders.
+// given index is reset to a default-constructed one (fn_7100260fb8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "types.h"
 

@@ -1,4 +1,5 @@
 // CHangableGrappleMagnetSlidingBlockComponent: grapple attach test (unit 1281).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkHangableGrappleSurface.h"
 #include "types.h"
 

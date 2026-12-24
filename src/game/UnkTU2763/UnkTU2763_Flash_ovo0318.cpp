@@ -1,7 +1,7 @@
 // Unit 2763 (tools/tu_map.py): a GUI object's colour flash update: takes the target's colour on the
 // first update, restores it once the delay runs out, and while the period is positive blends between
 // that colour and the mask colour (a triangle wave over the period), keeping the channels whose mask
-// is negative. Names and layouts are placeholders.
+// is negative. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkFadeColor_b0242.h"
 #include "game/UnkTU2746.h"
 #include "game_s2/WeakHandle.h"

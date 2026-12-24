@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): finishes loading a scenario: notifies the load callback and the
 // GUI flags, starts the scenario, wakes the managers, re-reads the cooldown flags and calls the script.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/UnkAtExit.h"

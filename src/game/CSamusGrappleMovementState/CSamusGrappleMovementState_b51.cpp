@@ -1,4 +1,4 @@
-// CSamusGrappleMovementState (unit 1461).
+// CSamusGrappleMovementState (unit 1461). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 

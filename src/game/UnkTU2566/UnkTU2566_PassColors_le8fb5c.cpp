@@ -1,5 +1,6 @@
 // UnkTU2566 (the minimap's unit): hands the minimap's tuned colours to the render passes, and the current
-// area's colours (by the area's kind and the map's state). Names and layouts are placeholders.
+// area's colours (by the area's kind and the map's state).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

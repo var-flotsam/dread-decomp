@@ -1,6 +1,6 @@
 #pragma once
 
-// Unit 80 of tools/tu_map.py. Declarations only; names are placeholders.
+// Unit 80 of tools/tu_map.py. Declarations only; inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "types.h"

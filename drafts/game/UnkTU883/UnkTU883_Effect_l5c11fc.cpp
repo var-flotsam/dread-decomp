@@ -1,6 +1,7 @@
 // CHydrogigaAIComponent's unit: at the owner's collider named in the request, spawns an effect from the
 // model manager (one of two paths by the request's sign), switches two effect parts off, resets a timeline
-// value, optionally hands the collider's position on and sets two model flags. Names and layouts are placeholders.
+// value, optionally hands the collider's position on and sets two model flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"

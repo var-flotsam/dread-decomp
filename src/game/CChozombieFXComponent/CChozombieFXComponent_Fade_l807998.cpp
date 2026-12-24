@@ -1,6 +1,7 @@
 // CChozombieFXComponent's unit (tools/tu_map.py, unit 1270): for each of the ten trails that is not
 // idle, sets the alpha of its model's first material colour to the trail's time over the definition's duration (+0x70) and writes
-// the colour to the material's two colour parameters. Names and layouts are placeholders.
+// the colour to the material's two colour parameters.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"

@@ -1,6 +1,6 @@
 // CPlayerInfo unit: a constructor of the class whose destructor is fn_7100f0f698: sets the vtable, builds the
 // string id at +8 and a list of 0x10-byte polymorphic elements at +0x10 (allocator flags 5) with room for twenty.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

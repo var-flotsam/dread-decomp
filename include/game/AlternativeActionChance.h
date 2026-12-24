@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CAlternativeActionPlayerComponent keeps for each alternative action (the names are inferred: no RTTI, reflected

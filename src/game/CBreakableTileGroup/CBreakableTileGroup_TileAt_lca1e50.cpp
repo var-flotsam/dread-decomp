@@ -1,5 +1,5 @@
 // CBreakableTileGroup's unit: the tile at a cell of the group's grid, or null off the grid and for an
-// empty cell. Names and layouts are placeholders.
+// empty cell. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTileCells.h"
 #include "types.h"
 

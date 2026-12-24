@@ -1,5 +1,5 @@
 // nn::atk optional parameters: bit 9's slot is an offset (from the record) to a reference, whose
-// target is returned; without it, a default object.
+// target is returned; without it, a default object. Inferred names, layouts and comments are unchecked unless marked.
 #include "nn_atk_c1_params.h"
 
 extern const char unk_71016539f0[] __attribute__((visibility("hidden")));  // the default

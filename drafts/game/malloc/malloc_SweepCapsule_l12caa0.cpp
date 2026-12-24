@@ -1,5 +1,5 @@
 // Unit 110 (malloc): sweeps a 2D point against a capsule (a segment with a radius) and fills the
-// contact on a hit. Names and layouts are placeholders.
+// contact on a hit. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <math.h>
 

@@ -1,5 +1,5 @@
 // CGoliathXBurstProjectionBombMovement's unit: builds a pair of string ids from a short list of
-// ids (at most two are taken). Names and layouts are placeholders.
+// ids (at most two are taken). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

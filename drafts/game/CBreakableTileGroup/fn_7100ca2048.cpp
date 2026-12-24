@@ -1,6 +1,6 @@
 // CBreakableTileGroup's unit (tools/tu_map.py unit 2213): the unbroken tile at a point. A point on a cell
 // boundary (within 0.001) also looks in the cell before it along that axis, then in the cell before it
-// along both. Names and layouts are placeholders.
+// along both. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Unit 2506: prunes the group array: drops records whose object is gone, notifies and drops records whose
 // value differs from the given one, and removes groups whose object is gone or that end up empty.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"

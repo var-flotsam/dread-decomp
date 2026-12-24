@@ -1,8 +1,8 @@
 // Unit 211 of tools/tu_map.py (no name hint): fn_7100191d40 builds the player for one two-value curve
 // description of a track, by the description's kind: a pair, a range, two wrappers and a labelled
 // wrapper around a nested description, an eight-value node, an emitter over two value lists
-// (fn_710016d59c) or a grid emitter (fn_710016cea4), each with its argument node. Names and layouts
-// are placeholders.
+// (fn_710016d59c) or a grid emitter (fn_710016cea4), each with its argument node.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // CChangeStageNavMeshItemComponent unit (tools/tu_map.py): whether the last named entry of some sub-area the
-// component maps is one of the object ids listed under that sub-area. Names and layouts are placeholders.
+// component maps is one of the object ids listed under that sub-area.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

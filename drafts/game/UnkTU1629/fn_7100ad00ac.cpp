@@ -1,6 +1,6 @@
 ﻿// Unit 1629: whether an entity can be interacted with in a mode. Modes 1 and 2 look at the doors linked to
 // its model and at its own breakable tile (types 1 and 7); any other mode asks whether a tile of its tile's
-// group is in state 2. Names and layouts are placeholders.
+// group is in state 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkTU367.h"
 #include "game_s2/WeakHandle.h"

@@ -2,7 +2,7 @@
 // actor (fn_7100d7c990) exist, runs fn_710049d094 and the facing update (fn_7100498db8), sends the
 // sub-object a nine under the hash at +0x14b40 (refl_EmitU32 written out, for its stack slots), turns the owner a quarter turn away from
 // the side it faces (vtable slot 0xd8 with the angles (0, +-pi/2, 0)) and sets the counter at +0x149cc
-// to 3. Names are placeholders.
+// to 3. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"

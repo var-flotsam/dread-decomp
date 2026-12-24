@@ -1,5 +1,6 @@
 // SCameraRailNode unit (unit 1934 of tools/tu_map.py): two identical helpers that add an offset to the
-// position at +0x8 (a camera rail node's, by their neighbours). Names and layouts are placeholders.
+// position at +0x8 (a camera rail node's, by their neighbours).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

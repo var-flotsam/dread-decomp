@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): keeps the icons of the scenario's E.M.M.I. at its place: moves them there, gives
 // the two their pictures, box and colour, shows them while the E.M.M.I. is active and inside the map, and draws
-// both. Names and layouts are placeholders.
+// both. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/RefCounted.h"

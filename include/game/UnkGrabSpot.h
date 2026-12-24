@@ -1,7 +1,7 @@
 #pragma once
 
 // The spot for two bodies side by side that the E.M.M.I.'s grab looks for (tools/tu_map.py unit 800).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkVec3Bits.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 1128 (tools/tu_map.py): whether an enemy's movement should act now: on reaching the current waypoint of
 // the scenario's route (state 1), at random distances along its path segment, or (state 4) when its planned route
-// passes the waypoint's cell. Names and layouts are placeholders.
+// passes the waypoint's cell. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

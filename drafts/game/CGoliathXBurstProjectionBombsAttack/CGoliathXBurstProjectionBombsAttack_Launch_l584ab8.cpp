@@ -1,7 +1,7 @@
 // CGoliathXBurstProjectionBombsAttack's unit (tools/tu_map.py unit 835): launches the bombs. With bombs
 // already out it sets each one off and tells the owner's timeline; otherwise it spawns one bomb at the
 // owner's node (flag +0x64) or a line of bombs across the arena, from one side or from both, and keeps their
-// weak handles in the list at +0x38. Names and layouts are placeholders.
+// weak handles in the list at +0x38. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

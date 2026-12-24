@@ -1,7 +1,7 @@
 // Unit 329 of tools/tu_map.py (next to media::CMovieStreamNx; src/engine/render/UnkRenderTargetSlots.cpp
 // has the same object): the second render singleton's pool of render targets (0x18-byte slots at
 // +0x1228): the slot accessor that grows the array, taking a free target of a size, the constructor and
-// the destructor. Names are placeholders.
+// the destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include <new>
 

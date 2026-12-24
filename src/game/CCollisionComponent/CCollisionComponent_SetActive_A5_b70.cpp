@@ -1,6 +1,7 @@
 // CCollisionComponent unit (1319): sets the container's flag at +0xc9; when it turns on while +0xc8 is set, every
 // record whose flag (+0x18) is set is refreshed through the container's vf_0x170 if its object answers true to
-// its slot 0x58, else the record's +0x1c is cleared. Names are placeholders.
+// its slot 0x58, else the record's +0x1c is cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionComponent.h"
 #include "game/UnkCollisionRecord.h"
 

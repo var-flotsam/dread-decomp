@@ -1,7 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): fn_7100519b48. When the
 // actor's AI component (+0x240) is a CEmmyAIComponent with the flag at +0x29f24 clear, it resets it
 // (fn_7100541de4) and enters state g_unk_71726ded60; otherwise it hands the cast component (or null)
-// and the actor's target to fn_7100547428. Names and layouts are placeholders.
+// and the actor's target to fn_7100547428. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

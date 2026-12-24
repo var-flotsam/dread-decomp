@@ -1,6 +1,7 @@
 // CFingSwarmControllerComponent's unit (tools/tu_map.py unit 821): one group's flocking step. Each live
 // member is steered back towards the centre or away from its close neighbours, its speed is capped and it
-// moves; the group then gets its centre, its radius and its shape's radius. Names and layouts are placeholders.
+// moves; the group then gets its centre, its radius and its shape's radius.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"

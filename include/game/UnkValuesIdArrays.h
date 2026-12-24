@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkValuesIdArrays: one definition for the 4 sources that each wrote it out. Name and layout are placeholders.
+// UnkValuesIdArrays: one definition for the 4 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkIdPolyRecord.h"
 #include "types.h"
 

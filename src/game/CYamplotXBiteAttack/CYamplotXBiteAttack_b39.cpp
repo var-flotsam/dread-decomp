@@ -1,6 +1,6 @@
 // CYamplotXBiteAttack unit (tools/tu_map.py): whether the bite can start. After the base attack's check,
 // when the owner's AI component is a CYamplotXAIComponent, fn_71006f29c4 must not hold for it on a
-// second look either. Names and layouts are placeholders.
+// second look either. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CYamplotXAIComponent.h"

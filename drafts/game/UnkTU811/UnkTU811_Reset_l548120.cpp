@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): the E.M.M.I. AI's reset. After the base reset it
 // leaves state 1, sends the owner's character class a fixed request, registers itself with the managers,
-// clears its targeting state, re-registers its two callbacks and creates its scene object. Names and
-// layouts are placeholders.
+// clears its targeting state, re-registers its two callbacks and creates its scene object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"

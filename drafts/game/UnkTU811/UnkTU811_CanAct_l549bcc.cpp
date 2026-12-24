@@ -1,5 +1,5 @@
 // UnkTU811 (CEmmyAIComponent's unit): whether the E.M.M.I. may act against its target (movement state,
-// breakable tile group and the component's links). Names and layouts are placeholders.
+// breakable tile group and the component's links). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"

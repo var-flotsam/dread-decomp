@@ -1,6 +1,6 @@
 // CCaterzillaAIComponent (tools/tu_map.py): the destructor. Stores the class's vtable, releases the
 // counted reference at +0x146d0 and runs the base AI component's destructor (fn_7100369380).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
 

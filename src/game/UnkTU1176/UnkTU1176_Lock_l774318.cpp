@@ -1,6 +1,7 @@
 // Unit 1176 (near CCentralUnitComponent): on the first pass takes the handle built from +0x500 into the
 // slot at +0x530; when that handle's target is `entity` and its door lock is in state 2, listens to the
-// lock's list and asks the state machine at +0x30 for state 4 (none is 8). Names and layouts are placeholders.
+// lock's list and asks the state machine at +0x30 for state 4 (none is 8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU367.h"

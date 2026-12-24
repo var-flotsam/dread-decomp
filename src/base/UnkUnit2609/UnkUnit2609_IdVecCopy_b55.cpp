@@ -1,6 +1,6 @@
 // Unit 2609 of tools/tu_map.py (base::reflection names): copy constructors of a record of a string
 // id and a vector of string ids (base::UnkStrIdVec, include/base/UnkCloneRecords.h), two copies.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

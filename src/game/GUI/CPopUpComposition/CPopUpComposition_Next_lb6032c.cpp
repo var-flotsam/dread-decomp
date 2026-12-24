@@ -1,6 +1,6 @@
 // GUI::CPopUpComposition's unit (tools/tu_map.py): closes the current pop-up (its script and callback)
-// and shows the next queued one, or hides the composition when the queue is empty. Names and layouts
-// are placeholders.
+// and shows the next queued one, or hides the composition when the queue is empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CArchivesInspectorComposition.h"
 #include "game/UnkGameManager.h"

@@ -1,6 +1,6 @@
 // Unit 1115 (tools/tu_map.py, no class name): erasing a record from the registry's keyed table (records
-// with a u32 key per record alongside) by moving the last record and key into its place. Names and
-// layouts are placeholders.
+// with a u32 key per record alongside) by moving the last record and key into its place.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

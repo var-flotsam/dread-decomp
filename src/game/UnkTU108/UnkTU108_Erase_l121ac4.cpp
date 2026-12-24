@@ -1,5 +1,5 @@
 // Unit 108: erases the 8-byte entry (two words) an index iterator names from an array, moving the later
-// entries down one. Names and layouts are placeholders.
+// entries down one. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPair108 {

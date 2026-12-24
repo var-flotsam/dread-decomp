@@ -1,7 +1,7 @@
 // UnkTU2566 (the minimap's unit): fills an icon's draw record from the icon (breakable-tile icons are
 // skipped): its entry, rectangle and colour, the rectangle scaled about its centre and, for icons that
-// float, the record moved above the icon along the definition's direction. Names and layouts are
-// placeholders.
+// float, the record moved above the icon along the definition's direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"

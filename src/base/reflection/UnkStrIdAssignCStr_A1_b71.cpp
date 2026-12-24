@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 83 (base::reflection): a string id assigned from an object that starts with
-// its text (built through fn_71000003d4 and moved in; nothing happens on self-assignment). Names
-// are placeholders.
+// its text (built through fn_71000003d4 and moved in; nothing happens on self-assignment).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

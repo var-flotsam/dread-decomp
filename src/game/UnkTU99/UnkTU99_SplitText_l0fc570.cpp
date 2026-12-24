@@ -1,5 +1,5 @@
 // Unit 99 (base::snd::CSoundSystemATK): refills a pooled list of strings with the pieces of `text` split at
-// `separator`. Names and layouts are placeholders.
+// `separator`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/UnkTU99.h"
 #include "game/UnkTextPieceList.h"

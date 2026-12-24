@@ -1,7 +1,7 @@
 // CChozoWarriorXAIComponent's unit: what the component does when its enemy is defeated. Unless the mode flag
 // is set, and while the mission log has no "#MLOG_DEFEAT_BOSS_CWXE_SHIP" entry, the defeat message of the
 // current scenario goes to the game manager's callbacks; then the music is stopped and the boss base handler
-// runs. Names and layouts are placeholders.
+// runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

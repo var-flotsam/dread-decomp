@@ -1,8 +1,8 @@
 // Unit 2177 (tools/tu_map.py, no name hint): resizing a base::global::CRntVector of colliders held by value
 // (game/logic/collision/UnkCollider188.h; the ones src/game/CCharClassEventScenarioComponent/fn_71007e44b8.cpp
 // creates, constructed by fn_7100d36624): a larger capacity moves each collider over (fn_7100d36688) and
-// destroys the old one (its vf_0x8), then new colliders are constructed up to the new count. Names and
-// layouts are placeholders.
+// destroys the old one (its vf_0x8), then new colliders are constructed up to the new count.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkCollider188.h"

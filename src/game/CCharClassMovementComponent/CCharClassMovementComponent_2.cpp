@@ -1,5 +1,5 @@
 // CCharClassMovementComponent: the constructor body fn_710097b250, fn_710097b304 without the
-// class-entry pass. Names and layouts are placeholders.
+// class-entry pass. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassMovementComponent.h"
 #include "game/UnkCharClassMovementComponent.h"

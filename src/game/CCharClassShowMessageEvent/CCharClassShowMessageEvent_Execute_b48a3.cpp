@@ -1,6 +1,6 @@
 // CCharClassShowMessageEvent unit (tools/tu_map.py): hands the event's message id (+0x10), when not
 // empty, with the block at +0x18 to the GUI composition at +0x10 of the game manager's +0x2258 entry
-// (fn_7100b5fd6c). Names and layout are placeholders.
+// (fn_7100b5fd6c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"

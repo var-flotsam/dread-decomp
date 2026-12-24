@@ -2,7 +2,7 @@
 // CCharClassEmmyStopAndSearchTrack, or `force` is set, sends the animation a zero under one of three ids:
 // the first when the owner's tracked object (+0x218) answers fn_7100979ef0, the second when the animation
 // finds g_unk_71726df420 (fn_710117af10), else the third. Descriptors as UnkSpitSend
-// (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (src/game_s2/UnkSpitSend.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

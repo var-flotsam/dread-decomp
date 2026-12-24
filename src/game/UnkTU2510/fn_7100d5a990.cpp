@@ -1,5 +1,6 @@
 // Unit 2510: finds the slot of the tracker's pointer array (+0x8, count at +0x10) whose entry is set and
-// refers to `object` (+0x10); the end slot when there is none. Names and layouts are placeholders.
+// refers to `object` (+0x10); the end slot when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkIter.h"
 #include "types.h"
 

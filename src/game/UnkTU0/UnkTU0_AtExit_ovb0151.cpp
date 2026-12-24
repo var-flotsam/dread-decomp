@@ -1,6 +1,7 @@
 // Unit 0 (the module start): the string-id destructors the static initialisers register with
 // __cxa_atexit, and the runtime's atexit table: the registration (two argument orders) and the run of
-// the handlers of a DSO, which re-scans for handlers registered meanwhile. Names are placeholders.
+// the handlers of a DSO, which re-scans for handlers registered meanwhile.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

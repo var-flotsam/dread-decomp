@@ -1,5 +1,6 @@
 // CMissileMovement unit (tools/tu_map.py unit 1618): hands the shard manager one shard thrown off by the
-// missile, as the ice missile does with other fixed parameters. Names and layouts are placeholders.
+// missile, as the ice missile does with other fixed parameters.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CRntVector.h"

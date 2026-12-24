@@ -1,6 +1,6 @@
 // The deleting destructor of a class in an unnamed unit (0x71006bcf84-0x71006bd63c): restore the
 // vtable, destroy the member at +0x10 (fn_710059c7b8), drop the counted reference at +0x8 and free
-// the object. Names and layouts are placeholders.
+// the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1055.h"
 #include "game/UnkTU852.h"
 #include "game_s2/WeakHandle.h"

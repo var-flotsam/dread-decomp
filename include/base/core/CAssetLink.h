@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::core::CAssetLink: a link to an asset by its ids, with the asset the ids resolve to.

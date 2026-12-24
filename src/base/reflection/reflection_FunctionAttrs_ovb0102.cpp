@@ -1,8 +1,8 @@
 // base::reflection's unit (tools/tu_map.py unit 79): the reflected function's call (fn_710009ad50, which
 // converts the arguments to the parameter types first), its destructor (CFunction,
 // base/reflection/ReflectedAttributes.h: vtable g_unk_7101a1b460) and the growth of its parameter
-// attribute containers (0x38 bytes each, at +0x88; fn_710009abf8 destroys one). Names and layouts
-// are placeholders.
+// attribute containers (0x38 bytes each, at +0x88; fn_710009abf8 destroys one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

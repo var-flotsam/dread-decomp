@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack (unit 800): a grab attack's destructor. Removes its two render items, releases
 // its string id, destroys the thirteen property entries (last first), the property list, the
-// listener and then CAttack's part. Names and layouts are placeholders.
+// listener and then CAttack's part. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkRenderManager.h"
 #include "../../game_5821e4/CAttackDtor.h"

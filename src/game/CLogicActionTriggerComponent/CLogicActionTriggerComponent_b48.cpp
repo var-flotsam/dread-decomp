@@ -3,7 +3,7 @@
 // at +0x80 (count +0x88, values at +0x78) as in CEventScenarioComponent_b46.cpp. fn_710090f720 reads it
 // from the given blackboard (creating the section) and, when found, switches the entity at +0x18 to it
 // (fn_7100232864); fn_710090f894 and fn_710090fa80 store true and false unless the blackboard is locked (the
-// setter as in CDoorLifeComponent.cpp). Names and layouts are placeholders.
+// setter as in CDoorLifeComponent.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

@@ -1,7 +1,7 @@
 // CKraidAcidBlobsAttack's unit (tools/tu_map.py unit 911): the attack's update. While active it advances its
 // timers and, when the pattern's next entry is due, spawns an acid blob (big or small) and launches it on the
 // arc that lands at the entry's distance; once the attack has run its length it plays the closing action on
-// Kraid's animation. Names and layouts are placeholders.
+// Kraid's animation. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

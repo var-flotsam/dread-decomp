@@ -1,7 +1,7 @@
 // CChozoWarriorGlaiveWalljumpAttack's unit (tools/tu_map.py unit 731): whether the attack may start. Besides the base check
 // the owner's life must be positive and, for a Chozo Warrior AI, it must be far enough from the reach, facing the
-// walls and not in the way of the target. `arg` and `mode` reach the base untouched in the original. Names and layouts
-// are placeholders.
+// walls and not in the way of the target. `arg` and `mode` reach the base untouched in the original.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

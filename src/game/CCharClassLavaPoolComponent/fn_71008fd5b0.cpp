@@ -1,6 +1,6 @@
 // CCharClassLavaPoolComponent's unit (tools/tu_map.py unit 1393): the constructor. On the char-class
 // component base (fn_71011acd10): a flag set, the vtable and four empty file paths.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

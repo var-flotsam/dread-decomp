@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: copies a byte array into the entry named `id`: the component's own
 // entry when `id` is the id table's key at 0x1f00, otherwise the first entry in the list at 0xd0 with
-// that name. Names and layouts are placeholders.
+// that name. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"

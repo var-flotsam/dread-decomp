@@ -1,5 +1,6 @@
 // CSamusHangMovementState::CParams: outputs a fixed value and picks an angle from whether the
-// segment held by the owned object is degenerate and long. Names and layouts are placeholders.
+// segment held by the owned object is degenerate and long.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"

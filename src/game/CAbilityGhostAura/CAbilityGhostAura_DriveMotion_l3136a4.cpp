@@ -1,6 +1,7 @@
 // CAbilityGhostAura's unit: the dash's part in the owner's motion. While the dash runs, moves it along the
 // recorded trail by this frame's share, keeps the step taken and the distances covered and left, and writes the
-// step (or a stop) into the motion's two velocities. Names and layouts are placeholders.
+// step (or a stop) into the motion's two velocities.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/UnkZeroVector3.h"

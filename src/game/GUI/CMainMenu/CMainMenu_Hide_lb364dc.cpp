@@ -1,7 +1,8 @@
 // GUI::CMainMenu's unit (tools/tu_map.py): hides the menu's display object (fn_71011cf2a4) and picks the panel
 // that goes with the menu's state (the main menu composition or the slot selected composition), or the
 // "Content" / "Logo" child when neither fits. The key is registered with the GUI root again and, when the panel is
-// usable and nothing holds the focus, the menu takes the panel's focus set. Names and layouts are placeholders.
+// usable and nothing holds the focus, the menu takes the panel's focus set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

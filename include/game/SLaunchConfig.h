@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // How an enemy launches a series of balls: the reflected value types SLaunchPatternStep, TLaunchPattern and

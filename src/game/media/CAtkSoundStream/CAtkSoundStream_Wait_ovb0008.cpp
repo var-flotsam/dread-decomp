@@ -1,7 +1,7 @@
 // media::CAtkSoundStream's unit (tools/tu_map.py, unit 318): fn_710021b2ac, the entry of the
 // "AtkSoundStream Thread" (started by fn_710021b09c), waits until the stream's state at +0x1e4,
-// read with acquire ordering, reaches 3, sleeping 10 between reads (fn_71000810b0). Names and
-// layouts are placeholders.
+// read with acquire ordering, reaches 3, sleeping 10 between reads (fn_71000810b0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU58.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // base::snd::CSoundSystemATK's unit (unit 99): setters of a playing sound (src/base/snd/CSoundSystemATK.cpp
 // calls it the sound with an enabled flag at +0x16c): its volume through the middleware handle
 // (+0x28, never below 0), and two clamped values of its voice (+0x30): one in [0, 2] at +0xb4 and
-// one in [-2, 2] at +0xbc. Names and layouts are placeholders.
+// one in [-2, 2] at +0xbc. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

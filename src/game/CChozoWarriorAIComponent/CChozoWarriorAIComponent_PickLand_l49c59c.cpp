@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent's unit (733): works out how far the owner has to go sideways to reach its target without
 // leaving its path, picks the one of three actions whose motion goes nearest that far, and notes how much that motion
-// has to be stretched (+0x149ac). Returns the action's id, empty when there is no target. Names and layouts are
-// placeholders.
+// has to be stretched (+0x149ac). Returns the action's id, empty when there is no target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

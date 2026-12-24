@@ -1,5 +1,5 @@
 // Makes sure the array of the pool entry with the given 16-bit id (when it is not 0xffff) has
-// room for `count` elements.
+// room for `count` elements. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkObjectTracker.h"
 #include "types.h"
 

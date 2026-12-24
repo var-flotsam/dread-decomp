@@ -1,6 +1,6 @@
 // CSmartObjectComponent unit (tools/tu_map.py unit 1512): the component's constructor (destroyed by
 // fn_7100a02c54): the base component, empty string ids, unbounded ranges (+-FLT_MAX) and guarded
-// zeros. Names and layouts are placeholders.
+// zeros. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

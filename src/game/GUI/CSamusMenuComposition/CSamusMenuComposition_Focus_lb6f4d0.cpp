@@ -1,6 +1,7 @@
 // GUI::CSamusMenuComposition's unit (1714): taking focus. The composition remembers the name of the focused
 // object; when it is the bombs list, Samus's portrait turns to her morph ball (and back otherwise), with the
-// matching animation, and the "Ball" or "Base" sprite is looked up. Names and layouts are placeholders.
+// matching animation, and the "Ball" or "Base" sprite is looked up.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

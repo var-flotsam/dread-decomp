@@ -1,6 +1,6 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py): on the owner's (+0x8) timeline (+0x2e8), when there is
 // one, removes the id g_unk_71016492d8 and sets g_unk_71016492e0 to the all-flags mask.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

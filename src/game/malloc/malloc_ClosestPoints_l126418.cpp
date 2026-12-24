@@ -1,6 +1,6 @@
 // malloc unit: closest points between two bounded lines in the plane (each a unit direction and a
 // half-length, the second offset from the first): the two parameters, the two points and the gap
-// between them. Names and layouts are placeholders.
+// between them. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "types.h"
 

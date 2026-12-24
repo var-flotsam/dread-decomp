@@ -1,6 +1,6 @@
 // Unit 2524 of tools/tu_map.py: hands a callback each enabled entity of the current group (of up to
 // five, grown on access) and of a second list, with the entity's factor scaled and offset, capped.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <functional>
 

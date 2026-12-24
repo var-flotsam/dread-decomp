@@ -1,5 +1,5 @@
 // CBlackboard's unit: copies another blackboard's sections into this one (after clearing it), each
-// section a new copy added under the other's key. Names and layouts are placeholders.
+// section a new copy added under the other's key. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -3,7 +3,7 @@
 // a pending start time (+0x160, taken and cleared) is applied when the track asks for it (flag 0x100
 // at +0x10), clamped to just under the track's length (+0x28 of the track's +0x10) and at least 0
 // (fn_710070d970); else the action takes the track's value at +0x30 (+0xa8). Then +0x38 is reset
-// (fn_71007145f0). Names and layouts are placeholders.
+// (fn_71007145f0). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1134.h"
 #include "types.h"
 

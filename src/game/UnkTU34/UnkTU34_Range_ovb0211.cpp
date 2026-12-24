@@ -1,5 +1,6 @@
 // Unit 34 (no reliable name): a value mapped into [lo, hi] by one of three modes: clamped (0), wrapped around the
-// range (1) or reflected back and forth (2); any other mode leaves it alone. Names are placeholders.
+// range (1) or reflected back and forth (2); any other mode leaves it alone.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern "C" f32 fmodf(f32, f32);

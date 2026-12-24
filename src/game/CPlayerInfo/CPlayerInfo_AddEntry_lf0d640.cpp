@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): adds a flag entry (a counted reference to the weak handle of
-// `source`, a value and two cleared flags) at the end of the inline list at +0x90. Names and layouts are
-// placeholders.
+// `source`, a value and two cleared flags) at the end of the inline list at +0x90.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

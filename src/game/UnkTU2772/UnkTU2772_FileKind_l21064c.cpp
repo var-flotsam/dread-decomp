@@ -1,5 +1,5 @@
 // UnkTU2772 (nn::atk): sorts a reference by its type id: 0x220c is kind 0, 0x220d is kind 1, and an
-// empty or unknown one is kind 2. Names and layouts are placeholders.
+// empty or unknown one is kind 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkHeader {

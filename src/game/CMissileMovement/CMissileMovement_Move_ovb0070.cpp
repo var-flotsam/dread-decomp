@@ -1,4 +1,5 @@
-// CMissileMovement's unit (tools/tu_map.py unit 1618). Names and layouts are placeholders.
+// CMissileMovement's unit (tools/tu_map.py unit 1618).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU341.h"
 #include "types.h"
 

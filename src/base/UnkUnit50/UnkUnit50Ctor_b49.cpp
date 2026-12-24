@@ -1,8 +1,8 @@
 // From unit 50 of tools/tu_map.py (the object src/base/UnkUnit50/UnkUnit50Init.cpp sets up): its
 // constructor, fn_7100071dac. Everything starts cleared, with the default file-path id
 // (g_empty_file_path_id), the zero vector at +0x48, no count (0x7fffffff), the scales 1 and -1 at
-// +0x90, and the rumble manager (created on first use) with the given word. Names and layouts are
-// placeholders.
+// +0x90, and the rumble manager (created on first use) with the given word.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

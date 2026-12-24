@@ -1,5 +1,5 @@
 // Normalised progress of `current` between `start` and `end`, clamped to (0, 1];
-// 0 when inactive or not yet started.
+// 0 when inactive or not yet started. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStruct_0x180 {

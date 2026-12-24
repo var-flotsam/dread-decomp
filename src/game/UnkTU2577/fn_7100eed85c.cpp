@@ -1,7 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eed85c makes the sub-area
 // named by an id the current one (unless it already is and the first flag is clear): it looks the id up in the
 // array at +0x860 by the pooled string's hash and hands the one found to fn_7100ee4f84; with none found there
-// is no current sub-area. Names and layouts are placeholders.
+// is no current sub-area. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

@@ -1,6 +1,6 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): one step of the block's slide back. Like the forward
 // step, but the rail glows by what is left, it asks for state 4 at the end and may run the zoom-out script.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CMagnetSlidingBlockComponent.h"

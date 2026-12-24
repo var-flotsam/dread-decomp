@@ -1,5 +1,5 @@
 // Unit 2510: whether a pointer array holds an object with a matching field.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../../src/game_s7/UnkIter.h"

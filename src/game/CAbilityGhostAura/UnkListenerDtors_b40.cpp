@@ -1,7 +1,8 @@
 // Copies of fn_71006f4344 / fn_71006f538c (src/game/CAINavigationComponent/CAINavigationComponent_b39.cpp)
 // in three more units (CAbilityGhostAura, CAbilityOpticCamouflage, CAutclastChargeAttack): a listener's
 // destructor stores its vtable, detaches itself from the owner of the counted link at +0x18 and drops the
-// link's reference; the second of each pair is the deleting form. Names and layouts are placeholders.
+// link's reference; the second of each pair is the deleting form.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityOpticCamouflage.h"

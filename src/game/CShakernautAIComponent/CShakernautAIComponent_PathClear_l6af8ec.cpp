@@ -1,6 +1,6 @@
 // CShakernautAIComponent's unit: aims from a position towards a target and sweeps a shape from behind the
 // aimed pose to the target; the way is clear unless no aim reaches it or something other than the actor the
-// component follows is in it. Names and layouts are placeholders.
+// component follows is in it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

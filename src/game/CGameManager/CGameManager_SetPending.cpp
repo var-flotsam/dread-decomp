@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager unit: under the game manager's mutex at +0x7c8, sets the 16-bit
 // flag at +0x740, hands the argument to the block at +0x788 (fn_7100fc7210) and stores the value at
-// +0x780. Names and layouts are placeholders.
+// +0x780. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

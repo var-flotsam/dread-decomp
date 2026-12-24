@@ -1,4 +1,5 @@
-// GUI::CTutorialComposition (unit 1727 of tools/tu_map.py). Names and layouts are placeholders.
+// GUI::CTutorialComposition (unit 1727 of tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CArchivesInspectorComposition.h"
 #include "game/GUI/CTutorialComposition.h"
 #include "types.h"

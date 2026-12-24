@@ -2,7 +2,7 @@
 // the owner's object to the component's actor class, registers the state block at +0x146c8 (added to
 // the component's list and initialised from the actor's data), then creates the two effect objects
 // at +0x14890 and +0x14898 when they are missing (looked up through the manager's pool at +0x218)
-// and configures them.
+// and configures them. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

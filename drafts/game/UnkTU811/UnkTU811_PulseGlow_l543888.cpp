@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): drives the EMMI's glow effect, pulsing its alpha with a sine while the
 // glow is wanted and pausing between pulses, then hands the colour to the effect's material.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"
 #include "game/UnkTU811.h"

@@ -1,6 +1,7 @@
 // CSamusMovement's unit (tools/tu_map.py, unit 1501): the action that moves a lying Samus away from a near edge, from the
 // CCharClassAllowFallendRepositionTrack that is playing: its first one for an edge nearer than 42 units on one side, its
-// second one for the other side, none for edges nearer than 84 on both. Names and layouts are placeholders.
+// second one for the other side, none for edges nearer than 84 on both.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

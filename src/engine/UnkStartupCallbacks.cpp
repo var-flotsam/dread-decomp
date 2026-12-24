@@ -1,6 +1,6 @@
 // From unit 2 of tools/tu_map.py (0x7100001570-0x710000185c; the string hash fn_7100001570 is in
 // src/base/global/): the two callbacks of the start-up settings record that src/engine/HostArguments.cpp
-// builds, taken there PC-relatively. Names are placeholders.
+// builds, taken there PC-relatively. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU315.h"

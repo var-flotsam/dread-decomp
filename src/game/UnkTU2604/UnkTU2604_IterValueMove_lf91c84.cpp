@@ -1,5 +1,6 @@
 // Unit 2604: the move helper of the iterator value over a reflected collection of (string id, record) pairs: the key
-// id becomes the empty string, the record's own id is copied (its count raised). Names and layouts are placeholders.
+// id becomes the empty string, the record's own id is copied (its count raised).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

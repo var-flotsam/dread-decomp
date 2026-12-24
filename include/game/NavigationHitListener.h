@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The registration of CAINavigationComponent for the hits of its actor's attack component, +0x258 (the name is

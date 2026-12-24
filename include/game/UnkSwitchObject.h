@@ -3,7 +3,8 @@
 // An object that is switched on or off, as fn_7100146e60 (src/game_lo/fn_7100146e60.cpp) sees it:
 // a state value at +0x244, a busy flag at +0x240, and an owner at +0x160 whose member at +0x78
 // receives the flag. The callers pass components found by hash or entries of a component list.
-// Only the members the definition touches are spelled out; names and layout are placeholders.
+// Only the members the definition touches are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCloneCalls.h"
 #include "base/global/CStrId.h"

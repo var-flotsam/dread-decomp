@@ -1,6 +1,6 @@
 // CCentralUnitCannonAIComponent unit: the constructor. Builds the base AI component, its own fields, the
 // six states (ids 1 to 6), the state machine and the tracking listener, then runs its slot 0x18.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/CAbilityGhostAura.h"

@@ -1,6 +1,6 @@
 // CWaterNozzleComponent's unit (tools/tu_map.py unit 1352): updates the nozzle. While active it aims the owner's bone
 // control at the target's water surface until its timer runs out; an empty water level asks for state 3.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

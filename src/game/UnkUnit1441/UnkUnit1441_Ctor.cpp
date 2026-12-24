@@ -1,7 +1,7 @@
 // Unit 1441 of tools/tu_map.py (0x710096939c-0x7100969ff4, no name hint): the constructor over the base
 // of unit 1440 (fn_7100969000): the vtable, the member at +0x90 (its vtable, cleared flags and runs, mode
-// 2), the listener at +0xd0 (vtable unk_7101a22d48) and cleared fields after it. Names and layouts are
-// placeholders.
+// 2), the listener at +0xd0 (vtable unk_7101a22d48) and cleared fields after it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkTU1440.h"

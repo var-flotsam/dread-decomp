@@ -2,7 +2,8 @@
 // unit's other material types): reading an array of named value blocks from a file. Each element
 // (vtable unk_7101a1e4d8, destructors fn_71001a98dc and fn_71001a9978 in
 // src/base/file/nx/CDeviceNX/fn_710002ddc0.cpp) has a string id at 8, a byte at 0x10, a count at 0x14 and an
-// allocator-owned block of that many 4-byte values at 0x30. Names and layouts are placeholders.
+// allocator-owned block of that many 4-byte values at 0x30.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71001a6f54.
 #include <new>
 

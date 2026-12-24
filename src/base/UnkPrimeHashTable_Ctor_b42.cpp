@@ -3,7 +3,7 @@
 // the default) and the flags, a cleared word, a base::global::CRntVector of bucket pointers (step 10, the
 // given flags, the allocator asked for a second time when none was given) and two cleared
 // pointers; the bucket array is then resized to the requested count, or the next prime above it,
-// with the new buckets cleared. Names and layouts are placeholders.
+// with the new buckets cleared. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

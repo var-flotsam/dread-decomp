@@ -1,5 +1,6 @@
 // Unit 99 (the sound system's): if the effect of the given kind has not changed, resizes its buffer from
-// the block kept at the matching member of the system. Names and layouts are placeholders.
+// the block kept at the matching member of the system.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include <nn/util.h>
 

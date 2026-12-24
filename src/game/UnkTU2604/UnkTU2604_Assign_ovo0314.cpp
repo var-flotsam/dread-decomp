@@ -1,6 +1,6 @@
 // Unit 2604 (tools/tu_map.py, no reliable name): copy-assignment of a record whose two string ids and
 // tail values are either held in place (kind 1) or referred to through pointers (kind 2, +0x28).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

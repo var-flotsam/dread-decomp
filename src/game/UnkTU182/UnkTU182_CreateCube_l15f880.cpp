@@ -1,5 +1,5 @@
 // UnkTU182: creates a cube texture from a blob of six faces and registers its descriptor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU170.h"

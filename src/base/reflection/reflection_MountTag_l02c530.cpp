@@ -1,6 +1,6 @@
 // Unit 36 of tools/tu_map.py (the NFP worker): mounts the tag's ROM area, trying up to five times while the NFP
-// library answers that it is busy and waiting 200 ms after each such answer. Returns the last result. Names and
-// layouts are placeholders.
+// library answers that it is busy and waiting 200 ms after each such answer. Returns the last result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/nfp.h>
 
 #include "game/UnkNfpRetry.h"

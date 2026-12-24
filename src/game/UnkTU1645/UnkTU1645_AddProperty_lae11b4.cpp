@@ -1,6 +1,7 @@
 // Unit 1645 (tools/tu_map.py, no reliable name): adds a property named `name` for `group` to a
 // registry's map of owned properties by name, unless the name is taken (then it returns null). The new
-// property is linked into the global list and registered. Names and layouts are placeholders.
+// property is linked into the global list and registered.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

@@ -1,5 +1,5 @@
 // Unit 267: constructor of a polymorphic render object (three arrays, cleared state, a colour and two
-// viewports sized from the screen). Names and layouts are placeholders.
+// viewports sized from the screen). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

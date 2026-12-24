@@ -1,7 +1,7 @@
 #pragma once
 
 // CChozoRobotSoldierAIComponent as its side and target checks read it (units 2702 and 811, and its own).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

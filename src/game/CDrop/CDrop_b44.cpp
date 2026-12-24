@@ -1,6 +1,6 @@
 // CDrop (tools/tu_map.py; the name from reflection): an overload of the drop spawn
-// (fn_71007c02dc) that passes a copy of the position and a zero vector. Names and layout are
-// placeholders.
+// (fn_71007c02dc) that passes a copy of the position and a zero vector.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // Copied member by member (the original loads and stores each component).

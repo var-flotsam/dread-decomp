@@ -1,6 +1,6 @@
 // Static initialiser of CLogicCamera's unit (tools/tu_map.py unit 2655): the header ids, the unit's
 // property names, the class and its pointer, link and reference types, CGameLink<CLogicCamera> and
-// three conversions to it. Names and layouts are placeholders.
+// three conversions to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

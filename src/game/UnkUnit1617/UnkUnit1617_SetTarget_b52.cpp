@@ -1,6 +1,6 @@
 // From unit 1617 of tools/tu_map.py (no reflection hint): points the counted weak reference at +0x0
 // at `target`'s weak handle (created on first use; game_s2/WeakHandle.h), then clears the flag at
-// +0x15. Names and layouts are placeholders.
+// +0x15. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

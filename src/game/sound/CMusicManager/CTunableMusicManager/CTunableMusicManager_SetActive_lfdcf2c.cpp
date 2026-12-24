@@ -1,6 +1,6 @@
 // CTunableMusicManager (tools/tu_map.py unit 2637). fn_7100fdcf2c: marks slot `slot` active or not and, when
 // that changes it and the slot's request has paths, passes the change to the sound manager with `time`.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU23.h"

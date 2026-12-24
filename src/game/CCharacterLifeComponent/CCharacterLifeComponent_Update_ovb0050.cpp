@@ -1,7 +1,7 @@
 // CCharacterLifeComponent unit (tools/tu_map.py unit 2713): the update. After the base update
 // (fn_7101160078), a character whose state (+0x70) isn't 2 and whose life (+0x54) has dropped below
 // FLT_EPSILON dies: unless fn_7101160408 holds, it builds a damage request (fn_71008c0c74) and hands it
-// to its own vf_0x1d0 with kind 2. Names and layouts are placeholders.
+// to its own vf_0x1d0 with kind 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLifeComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

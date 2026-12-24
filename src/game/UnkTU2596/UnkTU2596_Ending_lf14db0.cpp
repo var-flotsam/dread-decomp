@@ -1,6 +1,6 @@
 // Unit 2596: the rewards screen's ending text getter: refreshes the "REWARDS" entry, reads the timer and
 // gives the ending celebration text for the known ending kinds, an empty text otherwise.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

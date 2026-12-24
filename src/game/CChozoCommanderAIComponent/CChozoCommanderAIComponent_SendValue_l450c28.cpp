@@ -1,7 +1,8 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py): once the flag at +0x15f00 is raised, clears it and
 // sends the owner's animation the value of its current track under kind 0x4f924882b434779c (mode 0x81),
 // first under the hash of the track's name followed by g_unk_71726c9540 and, when that is refused, under
-// the name's own hash. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// the name's own hash. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

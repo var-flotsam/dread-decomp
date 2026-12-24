@@ -1,6 +1,7 @@
 // The CInfesterShootAttack unit's send (fn_71005c70e0; fn_710060cd30 is the CNailongThornsAttack unit's copy):
 // sends the hash of the string id `id` to the attack's target (+0x58) with mode 2 (descriptors as UnkSpitSend,
-// src/game_s2/UnkSpitSend.h; the shape of src/game/CAttack/CAttack_Send_b55.cpp's send). Names are placeholders.
+// src/game_s2/UnkSpitSend.h; the shape of src/game/CAttack/CAttack_Send_b55.cpp's send).
+// Inferred names, layouts and comments are unchecked unless marked.
 // fn_71005c6ffc, CInfesterShootAttack's state change, matches only beside fn_71005c70e0: it stores a new state
 // (+0x30) and, on entering state 2 when the owner's AI component (+0x240) is a CInfesterAIComponent, sends the
 // attack a copy of the string id g_unk_71726ebbf0.

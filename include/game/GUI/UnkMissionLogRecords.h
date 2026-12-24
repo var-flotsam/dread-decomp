@@ -1,7 +1,7 @@
 #pragma once
 
 // The mission log's record arrays (CMissionLog's unit): growable arrays of 0x38-byte records, with the members
-// base::global::CRntVector has but a 32-bit count. Names and layouts are placeholders.
+// base::global::CRntVector has but a 32-bit count. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

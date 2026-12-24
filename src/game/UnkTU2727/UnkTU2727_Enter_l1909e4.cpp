@@ -1,6 +1,7 @@
 // Unit 2727 (gui/scripts/msemenu_mainmenu.lua): the main menu opens for a screen. Resets the render
 // parameters, hides the loading screen, sets the menu up (or only shows its panel, for the credits), starts
-// the main theme and, for a named screen, the scene's sounds. Names and layouts are placeholders.
+// the main theme and, for a named screen, the scene's sounds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

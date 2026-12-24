@@ -2,6 +2,7 @@
 // static descriptor built from the type name, the parent's descriptor, and two
 // type-specific function pointers. UnkClass is this file's placeholder for
 // base::reflection::CClass, which base/reflection/UnkClassGetters.h declares the getters with.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "reflected/CGameObject.h"
 #include "types.h"

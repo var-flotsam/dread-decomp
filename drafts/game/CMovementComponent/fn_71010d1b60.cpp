@@ -1,5 +1,5 @@
 // CMovementComponent unit: snapshots previous state, damps the velocity and tracks how long the flag is on or off.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMoveVec3_l0d1b60 {

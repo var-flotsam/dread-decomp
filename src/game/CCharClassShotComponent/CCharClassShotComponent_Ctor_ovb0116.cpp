@@ -1,7 +1,8 @@
 // CCharClassShotComponent's unit (tools/tu_map.py unit 1507): the CShotComponent constructor, the
 // counterpart of src/game/CCharClassShotComponent/CShotComponent_Dtor_b52.cpp. After the char class
 // base constructor (fn_71011acd10) it sets the vtable and builds the list of owned objects at +0x58
-// (game_s2/UnkOwnedList.h: allocator flags 0xf) with room for ten. Names and layouts are placeholders.
+// (game_s2/UnkOwnedList.h: allocator flags 0xf) with room for ten.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassShotComponent.h"
 #include "game_s2/UnkOwnedList.h"

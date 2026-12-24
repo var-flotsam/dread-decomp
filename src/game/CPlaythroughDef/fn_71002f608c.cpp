@@ -1,6 +1,7 @@
 // Destructor of a node list (count at 8, head and tail at 0x10/0x18, allocator at 0x20) whose nodes
 // run fn_710007ed40 and then the string destructor (as in fn_7100103cb8,
 // src/game_s1/fn_7100219134.cpp), linked through 0x68, with vtable unk_7101a222c8.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

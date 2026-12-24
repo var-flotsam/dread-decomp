@@ -1,6 +1,6 @@
 // Unit 596: the element at an index of an array of 12-byte records, growing the array up to it with
-// default records (zero, zero and -1): CRntVector::GrowAt written out. Names and layouts are
-// placeholders.
+// default records (zero, zero and -1): CRntVector::GrowAt written out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // CPhotoModeCameraCtrl's free-fly update (tools/tu_map.py unit 1490): restores the saved pose when asked,
 // moves the camera along its right/up/forward axes by the input scaled with the frame time (clamping the
 // height), then turns the view direction with the two stick axes, keeping the old direction when the
-// turn would flip it. Names and layouts are placeholders.
+// turn would flip it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkTU0.h"

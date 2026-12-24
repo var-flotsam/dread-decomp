@@ -1,6 +1,6 @@
 // navmesh::SNavMeshPath's unit (game/UnkNavMeshPath.h): fn_71002ac624 appends a point to the
 // path's fixed array of up to 250 points (0x120 bytes each, from +0xc, the count at +0x8) and marks
-// the path changed. Names and layouts are placeholders.
+// the path changed. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkNavMeshPath.h"

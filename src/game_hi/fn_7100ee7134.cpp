@@ -1,4 +1,5 @@
 // Empties the six id lists of a set (two string-id lists and four file-path-id lists).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

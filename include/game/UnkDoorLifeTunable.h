@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CDoorLifeComponent::CTunableDoorLifeComponent's data (0x38 bytes), the tunable g_tunable_door_life_component. Members and

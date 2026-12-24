@@ -1,5 +1,6 @@
 // CCharClassWaterPoolComponent's unit: reflected collection slot 0x128, erase the 0x48-byte entry an index
-// iterator names through fn_710090d944 (copy of fn_7100a950f8's shape). Names are placeholders.
+// iterator names through fn_710090d944 (copy of fn_7100a950f8's shape).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCallbackSetVector_7101a33fa0;

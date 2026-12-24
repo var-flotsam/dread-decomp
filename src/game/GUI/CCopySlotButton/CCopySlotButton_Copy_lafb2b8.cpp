@@ -1,6 +1,6 @@
 // GUI::CCopySlotButton's unit (tools/tu_map.py unit 1658): pressing the button plays its sound and copies the
 // source save slot to the target one; on success it marks both slots used in the main menu and clears the main
-// menu's string at +0x288. Names and layouts are placeholders.
+// menu's string at +0x288. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

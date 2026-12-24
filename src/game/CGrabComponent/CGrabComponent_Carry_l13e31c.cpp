@@ -1,6 +1,6 @@
 // CGrabComponent (unit 2709): carries the grabbed actor towards the grabber's grab point, blending in
 // from where it started, adds the animated position offset and probes its collider along the move.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "game/CAnimationComponent.h"

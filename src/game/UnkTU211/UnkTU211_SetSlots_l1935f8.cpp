@@ -1,5 +1,5 @@
 // Unit 211: writes one value into each slot of a table that a list of indices names.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSlotTable_l1935f8 {

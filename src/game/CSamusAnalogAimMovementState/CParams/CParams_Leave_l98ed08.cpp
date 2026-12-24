@@ -1,7 +1,7 @@
 // CSamusAnalogAimMovementState::CParams's unit (unit 1456): leaves analog aiming. When the movement allows it,
 // it either asks for another movement state (owner's object holds a link of kind 3 and is not running) or sends
 // the owner's animation a mode-0 request and pushes the movement on at the aim speed; then it settles the
-// movement. Names and layouts are placeholders.
+// movement. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

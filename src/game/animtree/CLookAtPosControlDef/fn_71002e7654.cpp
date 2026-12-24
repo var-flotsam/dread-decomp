@@ -1,6 +1,6 @@
 // Copy and move constructors (fn_71002e76f0) of a three-level class: the vtable is rewritten per level; the first two
 // levels each hold a string id (copied by taking another reference), the last a block of
-// plain data.
+// plain data. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "game/animtree/CAnimatedNodeDef.h"
 #include "game/animtree/CBoneControlDef.h"

@@ -1,5 +1,6 @@
 // Unit 182 of tools/tu_map.py: writes one texel of a texture through an NVN entry point loaded at
-// start-up (a texture-write callback taking a view, a region and the data). Names are placeholders.
+// start-up (a texture-write callback taking a view, a region and the data).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTexRegion {

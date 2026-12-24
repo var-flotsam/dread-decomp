@@ -1,6 +1,6 @@
 // Unit 2506: hands every shape of the collision groups and of the loose list to the pair test
-// (fn_7100d498fc) with one shape's settings, deferring removals while the lists are walked. Names and
-// layouts are placeholders.
+// (fn_7100d498fc) with one shape's settings, deferring removals while the lists are walked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkScenarioSub.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"

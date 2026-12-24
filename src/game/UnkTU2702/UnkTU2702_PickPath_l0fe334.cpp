@@ -1,5 +1,6 @@
 // Unit 2702: picks, among the component's candidate routes, the one whose nav mesh path from the owner to
-// the route's nearest point is the shortest, and makes it the current one. Names and layouts are placeholders.
+// the route's nearest point is the shortest, and makes it the current one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 
 #include "base/CountedRef.h"

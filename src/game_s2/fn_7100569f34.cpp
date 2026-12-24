@@ -1,7 +1,7 @@
 // Scales a value by 5 when the key's entry in the navmesh manager's current mesh
 // (game/UnkNavMeshManager.h; the manager is created on first use) answers true. Skipped when
 // the low 16 bits of the key are all ones or the flag at 0x611 of the owner's linked object is
-// set.
+// set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"

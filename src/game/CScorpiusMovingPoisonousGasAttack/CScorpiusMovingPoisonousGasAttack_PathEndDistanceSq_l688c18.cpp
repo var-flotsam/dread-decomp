@@ -1,6 +1,6 @@
 // CScorpiusMovingPoisonousGasAttack's unit: the squared 2D distance from the actor to the end of the
 // Scorpius path it faces (its last point when the matrix entry m[2] is positive, else its first), or 0
-// when the path's last index is 0. Names and layouts are placeholders.
+// when the path's last index is 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "types.h"

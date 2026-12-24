@@ -2,7 +2,7 @@
 // player's shape touches the logic shape of the object named "LS_EmmyZone": the object is looked up by its id
 // in the game manager, its logic shape component is found (fn_7100a48b60), and the player's shape
 // (fn_7100976588 of the player's field at +0x1f8) is tested against it with the shape tester (created on first
-// use) with the identity transform. Names and layouts are placeholders.
+// use) with the identity transform. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

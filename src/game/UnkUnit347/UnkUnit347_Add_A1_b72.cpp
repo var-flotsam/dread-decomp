@@ -2,7 +2,7 @@
 // files it under the id in the owner's chained hash map at +0x10 (bucket = the string's 64-bit hash
 // at +0x30, halves xored, modulo the bucket capacity; the node goes at the head of its bucket chain
 // and the tail of the list of all nodes, as in src/base/UnkUnit204/UnkStrIdMapInsert_A1_b71.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

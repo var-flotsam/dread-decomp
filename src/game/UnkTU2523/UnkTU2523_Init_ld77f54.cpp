@@ -1,5 +1,6 @@
 // Unit 2523 (CEntity's unit): an entity's initialisation. Takes the source's flags, copies the character
-// class's values and keeps a copy of every sound path the sound system takes. Names and layouts are placeholders.
+// class's values and keeps a copy of every sound path the sound system takes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

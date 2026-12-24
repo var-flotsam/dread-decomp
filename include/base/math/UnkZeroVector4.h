@@ -1,7 +1,7 @@
 #pragma once
 
 // A read-only four-float vector in .rodata, (0, 0, 0, 0), that several units copy as a default colour or
-// offset. The name is a placeholder.
+// offset. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/CVector4D.h"
 

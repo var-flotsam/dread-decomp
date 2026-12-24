@@ -1,6 +1,6 @@
 // From unit 2656 of tools/tu_map.py (0x7101053650-0x7101053e24): arms the screen fade
 // (src/game/UnkScreenFade.cpp) with a colour, or, with no delay, starts it at once.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossAIComponent.h"
 #include "game/UnkFadeColor.h"
 #include "game/UnkGlobal_710b372a98.h"

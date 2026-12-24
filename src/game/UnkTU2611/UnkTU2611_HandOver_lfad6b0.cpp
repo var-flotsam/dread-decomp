@@ -1,5 +1,6 @@
 // The sub-area setup state's unit (tools/tu_map.py, unit 2611): hands every switched-on kind over
-// between the setups two ids name, each both ways (fn_7100fad6b0). Names and layouts are placeholders.
+// between the setups two ids name, each both ways (fn_7100fad6b0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

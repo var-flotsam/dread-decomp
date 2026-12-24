@@ -1,8 +1,8 @@
 // A function in the GUI::CMapMenuController unit: fn_7100b420b8 runs and clears the pending callback at
 // +0xb88 (object) / +0xb90 (function) with bit 0 of `flag`, clears +0x234, moves to the entry the object at
 // +0x928 names (its +0x10; 0x7fffffff without one, fn_7100b3e5ac), drops the key at 0x7172763d98 from the
-// GUI root's list and puts the in-game menu back in state 1 (fn_7100b2eaac). Names and layouts are
-// placeholders.
+// GUI root's list and puts the in-game menu back in state 1 (fn_7100b2eaac).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CIngameMenu.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"

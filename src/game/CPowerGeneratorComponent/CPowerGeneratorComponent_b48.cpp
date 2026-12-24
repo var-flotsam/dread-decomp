@@ -2,7 +2,8 @@
 // (the shape of CEventScenarioComponent_b46.cpp's fn_71007e15d0): clears +0x138, then, with a current
 // scenario (+0x608 of the game manager), looks the property's name up in the component's key list (+0x98,
 // count +0xa0; the values, 16 bytes each, at +0x90) and, when the game manager's blackboard has the
-// section named by the scenario id, reads the flag into +0x138. Names and layouts are placeholders.
+// section named by the scenario id, reads the flag into +0x138.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CPowerGeneratorComponent.h"

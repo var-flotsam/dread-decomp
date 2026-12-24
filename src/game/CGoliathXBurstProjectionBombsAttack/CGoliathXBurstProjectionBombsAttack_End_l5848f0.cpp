@@ -1,7 +1,7 @@
 // CGoliathXBurstProjectionBombsAttack's unit (tools/tu_map.py, unit 835): ends the attack: after the base
 // step, stops the owner's navigation when its current move is of kind 1, kills every burst-projection bomb
 // in the sphere list, clears track 0x40 of the owner's animation and drops the weak handle at +0x88.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

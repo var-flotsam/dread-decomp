@@ -3,7 +3,8 @@
 // state members are cleared, the position of the argument's node (+0x20, fn_7100206154) and the
 // vector at +0xb4 of its definition (+0x130) go to the current (+0x68, +0x74), start (+0x38, +0x44)
 // and slide (+0x1dc, +0x1e8) slots, then the base step runs (fn_71010ed98c, as in
-// src/game/CFixedCameraCtrl/CFixedCameraCtrl_b40.cpp). Names and layouts are placeholders.
+// src/game/CFixedCameraCtrl/CFixedCameraCtrl_b40.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraCtrl.h"
 #include "game/CEmmyFloorSlideCameraCtrl.h"
 #include "game/UnkXformNode.h"

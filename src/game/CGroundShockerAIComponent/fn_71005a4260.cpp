@@ -1,6 +1,6 @@
 // Destructor (fn_71005a4260) and deleting destructor (fn_71005a4304) of an object that embeds a
 // CGroundShockerAttack at +0x146d0: the attack's destructor (its listener at +0x40, then
-// CAttack's), then the base's (fn_71005a24b0).
+// CAttack's), then the base's (fn_71005a24b0). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 
 extern void* g_unk_7101a4ee08[];  // the object's vtable

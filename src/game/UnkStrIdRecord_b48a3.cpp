@@ -1,5 +1,5 @@
 // Unit 2201 (tools/tu_map.py, no name hint): constructor of a record holding a string id (copied),
-// two words, a pointer, a float and a flag. Names and layout are placeholders.
+// two words, a pointer, a float and a flag. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): lays the swarm's path out along the `side` and
 // `forward` directions, stopping at the first leg that is blocked, and tries a straight way instead when the swarm
-// stands between the path's end and the player. Names and layouts are placeholders.
+// stands between the path's end and the player. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CRedenkiSwarmControllerComponent.h"

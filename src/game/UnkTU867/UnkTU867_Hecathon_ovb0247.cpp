@@ -1,6 +1,6 @@
 // Unit 867 (tools/tu_map.py): the Hecathon AI components of the other actors in a list which are
 // within a distance (in the plane) of an origin actor, or have no offset set, are handed to
-// fn_71005ab918. Names and layouts are placeholders.
+// fn_71005ab918. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

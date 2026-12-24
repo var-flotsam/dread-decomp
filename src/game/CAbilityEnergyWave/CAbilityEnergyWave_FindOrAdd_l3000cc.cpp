@@ -1,5 +1,6 @@
 // CAbilityEnergyWave unit: the component's ability of a given name; when it has none, one is created
-// from its definition's reflected class, initialised and added to the list. Names and layouts are placeholders.
+// from its definition's reflected class, initialised and added to the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

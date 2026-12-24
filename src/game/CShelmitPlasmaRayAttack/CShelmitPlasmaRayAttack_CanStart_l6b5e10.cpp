@@ -1,6 +1,7 @@
 // CShelmitPlasmaRayAttack's unit (tools/tu_map.py): whether the plasma ray may start. After the base check, a
 // Shelmit in state 0 that nothing holds needs its charge full, and one in state 1 a clear line and the manager's
-// leave; in both the owner's target must still be alive. Names and layouts are placeholders.
+// leave; in both the owner's target must still be alive.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,6 @@
 // CPerceptionComponent: fn_71009c846c hands each entry of the list at +0x48 (count at +0x58) to
-// fn_7100f04498 together with the game manager's part at +0x1b00. Names and layouts are placeholders.
+// fn_7100f04498 together with the game manager's part at +0x1b00.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

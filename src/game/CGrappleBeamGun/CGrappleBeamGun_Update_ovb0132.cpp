@@ -3,7 +3,7 @@
 // +0x1240 of the game manager's id table (fn_7100839f68) unless the grapple state forbids it: in mode 2
 // when the state at +0x50 is 2 or the tunable's mode is 3 or 4; otherwise when a mode-3 link is held,
 // +0x1890 or +0x678 is set, fn_7100818978 refuses the target at +0x1888 or fn_71008408b0 accepts.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CGrappleBeamGun.h"
 #include "game/CPrimaryGun.h"

@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent's unit: the component's constructor. The vtable is stored with the
 // base's constructor; then a zeroed group holding one engine array, two more arrays (flags 0xf) and the
-// remaining fields. Names and layouts are placeholders.
+// remaining fields. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

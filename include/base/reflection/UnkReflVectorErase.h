@@ -1,7 +1,8 @@
 #pragma once
 
 // Erase slot (0x128) of the reflected 0x28-byte vectors of plain elements: a CRntVector followed by 0x18 bytes
-// of its own (their type descriptions give the size). Names and layouts are placeholders.
+// of its own (their type descriptions give the size).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

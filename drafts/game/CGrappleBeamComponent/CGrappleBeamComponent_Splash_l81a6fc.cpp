@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit: for every water pool the beam's segment crosses the surface of, finds where
 // it enters the water and, when that is near the pool's top, raises a splash there.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <math.h>
 

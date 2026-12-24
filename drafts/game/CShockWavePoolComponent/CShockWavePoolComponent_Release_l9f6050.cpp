@@ -1,6 +1,7 @@
 // CShockWavePoolComponent unit. fn_71009f6050: a release step; after the component base's (fn_71010c4230)
 // it hands the owner's +0x30 back to the active player's actor (fn_710116a170) when it had taken it, then
-// removes its two render items from the render manager. Names and layouts are placeholders.
+// removes its two render items from the render manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/UnkRenderManager.h"

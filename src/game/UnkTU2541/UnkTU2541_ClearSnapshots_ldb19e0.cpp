@@ -1,6 +1,6 @@
 // Unit 2541: stores an empty custom-data block under the eight "...LastTimeSnapShot" properties in the game
-// manager's archive blackboard (each unless it is locked), then saves the profile. Names and layouts are
-// placeholders.
+// manager's archive blackboard (each unless it is locked), then saves the profile.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/animation/CBlendSpaceResource.h"

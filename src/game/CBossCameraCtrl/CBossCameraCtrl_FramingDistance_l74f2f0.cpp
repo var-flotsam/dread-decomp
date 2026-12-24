@@ -1,5 +1,5 @@
 // CBossCameraCtrl's unit (1164): the camera distance that frames the box around the boss camera's
-// targets, clamped to the tunable range. Names and layouts are placeholders.
+// targets, clamped to the tunable range. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

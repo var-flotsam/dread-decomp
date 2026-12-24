@@ -1,6 +1,7 @@
 // CSpotLightComponent's unit (tools/tu_map.py): marks the light's block, hands the owner's position to the
 // component (its virtual at +0x168), and when the owner's angles moved by more than 0.001 from the cached
-// ones, caches them and points the light along x rotated by them. Names and layouts are placeholders.
+// ones, caches them and points the light along x rotated by them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU290.h"

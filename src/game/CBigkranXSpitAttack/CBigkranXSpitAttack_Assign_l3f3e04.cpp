@@ -1,7 +1,7 @@
 // CBigkranXSpitAttack's unit: the copy-assignment of a record of the attack (its vtable stays): the
 // plain members are copied, the two weak references take the weak handle of what the other's refer
 // to, the two slots are assigned by fn_71002a5d1c and the list at +0x100 by fn_71000cf3b4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAssignedSlot.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

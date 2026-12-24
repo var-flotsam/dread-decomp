@@ -1,5 +1,5 @@
 // From unit 1634 of data/tu_map.csv (base::reflection): resolves one step of a path in a class
-// object, by the field the step names. Names and layouts are placeholders.
+// object, by the field the step names. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResolvedValue.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

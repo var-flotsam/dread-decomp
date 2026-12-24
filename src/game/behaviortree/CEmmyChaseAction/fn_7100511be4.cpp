@@ -1,8 +1,8 @@
 // behaviortree::CEmmyChaseAction unit (tools/tu_map.py unit 801): starts the chase. After the base start it
 // resets the action's timers, takes the chase speed from the EMMY's AI list into the owner's animation values,
 // reads the chase id from the AI's blackboard, turns on every door's EMMY effect (when the tunable says so),
-// listens to the owner's animation component and its enemy movement, and refreshes the AI's ids. Names and
-// layouts are placeholders.
+// listens to the owner's animation component and its enemy movement, and refreshes the AI's ids.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

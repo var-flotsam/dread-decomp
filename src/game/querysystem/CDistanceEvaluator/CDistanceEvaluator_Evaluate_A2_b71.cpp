@@ -1,6 +1,7 @@
 // querysystem::CDistanceEvaluator's unit (tools/tu_map.py unit 380): the score of the distance between
 // two transforms (translation at +0x44/+0x54/+0x64), 1 at the range's minimum (+0x20) falling linearly
-// to 0 at its maximum (+0x24); 0 for an invalid range. Names are placeholders.
+// to 0 at its maximum (+0x24); 0 for an invalid range.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkDistanceTransform_A2_b71 {

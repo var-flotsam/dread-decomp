@@ -1,7 +1,7 @@
 // CForcedMovementAreaComponent unit (tools/tu_map.py): a release step. Hands +0x30 to the object
 // fn_710043acb4 finds for +0x18 (fn_71008659c4), takes the area's listener (+0x38) off every object the
 // references in the buckets at +0x48 hold, unregisters the area from the game manager under the unit's
-// id and runs the base step (fn_710024fad0). Names and layouts are placeholders.
+// id and runs the base step (fn_710024fad0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "game/CActorComponent.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"

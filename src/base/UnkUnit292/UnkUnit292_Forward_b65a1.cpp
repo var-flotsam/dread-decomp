@@ -1,5 +1,5 @@
 // Unit 292 of tools/tu_map.py (no reflected class): forwarders that pass their arguments on to a virtual
-// of an object held by the receiver. Names and layouts are placeholders.
+// of an object held by the receiver. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkForwardTarget292_b65a1 {

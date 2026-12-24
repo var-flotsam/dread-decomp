@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells the reflected collections a path of the scene is made of as members: a rail's sub-rails and their nodes

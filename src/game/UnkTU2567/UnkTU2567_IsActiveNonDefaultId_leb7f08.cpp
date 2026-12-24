@@ -1,5 +1,5 @@
 // Unit 2567: true when the object has a current entry with a non-zero weight and its owner's id is neither of two global ids.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"
 #include "types.h"

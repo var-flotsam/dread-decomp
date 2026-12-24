@@ -1,6 +1,7 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): rebuilds the mesh's named vertex lists from
 // the spawn points: for each spawn point's polygon shape, the list keyed by its id gets every mesh
-// vertex inside (or within one unit of) one of the shape's polygons. Names and layouts are placeholders.
+// vertex inside (or within one unit of) one of the shape's polygons.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkCloneRecords.h"
 #include "base/UnkNoArg.h"

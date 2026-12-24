@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkBumpTrack_b0141: one definition for the 3 sources that each wrote it out. Name and layout are placeholders.
+// UnkBumpTrack_b0141: one definition for the 3 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "types.h"
 

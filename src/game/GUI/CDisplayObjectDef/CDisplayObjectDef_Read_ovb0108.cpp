@@ -2,7 +2,7 @@
 // object read (fn_710104b540, src/game/CBlackboard/CBlackboard_Sections_ovb0026.cpp): reads the
 // object's name id, and, for a pointer, the id of the type it points to (the registered type
 // replaces the object's own when there is one), then reads the object as that type
-// (fn_7100b09820). Names and layouts are placeholders.
+// (fn_7100b09820). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

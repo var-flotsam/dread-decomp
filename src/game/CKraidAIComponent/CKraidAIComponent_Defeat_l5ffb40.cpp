@@ -1,6 +1,7 @@
 // CKraidAIComponent unit: what the component does when Kraid is defeated. It posts the "defeated"
 // message, runs the base handler (fn_71003aea40), wires up the stage targets and hands the AI manager
-// the death target, unregistering when the manager does not take it. Names and layouts are placeholders.
+// the death target, unregistering when the manager does not take it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

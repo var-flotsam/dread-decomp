@@ -2,7 +2,7 @@
 // component at +0x218 or the actor it acts against; true unless that component is in state 1; in
 // state 1 only while +0x149cc is 1, and then when its facing (the transform's +0x8) points away from
 // the target (signs of the facing and of the x offset differ) or is not yet decided (|facing| < 0.9).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"

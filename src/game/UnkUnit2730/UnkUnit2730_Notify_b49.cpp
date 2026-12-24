@@ -1,6 +1,6 @@
 // Unit 2730 (tools/tu_map.py; no reflected class): fn_7101197cbc calls every callback in the list at
 // +0x30 (count +0x38; each a context and a function) with the value at +0x58 and 3, then hands the render
-// manager to fn_710021a114 (in its unit). Names and layouts are placeholders.
+// manager to fn_710021a114 (in its unit). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "types.h"
 

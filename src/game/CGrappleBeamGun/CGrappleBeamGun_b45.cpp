@@ -1,6 +1,6 @@
 // CGrappleBeamGun's unit (tools/tu_map.py; the name from reflection): with the flag at +0x1890
 // clear, true when the link at +0x1888 names no object, else whether the object's part at +0x490
-// is in state 1 (false without one). Names are placeholders.
+// is in state 1 (false without one). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGrapplePart_b45a2 {

@@ -1,5 +1,5 @@
 // From CSubAreaManager's unit: the 0x188-byte record (in the array at +0x860, count at +0x868) whose
-// first word is the given key, or null. Names and layouts are placeholders.
+// first word is the given key, or null. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSubAreaRecord {

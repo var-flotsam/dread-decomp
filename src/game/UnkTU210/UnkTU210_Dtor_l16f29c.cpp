@@ -1,6 +1,6 @@
 // A unit with no known name (tools/tu_map.py unit 210): a GPU particle emitter's destructor. Hands its two
 // buffers back to the free list, frees the index array, destroys the owned children of its two lists and
-// then its buffer members in reverse order. Names and layouts are placeholders.
+// then its buffer members in reverse order. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU210.h"

@@ -1,7 +1,7 @@
 // CEmmyForestAIComponent's unit (tools/tu_map.py unit 784): a reflected invoker on the component (+8 of the
 // object): clears the byte at +0x2a700, then looks up two named entries (the unit's static ids) in the list
 // owner reached through +0x29558 (+0x10 of it; fn_7100772cb0) and passes each one found (+0x58 of it) to
-// fn_710110f8ac. Returns the empty value. Names and layouts are placeholders.
+// fn_710110f8ac. Returns the empty value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEmmyForestAIComponent.h"
 #include "game/UnkTU1176.h"

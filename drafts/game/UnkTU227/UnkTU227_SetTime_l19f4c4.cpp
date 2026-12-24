@@ -1,5 +1,6 @@
 // Unit 227: moves a light to a time on its curves: past the end the time holds there or starts over; every
-// curve the light has is sampled and gives the light its value. Names and layouts are placeholders.
+// curve the light has is sampled and gives the light its value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedCurve.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkTU227.h"

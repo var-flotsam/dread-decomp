@@ -1,6 +1,6 @@
 // Unit 1102 (CXParasiteAIComponent hint): replaces the component's entries (+0x14740) with the weak
 // handles of the spawn points registered for the targets of a list of breakable parts.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/CAISmartObjectComponent.h"

@@ -1,6 +1,6 @@
 // Unit 2559: the tooltip conditions that hold now, one bit per ETooltipCond: the items the player owns, the
-// cutscenes and rooms on record, the state of the central units and the boss being fought. Names and layouts are
-// placeholders, except the conditions' (reflection).
+// cutscenes and rooms on record, the state of the central units and the boss being fought.
+// Inferred names, layouts and comments are unchecked unless marked, except the conditions' (reflection).
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

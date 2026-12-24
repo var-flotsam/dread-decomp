@@ -1,7 +1,7 @@
 // CSwarmControllerComponent's unit: removes a member from group `index` of the swarm's groups (the array at +0x1a8,
 // fn_71007410a4 gives the group, as src/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_b40.cpp),
-// closing the gap with memcpy (as the original does); when the group is left empty, hands it to fn_710074bdd4 with 1.5. Names and layouts
-// are placeholders.
+// closing the gap with memcpy (as the original does); when the group is left empty, hands it to fn_710074bdd4 with 1.5.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "types.h"

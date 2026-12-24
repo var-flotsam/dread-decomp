@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent): whether the target counts as close to the EMMI, from a measured distance
-// or, without one, from the target's place relative to the actor's facing. Names and layouts are placeholders.
+// or, without one, from the target's place relative to the actor's facing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkActorPosition.h"

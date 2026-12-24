@@ -1,5 +1,6 @@
 // Unit 2567 (the minimap's items): resets an item's selected alpha and size modifiers: each gets the
-// default curve settings and is snapped back to its off value. Names and layouts are placeholders.
+// default curve settings and is snapped back to its off value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"

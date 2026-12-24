@@ -1,5 +1,6 @@
 // Unit 8 of tools/tu_map.py (no name hint): sets up the unit's first global, a palette of packed RGBA colours (one
-// of them a darkened copy of another) followed by its default settings. Names and layouts are placeholders.
+// of them a darkened copy of another) followed by its default settings.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"

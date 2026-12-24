@@ -1,6 +1,6 @@
 #pragma once
 
-// Unit 2569 of tools/tu_map.py. Declarations only; names and layouts are placeholders.
+// Unit 2569 of tools/tu_map.py. Declarations only; inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

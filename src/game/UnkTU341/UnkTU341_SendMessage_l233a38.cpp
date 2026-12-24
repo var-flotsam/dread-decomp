@@ -1,5 +1,6 @@
 // Unit 341 (CActor): hands a message to the actor's components: to all of them when it names none, else to
-// the named one, by calling its reflected function of that name. Names and layouts are placeholders.
+// the named one, by calling its reflected function of that name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CStrId.h"

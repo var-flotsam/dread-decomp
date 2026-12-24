@@ -1,6 +1,6 @@
 // From unit 2734 of tools/tu_map.py (no reflected class): whether a hashed set of objects holds the
 // given one. Nodes chain at +0x50 with the object first; an object hashes by its 64-bit id at +0x30
-// (the two halves xored), modulo the bucket count. Names and layouts are placeholders.
+// (the two halves xored), modulo the bucket count. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSetObject {

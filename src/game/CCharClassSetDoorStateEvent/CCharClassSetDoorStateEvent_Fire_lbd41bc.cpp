@@ -1,6 +1,7 @@
 // CCharClassSetDoorStateEvent's unit (tools/tu_map.py): the event's fire. Outside the two boss presentations that
 // drive their own doors, it opens or closes the door, platform, trap or valve the event names, sets the speed of
-// its animation and, without sound, mutes the entities it moved. Names and layouts are placeholders.
+// its animation and, without sound, mutes the entities it moved.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"

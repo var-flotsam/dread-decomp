@@ -1,5 +1,5 @@
 // UnkTU46: tells whether a pad button was let go this frame (held the frame before, not held now).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPadButtons_b0232;

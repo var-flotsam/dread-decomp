@@ -1,7 +1,7 @@
 // Copies of fn_7100124344 (src/compiler_id/fn_7100124344.cpp), which the binary
 // repeats at other addresses: fn_710012431c.
 // Resolve a 32-bit handle to a 0x48-byte pool slot; the slot index lives in
-// bits 16..30 of the handle.
+// bits 16..30 of the handle. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkPool_0x48.h"
 #include "game/UnkTU109.h"
 #include "types.h"

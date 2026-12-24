@@ -1,6 +1,6 @@
 // Unit 2730 (the cutscene manager): a scene starts: the manager takes a counted reference to it, sets up the
 // render, HUD, team and rumble state for it, stops the boss timelines, fades the music and tells its listeners.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"

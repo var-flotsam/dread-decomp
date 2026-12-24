@@ -1,7 +1,7 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): stores the energy at +0xd8; going from none to some gives the
 // player the key g_unk_7101648d20 (fn_7100d7c828), any energy runs fn_7100301ac8; a pending refresh (+0xd2)
-// is cleared and every child (+0x40, count +0x48) gets fn_71002f8848 and slot 0xa0 with true. Names and
-// layouts are placeholders.
+// is cleared and every child (+0x40, count +0x48) gets fn_71002f8848 and slot 0xa0 with true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbility.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

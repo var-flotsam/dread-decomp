@@ -1,4 +1,5 @@
 // The GUI's frame scale helpers (game/UnkGuiFrames.h), in the GUI manager's unit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiFrames.h"
 #include "base/math/CVector.h"
 #include "game/UnkGuiRoot.h"

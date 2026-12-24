@@ -1,6 +1,7 @@
 // CVideoManagerComponent's unit: the component's constructor. On the component base (fn_71010c4148):
 // the vtable, then the two videos' string ids (+0x40, +0x48) and file paths (+0x50, +0x58), each
-// built empty and then set to the global empty id or path. Names and layouts are placeholders.
+// built empty and then set to the global empty id or path.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

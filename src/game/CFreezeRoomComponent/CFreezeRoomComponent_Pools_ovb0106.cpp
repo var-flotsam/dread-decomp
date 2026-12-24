@@ -1,4 +1,5 @@
-// CFreezeRoomComponent's unit (tools/tu_map.py unit 1537). Names and layouts are placeholders.
+// CFreezeRoomComponent's unit (tools/tu_map.py unit 1537).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

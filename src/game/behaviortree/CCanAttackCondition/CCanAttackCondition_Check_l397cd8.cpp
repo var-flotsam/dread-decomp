@@ -1,5 +1,6 @@
 // behaviortree::CCanAttackCondition's unit (tools/tu_map.py): whether the actor can attack its target with
-// the named attack (or the AI's current one, or one the AI picks). Names and layouts are placeholders.
+// the named attack (or the AI's current one, or one the AI picks).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

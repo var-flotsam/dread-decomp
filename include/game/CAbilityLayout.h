@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The objects of CAbilityEnergyWave's unit (tools/tu_map.py unit 429), as far as its hand-written sources

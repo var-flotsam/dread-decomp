@@ -1,5 +1,6 @@
 // Unit 324 of tools/tu_map.py: a media instance. Starts a prepared instance (state 3): tells the listeners
-// (state 4), creates the tracks for its two sources and settles in state 5. Names and layouts are placeholders.
+// (state 4), creates the tracks for its two sources and settles in state 5.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "game/UnkMutexLock.h"

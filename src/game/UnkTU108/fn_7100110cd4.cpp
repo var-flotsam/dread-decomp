@@ -1,6 +1,6 @@
 // Unit 108: intersects the segment a-b with a plane given by a point and a normal; returns 1 and writes
 // the crossing point when it lies on the segment, 2 when the segment runs in the plane, else 0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): the material's destructor: empties it
 // (fn_71001a6418), frees its ids, value blocks and passes, releases its key and resources, destroys
-// its header blocks and runs the base destructor. Names and layouts are placeholders.
+// its header blocks and runs the base destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntVector.h"

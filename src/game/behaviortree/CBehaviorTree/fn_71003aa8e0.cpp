@@ -1,7 +1,7 @@
 // behaviortree::CBehaviorTree (unit 548): takes the first pending entry off the list and runs its
 // node for one step; a finishing status (5 or 6, or 7) is reported to the node's listener, and
 // any other status puts the entry back at the end of the list. False when the list is empty or
-// the entry has no node. Names and layouts are placeholders.
+// the entry has no node. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

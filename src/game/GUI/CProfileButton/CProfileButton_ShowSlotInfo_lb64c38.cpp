@@ -1,6 +1,6 @@
 // GUI::CProfileButton's unit (tools/tu_map.py): with the main menu up, shows the "SlotInfoComposition"
 // of the button's save slot when the slot holds a game, else the "EmptyContent" container, then runs the
-// base update. Names and layouts are placeholders.
+// base update. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

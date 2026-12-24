@@ -1,5 +1,5 @@
 // UnkTU2523 (tools/tu_map.py unit 2523): clears every one of an object's 42 pointer slots (at +0x1b8) that
-// points at a given object. Names and layouts are placeholders.
+// points at a given object. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSlotOwner_ld7a6b0 {

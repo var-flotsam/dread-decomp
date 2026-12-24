@@ -1,7 +1,7 @@
 // In the CCharacterMovement unit: clears the flag at +0x396 and hands the owner at +0x30 and the
 // block at +0x280 to the collision manager (created on first use, as
-// src/game/CCollisionComponent/fn_7100863a8c.cpp does) through fn_7100d47d1c. Names and layouts
-// are placeholders.
+// src/game/CCollisionComponent/fn_7100863a8c.cpp does) through fn_7100d47d1c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkTU2506.h"

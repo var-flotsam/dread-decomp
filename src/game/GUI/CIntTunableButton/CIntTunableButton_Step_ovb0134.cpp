@@ -3,7 +3,7 @@
 // (+0x2c8). The label (+0x2a8) shows the value's entry from the button's text table (+0x2b8), or the
 // number itself when there is none, and is refreshed; a bound reflected object (+0x2d0) and field
 // (+0x2d8) get the new value (fn_71000e7a80, like CBoolTunableButton's toggle), and a script name
-// (+0x2e0) is called with it (fn_7100000790, "i"). Names and layouts are placeholders.
+// (+0x2e0) is called with it (fn_7100000790, "i"). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

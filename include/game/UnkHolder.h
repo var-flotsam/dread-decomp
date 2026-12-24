@@ -1,7 +1,8 @@
 #pragma once
 
 // UnkHolder: a value-or-reference holder of a string id and an array. Kind 1 holds them in place, kind 2
-// points at them (UnkPairRef), kind 0 is empty. Name and layout are placeholders; the binary has two copies
+// points at them (UnkPairRef), kind 0 is empty. Inferred names, layouts and comments are unchecked unless marked;
+// the binary has two copies
 // of its functions (CNavMeshItemComponent's and CBreakableTileGroupComponent's units).
 #include <new>
 

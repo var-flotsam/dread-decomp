@@ -1,6 +1,6 @@
 // animtree::CLayerNode's unit (tools/tu_map.py unit 414): the evaluation (fn_71002e46f8). The base child's
 // channels 1 and 2 are copied into the pose, then the layer child's are blended in by its own weight
-// (+0x64). Names and layouts are placeholders.
+// (+0x64). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAnimChannel_ovb0125.h"
 #include "game/UnkAnimChildren_ovb0125.h"
 #include "game/UnkAnimEvalNode_ovb0125.h"

@@ -2,7 +2,7 @@
 // clamped to [0, 0.016]; unless the missile is held (+0x608, while the owner's animation runs a fixed
 // action), the time at +0x5d4 advances, the speed at +0x674 eases from +0x66c to +0x670 between the times
 // at +0x664 and +0x668, and the velocity at +0x4b8 is rescaled to that speed. Then the base update
-// fn_7100ac3a78 runs. Names and layouts are placeholders.
+// fn_7100ac3a78 runs. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CProjectileMovement.h"

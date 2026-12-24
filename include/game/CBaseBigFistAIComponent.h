@@ -2,7 +2,7 @@
 
 // CBaseBigFistAIComponent: functions of this translation unit that other files call (tools/tu_map.py unit 591,
 // 0x71003e53c0-0x71003e70d8). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBigFistAI_gla;

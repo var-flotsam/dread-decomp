@@ -1,6 +1,6 @@
 // Unit 356, fn_7100282c4c: the copy assignment of a settings struct. It copies the leading words, shares
 // the other's weak handle unless assigned to itself, then copies the settings groups after it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkInner_l282c4c {

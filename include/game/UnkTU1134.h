@@ -2,7 +2,7 @@
 
 // UnkTU1134: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1134,
 // 0x710070d188-0x710070e70c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTrackObject_7101178010;

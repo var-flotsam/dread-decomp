@@ -2,7 +2,7 @@
 // reflection descriptor points to (fn_0x28). After the base AI component constructor (fn_71005a2480) it sets
 // the vtable and clears the fields from +0x146d8 to +0x14708 (two of them set to -1), then runs the class entries
 // (fn_7100023854). Defined under the `void()` symbol src/reflection/CBatalloonAIComponent.cpp declares (the b64a4
-// alias pattern). Names and layouts are placeholders.
+// alias pattern). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "types.h"
 

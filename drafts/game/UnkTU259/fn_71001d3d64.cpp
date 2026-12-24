@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system's unit): sets one light's shader constants (kind, range, cone,
 // position, direction and colour) on the overlay program, by the light's kind.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkTU180.h"

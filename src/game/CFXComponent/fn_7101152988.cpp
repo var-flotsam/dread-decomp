@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py): creates the effect a description names, adds it to the component under
 // the description's name and sets it up (attachment, size, colour).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/color/CColor4F.h"

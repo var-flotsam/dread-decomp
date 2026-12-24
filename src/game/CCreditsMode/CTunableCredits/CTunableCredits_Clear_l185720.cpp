@@ -1,6 +1,7 @@
 // CCreditsMode::CTunableCredits unit (tools/tu_map.py): clears the credits screen. Drops every entry of
 // the list at +0x98 (its GUI object and its text), removes the four GUI objects at +0x60 and hides and
-// releases the two counted holders at +0xa70 and +0xa78. Names and layouts are placeholders.
+// releases the two counted holders at +0xa70 and +0xa78.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/CEvent.h"

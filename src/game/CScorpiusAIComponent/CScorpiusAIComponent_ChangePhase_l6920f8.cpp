@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit (unit 1027): moves the phase at `current` to `phase`; with `notify`, plays the
 // transition's timeline id and writes a tunable float through reflection. The phase is then recorded at the
-// front of a bounded history list, dropping the oldest entry when full. Names and layouts are placeholders.
+// front of a bounded history list, dropping the oldest entry when full.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"

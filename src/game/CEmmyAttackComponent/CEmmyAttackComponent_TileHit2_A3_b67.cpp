@@ -2,8 +2,8 @@
 // fn_710056ab74 (CEmmyAttackComponent_TileHit_A3_b64.cpp). When the other side's object (+0x10, +0x10,
 // +0x10) is a CBreakableTileGroup the hit is taken (true), and when the owner's part at +0x260 says no
 // (fn_710113d83c), the tile at the hit's +0x24 (fn_7100ca2048), unless of kind 2, is broken (state 2)
-// when its state is 1, 2 or 7. Any other object goes to the base handler (fn_7101137df8). Names and
-// layouts are placeholders.
+// when its state is 1, 2 or 7. Any other object goes to the base handler (fn_7101137df8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"

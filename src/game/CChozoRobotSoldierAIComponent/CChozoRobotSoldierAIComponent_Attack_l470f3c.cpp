@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit: picks the attack the robot soldier starts against its target (a
 // fixed attack, else one chosen by the current state) and starts it; with none, slot 0x220 is told.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

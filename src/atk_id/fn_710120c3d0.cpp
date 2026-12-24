@@ -1,4 +1,5 @@
 // nn::atk::detail::AdvancedWaveSound vtable slot 0x28: a flag gated by another flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAdvancedWaveSound {

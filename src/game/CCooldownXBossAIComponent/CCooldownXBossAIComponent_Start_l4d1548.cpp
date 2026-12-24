@@ -1,6 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): the start step. After the boss start it copies
 // the target's four values, switches the two linked entities off, recreates the colliders, listens to the
-// owner's animation, draws the first timer and starts the camera. Names and layouts are placeholders.
+// owner's animation, draws the first timer and starts the camera.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

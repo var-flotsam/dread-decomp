@@ -1,6 +1,6 @@
 // Unit 2607 (tools/tu_map.py): starts the environment fade's channel 9, a range of two floats, from the range the
 // environment manager's light object has now (from where it goes when there is none).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection.h"

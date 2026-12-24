@@ -2,7 +2,7 @@
 // notifies the owner's (+0x30) objects at +0x200 (vf_0x1e8 with 1) and +0x1d8 (fn_7100871d7c), sends the owner's
 // track (+0x220) its hash with mode 1 when the life changed and `flag` is set, then, when the handle at
 // +0x240 still has a target, places the owner at the target's position and drops the handle. Returns
-// whether the life changed. Names and layouts are placeholders.
+// whether the life changed. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharacterLifeComponent.h"
 #include "game/CInputComponent.h"

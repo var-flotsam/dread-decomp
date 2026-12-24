@@ -1,7 +1,7 @@
 // Copy and move constructors of a record holding three string ids (taken over by the move,
 // leaving the pool's empty string), plain values copied as blocks, an object copied or moved out
 // of line (fn_710007ea60, fn_710007eab4) and a string with 0x20 bytes of inline storage (always
-// copied). Also a word/record pair's constructors.
+// copied). Also a word/record pair's constructors. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkBufferString.h"

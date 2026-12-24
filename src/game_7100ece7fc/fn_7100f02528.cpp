@@ -1,7 +1,7 @@
 // Destructors (complete and deleting) of two objects that each hold a list of reference nodes
 // (keyed in the first, as in fn_7100f00af4's list): restore the vtable, release each node's
 // reference and free the node through the list's allocator, then empty the list (the deleting
-// ones then free the object).
+// ones then free the object). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2578.h"

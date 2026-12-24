@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // fn_7100de8f78 (src/game_hi/fn_7100de8f78.cpp): returns a new reference to a string id and records

@@ -1,5 +1,5 @@
 // Clears a record: destroys its owned object (through its vtable slot at +0x10) and resets its string id
-// to the empty one.
+// to the empty one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

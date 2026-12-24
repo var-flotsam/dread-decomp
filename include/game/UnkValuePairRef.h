@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkValuePairRef: one definition for the 13 sources that each wrote it out. Name and layout are placeholders.
+// UnkValuePairRef: one definition for the 13 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <class X, class Y>

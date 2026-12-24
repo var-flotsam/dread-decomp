@@ -4,7 +4,7 @@
 // message's flag (+8) is set, a parameter block (vtable 0x7101a2e208, as in
 // src/game/CChozoCommanderAIComponent/fn_7100453eec.cpp) goes to the owner's object at +0x218;
 // otherwise the flag at +0x121e is stored in the blackboard section (as fn_71006395fc in
-// CPoisonFlyAIComponent_b36.cpp). Names and layouts are placeholders.
+// CPoisonFlyAIComponent_b36.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

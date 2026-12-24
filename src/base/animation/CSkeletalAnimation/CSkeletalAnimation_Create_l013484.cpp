@@ -1,5 +1,6 @@
 // base::animation::CSkeletalAnimation's unit: creates the animation instance for an animation file path
-// (empty when the path is empty or the registry has no such resource). Names and layouts are placeholders.
+// (empty when the path is empty or the registry has no such resource).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x7100014160, so it is declared under that address before <functional> defines it.

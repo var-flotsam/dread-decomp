@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system's unit): binds one draw item's program and sets its shader constants
-// (the named constants, the tint, the depth parameters), then draws it. Names and layouts are placeholders.
+// (the named constants, the tint, the depth parameters), then draws it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

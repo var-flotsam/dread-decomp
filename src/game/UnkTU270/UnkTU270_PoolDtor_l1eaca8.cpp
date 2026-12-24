@@ -1,5 +1,6 @@
 // Unit 270: the destructor of the pool of 25000 placed entries: frees the buffer of seen entries, clears and frees
-// the tree, then destroys every entry (box, then sphere), last first. Names and layouts are placeholders.
+// the tree, then destroys every entry (box, then sphere), last first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU270.h"

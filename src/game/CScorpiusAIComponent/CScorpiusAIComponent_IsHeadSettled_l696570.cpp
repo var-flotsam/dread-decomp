@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit: true when none of six timeline ids is playing and the head's progress has
 // reached the target its state asks for (0 unless the state is 2 or 3). Before the tunable time at +0x40 only
-// state 2 counts, and only during the avoid-medium-head-position track. Names and layouts are placeholders.
+// state 2 counts, and only during the avoid-medium-head-position track.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/IsNear.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassScorpiusAIComponent.h"

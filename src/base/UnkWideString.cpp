@@ -1,5 +1,6 @@
 // A conversion from the game's 32-bit character strings to base::global::CRntString (from the unit
 // tools/tu_map.py names after nn::time, unit 45). Holds fn_710006c080.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntString.h"

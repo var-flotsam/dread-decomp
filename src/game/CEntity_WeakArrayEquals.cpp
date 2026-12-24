@@ -1,6 +1,6 @@
 // CEntity unit: equality of two arrays of weak references (data, count): the same count and, element
 // by element, the same target (a reference's block holds it at +0x10; an empty reference has none).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntityRefBlock {

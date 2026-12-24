@@ -1,4 +1,5 @@
 // Copy constructor of a three-level class whose last level also holds a refcounted pointer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CCooldownXBossAttack.h"

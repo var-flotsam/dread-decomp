@@ -1,6 +1,6 @@
 // CPlatformTrapGrapplePointComponent's unit: on grab, requests a state of the owner's (+0x30) state machine
 // and tells the game manager; on release, asks the owner's animation (+0x220) for a follow-up action.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/CPlatformTrapGrapplePointComponent.h"

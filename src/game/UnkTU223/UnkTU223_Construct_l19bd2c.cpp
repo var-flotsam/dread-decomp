@@ -1,6 +1,6 @@
 // Unit 223: constructor of the class with vtable unk_7101a1e248 (two pooled buffers, a shared index
 // buffer, two identity matrices and a string id); it also resets the global screen corners.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

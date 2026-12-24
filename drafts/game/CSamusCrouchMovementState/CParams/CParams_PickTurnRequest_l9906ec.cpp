@@ -1,6 +1,6 @@
 // CSamusCrouchMovementState::CParams unit: fn_71009906ec picks the request to send to the target at +0x8
 // while crouched: the turn-around ones from the movement's speed and angle, else the ground ones from
-// the track requests. Names and layouts are placeholders.
+// the track requests. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

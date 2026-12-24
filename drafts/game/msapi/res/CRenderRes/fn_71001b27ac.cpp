@@ -1,7 +1,7 @@
 // msapi::res::CRenderRes's unit: the load step of a render resource. After the base load it reads the
 // four-character tag of the stream's header and makes the data object of that kind (model, shader, texture,
 // animation, font, particle system and the others), stores the kind and answers whether data exists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene): libc++'s std::stable_sort helpers instantiated for a list of tree nodes (through
-// the game's own iterator class), deepest subtree first. Names and layouts are placeholders.
+// the game's own iterator class), deepest subtree first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "types.h"

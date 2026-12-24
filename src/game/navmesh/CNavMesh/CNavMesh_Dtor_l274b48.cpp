@@ -1,7 +1,7 @@
 // navmesh::CNavMesh (tools/tu_map.py unit 355): the destructor. After the mesh's own clean-up
 // (fn_7100274df0) it frees the arrays and tables the constructor (fn_71002747f8, CNavMesh_Misc_ovb0018.cpp)
-// builds, last to first, then the link groups at +0x10 and the game object base. Names and layouts are
-// placeholders.
+// builds, last to first, then the link groups at +0x10 and the game object base.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "game/CGameObject.h"

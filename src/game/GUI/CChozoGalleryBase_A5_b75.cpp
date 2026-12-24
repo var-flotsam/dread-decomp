@@ -3,7 +3,7 @@
 // constructor fn_71011d8d24, vtable g_unk_7101a98af8, the watch callback bound to fn_7100af9cd0, the entry
 // array (+0x258) and the revealed-index array (+0x280). The rest: the event handler (fn_7100af8450), confirm
 // (fn_7100af8cf4), next and previous visible entry (fn_7100af9108, fn_7100af94e4) and the reveal queue's step
-// (fn_7100af999c). Names and layouts are placeholders.
+// (fn_7100af999c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"

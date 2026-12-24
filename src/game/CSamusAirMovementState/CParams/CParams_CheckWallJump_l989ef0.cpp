@@ -1,7 +1,7 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): looks for a wall beside the player in the
 // air, with a box of three quarters of the player's size put on the side the player faces. Keeps the lowest
 // hit, a magnetic surface's hit, and the direction the player faced when the wall was found; `keep` leaves that
-// state as it is. Names and layouts are placeholders.
+// state as it is. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

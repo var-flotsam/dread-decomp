@@ -1,7 +1,7 @@
 // Two more members of the track-value resolver family (src/game/UnkTrackValueResolve_b46.cpp,
 // fn_7100ffe02c), in unit 596 (tools/tu_map.py, no class hint): a word and a three-float vector,
 // stored (kind 1) or given through a pointer to each part (kind 2), copied into the result, which is
-// left empty (kind 0) for anything else. Names and layouts are placeholders.
+// left empty (kind 0) for anything else. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

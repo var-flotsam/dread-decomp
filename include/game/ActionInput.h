@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The player's input as actions (the names are inferred: no RTTI, reflected type or string names them). Each update

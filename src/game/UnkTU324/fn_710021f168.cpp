@@ -1,5 +1,6 @@
 // Unit 324 (media instance): sets the state at +0x2c under the listener lock, keeping the old one at +0x30,
-// and tells the listeners unless the new state is 1. Names and layouts are placeholders.
+// and tells the listeners unless the new state is 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU324.h"
 #include "game/media/UnkMedia324.h"

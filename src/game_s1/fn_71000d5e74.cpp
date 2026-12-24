@@ -1,7 +1,7 @@
 // A copy of fn_7100ad2728 (src/game_aca57c/fn_7100ad2728.cpp) for 0x18-byte records destroyed by
 // fn_71000a1c60: a value and a pointer bound to a pair that refers to them (state 2) while the
 // pointer is set, built from the pointer its first argument holds and assigned to the second:
-// fn_71000d5e74.
+// fn_71000d5e74. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkBoundPair.h"

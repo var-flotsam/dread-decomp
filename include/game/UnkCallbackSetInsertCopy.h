@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The insert of a copied element before the end, shared by the arrays of callback sets

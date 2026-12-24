@@ -1,5 +1,6 @@
 // CDoorCentralUnitLifeComponent unit (tools/tu_map.py, the name from reflection): whether `part` is
-// named "eye" (its string id at +0x20 against a function-local static id). Names are placeholders.
+// named "eye" (its string id at +0x20 against a function-local static id).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

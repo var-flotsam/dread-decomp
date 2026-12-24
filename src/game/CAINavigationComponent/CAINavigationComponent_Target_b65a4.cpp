@@ -2,7 +2,7 @@
 // component's +0xb0 holds a table of objects by kind; its first entry's +0x10 is the current record,
 // whose kind (+0x10) picks the object: kind 1 and kind 7 copy the position kept deep inside their
 // object (+0x3810c, +0x3811c), kind 2 gives the x/y at +0xdc of its object with z 0. Returns whether a
-// position was written. Names and layouts are placeholders.
+// position was written. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkNavVec_b65a4 {

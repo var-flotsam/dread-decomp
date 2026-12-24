@@ -1,7 +1,7 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): when `key` is in the flat map at +0x140
 // (values, keys, count), moves it from the bucket its object's id names (key +0x10, its +0x20) to
 // `id`: the counters of the vector at +0x190 (grown on demand, fn_710008c504) drop and rise by one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

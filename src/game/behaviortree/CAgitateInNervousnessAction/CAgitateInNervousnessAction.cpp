@@ -2,7 +2,7 @@
 // per-frame step. While active (+0x2c) the timer at +0x34 runs up to the limit at +0x30 (then the action
 // ends: 5), restarting when it passes the CSabotoruAIComponent's own period (+0x1128); then, unless the
 // owner's character class plays the animation named at +0x38, fn_71006749bc starts it. Returns 2
-// (running). Names and layouts are placeholders.
+// (running). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

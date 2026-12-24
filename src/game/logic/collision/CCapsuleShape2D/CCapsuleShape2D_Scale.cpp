@@ -1,6 +1,6 @@
 // game::logic::collision::CCapsuleShape2D: scaling the shape by a 2D factor, the field at +0xb4 by
-// its x and the one at +0xb0 by its y, then the shape's update (vtable slot 0x80). Field names are
-// placeholders.
+// its x and the one at +0xb0 by its y, then the shape's update (vtable slot 0x80).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

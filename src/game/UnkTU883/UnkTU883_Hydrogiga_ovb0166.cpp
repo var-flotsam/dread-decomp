@@ -5,7 +5,7 @@
 // component's flag (+0x149b9) is set (as src/game/CQuetzoaXAIComponent/CQuetzoaXAIComponent_List_ovb0134.cpp);
 // the number of its two parts whose value at +0x4bc has reached the one at +0x4b0; and applying a colour to
 // every slot of an actor's shape through the material table (fn_7100926874,
-// src/game/CMaterialFXComponent/fn_7100926874.cpp). Names and layouts are placeholders.
+// src/game/CMaterialFXComponent/fn_7100926874.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkSList.h"
 #include "base/global/CRntSmallDictionary.h"

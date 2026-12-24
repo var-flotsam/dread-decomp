@@ -4,7 +4,7 @@
 // (+0x280), and, when the owner has its motor (+0x1d0), the collision (+0x2a0) refreshed, "bIsDying" stored
 // in the blackboard section g_unk_71726b7cb8 (false), the motor switched on at its own speed, a death
 // request sent to the animation (+0x220) and the timeline (+0x2e8) id g_unk_7101649ce0 set to the
-// all-flags mask. Names and layouts are placeholders.
+// all-flags mask. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkActionSend.h"

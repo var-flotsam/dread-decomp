@@ -1,6 +1,6 @@
 // GUI::CScene3D's unit: the render pool's creator for tagged scene objects named `id` and loaded from a file
 // path; one that fails to load is destroyed and freed, the rest are added to the pool's chained hash map and
-// returned (also through `out`). Names and layouts are placeholders.
+// returned (also through `out`). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU123.h"
 #include "types.h"
 #include "base/core/AssetName.h"

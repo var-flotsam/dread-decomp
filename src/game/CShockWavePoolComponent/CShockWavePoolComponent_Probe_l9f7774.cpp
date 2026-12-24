@@ -1,5 +1,6 @@
 // CShockWavePoolComponent (unit 1506): takes the wave's direction from a virtual, hands it on, then casts a ray
-// from just above the owner's position along it and flags +0x2a6 on a hit. Names and layouts are placeholders.
+// from just above the owner's position along it and flags +0x2a6 on a hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"

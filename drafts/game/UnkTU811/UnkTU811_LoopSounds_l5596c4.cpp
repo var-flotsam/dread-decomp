@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): keeps the EMMI's three looping sounds (+0x294e8) in step with its
 // state. When it is stopped (fn_71005436e8) or its owner's state is 2 they fade out; otherwise the first
 // plays whenever it is not playing, and the other two play or fade out as the flag at +0x14c5a says.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"

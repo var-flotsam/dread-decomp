@@ -2,7 +2,8 @@
 // the callbacks to call when a tunable changes, kept in two parallel arrays, a group's creation
 // (fn_710013c2ac appends one under a name; fn_710013ef1c builds one by taking another's members over), a
 // tunable's value as text (fn_710013ab54), setting a named tunable's field from a value (fn_710013c4b4) and
-// the second tunables file's read into the registry (fn_710013af08). Names and layouts are placeholders.
+// the second tunables file's read into the registry (fn_710013af08).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

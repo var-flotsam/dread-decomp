@@ -1,7 +1,7 @@
 // CMaterialFXComponent unit (tools/tu_map.py, the name from reflection): a record's constructor,
 // fn_71009271d4. Two 16-byte values (colours or vectors, copied a word at a time) and a value are
 // stored, and the string id is held by a member record that takes it by value (so a temporary copy
-// is made and released around it). Names and layouts are placeholders.
+// is made and released around it). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -3,6 +3,7 @@
 // constructor builds the pool in place: the empty string, the hash set with its node allocator,
 // and the empty string's node in the set; it publishes the pool in its global last. The destructor
 // frees the nodes and clears the global. Layout in base/global/StringPool.h.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CStrId.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/UnkTU39.h"
 #include "types.h"

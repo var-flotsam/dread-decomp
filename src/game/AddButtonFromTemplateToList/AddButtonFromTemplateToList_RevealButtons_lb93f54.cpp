@@ -1,6 +1,6 @@
 // Unit 1734 of tools/tu_map.py: a menu's reveal, one step per call. Step 0 brings in the title, steps 1 to 12 each
 // light one button of the two button lists (six in each) and show its highlight, step 13 brings in the panel and
-// step 14 the last two objects and the text. Names and layouts are placeholders.
+// step 14 the last two objects and the text. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

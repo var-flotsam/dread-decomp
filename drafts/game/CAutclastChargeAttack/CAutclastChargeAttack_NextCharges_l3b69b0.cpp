@@ -1,6 +1,6 @@
 // CAutclastChargeAttack unit: moves the charge points one step further along the navigation mesh's walls, one
 // point each way, and starts a charge from each that still has room; the attack ends once neither has.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

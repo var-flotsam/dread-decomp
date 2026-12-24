@@ -3,6 +3,7 @@
 // were added by hand. Those copies are member by member (the original loads the components as
 // integers and merges neighbours, unlike a copy of the whole vector). The three globals are
 // constants reached through the GOT (names unknown).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CExplosionGfx.h"

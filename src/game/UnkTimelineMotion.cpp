@@ -3,8 +3,8 @@
 // +0x170) and the motion it applies between two times. The motion tracks each map a span of time
 // onto a span of their own and give a transform for it; the transforms are chained, their
 // translations scaled by the displacement and compute-delta events playing at the time, and the
-// result goes to fn_7100714700 with the number of frames between the two times. Names and layouts
-// are placeholders.
+// result goes to fn_7100714700 with the number of frames between the two times.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100b8b3bc.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,7 +1,7 @@
 // A constructor in the CCharClassGrapplePointComponent unit, as the behaviour tree nodes' (for example
 // src/game/behaviortree/CSetClockwiseDirBlcValueAction/fn_7100374984.cpp): the base constructor
 // fn_71009bbbd8, the vtable, an empty string id at +0x68, 30 at +0x1c, then the post-construction
-// virtual call (slot 3). Names and layouts are placeholders.
+// virtual call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

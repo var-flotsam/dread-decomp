@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): counts down the grab timer at +0x2a36c and, when it runs out, stops
 // the owner's animation key, tells the E.M.M.I. registry, and hands one of the owner's grab entries to the
-// target's grab component (fn_710113d940). Names and layouts are placeholders.
+// target's grab component (fn_710113d940). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

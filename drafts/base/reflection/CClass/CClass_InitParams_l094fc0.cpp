@@ -2,7 +2,7 @@
 // a list of argument values (+0xc0) and a list of parameter attributes (+0x100). For each of the owner
 // function's parameter types it takes the next given argument when it has a type; otherwise it adds a
 // default value, the parameter type, and (when the owner has parameter attributes) a copy of the
-// parameter's attributes. Names and layouts are placeholders.
+// parameter's attributes. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

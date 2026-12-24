@@ -1,6 +1,6 @@
 // CIngameMenu (unit 1681): whether an item is still the best of its line, that is, the inventory holds
 // none of the items that supersede it (beams, missiles, suits, jumps); true without an inventory.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"

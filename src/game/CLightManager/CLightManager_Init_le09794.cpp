@@ -1,6 +1,6 @@
 // CLightManager unit (tools/tu_map.py): the light manager's set-up. Registers the manager for the
 // "lightsdef" type, then creates its pools of directional, omni, spot and segment light objects up
-// front (128, 256, 128 and 128 of them). Names and layouts are placeholders.
+// front (128, 256, 128 and 128 of them). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"

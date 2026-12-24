@@ -1,5 +1,5 @@
 // CTriggerComponent unit (tools/tu_map.py): the copy-assignment of a record holding a weak reference
-// (game_s2/WeakHandle.h) and three words. Names and layouts are placeholders.
+// (game_s2/WeakHandle.h) and three words. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

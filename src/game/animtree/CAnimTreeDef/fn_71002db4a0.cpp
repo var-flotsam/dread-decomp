@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementConstIterator::value_type, base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkStatics_71002db4a0.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../../../game_s7/UnkStaticInitS7.h"

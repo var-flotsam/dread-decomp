@@ -1,6 +1,7 @@
 // behaviortree::CTunableBoolCondition's unit (tools/tu_map.py unit 537): the condition's value, a constant
 // that a tunable (a group and a field name) overrides when both are set; the group is found by name in the
-// global tunable registry and the field read through reflection. Names and layouts are placeholders.
+// global tunable registry and the field read through reflection.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

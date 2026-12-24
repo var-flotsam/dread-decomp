@@ -1,6 +1,6 @@
 // CCameraComponent (unit 2691): script binding. Reads a controller name, finds the controller the
-// game manager has for it and stores its string id in the reflected value `out`. Names and layouts are
-// placeholders.
+// game manager has for it and stores its string id in the reflected value `out`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

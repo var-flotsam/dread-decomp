@@ -1,6 +1,7 @@
 // CScorpiusDefensiveSpikeBallPrickAttack (reflection: size 0x58): its move assignment (fn_7100687848). It copies the plain
 // words first and tests for self-assignment only before sharing the listener owner's weak handle.
 // Near copy of fn_71006338dc (src/game/CPoisonFlyDiveAttack/CPoisonFlyDiveAttack.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkBlock32_7100687848 {

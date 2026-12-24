@@ -1,6 +1,6 @@
 // CHecathonAIComponent's unit: keeps the plankton strip under the actor up to date: builds the arc it covers,
 // then shows it with the strength it has, fading in while the actor prepares to eat, or at full strength, when
-// the arc also touches the player. Names and layouts are placeholders.
+// the arc also touches the player. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCharClassHecathonAIComponent.h"

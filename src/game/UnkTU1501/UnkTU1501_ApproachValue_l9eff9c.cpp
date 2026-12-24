@@ -1,5 +1,6 @@
 // Unit 1501 (CSamusMovement): moves the value at +0x5324 towards its target at +0x5328 (or straight onto it when
-// `snap` is set), at half the rate while running and paused or boosting. Names and layouts are placeholders.
+// `snap` is set), at half the rate while running and paused or boosting.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/IsNear.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // CTrainUsableComponent unit (tools/tu_map.py unit 1604): shows or hides the train's dialog; on show it
 // picks the travel kind (+0x54c, when unset), tells the unit's listeners, stores true under the usable's
 // property in the scenario's blackboard section, sets the loading screen's kind and starts the travel to
-// the three names at +0x550..+0x560. Names and layouts are placeholders.
+// the three names at +0x550..+0x560. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

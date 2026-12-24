@@ -1,6 +1,6 @@
 // Unit 2200 (hint CCutSceneDef): the constructor of the 0xa0-byte record: empty string and path ids, an
-// empty id array and an empty id map (step 10, flags 0xe) and a number of -1. Names and layouts are
-// placeholders.
+// empty id array and an empty id map (step 10, flags 0xe) and a number of -1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

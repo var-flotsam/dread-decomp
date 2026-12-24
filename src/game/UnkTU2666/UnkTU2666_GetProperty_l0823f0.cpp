@@ -1,6 +1,7 @@
 // Unit 2666 (Lua bindings): reads the property named by the second argument in the section named by the
 // first from the game manager's blackboard at +0x968, and returns it to the script as an integer, bool or
-// number by its type letter; returns nothing when it is missing. Names and layouts are placeholders.
+// number by its type letter; returns nothing when it is missing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CWaterTriggerChangeComponent.h"

@@ -1,6 +1,7 @@
 // CWaterTriggerChangeComponent's unit (unit 1579): steps a running water change. While its time lasts, both pools'
 // surfaces, colliders and models follow the eased level, and the first pool's waves swell and settle; once it is
-// over, empty pools are switched off and the levels become the next start. Names and layouts are placeholders.
+// over, empty pools are switched off and the levels become the next start.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"

@@ -1,6 +1,6 @@
 // CShelmitPlasmaRayAttack's unit: sweeps the owner's collision shape from the owner towards its target
 // through the game manager's collision tree and tells whether the first thing hit is the target itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

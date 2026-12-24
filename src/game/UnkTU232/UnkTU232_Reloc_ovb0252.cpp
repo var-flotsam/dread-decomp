@@ -1,5 +1,6 @@
 // Unit 232 (data/tu_map.csv, no reliable name): the release of a resource block with its two counted
-// resources: the header's pointers turn into offsets from it. Names and layouts are placeholders.
+// resources: the header's pointers turn into offsets from it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "types.h"
 

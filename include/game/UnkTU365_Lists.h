@@ -1,8 +1,8 @@
 #pragma once
 
 // UnkTU365: the node list and tile outline its passes build on the stack, and the passes that fill them.
-// Each pass defines its own list types over the node (their destructors differ). Names and layouts are
-// placeholders.
+// Each pass defines its own list types over the node (their destructors differ).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/UnkVtableList.h"
 #include "game/UnkTU109.h"

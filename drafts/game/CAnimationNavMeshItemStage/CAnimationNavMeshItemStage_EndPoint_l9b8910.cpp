@@ -1,5 +1,6 @@
 // CAnimationNavMeshItemStage unit: where the item's animation ends up, in 2D: its motion moved by the
-// owner's transform, or the zero point when there is none. Names and layouts are placeholders.
+// owner's transform, or the zero point when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

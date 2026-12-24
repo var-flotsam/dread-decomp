@@ -3,7 +3,8 @@
 // (g_unk_71726af468, +0x2a0) holds; a CChozoRobotSoldierAIComponent (+0x240) must pass five state tests
 // (fn_7100471278 only matters while fn_7101136308 holds for +0x258); then the actor it acts against
 // (fn_7100d7c990) must not be busy (+0x208, fn_71009e12d0) and, when its +0x1b8 is accepted by
-// fn_7101161088, its +0x208's +0x2d08 state must not be 9. Names and layouts are placeholders.
+// fn_7101161088, its +0x208's +0x2d08 state must not be 9.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkRobotSoldierAttack_b49.h"
 #include "game/CAttack.h"
 

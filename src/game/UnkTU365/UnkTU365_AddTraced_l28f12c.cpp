@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): adds to a set the polygons that no portal touches as they are, and
 // for each portal the outlines traced from it, unless the set has them already.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

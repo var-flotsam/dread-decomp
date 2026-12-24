@@ -1,8 +1,8 @@
 // Unit 426 of tools/tu_map.py: the destructor of an object with a second base at +0x8. It drops
 // its counted resource (+0x90), clears the member at +0x68 (fn_71002f7930) and frees its two
 // buffers through the allocator at +0x88, then does the same for the second base's member at
-// +0x10 (fn_71002f6ac0, the buffer at +0x10, the allocator at +0x30). Names and layouts are
-// placeholders.
+// +0x10 (fn_71002f6ac0, the buffer at +0x10, the allocator at +0x30).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU426.h"

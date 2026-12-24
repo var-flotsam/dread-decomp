@@ -1,5 +1,5 @@
 // CGameBlackboard unit: equality of a small dictionary of string ids to dictionaries of string ids to floats.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"

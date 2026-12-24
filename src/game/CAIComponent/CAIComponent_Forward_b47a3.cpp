@@ -1,5 +1,5 @@
 // CAIComponent unit (tools/tu_map.py): forwards its arguments, without the second, to the virtual at
-// slot 0x568 of the object. Names and types are placeholders.
+// slot 0x568 of the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAIForwardTarget_b47a3;

@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system's unit): sets up the overlay pass: the camera's view and projection,
-// the program (or the default one), the draw state and the tint uniforms. Names and layouts are placeholders.
+// the program (or the default one), the draw state and the tint uniforms.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/tunable/CTunable.h"
 #include "engine/UnkGfxCamera.h"

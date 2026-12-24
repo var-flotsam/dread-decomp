@@ -1,5 +1,6 @@
 // CGoliathXSlamAttack (reflection: size 0x80, parent CGoliathAttack): its copy constructor
 // (fn_71005873d0) and move constructor (fn_71005874e8), both the implicit copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "base/global/CStrId.h"
 #include "game/CGoliathAttack.h"

@@ -1,6 +1,6 @@
 // UnkTU2689 (CPlayerMovement's unit): the player movement's constructor: the movement base, the vtable,
 // a sub-object, the speed limits, three engine arrays and the "PlayerMovement" input map.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

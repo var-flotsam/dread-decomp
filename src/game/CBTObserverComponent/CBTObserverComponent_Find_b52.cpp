@@ -1,6 +1,7 @@
 // CBTObserverComponent unit (tools/tu_map.py unit 2216): a copy of fn_71011b8724
 // (UnkUnit2744_Find_b51.cpp). Looks an entry up by string id in the chained hash map at +0x8 and
-// returns its value (inline in the node, after the key). Names and layouts are placeholders.
+// returns its value (inline in the node, after the key).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBTObserverComponent.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // UnkTU2739 (unit 2739): drains the pending list at +0x180, stopping each entry and, when it has
 // reached its final state, releasing it and erasing its resource's path from the map at +0x38.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/CFXPool/CDefinition.h"

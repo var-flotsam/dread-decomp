@@ -1,6 +1,6 @@
 // GUI::CText's unit (tools/tu_map.py unit 1724): lays the text out. Shows the text object while the
 // text is active, shown and not transparent, then places it in its frame by the alignment, sets its
-// mode, depth and colour. Names and layouts are placeholders.
+// mode, depth and colour. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"

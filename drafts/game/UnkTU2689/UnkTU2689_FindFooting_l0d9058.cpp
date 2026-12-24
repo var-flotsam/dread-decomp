@@ -1,7 +1,7 @@
 // CPlayerMovement's unit (tools/tu_map.py unit 2689): sweeps the player's shape a quarter step ahead of its
 // movement and walks the contacts. A floor-like one either starts a hold on the tile fn_71010d9638 finds, or,
 // when it lies beside the player's foot, is checked for room to stand on. Returns whether either worked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

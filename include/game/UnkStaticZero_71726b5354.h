@@ -2,7 +2,8 @@
 
 #include "types.h"
 
-// A shared zero whose constructor is not constexpr, so the static is guarded. Names are placeholders.
+// A shared zero whose constructor is not constexpr, so the static is guarded.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkStaticZero_71726b5354 {
     u32 value;
     UnkStaticZero_71726b5354() : value(0) {}

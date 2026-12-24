@@ -1,7 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): brings the map's areas up to date. Every map
 // area is set up again, the world's area made the current one (the sky base stays hidden with the hyper suit)
 // and its region's connections hidden; the "C_*" connections show when the world has them. Last it hides the
-// two item cubes. Names and layouts are placeholders.
+// two item cubes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

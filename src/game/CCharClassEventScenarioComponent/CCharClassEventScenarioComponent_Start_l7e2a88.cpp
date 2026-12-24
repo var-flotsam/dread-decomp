@@ -1,7 +1,8 @@
 // CCharClassEventScenarioComponent's unit (tools/tu_map.py unit 1251): starts the scenario. Unless the game
 // manager says not to (fn_7100deabe4), the collider is built from the owner's shape when there is none yet,
 // every entry with a random range draws its number when it has none, the timers and the per-actor values are
-// reset, and the scenario is started (fn_71007e2ecc, then fn_71007e35fc). Names and layouts are placeholders.
+// reset, and the scenario is started (fn_71007e2ecc, then fn_71007e35fc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CBlackboard.h"

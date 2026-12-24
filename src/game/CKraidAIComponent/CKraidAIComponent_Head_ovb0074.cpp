@@ -1,6 +1,6 @@
 // CKraidAIComponent's unit (tools/tu_map.py): whether the target's helper at +0x208 reports
-// fn_71009e6434, after making sure the unit's "Head" string id (a guarded static) exists. Names and
-// layouts are placeholders.
+// fn_71009e6434, after making sure the unit's "Head" string id (a guarded static) exists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1501.h"
 #include "types.h"

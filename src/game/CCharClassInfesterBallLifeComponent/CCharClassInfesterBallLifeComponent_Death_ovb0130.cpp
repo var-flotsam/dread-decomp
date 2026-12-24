@@ -1,4 +1,5 @@
-// CCharClassInfesterBallLifeComponent's unit (tools/tu_map.py, unit 896). Names and layouts are placeholders.
+// CCharClassInfesterBallLifeComponent's unit (tools/tu_map.py, unit 896).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

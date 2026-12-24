@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 134: constructor of a tagged object: vtables, widget sub-object at +0x28, a
-// registered member at +0x168. Names and layouts are placeholders.
+// registered member at +0x168. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU32.h"

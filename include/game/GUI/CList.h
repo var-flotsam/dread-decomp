@@ -2,7 +2,7 @@
 
 // CList: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2759,
 // 0x71011fe900-0x7101201cfc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

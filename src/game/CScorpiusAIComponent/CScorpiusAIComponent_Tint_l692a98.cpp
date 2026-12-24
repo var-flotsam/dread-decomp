@@ -1,5 +1,6 @@
 // CScorpiusAIComponent unit: tints the owner's part named by a fixed hash with a colour blended between two
-// colours by the cubed amount, when the owner's world accepts the part. Names and layouts are placeholders.
+// colours by the cubed amount, when the owner's world accepts the part.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU39.h"

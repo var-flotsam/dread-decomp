@@ -1,5 +1,6 @@
 // CCameraComponent (unit 2691): shuts down and removes every object of the component's list at
-// +0x58 (count, head, tail, allocator), freeing each node. Names and layouts are placeholders.
+// +0x58 (count, head, tail, allocator), freeing each node.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

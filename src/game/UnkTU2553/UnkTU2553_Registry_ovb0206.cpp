@@ -1,6 +1,7 @@
 
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): the game manager's registries, load and start-up
-// steps (batch b0206). Each function is introduced by a comment. Names and layouts are placeholders.
+// steps (batch b0206). Each function is introduced by a comment.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -73,7 +74,8 @@
 
 // ---- fn_7100df5cec ----
 // CGameManager::CTunableGameManager's unit: replaces the id at +0x2238; when the old one was not empty the
-// music manager's channel 1 is faded out and its bank (+0x2b8) reset first. Names are placeholders.
+// music manager's channel 1 is faded out and its bank (+0x2b8) reset first.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 struct UnkMgr_0xf18;
@@ -103,7 +105,8 @@ void fn_7100df5cec(UnkGameManager* self, void* target) {
 
 // ---- fn_7100e01d98 ----
 // CGameManager::CTunableGameManager's unit: the scenario file path "<root>maps/levels/<scenario>/<name>/<name>.<ext>"
-// as a file-path id (the root folder is the game manager's string at +0x620). Names are placeholders.
+// as a file-path id (the root folder is the game manager's string at +0x620).
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
@@ -148,7 +151,7 @@ UnkPathResult_e01d98 fn_7100e01d98(UnkGameManager* self, const CStrId& scenario,
 // CGameManager::CTunableGameManager's unit: resets the game manager's object registries: leaves the
 // script environment, lets go of the objects on the list at +0x2778 and empties it, resets the pack
 // sets, and switches the objects on the list at +0x27e8 that the lookup knows (empties it too).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkEntityState;
 
 void fn_71011a2e1c(UnkGameManagerSub_0x608* env);
@@ -213,7 +216,7 @@ void fn_7100decc8c(UnkGameManager* self) {
 // ---- fn_7100de92e8 ----
 // CGameManager::CTunableGameManager's unit: empties a map of lists of reference-counted objects by
 // string id (parallel arrays of lists and ids, as UnkIdMap): releases every id, drops and frees every
-// list, and zeroes the count. Names and layouts are placeholders.
+// list, and zeroes the count. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 struct UnkRefListMap_de92e8 {
@@ -250,8 +253,8 @@ void fn_7100de92e8(UnkRefListMap_de92e8* self) {
 // ---- fn_7100deb914 ----
 // CGameManager::CTunableGameManager's unit: the first object of the script environment's list (+0x2b0 of the
 // object behind +0x608) whose name is `id` and whose second component's state is not 2; null when
-// there is none. A pool list of 0x10-byte nodes is built and destroyed on the way. Names and layouts
-// are placeholders.
+// there is none. A pool list of 0x10-byte nodes is built and destroyed on the way.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 struct UnkEntity_b0165;
@@ -303,8 +306,8 @@ void* fn_7100deb914(UnkGameManager* self, const CStrId* id) {
 
 // ---- fn_7100e00b48 ----
 // CGameManager::CTunableGameManager's unit: hands the pack set path at +0x610 to the sound manager, one
-// file path at a time (the files fn_7100089eec lists under it), and then unmounts the set. Names and
-// layouts are placeholders.
+// file path at a time (the files fn_7100089eec lists under it), and then unmounts the set.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::UnkStrIdMemberOf;
 
 struct UnkSoundMgr;
@@ -334,7 +337,7 @@ void fn_7100e00b48(UnkGameManager* self) {
 // ---- fn_7100dfb1b0 ----
 // CGameManager::CTunableGameManager's unit: the numbered title for an entry named "<7 characters><number>":
 // the localized text of "#GUI_MISC023" followed by the number plus one (1 when the name has no
-// number). Names and layouts are placeholders.
+// number). Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CRntString;
 using base::global::CStrId;
 
@@ -397,7 +400,7 @@ CRntString fn_7100dfb1b0(UnkGameManager* manager, const base::UnkNamedEntry* key
 // ---- fn_7100df703c ----
 // CGameManager::CTunableGameManager's unit: a copy of one of three texts the game manager's id table
 // keeps (at +0x1ca8, +0x1cb0 and +0x1cb8) by a kind: 1 and 2 pick the second and the third, any
-// other the first. Names and layouts are placeholders.
+// other the first. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CRntString;
 using base::global::CStrId;
 
@@ -430,8 +433,8 @@ CRntString fn_7100df703c(u32 kind) {
 
 // ---- fn_7100df2dd4 ----
 // CGameManager::CTunableGameManager's unit: files a request in the game manager: an id (+0x550), five flags
-// (+0x4a2..+0x4a7), two more ids (+0x558, +0x560) and a vector (+0x568). Names and layouts are
-// placeholders.
+// (+0x4a2..+0x4a7), two more ids (+0x558, +0x560) and a vector (+0x568).
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 // The members of the game manager this function writes that the shared layout leaves as padding.
@@ -480,7 +483,7 @@ void fn_7100df2dd4(UnkGameManager* self, const CStrId& a, u8 b1, u8 b2, u8 b3, u
 
 // ---- fn_7100dfc428 ----
 // CGameManager::CTunableGameManager's unit: the callback at `index` of a step-callback array, which first
-// grows (zero-filled) to cover it. Names and layouts are placeholders.
+// grows (zero-filled) to cover it. Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkStepCallbacks {
     base::global::CRntVector<UnkStepCallback> callbacks;
@@ -492,7 +495,7 @@ __attribute__((flatten)) UnkStepCallback* fn_7100dfc428(UnkStepCallbacks* self, 
 // ---- fn_7100dfbba8 ----
 // CGameManager::CTunableGameManager's unit: the percentage of the tanks picked up
 // ("NumTanksPickedUp" / "NumTanksPickedUpMax", read from the blackboard section that field_0x1000
-// maps `id` to), 0 when there is no maximum. Names and layouts are placeholders.
+// maps `id` to), 0 when there is no maximum. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 // The property's qualified id, built on first use.
@@ -534,7 +537,7 @@ s32 fn_7100dfbba8(void* unused, const CStrId* id) {
 // ---- fn_7100e04b00 ----
 // CGameManager::CTunableGameManager's unit: applies the saved gamma: reads "GammaValue" from the user data's
 // "USER_DATA" section when it is there (2.2 otherwise) and gives it to the render manager and to the
-// settings object. Names and layouts are placeholders.
+// settings object. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 // The user data's owner, created on first use (as src/game/CBossRushManager.cpp has it).
@@ -571,7 +574,8 @@ void fn_7100e04b00(UnkGameManager* self) {
 // ---- fn_7100e02498 ----
 // CGameManager::CTunableGameManager's unit: puts an object on the list of objects the lookup treats as
 // taken (+0x2778) when it is not on it yet, and takes it off the other two lists (+0x2698, +0x27e8). Does
-// nothing for no object or one with its flag at +0x1b5 set. Names and layouts are placeholders.
+// nothing for no object or one with its flag at +0x1b5 set.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkObjectListTag_e02498;
 using UnkObjectList_e02498 = base::UnkSList<UnkObjectListTag_e02498>;
 
@@ -650,7 +654,7 @@ void fn_7100e02498(UnkGameManager* self, UnkObject_e02498* object) {
 // CGameManager::CTunableGameManager's unit: takes an entity out of the manager's registries: erases its key
 // (+0x30) from the two hash maps (+0x25f8, +0x2640), takes it off the lists at +0x2698 and +0x27e8 and,
 // when it belongs to a character class whose kind at +0x130 is not 1, hands it to the per-kind
-// object at +0x2848 + (kind << 8). Names and layouts are placeholders.
+// object at +0x2848 + (kind << 8). Inferred names, layouts and comments are unchecked unless marked.
 using base::reflection::CClass;
 
 struct UnkKeyMap_b60;
@@ -741,7 +745,7 @@ void fn_7100dea304(UnkGameManager* self, void* entity) {
 // ---- fn_7100de6ee8 ----
 // CGameManager::CTunableGameManager's unit: unregisters every entity on the list at +0x2708 (their keys leave the
 // two hash maps, they go to the per-kind objects and the GUI, are told to stop, and are released) and
-// empties the list. Names and layouts are placeholders.
+// empties the list. Inferred names, layouts and comments are unchecked unless marked.
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 
@@ -812,7 +816,8 @@ void fn_7100de6ee8(UnkGameManager* self) {
 // ---- fn_7100dfe36c ----
 // CGameManager::CTunableGameManager's unit: puts the game manager into its in-game state: the mode
 // holder at +0x498 is replaced by "INGAME" (kept as the mode name at +0x5d0) unless it already is, then the
-// profile, the GUI and the sound are brought up to date. Names and layouts are placeholders.
+// profile, the GUI and the sound are brought up to date.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CRntString;
 
 struct UnkUserDataOwner;
@@ -895,7 +900,7 @@ void fn_7100dfe36c(UnkGameManager* manager) {
 // scenario name and the blackboards; otherwise, once the request's source is far enough along
 // (+0xf8 >= 2) with no text at +0x120, it closes the two GUI flag objects (+0x2258, +0x2270) and, when
 // the named object the lookup finds for the scenario reports it (+0x88), goes on (fn_7100dfa1e4).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CRntString;
 using base::global::CStrId;
 
@@ -1007,7 +1012,8 @@ void fn_7100dfa010(UnkGameManager* manager, UnkLoadRequest_dfa010* request) {
 // ---- fn_7100df916c ----
 // CGameManager::CTunableGameManager's unit: starts a load of the scenario named at +0x7f0 in mode 0, asking
 // for `name` as the second string; when it is accepted merges the blackboards (+0xbf8 into +0xab0 into
-// +0x968) and refreshes the GUI. 5 when no scenario is named. Names and layouts are placeholders.
+// +0x968) and refreshes the GUI. 5 when no scenario is named.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CRntString;
 
 struct UnkUserDataOwner;

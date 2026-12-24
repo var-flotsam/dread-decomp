@@ -2,7 +2,7 @@
 
 // CTunableRumbleManager: functions and globals of this translation unit that other files use (tools/tu_map.py unit 51,
 // 0x7100072564-0x7100075db8). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFileHashMap.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/input/UnkRumbleManager.h"

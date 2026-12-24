@@ -1,6 +1,6 @@
 // CGooplotUndoJumpAttack (reflection: size 0x88, parent CGooplotJumpAttack, no fields of its
 // own): its copy constructor (fn_7100596f40) and move constructor (fn_710059705c), both the
-// implicit copy.
+// implicit copy. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "game/CGooplotJumpAttackLayout.h"
 

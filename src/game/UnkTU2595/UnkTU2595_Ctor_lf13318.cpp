@@ -1,5 +1,6 @@
 // UnkTU2595: constructor of a music trigger: the base constructor, a sub-object at +0x58, three value
-// holders numbered 1 to 3, then the name "PROLOGUE". Names and layouts are placeholders.
+// holders numbered 1 to 3, then the name "PROLOGUE".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2725.h"

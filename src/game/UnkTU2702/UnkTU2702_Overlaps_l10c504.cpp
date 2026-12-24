@@ -1,6 +1,6 @@
 // Unit 2702 (CAIComponent): whether the AI's owner overlaps an actor. Each of the owner's colliders either holds
 // a list of areas (kind 0x10) tested against the actor's position, or is tested as a shape against the actor's
-// movement collider. Names and layouts are placeholders.
+// movement collider. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"

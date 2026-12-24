@@ -5,7 +5,7 @@
 //
 // The host argument walk reads every argument after the program's name and keeps none (the
 // release build's option parsing is compiled out). Its parameters are unused; nnMain passes 0 and
-// null.
+// null. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <nn/os.h>
 

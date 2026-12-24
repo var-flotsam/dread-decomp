@@ -2,7 +2,7 @@
 // (fn_7100dec788): with the flag at +0x10 its input (+0x1d8, fn_7100872460) and movement (+0x200,
 // fn_71010db848 with the parameters at +0x14) take the actor's name (+0x30); without it both release it
 // (fn_71010db850) and the actor is told fn_7100232864. The "ForcedMovementAreaComponent" id is built on the
-// way (unused). Names and layouts are placeholders.
+// way (unused). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"
 #include "game/UnkGameManager.h"

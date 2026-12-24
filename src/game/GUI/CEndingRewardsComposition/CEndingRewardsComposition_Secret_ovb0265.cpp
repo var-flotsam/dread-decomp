@@ -1,6 +1,6 @@
 // GUI::CEndingRewardsComposition's unit (tools/tu_map.py unit 1673): the reveal of a secret entry, as fn_7100af79a0 in
 // src/game/GUI/CChozoArchivesComposition/CChozoArchivesComposition_Reveal_ovb0124.cpp does it, with this unit's
-// "SecretVisited" property (g_unk_717275aef8). Names and layouts are placeholders.
+// "SecretVisited" property (g_unk_717275aef8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

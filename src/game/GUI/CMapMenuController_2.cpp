@@ -1,4 +1,5 @@
-// The GUI::CMapMenuController unit (tools/tu_map.py, unit 1689). Names are placeholders.
+// The GUI::CMapMenuController unit (tools/tu_map.py, unit 1689).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"

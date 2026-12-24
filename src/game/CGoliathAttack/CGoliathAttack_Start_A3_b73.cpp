@@ -2,8 +2,8 @@
 // 1, calls fn_710111094c with 1 on the owner's (+0x8) AI component (+0x240), hooks the callback fn_710058f630
 // (link at +0x48, handle at +0x60) up to the object the owner tracks (+0x220), as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and copies the sub-area manager's
-// (g_unk_7101d47360, created on first use) id at +0x3f0, or the empty id, to +0x40. Names and layouts are
-// placeholders.
+// (g_unk_7101d47360, created on first use) id at +0x3f0, or the empty id, to +0x40.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

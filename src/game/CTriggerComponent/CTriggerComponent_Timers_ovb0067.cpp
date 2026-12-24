@@ -1,8 +1,8 @@
 // CTriggerComponent unit (tools/tu_map.py): two update functions with the same body (fn_7100a5e758,
 // fn_7100a606d0). After the checks (fn_710024fbc8) and fn_7100a5e8a4 they record the player's position
 // (+0x240 tells whether there is a player), then give every timer of kind 3 whose period has elapsed
-// against the game manager's clock (+0x2444) a new start and a random extra delay. Names and layouts
-// are placeholders.
+// against the game manager's clock (+0x2444) a new start and a random extra delay.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

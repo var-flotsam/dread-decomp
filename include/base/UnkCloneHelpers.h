@@ -1,8 +1,8 @@
 #pragma once
 
 // Templates for repeated functions matched one family at a time (tools/gen_clones.py reference
-// kinds): each is instantiated once per identical copy with an UnkClone_fn_<addr> tag. Layouts
-// and names are placeholders inferred from the code.
+// kinds): each is instantiated once per identical copy with an UnkClone_fn_<addr> tag.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 
@@ -1078,7 +1078,7 @@ void refl_CallbackBaseDeletingDtor(char* self) {
 // A linked list whose nodes come from an embedded fixed-size block pool (fn_71000e9f00, the
 // constructor, and fn_71000ebef4, the destructor, with their shape copies). The list's base
 // class holds the count, head, tail, allocator and allocation flags; the derived class adds the
-// pool and makes it the list's allocator. Layouts and names are placeholders.
+// pool and makes it the list's allocator. Inferred names, layouts and comments are unchecked unless marked.
 
 
 // The block pool is BlockPool (base/BlockPool.h), its free list BlockFreeList
@@ -1182,7 +1182,7 @@ void refl_PoolListDtor(UnkPoolList<Tag, Next, Elem>* self) {
 // A translation unit's static initialiser that builds a reflected type (fn_71001aab70 and its
 // shape copies). Every such unit has its own copy of two header-defined string ids (after a u32,
 // 6) and builds one type object from its name, registering each destructor with __cxa_atexit
-// and then adding the type to a list. Names and layouts are placeholders.
+// and then adding the type to a list. Inferred names, layouts and comments are unchecked unless marked.
 
 
 
@@ -1224,7 +1224,7 @@ void refl_TypeStaticInit() {
 // Arrays of 0x18-byte polymorphic {vtable, string id, value} elements (fn_7100f5fbb8, a
 // push_back, and its shape copies). An element's copy constructor stores its base's vtable
 // (constant), copies the id, then stores its own class's vtable and copies the value; it is
-// destroyed through its vtable (slot 1). Names and layouts are placeholders.
+// destroyed through its vtable (slot 1). Inferred names, layouts and comments are unchecked unless marked.
 
 
 
@@ -1312,8 +1312,8 @@ global::CRntVector<UnkIdValueElem<Tag, V>>* refl_IdValueAssign(global::CRntVecto
 
 // refl_CallAndCastField followed by a registration: the object at +Sub is appended to a list of
 // 8-byte entries (u32 count at +0x1618, entries from +0x161c), then handed to a callee together
-// with the cached object's member at +Off (fn_71003b8880 and its copies). Names and roles are
-// placeholders inferred from the code.
+// with the cached object's member at +Off (fn_71003b8880 and its copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 namespace base::reflection {
 
@@ -1371,7 +1371,7 @@ struct UnkCloneIndexU64 {
 // destructor and operator delete), with its base's destructor inlined: the base marks itself
 // dead (0xdeaddead at +0x100), destroys the object at +0x80, releases a counted object at +0x78
 // (count at +0x54, freed by fn_710001737c) and a string id at +0x10 (fn_71001f2ae4 and its
-// copies). Names and roles are placeholders inferred from the code.
+// copies). Inferred names, layouts and comments are unchecked unless marked.
 
 void fn_7100216934(char* p);
 
@@ -1404,8 +1404,7 @@ void refl_OwnerDtor(char* self) {
 }  // namespace base
 
 // Appends the type a type getter returns (e.g. fn_7100009658, CStrId's) to the array at +8, then tail-calls the next step with
-// the same object (fn_7100302b38 and its copies). Names and roles are placeholders inferred
-// from the code.
+// the same object (fn_7100302b38 and its copies). Inferred names, layouts and comments are unchecked unless marked.
 
 namespace base::reflection {
 struct CType;
@@ -1430,7 +1429,7 @@ void refl_PushThenNext(char* self) {
 // releases the node pool's old block, carves a new block of `nodes` nodes of NodeSize bytes
 // (from the map's allocator, or the default one) into the pool at +0x58, makes the pool at +0x48
 // the map's allocator, then resizes the bucket array at +0x10 to `buckets`, zero-filling new
-// buckets. Names and roles are placeholders inferred from the code.
+// buckets. Inferred names, layouts and comments are unchecked unless marked.
 
 namespace base {
 
@@ -1476,8 +1475,8 @@ void refl_HashMapInit(char* self, u32 buckets, u32 nodes) {
 }  // namespace base
 
 // Appends two types to the array at +8: a type object named through the GOT, then the one a
-// type getter returns (fn_7100601f24 and its copies). Names and roles are placeholders inferred
-// from the code.
+// type getter returns (fn_7100601f24 and its copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 namespace base::reflection {
 struct CType;

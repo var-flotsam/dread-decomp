@@ -1,6 +1,6 @@
 // CShotManager::CTunableShotManager's unit (tools/tu_map.py, unit 2576): a shot's copy constructor (the
 // header calls it the move constructor; the shot vector uses it to move shots over), member by member.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

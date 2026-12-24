@@ -1,7 +1,7 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): reacts to a damage taken. It tells the owner's
 // timeline, grab, gun and other parts about it, then either lets the owner's +0x200 part handle the damage or
 // sends the movement (+0x208) the damage transition, with the hit effect and the action the damage names.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

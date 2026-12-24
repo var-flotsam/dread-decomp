@@ -1,4 +1,5 @@
-// CSpawnPointComponent unit (tools/tu_map.py, the name from reflection). Names and layouts are placeholders.
+// CSpawnPointComponent unit (tools/tu_map.py, the name from reflection).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2729.h"

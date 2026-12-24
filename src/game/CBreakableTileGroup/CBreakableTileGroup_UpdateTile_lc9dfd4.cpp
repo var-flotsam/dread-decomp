@@ -1,5 +1,5 @@
 // CBreakableTileGroup unit: advances one tile by dt (respawn and break timers, finished effects).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"

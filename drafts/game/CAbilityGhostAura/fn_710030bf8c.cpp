@@ -1,6 +1,7 @@
 // CAbilityGhostAura unit: whether the aura can be used now. False without an owner actor, while its track
 // ignores the aura, while a grab is held, outside the world's allowed state, or while the world's mode
-// forbids it; otherwise decided by the state at +0x497 and its floats. Names and layouts are placeholders.
+// forbids it; otherwise decided by the state at +0x497 and its floats.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CGrabComponent.h"

@@ -1,6 +1,6 @@
 // A search in the CBTObserverComponent unit: fn_7100ca7494 returns the first hit fn_7100ca2048 gives for
-// `query` over the enabled (+0x14) observers in the array at +0x90 (count at +0xa0), or null. Names and
-// layouts are placeholders.
+// `query` over the enabled (+0x14) observers in the array at +0x90 (count at +0xa0), or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // Unit 2565 (tools/tu_map.py): the clear slot (CCollectionType +0x110) of an array with a second pointer array
 // alongside (UnkSecondPtrArray, include/base/UnkFreedVectorPair.h) of 0x248-byte records that start with a
 // string with inline storage: each is destroyed in its two steps (fn_710007ed40, then the string's destructor
-// fn_710007ecd4), the storage kept. Names and layouts are placeholders.
+// fn_710007ecd4), the storage kept. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntString.h"
 #include "types.h"

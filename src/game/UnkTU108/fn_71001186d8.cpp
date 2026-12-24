@@ -1,6 +1,6 @@
 // Unit 108: classifies a vector against the edge index of a closed polygon (the edge runs to the next
 // point, wrapping): 2 when the projection is within tolerance of zero, else 1 when not positive, 0 when positive.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkPolygon108.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 2604: CEnvironmentSoundData's move constructor, as the dictionary of environment sound data constructs
 // its values with it: every member is default-constructed, the ids are moved, and each sound of the other's
 // map is added to this one (its key copied, the sound moved). Names past the class's are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

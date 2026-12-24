@@ -1,6 +1,6 @@
 // Unit 325 (tools/tu_map.py: 0x71002206fc-0x7100220adc), next to the media::CMovie* units: a playback
-// clock under a mutex, started at a media time against the system time (microseconds). Names and
-// layouts are placeholders.
+// clock under a mutex, started at a media time against the system time (microseconds).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

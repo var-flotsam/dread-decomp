@@ -1,6 +1,7 @@
 // UnkTU1376 (the door unit; CDoorLifeComponent is a hint): sends the door's owner one of two ids for the
 // "StayOpened" flag, shows or hides the door's parts, and stores the flag in the current scenario's
-// blackboard section unless the door is locked open. Names and layouts are placeholders.
+// blackboard section unless the door is locked open.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

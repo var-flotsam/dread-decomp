@@ -2,7 +2,7 @@
 
 // CSpittailMagmaBallMovementComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1069,
 // 0x71006c9fa0-0x71006cb374). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

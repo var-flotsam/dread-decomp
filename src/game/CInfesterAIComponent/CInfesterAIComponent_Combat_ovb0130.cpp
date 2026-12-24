@@ -1,6 +1,7 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): fn_71005cbcb4 picks the side to act on
 // (fn_71005cbe00) from where the target is, and fn_71005cb1e4 leaves combat after a while, clearing the
-// blackboard flags "bInCombat" and "bFleeBeforePush". Names and layouts are placeholders.
+// blackboard flags "bInCombat" and "bFleeBeforePush".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

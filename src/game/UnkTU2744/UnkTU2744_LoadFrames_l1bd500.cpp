@@ -1,5 +1,5 @@
 // Unit 2744 (gui/scripts/guimanager.lua): loads a render resource by path, keeps it and hands it to the
-// frame source that reads its per-frame data. Names and layouts are placeholders.
+// frame source that reads its per-frame data. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"

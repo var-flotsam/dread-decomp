@@ -7,7 +7,7 @@
 // record array (fn_71004c5c2c; the records, 0x30 bytes from 4 bytes in, hold a flag, two triples and
 // 20 plain bytes), and adding the outline from one point to another (each flattened to its x and y, at
 // z 0) to the outline set at +0xa0 (fn_71004c51e4; the outline's layout is CBreakableTileGroup's, in
-// src/game/CBreakableTileGroup.cpp). Names and layouts are placeholders.
+// src/game/CBreakableTileGroup.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "game/CCooldownXBossAttack.h"
 #include <new>

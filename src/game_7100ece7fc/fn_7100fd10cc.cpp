@@ -1,6 +1,6 @@
 // Constructor of a 0x150-byte entry (eight of them in fn_7100fcfcdc): stores its kind and
 // default-initialises two arrays and two blocks of settings, each with an array and an empty
-// string id.
+// string id. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkEntry_0x150.h"

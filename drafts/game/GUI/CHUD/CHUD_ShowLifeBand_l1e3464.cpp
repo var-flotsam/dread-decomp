@@ -1,6 +1,6 @@
 // GUI::CHUD (unit 2751): shows the band the player's life is in (above 50, above 25, or below), when it changed:
 // the energy icon, its glow, the panel and the frame blink, faster in the lowest band, or go back to plain white.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
 #include "types.h"

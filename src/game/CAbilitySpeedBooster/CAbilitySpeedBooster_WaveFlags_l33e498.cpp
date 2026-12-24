@@ -1,5 +1,6 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py): the speed booster's flags for the energy wave, set while boost state 2
-// or 3 is active and the queried object's state is 1 or 9. Names and layouts are placeholders.
+// or 3 is active and the queried object's state is 1 or 9.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityLayout.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkActor.h"

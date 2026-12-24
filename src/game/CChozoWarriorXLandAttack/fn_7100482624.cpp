@@ -1,7 +1,7 @@
 // CChozoWarriorXLandAttack's start: after the base start, when the owner's AI (+0x240) is a
 // CChozoWarriorXAIComponent and the owner has an animation (+0x220), plays the landing track, sets the
 // AI's landing speed scale to the middle of its two heights over the track's whole z motion, and hooks
-// the callback fn_71004837a0 up to the animation. Names and layouts are placeholders.
+// the callback fn_71004837a0 up to the animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"

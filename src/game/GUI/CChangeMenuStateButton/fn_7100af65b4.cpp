@@ -1,5 +1,6 @@
 // Puts an object's state index in a property bag and sends it to the GUI root as a message
-// (built by fn_710120235c around the object's target). Layouts are placeholders.
+// (built by fn_710120235c around the object's target).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "game/GUI/CButton.h"
 #include "game/UnkGuiEvent.h"

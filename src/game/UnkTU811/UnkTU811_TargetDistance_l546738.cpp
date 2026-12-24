@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): the distance from the owner's movement to where it is heading
-// (the nearer of the path's end and the navigation target ahead of it). Names and layouts are placeholders.
+// (the nearer of the path's end and the navigation target ahead of it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <atomic>

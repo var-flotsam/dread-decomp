@@ -1,5 +1,5 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): starts a fade of the environment to black and fog,
-// then stores the player's facing and rotation. Names and layouts are placeholders.
+// then stores the player's facing and rotation. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2607.h"
 #include "types.h"
 #include "base/UnkCloneHelpers.h"

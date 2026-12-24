@@ -1,6 +1,6 @@
 // A reflected property getter: the rotation angles (as a base::math::CVector3D) of the Transform
 // at +0x38 in the object `obj` points to at +8, deriving and caching them on first use. The first
-// parameter is unused.
+// parameter is unused. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkXformNode.h"

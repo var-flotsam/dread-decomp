@@ -1,7 +1,7 @@
 // CCubeMapComponent's unit (tools/tu_map.py unit 1207): sets the texture of the second render object (+0x60):
 // releases the texture held at +0x68, loads the one the path names (none for the empty path), and hands it,
-// if it is a base::res::CRes, to the render object, which is told of the change. Names and layouts are
-// placeholders.
+// if it is a base::res::CRes, to the render object, which is told of the change.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"

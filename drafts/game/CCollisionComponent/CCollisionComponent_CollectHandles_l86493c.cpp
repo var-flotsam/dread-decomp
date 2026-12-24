@@ -1,6 +1,6 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): appends to `out` the weak handle of every
 // registered collider whose mask (vf_0x58) shares a bit with `mask`, and of every collider group
-// one of whose colliders does. Names and layouts are placeholders.
+// one of whose colliders does. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

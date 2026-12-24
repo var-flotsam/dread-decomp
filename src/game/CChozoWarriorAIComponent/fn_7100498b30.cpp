@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py): the component's reset: after the base reset, clears the
 // fight state, switches off the owner's collision for the warrior's kind, creates a new trail effect, hooks
-// the callback fn_710049d620 up to the object the owner tracks and faces the owner. Names and layouts are
-// placeholders.
+// the callback fn_710049d620 up to the object the owner tracks and faces the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 
 #include "game/CAbilityGhostAura.h"

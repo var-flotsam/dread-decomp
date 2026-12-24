@@ -1,6 +1,6 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): stores the phase at +0x14b48 and enters it:
-// phase 1 calls vtable slot 249 with 0, phase 2 slot 248; other phases call slot 250. Names are
-// placeholders.
+// phase 1 calls vtable slot 249 with 0, phase 2 slot 248; other phases call slot 250.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEmmyVtable811 {

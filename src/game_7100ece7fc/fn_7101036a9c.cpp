@@ -1,5 +1,6 @@
 // Default constructor of the 16-slot table of path-id list pairs (the copy constructor is
 // fn_710103c4e8): every list is empty, growth step 10, allocator flags 0xf.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

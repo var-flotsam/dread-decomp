@@ -1,6 +1,6 @@
 // CAutsniperShootAttack's unit: enters a state of the attack (+0x50): the AI's two flags change with it, the shot is
 // charged, fired or cancelled, and the last state takes the shot's timelines down and stops the aim sound.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/SoundHandle.h"

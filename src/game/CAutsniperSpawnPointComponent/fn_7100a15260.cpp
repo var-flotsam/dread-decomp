@@ -4,6 +4,7 @@
 // "sources" ids), then registers its reflected types: a class or enum type built from its name
 // (destroyed at exit) and noted in the TU's registry flags, and for enums a pair of converter
 // records (to and from the integer type) registered with fn_71000a16c4.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLoadingScreenData.h"
 #include "base/reflection.h"
 #include "base/reflection/CEnumType.h"

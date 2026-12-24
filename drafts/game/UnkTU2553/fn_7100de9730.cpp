@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager's): unregisters an object from an id, removing the first
 // entry of the id's list that leads to the same object as its weak handle (created on first use).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

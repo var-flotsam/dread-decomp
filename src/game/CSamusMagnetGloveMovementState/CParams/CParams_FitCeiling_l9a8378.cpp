@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams unit (tools/tu_map.py unit 1466): pulls the ends of a magnet ceiling segment
 // in along its direction, by 42 units measured horizontally. It also works out whether the neighbouring surfaces of
-// the polygon are walls or slopes, but does not use that. Names and layouts are placeholders.
+// the polygon are walls or slopes, but does not use that.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

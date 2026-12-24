@@ -1,6 +1,6 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): clears four flags, named by ids of the game manager's id
 // table, in the blackboard section g_unk_71726b7cb8 of the blackboard at +0x1260, unless the blackboard
-// is locked. Names and layouts are placeholders.
+// is locked. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack's unit: the attack's message handler. On message 0xf4061ff25a2163d6 of kind 1 it
-// moves the grab's state machine on from the state it is in. Names and layouts are placeholders.
+// moves the grab's state machine on from the state it is in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

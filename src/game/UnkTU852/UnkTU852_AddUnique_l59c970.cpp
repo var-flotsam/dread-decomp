@@ -1,6 +1,6 @@
 // Unit 852, fn_710059c970: adds `actor` to a list of weak references unless the list already refers
 // to it (the list's nodes come from its allocator and are appended at the tail).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "game_s2/WeakHandle.h"
 

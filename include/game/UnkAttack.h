@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The part of an attack that the subclasses' destructors and resets share. UnkAttackBase is

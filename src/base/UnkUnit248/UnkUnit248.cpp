@@ -1,6 +1,7 @@
 // Unit 248 of tools/tu_map.py (0x71001bc2dc-0x71001bcb3c): the constructor of its object, a 0xe8-byte
 // record holding a sphere (+0x20, fn_710021685c) and a 0x5c-byte init record (+0x84), with an
-// owner link to itself at +0x10. Names and layouts are placeholders; fields are written by offset
+// owner link to itself at +0x10. Inferred names, layouts and comments are unchecked unless marked;
+// fields are written by offset
 // in the order the original stores them.
 #include "base/UnkInitRecord_0x5c.h"
 #include "game/UnkTU308.h"

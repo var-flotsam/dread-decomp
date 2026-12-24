@@ -1,6 +1,6 @@
 // Unit 36 of tools/tu_map.py (the NFP worker): the base constructor of the worker object. It sets the
 // vtable and flags, counts itself (a second instance aborts), makes the answer event and starts the worker
-// thread. Names and layouts are placeholders.
+// thread. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/global/CFilePathStrId.h"

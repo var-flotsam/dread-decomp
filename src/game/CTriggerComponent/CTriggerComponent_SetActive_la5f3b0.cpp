@@ -1,5 +1,5 @@
 // CTriggerComponent unit: switches a trigger's sound state (reverb, low-pass and the environment manager) when
-// its active flag changes. Names and layouts are placeholders.
+// its active flag changes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkSoundHandle_b46a1.h"

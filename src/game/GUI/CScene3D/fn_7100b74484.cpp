@@ -1,5 +1,6 @@
 // Getters that return a typed value (a string id, reflected by fn_7100009658): built from a
 // string member of the holder's object (four string members), or empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

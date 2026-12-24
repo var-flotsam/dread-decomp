@@ -1,6 +1,6 @@
 // UnkTU2732 (tools/tu_map.py unit 2732): the constructor of an object holding an empty pooled
-// array (allocator flags 0x13), 60 cleared slots and a few settings. Names and layouts are
-// placeholders.
+// array (allocator flags 0x13), 60 cleared slots and a few settings.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

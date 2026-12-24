@@ -1,5 +1,5 @@
 // CPickable's unit (its reflection is src/reflection/CPickable.cpp): fn_7100f061a8 sets the
-// alpha of the parts a pickable draws with. Names and layouts are placeholders.
+// alpha of the parts a pickable draws with. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "types.h"
 

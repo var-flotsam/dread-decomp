@@ -1,7 +1,7 @@
 // tools/tu_map.py unit 42 (no class hint; its initialiser registers EEventProps and
 // TEventPropsFlags): a table of 8-byte keys with a parallel float array, the value of a key by its
 // position, and a cursor's value of the key before its position (0 at the start or with none).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkKeyTable42 {

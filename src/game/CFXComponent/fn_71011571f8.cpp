@@ -1,6 +1,6 @@
 // The CFXComponent unit's copy of fn_71011b250c (src/game/GUI/CGUIManager.cpp): the constructor of a
 // container of 0x18-byte nodes over an embedded block pool (base/UnkParentPoolList.h), with this
-// unit's two vtables.
+// unit's two vtables. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParentPoolList.h"
 
 extern char unk_7101cb38e8[];  // the base part's vtable (reached through the GOT)

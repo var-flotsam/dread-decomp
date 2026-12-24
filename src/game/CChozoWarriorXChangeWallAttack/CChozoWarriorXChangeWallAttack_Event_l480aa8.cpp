@@ -1,6 +1,6 @@
 // CChozoWarriorXChangeWallAttack's unit: the event handler of the wall change. At the jump's own event it sends the
 // owner's animation the action the AI picks and drops the listener; when a wall jump's end action is over, it turns
-// the owner around and sends the closing action. Names and layouts are placeholders.
+// the owner around and sends the closing action. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The chained hash map's header and its 11-bucket start, as base/UnkHashMap.h describes the

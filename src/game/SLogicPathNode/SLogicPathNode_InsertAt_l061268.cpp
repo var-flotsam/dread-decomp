@@ -1,6 +1,6 @@
 // SLogicPathNode unit: inserts a point at an index of an array of 0x20-byte polymorphic points, moving
 // the later ones up one place (growing the array first when it is full); inserting at the end appends
-// through fn_7100e4ea08. Names and layouts are placeholders.
+// through fn_7100e4ea08. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkPathPointEntry.h"

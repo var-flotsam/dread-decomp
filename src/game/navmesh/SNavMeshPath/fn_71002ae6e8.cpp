@@ -2,6 +2,7 @@
 // (fn_71002ad4f4), copies the array of 16-bit words at +0x11984 (its length at +0x11980) and
 // re-applies the four entries of the block at +0x12a60 through the setters fn_71002ad688, fn_71002ad978
 // and fn_71002adbb0 (the first two take the field at +0x10 of their entry, or null) and a plain copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBlock.h"
 #include "game/UnkNavMeshPath.h"
 #include "game/navmesh/SNavMeshPath.h"

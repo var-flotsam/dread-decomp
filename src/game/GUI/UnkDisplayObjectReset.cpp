@@ -1,7 +1,8 @@
 // The same routine in three GUI classes' units (GUI::CDebugMenuEntryItemRenderer, fn_7100aff9d4;
 // GUI::CLegendMenuEntryItemRenderer, fn_7100b33550; GUI::CButton, fn_71011c0098), as fn_71006ef540
 // (src/game/CYamplotXAIComponent/fn_71006ef540.cpp) does for nodes: the base routine fn_71011d90f4 runs,
-// then two words of the object are cleared (at +0x230 or +0x278). Names are placeholders.
+// then two words of the object are cleared (at +0x230 or +0x278).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <u32 Offset>

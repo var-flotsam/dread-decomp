@@ -1,7 +1,7 @@
 // CDamageTriggerComponent unit (tools/tu_map.py unit 1563): its constructor, on the component base
 // (fn_71011acd10): the vtable, a flag at +0x58, an empty file-path id at +0x60, string ids at +0x70
 // ("") and +0x88 ("Lava Pool"), a flag pair at +0x90, a copy of the global id base::global::CStrId::Empty() at
-// +0x98 and cleared words. Names and layouts are placeholders.
+// +0x98 and cleared words. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

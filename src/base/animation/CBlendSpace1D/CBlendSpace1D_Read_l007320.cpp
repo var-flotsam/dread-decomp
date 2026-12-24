@@ -1,6 +1,7 @@
 // base::animation::CBlendSpace1D's unit (unit 13): reads the blend space's position from the stream's
 // value named like the blend space (a float or an int), marks the space changed when it differs, then
-// does the same for every source that is itself a blend space. Names and layouts are placeholders.
+// does the same for every source that is itself a blend space.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <memory>
 

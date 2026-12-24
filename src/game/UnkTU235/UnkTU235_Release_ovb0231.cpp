@@ -1,6 +1,7 @@
 // Unit 235 (tools/tu_map.py): releases what an active holder took from its source: the pooled objects
 // the source's first two lists hold (fn_7100161b90, fn_71001541a0), then the holder's own state
-// (fn_71001ad4fc), and drops the reference it keeps at +0x18. Names and layouts are placeholders.
+// (fn_71001ad4fc), and drops the reference it keeps at +0x18.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"

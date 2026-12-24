@@ -1,6 +1,6 @@
 // base::reflection::CFlagsetType's unit (tools/tu_map.py unit 78): reads a flag set's bits from a
 // file (4 or 8 bytes, as the type's size says) and sets the field with them, typed as unsigned or as
-// the 8-byte integer type. Names are placeholders.
+// the 8-byte integer type. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
 #include "base/reflection/CClass.h"

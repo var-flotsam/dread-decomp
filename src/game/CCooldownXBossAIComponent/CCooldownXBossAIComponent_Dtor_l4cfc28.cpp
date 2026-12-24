@@ -1,7 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): the destructor. Its members go last first:
 // the damage state, the callback lists, the track listener, the navigation link, the records by id, the
 // three parts with their own listeners and the two out-of-line members, then the boss base destructor
-// (fn_71003ac388). Names and layouts are placeholders.
+// (fn_71003ac388). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCooldownXBossAttack.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"

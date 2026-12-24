@@ -1,7 +1,7 @@
 // Unit 39 of tools/tu_map.py (no reliable name): the copy assignment of a keyed list whose callback set is told
 // (with false) when the list becomes empty: releases every node (id and memory), then appends a copy of each of
-// the source's nodes, using the list's own allocator and tag. Returns the list. Names and layouts are
-// placeholders.
+// the source's nodes, using the list's own allocator and tag. Returns the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

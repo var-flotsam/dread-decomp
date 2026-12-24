@@ -1,5 +1,6 @@
 // CWeaponMovement's unit: a weapon's hit on a breakable tile. When the weapon breaks tiles, the tile it hits is
-// broken (state 2) or marked hit (state 1), and true says the hit was taken. Names and layouts are placeholders.
+// broken (state 2) or marked hit (state 1), and true says the hit was taken.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
 #include "game/CWeaponMovement.h"

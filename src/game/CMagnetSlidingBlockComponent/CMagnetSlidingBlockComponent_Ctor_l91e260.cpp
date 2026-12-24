@@ -1,6 +1,7 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): the component's constructor. After the base
 // component's constructor it builds the five sliding states and their state machine, the embedded object at
-// +0x358, the tunables, an empty string id and the two callback lists. Names and layouts are placeholders.
+// +0x358, the tunables, an empty string id and the two callback lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"

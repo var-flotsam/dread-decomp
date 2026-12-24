@@ -1,6 +1,7 @@
 // CShockWavePoolComponent unit. fn_71009f8074: the pool's spread direction, +x or -x by the sign of the
 // linked object's transform angle y (+1 without one), turned by fn_710007a450 against an offset along z
-// (+0x164, opposite in sign) and normalised in the xy plane. Names and layouts are placeholders.
+// (+0x164, opposite in sign) and normalised in the xy plane.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"

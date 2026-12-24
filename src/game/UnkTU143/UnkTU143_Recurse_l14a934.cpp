@@ -1,5 +1,5 @@
 // Unit 143: the bone filter looks a bone up by the key of its name and recurses over its children.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/UnkSkeletonTransformerMember_b49a1.h"
 #include "game/UnkNamedNode.h"
 #include "game/UnkNamedNodeMap.h"

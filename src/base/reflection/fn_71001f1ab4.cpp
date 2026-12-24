@@ -1,5 +1,6 @@
 // Unit base::reflection: looks an item up in a sorted list of scene group items with a cursor; unless the
-// item is already there, passes the flag on to it (fn_71001f9e34). Names and layouts are placeholders.
+// item is already there, passes the flag on to it (fn_71001f9e34).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/UnkSceneGroupItem.h"
 #include "types.h"
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CFilePathStrId: a string id like CStrId, but over its own pool

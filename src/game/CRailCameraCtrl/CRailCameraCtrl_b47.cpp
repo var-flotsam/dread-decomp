@@ -1,7 +1,7 @@
 // CRailCameraCtrl unit (tools/tu_map.py, the name from reflection): after the base step (fn_7100764388),
 // both points at +0x238 and +0x244 start at the pair at +0x68 (z cleared) and the word at +0x70 is copied
 // to +0x258; when there is a player (fn_7100dec788 of the game manager), both take its x and y instead.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

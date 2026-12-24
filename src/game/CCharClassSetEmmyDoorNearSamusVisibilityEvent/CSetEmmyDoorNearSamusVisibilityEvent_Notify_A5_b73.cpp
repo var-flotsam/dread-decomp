@@ -1,6 +1,7 @@
 // CCharClassSetEmmyDoorNearSamusVisibilityEvent unit (tools/tu_map.py, unit 1849): hands the actor's position
 // and the third column of its matrix to the E.M.M.I. registry (fn_7100daeb50) with the event's kind (+0xc), as
-// src/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Send_b58.cpp does. Names and layouts are placeholders.
+// src/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Send_b58.cpp does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAbilityEnergyWave.h"

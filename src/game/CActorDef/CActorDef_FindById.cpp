@@ -1,6 +1,6 @@
 // CActorDef's unit (tools/tu_map.py unit 345): two identical lookups over the definition's array of
-// entry pointers (+0xa0, count +0xa8): the first entry whose id (+0x8) is `*id`, or null. Names are
-// placeholders.
+// entry pointers (+0xa0, count +0xa8): the first entry whose id (+0x8) is `*id`, or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkActorDefEntry345 {

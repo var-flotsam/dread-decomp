@@ -1,7 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009ae954 is the twin of fn_71009ae8e8
 // (CSamusMagnetGloveMovementState_CParams_2.cpp): false when the value at +0x190 is zero, else whether
-// fn_7100976c94 holds for the actor's (+0x30) position against the target at +0x38. Names and
-// layouts are placeholders.
+// fn_7100976c94 holds for the actor's (+0x30) position against the target at +0x38.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"

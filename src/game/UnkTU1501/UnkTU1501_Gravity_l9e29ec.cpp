@@ -1,6 +1,6 @@
 // Unit 1501 (CSamusMovement): applies gravity to the movement's velocity while airborne, tweaked by the
 // gravity, grapple and no-jumping-gravity tracks, and kept along the slope when sliding.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMeleeComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/CSamusGrappleMovementState.h"

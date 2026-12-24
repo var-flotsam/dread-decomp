@@ -1,6 +1,6 @@
 // From unit 1141 of tools/tu_map.py (0x71007142e8-0x71007153d4, no reflected class): weighted
 // transforms (src/game_lo/fn_7100714808.cpp blends two of them); their matrix is a Transform's
-// (game/UnkXformNode.h). Names are placeholders.
+// (game/UnkXformNode.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"

@@ -2,7 +2,7 @@
 
 // CGrabComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2709,
 // 0x710113a330-0x710113f978). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

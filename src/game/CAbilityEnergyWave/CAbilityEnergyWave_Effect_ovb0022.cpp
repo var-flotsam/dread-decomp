@@ -1,5 +1,5 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): turns an effect of a world (the player's by default) on or
-// off. Names and layouts are placeholders.
+// off. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

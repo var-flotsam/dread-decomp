@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells CCameraCtrl's on_possess and on_unpossess as members: a deferred set of callbacks

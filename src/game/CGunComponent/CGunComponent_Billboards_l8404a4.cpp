@@ -1,6 +1,6 @@
 // CGunComponent's unit: reflected call that reads an object name and up to three billboard
 // descriptions (path, grid, mode, size) from the stream and creates them on the named object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

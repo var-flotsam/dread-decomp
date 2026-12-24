@@ -1,6 +1,6 @@
 // Unit 322: the constructor of a singleton's base: a texture, an array of shared objects and a second
 // container; it loads "gui/textures/white.bctex" and keeps it if it is a render resource.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

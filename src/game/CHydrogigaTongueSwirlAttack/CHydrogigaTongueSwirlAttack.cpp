@@ -1,5 +1,6 @@
 // CHydrogigaTongueSwirlAttack: its init with the AI component's class data (fn_71005b7910): the
 // CHydrogigaAttack init with CCharClassHydrogigaTongueSwirlAttack, then the id "C01_Tentacle".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../CHydrogigaTentacleBashAttack/UnkHydrogigaAttackInit.h"
 #include "base/reflection/UnkClassGetters.h"
 

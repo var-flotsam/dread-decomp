@@ -1,5 +1,6 @@
 // From unit 108 of tools/tu_map.py: a plane from its normal and a point on it: the normal copied
-// over a zeroed vector, then the distance -dot(point, normal). Names are placeholders.
+// over a zeroed vector, then the distance -dot(point, normal).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPlane.h"
 #include "base/math/CVector.h"
 #include "types.h"

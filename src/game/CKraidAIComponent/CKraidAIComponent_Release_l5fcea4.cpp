@@ -1,5 +1,6 @@
 // CKraidAIComponent unit: stops the sounds, ends a pending hold (vtable slot 0x210) and, while Kraid is alive,
-// sends the target's movement state of kind 1 "magnetwallrelaxshot". Names and layouts are placeholders.
+// sends the target's movement state of kind 1 "magnetwallrelaxshot".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

@@ -1,6 +1,6 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the unit's static initialiser. The header
 // data, the "DefaultNear" and "DefaultFar" ids, four reflected types, then the named string-id
-// value "vPos" copied into a one-value list. Names and layouts are placeholders.
+// value "vPos" copied into a one-value list. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

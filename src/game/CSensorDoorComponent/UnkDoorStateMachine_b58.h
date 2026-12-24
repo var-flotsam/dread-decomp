@@ -3,7 +3,8 @@
 // A door's state machine as src/game/CDoorLifeComponent.cpp sees it (its RequestState, inlined), and
 // the "opened" send with mode 2 and a local block {-1, 1.0f, 1} in place of UnkSpitSend's first
 // descriptor (as src/game/CQuarentineDoorComponent/CQuarentineDoorComponent_Send_b54.cpp). Used by
-// CSensorDoorComponent and CQuarentineDoorComponent. Names and layouts are placeholders.
+// CSensorDoorComponent and CQuarentineDoorComponent.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"

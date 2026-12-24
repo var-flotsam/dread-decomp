@@ -1,6 +1,6 @@
 // lua_bind::GainAllItemsAndPowerUps (name from the binding's registration string): refills two
 // values on the player, then gives every item and power-up to the player's inventory.
-// Layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CInventoryComponent.h"

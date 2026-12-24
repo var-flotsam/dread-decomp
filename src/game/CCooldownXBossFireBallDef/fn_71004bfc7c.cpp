@@ -1,6 +1,7 @@
 // Copy assignments (fn_71004bfc7c, and fn_71004b206c with a u32 instead of the byte) of a
 // two-field record stored either in place or, when the kind at 0x20 is 2, behind a pointer in
 // each slot: the u32 field and the u64 and tail value are copied between them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <class Tail>

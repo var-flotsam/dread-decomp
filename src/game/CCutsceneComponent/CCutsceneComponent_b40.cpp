@@ -2,7 +2,7 @@
 // +0x200: it looks up the entry for the name of its current take (+0x178; the empty id without one,
 // fn_710106cf74, then its index, fn_7101068c80), takes that index's offset from the array at +0x58
 // (fn_71000cc374), and moves the object to the actor's position (+0x18) plus that offset
-// (fn_710106bcfc). Names and layouts are placeholders.
+// (fn_710106bcfc). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
 #include "game/UnkCutsceneComponent_cs.h"

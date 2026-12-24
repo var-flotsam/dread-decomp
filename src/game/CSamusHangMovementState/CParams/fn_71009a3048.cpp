@@ -1,5 +1,5 @@
 // Copy-assignment of a polymorphic record of plain fields (the vtable is kept). fn_71009a3140 is
-// an identical copy.
+// an identical copy. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSub_0x14 {

@@ -1,7 +1,7 @@
 #pragma once
 
 // UnkTU260: the unit's statics that its initialiser (0x71001e0820) sets, one declaration for every file that reads
-// them. Names and layouts are placeholders.
+// them. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

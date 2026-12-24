@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: runs the base handler (fn_710110bc0c) and then, in phase 2, moves one of two
 // attacks to the front of the other object's attack list (+0x28) when the phase state allows it and the
-// attack is listed. Names and layouts are placeholders.
+// attack is listed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

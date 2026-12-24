@@ -1,7 +1,7 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): tells the music manager the fight is on, runs the
 // base handler, links the component into the AI manager's list and hands the manager its target with a
 // time (0.26 or 0.1 by the event's flags); when the manager refuses, unlinks and sends the owner's character
-// class a request. Names and layouts are placeholders.
+// class a request. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

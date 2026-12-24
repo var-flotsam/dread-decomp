@@ -1,6 +1,6 @@
 // Unit 294 of tools/tu_map.py (no name hint): whether a point lies inside all six planes of a plane set
 // (the given one, else the owner's), starting from the plane that rejected it last time and remembering
-// the next one to test. Names and layouts are placeholders.
+// the next one to test. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPlane_l20eeb8 {

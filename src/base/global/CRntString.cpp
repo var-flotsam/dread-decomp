@@ -1,5 +1,6 @@
 // base::global::CRntString: assignment, construction from a literal or a string id,
 // concatenation, appending, comparisons and searches.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <ctype.h>
 #include <string.h>
 

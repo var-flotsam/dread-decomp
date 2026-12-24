@@ -1,6 +1,6 @@
 // CChozoCommanderZeroLaserAttack's unit: keeps the target's position, pushes its x out by the laser's reach
 // over the tangent of its angle and sends the owner's navigation object (+0x298) a go-to-point request for that
-// point. Names and layouts are placeholders.
+// point. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

@@ -2,8 +2,8 @@
 // (+0x220) the hash for a kind: kind 12 with the object at +0x270 of the game manager's owner
 // (fn_7100defcd4) reacting to ITEM_METROIDNIZATION's id gets a fixed hash; kinds 0, 1, 2, 5 and 10
 // (otherwise) send nothing and return false; the rest take their hash from a table. The request carries
-// the value (0 for -1) with first descriptor g_action_blend_time_zero. Returns whether it applied. Names are
-// placeholders.
+// the value (0 for -1) with first descriptor g_action_blend_time_zero. Returns whether it applied.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameManager.h"

@@ -1,5 +1,5 @@
 // CGrappleBeamComponent (unit of tools/tu_map.py hint CGrappleBeamComponent): attaching the beam to a
-// grapple point. Names and layouts are placeholders.
+// grapple point. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

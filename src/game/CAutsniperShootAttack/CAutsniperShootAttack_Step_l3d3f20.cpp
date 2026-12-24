@@ -1,6 +1,6 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): the attack's step for its current state. Before the
 // shot it gives up (state 7) once the target has been out of the area for too long, and it keeps aiming; then
-// it runs the state's own step. Names and layouts are placeholders.
+// it runs the state's own step. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

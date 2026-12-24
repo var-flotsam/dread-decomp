@@ -1,7 +1,7 @@
 // UnkTU1428 (CMorphBallMovement's unit): the ball's contact handler (the base one is fn_71009778e8). Runs
 // the contact query and tells the owner's ability part; then, unless the contact is let through, tests the
 // ball's box ahead along its move and removes from the velocity (at +0x2c) its component into the contact
-// normal. Names and layouts are placeholders.
+// normal. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

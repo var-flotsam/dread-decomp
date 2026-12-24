@@ -1,5 +1,5 @@
 // nn::atk::detail::fnd::FileStreamProxy vtable slot 0x60: forwards to the wrapped stream,
-// keeping only the low 32 bits of its result.
+// keeping only the low 32 bits of its result. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStream {

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Mercury Engine reflection: type descriptors (CType / CClass) and the per-type getter

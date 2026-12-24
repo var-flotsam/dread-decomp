@@ -1,6 +1,6 @@
 // CScorpiusPoisonousSpitMovementComponent's unit: the spit bursts. A shock wave description is filled
 // from the owner's or the hit's position and the tunables, spawned, and the hit is recorded and handed on.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCollisionComponent.h"

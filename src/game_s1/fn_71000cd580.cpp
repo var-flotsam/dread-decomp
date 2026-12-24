@@ -10,7 +10,7 @@
 // fn_710001d9ac), with reflected-value elements (fn_71000d5178; string-id keys fn_71000d6698,
 // fn_71000d7740); copies with string-id elements (fn_71000cda10; CFilePathStrId's
 // pool fn_71000d01cc; with 8-byte indices fn_7100edb124, fn_7100fb0fd0). Eleven more 8-byte-element moves and four more two-word ones are copies in
-// other units (listed with their originals below).
+// other units (listed with their originals below). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Copy-constructs the (index, element) value of an iterator over an array of callback sets

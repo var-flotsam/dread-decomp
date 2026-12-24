@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: the direction state (0 to 8) for a direction vector: none when it points too
 // little forward, else by its angle against the tunable limits (one set on the ground, one in the air),
-// split by whether it points along the actor's facing. Names and layouts are placeholders.
+// split by whether it points along the actor's facing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

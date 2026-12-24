@@ -1,6 +1,6 @@
 // CElectrifyingAreaComponent's unit (tools/tu_map.py unit 1236): gives the area its collider: works the area's
 // shape out if that has not been done, hands a copy of it to the collider (created when there is none) and
-// has the owner's area effect outline it. Names and layouts are placeholders.
+// has the owner's area effect outline it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

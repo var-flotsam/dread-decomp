@@ -1,6 +1,7 @@
 // UnkTU1442 (tools/tu_map.py unit 1442): gathers the smart-link steps that lie on the owner's path. It walks
 // round the corner the path's current point sits on, then asks every smart-link rule of the owner's group for
-// steps and keeps those whose cell and side the path passes. Names and layouts are placeholders.
+// steps and keeps those whose cell and side the path passes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

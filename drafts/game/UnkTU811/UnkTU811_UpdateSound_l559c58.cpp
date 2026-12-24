@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent): keeps the E.M.M.I.'s sound in step with its state's settings: stops it when it
 // should not play, and otherwise sets up the shared sound description while nothing plays.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

@@ -1,6 +1,7 @@
 // Two identical copy assignments of a reflected 0x38-byte value type in unit 232 (the class
 // described by fn_71001aad0c): three words at +0x0 copied as a block, two counted resource
-// references at +0x18 and +0x20, and two words at +0x28. Names and layouts are placeholders.
+// references at +0x18 and +0x20, and two words at +0x28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "types.h"
 

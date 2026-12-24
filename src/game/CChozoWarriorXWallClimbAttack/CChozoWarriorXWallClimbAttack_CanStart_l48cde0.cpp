@@ -1,6 +1,6 @@
 // CChozoWarriorXWallClimbAttack unit: whether the wall climb attack can start (the owner is alive, its AI
-// is not too high, it faces the target or no cutscene runs, and the wall distance allows it). Names and
-// layouts are placeholders.
+// is not too high, it faces the target or no cutscene runs, and the wall distance allows it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

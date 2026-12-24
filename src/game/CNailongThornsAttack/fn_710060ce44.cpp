@@ -1,7 +1,8 @@
 // CNailongThornsAttack's unit: spawns a thorn at every one of the Nailong AI's thorn nodes (the actor
 // definition named at the tunables' +0x100), placed at the owner's position plus the node's offset and facing
 // along the node's direction, sets up its movement component and aims it at the target, or at the wall between
-// the owner and the thorn when the target is not reached. Names and layouts are placeholders.
+// the owner and the thorn when the target is not reached.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

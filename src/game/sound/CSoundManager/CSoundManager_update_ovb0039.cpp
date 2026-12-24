@@ -1,5 +1,6 @@
 // sound::CSoundManager unit (tools/tu_map.py, unit 2646): the sound manager's update and the copy
-// assignment of a list of two parallel arrays sharing one count. Names and layouts are placeholders.
+// assignment of a list of two parallel arrays sharing one count.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"
@@ -109,8 +110,8 @@ void CSoundManager_UpdateSoundSystemAndPruneDeadRefs(UnkSoundManager_ovb0039* se
 // The copy assignment of a list of two
 // parallel arrays sharing one count, as CAudioComponent's pair list (+0x98 of
 // src/game/CAudioComponent/CAudioComponent_Sounds_ovb0015.cpp): 0x18-byte resource records (a
-// string id, a file-path id and their counted resource) and string ids. Names and layouts are
-// placeholders.
+// string id, a file-path id and their counted resource) and string ids.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 
 struct UnkIdPair;

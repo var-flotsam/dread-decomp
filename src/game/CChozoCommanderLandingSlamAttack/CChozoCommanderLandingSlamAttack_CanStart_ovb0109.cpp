@@ -4,7 +4,7 @@
 // horizontally from the AI component's charge position (+0x15d1c, or +0x15d24 unless the actor's +0x220
 // component is in mode 4), as CChozoCommanderAirChargeAttack's check (fn_710042510c,
 // src/game/CChozoCommanderAirChargeAttack/CChozoCommanderAirChargeAttack_Charge_ovb0113.cpp) does.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

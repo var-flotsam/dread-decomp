@@ -1,5 +1,6 @@
 // Switches an object on or off: records a state value, resets two sub-objects when turning
 // on, and forwards the flag to an object reached through field_0x160.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"

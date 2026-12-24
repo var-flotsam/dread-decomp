@@ -1,5 +1,5 @@
 // Whether any entry of the list has an infester AI component with its flag at 0x146e1 set, or
-// fn_7101136308 of its object at 0x278 holds.
+// fn_7101136308 of its object at 0x278 holds. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"

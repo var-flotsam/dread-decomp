@@ -1,7 +1,7 @@
 // CCharClassLoopSoundEvent unit (tools/tu_map.py unit 2262): a constructor: the event base
 // constructor (fn_7100cdc2b8), the vtable, a file path id built from " ", a copy of the empty
 // string id, the defaults (1, 500, 3000 and 1, two flags set, -1 twice) and a string id built
-// from "N". Names and the layout are placeholders.
+// from "N". Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

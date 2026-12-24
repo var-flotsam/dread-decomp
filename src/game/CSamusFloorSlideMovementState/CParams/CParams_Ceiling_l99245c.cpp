@@ -1,7 +1,8 @@
 // CSamusFloorSlideMovementState (unit 1459): after the base update (fn_71009b1e08), while sliding (states 5
 // and 6) and the movement allows it (fn_71010d15ac), sweeps a box the size of the slide up from the bottom of
 // the body; a hit on a surface that is not a floor and that the movement heads into ends the slide (state 6,
-// blend 0). In state 6 the pose is blended by +0x1f0. Names and layouts are placeholders.
+// blend 0). In state 6 the pose is blended by +0x1f0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

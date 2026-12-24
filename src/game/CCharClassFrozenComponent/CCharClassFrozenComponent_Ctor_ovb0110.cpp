@@ -1,8 +1,8 @@
 // CCharClassFrozenComponent's unit (tools/tu_map.py unit 1257): the constructor the frozen-ice infos
 // build on (src/game/CBarelyFrozenIceInfo/CBarelyFrozenIceInfo_Ctor_b44.cpp calls it): the char class
 // base constructor (fn_71011acd10), the vtable, +0x58 cleared and eight copies of the empty string id
-// at +0x60; the same as the component constructor fn_71007ee89c without its virtual call. Names and
-// layouts are placeholders.
+// at +0x60; the same as the component constructor fn_71007ee89c without its virtual call.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

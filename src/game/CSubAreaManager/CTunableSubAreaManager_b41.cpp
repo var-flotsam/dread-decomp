@@ -1,7 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py, the name from reflection): a reflected
 // function of the object at 8 that passes a u32 argument and a second (nullable) argument to
 // fn_7100eef488 and returns the pointer it gives (typed by fn_7100ef0e00). Same shape as
-// fn_71011dc794. Names are placeholders.
+// fn_71011dc794. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU2577.h"

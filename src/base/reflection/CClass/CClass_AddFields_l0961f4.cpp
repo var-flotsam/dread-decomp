@@ -1,6 +1,6 @@
 // Unit 72 (base::reflection::CClass): CClass's own reflected fields, the two keyed arrays "vctVariables"
 // (its member fields) and "vctFunctions" (its functions), each at its offset in the class.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"

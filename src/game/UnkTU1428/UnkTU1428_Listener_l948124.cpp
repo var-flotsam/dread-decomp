@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (hint only): moves the movement's listener part (+0x2278) from the list of the object it
 // held (+0x178) to the list of the object it now holds (+0x24d0), each reached through the holder's +0x10.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

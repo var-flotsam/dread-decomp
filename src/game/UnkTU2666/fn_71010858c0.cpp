@@ -1,6 +1,6 @@
 // Unit 2666 (Lua bindings): pushes the value of property `name` (argument 3) in section `section`
 // (argument 2) of the blackboard of the entity named by argument 1, when it is a bool, float, int
-// or string. Names and layouts are placeholders.
+// or string. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "../../game_aca57c/UnkBufferString.h"

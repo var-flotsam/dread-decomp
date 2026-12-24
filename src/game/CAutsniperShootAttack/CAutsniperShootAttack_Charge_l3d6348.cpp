@@ -1,6 +1,7 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): the charge step of the shot. The charge's progress
 // (timer over duration) grows one effect part and fades another, sets the charge sound's pitch and volume, fires
-// a timeline event past 80% and, once full, enters state 2 and flags the AI. Names and layouts are placeholders.
+// a timeline event past 80% and, once full, enters state 2 and flags the AI.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

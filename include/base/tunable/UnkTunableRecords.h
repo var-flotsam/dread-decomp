@@ -1,7 +1,7 @@
 #pragma once
 
 // The CTunable unit's array of 0x160-byte records, each named by a string id, and its search by name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkTunableLine.h"
 #include "base/global/CStrId.h"
 #include "types.h"

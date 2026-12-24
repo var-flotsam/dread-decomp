@@ -2,7 +2,7 @@
 // the sphere sits on its holder's node g_unk_7101649718 (else the holder's position and facing), on the
 // z = 0 plane. Launched (state 1), it turns towards its goal by at most `dt` per axis and slows as it
 // nears it; once there it bursts on a timer (fn_710045a2fc) a limited number of times, then ends.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"

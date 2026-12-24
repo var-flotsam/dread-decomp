@@ -1,8 +1,8 @@
 // Two recharge stations' "can recharge now" checks of the same shape (tools/tu_map.py: the
 // CLifeRechargeComponent unit, fn_7100a83348 the original, and the CTotalRechargeComponent unit,
 // fn_7100a9722c): with a linked object (+0xe8, its object at +0x10), the inverse of the unit's own
-// test, else false. The result also goes to the flag at +0x235 of the in-game menu's HUD. Names are
-// placeholders.
+// test, else false. The result also goes to the flag at +0x235 of the in-game menu's HUD.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

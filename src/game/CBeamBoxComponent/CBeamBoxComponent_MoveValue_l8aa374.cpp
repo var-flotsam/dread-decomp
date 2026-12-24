@@ -1,6 +1,6 @@
 // CBeamBoxComponent's unit (tools/tu_map.py unit 1355): moves the (index, entry) pair an iterator value holds
 // or refers to into another, for an array of callback sets each with a string id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

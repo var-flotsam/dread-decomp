@@ -1,7 +1,7 @@
 // CObsydomithonAIComponent's unit: rebuilds the outline of what the tail reaches along the component's path.
 // Two sampled swings of the tail bone, turned about y and moved to the path's ends, give the outline's points:
-// 0 to 90 degrees at the far end, 90 to 270 at the near one, 270 to 360 at the far one. Names and layouts are
-// placeholders.
+// 0 to 90 degrees at the far end, 90 to 270 at the near one, 270 to 360 at the far one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

@@ -1,6 +1,7 @@
 // CCollisionMaterialCacheComponent's unit: reads the owner's current material (+0x1b8 of the object at
 // +0x1f0, valid while bit 6 of +0x1b4 is set, else 0); when it changed, keeps the new and previous
-// values and refreshes the owner's effect (fn_7100798eec, then fn_7101156808). Names are placeholders.
+// values and refreshes the owner's effect (fn_7100798eec, then fn_7101156808).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "types.h"
 

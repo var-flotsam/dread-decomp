@@ -1,6 +1,6 @@
 // Unit 1529 (CEmmySpawnPointComponent hint): the invoker of a reflected function that appends a string id,
-// read from its argument, to the component's names, and returns an empty value. Names and layouts are
-// placeholders.
+// read from its argument, to the component's names, and returns an empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"

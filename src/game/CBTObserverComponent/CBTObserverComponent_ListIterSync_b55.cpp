@@ -2,7 +2,7 @@
 // src/game/CLightManager/UnkListIterVariantNext_b43.cpp): Sync sets the variant from the current
 // node, as a pair {node, node + 8}, or resets it at the end. State 1 holds a {string id, array}
 // object, destroyed inline. Two in CBTObserverComponent's unit (tools/tu_map.py unit 2216) and one
-// in CSubAreaManager's (unit 2577). Names and layouts are placeholders.
+// in CSubAreaManager's (unit 2577). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

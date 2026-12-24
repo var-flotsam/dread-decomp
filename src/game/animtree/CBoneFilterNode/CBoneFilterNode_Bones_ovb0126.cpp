@@ -1,7 +1,7 @@
 // animtree::CBoneFilterNode's unit (tools/tu_map.py): hands every bone name of the node's definition
 // (+0x10) to the filter at +0x28, the names in the list at +0x10 (count +0x18) through fn_710014a92c and
 // those in the list at +0x38 (count +0x40) through fn_710014a934, each name passed as the key (CRC-64) of
-// the string a copy of its id refers to. Names and layouts are placeholders.
+// the string a copy of its id refers to. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU143.h"
 #include "types.h"

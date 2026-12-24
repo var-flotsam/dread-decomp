@@ -1,5 +1,5 @@
-// Functions in the CBreakableTileGroupComponent unit (tools/tu_map.py). Names and layouts are
-// placeholders.
+// Functions in the CBreakableTileGroupComponent unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Unit 2754 of tools/tu_map.py (0x71011f5abc-0x71011f6044, no reflected class): a GUI object's
 // render layer, an id (+0x0), a layer number (+0x8) and the item placed on it (+0x18, attached while
-// +0x20 is set). Holds its release (fn_71011f5eb4). Names and layouts are placeholders.
+// +0x20 is set). Holds its release (fn_71011f5eb4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

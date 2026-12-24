@@ -1,6 +1,7 @@
 // In the CKraidAcidBlobsAttack unit: an override that calls its base (fn_71005f1fb4), then keeps the
 // argument at +0x30 when it is a CCharClassKraidAcidBlobsAttack and picks a random index below its
-// count at +0x118 (0 when the count is 0) into +0x44. Names and layouts are placeholders.
+// count at +0x118 (0 when the count is 0) into +0x44.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2772.h"

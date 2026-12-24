@@ -1,7 +1,8 @@
 // CLandmarkComponent unit (tools/tu_map.py), and its copy in CLogicCameraComponent: the component of
 // this class that the game manager's list for the class id (fn_7100de94cc) holds for `key`
 // (fn_710024e2e8), when it is of the class (fn_710009d50c against the type in the unit's TU data;
-// the getter runs first so the type is registered), else null. Names are placeholders.
+// the getter runs first so the type is registered), else null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

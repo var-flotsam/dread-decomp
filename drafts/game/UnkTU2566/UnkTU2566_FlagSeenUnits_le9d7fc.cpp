@@ -1,5 +1,6 @@
 // CTunableMinimapManager's unit (2566): for every central unit whose shape holds the player, stores true under the
-// unit's name (when its link holds a target) and under every door's name. Names and layouts are placeholders.
+// unit's name (when its link holds a target) and under every door's name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"

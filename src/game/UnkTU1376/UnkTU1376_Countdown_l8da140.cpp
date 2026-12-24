@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's open countdown, held at its full length while the player
 // touches the door's box and otherwise run down by the frame time; at zero the door opens.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkContactPointA5_b61.h"
 #include "game/UnkGameManager.h"

@@ -1,5 +1,5 @@
 // The CMeleeComponent unit: points the weak handle at +0x8 at `target` and marks the change (flag 0x400
-// at +0x3c), or drops it when there is no target. Names and layout are placeholders.
+// at +0x3c), or drops it when there is no target. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

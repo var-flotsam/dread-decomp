@@ -1,6 +1,6 @@
 // Unit 2510: registers a collider group with the tracker: every actor of the group that the tracker has no
 // record of is registered as fn_7100d59994 registers one, then the group itself is, among the tracker's groups.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkIter.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkTU2178.h"

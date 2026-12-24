@@ -2,7 +2,7 @@
 // left the current sound is stopped (only when `stop`, fade 2) and the next one started with the
 // stored start parameters (fn_71000f4ebc); past the last, the sound and the player are stopped,
 // the entry reset to -1 and two flags (+0x16f, +0x170) set. The layout is UnkSoundStart's
-// (src/base/snd/CSoundSystemATK.cpp); names are placeholders.
+// (src/base/snd/CSoundSystemATK.cpp); inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"

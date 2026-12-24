@@ -1,7 +1,7 @@
 // behaviortree::CPoisonFlyChasePlayerAction's unit: sends the owner's navigation towards the place it keeps beside
 // its AI's target. The place is taken from the registry's path: some way along it, up to its first sharp turn, and
 // moved a random way aside when that is far enough from the target; close by or without a path, the AI is told
-// instead. Names and layouts are placeholders.
+// instead. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 #include <new>

@@ -1,6 +1,7 @@
 // Unit 2667 (tools/tu_map.py, "lua_bind"): a GUI script call that refills the list at the first argument with a
 // button for each pair of the two name lists that follow, sorted by the first name when asked: a debug tunable
-// button when the second name is a tunable's, else a plain one. Names and layouts are placeholders.
+// button when the second name is a tunable's, else a plain one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"

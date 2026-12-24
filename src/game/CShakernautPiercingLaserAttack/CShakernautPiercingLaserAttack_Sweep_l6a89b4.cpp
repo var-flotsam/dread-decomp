@@ -1,6 +1,6 @@
 // CShakernautPiercingLaserAttack's unit: sweeps a circle of radius 10 along the laser and, on a hit, sends the
 // player's life component a damage request unless the player is speed-boosting or shinesparking.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

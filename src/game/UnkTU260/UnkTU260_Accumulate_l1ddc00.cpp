@@ -1,6 +1,7 @@
 // Unit 260 (render passes): the pass that blends the frame with the ones before it: takes the next of the three
 // history targets and hands the pass the inverted camera matrices with those of the last frame, which it then
-// replaces. After a reset only the matrices are kept. Names and layouts are placeholders.
+// replaces. After a reset only the matrices are kept.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

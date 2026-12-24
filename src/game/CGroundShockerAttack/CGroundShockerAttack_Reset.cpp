@@ -1,7 +1,7 @@
 // CGroundShockerAttack: its reset. The attack base's reset (fn_71003609b8), the word at +0x30
 // cleared, the listener at +0x40 unregistered from its owner's target and its owner dropped, the
 // two floats at +0x38 set to -1, then fn_71005a50ec on the actor's AI component when that is a
-// CGroundShockerAIComponent. Names and layouts are placeholders.
+// CGroundShockerAIComponent. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGroundShockerAIComponent.h"

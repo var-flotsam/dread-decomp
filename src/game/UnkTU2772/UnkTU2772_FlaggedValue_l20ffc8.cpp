@@ -1,6 +1,6 @@
 // UnkTU2772 (nn::atk): resolves a packed id (kind in the top byte, index in the low 24 bits) through the
 // reference table for that kind and returns the entry's value when its flag bit is set, else -1.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkHolder.h"
 #include "game/UnkAtkRef.h"
 #include "game/UnkAtkRefTable.h"

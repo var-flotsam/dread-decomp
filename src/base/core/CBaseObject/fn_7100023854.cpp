@@ -3,7 +3,7 @@
 // fn_71000e7b5c over each of the object's class's 0xb0-byte field entries (its array at +0xe8), with the
 // class and the object as the context: a field with a "DefaultValue" attribute is set from it, and a
 // field of a class type is entered (src/base/reflection/UnkReflFieldWalk.cpp). The name is inferred
-// from that. The callers name the object UnkNode.
+// from that. The callers name the object UnkNode. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkClassEntry.h"
 #include "base/UnkClassEntryContext.h"
 #include "base/core/CBaseObject.h"

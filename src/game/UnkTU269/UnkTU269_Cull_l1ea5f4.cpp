@@ -1,5 +1,6 @@
 // Unit 269: collects the boxes of a pool that a view sees, with the distinct models they draw, then steps
-// those models by the frame's time and updates the ones that need the view. Names and layouts are placeholders.
+// those models by the frame's time and updates the ones that need the view.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU211.h"

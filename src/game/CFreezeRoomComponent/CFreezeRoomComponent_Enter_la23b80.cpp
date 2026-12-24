@@ -1,6 +1,6 @@
 // CFreezeRoomComponent's unit (tools/tu_map.py unit 1537): the step while an actor is inside. Plays
 // the room's enter sound unless it still plays, records whether the environment manager knows the
-// room's environment, then runs the base step. Names and layouts are placeholders.
+// room's environment, then runs the base step. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

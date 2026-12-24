@@ -2,7 +2,7 @@
 // back to the player's MultiLockon ability (looked up by a function-local static id, checked against the
 // CAbilityMultiLockon class) and clears it; fn_7100ab6828 runs the base initialiser, keeps the character class
 // when it is a CCharClassLockOnMissileMovement and copies its speed values, then creates the trail effect at
-// +0x860. Names and layouts are placeholders.
+// +0x860. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

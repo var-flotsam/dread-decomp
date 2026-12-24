@@ -1,7 +1,8 @@
 // CCharClassPersistenceComponent's unit (tools/tu_map.py): reflected setters (the invokers of
 // fn_71009c932c and its neighbours in src/reflection/function_inits_02.cpp) that copy a 16-byte
 // {string id, u64} pair from the first argument into the object at +0x60, +0x70 or +0x80, and return
-// an empty value (refl_SetFieldValue's shape, with CStrId's copy-assignment). Names are placeholders.
+// an empty value (refl_SetFieldValue's shape, with CStrId's copy-assignment).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 
 struct UnkStrIdPair_b59 {

@@ -1,5 +1,6 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): rebuilds the trigger's collider as a 2D
-// box of the given size centred on the owning actor. Names and layouts are placeholders.
+// box of the given size centred on the owning actor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

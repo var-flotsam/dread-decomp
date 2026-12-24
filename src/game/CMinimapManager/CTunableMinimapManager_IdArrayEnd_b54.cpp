@@ -1,7 +1,7 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py unit 2566): End (slot 0x168) of a
 // reflected array of 0x10-byte entries starting with a string id, the shape of fn_71000ce990
 // (src/base/reflection/UnkIdArrayIterEnd_b49.cpp) with this unit's out-of-line sync (fn_7100ea7c6c).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCollectionIter.h"

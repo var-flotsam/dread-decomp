@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: grows an array of 0x40-byte polymorphic entries and its parallel
-// array of words to a capacity, moving the entries over one by one. Names and layouts are placeholders.
+// array of words to a capacity, moving the entries over one by one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntSmallDictionary.h"

@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (hint only): the movement's destructor body. Drops its counted references,
 // releases its string and file-path ids, frees its node list, resource and input handler, then runs the
-// base destructor. Names and layouts are placeholders.
+// base destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntString.h"

@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): places the arrow that points from the view's edge to a place out of sight. The arrow
 // sits where the line to the place crosses the edge, fades in as the place gets near and turns to face it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,8 +1,8 @@
 // Unit 2560 (the billboard manager, 0xe0 bytes, built by fn_7100e1bca4): its two chained hash maps keyed by
 // string id. The map at +0x50 holds lists of up to 16 0x28-byte drop requests (nodes of 0x2a8 bytes), the map
 // at +0x98 lists of up to 16 0xb0-byte records (nodes of 0xb28 bytes). Lookup by the id's 64-bit hash, adding a
-// request or record under an id, random pick, erase, node copy and destruction. Names and layouts are
-// placeholders.
+// request or record under an id, random pick, erase, node copy and destruction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

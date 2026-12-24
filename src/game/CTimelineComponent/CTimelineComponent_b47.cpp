@@ -1,6 +1,6 @@
 // CTimelineComponent unit (tools/tu_map.py): calls the base method, then caches the owner object at +0x10
 // at +0x1a8 when it is a CCharClassTimelineComponent and copies four of its settings; clears the cache
-// otherwise. Names and layouts are placeholders.
+// otherwise. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

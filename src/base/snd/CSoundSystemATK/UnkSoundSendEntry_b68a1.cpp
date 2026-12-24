@@ -1,7 +1,8 @@
 // base::snd::CSoundSystemATK (unit 99): fn_71000ff958 checks the calling thread (fn_7100132cd0) and,
 // for a given entry, queues its word at +0xc4 for the sound thread as command 0x15 when the entry's
 // flag at +0x120 is set, else as command 8. The two payloads keep separate stack slots (the goto skips
-// the first one's declaration, so it has no lifetime markers). Names and offsets are placeholders.
+// the first one's declaration, so it has no lifetime markers).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 #include "types.h"

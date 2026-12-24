@@ -1,6 +1,6 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py unit 662): the destructor (listener, string id,
 // string, then the base's fn_7100393ea0) and the lookup of the CChozoCommanderGroundAttack the action works
-// with. Names and layouts are placeholders.
+// with. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

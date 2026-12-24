@@ -1,6 +1,7 @@
 // CCharClassShootActivatorComponent unit: after the base setup, registers the component with the player's
 // set, caches a pointer from the owner's model, resolves both link lists and collects each linked actor's
-// target into the matching array, then notifies itself. Names and layouts are placeholders.
+// target into the matching array, then notifies itself.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

@@ -1,4 +1,5 @@
 // Copy assignment of a record with two string ids around a counter and a trailing word (four identical copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkRec.h"
 #include "types.h"

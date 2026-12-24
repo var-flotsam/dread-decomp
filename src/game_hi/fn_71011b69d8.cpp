@@ -1,4 +1,5 @@
 // Resolves a GUI script name to a path, loads it once through the lazily created registry, and returns a handle to the loaded object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CAnimationResource.h"

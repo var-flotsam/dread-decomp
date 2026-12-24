@@ -1,6 +1,6 @@
 // CUsableComponent unit (tools/tu_map.py, unit 1607): starts the use: puts the player into the interact state,
 // plays the use timeline on the owner and listens to it, then starts the use animation for the way the player
-// faces. Names and layouts are placeholders.
+// faces. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_s2/UnkSpitSend.h"

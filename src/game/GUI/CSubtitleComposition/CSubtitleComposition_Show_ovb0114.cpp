@@ -1,8 +1,8 @@
 // GUI::CSubtitleComposition's unit (tools/tu_map.py): shows a subtitle. The composition is made
 // visible and active, and its GUI label (fn_71011e8dfc), found by the path a global string id holds
 // (whose pooled data counts its reads at +0x44 and holds the text at +0x10), gets mode 3
-// (fn_71011eec60, and +0x2f8), the text, and is refreshed (fn_71011ef0c8). Names and layouts are
-// placeholders.
+// (fn_71011eec60, and +0x2f8), the text, and is refreshed (fn_71011ef0c8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

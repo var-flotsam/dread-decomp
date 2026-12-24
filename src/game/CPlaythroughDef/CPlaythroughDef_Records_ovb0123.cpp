@@ -1,7 +1,7 @@
 // CPlaythroughDef's unit (tools/tu_map.py): the destructor of the holder of two string ids (+0x58,
 // +0x60) and a list of owned objects (+0x68) that fn_71002f458c constructs, and the copy assignment
 // of a record of three string ids (+0x8, +0x10, +0xa0), a string (+0x18, fn_710007eaa0) and an array
-// (+0xa8, fn_71000ce19c). Names and layouts are placeholders.
+// (+0xa8, fn_71000ce19c). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

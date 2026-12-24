@@ -1,6 +1,6 @@
 // GUI::CSprite's unit (tools/tu_map.py): the sprite's refresh (vtable slot 0x60): pushes what changed of its
 // derived display state (visibility, place, size, angle, colour) and of its texture rectangle to its scene
-// sprite, or to its entry of a sprite batch. Names and layouts are placeholders.
+// sprite, or to its entry of a sprite batch. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

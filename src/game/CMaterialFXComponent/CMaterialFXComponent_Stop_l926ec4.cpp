@@ -1,7 +1,7 @@
 // CMaterialFXComponent unit (tools/tu_map.py): stops the effects a request names on one part of the world.
 // The part is found by its name's hash (fn_7101152b90); with a named id the part gives the id's index and
 // the first kind-0 entry for that part, index, slot and kind is removed; with no name every index the
-// part has is tried in turn. Names and layouts are placeholders.
+// part has is tried in turn. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/CMaterialFXComponent.h"

@@ -1,5 +1,5 @@
 // Unit 2666 (lua_bind): empties a container of two parallel arrays sharing a count: string ids, and
-// arrays of 0x160-byte records. Names and layouts are placeholders.
+// arrays of 0x160-byte records. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

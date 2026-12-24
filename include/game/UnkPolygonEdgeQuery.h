@@ -2,7 +2,8 @@
 
 // Unit 108's nearest-edge query on a 2D polygon (fn_7100117ba0, tools/tu_map.py unit 108), as the callers
 // that pass it callbacks declare it: the edge nearest `point`, the parameter along it, the closest point and
-// its distance, with an optional point filter and an edge visitor. Names and layouts are placeholders.
+// its distance, with an optional point filter and an edge visitor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"

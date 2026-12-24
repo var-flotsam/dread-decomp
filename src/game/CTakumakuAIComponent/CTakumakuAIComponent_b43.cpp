@@ -1,7 +1,8 @@
 // CTakumakuAIComponent unit (tools/tu_map.py, reflection hint). fn_71006d58b0: whether an id is one
 // of the two the unit keeps in g_unk_7172709ba8 (two words) or names the string whose hash (+0x30) is
 // 0x90f9b2366c1877a5; the shape of fn_71006d58f4
-// (src/game/CTakumakuAIComponent/CTakumakuAIComponent_b42.cpp). Names and layouts are placeholders.
+// (src/game/CTakumakuAIComponent/CTakumakuAIComponent_b42.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkIdData_b43a2 {

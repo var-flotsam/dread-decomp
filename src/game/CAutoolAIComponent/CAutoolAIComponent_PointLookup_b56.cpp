@@ -1,6 +1,7 @@
 // CAutoolAIComponent's unit (fn_71003c68a8, fn_71003c6a5c): looks an entry up by position in a flat
 // map (values, keys, count at +0x14708) whose keys compare equal within 0.001 per component, then
-// either tests the entry's +0x10 object (fn_7100360120) or resets it. Names are placeholders.
+// either tests the entry's +0x10 object (fn_7100360120) or resets it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

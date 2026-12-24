@@ -1,7 +1,8 @@
 // UnkTU811 (CEmmyAIComponent's unit): resets the E.M.M.I.'s AI: drops its registrations and navigation-mesh
 // listeners, unregisters it from the E.M.M.I. registry and the game manager, switches the alerts off and
 // clears both sightings, restarts its animation state and timeline, and clears the marks of every dirty
-// navigation group, handing each mark to the mesh group the AI names. Names and layouts are placeholders.
+// navigation group, handing each mark to the mesh group the AI names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

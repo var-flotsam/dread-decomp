@@ -1,7 +1,8 @@
 // CChozoCommanderZeroLaserGroundedAttack (tools/tu_map.py): two identical constructors on the attack base
 // (fn_710042baa8): the vtable, a cleared run at +0x5c-0x70, the array at +0x78 (base::global::CRntVector, flags 0xf)
 // and the listener at +0xa0 (vtable g_unk_7101a22d48) with its fields cleared. The destructors are in
-// CChozoCommanderZeroLaserGroundedAttack_Dtor_b49.cpp. Names and layouts are placeholders.
+// CChozoCommanderZeroLaserGroundedAttack_Dtor_b49.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"

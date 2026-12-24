@@ -1,4 +1,5 @@
 // Destructor of a string id followed by an array of string ids (four copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/UnkTwoStepStrId.h"

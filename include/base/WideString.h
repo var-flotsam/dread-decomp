@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::WideString (inferred name; no reflection type, RTTI or string names it): a text of 32-bit characters, 0x20 bytes.

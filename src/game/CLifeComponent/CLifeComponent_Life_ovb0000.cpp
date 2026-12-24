@@ -4,7 +4,7 @@
 // snapped down to a whole number within 0.1 and rounded to hundredths, then signalled with whether it went up), killing
 // (fn_71011607ac), reacting to damage (fn_7101160f9c: the script's damage callback with the attacker's name and the
 // amount, and the time of the player's last damage) and a forwarder of two flags to vtable slot 0x180
-// (fn_710116089c). Names and layouts are placeholders.
+// (fn_710116089c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CComponent.h"

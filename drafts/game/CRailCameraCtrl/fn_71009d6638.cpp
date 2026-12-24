@@ -1,6 +1,6 @@
 // CRailCameraCtrl unit (tools/tu_map.py unit 1497): the per-frame step. Finds where the player is on the
 // rail, picks the cameras of the two rail nodes around that point, updates them and blends their poses by
-// the position between the nodes. Names and layouts are placeholders.
+// the position between the nodes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"

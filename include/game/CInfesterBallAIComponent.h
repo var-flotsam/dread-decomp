@@ -2,7 +2,7 @@
 
 // CInfesterBallAIComponent: functions of this translation unit that other files call (tools/tu_map.py unit 898,
 // 0x71005ceda0-0x71005d2790). One declaration per symbol: include this instead of declaring one.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkInfesterBallAI_ovb0128;

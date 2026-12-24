@@ -1,5 +1,5 @@
 // Stops every active entry in the list at the given slot (growing the slot array on demand),
-// then frees the list's nodes.
+// then frees the list's nodes. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

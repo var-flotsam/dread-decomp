@@ -1,6 +1,6 @@
 // CBlendSpaceResource unit: reads one value of a reflected type from the file into the read target: a pointer's
-// object, a value whose class reads itself, a class's fields, a collection's elements or a plain value. Names and
-// layouts are placeholders.
+// object, a value whose class reads itself, a class's fields, a collection's elements or a plain value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

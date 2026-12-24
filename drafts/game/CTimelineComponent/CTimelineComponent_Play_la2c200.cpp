@@ -1,6 +1,6 @@
 // CTimelineComponent unit: plays an action on the component's track for the action's class, making the
-// track from the unit's pool (and adding it to the table) the first time. Names and layouts are
-// placeholders.
+// track from the unit's pool (and adding it to the table) the first time.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 #include <memory>
 #include <new>

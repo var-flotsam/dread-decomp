@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkSoundHandle_ovb0126: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkSoundHandle_ovb0126: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSoundRef_ovb0126.h"
 #include "types.h"
 

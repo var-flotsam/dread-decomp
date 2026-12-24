@@ -1,5 +1,6 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100eed7b0 looks a sub-area up by its name's key,
-// stores the enable flag in it and applies the mask to it. Names and layouts are placeholders.
+// stores the enable flag in it and applies the mask to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

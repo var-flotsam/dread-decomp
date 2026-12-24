@@ -1,5 +1,6 @@
 // Unit 108: sets a polygon's winding direction (state 1 or 2), reversing the point list when the
-// signed area disagrees with the requested direction. Names and layouts are placeholders.
+// signed area disagrees with the requested direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkPolyPoint.h"
 #include "game/UnkTU108.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CSamusGrappleMovementState's unit (tools/tu_map.py, unit 1461): switches the state machine at +0x188 to state 1
 // at once, whether or not it is busy, and drops the reference held at +0xb18.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

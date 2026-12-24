@@ -1,5 +1,6 @@
 // malloc unit (tools/tu_map.py unit 110): a circle moving by a step against the front side of a
-// segment: first the side pushed out by the radius, then its ends. Names and layouts are placeholders.
+// segment: first the side pushed out by the radius, then its ends.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

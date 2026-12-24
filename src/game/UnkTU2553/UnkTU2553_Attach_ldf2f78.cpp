@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): on event 1, re-points the weak handle at +0x4a8 at the
 // component its target's +0x1f8 object provides; without one, flags +0x4a5 and runs the script callback
-// named at +0x560. Names and layouts are placeholders.
+// named at +0x560. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"

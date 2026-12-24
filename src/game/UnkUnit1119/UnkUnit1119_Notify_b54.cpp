@@ -1,6 +1,6 @@
 // Translation unit 1119 (no reflected class): passes an event to the base handler (fn_71006fe894) and, when
-// the event's state (+0x34) is 0 or 4, also to the member at +0x12ca8 (fn_71003878c8). Names and layouts are
-// placeholders.
+// the event's state (+0x34) is 0 or 4, also to the member at +0x12ca8 (fn_71003878c8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit1119Event_b54 {

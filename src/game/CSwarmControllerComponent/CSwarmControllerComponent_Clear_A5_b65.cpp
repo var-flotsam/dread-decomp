@@ -1,5 +1,5 @@
 // CSwarmControllerComponent's unit: clears the field at +0x28 of every member of the list at +0x208
-// (count at +0x210), then empties the list. Names are placeholders.
+// (count at +0x210), then empties the list. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSwarmMember_A5_b65 {

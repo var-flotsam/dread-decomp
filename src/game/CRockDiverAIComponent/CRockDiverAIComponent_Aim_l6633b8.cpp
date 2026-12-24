@@ -1,6 +1,7 @@
 // CRockDiverAIComponent's unit: after the base update, resets the dive track and, when the linked actor has
 // a path, stores its last point and aims at its first one (the signed angle from the owner's forward axis,
-// mapped from [-45, 45] degrees to [0, 1]) into the property bag. Names and layouts are placeholders.
+// mapped from [-45, 45] degrees to [0, 1]) into the property bag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

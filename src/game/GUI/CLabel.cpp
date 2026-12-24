@@ -1,6 +1,7 @@
 // From unit 2752 of tools/tu_map.py (0x71011e8df8-0x71011f0810, GUI::CLabel by reflection): the
-// label's per-frame refresh of the viewports its groups' items show. Names and layouts are
-// placeholders; the viewport is src/game/CMinimapManager.cpp's (a scene item at +0x18 whose flag
+// label's per-frame refresh of the viewports its groups' items show.
+// Inferred names, layouts and comments are unchecked unless marked;
+// the viewport is src/game/CMinimapManager.cpp's (a scene item at +0x18 whose flag
 // at 0xfb, the viewport's +0x113, marks a pending update, and the view at +0x178 whose rectangle
 // fn_71001c36c0 applies).
 // Holds fn_71011ee5a8.
@@ -178,8 +179,8 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
 // the text then going back to the last space. The text's own syntax: "{cN}" sets the run's colour
 // digit, a byte 1-9 is a control character passed on with the next character, and "@...]" (with
 // +0x2fc set) is a tag: "@N<hex>]" a glyph of font N by code, "@name:scale]" a sprite looked up by
-// name (with the label's font name appended first, then as written). Names and layouts are
-// placeholders.
+// name (with the label's font name appended first, then as written).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

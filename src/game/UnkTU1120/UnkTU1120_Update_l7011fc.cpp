@@ -1,6 +1,6 @@
 // Unit 1120 (tools/tu_map.py, no reflected class): the update. After the base step it restarts a finished point list or
 // frame list, then moves the path query at +0x150 toward the target and, each time it arrives, goes on to the next
-// point (or frame) until the list ends. Names and layouts are placeholders.
+// point (or frame) until the list ends. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"

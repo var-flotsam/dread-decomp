@@ -1,5 +1,5 @@
 // Unit 259: removes the resource record a string id names from an owner's id-keyed record array,
-// dropping its resource reference first. Names and layouts are placeholders.
+// dropping its resource reference first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"

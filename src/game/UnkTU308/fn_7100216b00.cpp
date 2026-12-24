@@ -1,5 +1,5 @@
 // Unit 308: widens two min/max ranges by a point's distance (beyond a radius) and caches the fixed-point (x10000) maximum.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "types.h"

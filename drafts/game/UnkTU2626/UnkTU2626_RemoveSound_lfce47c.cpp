@@ -1,5 +1,5 @@
 // UnkTU2626: removes the entry of a sound from a list of sound handles with a parallel array of values
-// (swap with the last entry). Names and layouts are placeholders.
+// (swap with the last entry). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/SoundSlot.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"

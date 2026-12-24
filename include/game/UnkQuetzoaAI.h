@@ -2,8 +2,8 @@
 
 // The Quetzoa AI component (CQuetzoaAIComponent; unit 973 of tools/tu_map.py) as its constructor
 // (fn_7100649b44) sets it up: 0x14b20 bytes, the boss AI base (fn_71003ac064) up to 0x149a0 and the
-// component's own members after it. CQuetzoaXAIComponent's layout derives from it. Names and layouts are
-// placeholders.
+// component's own members after it. CQuetzoaXAIComponent's layout derives from it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU341.h"
 #include "types.h"

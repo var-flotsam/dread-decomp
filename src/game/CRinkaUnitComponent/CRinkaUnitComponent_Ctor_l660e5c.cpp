@@ -1,5 +1,5 @@
 // CRinkaUnitComponent's unit: constructor of the component; base ctor, three limits, three value holders and a
-// member object, then the class defaults. Names and layouts are placeholders.
+// member object, then the class defaults. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "game/CRinkaUnitComponent.h"

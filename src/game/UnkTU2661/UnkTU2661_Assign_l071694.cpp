@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the copy assignment of a base::global::CRntVector of 0x18-byte
 // entries whose third word is a render item, taken out of the render manager (fn_71002199d8) when the entry
-// is destroyed. Names and layouts are placeholders.
+// is destroyed. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

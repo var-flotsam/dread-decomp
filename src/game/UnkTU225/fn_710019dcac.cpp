@@ -1,6 +1,7 @@
 // The scene registry's constructor (game/UnkGfxSceneRegistry.h): its map with 0x400 buckets and
 // 0x4000 pooled nodes, then the vector with room for 0x1000. A map that already holds entries is
 // emptied: its nodes go back to the allocator and the buckets are cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/BlockFreeList.h"

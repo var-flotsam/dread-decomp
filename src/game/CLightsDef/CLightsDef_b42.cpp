@@ -4,7 +4,8 @@
 // the step when the index reaches it, fn_7100da1508) and then index + 1 elements, constructs the new
 // ones (fn_7100d9b128) and extends the count. The copying setter stops there (the element's copy
 // assignment does nothing); the moving one then move-assigns the element (fn_7100d9b27c). The shape of
-// fn_7100c92080 (src/game/CCutSceneDef/CCutSceneDef_b42.cpp). Names and layouts are placeholders.
+// fn_7100c92080 (src/game/CCutSceneDef/CCutSceneDef_b42.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CLightsDef.h"
 #include "game/UnkLightsArray_b42a3.h"

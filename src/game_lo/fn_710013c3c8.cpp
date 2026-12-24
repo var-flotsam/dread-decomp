@@ -1,5 +1,6 @@
 // Looks up the 0x80-byte entry stored under a (copied) string id in the keyed array at +0x30
 // and, when there is one, passes it and `arg` to fn_710013ffbc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU112.h"
 #include "types.h"

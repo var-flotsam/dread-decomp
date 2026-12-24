@@ -1,6 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py): builds a rumble's parameters from a sound definition.
 // The definition is read into a sound description (fn_7101037bc0), whose
-// file, kind and tunables then fill `out`. Names and layouts are placeholders.
+// file, kind and tunables then fill `out`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2647.h"

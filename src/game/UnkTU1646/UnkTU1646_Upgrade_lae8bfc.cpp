@@ -1,5 +1,6 @@
 // Unit 1646: brings a blackboard's data up to the current version, running each version's upgrade step in turn
-// from the stored version, then stores the version reached. Names and layouts are placeholders.
+// from the stored version, then stores the version reached.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

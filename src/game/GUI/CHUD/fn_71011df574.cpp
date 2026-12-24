@@ -2,6 +2,7 @@
 // repeats at other addresses: fn_71011df574.
 // Equality of two iterator values over 0x80-byte records keyed by a word (base::UnkIterValue's
 // layout, the state at 0x88): the keys are compared, then the records by their word at 8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "game/GUI/UnkAeionIdStorage.h"
 #include "game/UnkIdWordPair.h"

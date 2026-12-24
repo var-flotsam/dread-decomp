@@ -1,7 +1,8 @@
 #pragma once
 
 // The order that a range of a box tree's entries is sorted in (fn_7100213380): by the centre's coordinate on one
-// axis. src/game_s7/fn_7100213380.cpp has the sort and the comparison. Names are placeholders.
+// axis. src/game_s7/fn_7100213380.cpp has the sort and the comparison.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBoxQ_7100213380;

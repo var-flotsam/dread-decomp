@@ -1,5 +1,5 @@
 // base::reflection's unit (tools/tu_map.py unit 70): adds another element's attributes to these, each one
-// replacing a value already held under its key. Names and layouts are placeholders.
+// replacing a value already held under its key. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

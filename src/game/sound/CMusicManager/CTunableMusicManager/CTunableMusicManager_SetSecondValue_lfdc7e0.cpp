@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: sets a second value (0x14 of each request, 0x3c of each
-// tune) on every active request and every tune that plays the given file path. Names and layouts are
-// placeholders.
+// tune) on every active request and every tune that plays the given file path.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkMusicMgr_b0019.h"

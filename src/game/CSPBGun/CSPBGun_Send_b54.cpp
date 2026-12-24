@@ -1,7 +1,7 @@
 // CSPBGun's unit (tools/tu_map.py): unless the owner's (+0x18) sub-object at +0x220 is missing or
 // fn_710117b348 accepts CSPBGun's class getter fn_7100bf36f8 for it, sends it a fixed hash with
-// mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h) and returns what that returns. Names are
-// placeholders.
+// mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h) and returns what that returns.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

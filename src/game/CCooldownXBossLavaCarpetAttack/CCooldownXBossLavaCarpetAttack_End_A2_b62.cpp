@@ -4,7 +4,7 @@
 // CCooldownXBossAIComponent, sets the id 0x20b5d12f42ca490a on the timeline of the entity its +0x156d0 handle
 // (fn_71003b0c4c) leads to, when that timeline has a resource entry for it, then calls fn_71004d4a28 on it; finally,
 // when +0x785 is set, hands the owner's +0x30 to fn_710116a170 on the +0x1c0 of fn_7100d7c990's actor and clears
-// +0x780 and +0x785. Names are placeholders.
+// +0x780 and +0x785. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

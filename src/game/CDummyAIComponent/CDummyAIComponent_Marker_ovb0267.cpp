@@ -3,7 +3,7 @@
 // manager; then, when the actor has a collision container (+0x2a0) with a "Character" collider whose
 // width is positive, a new effect is created from the manager's pool, put on layer 0, restarted with the
 // colour (mode 6, 0x28, the collider width as timing), configured and moved to the actor's position.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkActor.h"

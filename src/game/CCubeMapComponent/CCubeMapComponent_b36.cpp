@@ -1,4 +1,5 @@
-// Functions in the CCubeMapComponent unit (tools/tu_map.py). Names and layouts are placeholders.
+// Functions in the CCubeMapComponent unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU273.h"
 #include "types.h"

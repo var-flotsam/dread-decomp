@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): updates the effect parts the AI's owner shows: where the followed point lies goes to
-// two parts' materials, and two more parts are placed ahead of the owner. Names and layouts are placeholders.
+// two parts' materials, and two more parts are placed ahead of the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

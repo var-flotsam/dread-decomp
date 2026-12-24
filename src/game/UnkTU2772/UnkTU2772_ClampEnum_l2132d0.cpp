@@ -1,4 +1,5 @@
-// UnkTU2772 (nn::atk): clamps a byte-sized enum value to at most 2. Names and layouts are placeholders.
+// UnkTU2772 (nn::atk): clamps a byte-sized enum value to at most 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 u32 fn_71012132d0(u8 value) {

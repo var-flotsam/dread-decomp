@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system): groups a list of draw entries by the object they draw and queues one
-// slot per entry for each of that object's ready render commands. Names and layouts are placeholders.
+// slot per entry for each of that object's ready render commands.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRenderTargetA1;

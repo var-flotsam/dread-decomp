@@ -2,7 +2,8 @@
 // CVector3D argument (inline, or behind a pointer for 9 or more entries or kind 1) to fn_71006b1ddc
 // with the object at 8. Returns an empty result of kind 2. fn_71006b1d64 picks one of four ids by the two
 // flags at +0x1488c; fn_71006b0e98 is the per-frame update that picks the attack mode, and fn_71006b1f04
-// whether the target stands above the movement's limit. Names and layouts are placeholders.
+// whether the target stands above the movement's limit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

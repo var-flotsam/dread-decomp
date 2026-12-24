@@ -6,7 +6,8 @@
 #include "game/UnkTU365.h"
 #include "types.h"
 
-// The hit of a segment swept through the collision tree. Names and layouts are placeholders.
+// The hit of a segment swept through the collision tree.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkTree;
 

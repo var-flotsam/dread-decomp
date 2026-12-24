@@ -1,7 +1,8 @@
 // CEntity's unit (tools/tu_map.py unit 2523): the copy assignment of a base::global::CRntVector of 0x40-byte
 // entries, a copy of fn_7101131d60 (src/game/CSpawnPointComponent/CSpawnPointComponent_b42.cpp) with
 // this unit's entry move (fn_71007b1928) and append (fn_7100d8865c), as the copy constructor beside it
-// (fn_7100d88548, src/game/CEntity/CEntity_VectorCopy_b43.cpp). Names and layouts are placeholders.
+// (fn_7100d88548, src/game/CEntity/CEntity_VectorCopy_b43.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CDemolitionBlockComponent.h"
 #include "game/UnkEntry_b43a3.h"

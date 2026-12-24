@@ -1,7 +1,7 @@
 // The game's additions to Lua's auxiliary library (they sit among the lauxlib functions of the
 // embedded Lua, tools/tu_map.py unit 2676): a boolean argument check (fn_71010a4900), running a
 // buffer as a chunk with the error printed through a hook (fn_71010a58e0), and the hook's default,
-// a printf to stderr (fn_71010a5a70).
+// a printf to stderr (fn_71010a5a70). Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 #include <stdio.h>
 

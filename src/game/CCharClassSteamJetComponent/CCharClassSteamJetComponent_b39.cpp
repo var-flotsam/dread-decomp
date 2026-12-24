@@ -1,5 +1,6 @@
 // CCharClassSteamJetComponent unit (tools/tu_map.py, the name from reflection): a bool property setter:
-// stores the flag at +0xc08 and +0xae1 and its negation at +0xae3 and +0xad8. Names and layouts are placeholders.
+// stores the flag at +0xc08 and +0xae1 and its negation at +0xae3 and +0xad8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkValueSet_sj {

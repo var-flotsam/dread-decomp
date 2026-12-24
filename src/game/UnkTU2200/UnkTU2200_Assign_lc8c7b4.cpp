@@ -1,6 +1,6 @@
 // Unit 2200 (hint CCutSceneDef): the copy assignment of a record of string ids, a path id, a vector, plain
 // values and four arrays (takes, shots, path ids, path entries), each array assigned by its own operator.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

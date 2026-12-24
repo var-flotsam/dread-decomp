@@ -1,8 +1,8 @@
 // CChozoWarriorXChangeWallAttack's start: after the base start, when the owner's AI (+0x240) is a
 // CChozoWarriorXAIComponent and the owner tracks an object (+0x220), sends it a mode-2 request under the
 // id the AI reports (fn_710049c59c) and 0xf4061ff25a2163d6; then hooks the callback fn_7100481424 up to
-// the tracked object as src/game/CBigFistAttack/CBigFistAttack_Start_A2_b72.cpp does. Names and layouts
-// are placeholders.
+// the tracked object as src/game/CBigFistAttack/CBigFistAttack_Start_A2_b72.cpp does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"

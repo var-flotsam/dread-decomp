@@ -1,6 +1,6 @@
 // CDropterAIComponent unit: fn_71004ee590 sends the owner's animation a cleared kind-5 block, turns
 // the owner to the movement's up vector and pitches it up or down by the side its target is on.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CDropterAIComponent.h"

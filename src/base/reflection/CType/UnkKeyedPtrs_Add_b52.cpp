@@ -2,7 +2,7 @@
 // keyed array an object holds at +0xb8 (values +0xb8, keys +0xc0, count +0xc8, capacity +0xcc, step
 // +0xd0, allocation flags +0xd4, allocator +0xd8), growing both arrays by the step when full (the values
 // copied as a block, the keys one by one). Near fn_7100dd0b9c (src/game/CBossRushManager_KeyedWords_b49.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

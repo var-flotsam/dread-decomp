@@ -1,7 +1,8 @@
 // Unit 1102 (CXParasiteAIComponent's neighbourhood, tools/tu_map.py): fn_71006e73f4 picks one of four
 // weighted choices at random (the fourth only while the player holds the item at the singleton's +0x4c8),
 // fn_71006e75e8 toggles the shape's flag and, when turning on outside state 4, sets three slot values from
-// the bindings of the current state before handing over to fn_71006e8208. Names and layouts are placeholders.
+// the bindings of the current state before handing over to fn_71006e8208.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/math/CVector4D.h"

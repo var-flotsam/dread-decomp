@@ -1,5 +1,5 @@
 // CFlockingSwarmControllerComponent unit: the swarm's active members (0x148 bytes each), nearest the
-// player first (fn_7100739e4c). Names and layouts are placeholders.
+// player first (fn_7100739e4c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"

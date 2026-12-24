@@ -1,6 +1,6 @@
 // Like fn_7100014174 (src/base/animation/CSkeletalAnimation/UnkCallableClone.cpp): the clone of a
 // callable a std::function wraps (a vtable and two captured words, allocated with operator new).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkTU2506.h"

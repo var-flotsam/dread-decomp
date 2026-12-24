@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::LinkedList<T> (inferred name; no reflection type, RTTI or string names it): a singly linked list whose nodes come

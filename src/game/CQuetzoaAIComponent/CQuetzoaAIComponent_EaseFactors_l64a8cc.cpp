@@ -1,5 +1,6 @@
 // CQuetzoaAIComponent unit: after the base update, eases the front-back and up-down factors towards the
-// owner's normalized velocity and reports them to the owner's value bag. Names and layouts are placeholders.
+// owner's normalized velocity and reports them to the owner's value bag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

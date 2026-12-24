@@ -1,6 +1,6 @@
 // nn::atk unit 2772: pushes an emitter's changed parameters (priority, pitch, output gains, low-pass filter and
 // the rest) to each of its channels, clearing each dirty flag as it goes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkEmitter.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"

@@ -1,7 +1,7 @@
 // CVulkranAIComponent's unit (tools/tu_map.py): fn_71006dbb78 (after fn_71010ff2b8) removes the entities of the
 // two counted lists at +0x14738 and +0x14760 and clears them; fn_71006dc870 picks the animation id for kind 6;
 // fn_71006dcdec sends the buried track's value once; fn_71006dcfa8 registers the owner with the global manager and
-// sets up its animation. Names and layouts are placeholders.
+// sets up its animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorReloading.h"

@@ -1,6 +1,6 @@
 // CFixedDynamicSmartLinkRule's unit: follows the sides of the navigation mesh from a side of a cell, adding up their
 // lengths and recording the sides passed, until the walk is long enough or a side breaks the rule of its kind.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

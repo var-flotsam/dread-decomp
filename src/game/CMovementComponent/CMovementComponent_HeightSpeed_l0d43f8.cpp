@@ -1,6 +1,6 @@
 // CMovementComponent unit: the move whose height speed takes `position` (moved by the track's motion over its whole
-// length, turned by `angle`) to the height `to_y` over the motion's time, at most max_time. Names and layouts are
-// placeholders.
+// length, turned by `angle`) to the height `to_y` over the motion's time, at most max_time.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkPlannerMove.h"

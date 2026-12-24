@@ -1,6 +1,7 @@
 // CDoorGrapplePointComponent's unit: after the base step (fn_710082ccec), when grabbed, tells the
 // owner's door lock (fn_71002af860 -> fn_71008d0ef4), adds one timeline id to the owner and sends the
-// game manager an event with (-1, 0, 0); otherwise adds another id. Names are placeholders.
+// game manager an event with (-1, 0, 0); otherwise adds another id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"

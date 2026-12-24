@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: whether a short downward segment from the given point, as long as the ability's
-// reach (+0x488) times 1.1, hits something in the collision tree (query mask 0x200). Names and layouts are
-// placeholders.
+// reach (+0x488) times 1.1, hits something in the collision tree (query mask 0x200).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

@@ -1,6 +1,6 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py unit 826): the start. It resets the mine's state, picks the
 // way it faces from the carrier's matrix, starts its timeline entry and hands the direction to the owner's
-// navigation and movement. Names and layouts are placeholders.
+// navigation and movement. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

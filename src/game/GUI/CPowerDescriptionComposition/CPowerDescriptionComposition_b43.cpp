@@ -3,7 +3,7 @@
 // source with pages hides one arrow (+0x2f0), shows the continue arrow (+0x2e8) playing
 // "ContinueArrow_Loop" (its vf_0x1e8) and the bar (+0x2c0), whose length (+0x8c) over the page count
 // becomes the step (+0x2e0), and resets the pages (fn_71011ccd20 with 0); one without pages hides the
-// bar and both arrows. Names and layouts are placeholders.
+// bar and both arrows. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"

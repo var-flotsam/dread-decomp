@@ -2,7 +2,7 @@
 
 // UnkTU1111: functions of this translation unit that other files call (tools/tu_map.py unit 1111,
 // 0x71006f379c-0x71006f393c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkDirectionFilter;

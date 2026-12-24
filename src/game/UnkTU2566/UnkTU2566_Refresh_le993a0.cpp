@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): refreshes the minimap from the current scenario's blackboard
 // section: reads two flags, restyles the text block, then either keeps the position or looks it up and clamps
-// it to the bounds. Names and layouts are placeholders.
+// it to the bounds. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

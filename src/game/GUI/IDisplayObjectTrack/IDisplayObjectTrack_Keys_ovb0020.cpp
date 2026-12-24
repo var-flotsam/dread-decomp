@@ -2,7 +2,7 @@
 // time and a float (fn_7100b172f8, fn_7100b175ec) or a flag (fn_7100b18bfc, fn_7100b18dc8): the growing element
 // accessor (an index past the end grows the array to the next multiple of the step, then to exactly index + 1,
 // filling it with zeroed keys) and the copy constructor (the capacity first, then each key appended). Elements are
-// copied bitwise, one by one. Names and layouts are placeholders.
+// copied bitwise, one by one. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

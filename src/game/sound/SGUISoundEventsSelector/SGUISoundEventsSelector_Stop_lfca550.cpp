@@ -1,6 +1,6 @@
 // Unit 2625 (sound::SGUISoundEventsSelector): stops the GUI's sounds. With `all`, stops every entry's two
 // sounds and empties the map; otherwise drops the entries whose sound is gone or done, their keys collected
-// first in a function-local static array. Names and layouts are placeholders.
+// first in a function-local static array. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

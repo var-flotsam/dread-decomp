@@ -1,6 +1,7 @@
 // Copy assignment of a record: copies its plain fields from `other`, makes the weak reference at +0x88
 // refer to what the other one refers to (unless it is assigned to itself), copies more fields, assigns
 // the sub-records at +0xa0 (fn_7100d62ca8) and +0x1d8 (fn_71004c5c2c) and copies 11 bytes at +0x77c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game_s2/WeakHandle.h"
 

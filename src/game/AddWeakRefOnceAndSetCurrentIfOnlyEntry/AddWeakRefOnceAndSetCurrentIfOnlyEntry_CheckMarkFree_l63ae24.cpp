@@ -1,6 +1,6 @@
 // Unit 958 of tools/tu_map.py: decides whether a mark is usable (no other live mark close to it and the
-// point it names around the player passes three tests) and stores that in its flag. Names and layouts
-// are placeholders.
+// point it names around the player passes three tests) and stores that in its flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"

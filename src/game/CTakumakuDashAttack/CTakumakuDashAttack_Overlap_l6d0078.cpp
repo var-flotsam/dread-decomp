@@ -1,6 +1,6 @@
 // CTakumakuDashAttack's unit (tools/tu_map.py): grows the owner's movement box towards the dash's end point
-// (and 200 units up) and tests that box against the target's collision container. Names and layouts are
-// placeholders.
+// (and 200 units up) and tests that box against the target's collision container.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"

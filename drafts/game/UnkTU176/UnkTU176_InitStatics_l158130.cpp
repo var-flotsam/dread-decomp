@@ -1,5 +1,6 @@
 // Unit 176 (no reliable name): the unit's static initialiser. It builds the header ids, the two memory
-// pools, a table of 66 cleared slots and the two handle sets of each kind. Names and layouts are placeholders.
+// pools, a table of 66 cleared slots and the two handle sets of each kind.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"

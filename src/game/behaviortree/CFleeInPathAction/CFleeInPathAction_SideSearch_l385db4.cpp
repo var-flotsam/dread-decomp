@@ -1,5 +1,6 @@
 // CFleeInPathAction's unit: runs the path follower's side search (fn_710035e8d8) from the actor's position
-// toward a target and writes the point of the path it finds to `point`. Names and layouts are placeholders.
+// toward a target and writes the point of the path it finds to `point`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"

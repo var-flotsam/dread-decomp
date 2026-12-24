@@ -1,7 +1,8 @@
 // Unit 2565 (tools/tu_map.py, no name hint): the reflected setter "_aGridCellBlocks_SetterFunction" of
 // the class with sScenarioId, vGridMin and vGridMax (registered by fn_7100e77a0c). Copies the u32
 // elements of the argument's array into the object's array at +0x20, skipping those past the
-// object's count at +0x5f5c; returns an empty value. Names and layouts are placeholders.
+// object's count at +0x5f5c; returns an empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

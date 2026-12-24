@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent: when fn_7100652554 allows it, takes the position of the object at
 // +0x470 as the swarm's target (+0x548, with the mode at +0x544 set to 1); otherwise calls
-// vf_0x2e8 with (0, 0). Names and layouts are placeholders.
+// vf_0x2e8 with (0, 0). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "types.h"

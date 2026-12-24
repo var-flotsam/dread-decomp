@@ -2,8 +2,8 @@
 // +0x1d8, sets +0x1ee, runs fn_71007e2ecc once if the event had not finished yet (its last argument
 // 0.25 unless +0x1e4 is set), marks it finished (+0x1ed) and, when +0x1e4 says so, stores the flag
 // under the "EventFinished" property in the current scenario's blackboard section (the lookup of
-// CEventScenarioComponent_b46.cpp; the setter as in src/game/CDoorLifeComponent.cpp). Names and
-// layouts are placeholders.
+// CEventScenarioComponent_b46.cpp; the setter as in src/game/CDoorLifeComponent.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

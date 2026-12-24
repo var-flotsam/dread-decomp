@@ -1,5 +1,5 @@
 // base::reflection's unit (tools/tu_map.py unit 346): the slots and special members of two reflected types and
-// their containers. Names and layouts are placeholders.
+// their containers. Inferred names, layouts and comments are unchecked unless marked.
 // - A 0x60-byte polymorphic record (vtable g_unk_7101a20c98; destroyed by fn_7100262dd4, moved by
 //   fn_7100262f74): its constructor from a name and an owner (fn_710025bc80) builds the string id at +8, an
 //   allocator handle and eleven zeroed words, as fn_710025f17c (src/base/reflection/fn_710025f17c.cpp).

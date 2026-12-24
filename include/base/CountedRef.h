@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A counted reference: a slot holding a pointer to an intrusively counted object (base::RefCounted:

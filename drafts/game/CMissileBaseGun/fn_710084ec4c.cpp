@@ -1,7 +1,8 @@
 // CMissileBaseGun's unit (tools/tu_map.py unit 1309): firing a missile. Once the gun may fire, takes the
 // ammunition, spawns the missile actor from the factory by the gun's name, places it at the owner's
 // position along the aim direction, sets up its movement (kind flags, suffix track name, aim components
-// kept against the aim, sub-area), and plays the launch sound. Names and layouts are placeholders.
+// kept against the aim, sub-area), and plays the launch sound.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

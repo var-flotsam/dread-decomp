@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // TActionInsertFlagset: the flags an action is inserted with. The engine reflects it under this name, with no

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells a query's owned parts as members: querysystem::CQuerySystemDef's arrays of filters and evaluators, and

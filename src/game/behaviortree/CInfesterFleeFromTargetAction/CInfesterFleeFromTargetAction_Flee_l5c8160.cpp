@@ -1,6 +1,6 @@
 // behaviortree::CInfesterFleeFromTargetAction's unit (tools/tu_map.py unit 888): the flee itself. On a closed path
 // the actor is sent round it, on the side away from its target; else it is sent to the end of the path to flee
-// to, unless it stands there already. Names and layouts are placeholders.
+// to, unless it stands there already. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"

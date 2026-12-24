@@ -1,6 +1,7 @@
 // CCaterzillaSpawnPointComponent unit (tools/tu_map.py): resets `count` segments of a chain (next at
 // +0x420), each taking its rest value (+0x3c8) as current and previous and clearing its state; when the
-// chain ends early, the last segment is marked as the tail. Names and layouts are placeholders.
+// chain ends early, the last segment is marked as the tail.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCaterzillaSegment {

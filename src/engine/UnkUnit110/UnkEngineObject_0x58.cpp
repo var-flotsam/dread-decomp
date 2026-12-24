@@ -1,6 +1,7 @@
 // From unit 110 of tools/tu_map.py (0x71001259f4-0x7100132c04): the constructor of the 0x58-byte
 // object the engine start creates (src/engine/UnkEngineStart.cpp, g_unk_7101d4d818): two flags and
-// the render pass list's slots layout (game/UnkRenderPassSlots.h) at +0x10. Names are placeholders.
+// the render pass list's slots layout (game/UnkRenderPassSlots.h) at +0x10.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkRenderPassSlots.h"

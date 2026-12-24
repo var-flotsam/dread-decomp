@@ -1,6 +1,6 @@
 // Finds the region (0x70-byte entry) containing a 2D point, through the bounding-box tree when
 // there is one or by testing every region otherwise, and returns its index if the region
-// accepts the argument (0xffff otherwise).
+// accepts the argument (0xffff otherwise). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU367.h"

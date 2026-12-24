@@ -1,6 +1,7 @@
 // CObsydomithonAIComponent unit: per-frame turning. Records the height difference to the target, aims at the
 // target (snapping to 0 or 180 near the horizontal when in reach), then turns the facing toward that angle at
-// the tunable speed and sends it to the controller's property bag. Names and layouts are placeholders.
+// the tunable speed and sends it to the controller's property bag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAim.h"
 #include "base/global/CStrId.h"
 #include "game/CFrozenComponent.h"

@@ -1,7 +1,7 @@
 // Unit 374 (tools/tu_map.py, no class hint): resets the 12-byte record at +0x30 (fn_710028760c), then empties the
 // array of 4-byte elements at +0x8 (count +0x10, capacity +0x14): destroys each element (the empty
 // fn_71002874dc), frees the storage through the allocator at +0x28 and zeroes count and capacity.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU362.h"

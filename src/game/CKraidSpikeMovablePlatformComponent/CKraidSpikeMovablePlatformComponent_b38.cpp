@@ -2,7 +2,7 @@
 // restarts unless its flag at +0x269 is set), moves from state 1 to 2 when the timer at +0x27c
 // passes the platform's limit (storing the next delay, -1 meaning Kraid's tunable default), calls
 // fn_7100608674 when the timer at +0x264 reaches its own limit (same default rule), then runs the
-// base update. Names and layouts are placeholders.
+// base update. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassKraidAttack.h"
 #include "types.h"

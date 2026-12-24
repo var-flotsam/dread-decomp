@@ -1,5 +1,6 @@
 // Unit 2640: the move assignment of the iterator value over a keyed collection of (string id, record) pairs,
-// each record a string id and an array of 0x78-byte elements. Names and layouts are placeholders.
+// each record a string id and an array of 0x78-byte elements.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/UnkMissionLogRecords.h"

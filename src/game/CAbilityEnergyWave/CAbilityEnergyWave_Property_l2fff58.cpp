@@ -1,6 +1,7 @@
 // CAbilityEnergyWave unit (tools/tu_map.py): a property handler. For its one key it reads a name
 // from the property's stream, looks up the entry of that name (fn_71003000cc) and passes the
-// property on to it; other keys go to the base handler. Names and layouts are placeholders.
+// property on to it; other keys go to the base handler.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "game/UnkComponent.h"
 #include "types.h"

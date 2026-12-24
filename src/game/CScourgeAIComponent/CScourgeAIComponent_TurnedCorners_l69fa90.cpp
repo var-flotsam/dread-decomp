@@ -1,5 +1,5 @@
 // CScourgeAIComponent's unit: the four corners of a rectangle that starts at a center and reaches
-// along a direction turned by a signed angle. Names and layouts are placeholders.
+// along a direction turned by a signed angle. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU108.h"

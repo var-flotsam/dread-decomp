@@ -1,6 +1,6 @@
 // Unit 265 (tools/tu_map.py, no class name): aims two views up and down from the owner's position, then
-// collects the entries of two lists whose spheres touch the owner's sphere. Names and layouts are
-// placeholders.
+// collects the entries of two lists whose spheres touch the owner's sphere.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSphere.h"

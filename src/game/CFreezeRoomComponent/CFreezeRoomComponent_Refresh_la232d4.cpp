@@ -1,6 +1,6 @@
 // CFreezeRoomComponent (tools/tu_map.py unit 1537): refreshes the FREEZE_ROOMS list in the current scenario's
 // blackboard section: an enabled room is added unless it is still changing, any other one is removed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CBlackboard.h"

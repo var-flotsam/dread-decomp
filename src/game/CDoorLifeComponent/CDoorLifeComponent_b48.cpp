@@ -1,8 +1,8 @@
 // CDoorLifeComponent unit (tools/tu_map.py): fn_71008d8890 sets "ControlledByUsable" (+0xaef) and stores
 // it in the blackboard section of the current scenario unless the blackboard is locked: the property's
 // name looked up in the key list at +0x678 (count +0x680, values at +0x670) as in
-// CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp. Names and layouts are
-// placeholders.
+// CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

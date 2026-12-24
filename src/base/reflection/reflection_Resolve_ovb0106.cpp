@@ -1,7 +1,8 @@
 // base::reflection's unit (tools/tu_map.py unit 1634): a one-argument accessor call with the argument
 // converted to the accessor's type, a record's destructor, and the steps of resolving a path of
 // arguments from the root object that come before and after a collection (fn_7100ad7db8 in
-// src/base/reflection/UnkReflResolve.cpp does the rest). Names and layouts are placeholders.
+// src/base/reflection/UnkReflResolve.cpp does the rest).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkResolvedPair.h"
 #include "base/UnkResolvedValue.h"

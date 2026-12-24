@@ -1,5 +1,6 @@
 // CShockWavePoolComponent unit: a release step that hands the owner's +0x30 back to the player actor's life
-// component when it was taken, then removes the two render items. Names and layouts are placeholders.
+// component when it was taken, then removes the two render items.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/UnkActor.h"

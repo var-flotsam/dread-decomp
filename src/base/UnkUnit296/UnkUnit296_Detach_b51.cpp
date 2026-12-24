@@ -1,7 +1,7 @@
 // From units 296 and 297 of tools/tu_map.py (0x710020f450-0x710020ffbc): detaches an item from the
 // slot table that owns it (two notification virtuals first), moving the last item into its slot.
-// Returns false when the item has no slot or belongs to another owner. Names and layouts are
-// placeholders.
+// Returns false when the item has no slot or belongs to another owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit296Item {

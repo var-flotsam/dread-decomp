@@ -1,5 +1,5 @@
-// Unit 2702: an AI component rebuilds a list of the entries that accept a request. Names and layouts are
-// placeholders.
+// Unit 2702: an AI component rebuilds a list of the entries that accept a request.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/UnkSList.h"
 #include "types.h"

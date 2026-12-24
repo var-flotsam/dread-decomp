@@ -1,6 +1,6 @@
 // CPickableComponent's unit: whether the player can pick this up: the filter and the virtual check pass, the two
 // entity boxes touch and one of the player's colliders of a given id overlaps ours in 2D.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCollisionComponent.h"

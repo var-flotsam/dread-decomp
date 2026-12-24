@@ -2,7 +2,7 @@
 
 // An nn::atk object (tools/tu_map.py unit 2772) that holds six reference tables, each as an offset from
 // the object's start, read by kind: kinds 1, 2, 3 at +0x4, +0xc, +0x14, kind 4 at +0x2c, kinds 5 and 6 at
-// +0x1c and +0x24. Names and layouts are placeholders.
+// +0x1c and +0x24. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkHolder {

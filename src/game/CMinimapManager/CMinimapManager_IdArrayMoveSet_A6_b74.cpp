@@ -2,7 +2,8 @@
 // the element at the index (grown into by the array's out-of-line accessor) releases its string id, takes the
 // given element's id and leaves it the pool's empty string, then copies the plain fields. Elements are a string
 // id and two words (CMinimapManager::CTunableMinimapManager's unit, fn_7100eaf68c) or a file-path id, a u64 and
-// a word (unit 2640 of tools/tu_map.py, fn_7100ffb790). Names and layouts are placeholders.
+// a word (unit 2640 of tools/tu_map.py, fn_7100ffb790).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

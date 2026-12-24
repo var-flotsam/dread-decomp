@@ -1,6 +1,6 @@
 // CSpawnPointComponent unit (tools/tu_map.py, unit 2704): appends a copy of a lazily resolved holder (0x40
 // bytes: vtable, callback vector, state, refcounted handle) to a base::global::CRntVector of them, growing the array
-// by moving the entries (fn_710111fd80). Names and layouts are placeholders.
+// by moving the entries (fn_710111fd80). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

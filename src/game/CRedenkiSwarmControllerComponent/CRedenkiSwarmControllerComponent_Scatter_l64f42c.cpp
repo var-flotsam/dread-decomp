@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent's unit (977): scatters a group's members around the point the tuned distance
 // back along the swarm's path from the group, giving each a random distance, phase and height and turning it
-// away from the way walked. Names and layouts are placeholders.
+// away from the way walked. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

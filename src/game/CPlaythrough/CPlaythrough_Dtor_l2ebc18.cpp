@@ -1,7 +1,7 @@
 // Unit 424 (CPlaythrough): the destructor of the object fn_71002eba7c builds. Clears its records, then
 // tears its members down in reverse order (the set at +0x110, the two owned objects, the records, the
-// string ids, the id table and the resource) and runs the asset's destructor. Names and layouts are
-// placeholders.
+// string ids, the id table and the resource) and runs the asset's destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/core/CAsset.h"

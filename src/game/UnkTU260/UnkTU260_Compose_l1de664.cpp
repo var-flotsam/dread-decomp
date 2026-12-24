@@ -1,5 +1,5 @@
 // Unit 260 (render passes): a pass that binds four targets and draws, then binds a fifth and draws again
-// with five textures bound in slots 0 to 4. Names and layouts are placeholders.
+// with five textures bound in slots 0 to 4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkBindList_b0237.h"
 #include "game/UnkTU177.h"

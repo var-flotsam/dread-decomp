@@ -1,6 +1,6 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): stores a reflected value (a float, bool, int, vector or,
 // converted, a string) under `name` in the default section of the AI's blackboard at +0x1260, unless the
-// blackboard is locked. Names and layouts are placeholders.
+// blackboard is locked. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

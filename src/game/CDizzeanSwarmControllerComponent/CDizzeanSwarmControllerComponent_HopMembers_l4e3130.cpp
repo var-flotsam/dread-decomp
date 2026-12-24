@@ -1,6 +1,6 @@
 // CDizzeanSwarmControllerComponent's unit (tools/tu_map.py unit 770): moves one group's members along their hops,
 // starts a new hop towards a random point around the group for each whose hop is over, and recentres the group.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

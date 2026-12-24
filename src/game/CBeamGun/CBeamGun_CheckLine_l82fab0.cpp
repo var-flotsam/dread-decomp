@@ -1,6 +1,6 @@
 // CBeamGun (unit 1298): checks the line from a point back along a direction by the gun's check distance; when
-// asked, a hit in the collision tree on the plane shortens the line to that hit. Names and layouts are
-// placeholders.
+// asked, a hit in the collision tree on the plane shortens the line to that hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

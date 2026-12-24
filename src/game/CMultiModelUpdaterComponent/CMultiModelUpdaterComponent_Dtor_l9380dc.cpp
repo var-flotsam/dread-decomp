@@ -1,7 +1,8 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): the destructor. Every model in the map
 // (entries of 0x20 at +0x1e8, string-id keys at +0x1f0, count at +0x1f8) that has an object is taken out of
 // the render manager's layer 0, the map is cleared, then the members go last to first (the current name
-// at +0x210, the map) and the model updater base (fn_7101170f9c). Names and layouts are placeholders.
+// at +0x210, the map) and the model updater base (fn_7101170f9c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"

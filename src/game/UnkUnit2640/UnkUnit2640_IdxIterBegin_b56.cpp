@@ -1,7 +1,7 @@
 // Begin and end over arrays of 0x50-byte elements with the iterators of UnkUnit2640_IdxIter_b56.h: a
 // temporary (index, element) iterator is synced out of line (in another file, so the temporary
 // escapes), copied to the output unless it is the output, the output synced, and the temporary
-// reset. Names and layouts are placeholders.
+// reset. Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkUnit2640_IdxIter_b56.h"
 
 struct UnkElem50_b56 {

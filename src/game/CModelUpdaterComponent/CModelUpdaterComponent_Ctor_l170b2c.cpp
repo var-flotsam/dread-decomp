@@ -1,6 +1,6 @@
 // CModelUpdaterComponent unit (tools/tu_map.py): the model updater's constructor: the scene component's
 // constructor, two empty file paths, an empty string id, an event list and the set-up record, then a
-// reset of its state. Names and layouts are placeholders.
+// reset of its state. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

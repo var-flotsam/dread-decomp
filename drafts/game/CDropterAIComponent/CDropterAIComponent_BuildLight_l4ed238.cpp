@@ -1,6 +1,6 @@
 // CDropterAIComponent's unit (tools/tu_map.py unit 780): rebuilds the area the Dropter lights. Casts two half
 // circles around the owner into the area's outline, then fans triangles from the owner to each side of it and hands
-// the mesh to the two scene objects that draw it. Names and layouts are placeholders.
+// the mesh to the two scene objects that draw it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"

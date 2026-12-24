@@ -4,7 +4,7 @@
 // the owner, +0x18) limit, the one at +0x13d8 when the flag at +0x3b is set and that limit is in use,
 // else the one at +0x113c. Then the navigation (+0x298 of the owner; checked with fn_71003dc89c first
 // when +0x3d is set) answers: running (2) while its path (+0xb0) has a target of kind 2 (+0x10 kept) or
-// kind 4 (+0x20 kept), failed (6) otherwise. Names and layouts are placeholders.
+// kind 4 (+0x20 kept), failed (6) otherwise. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBatalloonKind_ovb0133 {

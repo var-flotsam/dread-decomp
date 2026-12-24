@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's player sensing. While the player's shape touches the door's
 // first box and the door's own collision shape does not, it starts the door (once); once the player leaves
-// it clears the started flag. Names and layouts are placeholders.
+// it clears the started flag. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"

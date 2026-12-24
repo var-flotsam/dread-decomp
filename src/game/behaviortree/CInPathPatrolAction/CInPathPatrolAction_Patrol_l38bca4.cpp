@@ -2,7 +2,8 @@
 // waits for the body to reach its target it does nothing; otherwise it reads the AI's blackboard flags,
 // decides from the AI's mode (+0x1610, +0xec) whether the patrol is in range of its goal (state 2) or too
 // far (state 3), checks the distance to the stored point (+0x58, radius +0x64) and the owner's path, and
-// runs the state step (fn_710038b6ec) and the wait (fn_710038c8c0). Names and layouts are placeholders.
+// runs the state step (fn_710038b6ec) and the wait (fn_710038c8c0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"

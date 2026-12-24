@@ -1,5 +1,6 @@
 // Unit 1115: growing a paired array of 0x30-byte entries (each a list of lists) and their 4-byte
-// keys; the entries are moved over and the old ones freed. Names and layouts are placeholders.
+// keys; the entries are moved over and the old ones freed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

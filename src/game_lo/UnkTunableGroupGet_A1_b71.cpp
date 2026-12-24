@@ -1,6 +1,6 @@
 // The tunables' registry unit (src/base/UnkTunableRegistry.cpp, tools/tu_map.py unit 112): the group
 // stored under a name in the keyed arrays at +0x30 (the lookup of src/game_lo/fn_710013c3c8.cpp), or a
-// new one appended for it (fn_710013c2ac). Names and layouts are placeholders.
+// new one appended for it (fn_710013c2ac). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

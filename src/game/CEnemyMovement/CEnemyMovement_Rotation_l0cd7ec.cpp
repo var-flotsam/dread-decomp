@@ -1,6 +1,6 @@
 // CEnemyMovement unit: the rotation angles for this frame, turning from the angles at +0x90 toward a
 // basis built on the direction (+0x70) by at most the character class's angular speed times dt.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // Unit 231 (msapi::res::CCameraAnimationResource): moves the pointers in the resource block's
-// linked list of entries from one base address to another. Names and layouts are placeholders.
+// linked list of entries from one base address to another.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkData_71001aa620;

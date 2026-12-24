@@ -1,5 +1,5 @@
 // Plays a cutscene actor track on the owner's character class and shows or hides the owner to
-// match it. Names and layouts are placeholders.
+// match it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"

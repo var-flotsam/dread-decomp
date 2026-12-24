@@ -2,7 +2,8 @@
 
 // The cutscene record of unit 2200 (hint CCutSceneDef) that fn_7100c8c7b4 assigns: ids, four arrays
 // (takes, shots, path ids, path entries) and a count; its destructor is fn_7100c8c338
-// (src/game/UnkTU2200/UnkTU2200_Destroy_lc8c338.cpp). Names and layouts are placeholders.
+// (src/game/UnkTU2200/UnkTU2200_Destroy_lc8c338.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

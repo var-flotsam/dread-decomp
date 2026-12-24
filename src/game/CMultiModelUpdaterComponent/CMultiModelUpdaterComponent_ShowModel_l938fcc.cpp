@@ -1,6 +1,6 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): shows the model of a model map
 // entry, swapping the resource of the model already shown or creating a new one, scaled and placed
-// by one of its bones. Names and layouts are placeholders.
+// by one of its bones. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

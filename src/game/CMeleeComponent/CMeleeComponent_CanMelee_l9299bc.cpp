@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: whether a melee may start now (never in scenario "s004_testvisual04"); also
 // refreshes the flag +0xa4 from the CCharClassIgnoreMeleeTrack of the owner's animation.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityComponent.h"

@@ -1,5 +1,6 @@
 // CSmartObjectComponent unit: whether `target`, on the owner's collision container, is one this object
-// reacts to: the id table's entry at +0x20f0, or one listed as "smartobject_fake". Names and layouts are placeholders.
+// reacts to: the id table's entry at +0x20f0, or one listed as "smartobject_fake".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"

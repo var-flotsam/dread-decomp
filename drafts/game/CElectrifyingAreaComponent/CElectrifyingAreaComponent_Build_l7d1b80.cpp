@@ -1,6 +1,7 @@
 // CElectrifyingAreaComponent's unit (tools/tu_map.py unit 1236): builds the area's shape along the ground: finds
 // the path around a placement on the navigation mesh and pushes each of its vertices out along the mean normal of
-// the edges that meet there, once for the outer line and once for the inner one. Names and layouts are placeholders.
+// the edges that meet there, once for the outer line and once for the inner one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

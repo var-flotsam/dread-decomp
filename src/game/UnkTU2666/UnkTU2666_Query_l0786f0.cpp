@@ -1,6 +1,6 @@
 // Unit 2666 (lua bindings): takes a string id from the top of the Lua stack, reads a second name
 // with the "s_" format and asks the resource manager about the pair, pushing the answer as a bool.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/global/CStrId.h"

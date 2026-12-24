@@ -1,5 +1,5 @@
 // CCameraComponent (unit 2691): removes an object from the component's list at +0xb0 and then calls
-// the object's virtual function 0x48. Names and layouts are placeholders.
+// the object's virtual function 0x48. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

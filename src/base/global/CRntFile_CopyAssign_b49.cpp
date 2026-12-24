@@ -2,7 +2,7 @@
 // (fn_710007e258). The block is released unless it is borrowed: by deleting the buffer it is read from
 // in place when there is one, else back to the allocator. A block of the other's size is then
 // allocated (fn_710007bf9c, inline), the contents copied, and the position moved to the start
-// (fn_710007c00c, inline). Names are placeholders.
+// (fn_710007c00c, inline). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/HeapBuffer.h"

@@ -1,7 +1,7 @@
 // Moves a position towards the target object's position (the origin when there is none) by a
 // step: the speed is interpolated between two values of the boss attack's tunables by how far
 // the target is (distance over a maximum, capped at 1), scaled by `scale`, and never more than
-// the distance itself.
+// the distance itself. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

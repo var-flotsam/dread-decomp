@@ -1,7 +1,7 @@
 // CCooldownXBossFireBallMovementComponent's unit (tools/tu_map.py): an update. After the base update
 // fn_71010d1a90, while the ball's owner (+0x30) has its translation x (+0x44) below 1200, notifies the cooldown
 // X boss AI component of the owner at +0x230 (when it is one, as fn_71004d771c) and passes the ball's owner
-// to fn_7100232c68. Names and layouts are placeholders.
+// to fn_7100232c68. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"

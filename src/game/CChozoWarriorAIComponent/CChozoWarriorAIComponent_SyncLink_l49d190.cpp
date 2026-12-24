@@ -1,6 +1,6 @@
 // CChozoWarriorAIComponent's unit (733): refreshes the linked actor reference when asked, then places the
 // linked actor at the owner's position and angles and hands its CChozoWarriorXAIComponent the transformation
-// type. Names and layouts are placeholders.
+// type. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // CGroundShockerAIComponent's unit: fn_71005a514c tells whether a hit by an object counts: the shocker must be
-// vulnerable, and while it is not held frozen the object's collision id decides. Names and layouts are placeholders.
+// vulnerable, and while it is not held frozen the object's collision id decides.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCollisionComponent.h"

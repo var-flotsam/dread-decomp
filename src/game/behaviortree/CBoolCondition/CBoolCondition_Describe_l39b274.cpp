@@ -1,6 +1,6 @@
 // behaviortree::CBoolCondition's unit (tools/tu_map.py unit 514): describes the condition as text: the blackboard
 // property's name (+0x40) followed by "?" when one is set, otherwise the constant (+0x38) as "true" or "false".
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

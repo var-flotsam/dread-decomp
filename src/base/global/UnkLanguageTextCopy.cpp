@@ -1,7 +1,7 @@
 // From unit 41 of tools/tu_map.py (0x7100066630-0x71000684e4, base::global::timeline::CEvent): the
 // copy constructor of the localized text src/game/UnkLanguage.cpp keeps (0x20 bytes: a vtable, the
 // UTF-32 characters at +0x8, null when empty, their count at +0x10). The copy gets its own buffer
-// from the default allocator (flags 0x11). Names and layouts are placeholders.
+// from the default allocator (flags 0x11). Inferred names, layouts and comments are unchecked unless marked.
 #include <stddef.h>
 
 #include "base/global/CRntVector.h"

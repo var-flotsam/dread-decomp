@@ -1,7 +1,7 @@
 // UnkTU437's unit (tools/tu_map.py unit 437, CAimComponent): binds the aim to its owner. Asks the
 // owner's animation (+0x220) for six tracks (keys from the reflection singleton), moves the input
 // listener (+0x2e0) to the owner's input (+0x1d8), and hooks the links at +0x530 and +0x550 up to the
-// owner's gun (+0x2a8) and animation. Names and layouts are placeholders.
+// owner's gun (+0x2a8) and animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"

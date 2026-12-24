@@ -1,5 +1,6 @@
 // CInfesterBallAIComponent's unit (898): the ball bursts once. It stops, fires a shock wave at the owner's
-// position, sets an id on the owner's timeline and schedules the owner's removal. Names and layouts are placeholders.
+// position, sets an id on the owner's timeline and schedules the owner's removal.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

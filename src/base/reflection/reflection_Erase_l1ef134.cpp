@@ -1,6 +1,6 @@
 // Unit base::reflection: erases a key from a chained hash map that also keeps a doubly linked list of its
 // nodes, frees the node through its allocator (vtable slot 0x48), and returns the erased node's list predecessor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);

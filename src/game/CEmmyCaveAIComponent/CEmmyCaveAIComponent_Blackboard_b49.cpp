@@ -2,7 +2,8 @@
 // blackboard section (only with a scenario). The reader runs the base routine, reads the flag under
 // g_unk_71726db748 (key list +0x2a718, count +0x2a720, values +0x2a710, looked up as in
 // CEventScenarioComponent_b46.cpp) and marks +0x29eb8 when it is set; the writer runs its base routine
-// and stores false under it unless the blackboard is locked. Names and layouts are placeholders.
+// and stores false under it unless the blackboard is locked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

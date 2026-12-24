@@ -4,7 +4,7 @@
 // handles the callers keep (a reference with a serial). The functions on it seen so far
 // (fn_7100105034, fn_7100105a80, fn_7100105ef4) are in unit 101 of tools/tu_map.py
 // (0x7100104ef4-0x71001061f4), between the sound system's units 99 and 103. Only the members
-// fn_7100105a80 touches are spelled out; the name and the layout are placeholders.
+// fn_7100105a80 touches are spelled out; inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

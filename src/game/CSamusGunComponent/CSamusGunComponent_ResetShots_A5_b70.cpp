@@ -1,7 +1,7 @@
 // CSamusGunComponent unit (1315): when the shots are active (+0x340), clears the flag and +0x344, releases the
 // reference at the start of every 0x18-byte entry of the array at +0x348 (count +0x350; count at +0x8, released
 // through slot 0x10), empties it and removes the two timeline keys (g_unk_710164ad68, g_unk_710164ad60) from the
-// actor at +0x30; then fn_710083acc0. Names and layouts are placeholders.
+// actor at +0x30; then fn_710083acc0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSamusGunComponent.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"

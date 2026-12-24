@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent unit: whether the owner's target is blocked by one of the entries
 // fn_7100479420 lists: an entry closer to the owner than 150 units (flat), or one not in front of the
-// owner as seen towards the target. Names and layouts are placeholders.
+// owner as seen towards the target. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

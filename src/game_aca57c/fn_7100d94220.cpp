@@ -1,6 +1,7 @@
 // Copies the path ids of a hash map's values into a new list (returned): the list reserves the
 // map's size, then each value's id is appended while the map is unchanged (its modification
 // count still the one read at the start). fn_7100d94220 and its copies take the map at 8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/ChainedHashSet.h"

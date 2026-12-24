@@ -1,7 +1,7 @@
 // Binds an actor and caches values from its component (0x240 -> 0x1610): two computed ids,
 // several parameters, three values from its transform, the table entry for its key in the
 // navmesh manager's current mesh (game/UnkNavMeshManager.h; the manager is created on first
-// use), and two derived pointers.
+// use), and two derived pointers. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassAIComponent.h"

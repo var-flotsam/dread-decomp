@@ -1,7 +1,7 @@
 // From unit 1118 of tools/tu_map.py (no reflected class): fn_71006fe07c picks an entry of a list. A
 // non-negative index counts into the first child of the given list (when it is enabled and not empty); a
 // negative one counts back from the end of the object's own list at +0x218 (when +0x210 is set), never
-// reaching the first entry. Null when out of range. Names and layouts are placeholders.
+// reaching the first entry. Null when out of range. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntryList_b69a4 {

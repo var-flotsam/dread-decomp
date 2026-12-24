@@ -1,7 +1,8 @@
 // Destructors (complete and deleting) of another class of unit 1734 (tools/tu_map.py) over the base of
 // src/game/UnkReflValueStringHolders.cpp, with its own vtable (g_unk_7101aa01f0): free the string with inline
 // storage at +0xf0 (fn_710007ed40, then fn_710007ecd4) and the string at +0xa8, then the base part restores its
-// vtable (g_unk_7101a9cd68) and destroys its reflected value at +0x18 (fn_71000a1c60). Names and layouts are placeholders.
+// vtable (g_unk_7101a9cd68) and destroys its reflected value at +0x18 (fn_71000a1c60).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1691.h"

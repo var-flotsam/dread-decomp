@@ -1,6 +1,6 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): decides a contact between two colliders: 1 when
 // the second collider's mask matches the collision-mask track of its own actor or of the first's, else the
-// result of the component's filter lists. Names and layouts are placeholders.
+// result of the component's filter lists. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/reflection/UnkClassGetters.h"

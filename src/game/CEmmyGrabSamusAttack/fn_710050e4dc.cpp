@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack (unit 800): writes a string for a string id into a property bag, in a 256-byte slot
-// of its stream at the id's recorded position or at a new one, zero-padded. Names are placeholders.
+// of its stream at the id's recorded position or at a new one, zero-padded.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 #include "../../game_s7/PropertyBagWriterS7.h"

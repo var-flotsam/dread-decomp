@@ -1,5 +1,6 @@
 // Unit 2666 (lua_bind): a script binding that asks the music manager to load a music file ("Loading"):
-// a request holding the path, the slot given and a value. Names and layouts are placeholders.
+// a request holding the path, the slot given and a value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCopyVec_b56.h"
 #include "base/global/CFilePathStrId.h"

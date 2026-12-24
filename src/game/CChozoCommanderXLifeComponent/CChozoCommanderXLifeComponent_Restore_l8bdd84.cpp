@@ -1,5 +1,5 @@
 // CChozoCommanderXLifeComponent unit: restores the player's input, aim keys and hyper beam gun, then sends
-// the owner's animation an action chosen by a flag. Names and layouts are placeholders.
+// the owner's animation an action chosen by a flag. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"

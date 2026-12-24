@@ -1,5 +1,6 @@
 // CShelmitPlasmaRayAttack: moves the attack's state on (3-6 to 6; 7-9 to 10, which also notifies the
-// owner's CShelmitAIComponent through fn_71006baf90). Names and layouts are placeholders.
+// owner's CShelmitAIComponent through fn_71006baf90).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CShelmitAIComponent.h"

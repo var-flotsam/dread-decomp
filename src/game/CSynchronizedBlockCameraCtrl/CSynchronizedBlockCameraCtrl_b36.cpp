@@ -1,5 +1,5 @@
-// Functions in the CSynchronizedBlockCameraCtrl unit (tools/tu_map.py). Names and layouts are
-// placeholders.
+// Functions in the CSynchronizedBlockCameraCtrl unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"

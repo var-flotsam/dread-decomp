@@ -1,6 +1,7 @@
 // From unit 1428 of tools/tu_map.py (0x710093b200-0x71009506b0, CMorphBallMovement): the offset
 // from the actor fn_7100defcd4 gives (through the game manager) to this movement's actor, from the
-// centres of their bounds and half their size difference. Names and layouts are placeholders.
+// centres of their bounds and half their size difference.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100943118.
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

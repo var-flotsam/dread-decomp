@@ -1,6 +1,6 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): clears the item amounts, sets every float
 // property of a blackboard section as an item amount, and refills the missiles when the stored
-// maximum is 15. Names and layouts are placeholders.
+// maximum is 15. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

@@ -2,7 +2,7 @@
 
 // CInventoryComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2710,
 // 0x710113f978-0x7101149edc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkRecord_7101147868.h"

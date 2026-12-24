@@ -1,6 +1,6 @@
 // CShakernautAIComponent's unit: the matrix for an aim angle, taken from a cache of per-angle samples
 // (added on a miss when the cache may grow), turned by the owner's rotation and moved to its translation.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"

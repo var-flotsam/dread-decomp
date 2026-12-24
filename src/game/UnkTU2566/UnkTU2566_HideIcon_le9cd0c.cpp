@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager): when a pickable item is taken, picks the icon kind it showed on the
 // minimap (missile, power bomb, generic item or life), drops that kind from the hidden-icon list and
-// refreshes the minimap. Names and layouts are placeholders.
+// refreshes the minimap. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

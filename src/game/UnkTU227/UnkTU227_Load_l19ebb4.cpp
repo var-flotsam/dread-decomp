@@ -1,5 +1,5 @@
 // Unit 227: sets a light up from its entry in a source's list: its values, and a curve for each value that the
-// entry has keys for; then moves it to time 0. Names and layouts are placeholders.
+// entry has keys for; then moves it to time 0. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit: offers a neighbour to the path search. A closed one is skipped; an
 // open one takes the new cost when it is lower; any other is copied into the pool and pushed on the open heap, unless a
-// list is full (state 4) or its owner is blocked. Returns whether the open heap changed. Names and layouts are
-// placeholders.
+// list is full (state 4) or its owner is blocked. Returns whether the open heap changed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <math.h>
 #include <new>

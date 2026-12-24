@@ -1,6 +1,6 @@
 // Unit 1134 (CanAnimationTrackAcceptRequest), fn_710070e3ec: samples the motion that a track's playing action makes
 // over a step and adds it to a motion; past the action's end, the rest of the step comes from the action that
-// follows it. Names and layouts are placeholders.
+// follows it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

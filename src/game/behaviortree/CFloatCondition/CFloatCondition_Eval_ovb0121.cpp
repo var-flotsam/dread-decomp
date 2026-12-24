@@ -1,7 +1,7 @@
 // behaviortree::CFloatCondition's unit (tools/tu_map.py): two float operands (+0x38, +0x58), each a constant
 // that a tunable (group and name ids) or a blackboard property can override, compared with the operator at
 // +0x78 (1 <, 2 <=, 3 ==, 4 >=, 5 >, equality within 0.001): fn_710039c074 evaluates it, fn_710039c2b0 describes
-// it as text. Names and layouts are placeholders.
+// it as text. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

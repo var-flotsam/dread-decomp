@@ -1,7 +1,7 @@
 // CCharClassWaterPoolComponent (unit 1396): dropping the pool's two timeline ids, resolving every
 // lazily resolved handle of its 0x48-byte entries (the shape of CTutoExitLogicAction_b47.cpp) and
-// passing what each names to fn_71007e670c, before the shared reset fn_7100901260. Names and
-// layouts are placeholders.
+// passing what each names to fn_71007e670c, before the shared reset fn_7100901260.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CCharClassSteamJetComponent.h"

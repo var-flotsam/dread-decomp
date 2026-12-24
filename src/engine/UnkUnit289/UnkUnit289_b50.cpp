@@ -1,4 +1,5 @@
-// Unit 289 (tools/tu_map.py: 0x710020b8dc-0x710020c38c). Names and layouts are placeholders.
+// Unit 289 (tools/tu_map.py: 0x710020b8dc-0x710020c38c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // What +0x108 points to.

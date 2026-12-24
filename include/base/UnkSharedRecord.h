@@ -1,8 +1,8 @@
 #pragma once
 
 // A polymorphic record of trivially copyable blocks and a std::shared_ptr, copy-assigned member
-// by member past its first 0x10 bytes (fn_7100b8f094 and its identical copies). Layout and
-// names are placeholders inferred from the code.
+// by member past its first 0x10 bytes (fn_7100b8f094 and its identical copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <memory>
 

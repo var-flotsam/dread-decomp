@@ -1,7 +1,8 @@
 // CSmartObjectComponent unit (tools/tu_map.py unit 1512): links the component to the object its id
 // names (once, while the link at +0xb0 leads nowhere), to that object's user, and the user back to
-// the component's owner. Returns whether the link leads somewhere. Names and layouts are
-// placeholders. Returns bool: include/game/CSmartObjectComponent.h declares it void (to change).
+// the component's owner. Returns whether the link leads somewhere.
+// Inferred names, layouts and comments are unchecked unless marked.
+// Returns bool: include/game/CSmartObjectComponent.h declares it void (to change).
 #include "base/global/CStrId.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/UnkGameManager.h"

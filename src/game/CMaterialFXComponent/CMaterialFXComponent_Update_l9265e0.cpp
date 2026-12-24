@@ -1,6 +1,6 @@
 // CMaterialFXComponent unit (tools/tu_map.py): advances one recorded material colour change by a time step,
-// blending the colour of the key's slot, and drops the record when the change is over. Names and layouts
-// are placeholders.
+// blending the colour of the key's slot, and drops the record when the change is over.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU1273.h"

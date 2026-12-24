@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A bag of values written under string ids: a component function's parameters (ComponentFunction::params),

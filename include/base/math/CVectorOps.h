@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Inline 3D vector operations on base::math::CVector3D, in the forms the original inlines them.

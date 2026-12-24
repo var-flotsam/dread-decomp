@@ -1,7 +1,7 @@
 // Destructors of the eight-entry object (constructor fn_7100fcfcdc), complete and deleting,
 // each also entered through the secondary base: set both vtables, destroy the entries last to
 // first (fn_7100fd11e8), reset the secondary base and run the primary base's destructor
-// (fn_7100fe1050).
+// (fn_7100fe1050). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "game/UnkBase_0x30_7100fe1050.h"
 

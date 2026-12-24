@@ -1,6 +1,6 @@
 // CSamusMovement's unit (unit 1501): clears the movement's air state when it lands (jump bookkeeping, the
 // speed floor from the run info), stops the gun, and lets the screw attack's spin jump track reset the
-// animation. Names and layouts are placeholders.
+// animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"

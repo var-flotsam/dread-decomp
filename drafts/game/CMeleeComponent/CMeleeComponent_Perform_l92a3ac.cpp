@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: carries out a melee hit on `actor`: updates the grab request, sends the owner's
 // animation the melee action (picked by the success tracks it plays), and does the follow-up.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

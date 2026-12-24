@@ -1,7 +1,7 @@
 // base::file::nx::CDeviceNX's unit (tools/tu_map.py unit 38): counts a use on the held entry
 // (+0x44) and forwards to fn_710002e224 with the device's part at +0x10, the entry's part at +0x10,
 // the caller's flag and 1. The holder is read through a union, which keeps the entry reloaded
-// after the count's store as in the original. Names and layouts are placeholders.
+// after the count's store as in the original. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/file/nx/CDeviceNX.h"
 #include "types.h"
 

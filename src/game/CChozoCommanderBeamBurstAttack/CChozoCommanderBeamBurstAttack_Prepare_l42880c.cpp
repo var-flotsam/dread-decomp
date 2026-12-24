@@ -1,7 +1,7 @@
 // CChozoCommanderBeamBurstAttack's unit: the burst's preparation. Picks the shooting time (long on a coin toss
 // unless the previous burst asked for the short one), then sends the owner's navigation object (+0x298) a
 // go-to-point request between the owner and its target, inside the arena, with fn_710042a7dc as the callback.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

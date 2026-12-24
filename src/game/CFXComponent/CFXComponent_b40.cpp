@@ -1,7 +1,7 @@
 // CFXComponent unit (tools/tu_map.py, the name from reflection): a reflected function that reads a
 // name and two flags (the second defaulting to false) from the argument's stream and passes the
 // name's hash and the flags to fn_710114fe8c on the object at 8; it returns the int 0 as a reflected
-// value. Names are placeholders.
+// value. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"

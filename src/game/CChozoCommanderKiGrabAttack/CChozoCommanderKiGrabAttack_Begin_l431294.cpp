@@ -1,6 +1,6 @@
 // CChozoCommanderKiGrabAttack unit (652): begins the grab. Works out where the grab happens, turns (and, when asked,
 // moves) the commander there, plays the grab's animation on both actors and hands the grab to the player's grab
-// component. Names and layouts are placeholders.
+// component. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"

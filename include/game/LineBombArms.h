@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells CLineBombMovement's arm_radii and arm_hit: a line bomb's explosion runs to twelve points around it

@@ -2,7 +2,7 @@
 // their own callees and data (the comments are adapted from the original's): fn_71000c4924, fn_71000c4df4;
 // fn_71000c4a10, fn_71000c4ee0. Variants of two string ids (state 1; the second at `Second`) or a pair of words (state
 // 2), with the state at `State`: assignment from another variant (taking its state and first 16 bytes) and from a pair.
-// Reset releases the second id, then the first.
+// Reset releases the second id, then the first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkStrIdPairVariant.h"
 #include "game/UnkWordPair.h"

@@ -1,5 +1,6 @@
 // Copies of fn_71002885e8 (src/flag_id/fn_71002885e8.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100288904.
 // Calls a handler for every 4-byte entry of an array.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkArray_0x4.h"
 #include "game/UnkEntry_0x4.h"
 #include "game/UnkTU364.h"

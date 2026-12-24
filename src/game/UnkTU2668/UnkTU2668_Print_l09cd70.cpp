@@ -1,5 +1,5 @@
 // Unit 2668: formats a message and prints it to the console unless it starts with a newline.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdarg>
 
 #include "base/UnkFormat.h"

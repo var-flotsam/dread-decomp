@@ -1,6 +1,7 @@
 // Unit 244: projects a world position to viewport pixels through the camera's view and projection:
 // an orthographic box scaled with the eye's distance along the view direction, or a perspective
-// from the camera's field of view and the viewport's aspect. Names and layouts are placeholders.
+// from the camera's field of view and the viewport's aspect.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

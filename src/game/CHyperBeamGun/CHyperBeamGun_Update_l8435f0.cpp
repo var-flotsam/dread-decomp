@@ -1,7 +1,7 @@
 // CHyperBeamGun unit (tools/tu_map.py, unit 1305): the gun's update. Runs the base update, notes whether the
 // owner's animation allows the charge, then either lets the glow fade while the gun is idle, or charges it
 // (growing the glow part, and once full, sending the charged action), or reacts to the fire state changing.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

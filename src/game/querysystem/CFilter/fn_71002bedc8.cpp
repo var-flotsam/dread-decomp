@@ -1,6 +1,6 @@
 // querysystem::CFilter's constructor (unit 383 of tools/tu_map.py, the name from reflection): the
 // filters' base. Sets the vtable, names the filter "XXXX" (a placeholder the derived constructors
-// replace) and clears the flag at +0x10. Names and layouts are placeholders.
+// replace) and clears the flag at +0x10. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

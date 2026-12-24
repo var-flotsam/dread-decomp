@@ -1,6 +1,6 @@
 // CBigFistAIComponent: enables the navigation, sends it the offset for the side the target is on
 // (and keeps that offset when it is not zero), then resets three animation tracks and sets a flag.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"

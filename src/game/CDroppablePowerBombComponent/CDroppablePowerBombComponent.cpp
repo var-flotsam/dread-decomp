@@ -1,6 +1,6 @@
 // In the CDroppablePowerBombComponent unit: the same top-up as fn_71007bc738
 // (CDroppableMissileComponent_2.cpp): the amount of the item at +0xb8 plus 5, capped by the item at
-// +0xa8 and never below zero. Names and layouts are placeholders.
+// +0xa8 and never below zero. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 

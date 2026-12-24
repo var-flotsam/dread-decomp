@@ -1,6 +1,7 @@
 // CAutclastChargeAttack unit: whether an autclast has room to charge from `from` along `dir`. It finds
 // the navigation-mesh wall behind the start, then walks both ways along the wall, testing its body shape
-// at each step, until a spot is found whose way forward is clear. Names and layouts are placeholders.
+// at each step, until a spot is found whose way forward is clear.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

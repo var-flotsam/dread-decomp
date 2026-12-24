@@ -1,4 +1,5 @@
 // CGun's sound plays: the kind comes from the shot flags (0x8000000 -> 7, else 0x400 -> 6, else 5), mode 3.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkGunSound_A5_b66.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU811.h"

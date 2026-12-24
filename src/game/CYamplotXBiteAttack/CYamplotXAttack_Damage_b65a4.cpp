@@ -4,7 +4,7 @@
 // (fn_71008c1538) is what fn_7100789f5c gives for the first id when the owner's (+0x8) AI component
 // (+0x240, cast to CYamplotXAIComponent) has its object at +0x14728 in mode 1 (+0x6fc), else for the
 // second; unless the owner's component at +0x2c8 is frozen (fn_71007f9f20), the word at +0xc8 is set
-// to 1. Names and layouts are placeholders.
+// to 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,5 @@
 // Unit 101 (no reflected class): changes the delay a sound voice still waits before it plays, and plays the voice at
-// once when nothing of the delay is left. Names and layouts are placeholders.
+// once when nothing of the delay is left. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "types.h"
 

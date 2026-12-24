@@ -1,5 +1,6 @@
 // Unit 1454: destructor of an event-like object (the member at +0x268 of fn_710099a084's object):
-// five callback slot arrays, two small records, then its base. Names and layouts are placeholders.
+// five callback slot arrays, two small records, then its base.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1449.h"
 #include "game/UnkTU1454.h"

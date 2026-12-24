@@ -1,6 +1,6 @@
 // Unit 1728 (timeline motion): destroys a timeline set. Its keyed parts are cleared first, then its
 // members are released last to first: the tracks, the owned objects, the shared part, the keyed parts'
-// arrays, the key list, the resource and the name. Names and layouts are placeholders.
+// arrays, the key list, the resource and the name. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"

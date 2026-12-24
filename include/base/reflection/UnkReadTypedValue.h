@@ -1,7 +1,7 @@
 #pragma once
 
 // Reading one value of a reflected type into the read target: the parts that the units' copies of the reader
-// (each over its own value reader) share. Names and layouts are placeholders.
+// (each over its own value reader) share. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection.h"

@@ -1,6 +1,6 @@
 // CGoliathAIComponent's unit (tools/tu_map.py unit 844): whether the owner's collision container (+0x2a0)
 // maps `object` to a non-empty id whose text contains the text of the unit's id at 0x71726e6740.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"

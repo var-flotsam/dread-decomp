@@ -1,6 +1,6 @@
 // Constructors of three classes over a common base (vtable, then an empty name string): the
 // members are zeroed first, then initialised (a pair of values 1 and -1 and an array with flags
-// 0xf), then the class's own vtable is set.
+// 0xf), then the class's own vtable is set. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

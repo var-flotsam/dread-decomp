@@ -1,6 +1,6 @@
 // CElectricGeneratorComponent unit: after the base call, reads the generator's property from the current
 // scenario's blackboard section, switches the listed sub-area records on or off accordingly, and sets the
-// BLACKOUT_LEVEL render parameter. Names and layouts are placeholders.
+// BLACKOUT_LEVEL render parameter. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

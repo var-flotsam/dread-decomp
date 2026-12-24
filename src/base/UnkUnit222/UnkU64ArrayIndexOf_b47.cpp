@@ -1,5 +1,5 @@
 // Unit 222 (tools/tu_map.py): the index of a 64-bit key in an array of keys (data +0x10, count
-// +0x18), or -1. Names and layout are placeholders.
+// +0x18), or -1. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkU64Array_b47 {

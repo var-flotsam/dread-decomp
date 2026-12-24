@@ -1,6 +1,6 @@
 // CMinimapData's unit (2563): erases one element of an array of 0x80-byte records (an id and an array
 // pair each) with a string id per record alongside: the element is destroyed and the last one moved
-// into its place. Returns the element's slot. Names and layouts are placeholders.
+// into its place. Returns the element's slot. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneCalls.h"

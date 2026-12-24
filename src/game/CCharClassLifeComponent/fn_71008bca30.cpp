@@ -1,5 +1,6 @@
 // Constructor of an unidentified class: runs the base constructor, sets the vtable, copies one
 // global string id into nine id members, sets a flag and two words (0xdac and 5).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

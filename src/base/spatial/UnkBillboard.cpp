@@ -1,8 +1,8 @@
 // From unit 243 of tools/tu_map.py (0x71001b4aac-0x71001b76ec, no reflected class): a renderable
 // built like the cull view of UnkFrustumCull.cpp and the projector of UnkDecalProjector.cpp (the
 // same header words and bounding sphere) that draws with the "mp_billboardmtl00" material, which
-// suggests a billboard. fn_7100151110 allocates it and calls the constructor, fn_71001b4aac. Names
-// and layouts are placeholders.
+// suggests a billboard. fn_7100151110 allocates it and calls the constructor, fn_71001b4aac.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/math/Matrix44.h"

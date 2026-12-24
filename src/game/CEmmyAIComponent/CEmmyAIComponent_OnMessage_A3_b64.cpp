@@ -3,7 +3,7 @@
 // nor locked (+0x4) and the owner's (+0x30) animation does not play the CCharClassBumpedTrack class: an
 // owner whose +0x218 fn_7100979ef0 accepts clears the record's flag +0x800; otherwise, unless that part
 // is in mode 1 with a part at +0x260 that fn_710113d83c says no to (which sets the flag), asks
-// fn_710054efb0 for 2 with the tunable's +0xec. Names and layouts are placeholders.
+// fn_710054efb0 for 2 with the tunable's +0xec. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCharacterMovement.h"

@@ -1,6 +1,6 @@
 // Unit 2509 (collision contacts): a swept query against an oriented box shape placed and turned by a
 // transform. A hit is offered to the shape's filter, then reported to the sink at the shape's depth.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/spatial/COBox2D.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"

@@ -1,6 +1,6 @@
 // Unit 2604: assigns a record (string id and three fields) to the entry of a hashed map that a string id names,
 // when there is one: the entry's id is released and takes the record's, which keeps the empty id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

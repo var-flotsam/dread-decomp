@@ -1,5 +1,6 @@
 // Unit 2579 (tools/tu_map.py): adds a sensor to the owner's array of CHearingSensor pointers (fn_7100f0305c): the
-// object is cast to CHearingSensor first, so one of another class adds a null. Names and layouts are placeholders.
+// object is cast to CHearingSensor first, so one of another class adds a null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,7 @@
 // Unit 140 of tools/tu_map.py (see game/UnkSceneObject.h): the colour at an index of a colour array,
 // growing the array first when the index is past its end (CRntVector::GrowAt). The new colours are
 // zeroed; the old ones are copied over member by member (UnkVector4D's own constructors).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSceneObject.h"
 
 using base::math::UnkVector4D;

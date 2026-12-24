@@ -1,7 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): copies a string into the game
 // manager's +0xe88, calls the object at +0xd40, marks two blackboard sections (named by the id table) and the
-// current scenario's section as locked, then runs fn_7100dfc0c8 with the "[MANTAIN]" tag. Names and layouts
-// are placeholders.
+// current scenario's section as locked, then runs fn_7100dfc0c8 with the "[MANTAIN]" tag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

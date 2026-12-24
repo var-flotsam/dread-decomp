@@ -1,5 +1,5 @@
 // Unit 2624: reading the id lists of a drop-target record (fn_7101025974) and handing a record's ids over
-// (fn_7101025984), moving them out of the record. Names and layouts are placeholders.
+// (fn_7101025984), moving them out of the record. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

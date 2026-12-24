@@ -1,6 +1,6 @@
 // behaviortree::CInPathPatrolAction's unit: the node's update. Counts down the pause timer or the wait and, when
 // one runs out, plays the patrol animation and picks the next pause or wait at random between two blackboard
-// values. Names and layouts are placeholders.
+// values. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

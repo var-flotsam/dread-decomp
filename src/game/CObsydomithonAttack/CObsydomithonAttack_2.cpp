@@ -1,7 +1,8 @@
 // CObsydomithonAttack: fn_710062a768 runs the attack base step (fn_71003609b8), clears +0x50, drops
 // the weak handle at +0x48 (first handing its target the object at +0x30, fn_710117b3f0), resets
 // the two floats at +0x58 to -1 and the flag at +0x61, then, when the actor's AI component (+0x240)
-// is a CObsydomithonAIComponent, clears its word at +0x1479c. Names and layouts are placeholders.
+// is a CObsydomithonAIComponent, clears its word at +0x1479c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"

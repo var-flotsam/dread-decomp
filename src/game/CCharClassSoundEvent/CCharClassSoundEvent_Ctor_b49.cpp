@@ -2,8 +2,8 @@
 // (fn_7100cdc2b8), the vtable, eight file path ids built from "", an empty string id (its constructor
 // inlined), the defaults (1, 500, 3000 and 1, then -1; -1 twice after two cleared words), string ids
 // built from "DEFAULT" and "N", and a cleared word. As CCharClassLoopSoundEvent's
-// (src/game/CCharClassLoopSoundEvent/CCharClassLoopSoundEvent_Ctor_b46.cpp). Names and the layout are
-// placeholders.
+// (src/game/CCharClassLoopSoundEvent/CCharClassLoopSoundEvent_Ctor_b46.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

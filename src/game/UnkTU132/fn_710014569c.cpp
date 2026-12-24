@@ -1,6 +1,6 @@
 // Unit 132: the constructor of a 0x160-byte tagged model object built with its name: the vtable, the
 // flags word and live tag, no counted resource, the widget sub-object at +0x20, the self pointer, kind 4,
-// then +0x150 copied from +0x128. Names and layouts are placeholders.
+// then +0x150 copied from +0x128. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU132.h"
 #include "types.h"

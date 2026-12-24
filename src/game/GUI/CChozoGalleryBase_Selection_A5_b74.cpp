@@ -5,7 +5,7 @@
 // else "Memory_Hidden"); the four moves (fn_7100af8850 left, fn_7100af8978 right, fn_7100af8aa4 up,
 // fn_7100af8bd8 down) post the move sound (fn_7100fc9d78), deselect, move and play "OnMemorySelected";
 // fn_7100af8648 reveals the entry *+0x280 and watches its "Background" child's set through +0x230.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CAmiiboComposition.h"

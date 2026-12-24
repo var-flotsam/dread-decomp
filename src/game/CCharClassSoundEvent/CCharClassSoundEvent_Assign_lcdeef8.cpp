@@ -1,6 +1,6 @@
 // CCharClassSoundEvent unit (tools/tu_map.py unit 2297): the event's copy-assignment: the base's word, the
 // eight file-path ids, the string id, the block of settings and the two last string ids and word.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

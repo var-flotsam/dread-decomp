@@ -2,7 +2,7 @@
 // menu's markers. Each marker of the current map (a record keyed by a string id) gets its widget
 // (fn_7100b4190c), shown when the blackboard section of the current map says so, scaled with the
 // map's zoom and placed at its position on the map, anchored on the side it points to.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

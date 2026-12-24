@@ -1,5 +1,5 @@
 // The CXParasiteAIComponent unit (tools/tu_map.py: 0x71006e5f24-0x71006ebf9c, whose reflected
-// class is CXParasiteAIComponent). The names and layouts are placeholders.
+// class is CXParasiteAIComponent). Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71006ea3fc (a flag setter that mirrors the flag into the blackboard and the owner's
 // timeline component).
 #include "base/reflection/ReflectedAttributes.h"

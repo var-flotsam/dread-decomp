@@ -81,8 +81,8 @@ UnkRefPtr fn_710023b580(void* member) {
 // fn_7100248ce8 reserves them), called by fn_71002323e0 on the array at +0xa0 of its object: the
 // libc++ helpers instantiated for an iterator that refers to one key and its value, largest
 // fn_710024fb58 of the value first. The comparator has internal linkage, so every instantiation is
-// internal and std::__sort inlines __insertion_sort_3 as the game's copy does. Names and layouts
-// are placeholders.
+// internal and std::__sort inlines __insertion_sort_3 as the game's copy does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <iterator>
 #include "base/UnkCollectionIter.h"

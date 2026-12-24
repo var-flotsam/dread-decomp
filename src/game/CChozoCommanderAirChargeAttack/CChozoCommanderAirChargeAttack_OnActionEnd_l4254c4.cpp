@@ -1,6 +1,6 @@
 // CChozoCommanderAirChargeAttack's unit (643): when the air charge's action (0x407fa97ab1c276fb) ends, plays the
 // follow-up action, turning the owner toward the side the target will be on when it faces away, then unhooks the
-// callback link (+0x68, handle +0x80). Names and layouts are placeholders.
+// callback link (+0x68, handle +0x80). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkMatrix44Words.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

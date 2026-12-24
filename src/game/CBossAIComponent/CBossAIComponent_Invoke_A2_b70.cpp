@@ -1,5 +1,6 @@
 // CBossAIComponent's unit (the name from reflection): the reflected invoker of fn_71003ae428 with a constant
-// true and two bool arguments read from the argument values; returns the empty value. Names are placeholders.
+// true and two bool arguments read from the argument values; returns the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBossAIComponent.h"

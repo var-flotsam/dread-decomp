@@ -1,5 +1,5 @@
 // Unit 1325 of tools/tu_map.py: removing a timed entry (a name, a timer and a list of values) from its
-// intrusive list, destroying and freeing it. Names and layouts are placeholders.
+// intrusive list, destroying and freeing it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

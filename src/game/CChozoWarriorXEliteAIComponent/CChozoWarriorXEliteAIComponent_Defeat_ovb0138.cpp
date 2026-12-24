@@ -2,7 +2,7 @@
 // defeated: the "#MLOG_DEFEAT_BOSS_CWXE_SHIP" message goes to the game manager's callback set at
 // +0x2128 (as the E.M.M.I. components send theirs,
 // src/game/CEmmyProtoAIComponent/CEmmyProtoAIComponent_Defeat_ovb0003.cpp), then the base handler
-// (fn_710048e708) runs. Names and layouts are placeholders.
+// (fn_710048e708) runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // CFrozenPlatformComponent unit (tools/tu_map.py): resolves the handle at +0x90 (source +0x60, state +0x88)
 // and switches the entity it names to the opposite of `on`, then the owner's entity (+0x30) to `on`;
-// returns false. Names and layouts are placeholders.
+// returns false. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU341.h"
 #include "base/UnkDestructors.h"

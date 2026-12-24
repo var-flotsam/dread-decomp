@@ -1,6 +1,6 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): switches the aiming mode (+0x54). Mode 2 locks the
 // shot (animation key set, aim sound stopped), mode 1 tells the navigation and stops the aim sound, mode 0
-// clears the key or aims at the target. Names and layouts are placeholders.
+// clears the key or aims at the target. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

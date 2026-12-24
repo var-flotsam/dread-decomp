@@ -1,8 +1,8 @@
 // Units 2601, 2604 and 2609 of tools/tu_map.py (no reflected class; 0x7100f7deac-0x7100fa1254): reflected
 // setters of a string id (CStrId, or a CFilePathStrId at +8 in fn_7100f91198). Each takes the id picked
 // from the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) by value (a
-// counted copy), assigns it to the object's field and returns an empty result of kind 2. Names and
-// layouts are placeholders.
+// counted copy), assigns it to the object's field and returns an empty result of kind 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

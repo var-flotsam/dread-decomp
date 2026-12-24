@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): the end of an AI component's path's last segment, with the owner's
-// height as third component (zero when the path has no segment). Names and layouts are placeholders.
+// height as third component (zero when the path has no segment).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkXformNode.h"

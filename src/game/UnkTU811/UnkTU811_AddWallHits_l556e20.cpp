@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): the E.M.M.I.'s part of the search for sides of the navigation mesh. After
 // the base step, while it is in mode 5 or 6, probes 650 units across every upright side in the list and appends
-// what each probe hits, when the query's filter accepts it. Names and layouts are placeholders.
+// what each probe hits, when the query's filter accepts it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

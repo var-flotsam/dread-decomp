@@ -1,5 +1,5 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): adds a target record to an eight-record list.
-// Results: 1 added, 2 full, 3 added and now full. Names and layouts are placeholders.
+// Results: 1 added, 2 full, 3 added and now full. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAimComponent.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "types.h"

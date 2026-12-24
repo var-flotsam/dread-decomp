@@ -1,5 +1,5 @@
 // CDropComponent (unit 1223): rebalances the drop weights of the six drop kinds, favouring life drops
-// when the actor's life is low. Names and layouts are placeholders.
+// when the actor's life is low. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/CDropComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"

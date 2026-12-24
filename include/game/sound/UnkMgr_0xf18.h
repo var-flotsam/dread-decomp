@@ -2,7 +2,7 @@
 
 // The 0xf18-byte manager singleton g_unk_71726bc560 (include/game/CBossAIComponent.h), as
 // src/game_7100ece7fc/fn_7100fce86c.cpp reads it: a state override at 0x38c and the object at 0x2f8 whose
-// +0x10 is the state. Names and layouts are placeholders.
+// +0x10 is the state. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkState_fce86c {

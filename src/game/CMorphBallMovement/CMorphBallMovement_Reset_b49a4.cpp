@@ -1,5 +1,6 @@
 // CMorphBallMovement unit (tools/tu_map.py): runs the base reset (fn_71010d7b88) and clears the
-// morph-ball state at +0x23c4, +0x25f0, +0x2608, +0x2620 and +0x2631. Names are placeholders.
+// morph-ball state at +0x23c4, +0x25f0, +0x2608, +0x2620 and +0x2631.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2689.h"
 #include "types.h"
 

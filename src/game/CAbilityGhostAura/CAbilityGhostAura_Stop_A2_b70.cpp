@@ -1,7 +1,7 @@
 // CAbilityGhostAura's unit (tools/tu_map.py): a stop. Runs fn_7100309fd8, gives the linked actor (+0xc0,
 // +0x30) with a timeline component (+0x208) the key g_unk_7101648d80 when `keep` is set, else resets the
 // value at +0x47c to -1 and gives it g_unk_7101648d78 (fn_7100d7c828); then clears the counters and flags
-// and calls fn_71002f9460 with 0. Names and layouts are placeholders.
+// and calls fn_71002f9460 with 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbility.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTimelineComponent.h"

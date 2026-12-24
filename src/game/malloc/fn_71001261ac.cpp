@@ -1,4 +1,5 @@
 // Where along a segment (base/math/UnkSegment2D.h) a point projects: 0 at the start, 1 at the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 
 f32 fn_71001261ac(const UnkSegment2D* seg, UnkVec2Result point) {

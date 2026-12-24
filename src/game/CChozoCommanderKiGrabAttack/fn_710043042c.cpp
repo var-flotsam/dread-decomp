@@ -1,6 +1,6 @@
 // CChozoCommanderKiGrabAttack's unit (652): registers the attack's seven states (+0x150) on its state
 // machine (+0x88), each once by id, binds their callbacks to the attack, then requests state 1 unless
-// the machine is busy. Names and layouts are placeholders.
+// the machine is busy. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CAudioComponent unit (tools/tu_map.py): the per-frame update. The component's sounds leave the live
 // count while the slots and links are updated, the stopped links are erased, and the sounds left are
-// counted back in. Names and layouts are placeholders.
+// counted back in. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkTU32.h"

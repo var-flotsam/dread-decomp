@@ -1,6 +1,7 @@
 // Unit 1449 (tools/tu_map.py): moves the grapple on towards its point. Far from the point the grapple state
 // gets the tunable's parameters; near it the grapple's target is released and the movement's magnet-glove state
-// is asked to grab (else the object's virtual at +0x70 runs). Names and layouts are placeholders.
+// is asked to grab (else the object's virtual at +0x70 runs).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

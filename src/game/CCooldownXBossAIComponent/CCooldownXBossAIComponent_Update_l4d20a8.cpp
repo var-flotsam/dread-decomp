@@ -1,5 +1,6 @@
 // CCooldownXBossAIComponent's unit (754): the update. In state 1 it moves the attack's value by the current
-// phase's rate or moves the target position, then runs the timer and checks. Names and layouts are placeholders.
+// phase's rate or moves the target position, then runs the timer and checks.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CAttackComponent.h"
 #include "game/CCooldownXBossAIComponent.h"

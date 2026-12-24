@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The movie library's buffer (movie::Buffer, 0x40 bytes), whose members are all out of line in the

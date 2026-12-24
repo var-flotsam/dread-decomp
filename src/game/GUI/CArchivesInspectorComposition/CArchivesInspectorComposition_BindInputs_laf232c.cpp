@@ -1,6 +1,6 @@
 // GUI::CArchivesInspectorComposition's unit (tools/tu_map.py unit 1651): fn_7100af232c binds four input
 // events (0x12, 0x17, 0x14, 0x13) of the composition to its handlers and resets the timer at +0x30c.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "types.h"

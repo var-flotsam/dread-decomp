@@ -4,7 +4,7 @@
 // increment at +0x4b4 (clamped); then the slot-0x1f0 update runs. When the timer is full and the id at +0x4d8
 // is set, the id at +0x4d0 is released, the owner (+0x30) gets the id's key (fn_7100d7c828) and the manager
 // fn_7100df5440 finds is stopped (fn_71002fda50). The owner always gets the key g_unk_710164aed8. Returns
-// false. Names and layouts are placeholders.
+// false. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntString.h"

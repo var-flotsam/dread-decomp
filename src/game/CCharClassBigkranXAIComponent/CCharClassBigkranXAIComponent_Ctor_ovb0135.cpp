@@ -1,8 +1,8 @@
 // CCharClassBigkranXAIComponent's unit (tools/tu_map.py): the Bigkran X AI component's constructor and
 // destructor. Over the AI base (fn_71003e8db0, destroyed by fn_710041a230) it holds three distance ranges
 // (+0x530, +0x578, +0x5c0: a list, a name and two radii each; fn_71003f62a8 picks one), the near and far
-// radii (+0x608), a name (+0x610), two more pairs and its two attack definitions (+0x628, +0x730). Names
-// and layouts are placeholders.
+// radii (+0x608), a name (+0x610), two more pairs and its two attack definitions (+0x628, +0x730).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

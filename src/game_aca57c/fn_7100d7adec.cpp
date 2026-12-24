@@ -1,5 +1,5 @@
 // Calls one virtual function (vf_0x138 to vf_0x158) on each of an entity's components that is a
-// CComponent (null entries skipped). Four slots.
+// CComponent (null entries skipped). Four slots. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

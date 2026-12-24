@@ -1,7 +1,7 @@
 // Copies of fn_7100331700 (src/game/CAbilityShinespark/fn_7100331700.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_710081cad8, fn_71008da4f0, fn_710097e418, fn_710098caac, fn_7100700d58, fn_71007bafa8.
 // Destructor of an array of records (count at +0x8, each record 0x48 bytes starting at +0xc and
 // holding two reference-counted pointers at its start): sets its vtable, releases both pointers of
-// every record and empties the array.
+// every record and empties the array. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDroppableComponent.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkRecord.h"

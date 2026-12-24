@@ -1,7 +1,7 @@
 // CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py): for every pending drop of the owner's
 // CCooldownXBossAIComponent whose handle is gone, clears its flag, counts it, sets the timeline value of its
-// kind, sends the matching track to the owner's character class and flags its name on +0x228. Names and
-// layouts are placeholders.
+// kind, sends the matching track to the owner's character class and flags its name on +0x228.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

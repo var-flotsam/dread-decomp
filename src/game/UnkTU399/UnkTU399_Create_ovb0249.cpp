@@ -1,7 +1,7 @@
 // Unit 399 (tools/tu_map.py): creates the node a definition describes (an object of the class the
 // definition's vf_0x18 gives, when that is an animtree::CAnimTreeControl and has a constructor at
 // +0x28), lets the node read the definition (vf_0x38) and appends it to the tree's controls.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -49,7 +49,7 @@ UnkNode_b0249* fn_71002d5070(animtree::AnimTreeInstance* self, base::reflection:
 
 // Unit 399 (tools/tu_map.py): for each component of the list at +0xc8 (count +0xd8) whose track (+0x70) is playing an
 // action, hands the track the all-bits flag value (fn_7100714eb4, on its +0x38) and stores its progress (fn_710070d890)
-// at +0xa8. Names and layouts are placeholders.
+// at +0xa8. Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkTrackHolder_b0249 {
     u8 pad_0x0[0x70];

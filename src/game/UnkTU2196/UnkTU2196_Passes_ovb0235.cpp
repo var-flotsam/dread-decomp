@@ -3,7 +3,7 @@
 // manager three views of the values (the field at +0x10, the first four floats, and the two floats at
 // +0x14 followed by a zero word) as pass parameters (fn_7100219294); fn_7100c7f5c8 does the same unless
 // the main camera ctrl is the CAnimatedCameraCtrl one (as src/game/UnkTU2189/UnkTU2189_Camera_ovb0217.cpp
-// does for its pair). Names and layouts are placeholders.
+// does for its pair). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkCameraCtrl.h"

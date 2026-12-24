@@ -1,7 +1,7 @@
 // base::animation::CAnimationResource's unit (unit 11 of tools/tu_map.py): fills a 4x4 matrix
 // for a sample: through the track set at +0x68 (fn_7100012d6c) with the two times scaled by the
-// rate at +0xc of the header at +0x60, or the identity when there is no track set. Names are
-// placeholders.
+// rate at +0xc of the header at +0x60, or the identity when there is no track set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMatrix44_7100004f50 {

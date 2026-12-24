@@ -1,5 +1,5 @@
 // Resolve a 32-bit handle to a 0x48-byte pool slot; the slot index lives in
-// bits 16..30 of the handle.
+// bits 16..30 of the handle. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkPool_0x48.h"
 #include "types.h"
 

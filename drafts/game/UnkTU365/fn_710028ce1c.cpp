@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"): adds an edge to a list of edges unless one already lies along
-// it, first splitting it and the listed edges at every point where they cross. Names and layouts are
-// placeholders.
+// it, first splitting it and the listed edges at every point where they cross.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 #include "base/global/CRntVector.h"

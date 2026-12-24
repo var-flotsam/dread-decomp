@@ -1,8 +1,8 @@
 // CHydrogigaPolypsAttack's unit (tools/tu_map.py unit 877): switches the polyp model's glow (fn_71005b63fc): the
 // alpha of the material entry found by the first hash (fn_7100146d0c) is set to 1 or 0 after reading its
 // colour (fn_71001934e0), and three more entries get the lit colour (2, 0, 0, 1) or the idle one
-// (0.36, 0.5, 1, 1), each converted to a vector (fn_7100030878) and set through fn_7100193410. Names and
-// layouts are placeholders.
+// (0.36, 0.5, 1, 1), each converted to a vector (fn_7100030878) and set through fn_7100193410.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "game/UnkTU211.h"
 #include "types.h"

@@ -2,7 +2,7 @@
 
 // CNavMeshItemComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1482,
 // 0x71009bd8c0-0x71009c53ec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

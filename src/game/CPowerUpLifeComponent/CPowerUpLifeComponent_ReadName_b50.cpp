@@ -1,5 +1,6 @@
 // CPowerUpLifeComponent unit (tools/tu_map.py, the name from reflection): reads a string from the
-// stream ("s") and moves its string id into +0x3d0; always succeeds. Names are placeholders.
+// stream ("s") and moves its string id into +0x3d0; always succeeds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU56.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // Reads a reflected object from a file held in memory (tools/tu_map.py unit 91, fn_71000edda0 to
 // fn_71000edfc0): the file is copied, the object's value is set up as a read target and the
 // parser fills it through the caller's callbacks (the reader types are in
-// base/reflection/UnkReflObjectRead.h). Names and layouts are placeholders.
+// base/reflection/UnkReflObjectRead.h). Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71000edda0.
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"

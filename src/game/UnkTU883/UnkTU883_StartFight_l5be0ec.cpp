@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit (unit 883): a start step. Disables the part colliders, copies the four values of the
-// target, resets both shoot activators and registers a callback for a playing cutscene. Names and layouts are
-// placeholders.
+// target, resets both shoot activators and registers a callback for a playing cutscene.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"

@@ -1,6 +1,6 @@
 // In the CMovementComponent unit (unit 2688 of tools/tu_map.py): whether the owner (+0x30) is playing
-// a CCharClassFlyingTrack (through its animation component at +0x220). Names and layouts are
-// placeholders.
+// a CCharClassFlyingTrack (through its animation component at +0x220).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"

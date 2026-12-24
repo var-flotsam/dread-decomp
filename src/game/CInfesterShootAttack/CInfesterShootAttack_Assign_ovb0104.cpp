@@ -1,6 +1,6 @@
 // CInfesterShootAttack's unit (unit 887): a record's copy assignment (plain fields, then the weak
-// reference at +0x50 unless assigned to itself, then the word at +0x58). Names and layouts are
-// placeholders.
+// reference at +0x50 unless assigned to itself, then the word at +0x58).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkInfesterShootRecord_b0104 {

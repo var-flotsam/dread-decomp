@@ -1,7 +1,8 @@
 // CBigkranXAIComponent unit (tools/tu_map.py, the name from reflection): writes one of two values of the
 // object at +0x149b8 (+0x620 while the id at +0x149f0 is set, that is neither 0 nor 0x7fffffff, else
 // +0x61c) to the output's +0x4. The two branches read the object through different types (a union of two
-// views); with one type the loads merge into a csel. Names and layouts are placeholders.
+// views); with one type the loads merge into a csel.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBigkranXIdle_b66a2 {

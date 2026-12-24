@@ -2,7 +2,7 @@
 
 // The entry pool of unit 270 (fn_71001ebce4, fn_71001ebb78): entries kept by value, a table of the used ones and
 // one table for each kind; an entry leaves a table by the last entry moving into its place.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntryPoolItem270 {

@@ -1,5 +1,6 @@
 // Unit 373 (tools/tu_map.py): pops the best node (lowest cost + estimate, on a tie the one with the higher
-// cost) off a search's open list, a heap of node pointers. Names and layouts are placeholders.
+// cost) off a search's open list, a heap of node pointers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <new>
 

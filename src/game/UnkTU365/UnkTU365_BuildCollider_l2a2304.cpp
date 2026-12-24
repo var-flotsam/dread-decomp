@@ -1,6 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): creates a collider and gives it a polygon collection shape
 // built from the outline's edges when the outline is larger than a minimum size.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBroadphaseObject.h"

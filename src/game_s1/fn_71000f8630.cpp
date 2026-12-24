@@ -1,6 +1,6 @@
 // Setup of an object holding a sub-allocator at 8 (base::UnkSubAllocator) and a second heap at
 // 0x40 over the same range (fn_710120b198, middleware), with the words after it cleared
-// (fn_71000f8630). It has no direct callers.
+// (fn_71000f8630). It has no direct callers. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

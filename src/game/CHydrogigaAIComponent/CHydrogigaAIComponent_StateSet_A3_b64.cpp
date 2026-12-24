@@ -1,7 +1,7 @@
 // Callers in CHydrogigaAIComponent's unit (tools/tu_map.py) that request a state from the component's
 // small state machine at +0x14ca8 (states 0..6, "none" 7; the template of
 // src/game/UnkStateMachineSetA3_b61.cpp under this file's names, with the states array addressed from
-// the owner). Names and layouts are placeholders.
+// the owner). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTimelineCalls.h"

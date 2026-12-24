@@ -1,7 +1,7 @@
 // Whether another object stands between this object and its target: false without a position
 // object; otherwise, over the registered objects other than this one (looked up by key through the
 // global at 0x7101d47310), true for one at nearly the same height (within 10) whose x lies between
-// the two.
+// the two. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 // A linked object of the lists fn_71007b0e04 indexes: its handle is fetched from `source` on first use.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // Unit 244: whether a sphere may be seen by a view: a cone test about the view direction first, then
-// the six frustum planes. Names and layouts are placeholders.
+// the six frustum planes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

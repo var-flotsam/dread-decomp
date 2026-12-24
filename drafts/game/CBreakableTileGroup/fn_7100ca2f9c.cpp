@@ -1,7 +1,7 @@
 // CBreakableTileGroup's unit: flood-fills the region of cells around (x, y) that are all tiles or
 // all empty, marking them in `region` and `visited`; says whether the region gets an outline (a
 // tile region always does, an empty one only when it does not touch the grid's border).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTileGroup;

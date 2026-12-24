@@ -1,5 +1,5 @@
 // GUI::CChozoGalleryBase: the constructor variant that ends in the object's own vf_0x18 (fn_7100af9c14).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/GUI/CChozoGalleryBase.h"
 #include "game/UnkGuiDisplayObject.h"

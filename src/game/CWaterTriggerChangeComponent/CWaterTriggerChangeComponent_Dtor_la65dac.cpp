@@ -1,7 +1,7 @@
 // CWaterTriggerChangeComponent's unit (tools/tu_map.py unit 1579): a component's destructor. The
 // counted references at +0x1b0 and +0x1a8, the callback lists at +0x128, +0xe8 and +0xa8, the
 // string-id table at +0x78 and the name at +0x70, then the component base destructor (fn_71010c4194).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

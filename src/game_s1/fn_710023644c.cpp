@@ -1,7 +1,7 @@
 // Iterator increments of two reflected linked lists of 8-byte values: step the index, follow the
 // node's link (at 8) and re-point the cached value at the new node, or reset it at the end
 // (fn_710023644c, fn_71002367c8). fn_7100236938 is a relative. Called only through their
-// collection function tables.
+// collection function tables. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCollectionIter.h"
 #include "types.h"

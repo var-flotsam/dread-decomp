@@ -1,8 +1,8 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): the destructor. Every entry is
 // erased (fn_7100a47170), the pending exits are told through the virtual 0x1b8, the collider goes back
 // to the collision manager, then the node at +0xa10, the callback set at +0x9d0, the player's name and
-// the entries are destroyed before the activatable base destructor (fn_71007b00cc). Names and layouts
-// are placeholders.
+// the entries are destroyed before the activatable base destructor (fn_71007b00cc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassBaseTriggerComponent.h"

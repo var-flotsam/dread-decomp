@@ -2,8 +2,8 @@
 
 // The graphics system's render target (unit 259), as far as the hand-written sources read it: the
 // per-pass entry list from +0x128, the object list from +0xc0140, the current pass and mode, and
-// the flags its passes set. fn_71001cde84 runs a pass over it. Names and the layout are
-// placeholders.
+// the flags its passes set. fn_71001cde84 runs a pass over it.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

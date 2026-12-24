@@ -1,6 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape's unit: the leaf visitor of a type-8 shape moving
 // along a direction, tested against a tree leaf's edge; a contact that passes the edge's own test
-// goes to the query's sink. Names and layouts are placeholders.
+// goes to the query's sink. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU109.h"

@@ -1,5 +1,6 @@
 // Unit 1127: for every object in a handle list that has a door life component, passes it the owner's key
-// (fn_71008d0740, add = false); then releases all the handles and empties the list. Names and layouts are placeholders.
+// (fn_71008d0740, add = false); then releases all the handles and empties the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

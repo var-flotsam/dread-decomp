@@ -1,5 +1,6 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): releases the file paths a sub-area setup lists, from the
-// file device, the sound manager and the manager's list of loaded paths. Names and layouts are placeholders.
+// file device, the sound manager and the manager's list of loaded paths.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/global/CFilePathStrId.h"

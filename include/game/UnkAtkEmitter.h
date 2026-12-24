@@ -1,7 +1,7 @@
 #pragma once
 
 // An nn::atk emitter (unit 2772): its channels, the parameters it pushes to them with their dirty flags, its state
-// and its link in the emitters' list. Names and layouts are placeholders.
+// and its link in the emitters' list. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkListLink_b0148.h"
 #include "types.h"
 

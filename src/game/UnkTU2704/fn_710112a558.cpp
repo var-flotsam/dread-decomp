@@ -1,8 +1,8 @@
 // UnkTU2704 (CSpawnPointComponent's unit): whether the spawn point may spawn now. A pending request waits
 // out the field_0x60 object's cooldown; otherwise the component and its owner must be enabled. Then the
 // spawn must be allowed, the activation time reached and the generated count under the limit, and, with
-// bCheckCollisions, the character class's collision box must be free at the spawn position. Names and
-// layouts are placeholders.
+// bCheckCollisions, the character class's collision box must be free at the spawn position.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

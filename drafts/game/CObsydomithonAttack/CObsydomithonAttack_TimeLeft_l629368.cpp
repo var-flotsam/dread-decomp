@@ -1,7 +1,7 @@
 // CObsydomithonAttack's unit (tools/tu_map.py): how long the attack still has to run, or -1 when the owner
 // has no character class, track or current track name. Outside a CCharClassAttackTrack it adds up two
 // action lengths and the tunable delays; in the two named states it uses the attack's own time (+0x58) or
-// what is left of the delay on the track. Names and layouts are placeholders.
+// what is left of the delay on the track. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

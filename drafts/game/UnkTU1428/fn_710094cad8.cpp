@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: handles the morph ball touching the object of a contact. Wakes an E.M.M.I. whose
 // collision component is touched, then, depending on the movement mode, hits the touched collision component
 // with a damage request or breaks the touched tile group's tile. Returns whether the contact went on.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

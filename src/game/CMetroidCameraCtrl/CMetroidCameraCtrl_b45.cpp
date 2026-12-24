@@ -1,6 +1,6 @@
 // CMetroidCameraCtrl's unit (tools/tu_map.py unit 1424): the desired interpolation of the
 // CCharClassTweakCameraDesiredInterpolationTrack the player's animation (+0x220) plays, else -1.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"

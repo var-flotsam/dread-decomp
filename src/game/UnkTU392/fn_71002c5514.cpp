@@ -1,6 +1,6 @@
 // Unit 392 (query system): resets the owner's entries, picks for each the first filter that passes, scores
 // the entries no filter took with every evaluator, sorts them by total score and returns the best one's
-// subject. Names and layouts are placeholders.
+// subject. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU377.h"
 #include "game/querysystem/CFilter.h"

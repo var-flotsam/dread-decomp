@@ -1,5 +1,5 @@
 // Unit 53: unpacks four bytes (x lowest) into a float RGBA colour scaled by 1/255, returned in memory.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkColor4f_076920 {

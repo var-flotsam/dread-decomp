@@ -1,7 +1,7 @@
 // malloc unit (tools/tu_map.py unit 110): a box moving against an upright capsule. Its two end circles
 // are tried first (each only when the hit faces away from the capsule's middle), then the box between
-// them, whose contact replaces a circle's only for a hit on one of its sides. Names and layouts are
-// placeholders.
+// them, whose contact replaces a circle's only for a hit on one of its sides.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/malloc.h"
 #include "game/UnkCapsuleContact.h"

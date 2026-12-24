@@ -1,6 +1,6 @@
 // Unit 271 of tools/tu_map.py (base::reflection names): adds an object to the registry's dictionaries keyed
 // by the CRC-64 of its name, unless already there: to the one of all objects, then by its kind to the one of
-// kind 2 or kind 0x10. Names and layouts are placeholders.
+// kind 2 or kind 0x10. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CName.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

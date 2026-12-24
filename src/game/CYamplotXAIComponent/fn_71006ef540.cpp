@@ -1,5 +1,6 @@
 // Copies of fn_710046f678 (src/game/CChozoRobotSoldierAIComponent/fn_710046f678.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_71006ef540.
 // Node routine that calls fn_71003ace0c and initialises or clears fields.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

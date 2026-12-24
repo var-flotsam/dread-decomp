@@ -2,8 +2,8 @@
 // attack's start. After the base fn_71006865b0 it hooks fn_71006879a4 up to the owner's track (+0x220)
 // through the link at +0x38 and the weak handle at +0x50 (the shape of
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp), then sets the value at +0x2318
-// of the owner's target (fn_7100d7c990, its +0x208) to 0.5 with its flag at +0x231c. Names and layouts
-// are placeholders.
+// of the owner's target (fn_7100d7c990, its +0x208) to 0.5 with its flag at +0x231c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"

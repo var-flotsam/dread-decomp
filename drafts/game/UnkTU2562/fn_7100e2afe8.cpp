@@ -1,6 +1,7 @@
 // Dropped-item manager's unit (2562): builds a smooth path through at least three points. Each inner point
 // gets an incoming and an outgoing control point along the tangent between its neighbours (scaled by
-// `tension`), the ends one each, and the path's length is summed. Names and layouts are placeholders.
+// `tension`), the ends one each, and the path's length is summed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

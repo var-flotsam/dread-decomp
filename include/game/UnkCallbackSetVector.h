@@ -5,7 +5,8 @@
 // Reserve, Truncate, Erase and Insert are the array's own, Begin makes an iterator at the first
 // element. The hand-written files of the copies of this array type (one per reflected type) share
 // it: src/game_s7/fn_71011143d8.cpp, fn_7101114ae0.cpp, fn_710111344c.cpp, fn_71011146c0.cpp,
-// fn_7101114d10.cpp, fn_7101114f80.cpp and fn_71011150bc.cpp. Names are placeholders.
+// fn_7101114d10.cpp, fn_7101114f80.cpp and fn_71011150bc.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 //
 // The set class here is UnkCallbackSet_7101a20950 (game/UnkCallbackSet_7101a20950.h): other arrays
 // hold sets of other classes: the sets of vtable 0x7101a33fa0 are in game/UnkCallbackSet_7101a33fa0.h

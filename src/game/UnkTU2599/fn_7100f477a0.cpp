@@ -1,6 +1,7 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): CEnvironmentData's move assignment: the id and
 // the cube map's texture path moved, the settings blocks copied, the twelve transition vectors
-// copy-assigned element by element. Names and layouts are placeholders (the field list as
+// copy-assigned element by element. Inferred names, layouts and comments are unchecked unless marked
+// (the field list as
 // src/game/CEnvironmentData/CEnvironmentData_Move.cpp).
 #include <new>
 

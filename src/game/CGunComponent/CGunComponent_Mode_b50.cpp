@@ -2,7 +2,7 @@
 // slot (+0x120, or +0x118 when the flag at +0x128 is set) holds something and the game manager's gun
 // state (fn_7100df5460) is of kind 6 (for kind 7, its object at +0x20 decides), else mode 1; a new
 // mode is stored at +0x134 and applied (fn_7100839b00).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CGunComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

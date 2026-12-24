@@ -1,7 +1,7 @@
 // CCharClassShootActivatorComponent unit: the reflected destructor slot (+0x40) of the array of 0x48-byte entries,
 // identical to the CBeamBoxComponent unit's fn_71008ab0b8
 // (src/game/CCharClassShootActivatorComponent/UnkEntryVector_Clear_A4_b73.cpp, whose layouts are copied here):
-// destroys every entry, then frees the buffer. Names and layouts are placeholders.
+// destroys every entry, then frees the buffer. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

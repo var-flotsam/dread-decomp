@@ -1,6 +1,6 @@
 // Unit 2506: tells whether the group kept for one object (looked up through its weak handle) holds a
 // reference that points at a second object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

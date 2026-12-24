@@ -1,6 +1,6 @@
 // behaviortree::CGroundShockerFollowPathAction's unit (unit 857): the action's start. Copies the followed
 // path's id and the movement's point into the ground shocker AI, then hands the owner's part a cleared
-// kind-5 parameter block. Names and layouts are placeholders.
+// kind-5 parameter block. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBehaviorTree.h"

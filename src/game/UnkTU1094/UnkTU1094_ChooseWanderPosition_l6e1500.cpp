@@ -1,6 +1,6 @@
 // behaviortree::CXParasiteChooseWanderPositionAction's unit (unit 1094): the start. Takes a centre position
 // (kept inside the camera area's box), then stores a wander point at a jittered diagonal angle from it and a
-// far point on the same ray. Names and layouts are placeholders.
+// far point on the same ray. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

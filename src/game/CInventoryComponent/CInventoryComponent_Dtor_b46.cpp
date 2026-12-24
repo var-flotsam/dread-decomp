@@ -1,8 +1,8 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): a destructor shaped like
 // fn_71005ca278/fn_71005ca304 (src/game/CCharClassInfesterAIComponent/CCharClassInfesterAIComponent_Dtor_b44.cpp).
 // fn_7101141378 runs on the object and fn_71009168e0 on the member at +0x90, the string id at +0x88 is
-// released, the member at +0x40 is destroyed (fn_7101141468) and the component base destructor (fn_71010c4194) runs. Member
-// types and offsets are placeholders.
+// released, the member at +0x40 is destroyed (fn_7101141468) and the component base destructor (fn_71010c4194) runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkComponent.h"

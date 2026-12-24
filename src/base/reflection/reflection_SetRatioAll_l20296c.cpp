@@ -1,6 +1,6 @@
 // Unit 281 (base::reflection): stores a 24-byte value into a list owner, then for every entry with a
 // zero vector and a target sets the target's ratio (numerator / denominator of the value).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRatioInner_l20296c {

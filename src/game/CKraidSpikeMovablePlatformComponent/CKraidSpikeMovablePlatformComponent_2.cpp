@@ -4,7 +4,7 @@
 // +0x26c a player not yet in the air flags +0x269 instead. Otherwise it builds a damage request on the
 // stack (fn_71008c0c74) with the tunable at +0x28c of g_tunable_char_class_attack_component and a unit-static id, hands it
 // to the player's component at +0x1b8 (virtual slot 49) and answers whether that took it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

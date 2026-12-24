@@ -3,7 +3,7 @@
 // calls with its settings record and the root path, creates the engine's singletons in order and
 // calls the settings' file-system callback, fn_7100015fc0, which mounts the devices ("rom:/",
 // "data:/", the packs and the binaries cache) and loads the file table and the system packs.
-// Names and layouts are placeholders inferred from the code.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkRegistry.h"
 #include "base/UnkVersionRegistry.h"

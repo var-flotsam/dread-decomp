@@ -1,5 +1,5 @@
 // GUI::CChangeMenuStateButton's unit: the boss rush label id of a boss, numbered from 1, out of a
-// function-local table built on first use. Names and layouts are placeholders.
+// function-local table built on first use. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

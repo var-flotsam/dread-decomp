@@ -1,6 +1,6 @@
 // Unit 2702 (CAIComponent's neighbourhood): adds a string id to (or removes it from) an AI's small list
 // of reasons to be ignored, recomputes the ignored flag (track, timed override, listed reasons) and
-// notifies the AI when it changed. Names and layouts are placeholders.
+// notifies the AI when it changed. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <new>
 

@@ -1,6 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit (tools/tu_map.py unit 1466): takes the platform's edge next to the one
 // Samus holds, along a direction, picks the action for moving onto it when it faces down (flat or slanted), and gives
-// the edge's handle. Names and layouts are placeholders.
+// the edge's handle. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU108.h"

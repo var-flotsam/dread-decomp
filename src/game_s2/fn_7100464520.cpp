@@ -1,5 +1,5 @@
 // Guarded initialiser of the global id "spinjump2attack_cannonshot" (an inline variable): constructs it
-// once and registers its destructor to run at exit.
+// once and registers its destructor to run at exit. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUInit.h"
 
 extern "C" int __cxa_guard_acquire(u64* guard);

@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit (hint only): takes a new contact hit. A previous contact accepted by
 // fn_71010d9638 is replaced by an empty hit first; then, for a hit on a polygon collection (kind 0x10)
-// whose edge index is in range, keeps the edge end nearest the owner. Names and layouts are placeholders.
+// whose edge index is in range, keeps the edge end nearest the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

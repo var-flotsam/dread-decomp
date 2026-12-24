@@ -2,7 +2,8 @@
 // unit's other material types): a material's reset, its named value blocks (vtable unk_7101a1e4d8),
 // its passes (vtable unk_7101a1e358) and their texture stages (vtable unk_7101a1e328), the render
 // state and uniforms it applies, reading a reflected object field by field, and the unit's static
-// initialiser. Names and layouts are placeholders (see src/game/msapi/material/SAlpha.cpp).
+// initialiser. Inferred names, layouts and comments are unchecked unless marked
+// (see src/game/msapi/material/SAlpha.cpp).
 #include "base/UnkNoArg.h"
 #include <new>
 

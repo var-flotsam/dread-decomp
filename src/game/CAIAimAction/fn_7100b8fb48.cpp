@@ -1,6 +1,6 @@
 // CAIAimAction's unit: samples a bone of the blend space at +0xc0 (a base::animation::CBlendSpace1D)
 // from `start` to `end` in steps of `step` (fn_7100b8fb48): each sample is the time and the bone's matrix
-// under `parent`, appended to `out`. Names and layouts are placeholders.
+// under `parent`, appended to `out`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,8 +1,8 @@
 #pragma once
 
 // The grapple swing object of unit 1454 (tools/tu_map.py unit 1454) as its swing functions read it, and the
-// input they are given each step. Only the members those functions read are spelled out; the names and the
-// layout are placeholders.
+// input they are given each step. Only the members those functions read are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // What the swing step is given: the requested value, the swing input and the rope's state.

@@ -1,6 +1,6 @@
 // behaviortree::CQuetzoaFollowInPathAction's unit: the owner has got to the Quetzoa AI's path. Marks the action so
-// and sends the owner's navigation a follow-in-path request (kind 3) along it, facing the target. Names and layouts
-// are placeholders.
+// and sends the owner's navigation a follow-in-path request (kind 3) along it, facing the target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

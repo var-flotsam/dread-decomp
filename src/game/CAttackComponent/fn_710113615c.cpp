@@ -1,6 +1,7 @@
 // Deleting destructor of an object with a secondary base at 0x40 and a member at 0x98 that
 // owns three arrays: restores the vtables, clears the u16 at 0x48, frees the arrays, runs the
 // base destructor (fn_71010c4194) and frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkBase_0x40.h"

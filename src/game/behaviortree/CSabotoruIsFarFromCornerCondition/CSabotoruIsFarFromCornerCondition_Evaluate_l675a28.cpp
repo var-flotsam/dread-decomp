@@ -1,6 +1,6 @@
 // behaviortree::CSabotoruIsFarFromCornerCondition's unit (unit 997): fn_7100675a28 is true when the
 // Sabotoru's path from its corner (its home or spawn point) is longer than a radius plus its reach.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"

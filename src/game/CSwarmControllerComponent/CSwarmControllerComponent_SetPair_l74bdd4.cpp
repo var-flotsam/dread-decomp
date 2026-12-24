@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: sets the delay kept for a group index in the controller's list of
-// (index, delay) pairs, adding the pair when the index is not there. Names and layouts are placeholders.
+// (index, delay) pairs, adding the pair when the index is not there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <utility>
 
 #include "base/global/CRntVector.h"

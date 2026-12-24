@@ -2,7 +2,7 @@
 // tutorial. It ends when the enemy it follows is dead, closes the tutorial while that enemy grabs the player,
 // shows "#CAVE_CENTRALUNIT_TUTO_CAMERA" first (after hooking up to the linked door or central unit), and once the
 // aim button is held with the autofocus camera on it shows "#CAVE_CENTRALUNIT_TUTO_SHOOT_MANUAL". An action named
-// after the SPR logs both weapons. Names and layouts are placeholders.
+// after the SPR logs both weapons. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkDestructors.h"

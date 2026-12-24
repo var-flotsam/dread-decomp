@@ -1,5 +1,6 @@
 // behaviortree::CXParasiteTransformAction's unit (tools/tu_map.py, unit 1097): fn_71006e3fd8 resolves the
-// action's target name (+0x30) and looks the entity up in the game manager by its hash. Names and layouts are placeholders.
+// action's target name (+0x30) and looks the entity up in the game manager by its hash.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

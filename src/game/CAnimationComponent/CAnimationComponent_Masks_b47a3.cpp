@@ -1,5 +1,5 @@
 // CAnimationComponent unit (tools/tu_map.py): whether any entry behind +0x40 has one of a mask's bits at
-// +0x94 of its object. Names and layouts are placeholders.
+// +0x94 of its object. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAnimMaskTarget_b47a3 {

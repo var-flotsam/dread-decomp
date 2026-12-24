@@ -1,6 +1,6 @@
 // CPickableComponent unit (tools/tu_map.py): whether `actor` may pick the item up. Only the player
 // (fn_7100dec788 of the game manager) may, and not while the component at +0x1b8, when it has one,
-// is in state 2. Names and layouts are placeholders.
+// is in state 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

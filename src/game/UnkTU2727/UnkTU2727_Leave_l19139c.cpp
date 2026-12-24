@@ -1,6 +1,6 @@
 // Unit 2727 (gui/scripts/msemenu_mainmenu.lua): the main menu leaves for a screen. Resets the render
 // parameters, drops its two GUI objects (credits) or hides its panel, fades its sound and the music out,
-// and hands over to the game manager. Names and layouts are placeholders.
+// and hands over to the game manager. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSound.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"

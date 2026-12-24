@@ -1,6 +1,6 @@
 // UnkTU364 (tools/tu_map.py unit 364). fn_7100288634: adds one count of (id, kind) to the per-id byte
 // counters (saturating at 0xff) and, when it was zero, passes the (id, kind) key to the set at +0xa8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"

@@ -1,7 +1,8 @@
 // CForcedMovementAreaComponent unit (tools/tu_map.py). fn_71007e94c0: after the base step
 // (fn_710024f918), hands +0x30 to the object fn_710043acb4 finds for +0x18 (fn_71008656d8),
 // resets +0x48 (fn_71007e9580), drops the references in the list at +0x70 (count +0x78) and
-// registers itself with the game manager under the unit's id. Names and layouts are placeholders.
+// registers itself with the game manager under the unit's id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CCollisionComponent.h"
 #include "game/CForcedMovementAreaComponent.h"

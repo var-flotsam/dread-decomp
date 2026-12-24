@@ -1,5 +1,6 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): loads the collision file at a path: per named
-// group it reads the records into the record array, then the group nodes. Names and layouts are placeholders.
+// group it reads the records into the record array, then the group nodes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"

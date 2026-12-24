@@ -1,7 +1,7 @@
 // CCharClassBindLightToConstantAlphaEvent unit (tools/tu_map.py, the name from reflection): when the
 // target has a model (+0x228) with a node at +0x50 and the event names one (+0x10, not the empty
 // string), binds the light named at +0x18 to it with the value at +0x20 (fn_710021954c); otherwise it
-// unbinds the light (fn_7100219558). Names and layouts are placeholders.
+// unbinds the light (fn_7100219558). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

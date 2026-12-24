@@ -1,7 +1,8 @@
 // GUI::CMissionLog (unit 1706): rebuilds the log from the game's blackboards: reads the event and tutorial
 // records back, adds the first event when there is none, shows the tutorials as one text and the events as the
 // list's buttons, and drops the buttons left over; and records one entry (fn_7100b58f24). The makers of a button (fn_7100b59574) and of its name and text
-// (fn_7100b599f0) stand here too: the compiler uses what it knows of them. Names and layouts are placeholders.
+// (fn_7100b599f0) stand here too: the compiler uses what it knows of them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <new>
 

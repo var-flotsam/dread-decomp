@@ -1,6 +1,6 @@
 // CShotComponent's unit (tools/tu_map.py unit 1508): the component's class definition (a
 // CCharClassShotComponent, cached at +0x40 with a callback at +0x50) and the dispatch of a shot
-// request to its entries. Names and layouts are placeholders.
+// request to its entries. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassShotComponent.h"

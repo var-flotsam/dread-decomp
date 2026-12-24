@@ -3,6 +3,7 @@
 // the entry for a character, a 16-bit count, and per-frame vectors and floats with bounds checks) and
 // scale them by the global factor fn_71001d7320 while the flag of game/UnkGlobal_710b372a98.h at
 // +0x318367b is set. Holds fn_7100147960 and fn_71001479dc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU135.h"

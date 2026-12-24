@@ -1,6 +1,7 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): moves the path point at the step's end
 // node back along the step by its margin, drops the later points, sends the swarm along the step
-// (fn_7100656f3c) and extends the path to `target` (fn_7100658310). Names and layouts are placeholders.
+// (fn_7100656f3c) and extends the path to `target` (fn_7100658310).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"

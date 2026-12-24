@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system): for the current program's pixel stage, sets every constant that holds for a
 // whole pass and that the program has (the view matrices, the fog, the depth bias, the decal fades, the ambient
-// colours), then the constants registered by name. Names and layouts are placeholders.
+// colours), then the constants registered by name. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

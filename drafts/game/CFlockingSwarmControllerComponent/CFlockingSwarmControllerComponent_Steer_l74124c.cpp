@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py unit 1158): the flock's steering, one vector
 // per member: its heading at cruise speed, away from close flock-mates or else towards their centre,
-// away from obstacles and turned off a wall it is about to cross. Names and layouts are placeholders.
+// away from obstacles and turned off a wall it is about to cross.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009ab200 tells the surface's owner (its sliding
 // block, fn_710054a2cc's slot 0x170; fn_71005b6320's and fn_7100692bb0's objects) that the actor (+0x30) left,
 // stamps the time and the tunable's +0x3c, keeps the target's slot and id, fades out the loop rumble and runs the
-// base state's step (fn_71009b0ce4). Names and layouts are placeholders.
+// base state's step (fn_71009b0ce4). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CHydrogigaPolypsAttack.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"

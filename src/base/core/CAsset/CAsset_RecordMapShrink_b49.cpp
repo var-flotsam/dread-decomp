@@ -1,6 +1,7 @@
 // Unit 24 (base::core::CAsset): the dictionary of an AssetPathTable (base/core/AssetPathTable.h), string
 // ids to base::core::AssetTypePaths records. fn_710001871c reallocates both arrays to the current count: the
 // records are moved over and destroyed (fn_7100017ce8), the keys copied (counting a use) and released.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

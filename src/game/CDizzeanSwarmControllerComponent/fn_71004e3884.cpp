@@ -1,7 +1,7 @@
 // CDizzeanSwarmControllerComponent's unit (tools/tu_map.py unit 770): the update. After the base
 // step, every active group sums its live members' offsets from the group's centre; when the sum is
-// not near zero and points against the group's heading, the group is flagged to turn. Names and
-// layouts are placeholders.
+// not near zero and points against the group's heading, the group is flagged to turn.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"

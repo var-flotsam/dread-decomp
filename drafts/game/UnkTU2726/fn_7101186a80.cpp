@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): creates the in-game menu's two render items on layer 2 from the
 // texture paths for the current language (kept in a unit static), then hides them and gives each the same scale,
-// sort order, position and colour. Names and layouts are placeholders.
+// sort order, position and colour. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

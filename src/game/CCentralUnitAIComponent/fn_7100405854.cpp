@@ -2,7 +2,8 @@
 // links at +0x146d0, takes a resolved copy of it; when the linked object is registered, has a Rinka unit
 // (fn_7100405ba0) that passes its slot 0x168 check, and either has no part or the tunable allows
 // simultaneous Rinkas, the unit gets the value at +0x14730 (fn_710065ff7c). Otherwise the part's AI
-// component (fn_7100405c7c) is asked (fn_71003fc314). Names and layouts are placeholders.
+// component (fn_7100405c7c) is asked (fn_71003fc314).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"

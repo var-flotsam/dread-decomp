@@ -2,7 +2,7 @@
 
 // The cached (index, callback set) value of an iterator over an array of callback sets (the UnkCallbackSet_*
 // classes on game/UnkCallbackBase.h): it owns the pair, or refers to an index and a set kept elsewhere, as
-// base/UnkCollectionIter.h's UnkIterValue does. Names are placeholders.
+// base/UnkCollectionIter.h's UnkIterValue does. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"

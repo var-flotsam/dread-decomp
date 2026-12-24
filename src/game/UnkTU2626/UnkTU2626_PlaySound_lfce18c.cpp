@@ -1,6 +1,6 @@
 // Unit 2626: plays a sound through the sound manager and, when it started (its object is not the empty
 // handle's), passes the object the value at +0x8 (fn_7100106024) and keeps the handle with its path's
-// hash in the paired array at +0x10. Names and layouts are placeholders.
+// hash in the paired array at +0x10. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CRntVector.h"

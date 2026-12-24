@@ -1,6 +1,7 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): scales a damage request before the player takes it, by
 // the game mode (in easy mode by the boss being fought), then by the gravity or varia suit. Returns how the
-// suit took it: 6 when it stops that kind of damage, else 0. Names and layouts are placeholders.
+// suit took it: 6 when it stops that kind of damage, else 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

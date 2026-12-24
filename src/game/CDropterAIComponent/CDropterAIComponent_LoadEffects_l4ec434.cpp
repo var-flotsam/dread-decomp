@@ -1,6 +1,6 @@
 ﻿// CDropterAIComponent unit (tools/tu_map.py unit 780): after the base step, loads the two effect models at
 // +0x14870 and +0x14878 when they are missing and resets their colour parameter to zero.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"

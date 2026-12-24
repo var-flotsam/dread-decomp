@@ -1,6 +1,6 @@
 // base::core::CBaseObject unit: a one-character code for a reflected type (b bool, i int, f float,
 // v vector, e enum, s string, ...), 'a' for an asset id and 'n' for anything else.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/CClass.h"

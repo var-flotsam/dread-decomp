@@ -2,8 +2,8 @@
 // with (fn_71008ade18) the post-construction virtual call: the base constructor
 // fn_71008bca30, the vtable, the member at +0xa8 (fn_71008c2da8), the flag at +0x118 set, then the
 // post-construction virtual call (slot 3); a near copy of fn_71008b4d80
-// (src/game/CCharClassItemLifeComponent/CCharClassItemLifeComponent.cpp). Names and layouts are
-// placeholders.
+// (src/game/CCharClassItemLifeComponent/CCharClassItemLifeComponent.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassLifeComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "types.h"

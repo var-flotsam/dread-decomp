@@ -1,6 +1,6 @@
 // CHangableGrappleSurfaceComponent unit (tools/tu_map.py unit 1283): the hang point for a grapple
 // message, the nearest to the message's point among the polygon colliders of the owner's collision
-// (mask 0x20000). Names and layouts are placeholders.
+// (mask 0x20000). Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/global/CRntVector.h"

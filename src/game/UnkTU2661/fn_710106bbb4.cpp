@@ -1,5 +1,5 @@
 // Unit 2661 (CCutscene::CTunableCutscene): calls virtual slot 0x188 on the object each entry of the list at +0x150 resolves to.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTarget2661 {

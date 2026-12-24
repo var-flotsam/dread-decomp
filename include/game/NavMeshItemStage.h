@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CNavMeshItemStage keeps beyond the engine's types (the names are inferred; the script functions of

@@ -1,4 +1,5 @@
-// Functions in the CNavMeshItemComponent unit (tools/tu_map.py). Names and layouts are placeholders.
+// Functions in the CNavMeshItemComponent unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CNavMeshItemComponent.h"

@@ -1,6 +1,6 @@
 // CEnemyMovement unit: runs the base reset, clears two fields, asks the movement's state machine (+0x700) for
-// state 1 and unregisters the listener part (+0x6e8) from the ledge it holds (+0x178). Names and layouts are
-// placeholders.
+// state 1 and unregisters the listener part (+0x6e8) from the ledge it holds (+0x178).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"

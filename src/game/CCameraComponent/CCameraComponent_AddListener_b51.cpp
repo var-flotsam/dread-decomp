@@ -1,6 +1,6 @@
 // From unit 2691 of tools/tu_map.py (CCameraComponent): adds an object to the list at +0xa8 unless it
-// is there already, then notifies it (vf_0x40; vf_0x48 first when it was already listed). Names and
-// layouts are placeholders.
+// is there already, then notifies it (vf_0x40; vf_0x48 first when it was already listed).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

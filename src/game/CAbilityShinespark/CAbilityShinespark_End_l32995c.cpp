@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: the ability's end. After CAbility's, resets the movement's collider, sends the movement
 // a request when the spark was in state 4 or 5, switches the state machine (+0x6a0) to state 1, resets the model
-// colours and restores the fade and the name of a cool shinespark. Names and layouts are placeholders.
+// colours and restores the fade and the name of a cool shinespark.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

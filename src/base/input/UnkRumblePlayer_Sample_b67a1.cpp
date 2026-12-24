@@ -1,6 +1,7 @@
 // From unit 48 of tools/tu_map.py: the vibration player's sampling override (fn_7100070fa0).
 // Under the player's mutex at +0x1b0 it adds the playback rate (+0x190) to an accumulator (+0x1ac)
 // and runs the SDK's sampling step once per whole sample accumulated. Layout placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/input/UnkHidVibration.h"
 #include "types.h"

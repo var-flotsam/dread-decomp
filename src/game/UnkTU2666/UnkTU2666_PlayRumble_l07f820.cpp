@@ -1,5 +1,5 @@
 // Unit 2666 (Lua bindings): plays the vibration file named by the first argument, the second
-// argument setting its flag at +0x41. Names and layouts are placeholders.
+// argument setting its flag at +0x41. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/input/UnkRumbleManager.h"

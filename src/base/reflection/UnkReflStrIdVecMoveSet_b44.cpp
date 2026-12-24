@@ -1,7 +1,7 @@
 // A reflected array's "move-assign at index" slot (CCollectionType +0x148) for arrays of string
 // ids: the element at the index is fetched out of line (growing the array when it may), released
 // in two steps and given the source's id; the source gets the empty id (as CStrId::ReleaseAndTake).
-// One for string ids, one for file-path ids. Names and layouts are placeholders.
+// One for string ids, one for file-path ids. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

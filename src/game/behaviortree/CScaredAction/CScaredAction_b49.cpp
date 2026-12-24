@@ -2,7 +2,7 @@
 // (fn_7100394bd0) it marks itself running (+0x30) and, when its owner (+0x18) has an animation
 // component (+0x220), listens to it: the link at +0x38 calls fn_7100390860 with the node, through the weak
 // handle at +0x50 (dropped first, then taken from the component). Finally copies +0x2c to +0x34.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"

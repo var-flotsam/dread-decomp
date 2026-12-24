@@ -1,5 +1,6 @@
 // CMultiLockOnBlockComponent's unit: times out each locked point; once every point is locked and ready, opens
-// the block, hooks the owner's timeline and tells the listeners. Names and layouts are placeholders.
+// the block, hooks the owner's timeline and tells the listeners.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityMultiLockon.h"
 #include "game/CMultiLockOnBlockComponent.h"
 #include "game/CNavMeshItemComponent.h"

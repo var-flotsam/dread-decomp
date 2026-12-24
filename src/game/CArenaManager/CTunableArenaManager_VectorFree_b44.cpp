@@ -1,6 +1,6 @@
 // CArenaManager::CTunableArenaManager's unit (tools/tu_map.py): frees the vector at 0x8 of 0x80-byte
 // entries with an out-of-line destructor (a copy of fn_7100ad1f48 in src/clones/, with its own destructor).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: tests a shape against the actors that are alive and, when one it touches is nearer than
 // `*distance` along the direction, shortens `*distance` to it. Nothing is tested while the owner's own life says
-// not to. Names and layouts are placeholders.
+// not to. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

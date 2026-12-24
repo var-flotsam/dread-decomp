@@ -1,6 +1,6 @@
 // CMovableGrapplePointComponent's unit: whether the owner can be pulled towards `other`: each of its "collision"
 // colliders, shrunk a little, is swept that way; false if it hits something that is not one of the owner's own.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

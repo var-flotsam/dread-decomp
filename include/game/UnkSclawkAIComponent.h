@@ -2,7 +2,8 @@
 
 // The Sclawk AI component (reflected as CSclawkAIComponent; unit 1005 of tools/tu_map.py), as far as the
 // hand-written sources know it: its owner actor at +0x30 and the component's own members after its base
-// (CBehaviorTreeAIComponent, which ends at 0x146c8, tools/gen_fields.py). Names and layouts are placeholders.
+// (CBehaviorTreeAIComponent, which ends at 0x146c8, tools/gen_fields.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"

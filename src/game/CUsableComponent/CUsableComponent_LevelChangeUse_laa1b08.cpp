@@ -2,7 +2,7 @@
 // "Scenario.OnLevelChangeUse" script with the level name, keeps a weak handle to the user, hands the user's
 // movement (+0x208) an access transition, then either finishes the linked cutscene's use or starts the use
 // through fn_7100aa0b04 (a fade on failure), requests state 6 and tells the unit's listeners.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkUsableKeys.h"
 #include "../UnkSmRequest_A5_b73.h"
 #include "../../game_s2/UnkSpitSend.h"

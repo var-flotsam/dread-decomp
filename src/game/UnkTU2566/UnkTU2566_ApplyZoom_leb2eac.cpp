@@ -1,6 +1,7 @@
 // CMinimapManager::CTunableMinimapManager unit (tools/tu_map.py unit 2566): sets the flag at +0xd641b8,
 // copies the tunable's values into the current and the other of the two view records (picked by the
-// timer at +0xd63e40) and refreshes the minimap (fn_7100e8fb5c). Names and layouts are placeholders.
+// timer at +0xd63e40) and refreshes the minimap (fn_7100e8fb5c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU39.h"

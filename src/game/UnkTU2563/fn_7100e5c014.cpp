@@ -1,6 +1,6 @@
 // Unit 2563 (CMinimapData hint): appends an entry under a string id key to a keyed array (entries at
 // +0x0, keys at +0x8, count +0x10, capacity +0x14, step +0x18), growing it by the step when full
-// (fn_7100e5ba88), and returns the new last entry. Names and layouts are placeholders.
+// (fn_7100e5ba88), and returns the new last entry. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

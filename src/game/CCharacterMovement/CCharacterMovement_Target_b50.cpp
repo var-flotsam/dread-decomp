@@ -1,5 +1,6 @@
 // CCharacterMovement unit (tools/tu_map.py, the name from reflection): keeps a weak handle (+0x398) to
-// `target` (fn_7100d78378), or none when there is no target. Names and layouts are placeholders.
+// `target` (fn_7100d78378), or none when there is no target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

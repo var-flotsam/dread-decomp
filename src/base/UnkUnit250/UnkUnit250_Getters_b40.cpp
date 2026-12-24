@@ -1,6 +1,7 @@
 // Unit 250 of tools/tu_map.py (0x71001bcbec-0x71001bd6ec, no reflected class): two getters of an entry
 // by index, valid below the count at 0x98: a pair of words from the array at 0xf8 and a word from the
-// array at 0x120 (base::global::CRntVector's checked operator[]). Names and layouts are placeholders.
+// array at 0x120 (base::global::CRntVector's checked operator[]).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);

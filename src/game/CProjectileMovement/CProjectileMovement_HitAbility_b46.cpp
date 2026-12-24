@@ -1,7 +1,7 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): whether, with the linked object's flag
 // (+0x119) set, what `hit` refers to is a collision component whose actor has one of two
-// abilities (looked up by type id as in src/game_aca57c/fn_7100df5308.cpp) in state 6. Names and
-// layouts are placeholders.
+// abilities (looked up by type id as in src/game_aca57c/fn_7100df5308.cpp) in state 6.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

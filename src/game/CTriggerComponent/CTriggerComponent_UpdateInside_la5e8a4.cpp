@@ -1,6 +1,6 @@
 // CTriggerComponent's unit (tools/tu_map.py unit 1578): brings the records of the actors inside the trigger up to
 // date with the actors found there now: the ones still inside are updated, the ones gone leave and the new ones
-// enter. Names and layouts are placeholders.
+// enter. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CTriggerComponent.h"
 #include "game_s2/WeakHandle.h"

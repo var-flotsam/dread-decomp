@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: when the component holds no pack yet, asks the pack manager for the one at its
 // path, adopts it (and its path), then sizes the component's list and clears every per-place flag array that
-// is still empty. Names and layouts are placeholders.
+// is still empty. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"

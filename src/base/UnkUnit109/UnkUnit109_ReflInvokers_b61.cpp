@@ -1,6 +1,7 @@
 // Unit 109 (tools/tu_map.py, no name hint): reflected functions' invokers. fn_710012580c passes its
 // two arguments (a u32 and a bool) with the object at +8 to fn_7100124170 and returns the value
-// it answers by reference, described by the type at g_unk_7108b6d8f0. Names are placeholders.
+// it answers by reference, described by the type at g_unk_7108b6d8f0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/reflection/UnkReflTypeGlobals.h"

@@ -2,6 +2,7 @@
 // constructors, and string ids) sharing a count and capacity: clears this one, reallocates
 // when the capacities differ, then copy-constructs the records and the ids. One container type
 // per record size, each with its own clear, free, allocate and record copy functions.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

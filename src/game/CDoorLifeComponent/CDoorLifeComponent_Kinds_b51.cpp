@@ -1,6 +1,6 @@
 // CDoorLifeComponent (unit 1376): the four kind masks at +0x644..+0x650, parsed from text (a list
 // split at "|" by fn_7100414070, else a single name by fn_71008a40c0), then each applied through
-// fn_71008e22f8. Names and layouts are placeholders.
+// fn_71008e22f8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/CCharClassAIComponent.h"
 #include "types.h"

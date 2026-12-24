@@ -2,7 +2,7 @@
 // g_unk_717272b638, keys at +0x88, count +0x90, values at +0x80) in the current scenario's blackboard
 // section (the empty id without a scenario), but only when that section exists already or can be made
 // (fn_71010472e0, as in CMultiLockOnBlockComponent_b48.cpp); the setter as in
-// src/game/CDoorLifeComponent.cpp. Names and layouts are placeholders.
+// src/game/CDoorLifeComponent.cpp. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

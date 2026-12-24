@@ -1,4 +1,5 @@
-// CAnimationComponent unit (tools/tu_map.py, the name from reflection). Names and layouts are placeholders.
+// CAnimationComponent unit (tools/tu_map.py, the name from reflection).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"

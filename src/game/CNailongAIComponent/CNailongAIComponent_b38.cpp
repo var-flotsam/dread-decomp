@@ -1,6 +1,6 @@
 // CNailongAIComponent: the direction the component uses: +x while the actor's track is in the state
 // with the id 0xed2efa31d6575244, else the base component's (fn_710110f1c8).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit: once a hit is saved (+0x24d0), decides whether a new hit replaces it (same
 // platform collider, a direction facing more along the current one, or a changed collider), unless a query
-// on the new hit reports it blocked. Names and layouts are placeholders.
+// on the new hit reports it blocked. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU109.h"

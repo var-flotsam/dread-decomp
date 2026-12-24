@@ -1,6 +1,6 @@
 // From unit 2615 of tools/tu_map.py (0x7100fb790c-0x7100fb969c, no reflected class): the dialogs
 // with ADAM and the professor ("DIAG_ADAM_", "#TERM_CHARACTER_ADAM", "OnPageOpen", "OnPageClose").
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100fb85cc (plays a dialog's voice and opens its page) and fn_7100fb89b4 (opens a dialog
 // page with a localized text).
 #include <stdio.h>

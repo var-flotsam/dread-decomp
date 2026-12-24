@@ -4,7 +4,7 @@
 // turn sign from the animation's root motion (fn_71010d2b08, fn_71010d2c5c, fn_71010d2b9c), the
 // motion reset (fn_71010d1e88, fn_71010d1f1c), the facing of another entity (fn_71010d32ec), the
 // blend toward a target (fn_71010d432c), the reset from a transform (fn_71010d45b8, fn_71010d2f84)
-// and a sideways vector (fn_71010d252c). Names and layouts are placeholders.
+// and a sideways vector (fn_71010d252c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

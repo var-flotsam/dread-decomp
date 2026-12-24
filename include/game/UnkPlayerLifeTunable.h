@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CPlayerLifeComponent::CTunablePlayerLifeComponent's data (0xd0 bytes; unit 2716 of tools/tu_map.py): the

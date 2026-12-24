@@ -1,6 +1,6 @@
 // Unit 1119: steers the object toward its field_0xd4 point as seen from `pos`: works out the acceleration (or
 // the braking) its overrides ask for, bends it round the current path entry, steps the velocity with it and
-// puts the point to move to at +0x38. Names and layouts are placeholders.
+// puts the point to move to at +0x38. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

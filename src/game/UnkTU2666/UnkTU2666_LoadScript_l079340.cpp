@@ -1,5 +1,5 @@
 // Unit 2666 Lua binding: hands one name ("s") to the game manager (fn_7100dfeacc) as a one-entry
-// string list, with fn_7101097034 as its callback. Names and layouts are placeholders.
+// string list, with fn_7101097034 as its callback. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"

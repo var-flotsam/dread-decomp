@@ -1,7 +1,8 @@
 // Unit 1449: whether the body can take a step along a level surface: not while its state is 3; yes
 // when the surface direction is not level, or when the target is behind the surface or the surface
 // faces up; otherwise when the navigation mesh has a walkable cell behind the surface's point (or above
-// or below it, on the target's side), which it then remembers. Names and layouts are placeholders.
+// or below it, on the target's side), which it then remembers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

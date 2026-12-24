@@ -1,5 +1,5 @@
 // base::reflection unit: composes a transform matrix from a translation, three rotation angles and a scale
-// (translation * rotation * scale). Names and layouts are placeholders.
+// (translation * rotation * scale). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

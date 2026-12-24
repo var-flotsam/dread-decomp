@@ -2,7 +2,7 @@
 
 // CGrappleBeamComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1277,
 // 0x7100816e70-0x7100821f40). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

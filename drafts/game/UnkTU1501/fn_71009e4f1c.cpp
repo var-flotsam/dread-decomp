@@ -1,6 +1,7 @@
 // Unit 1501 (CSamusMovement): fn_71009e4f1c looks at two or more contact points: when all of them lie on
 // the side the movement faces, some above and some below the actor and all within 42 units of it in x,
-// it starts a 0.1 s timer (+0x5450) with that direction (+0x5454). Names and layouts are placeholders.
+// it starts a 0.1 s timer (+0x5450) with that direction (+0x5454).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

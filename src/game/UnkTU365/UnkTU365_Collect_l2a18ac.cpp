@@ -1,6 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): resets the generator's set at +0x310, then hands it every
 // tracker of the central units' breakable parts, of the triggers' forbidden-edges actions, and every
-// enabled logic shape. Names and layouts are placeholders.
+// enabled logic shape. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLogicShapeComponent.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"

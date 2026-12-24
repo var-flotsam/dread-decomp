@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): what the in-game menu does once the player's death has played.
 // The script's death overrides choose between settling back (fn_710118ba9c) and fading out (fn_710118bd58)
-// with the death music. Names and layouts are placeholders.
+// with the death music. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../../src/game_s7/PropertyBagS7.h"

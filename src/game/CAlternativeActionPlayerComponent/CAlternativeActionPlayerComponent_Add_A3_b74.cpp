@@ -3,8 +3,9 @@
 // fn_710071263c when full (count +0x58, capacity +0x5c, step +0x60). Then hooks the link at +0x70
 // (handle at +0x88) up to the object the owner (+0x30) tracks (+0x220), as
 // src/game/CObsydomithonAttack/CObsydomithonAttack_Start_A3_b73.cpp, and on first use registers the
-// entry at +0x90 in the deferred set at +0x118 of the owner's +0x1b8. Names and layouts are
-// placeholders. The id's pointer is copied with memcpy and the 16-byte entries are a union (both
+// entry at +0x90 in the deferred set at +0x118 of the owner's +0x1b8.
+// Inferred names, layouts and comments are unchecked unless marked.
+// The id's pointer is copied with memcpy and the 16-byte entries are a union (both
 // may alias the count, which the original reloads after each store).
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"

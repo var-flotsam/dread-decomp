@@ -1,6 +1,6 @@
 // base::input::CRumbleManager::CTunableRumbleManager's unit: the file-path id of a rumble file from its
 // name ("vibrations/" + the name's first dotted part + the rumble extension, lower case, '/' only).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"

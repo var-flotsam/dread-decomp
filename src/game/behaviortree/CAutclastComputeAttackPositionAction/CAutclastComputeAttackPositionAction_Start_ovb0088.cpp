@@ -5,8 +5,8 @@
 // between them (flattened, fn_710007b430) is clear: then the action is done (+0x38); otherwise it looks for
 // a position (fn_71003b3288). The destructor restores the vtable, destroys the path object (+0x50,
 // fn_71002ad0dc) and two string ids (+0x48, +0x40), then runs the base destructor fn_7100393ea0 (the shape
-// of src/game/behaviortree/CGoToPointAction/CGoToPointAction_Dtor_b45.cpp). Names and layouts are
-// placeholders.
+// of src/game/behaviortree/CGoToPointAction/CGoToPointAction_Dtor_b45.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CAutclastChargeAttack.h"

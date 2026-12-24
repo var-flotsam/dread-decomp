@@ -1,5 +1,5 @@
 // Copy of fn_71005d6c38 (CAcidBlobsLaunchPattern's unit): the value at (row, column) of a pool's
-// rows, read through fn_71004ba164; 0 out of range. Names are placeholders.
+// rows, read through fn_71004ba164; 0 out of range. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntry_71004cb554;

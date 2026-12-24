@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A sphere positioned in the world, embedded in transform nodes (+0x80 of UnkXformNode) and in

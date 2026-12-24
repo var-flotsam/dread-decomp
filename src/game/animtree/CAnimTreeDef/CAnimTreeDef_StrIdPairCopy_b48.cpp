@@ -1,5 +1,5 @@
 // animtree::CAnimTreeDef unit (tools/tu_map.py): the copy constructor of a pair of string ids.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

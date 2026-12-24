@@ -1,7 +1,8 @@
 // CBaseBigFistAIComponent's unit (tools/tu_map.py): when the owner's (+0x30) life component (+0x10 of the
 // object at +0x1b8) is a CCharClassLifeComponent and the owner has a character class (+0x220): stops its
 // layer 0xb unless it is in a CCharClassCombatTrack, then sends it the hash of the id the life component's
-// vf_0x40 returns for the owner (descriptors as UnkSpitSend). Then runs the base handler. Names are placeholders.
+// vf_0x40 returns for the owner (descriptors as UnkSpitSend). Then runs the base handler.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

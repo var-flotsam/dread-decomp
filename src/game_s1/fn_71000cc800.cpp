@@ -2,6 +2,7 @@
 // pool, fn_710001a270 on the file-path pool): unless the string is the id itself, the old id is
 // released (reset to the empty string) and the new one taken over. fn_71000cc800, fn_71000ccca8
 // and fn_71000ccd84 use the default pool, fn_71000cc890 the file-path pool.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"

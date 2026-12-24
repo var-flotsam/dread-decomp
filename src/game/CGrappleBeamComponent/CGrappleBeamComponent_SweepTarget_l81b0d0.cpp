@@ -1,6 +1,7 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): whether the beam, once longer than 150, reaches its
 // target with nothing in between: optionally refreshes the aim direction from the animation's bone, projects the
-// target onto the beam on the plane and tests that segment for collision. Names and layouts are placeholders.
+// target onto the beam on the plane and tests that segment for collision.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"

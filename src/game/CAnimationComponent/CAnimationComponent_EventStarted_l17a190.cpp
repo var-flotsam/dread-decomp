@@ -1,6 +1,7 @@
 // CAnimationComponent's unit (tools/tu_map.py): an event starting. Adds its key to the key lists it
 // names, tells the queued listeners (kind 3), then copies or re-anchors the owner's transform and
-// restarts the owner's effect as the event's flags ask. Names and layouts are placeholders.
+// restarts the owner's effect as the event's flags ask.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

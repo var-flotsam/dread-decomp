@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The nn::hid vibration classes the game embeds by value. lib/nnsdk has no declarations for them;

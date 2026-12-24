@@ -1,5 +1,6 @@
 // Unit 2573 (no reliable name): applies an attack to a hit actor. The actor's life component and its
-// "activatable by projectile" object take the hit; the attack then keeps the hit's data. Names and layouts are placeholders.
+// "activatable by projectile" object take the hit; the attack then keeps the hit's data.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"

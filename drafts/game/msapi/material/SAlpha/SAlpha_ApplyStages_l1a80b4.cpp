@@ -1,7 +1,7 @@
 // Unit 229 (msapi::material::SAlpha and the unit's other material types): applies a pass's texture
 // stages to a render group: enables each stage, binds its texture (looked up by a 1-based name index
 // into the material's name list at +0x3a8, grown with empty ids on demand) and sets its sampler state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: sweeps the player's capsule along the recorded trail, stretch by stretch, and cuts the
 // trail short where an actor or the level is in the way; then writes the trail's length and how much of the way
-// asked for it covers. Names and layouts are placeholders.
+// asked for it covers. Inferred names, layouts and comments are unchecked unless marked.
 // One recorded position, with the distance walked when it was recorded.
 #include <math.h>
 #include <new>

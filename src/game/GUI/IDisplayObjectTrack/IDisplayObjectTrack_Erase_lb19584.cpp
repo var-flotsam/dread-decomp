@@ -1,5 +1,5 @@
 // GUI::IDisplayObjectTrack: erases the 8-byte entry an index iterator names from an array, later entries moved
-// down one. Names and layouts are placeholders.
+// down one. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntryArray19584 {

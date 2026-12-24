@@ -2,8 +2,8 @@
 // CShakernautDoubleGroundShockAttack fn_71006a5040, CShakernautPiercingLaserAttack fn_71006a7dc8):
 // whether the target actor (fn_7100d7c990 of the owner at +0x8) lies ahead of the owner, i.e. the 2D
 // direction from the owner to the target (normalised unless zero) has a positive dot product with the
-// facing at +0x14810 of the owner's AI component (+0x240, cast to CShakernautAIComponent). Names and
-// layouts are placeholders.
+// facing at +0x14810 of the owner's AI component (+0x240, cast to CShakernautAIComponent).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

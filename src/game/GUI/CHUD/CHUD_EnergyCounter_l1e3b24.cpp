@@ -1,6 +1,7 @@
 // GUI::CHUD (unit 2751): the energy counter. On a change of the player's life, unless the HUD is hidden or the
 // energy animation is playing, the label shows what is left of the current tank and each tank shows as full, empty
-// or not there, with the events that go with a fill or with damage. Names and layouts are placeholders.
+// or not there, with the events that go with a fill or with damage.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/global/CRntString.h"

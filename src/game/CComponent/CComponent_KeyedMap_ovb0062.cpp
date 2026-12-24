@@ -1,7 +1,7 @@
 // CComponent's unit (tools/tu_map.py): two members of a flat map of 8-byte values (+0) keyed by
 // string ids (+8), count at +0x10 and capacity at +0x14. fn_71010c6a10 is its copy assignment;
 // fn_71010c6cdc its swap-erase (the identical copy of fn_71002332e0,
-// src/base/UnkStrIdKeyedSwapErase_A1_b76.cpp). Names and layouts are placeholders.
+// src/base/UnkStrIdKeyedSwapErase_A1_b76.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

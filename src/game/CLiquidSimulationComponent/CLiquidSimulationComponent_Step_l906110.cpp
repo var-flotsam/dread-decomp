@@ -1,6 +1,6 @@
 // CLiquidSimulationComponent's unit (tools/tu_map.py unit 1395): one step of the liquid surface's
 // spring simulation: each column's offset and speed are integrated, then each column pulls on the
-// speeds of its two neighbours. Names and layouts are placeholders.
+// speeds of its two neighbours. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct CLiquidSimulationComponent;  // src/game/CLiquidSimulationComponent.cpp

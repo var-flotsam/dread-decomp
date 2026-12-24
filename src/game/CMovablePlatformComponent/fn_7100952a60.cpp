@@ -1,5 +1,6 @@
 // Copies of fn_71004d7d80 (src/game/CCooldownXBossFireBallMovementComponent/fn_71004d7d80.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100952a60.
 // Static initialiser of the unit of the reflected types.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "../../game_s7/UnkStatics_71004d7d80.h"
 #include "base/reflection/UnkClassGetters.h"

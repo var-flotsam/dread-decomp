@@ -3,6 +3,7 @@
 // words: words (fn_71000d25f0), halfwords (fn_71000d16d8), floats (fn_71000d4404) and bytes (fn_71000e17a8). Set of a value
 // by key in a keyed array (u64 keys, u32 values), as base::refl_KeyedSet (the generated
 // fn_7100251a80) does for words: fn_71000dee28, fn_71000dee9c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

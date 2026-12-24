@@ -1,7 +1,7 @@
 // Five main-menu GUI setup functions: each looks up a named composition through the GUI
 // registry, keeps the object (dropping the temporary handle), configures it and hands it to
 // the current main menu (or to nothing when no main menu is active). Each returns whether the
-// composition was found.
+// composition was found. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

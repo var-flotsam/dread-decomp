@@ -1,6 +1,6 @@
 // Unit 1501 (CSamusMovement's neighbours): probes the collision tree straight down through a point
 // for the floor below it, probing again from the hit when it is one of two kinds of object, and gives
-// the hit and its height relative to the point. Names and layouts are placeholders.
+// the hit and its height relative to the point. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"

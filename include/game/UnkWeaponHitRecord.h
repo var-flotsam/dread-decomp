@@ -1,7 +1,7 @@
 #pragma once
 
 // What a weapon's movement keeps of a hit in its damage request (+0x3b0): where and how it landed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // What a hit test is told about the hit.

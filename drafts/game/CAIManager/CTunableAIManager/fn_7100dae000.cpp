@@ -2,8 +2,8 @@
 // to is alive. On, the player's input component gets a list of eight flags under a key and the current
 // camera controller is kept through the weak handle at +0x58: an autofocus aim controller is settled,
 // any other is replaced by the camera the id table names. Off, an autofocus aim controller is told
-// (fn_7100723464) or else the cameras are dropped, and the flags are taken back. Names and layouts are
-// placeholders.
+// (fn_7100723464) or else the cameras are dropped, and the flags are taken back.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

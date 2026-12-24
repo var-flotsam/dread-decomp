@@ -1,6 +1,6 @@
 // CAbilityMultiLockon's unit (tools/tu_map.py, unit 431): activates the target of the first of the
 // five aim slots whose target is not active yet (flag at +0x1b4) and returns it, or null.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CScenario.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkGameManager.h"

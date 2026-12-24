@@ -1,5 +1,5 @@
 // Unit 2604: the move assignment of the iterator value over records of a string id and a small block of
-// plain data, keyed by string ids (no self-check). Names and layouts are placeholders.
+// plain data, keyed by string ids (no self-check). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "types.h"

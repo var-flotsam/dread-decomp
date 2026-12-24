@@ -1,6 +1,6 @@
 // Unit 280: builds an entry from a description (a content object picked by the description's kind, wrapped in
 // a 0x148-byte entry) and appends it to a vector, unless an entry with the same key is already there.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "types.h"

@@ -1,5 +1,5 @@
 // CShelmitAIComponent's unit (tools/tu_map.py unit 1054): starts (first flag) or ends the mode kept at +0x14780,
-// then drops the mode's timer and target handle. Names and layouts are placeholders.
+// then drops the mode's timer and target handle. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

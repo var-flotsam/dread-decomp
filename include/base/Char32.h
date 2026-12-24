@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The game's text is char32_t, and it hands it to the C library's wide functions as wchar_t, which is

@@ -1,7 +1,7 @@
 // CChozoWarriorGlaiveSpinAttack's unit (tools/tu_map.py unit 730): whether the spin attack may start. Besides the
 // base check the owner must face a wall (its forward x near +-1) with the target ahead of it, and, for a Chozo
-// Warrior AI, fn_710049cbd8 must not hold. `arg` and `mode` reach the base untouched in the original. Names and
-// layouts are placeholders.
+// Warrior AI, fn_710049cbd8 must not hold. `arg` and `mode` reach the base untouched in the original.
+// Inferred names, layouts and comments are unchecked unless marked.
 // fn_710049cbd8 asks whether the target is high above the floor (fTargetMinDistanceToFloorToForceGlaiveSpinAttack,
 // CCharClassChozoWarriorAIComponent +0x7fc), so the attack may start only while the target is near the floor.
 // The result is 0 or 1 in a u32: returned as a bool, the compiler moves the mask of the last test into the shared exit.

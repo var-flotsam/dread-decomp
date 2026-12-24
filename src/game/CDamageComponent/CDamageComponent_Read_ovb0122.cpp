@@ -1,6 +1,7 @@
 // CDamageComponent's unit (tools/tu_map.py unit 1209): reads one entry from a text stream: two kind names,
 // each turned into its kind (fn_7100d4bc00) when present, and a string id. The parameter types are those
-// of src/clones/clones_02.cpp's declaration (the object and the stream). Names and layouts are placeholders.
+// of src/clones/clones_02.cpp's declaration (the object and the stream).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2507.h"

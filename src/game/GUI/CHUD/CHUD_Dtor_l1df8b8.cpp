@@ -1,6 +1,6 @@
 // GUI::CHUD's unit (tools/tu_map.py unit 2751): the HUD's destructor. It releases the path slot, unhooks
 // its listeners from their sets, frees its two arrays, drops its counted references and runs the base GUI
-// object's destructor. Names and layouts are placeholders.
+// object's destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdPathPair.h"

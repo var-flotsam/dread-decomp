@@ -1,7 +1,7 @@
 // CSideEnemyMovement unit (tools/tu_map.py): fn_71009b5f48 turns the movement's up vector
 // (fn_71010c9ad0, the CEnemyMovement one) into an angle about z, keeps the owner's transform angle y
 // (+0x30, +0x38, derived lazily), builds the vector for those angles (fn_710007a220), hands it to the
-// virtual at slot 0x380 and returns it. Names and layouts are placeholders.
+// virtual at slot 0x380 and returns it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CEnemyMovement.h"

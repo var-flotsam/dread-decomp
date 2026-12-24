@@ -1,7 +1,7 @@
 // A constructor in the CCharClassShelmitAIComponent unit (fn_71006b94c8): the base constructor
 // fn_7100416db8, the vtable, the member at +0x510 (fn_71006b2d74), eleven floats from +0x618 set to
-// -1, the member at +0x648 (fn_71007c7ddc), then the post-construction virtual call (slot 3). Names
-// and layouts are placeholders.
+// -1, the member at +0x648 (fn_71007c7ddc), then the post-construction virtual call (slot 3).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassShelmitAIComponent.h"
 #include "game/SDropProbabilities.h"

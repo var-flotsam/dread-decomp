@@ -1,6 +1,7 @@
 // CInputComponent unit (tools/tu_map.py unit 1326): the component's update. It turns the buttons its listener heard
 // of into actions (fn_7100872d00), queues an event for each, hands the events that are not blocked to the action
-// listeners, and works out how far the two sticks are pushed. Names and layouts are placeholders.
+// listeners, and works out how far the two sticks are pushed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

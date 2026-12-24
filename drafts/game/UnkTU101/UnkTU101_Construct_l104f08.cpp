@@ -1,5 +1,5 @@
 // Unit 101: default construction of a sound voice's state: unit volumes and pitches, empty ids, zero
-// vectors, unset handles. Names and layouts are placeholders.
+// vectors, unset handles. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

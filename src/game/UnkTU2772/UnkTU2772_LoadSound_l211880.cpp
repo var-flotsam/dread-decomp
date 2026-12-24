@@ -1,5 +1,5 @@
 // nn::atk-ish unit 2772: loads a sound item's file and, when asked, the wave or the referenced files it needs.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"

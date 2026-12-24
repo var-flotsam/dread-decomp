@@ -1,6 +1,6 @@
 // CHydrogigaTentacleBashAttack: its init with the AI component's class data (fn_71005b6e40): the
 // CHydrogigaAttack init (UnkHydrogigaAttackInit.h) with CCharClassHydrogigaTentacleBashAttack, then
-// the ids "R02_Tentacle" and "C01_Tentacle".
+// the ids "R02_Tentacle" and "C01_Tentacle". Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkHydrogigaAttackInit.h"
 #include "base/reflection/UnkClassGetters.h"
 

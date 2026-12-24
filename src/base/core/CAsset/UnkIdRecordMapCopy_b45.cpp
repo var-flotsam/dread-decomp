@@ -1,7 +1,7 @@
 // Unit 24 (base::core::CAsset): the copy constructor of an AssetPathTable (base/core/AssetPathTable.h)
 // and of its records' dictionaries, and base::core::CAsset's move-assignment. The table's dictionary is
 // reserved (fn_7100017948), its records copied one by one (fn_7100017ba0), then the keys and the base
-// path copied, counting a use of each.
+// path copied, counting a use of each. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/AssetPathTable.h"

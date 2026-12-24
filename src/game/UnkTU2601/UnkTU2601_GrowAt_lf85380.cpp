@@ -1,6 +1,6 @@
 // Unit 2601: the element at an index of an array of {vtable, string id, 16-byte value} elements
 // (0x7101cab400's class), growing the array up to it with value-initialised elements when growing is
-// allowed: CRntVector::GrowAt for these elements. Names and layouts are placeholders.
+// allowed: CRntVector::GrowAt for these elements. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkClone.h"

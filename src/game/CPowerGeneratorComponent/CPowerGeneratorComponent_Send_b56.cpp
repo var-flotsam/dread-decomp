@@ -1,7 +1,8 @@
 // CPowerGeneratorComponent unit (tools/tu_map.py): two functions that send the owner's (+0x30)
 // sub-object at +0x220 a fixed hash (as UnkSpitSend, src/game_s2/UnkSpitSend.h, with the mode as a
 // parameter). fn_7100a7e994 sends mode 2 when the flag at +0x138 is set; fn_7100a7ef9c stores a value at
-// +0x7c, calls virtual slot 17 unless the flag at +0x78 is set, then sends mode 0. Names are placeholders.
+// +0x7c, calls virtual slot 17 unless the flag at +0x78 is set, then sends mode 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

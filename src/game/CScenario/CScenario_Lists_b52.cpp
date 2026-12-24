@@ -1,5 +1,5 @@
 // CScenario unit (tools/tu_map.py, the name from reflection): moving an object between two of the
-// scenario's lists (base/UnkSList.h). Names and layouts are placeholders.
+// scenario's lists (base/UnkSList.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

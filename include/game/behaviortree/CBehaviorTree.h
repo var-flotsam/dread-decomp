@@ -2,7 +2,7 @@
 
 // CBehaviorTree: functions of this translation unit that other files call (tools/tu_map.py unit 548,
 // 0x71003a9710-0x71003ab520). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStruct_71003aad48;

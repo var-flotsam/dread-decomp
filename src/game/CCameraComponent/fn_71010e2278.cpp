@@ -1,6 +1,6 @@
 // Sets up a state machine: creates its scene object, then creates its 18 states, each named by
-// a key from the id table, and adds them to the machine's keyed list. Names and layouts are
-// placeholders.
+// a key from the id table, and adds them to the machine's keyed list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkHandleS7.h"
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"

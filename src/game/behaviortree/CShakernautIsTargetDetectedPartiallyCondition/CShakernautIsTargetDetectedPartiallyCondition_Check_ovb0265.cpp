@@ -1,6 +1,7 @@
 // behaviortree::CShakernautIsTargetDetectedPartiallyCondition's unit (tools/tu_map.py unit 1044): the condition. With the
 // Shakernaut AI's flag set it takes the detection limits (fn_71010fc864), projects one of them to the screen and asks
-// the render manager (fn_7100219588) when the projection leaves the owner's box. Names and layouts are placeholders.
+// the render manager (fn_7100219588) when the projection leaves the owner's box.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,7 @@
 // Unit 25: its static initialiser: the "sources" and "binaries" ids, the reflected types of
 // base::core::AssetName, base::core::AssetID and base::global::CRntVector<base::core::AssetName> (with its
 // iterators), AssetID's conversions from CRntString and CStrId and to CRntString, and an empty resource
-// type registry. Names and layouts are placeholders.
+// type registry. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

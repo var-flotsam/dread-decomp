@@ -1,5 +1,6 @@
 // Unit 2660 (tools/tu_map.py, no reliable name): the static initialiser that registers the class
-// CScenarioLogicImporter (helpers in game/UnkTUInit.h). Names and layouts are placeholders.
+// CScenarioLogicImporter (helpers in game/UnkTUInit.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUInit.h"
 
 struct UnkTUData_b0261 {

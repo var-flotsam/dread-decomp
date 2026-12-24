@@ -1,7 +1,8 @@
 // CAccessPointComponent's unit (tools/tu_map.py): two getters of the same shape (fn_7100a6e788 the
 // original). While neither part (+0x110, and +0x118 when set) is in state 2, the value from the
 // helper with the flag at +0x590 set, else a field of the settings at +0x698; with one in state 2,
-// one of two other settings fields by the flag at +0x91d. Names and layouts are placeholders.
+// one of two other settings fields by the flag at +0x91d.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAccessPointPart_b45a2 {

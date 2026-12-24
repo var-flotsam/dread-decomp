@@ -1,5 +1,5 @@
 // Unit 237 (a table of indexed resources, no reliable name): looks up the resource of one kind and id in
-// one entry (the default entry when none is given). Names and layouts are placeholders.
+// one entry (the default entry when none is given). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkResSlot_b0f7c {

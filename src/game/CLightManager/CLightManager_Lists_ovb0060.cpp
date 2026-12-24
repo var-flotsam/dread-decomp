@@ -10,7 +10,7 @@
 // bucket chain and the tail of the list of all nodes.
 //
 // A fourth copy of the list pair of src/game/CLightManager/fn_7100e0babc.cpp, at +0xf0
-// (fn_7100e0bf48, fn_7100e0b9a0). Names and layouts are placeholders.
+// (fn_7100e0bf48, fn_7100e0b9a0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"

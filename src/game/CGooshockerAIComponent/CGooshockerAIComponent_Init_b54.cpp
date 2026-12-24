@@ -1,7 +1,7 @@
 // CGooshockerAIComponent unit (tools/tu_map.py, the name from reflection): after the base step
 // (fn_7100599e0c) it binds the callback fn_710059f1e0 to the component, both in its own block at +0x148c8
 // and at +0x19d0 of the owner's (+0x30) object at +0x218, resets that block's state and counters and sets
-// the flag at +0x146db. Names and layouts are placeholders.
+// the flag at +0x146db. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 void fn_7100599e0c(char* self);

@@ -1,4 +1,5 @@
 // base::global::CRntString: assignment of a counted prefix of a C string (fn_710007e7f8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntStringAssign.h"

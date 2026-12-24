@@ -1,6 +1,6 @@
 // CSwarmControllerComponent unit: the base message handler for a swarm member. One message starts the
-// billboard's effect on the member; another releases it from its group and may drop an item. Names and
-// layouts are placeholders.
+// billboard's effect on the member; another releases it from its group and may drop an item.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

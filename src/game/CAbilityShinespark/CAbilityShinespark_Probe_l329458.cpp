@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): casts a segment from the actor to the point at +0x458
 // through the collision tree (mask 0x10000) and keeps a weak handle (+0x468) to the collision component it hits,
-// releasing the one it held when the hit changes. Names and layouts are placeholders.
+// releasing the one it held when the hit changes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

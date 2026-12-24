@@ -2,7 +2,7 @@
 
 // CMultiModelUpdaterComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1426,
 // 0x710093776c-0x7100939af0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

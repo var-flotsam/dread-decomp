@@ -1,7 +1,7 @@
 // CKraidAIComponent unit (tools/tu_map.py unit 921): the constructor. The boss base constructor
 // (fn_71003ac064), the vtable, then Kraid's members from +0x1499c: counters and flags, an empty array, the
 // navigation links with their callbacks, the eight attack parts, five callback sets (two with an empty
-// bounding box), a listener and two more links. Names and layouts are placeholders.
+// bounding box), a listener and two more links. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

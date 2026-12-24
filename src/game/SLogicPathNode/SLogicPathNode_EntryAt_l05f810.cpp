@@ -1,6 +1,6 @@
 // SLogicPathNode's unit: the 0x50-byte entry (an array of 0x20-byte elements and a flag) at an index of an
-// array of them, growing the array up to it with default entries when the index is past the end. Names and
-// layouts are placeholders.
+// array of them, growing the array up to it with default entries when the index is past the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkArrayFill.h"
 #include "game_s2/UnkItem50.h"

@@ -1,7 +1,7 @@
 // CActionInstance's unit: starts an action instance. When its source holds an asset and its target
 // holds a blend skeleton transformer, the transformer gets a shared pointer made from the asset; then
 // the two event lists are notified and the instance hands itself out to its target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 #include <memory>
 

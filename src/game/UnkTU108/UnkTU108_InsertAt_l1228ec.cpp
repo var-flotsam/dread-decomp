@@ -1,5 +1,6 @@
 // Unit 108: inserts a copy of a 12-byte value into a growable array of them at the given index
-// (CRntVector<T>::Insert written out), shifting the later ones up. Names and layouts are placeholders.
+// (CRntVector<T>::Insert written out), shifting the later ones up.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

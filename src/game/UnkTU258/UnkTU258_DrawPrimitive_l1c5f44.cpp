@@ -1,6 +1,7 @@
 // Engine unit 258 (graphics draw-pass handlers): draws the shared billboard primitive with one
 // material. Binds the material's render item, then sets the world matrix, the two colours and, for a
-// lit material, the light directions in the material's space. Names and layouts are placeholders.
+// lit material, the light directions in the material's space.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector4D.h"

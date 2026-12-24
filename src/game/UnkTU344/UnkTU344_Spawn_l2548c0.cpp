@@ -1,6 +1,6 @@
 // Unit 344: creates an entity named `name` from the holder's actor definition through the actor-def factory,
 // unless the game manager already has one by that name or fn_7100de8e18 refuses the name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

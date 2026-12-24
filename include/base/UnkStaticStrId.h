@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Static arrays of string ids, destroyed by functions their static initialisers register with

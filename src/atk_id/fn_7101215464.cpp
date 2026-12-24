@@ -1,5 +1,5 @@
 // nn::atk::detail::BiquadFilterLpf vtable slot 0x10: picks one of 112 precomputed
-// coefficient sets from a 0..1 value.
+// coefficient sets from a 0..1 value. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBiquadCoef {

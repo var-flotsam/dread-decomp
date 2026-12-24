@@ -1,7 +1,7 @@
 #pragma once
 
 // A display object track (GUI::IDisplayObjectTrack unit) whose keys are strings, and the function that samples it.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

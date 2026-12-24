@@ -1,7 +1,7 @@
 // CCharClassTunnelTrapMorphballComponent's unit (tools/tu_map.py unit 1560): refreshes the trap's state:
 // while it is not being reset, opens or closes it by its flag at +0x48 (colliders, the animation request
-// and the navigation item's id), then turns one collider off when +0xd8 is set. Names and layouts are
-// placeholders.
+// and the navigation item's id), then turns one collider off when +0xd8 is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"

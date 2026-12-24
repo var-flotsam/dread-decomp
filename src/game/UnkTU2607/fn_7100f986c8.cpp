@@ -1,5 +1,5 @@
 // From unit 2607 of tools/tu_map.py: starts the environment fade's channel 12 (a 3D value).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

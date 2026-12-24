@@ -1,5 +1,5 @@
 // nn::atk unit: pushes a player's per-channel volumes, send settings and channel mask to its voice,
-// raising the dirty flags for whatever changed. Names and layouts are placeholders.
+// raising the dirty flags for whatever changed. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "game/UnkAtkPlayer_l22db9c.h"
 #include "types.h"

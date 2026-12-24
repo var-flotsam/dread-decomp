@@ -1,5 +1,5 @@
 // Unit 395 (hint base::reflection): moves a 16-byte entry into a growable array at an index, shifting the later
-// entries up. Names and layouts are placeholders.
+// entries up. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorInsertElement.h"
 #include "types.h"

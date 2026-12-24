@@ -5,7 +5,7 @@
 // to the all-flags mask and removes the exit id's (+0x60), hooks the callback fn_710036c338 (link at +0x98,
 // handle at +0xb0) up to the animation as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp,
 // copies the mode name (+0x30 -> +0x70) and, when the name is empty, asks the AI (slot 0x610) to switch with
-// the two values at +0x48 and the copied name. Names and layouts are placeholders.
+// the two values at +0x48 and the copied name. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

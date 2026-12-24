@@ -1,6 +1,7 @@
 // CDemolitionBlockComponent's unit (tools/tu_map.py 1211): switching the block on. The owner's object is told an
 // id, the linked objects of the two lists are told an id and enabled or disabled, a shaking-jump event is sent and
-// the "used" property is stored in the scenario's blackboard section. Names and layouts are placeholders.
+// the "used" property is stored in the scenario's blackboard section.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

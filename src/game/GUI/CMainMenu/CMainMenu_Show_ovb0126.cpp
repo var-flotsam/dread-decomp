@@ -2,7 +2,8 @@
 // GUI root's key list (fn_710002ffb4). Unless the composition at +0x270 is the "slotselectioncomposition"
 // and the state at +0x278 is 3, it plays the "Loop" animation of the object at +0x300 in state 1, shows the
 // display object at +0x268 (fn_71011cf2a4) and, unless the flag at +0xb4 of the object at +0x540 is set,
-// gives it the root's focus (fn_71011b6bbc). Returns true. Names and layouts are placeholders.
+// gives it the root's focus (fn_71011b6bbc). Returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiDisplayObject.h"

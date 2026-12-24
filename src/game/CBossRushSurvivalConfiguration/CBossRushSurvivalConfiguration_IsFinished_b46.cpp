@@ -1,7 +1,7 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py unit 2544): whether the run is over: in
 // one mode (+0xbb) when the last stage (12) is reached and the progress (+0xd0) has got to twelve
 // times the tunable's count (+0x34) less one; otherwise, unless the flag at +0xba is set, when the
-// last stage is reached. Names and layouts are placeholders.
+// last stage is reached. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2544.h"
 #include "types.h"
 

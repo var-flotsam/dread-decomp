@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): a point (w = 1) scaled by a value of the object at +0x29ee0; the
-// base point depends on the AI state (a table entry 1 or 2, else zero). Names and layouts are placeholders.
+// base point depends on the AI state (a table entry 1 or 2, else zero).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkEmmyScaledPoint.h"
 #include "game/UnkTU811.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit: works out how far back along the beam the owner reaches (cut short by the
-// collision tree when the reach is checked) and hands the beam's ends to the beam update. Names and layouts
-// are placeholders.
+// collision tree when the reach is checked) and hands the beam's ends to the beam update.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

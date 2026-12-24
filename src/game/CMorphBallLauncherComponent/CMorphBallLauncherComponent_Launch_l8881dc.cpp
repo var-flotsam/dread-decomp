@@ -1,5 +1,6 @@
 // CMorphBallLauncherComponent unit: fn_71008881dc flags the linked actor, disables its input, resolves the
-// lazily resolved handle at +0x2f0, notifies it and sends the launch request. Names and layouts are placeholders.
+// lazily resolved handle at +0x2f0, notifies it and sends the launch request.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/CInputComponent.h"

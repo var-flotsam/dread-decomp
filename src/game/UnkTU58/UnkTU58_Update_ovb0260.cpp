@@ -1,5 +1,5 @@
 // Unit 58: a frame timer's update: waits until the configured time has passed since the last update, taking the
-// system time in microseconds, and scales the step. Names and layouts are placeholders.
+// system time in microseconds, and scales the step. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os/os_TickTypes.h>
 
 #include "game/UnkTU58.h"

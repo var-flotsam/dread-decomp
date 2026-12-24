@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CMinimapData (a reflected asset class, 0x6358 bytes; unit 2563 of tools/tu_map.py). Only what sources need of

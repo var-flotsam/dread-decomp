@@ -2,7 +2,7 @@
 // the three time stamps at 8, 0x10 and 0x18 to the current system time in microseconds. The
 // same reset without the stamp at 8 is fn_7100080e38 (lifted). Its only caller is fn_7100015c70.
 // Also the milliseconds since the start stamp (fn_7100080f2c) and the program's total active time
-// in milliseconds (fn_7100080bd0).
+// in milliseconds (fn_7100080bd0). Inferred names, layouts and comments are unchecked unless marked.
 
 #include <nn/os/os_TickTypes.h>
 

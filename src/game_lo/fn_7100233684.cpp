@@ -1,5 +1,5 @@
 // Looks up the component registered under the id "MODELUPDATER" and returns it when it is a
-// CModelUpdaterComponent, else null.
+// CModelUpdaterComponent, else null. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

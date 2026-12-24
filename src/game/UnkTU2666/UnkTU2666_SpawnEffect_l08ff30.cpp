@@ -1,5 +1,6 @@
 // Unit 2666 Lua binding: spawns an effect ("isffffff": kind, path, position, rotation) through the model
-// manager. The kind picks the loader and the enable call. Names and layouts are placeholders.
+// manager. The kind picks the loader and the enable call.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAutclastChargeAttack.h"

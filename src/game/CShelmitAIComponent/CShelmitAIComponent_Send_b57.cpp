@@ -1,7 +1,8 @@
 // The CShelmitAIComponent unit. fn_71006bb7bc runs the CAIComponent step fn_710110ed88, then by the
 // state at +0x14780: in state 0 it runs fn_71006ba194 and fn_71006ba4fc; in state 1 it sends the
 // owner's (+0x30) sub-object at +0x220 hash 0xfb70eec0a98665b3 under the usual track kind with mode 1
-// (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CShelmitAIComponent.h"
 #include "types.h"

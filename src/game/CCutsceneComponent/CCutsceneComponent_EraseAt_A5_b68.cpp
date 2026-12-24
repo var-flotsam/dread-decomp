@@ -1,7 +1,7 @@
 // CCutsceneComponent's unit: reflected collection erase for a base::global::CRntVector of 0x88-byte polymorphic entries
 // (destructor in vtable slot 1): erase the entry an index iterator names, inlined: destroy it, then move each later
 // entry down one (fn_71007abba4) and destroy the moved-from one. The index goes through a byte offset from the
-// vector itself (build/b67/b67a6.md). Names and layouts are placeholders.
+// vector itself (build/b67/b67a6.md). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
 #include "types.h"

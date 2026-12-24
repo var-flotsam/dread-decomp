@@ -1,6 +1,6 @@
 // CForcedMovementAreaComponent's unit (1256): erases one element of an array of vectors of refcounted
 // pointers with a string id per element alongside: the element is freed and the last one moved into its
-// place. Returns the element's slot. Names and layouts are placeholders.
+// place. Returns the element's slot. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneCalls.h"

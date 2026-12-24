@@ -2,8 +2,8 @@
 // offset along the player's forward axis, then a goal point from the camera definition), blends the position
 // and direction toward the slide target while the intro runs, flattens the direction and tells the render
 // manager when it crosses the 0.75 mark of the forward axis, pulls the position toward the line of sight within
-// the tunable's angle, and when the blend is over and a switch is pending tells the camera holder. Names and
-// layouts are placeholders.
+// the tunable's angle, and when the blend is over and a switch is pending tells the camera holder.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

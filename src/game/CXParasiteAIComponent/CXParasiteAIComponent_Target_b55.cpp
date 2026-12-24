@@ -1,7 +1,7 @@
 // CXParasiteAIComponent unit (tools/tu_map.py, the name from reflection): clears the state at +0x146f0,
 // then stores `true` and the given position under two properties of the blackboard section
 // g_unk_71726b7cb8 (blackboard at +0x1260, skipped while it is locked), as fn_71006ea3fc in
-// src/game/CXParasiteAIComponent.cpp does. Names and layouts are placeholders.
+// src/game/CXParasiteAIComponent.cpp does. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

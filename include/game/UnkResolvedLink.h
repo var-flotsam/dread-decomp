@@ -1,7 +1,8 @@
 #pragma once
 
 // A link to a game object that is resolved from its source on first use: state 1 becomes 2 when the counted
-// reference is taken. Every read of the target resolves it first. Names and layouts are placeholders.
+// reference is taken. Every read of the target resolves it first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"

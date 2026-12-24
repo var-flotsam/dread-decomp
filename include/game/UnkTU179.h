@@ -2,7 +2,7 @@
 
 // UnkTU179: functions of this translation unit that other files call (tools/tu_map.py unit 179,
 // 0x710015c12c-0x710015c51c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBoundTarget;

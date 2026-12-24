@@ -1,6 +1,6 @@
 // CCameraBoundaryCtrl unit: the four corners of the view a camera at `pos` looking along `dir` with the
 // given field of view has where it meets the plane through `plane`, optionally inset by a margin. Flat
-// views look straight down the z axis. Names and layouts are placeholders.
+// views look straight down the z axis. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

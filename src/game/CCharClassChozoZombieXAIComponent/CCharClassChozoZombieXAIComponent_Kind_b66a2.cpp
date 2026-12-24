@@ -1,6 +1,7 @@
 // CCharClassChozoZombieXAIComponent unit (tools/tu_map.py, the name from reflection): after the base
 // character class's check (its answer unused), 2 when the actor's track is in the class fn_7100ce9338
-// names, else 5 or 4 by bit 2 of the fourth argument's byte at +0xb6. Names and layouts are placeholders.
+// names, else 5 or 4 by bit 2 of the fourth argument's byte at +0xb6.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): on first use collects the weak handles of the targets of
 // every listed actor whose definition's AI component splits the mesh's edges (each definition looked
-// up once), then tells whether any of those targets' trackers reports either half of `query`. Names
-// and layouts are placeholders.
+// up once), then tells whether any of those targets' trackers reports either half of `query`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,5 @@
 // Unit msapi::material::SAlpha: shifts the pointer members of a block by the distance between two bases.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSAlphaPointers {

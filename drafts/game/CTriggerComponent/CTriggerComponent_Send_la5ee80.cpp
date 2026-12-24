@@ -3,8 +3,8 @@
 // the game time) that is enabled and not yet done, and whose class name (when it has one) is the actor's
 // char class's, hands the actor to its handlers; a condition that does not repeat is then done and, with
 // +0x278 set, writes "ConditionDone" to the scenario's blackboard section. Last, the owner's script gets
-// the kind's function with the actor's name, the direction and whether any condition matched. Names and
-// layouts are placeholders.
+// the kind's function with the actor's name, the direction and whether any condition matched.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

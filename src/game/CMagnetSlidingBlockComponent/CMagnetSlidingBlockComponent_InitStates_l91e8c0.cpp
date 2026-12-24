@@ -1,6 +1,7 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): after the base component's step, caches the
 // owner at +0x10 when it is a CCharClassMagnetSlidingBlockComponent, then binds the callbacks of the five
-// sliding states and registers them on the state machine at +0x280. Names and layouts are placeholders.
+// sliding states and registers them on the state machine at +0x280.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"

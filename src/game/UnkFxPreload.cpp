@@ -1,7 +1,7 @@
 // From translation unit 2739 of data/tu_map.csv (0x71011a7f34-0x71011abbd0, no class hint; its
 // manager of debug-overlay models is src/game/UnkModelManager.cpp): fn_71011a9e50 registers six
 // common particle effects (.bcptl) with an effect cache, each by its file path id and a kind.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CPlasmaBeamGun.h"
 #include "types.h"

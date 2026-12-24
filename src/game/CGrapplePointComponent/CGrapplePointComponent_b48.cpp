@@ -1,8 +1,9 @@
 // CGrapplePointComponent unit (tools/tu_map.py): fn_7100822b4c stores the point's "Position" (a
 // base::math::CVector3D) in the given blackboard's section of the current scenario, unless the blackboard is
 // locked: the property's name looked up in the key list at +0x60 (count +0x68, values at +0x58) as in
-// CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp. Names and layouts are
-// placeholders. fn_7100822a30 stores the point's flag (g_unk_71727235d0) the same way, as a bool.
+// CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
+// fn_7100822a30 stores the point's flag (g_unk_71727235d0) the same way, as a bool.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

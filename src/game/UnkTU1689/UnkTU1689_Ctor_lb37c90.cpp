@@ -1,6 +1,7 @@
 // GUI::CMapMenuController's unit (tools/tu_map.py unit 1689): the controller's constructor. After the display object
 // container's constructor come its slots, texts, ids and lists, its state machine with four states, and its six text
-// panels; then the states' callbacks are bound (fn_7100b38894). Names and layouts are placeholders.
+// panels; then the states' callbacks are bound (fn_7100b38894).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

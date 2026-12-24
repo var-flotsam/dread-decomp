@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): adds a path segment from a request's start to its end at the front of the AI
 // component's segment list (shifted by the head's offset when the request is relative), then extends the path
-// to the request's key. Names and layouts are placeholders.
+// to the request's key. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"

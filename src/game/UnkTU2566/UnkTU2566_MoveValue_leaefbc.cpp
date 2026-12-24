@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): moves the (index, entry) pair an iterator
 // value holds or refers to into another, for an array of string ids each with two words.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "types.h"

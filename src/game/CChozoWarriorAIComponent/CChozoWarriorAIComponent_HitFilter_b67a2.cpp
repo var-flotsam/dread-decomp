@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py, the name from reflection): a hit filter. When the hit target's
 // +0x10 object has a kind (+0x20) equal to the one at 0x71726d1260 and the hit info's flags (+0xb5) have 0x50
 // set, it writes 0 to *out and returns 1; for the kind at 0x71726d1268 it writes 2 and returns 1; otherwise it
-// defers to fn_71011061ac. Names and layouts are placeholders.
+// defers to fn_71011061ac. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/UnkChozoWarriorHitObject_b67a2.h"
 #include "game/UnkChozoWarriorHitTarget_b67a2.h"

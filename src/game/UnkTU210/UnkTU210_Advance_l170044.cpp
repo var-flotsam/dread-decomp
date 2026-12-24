@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): advances a GPU particle emitter by one step, retires the particles
 // whose lifetime is over, releases its buffers once none are left and updates its children.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU210.h"
 #include "types.h"

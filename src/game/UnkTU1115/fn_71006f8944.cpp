@@ -1,4 +1,5 @@
 // Unit 1115: adds a name and an id to an object's lists unless already present.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

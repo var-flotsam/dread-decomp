@@ -1,6 +1,7 @@
 // From unit 211 of tools/tu_map.py, beside fn_7100193810 and fn_7100194508 (UnkUnit211Accumulate.cpp):
 // the same two passes over a list of indices, multiplying the entry by the value read before the
-// source's slot 0x10 is called with the index instead of adding it. Names and layouts are placeholders.
+// source's slot 0x10 is called with the index instead of adding it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 typedef f32 UnkUnit211ScaleFloat;

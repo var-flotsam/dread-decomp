@@ -1,7 +1,7 @@
 // Static initialiser of an enum-type registration: builds the enum info object for
 // "base::snd::ESoundGroupIds", registers its destructor with atexit and adds it to the registry, then
 // fills two handler records (value pairs taken from the enum info and the first enum's info)
-// and registers both.
+// and registers both. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

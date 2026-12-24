@@ -3,7 +3,7 @@
 // with the keys read from constants reached through the GOT: without ITEM_CENTRAL_UNIT_ENERGY in the owner's
 // inventory (+0x30, +0x270) the first; with it the second, unless the player's (fn_7100defcec) object
 // (fn_71010e37f4) is of the class fn_7100720464 names and not flagged (+0x240): then one of two by the flag at
-// +0x128. Names and layouts are placeholders.
+// +0x128. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

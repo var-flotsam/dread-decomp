@@ -1,6 +1,7 @@
 // More instances of the state machine's "apply the pending state" step of
 // src/game/UnkStateMachineUpdate_b59.cpp (the same template), one per owner
-// unit, among them CSamusGrappleMovementState's (fn_710099c93c). Names are placeholders.
+// unit, among them CSamusGrappleMovementState's (fn_710099c93c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

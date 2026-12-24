@@ -1,5 +1,6 @@
 // CScorpiusPoisonousGasAttack's unit: the update. It starts the charged attack and its animation, grows the
-// shock wave until the attack time and flags the Scorpius AI as gassing. Names and layouts are placeholders.
+// shock wave until the attack time and flags the Scorpius AI as gassing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"

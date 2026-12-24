@@ -1,6 +1,6 @@
 // UnkTU812 (next to CEmmyAttackComponent): whether an Emmy's attack hits `other`, refusing while the
-// Emmy is stunned or busy and in some states of the player before the base decides. Names and layouts
-// are placeholders.
+// Emmy is stunned or busy and in some states of the player before the base decides.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

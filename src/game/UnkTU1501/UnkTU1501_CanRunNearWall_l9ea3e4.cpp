@@ -1,6 +1,6 @@
 // CSamusMovement's unit (unit 1501): while moving sideways, casts the movement's capsule from the actor's
 // position along the facing and tells whether it may run along a wall it would meet.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,7 +1,8 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py): after the base handler and fn_71004d28cc, when the
 // finished entry is the one at +0x15510 in phase 2: in a CCharClassAttackTrack, resets layers 5 and 4 of the
 // boss's and its target's character classes and starts the attack at +0x15480; otherwise, high enough, picks a
-// random wait and sends one of two alternating hashes. Names and layouts are placeholders.
+// random wait and sends one of two alternating hashes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"

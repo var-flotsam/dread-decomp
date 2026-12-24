@@ -1,7 +1,8 @@
 // CSamusMagnetGloveMovementState::CParams: the reflected copy- and move-assignments (fn_0x48, fn_0x50; identical),
 // shaped as CSamusHangMovementState's (src/game/CSamusHangMovementState/CParams/fn_71009a3048.cpp): the vtable is
 // kept, the base's fields copied as one block, the segment at +0x64 (fn_7100125b44), the handle at +0x80
-// (fn_710031d208) and the slot at +0x88 (fn_71002a5d1c) assigned out of line. Names and layouts are placeholders.
+// (fn_710031d208) and the slot at +0x88 (fn_71002a5d1c) assigned out of line.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

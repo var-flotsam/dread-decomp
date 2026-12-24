@@ -1,7 +1,7 @@
 // AddButtonFromTemplateToList's unit (1734): a menu's highlight step. When the highlight is on and not yet applied, it fades
 // the effect player and the music over 1.5 seconds; when it is off, it plays the current state's sound, tints
 // the effect player, tells the main menu and moves the menu's state machine back to state 0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"

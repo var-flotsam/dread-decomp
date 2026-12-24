@@ -1,5 +1,6 @@
 // Copy constructor of an unidentified record: string ids and file-path ids add a reference,
 // a reference-counted object pointer is shared, everything else is copied.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

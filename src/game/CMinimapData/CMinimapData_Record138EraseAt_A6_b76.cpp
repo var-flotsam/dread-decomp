@@ -1,7 +1,8 @@
 // CMinimapData's unit: reflected collection erase (slot 0x128) for a base::global::CRntVector of 0x138-byte records with
 // an out-of-line destructor (fn_7100e4e310) and move constructor (fn_7100e51078): the record an index iterator
 // names is destroyed, each later one moved down one and the moved-from one destroyed. The index goes through a
-// byte offset from the vector itself (build/b67/b67a6.md). Names are placeholders.
+// byte offset from the vector itself (build/b67/b67a6.md).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

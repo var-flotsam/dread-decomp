@@ -1,6 +1,6 @@
 // CSamusImpactMovementState (unit 1464): after the base update, unless the movement holds the state,
-// hands the air state (id 1) its params and switches the state machine to it. Names and layouts are
-// placeholders.
+// hands the air state (id 1) its params and switches the state machine to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/ActionInsertRequest.h"

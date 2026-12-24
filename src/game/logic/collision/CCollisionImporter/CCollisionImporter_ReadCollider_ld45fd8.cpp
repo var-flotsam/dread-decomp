@@ -1,5 +1,6 @@
 // Unit 2505 (game::logic::collision): reads a collider record from a stream, creates the collider it
-// names, configures it, reads its shape and returns the record. Names and layouts are placeholders.
+// names, configures it, reads its shape and returns the record.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

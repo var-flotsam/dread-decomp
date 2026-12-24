@@ -1,6 +1,6 @@
 // Unit 1386: places a light's node at the actor's position and rotation (or those of a named frame of its
-// model), adjusted for the light's kind, plus the offset turned by that rotation. Names and layouts are
-// placeholders.
+// model), adjusted for the light's kind, plus the offset turned by that rotation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"

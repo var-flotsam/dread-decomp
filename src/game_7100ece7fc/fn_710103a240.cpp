@@ -1,5 +1,5 @@
 // Copy constructor of a pair of path-id lists: each list copies its settings, reserves the
-// source's capacity and appends a copy of every id.
+// source's capacity and appends a copy of every id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

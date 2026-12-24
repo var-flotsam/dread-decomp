@@ -1,7 +1,7 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): splits `part` into regions and outlines each
 // of them again until no two points are left to join, then runs the "MergeHorizontalVertical" pass over every
 // region and lists the polygons it makes in `out`. The free size the default allocator is asked for between
-// the steps goes unused. Names and layouts are placeholders.
+// the steps goes unused. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

@@ -1,5 +1,6 @@
 // Guarded initialisers of global ids (inline variables), copies of fn_7100464520: each constructs
 // its id once and registers its destructor to run at exit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1091.h"
 #include "game/UnkTU881.h"
 #include "game/UnkTUInit.h"

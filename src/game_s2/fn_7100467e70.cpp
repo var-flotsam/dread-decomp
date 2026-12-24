@@ -1,5 +1,5 @@
 // Guarded initialiser of the global id "spinjump2attack_dashslash" (an inline variable): constructs it
-// once and registers its destructor to run at exit.
+// once and registers its destructor to run at exit. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU681.h"
 #include "game/UnkTUInit.h"
 

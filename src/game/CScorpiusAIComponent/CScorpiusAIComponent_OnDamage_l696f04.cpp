@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit: the damage handler. A hit on the mask (the collider named by a fixed hash) is
 // counted and may start the mask attack before the base handler answers; any other hit costs health, then
-// the owner's timeline plays the ids for the part hit. Names and layouts are placeholders.
+// the owner's timeline plays the ids for the part hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVectorOps.h"

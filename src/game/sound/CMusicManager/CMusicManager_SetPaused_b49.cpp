@@ -1,5 +1,6 @@
 // sound::CMusicManager unit (tools/tu_map.py unit 2637): fn_7100fdca28 sets the flag at +0xf08; clearing
-// it runs fn_7100fd613c (with 1) on every track (count at +0x250). Names and layouts are placeholders.
+// it runs fn_7100fd613c (with 1) on every track (count at +0x250).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMusicManager_b49 {

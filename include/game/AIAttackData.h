@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // AIAttackData (inferred name; no RTTI, reflected type or string names it, and nothing found reads it): the 0x110

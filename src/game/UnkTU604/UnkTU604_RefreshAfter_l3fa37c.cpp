@@ -1,6 +1,6 @@
 // Unit 604 of tools/tu_map.py (no name hint): finds an actor in its AI group's list and refreshes the data of the
 // entries from it on (fn_71003f6c74). The search goes through a copy of the list. The lists are those of
-// UnkTU604_Lists_ovb0256.cpp. Names and layouts are placeholders.
+// UnkTU604_Lists_ovb0256.cpp. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkListEntry_b256.h"

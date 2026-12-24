@@ -1,6 +1,6 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): picks the colour of the block's state (1 to 3)
 // from a table; either starts a half-second blend from the node's colour towards it, or gives it to the node
-// (and to the node's tint) at once. Names and layouts are placeholders.
+// (and to the node's tint) at once. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "game/CDemolitionBlockLifeComponent.h"

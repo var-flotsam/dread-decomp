@@ -1,7 +1,7 @@
 // CHyperBeamGun unit (tools/tu_map.py, the name from reflection): once per arming (the flag at +0x18fa),
 // unless the owner's character class (+0x220 of the actor at +0x18) has the
 // CCharClassIgnoreHyperBeamTrack track, runs fn_7100843a50 with 1, sets the flag and clears +0x18a0.
-// Always answers false. Names are placeholders.
+// Always answers false. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CHyperBeamGun.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // CHeatableShieldEnhanceWeakSpotComponent's unit: sets the flag at +0x48 (turning it on only when the game manager's
 // fn_7100df5b00 allows), then gives the owner's timeline (fn_7100d7c828) the on or off key of the description at
 // +0x50: +0x70/+0x80 normally, +0x68/+0x78 when the owner's part (fn_71005012bc) is active (+0x20) and
-// fn_710086c89c says no. Names are placeholders.
+// fn_710086c89c says no. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

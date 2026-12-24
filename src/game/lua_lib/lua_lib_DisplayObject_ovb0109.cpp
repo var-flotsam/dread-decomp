@@ -3,7 +3,7 @@
 // fn_71010757f0 runs a protected call and takes the display object it returns (or copies the error
 // message), fn_7101075950 pushes the object a path names in the GUI root, fn_7101075ad0 pushes an
 // object, fn_71010762d0 is __eq and fn_7101075c30 calls the reflected method named by the closure's
-// upvalue on the object. Names and layouts are placeholders.
+// upvalue on the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/UnkHashStream.h"

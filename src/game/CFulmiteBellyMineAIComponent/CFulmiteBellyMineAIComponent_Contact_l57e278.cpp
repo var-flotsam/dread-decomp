@@ -1,7 +1,7 @@
 // CFulmiteBellyMineAIComponent unit (tools/tu_map.py unit 826): a contact with a polygon edge. A floor edge
 // (normal along the owner's up axis) or a wall edge facing the mine's direction starts a climb onto it, unless
 // the contact is where the last one of that kind was; then the base handling, the climbing flag on the
-// component and the follow-up. Names and layouts are placeholders.
+// component and the follow-up. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

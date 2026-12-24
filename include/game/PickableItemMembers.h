@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CPickableItemComponent holds of the breakable vignettes in front of the item, and the callbacks told when an item

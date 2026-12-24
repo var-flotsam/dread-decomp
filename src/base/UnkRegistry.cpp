@@ -1,4 +1,5 @@
 // The constructor of the 0x70-byte registry (unit 63, engine/base).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkRegistry.h"

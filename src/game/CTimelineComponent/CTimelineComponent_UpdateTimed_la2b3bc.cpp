@@ -1,5 +1,6 @@
 // CTimelineComponent's unit: counts the delayed additions down, applies the ones that are due and drops
-// them, and those whose id has no resource entry, from the timed list. Names and layouts are placeholders.
+// them, and those whose id has no resource entry, from the timed list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTimelineCalls.h"

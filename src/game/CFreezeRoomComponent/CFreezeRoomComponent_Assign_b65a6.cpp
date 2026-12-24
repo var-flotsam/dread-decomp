@@ -1,5 +1,5 @@
 // CFreezeRoomComponent's unit: four assignments of 0x1c-byte values (seven words), each its
-// own type in the original. Names are placeholders.
+// own type in the original. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFreezeRoomValue_b65a6 {

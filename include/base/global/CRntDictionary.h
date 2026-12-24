@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The engine's dictionary, base::global::CRntDictionary (the name reflection gives it): a chained hash map

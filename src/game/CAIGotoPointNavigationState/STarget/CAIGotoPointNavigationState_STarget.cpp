@@ -1,7 +1,7 @@
 // Destructors (complete and deleting) of an object in the CAIGotoPointNavigationState::STarget unit
 // (vtable 0x7101a6bb48): its member at +0x140 (fn_71007068ec), the sub-object at +0xb0 (vtable
-// 0x7101a25b38) with a reflected value at +0x120, then the base destructor fn_7100703878. Names
-// and layouts are placeholders.
+// 0x7101a25b38) with a reflected value at +0x120, then the base destructor fn_7100703878.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/reflection/UnkReflCast.h"

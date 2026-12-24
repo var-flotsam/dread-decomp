@@ -1,6 +1,6 @@
 // Unit 2573: whether the owner's hit list already holds a finished entry for `actor` and the collision
 // record its billboard collision component gives for the object the source handle points at.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkCollisionRecord.h"

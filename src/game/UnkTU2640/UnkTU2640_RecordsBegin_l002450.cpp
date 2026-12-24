@@ -1,6 +1,7 @@
 // Unit 2640: the reflected Begin of an array of 0x78-byte records that each hold an array of file-path records and
 // an array of words. Assigning the iterator resets an owned (index, record) pair through the out-of-line pair
-// destructor, while the temporary's destructor has it inlined. Names and layouts are placeholders.
+// destructor, while the temporary's destructor has it inlined.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

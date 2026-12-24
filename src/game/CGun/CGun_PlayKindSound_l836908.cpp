@@ -1,5 +1,6 @@
 // CGun unit: at most once per cooldown (+0x1878, reset to 0.3), plays the sound the owner's AI component
-// gives for `kind` at a position, on the gun's entity. Names and layouts are placeholders.
+// gives for `kind` at a position, on the gun's entity.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

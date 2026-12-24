@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::math vector types. The names come from reflection (refl_GetType<base::math::CVector2D>

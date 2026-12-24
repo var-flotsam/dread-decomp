@@ -1,7 +1,7 @@
 // CWorldGraph unit (tools/tu_map.py, the name from reflection): a reflected function of the object at 8
 // that passes a u32 argument and two nullable arguments to fn_7100acc2f0 and returns the node it finds
 // by reference, typed as SWorldGraphNode (the class object g_unk_7172755e70, named where
-// fn_7100adcf10 registers it). Names are placeholders.
+// fn_7100adcf10 registers it). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1629.h"
 #include "types.h"

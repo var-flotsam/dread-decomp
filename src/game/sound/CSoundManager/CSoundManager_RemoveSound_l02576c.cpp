@@ -1,5 +1,5 @@
 // sound::CSoundManager unit: removes the last handle to a playing sound from the list stored under the
-// sound's key. Names and layouts are placeholders.
+// sound's key. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
 #include "game/CSwarmControllerComponent.h"

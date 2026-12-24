@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): reads the cooldown flags from the game manager's blackboard
-// and hands each one to the callback set that watches it. Names and layouts are placeholders.
+// and hands each one to the callback set that watches it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"

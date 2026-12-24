@@ -2,7 +2,7 @@
 
 // CTrack: functions of this translation unit that other files call (tools/tu_map.py unit 44,
 // 0x710006ad58-0x710006b6a4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 void fn_710006b5dc(void* self);  // Derived classes call it as their base's destructor.
 // CTrack's vtable: the base destructor resets to it, and derived tracks' constructors and copies store it first.

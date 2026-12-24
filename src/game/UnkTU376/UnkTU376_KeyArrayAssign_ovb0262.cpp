@@ -1,6 +1,7 @@
 // Unit 376: the copy assignment of the link key array (base::global::CRntVector of 4-byte keys that are
 // destroyed out of line; its copy constructor is fn_710027e258): the old keys are destroyed, the array
-// grows to the other's capacity and the other's keys are appended one by one. Names are placeholders.
+// grows to the other's capacity and the other's keys are appended one by one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

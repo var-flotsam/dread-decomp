@@ -1,5 +1,5 @@
 // CQuetzoaAIComponent: whether the charge or the energy wave attack can hit the owner's target from a
-// given position. Names and layouts are placeholders.
+// given position. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkEnergyWaveAttack_ovb0102.h"

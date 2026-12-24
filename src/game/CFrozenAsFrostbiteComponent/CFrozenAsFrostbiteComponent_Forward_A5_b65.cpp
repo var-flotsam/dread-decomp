@@ -1,4 +1,5 @@
-// CFrozenAsFrostbiteComponent's unit: forwards to the virtual at slot 0x200. Names are placeholders.
+// CFrozenAsFrostbiteComponent's unit: forwards to the virtual at slot 0x200.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFrostbiteVirtual_A5_b65 {

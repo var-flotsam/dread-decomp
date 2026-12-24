@@ -1,6 +1,6 @@
 // CMorphBallLauncherExitComponent: launches the actor out of the exit, resetting its movement, pushing it
 // along the exit's direction at the exit's speed and turning it to face that way.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cmath>
 
 #include "base/math/Vector3.h"

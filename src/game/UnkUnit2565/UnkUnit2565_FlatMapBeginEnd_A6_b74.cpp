@@ -2,7 +2,8 @@
 // "set by key" slots are in UnkUnit2565_FlatMapSet_A6_b74.cpp (u32 keys, 0x248-byte run-time string values).
 // The iterator is the cached (key, value) holder itself (base/UnkCollectionIter.h's shape): empty, owning a
 // copy (destroyed inline through fn_710007ed40 and fn_710007ecd4), or referring to a key and a value. The
-// slot builds a referring temporary and moves it into the output. Names and layouts are placeholders.
+// slot builds a referring temporary and moves it into the output.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit): fits the legs to the floor below the two feet: probes the floor under each,
 // blends the body's height offset in and out of the tracks that pick the feet, applies the running track's slope
-// offsets and hands both leg nodes their position and weight. Names and layouts are placeholders.
+// offsets and hands both leg nodes their position and weight.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

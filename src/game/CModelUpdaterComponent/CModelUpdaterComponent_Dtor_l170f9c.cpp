@@ -1,7 +1,7 @@
 // CModelUpdaterComponent unit (tools/tu_map.py): the model updater's destructor. It hands a loaded model
 // back to the model cache when the owner is a character (or takes it off the render manager's layer),
-// then destroys its set-up record, its shared object, its event list and its ids. Names and layouts
-// are placeholders.
+// then destroys its set-up record, its shared object, its event list and its ids.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

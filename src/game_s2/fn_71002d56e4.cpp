@@ -1,4 +1,5 @@
 // Forwards a copy of *value and `flag` to fn_710070d6f8 for the object at +0x70 of each child in the array at +0xc8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkParent.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // behaviortree::CAutclastComputeAttackPositionAction's unit: fits `point` onto the navigation mesh beside
 // side `index` of a polygon. It probes the mesh across the side, then measures how far the floor side it
 // hit runs straight each way (up to 300); with less than 300 in all it fails, else it moves `point` so that
-// 150 is left on the short side. Names and layouts are placeholders.
+// 150 is left on the short side. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): flags one tracked source's entry on or off; when the "any
 // entry on" state flips, fades the sound groups and switches the player's audio mode and timeline to match.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CAudioComponent.h"

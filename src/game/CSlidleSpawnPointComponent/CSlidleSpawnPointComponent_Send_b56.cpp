@@ -2,7 +2,7 @@
 // between two tracks. The id it holds under the usual track kind (fn_7101177ae8 returns a pointer to it)
 // picks the other hash; unless the sub-object is in a CCharClassSlidleOutSPAgitateTrack track
 // (fn_710117b348), it is sent that hash with mode 2 (as UnkSpitSend, src/game_s2/UnkSpitSend.h, with the
-// mode as a parameter). Names are placeholders.
+// mode as a parameter). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

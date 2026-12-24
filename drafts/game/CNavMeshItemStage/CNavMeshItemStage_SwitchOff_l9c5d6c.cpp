@@ -1,5 +1,6 @@
 // CNavMeshItemStage's unit: switches the stage off: its items, and its path records and the sides of its
-// items' cells are added to the smart-link groups' blocked lists. Names and layouts are placeholders.
+// items' cells are added to the smart-link groups' blocked lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
@@ -12,7 +13,7 @@
 
 // What CNavMeshItemStage's two stage switches (fn_71009c6220 on, fn_71009c5d6c off; tools/tu_map.py unit
 // 1483) share: the stage's items, the navigation mesh's path records by name, and the walk over both that
-// tells the smart-link groups. Names and layouts are placeholders.
+// tells the smart-link groups. Inferred names, layouts and comments are unchecked unless marked.
 
 template <class V>
 struct UnkNavLoadMap;

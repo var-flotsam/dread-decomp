@@ -2,7 +2,7 @@
 // own iterator class), sorted by the centre's coordinate on the comparator's axis. A box copy
 // rebuilds the box from its corners and stores them again as whole tenths. std::__sort is the
 // adapted copy in lib/libcxx/sort.h. The box constructor (fn_7100215dcc) and destructor
-// (fn_7100215e1c) are defined elsewhere. Names and layouts are placeholders.
+// (fn_7100215e1c) are defined elsewhere. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "../../lib/libcxx/sort.h"
 #include "UnkIter.h"

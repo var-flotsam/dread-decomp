@@ -1,6 +1,6 @@
 // CGun's unit: the pool's creator for billboard objects loaded from a file path; one that fails to load is
 // destroyed and freed, the rest are added to the pool's chained hash set and returned (also through `out`).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

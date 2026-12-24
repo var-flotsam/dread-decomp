@@ -1,5 +1,6 @@
 // Unit 1719 (GUI::CSlotOptionsComposition): asks the main menu whether a save slot is empty (true also
-// when there is no main menu; slots past the third fall back to the first). Names and layouts are placeholders.
+// when there is no main menu; slots past the third fall back to the first).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/UnkEntryData_b0235.h"
 #include "game/UnkGameManager.h"

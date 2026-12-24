@@ -1,5 +1,5 @@
 // Unit 365: copy constructor of a dictionary of string ids to reference-counted resources.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

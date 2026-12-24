@@ -3,8 +3,8 @@
 // 1 until the handle takes its value, 2 after; as
 // src/game/CStartCentralUnitCombatLogicAction/CStartCentralUnitCombatLogicAction_b49.cpp) and, when the
 // actor it names is a central unit (fn_71007d74b0), calls its vtable slot 0x128 and clears the state of
-// the entity at +0x30 (fn_7100232864); it returns false then, true otherwise. Names and layouts are
-// placeholders.
+// the entity at +0x30 (fn_7100232864); it returns false then, true otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU341.h"

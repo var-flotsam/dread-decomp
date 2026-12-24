@@ -1,7 +1,7 @@
 // CCaterzillaSpawnPointComponent unit (tools/tu_map.py unit 1527): whether the segment's actor (the
 // linked one when there is a next segment, else the owner) lies within 70 units of `pos` and faces a
 // usable way out (column 2 of its transform, or column 1 for the "spawnpointcaterzilla..." actors);
-// stores the distance when it does. Names and layouts are placeholders.
+// stores the distance when it does. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

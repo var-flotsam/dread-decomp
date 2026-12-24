@@ -1,6 +1,6 @@
 // CEmmyWaveMovementComponent's unit: starts a pending wave once (kind 1 or 2): sets the kind's timeline id on the
 // owner, spawns the kind's effect at the owner's position scaled by +0x5dc / +0x5e0, resets the owner's collision
-// and clears the pending kind. Names and layouts are placeholders.
+// and clears the pending kind. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/Vector3.h"

@@ -1,6 +1,6 @@
 // CDredhedDiveAttack's unit, fn_71004e44d8: samples the owner's timeline 0x884c8e254ba39908
 // (fn_7101176d34) over its whole length with the motion fn_71007142e8 sets up (fn_7100b8b3bc), and keeps
-// the motion's word at +0x6c at +0x4c. Names and layouts are placeholders.
+// the motion's word at +0x6c at +0x4c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"

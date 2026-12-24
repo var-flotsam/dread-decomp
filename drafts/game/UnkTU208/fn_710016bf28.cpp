@@ -1,5 +1,5 @@
 // Unit 208: adds a per-index or constant offset to a vec3 array, storing the sum and the applied delta.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec3Elem {

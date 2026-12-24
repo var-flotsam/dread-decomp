@@ -1,7 +1,7 @@
 // A lazily looked-up value: while the cached value at 0x18 is negative and both string ids
 // (0x20, 0x28) are set, asks the global registry (created on first use) for the value named by
 // the two strings (each use counted on its string data at 0x44) and returns it; the default
-// -1 stays when nothing is found.
+// -1 stays when nothing is found. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkTunableRegistry.h"

@@ -5,8 +5,8 @@
 // copied to the three heights at +0xc50 and the pool moves there, at once (fn_7100902334, when +0xcb2
 // is set) or not (fn_710090248c). fn_71008fc524 is its writer: the owner's timeline (+0x2e8 of +0x30)
 // drops two ids (fn_7100a2b7b8), the flag is set and stored in the section unless the blackboard is
-// locked (fn_7100332c80, as in CDoorLifeComponent.cpp), then fn_7100901260 runs. Names and layouts are
-// placeholders.
+// locked (fn_7100332c80, as in CDoorLifeComponent.cpp), then fn_7100901260 runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

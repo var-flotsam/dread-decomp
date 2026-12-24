@@ -1,6 +1,6 @@
 // CMeleeComponent's unit: the component's constructor: the component base, the vtable, the input listener
 // named "MELEE_INPUT" (as CAbilityComponent's), a second listener, string ids, three arrays and cleared
-// fields. Names and layouts are placeholders.
+// fields. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

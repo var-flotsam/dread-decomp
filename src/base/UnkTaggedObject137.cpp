@@ -1,7 +1,7 @@
 // Unit 137 of tools/tu_map.py (0x7100147c4c-0x7100147d9c, three functions): an object tagged for
 // debugging (0x600d600d while alive, 0xdeaddead once destroyed) that holds a counted resource (+0x8)
-// and a sub-object at +0x18. Holds its destructor (fn_7100147ca4). Names and layouts are
-// placeholders.
+// and a sub-object at +0x18. Holds its destructor (fn_7100147ca4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "types.h"
 

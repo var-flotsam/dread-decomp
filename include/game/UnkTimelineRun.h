@@ -1,7 +1,7 @@
 #pragma once
 
 // The runs of timeline entries fn_710006b990 finds (tools/tu_map.py unit 45, defined in
-// src/game/nn/time/time_Timeline_ovb0044.cpp). Names and layouts are placeholders.
+// src/game/nn/time/time_Timeline_ovb0044.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTimelineEntry_ovb0044;    // an entry, filed under the id at +0x8

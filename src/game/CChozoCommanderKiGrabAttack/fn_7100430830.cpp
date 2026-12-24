@@ -2,7 +2,7 @@
 // the Chozo Commander's component at +0x240 of the owner stores (at 0x15d1c: two floats and a third
 // that replaces the first when the owner's direction is positive), when the global manager's
 // camera controller is a boss camera: its fixed 3.0 is written to the controller's 0x344. The z extent
-// is clamped to include 0.
+// is clamped to include 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

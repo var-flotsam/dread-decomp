@@ -1,5 +1,5 @@
 // Unit 101: resets an effect record's three float triples to their stored defaults and attaches an owner.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSoundVoice2.h"
 #include "game/UnkTU101.h"
 #include "types.h"

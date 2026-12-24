@@ -1,6 +1,6 @@
 // CSubAreaManager unit (tools/tu_map.py): looks up the 0x18-byte entry with both keys in the list at +0x990
 // (count +0x998) and copies its two floats out where they are positive (the second to `second`, the first to
-// `first`); false when there is no such entry. Names and layouts are placeholders.
+// `first`); false when there is no such entry. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPairEntry_A6_b72 {

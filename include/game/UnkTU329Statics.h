@@ -2,7 +2,8 @@
 
 // Unit 329's statics (tools/tu_map.py; the movie player's unit): the two header ids its static initialiser
 // builds, the "in use" flag, the mutex and the two sub-allocators the movie library allocates from, set up
-// by the pool's constructor and released by its destructor. Names and layouts are placeholders.
+// by the pool's constructor and released by its destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

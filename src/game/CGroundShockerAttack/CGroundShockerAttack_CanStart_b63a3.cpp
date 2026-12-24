@@ -1,7 +1,7 @@
 // CGroundShockerAttack's unit (tools/tu_map.py unit 856): fn_71005a0a48. The base attack's check
 // (fn_7100360b84) with a target; when the owner's AI component (+0x240) is a
 // CGroundShockerAIComponent, also that it is not busy (fn_71005a4be8), and then its own answer
-// (fn_71005a4cf0). Names and layouts are placeholders.
+// (fn_71005a4cf0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGroundShockerAIComponent.h"

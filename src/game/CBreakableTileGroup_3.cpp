@@ -2,7 +2,7 @@
 // table at 0x71016478e8 when it is not running (or when forced). A timer of zero breaks it at once:
 // the delay at +0x14 (when set) is reset from the game manager's +0x2444, the timer becomes -1, the state
 // moves to 2 (fn_7100c9e6ac), and for mode 1 the delay at +0x10 (when set) is reset from the tunable at
-// 0x7172796920 (its +0x48). Names and layouts are placeholders.
+// 0x7172796920 (its +0x48). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"
 #include "game/UnkGameManager.h"

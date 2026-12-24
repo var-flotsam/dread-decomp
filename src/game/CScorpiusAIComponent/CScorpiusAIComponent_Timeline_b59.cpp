@@ -2,8 +2,8 @@
 // timeline (+0x2e8) to the all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
 // fn_7100696b48 sets the flag at +0x14cc0, clears the word at +0x14cd4 and sets g_unk_710164a560
 // without a null check; fn_7100695f64 first runs fn_710069409c with g_unk_71727041f8, sets
-// g_unk_710164a568 when there is a timeline, then calls its own virtual at 0x518. Names are
-// placeholders.
+// g_unk_710164a568 when there is a timeline, then calls its own virtual at 0x518.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CScorpiusAIComponent.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): for a named item the mesh has no key list for yet, adds one
-// and fills it with the (cell, side) pairs whose side touches one of the item's entries. Names and layouts are
-// placeholders.
+// and fills it with the (cell, side) pairs whose side touches one of the item's entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkIdKindKey.h"

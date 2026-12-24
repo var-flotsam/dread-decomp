@@ -1,7 +1,7 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py, unit 1374): a colour interpolated over time (fn_71008c6b0c: adds
 // the time, then sets the current colour to start + (target - start) * min(elapsed / duration, 1), or to the target once
 // the time is up, and returns it). The component update fn_71008c69a4 steps it while it differs from its target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "types.h"
 

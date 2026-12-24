@@ -1,6 +1,6 @@
 // CDoorLifeComponent unit (unit 1376): tells whether the door may close on an actor: not when the actor's
 // shape touches the door's box, nor when the actor's path crosses a cell the door's navmesh item blocks.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/IsNear.h"
 #include "game/CEnemyMovement.h"

@@ -1,5 +1,6 @@
 // nn::atk unit: takes a voice slot from the sound system's pool, sets its priority, links it with this
-// handle both ways and resets the handle's parameters to their defaults. Names and layouts are placeholders.
+// handle both ways and resets the handle's parameters to their defaults.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU99.h"
 #include "types.h"
 

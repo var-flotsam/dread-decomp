@@ -1,7 +1,7 @@
 // CSoundListenerComponent's unit (tools/tu_map.py): refreshes the cached listener position (+0x58) and angle
 // (+0x64) from the owner's (+0x30) transform and, when either moved by more than 0.001 on any axis,
-// updates the sound manager (g_unk_7101d4d820) with the position lifted by 100 (fn_710010807c). Names and
-// layouts are placeholders.
+// updates the sound manager (g_unk_7101d4d820) with the position lifted by 100 (fn_710010807c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkActor.h"

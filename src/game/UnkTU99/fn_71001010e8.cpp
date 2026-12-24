@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK's tunable sound system): drops a reference on a registered entry.
 // The last reference releases its data from the engine heap, unregisters its id and clears the
-// entries its keys name; returns false while references remain. Names and layouts are placeholders.
+// entries its keys name; returns false while references remain.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

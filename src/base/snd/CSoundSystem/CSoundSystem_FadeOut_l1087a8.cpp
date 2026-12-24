@@ -1,5 +1,5 @@
 // base::snd::CSoundSystem (unit 103): collects the sounds of one group and fades out every one of them
-// that has no time left; true when any was faded. Names and layouts are placeholders.
+// that has no time left; true when any was faded. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"

@@ -1,5 +1,5 @@
 // game::logic::collision::CBroadphaseObject's unit: one of two members (+0x6c or +0xac) by the flag at
-// +0x68. Names are placeholders.
+// +0x68. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBroadphaseObject_b65a6 {

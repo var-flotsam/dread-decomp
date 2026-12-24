@@ -2,7 +2,7 @@
 // to CCharClassSteamJetComponent at +0xc78 (the getter is defined in this unit, so its class object
 // g_unk_717272d7d0 is used directly), takes the damage from the class's float at +0x5c when the flag
 // at +0x21 is set (fn_71008c1538 on the request at +0xac0), sets two flags when the class's byte at
-// +0x98 is set and the factor at +0xbc8 to one. Names and layouts are placeholders.
+// +0x98 is set and the factor at +0xbc8 to one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassBaseTriggerComponent.h"

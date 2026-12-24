@@ -1,5 +1,6 @@
 // CPlayerLifeComponent unit: sets the player's life when it differs from the current one, refreshes the low-life
-// warning and the tank count, and stores the life in the inventory. Names and layouts are placeholders.
+// warning and the tank count, and stores the life in the inventory.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CPlayerLifeComponent.h"

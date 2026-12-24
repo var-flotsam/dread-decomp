@@ -1,6 +1,6 @@
 // Unit 2702 (CAIComponent's neighbourhood): an AI's bounding box around its owner: the owner's position
 // (moved to the bone the bounding-box track names), grown to the owner's half extents plus 100 units,
-// then handed to the owner's bounds listener. Names and layouts are placeholders.
+// then handed to the owner's bounds listener. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CModelUpdaterComponent.h"

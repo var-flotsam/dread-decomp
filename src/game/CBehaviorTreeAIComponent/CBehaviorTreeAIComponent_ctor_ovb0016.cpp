@@ -1,7 +1,7 @@
 // CBehaviorTreeAIComponent unit (tools/tu_map.py, the name from reflection): the constructor body of
 // fn_710036a3e4 (src/game/CBehaviorTreeAIComponent/CBehaviorTreeAIComponent_Ctor_A2_b76.cpp) without the
 // class-entry pass: the base constructor (fn_71010f813c), the vtable, and the 7 bytes at +0x146ac and the 16
-// at +0x146b8 cleared. Names and layouts are placeholders.
+// at +0x146b8 cleared. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

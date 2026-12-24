@@ -2,8 +2,8 @@
 // (fn_71004269a4), a held grab (+0x138) tells the owner's CChozoCommanderAIComponent (fn_71004546b4);
 // otherwise the target's life takes the release hit (a request with the static id g_unk_71726c7df0) and
 // the player's life drops by what it leaves, or ends (+0x13b). A boss camera gets 1.0 at +0x344, the
-// state machine (+0x88) goes to state 1 and the link at +0x80 is dropped. Names and layouts are
-// placeholders.
+// state machine (+0x88) goes to state 1 and the link at +0x80 is dropped.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

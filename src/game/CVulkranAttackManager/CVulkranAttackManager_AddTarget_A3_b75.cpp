@@ -2,7 +2,7 @@
 // counted reference to `target`'s weak handle (fn_7100d78378) to the list at +0x18 (fn_710059cecc, as
 // fn_71006bd128 in src/game_lo/fn_71006bd128.cpp does), then drops the handle held at +0x8 when it refers
 // to `target`, and reloads the word at +0x10 from the tunable's +0x24. Nothing happens for a null target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkHandleList.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU852.h"

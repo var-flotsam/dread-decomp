@@ -1,6 +1,6 @@
 // Pool component units (tools/tu_map.py: CCharClassLavaPoolComponent, and its copy in
 // CCharClassWaterPoolComponent): the qualified id of the unit's blackboard property, built on first
-// use (game/UnkGameBlackboard.h). Names are placeholders.
+// use (game/UnkGameBlackboard.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"

@@ -1,6 +1,6 @@
 // A CHangableGrappleSurfaceComponent check: true unless the actor's character class (+0x220 of the
-// owner at +0x30) has a CCharClassCantBeGrappledTrack (fn_710117b348). Names and layouts are
-// placeholders.
+// owner at +0x30) has a CCharClassCantBeGrappledTrack (fn_710117b348).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,6 +1,6 @@
 // CQuarentineDoorComponent's unit: fn_71007de7fc registers the door's three states on its machine (+0xa0),
-// binds their three callbacks to the door, then asks the machine for state 2. Names and layouts are
-// placeholders.
+// binds their three callbacks to the door, then asks the machine for state 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 void fn_71007dfdfc();

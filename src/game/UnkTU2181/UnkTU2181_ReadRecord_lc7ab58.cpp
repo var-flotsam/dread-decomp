@@ -1,6 +1,6 @@
 // Unit 2181 (tools/tu_map.py): reads a record from a file: two words, a file path, two lists of
-// word pairs, then resolves the path to a curve resource and keeps it. Names and layouts are
-// placeholders.
+// word pairs, then resolves the path to a curve resource and keeps it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAssetResRef.h"

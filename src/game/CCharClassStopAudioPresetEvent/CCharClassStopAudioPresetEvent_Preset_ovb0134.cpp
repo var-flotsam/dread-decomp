@@ -2,8 +2,9 @@
 // actor. Unless the event's preset ids (+0x18, with the resource they resolve to) are both set, they
 // are resolved from the preset name (+0x10) as "audiopreset:system/snd/presets/<name>" (fn_710007f050,
 // built into ids by fn_710001f074, assigned by fn_71000267f8). With both ids set, the preset is
-// stopped on the actor (fn_7100d7c548) with the event's two times (+0x30, +0x34). Names and layouts
-// are placeholders. fn_7100be45dc sets the preset name and resolves the ids from it the same way.
+// stopped on the actor (fn_7100d7c548) with the event's two times (+0x30, +0x34).
+// Inferred names, layouts and comments are unchecked unless marked.
+// fn_7100be45dc sets the preset name and resolves the ids from it the same way.
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

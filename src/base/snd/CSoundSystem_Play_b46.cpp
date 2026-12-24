@@ -1,8 +1,8 @@
 // base::snd::CSoundSystem's unit (tools/tu_map.py): forwards a request on the object at +8, by id
 // (fn_71000feff8, with the value) or, for id 0, by the handle with the value as the fade time
 // (fn_71000f9d20, src/base/snd/CSoundSystemATK.cpp; s0 travels on untouched); nothing for the
-// invalid id 0x7fffffff. The handle is passed by value as a non-trivially copyable word. Names and
-// layouts are placeholders.
+// invalid id 0x7fffffff. The handle is passed by value as a non-trivially copyable word.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSoundHandle_b46a1.h"
 #include "types.h"
 

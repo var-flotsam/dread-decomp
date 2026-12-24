@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): returns the game manager's main entity, creating it from its
-// character class first when the weak reference to it is empty. Names and layouts are placeholders.
+// character class first when the weak reference to it is empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

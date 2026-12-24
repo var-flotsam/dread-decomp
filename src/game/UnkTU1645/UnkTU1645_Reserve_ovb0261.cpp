@@ -1,7 +1,7 @@
 // Unit 1645 (tools/tu_map.py, no reliable name): the Reserve of two keyed maps of string ids: owned
 // objects destroyed through their virtual slot 0x8, and owned tables of string ids destroyed with
-// fn_7100ae2df8 and freed. The values and the ids move into the new storage. Names and layouts are
-// placeholders.
+// fn_7100ae2df8 and freed. The values and the ids move into the new storage.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkKeyedStrIds.h"

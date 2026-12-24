@@ -1,5 +1,6 @@
 // Unit 2544 (CBossRushSurvivalConfiguration's): the max-life amount of a stage's entry list, and the damage
-// that amount allows over the stage's ramp start, eased by the player's value. Names and layouts are placeholders.
+// that amount allows over the stage's ramp start, eased by the player's value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2553.h"

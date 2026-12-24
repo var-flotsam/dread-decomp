@@ -1,6 +1,7 @@
 // Unit 2668 (as src/game/UnkTU2668/UnkTU2668_Lua_ovb0211.cpp): runs a script file. The file is read and
 // loaded as a chunk named after its path, with a scratch array pushed for the run; optionally the named
-// global table is created first, and its "main" function called after. Names and layouts are placeholders.
+// global table is created first, and its "main" function called after.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "../../../lib/lua/lua.h"

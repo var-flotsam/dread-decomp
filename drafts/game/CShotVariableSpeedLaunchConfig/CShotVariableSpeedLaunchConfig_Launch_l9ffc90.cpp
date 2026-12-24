@@ -1,6 +1,6 @@
 // CShotVariableSpeedLaunchConfig's unit: the launch set-up. After the base set-up it solves the launch
 // speed for the fixed angle (+0x1c, degrees), clamps it to [+0x20, +0x24] and hands it to fn_71009fa164.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

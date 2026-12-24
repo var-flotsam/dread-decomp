@@ -1,7 +1,8 @@
 // From unit 224 of tools/tu_map.py (0x710019c69c-0x710019dcac, no reflected class): the destructor
 // of a class over fn_710019e82c's (vtable unk_7101a1e278): it returns its three pooled objects
 // (+0x118, +0x120 and +0x130), frees its block at +0x80 through the default allocator and lets go
-// of its three arrays (each with its own allocator). Names and layouts are placeholders.
+// of its three arrays (each with its own allocator).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"

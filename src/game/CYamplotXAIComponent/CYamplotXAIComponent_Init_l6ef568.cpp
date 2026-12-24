@@ -1,6 +1,6 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py, unit 1109): after the base update, resets the
 // component's state, hands the owner's object at +0x218 its callback and reads the ends of six
-// timelines' motions. Names and layouts are placeholders.
+// timelines' motions. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

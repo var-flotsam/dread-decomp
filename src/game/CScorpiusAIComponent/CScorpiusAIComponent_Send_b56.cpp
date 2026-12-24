@@ -1,7 +1,7 @@
 // The CScorpiusAIComponent unit: sends 0xea4b14555468f96a under kind 0x722b01c64fe0ffe0 to the
 // owner's sub-object at +0x220 with mode 1, its first descriptor a local record (-1, then `value`
-// and 1) in place of the global one (otherwise as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names
-// are placeholders.
+// and 1) in place of the global one (otherwise as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

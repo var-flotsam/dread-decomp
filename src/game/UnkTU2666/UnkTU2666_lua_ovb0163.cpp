@@ -1,6 +1,6 @@
 // Unit 2666 Lua bindings: each plays an impact effect on the player: a damage-request-like record
 // (fn_71008c0c74) with an effect id, a static id and a direction pair is sent to the player's
-// component at +0x1b8 (virtual 0x188). Names and layouts are placeholders.
+// component at +0x1b8 (virtual 0x188). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 #include "base/UnkVtableList.h"
 

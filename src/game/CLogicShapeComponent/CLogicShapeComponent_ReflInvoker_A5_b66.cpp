@@ -1,7 +1,7 @@
 // CLogicShapeComponent's unit: a reflected invoker without arguments: unless the game manager says
 // no (fn_7100deabe4), gives the shape at +0x30 (its vf_0x48) the 2D point of the owner's position
 // (+0x18, fn_710007b430). Answers the empty status {0, 0, 2, 1} (CEmmyValveComponent_ReflInvoker_A5_b65.cpp).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkActor.h"

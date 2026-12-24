@@ -2,7 +2,7 @@
 // (fn_71009fa098, src/game/CShotLaunchConfig/CShotLaunchConfig_Launch_ovb0090.cpp) it picks the launch
 // speed (+0x1c, or +0x2c up close, blended between the two distances at +0x30 and +0x34 when +0x28 is
 // set) and solves the angle between the two limits (+0x20, +0x24, in degrees) with fn_71009fed3c.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

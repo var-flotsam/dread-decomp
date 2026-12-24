@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CBaseTriggerComponent keeps of what is inside it (the names are inferred).

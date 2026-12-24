@@ -1,7 +1,7 @@
 // Unit 108 (tools/tu_map.py, 0x7100110c54-0x71001239b0; no name hint): 2D polygon helpers and the
 // arrays they live in. The polygons are 0x48-byte records (a vertex array of 12-byte points, a
 // closed flag at 0x2c, a dirty flag at 0x2d, bounds at 0x30 and the winding state at 0x40); the
-// arrays are base::global::CRntVector's layout. Names and layouts are placeholders.
+// arrays are base::global::CRntVector's layout. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

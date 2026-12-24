@@ -1,5 +1,5 @@
 // UnkTU1601 (CThermalDeviceComponent's unit): inserts a copy of an element at an index of the callback set
-// array; at the end it appends (fn_7100a95868). Names and layouts are placeholders.
+// array; at the end it appends (fn_7100a95868). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCallbackSetInsertCopy.h"
 #include "game/UnkCallbackSet_7101a33fa0.h"
 #include "game/UnkTU1601.h"

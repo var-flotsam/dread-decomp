@@ -1,6 +1,7 @@
 // Unit 441's fade quads: each frame, sizes the bar to `t` and colours it green, yellow or red by thirds,
 // placing it left-aligned on the back; releases both instead when the AI tunables' flag is clear or the
-// camera controller is of the class fn_71010e7f90 gives. Names and layouts are placeholders.
+// camera controller is of the class fn_71010e7f90 gives.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

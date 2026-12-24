@@ -3,7 +3,7 @@
 // An iterator over an array-like collection, as the reflection collection types use it
 // (fn_71002b8e3c, fn_71000bc1b0, fn_71000cd4cc and their copies). It caches the current
 // (index, element) pair in a holder that is empty, owns a copy, or refers to the iterator's
-// own index and element. Names and roles are placeholders inferred from the code.
+// own index and element. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

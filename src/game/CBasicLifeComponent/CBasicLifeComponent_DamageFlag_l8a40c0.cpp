@@ -1,5 +1,6 @@
 // The CBasicLifeComponent unit. fn_71008a40c0 turns a damage source's name into its flag (one bit each, in
-// order from POWER_BEAM), "ALL" into every bit and anything else into none. Names are placeholders.
+// order from POWER_BEAM), "ALL" into every bit and anything else into none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "types.h"

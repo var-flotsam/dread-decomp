@@ -1,6 +1,7 @@
 // Unless a global flag blocks it, forwards a request keyed by two ids to a sub-object; when it
 // succeeds and `remove` is set, moves every matching entry of the object's list past its end
 // (swapping it with the last entry and shrinking the count).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkSlots.h"

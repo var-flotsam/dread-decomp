@@ -1,5 +1,6 @@
 // The static initialiser of src/game/CElevatorUsableComponent/CElevatorUsableComponent_init.cpp7's unit: the TU header with a third id ("CElevatorUsableComponent"), the
 // EElevatorDirection enum type with its converters to and from int, then the component's class.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/CEnumType.h"
 #include "game/UnkTUInit.h"

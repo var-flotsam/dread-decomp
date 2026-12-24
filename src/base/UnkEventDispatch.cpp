@@ -1,6 +1,6 @@
 // An event dispatch of unit 42 (tools/tu_map.py; no class hint, the unit's initialiser registers the
 // enums EEventProps and TEventPropsFlags): sends an event's data to the listeners of a set whose flags
-// the event's mask allows (fn_7100068bec). Names and layouts are placeholders inferred from the code.
+// the event's mask allows (fn_7100068bec). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // The event's data, handed to each listener by value (its copy is not trivial).

@@ -1,8 +1,8 @@
 // behaviortree::CChangeAutsniperDirAction's unit (tools/tu_map.py 578): fn_71003d9e00 starts the turn. After
 // the base start, when the owner's AI is a CAutsniperAIComponent and its CEnemyMovement is in state 1, the AI's
 // limits of kind 2 are read; the owner's navigation is sent to the far limit (the near one when the movement
-// is flipped), facing along the movement's direction (reversed when flipped). Names and layouts are
-// placeholders.
+// is flipped), facing along the movement's direction (reversed when flipped).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Vector3.h"

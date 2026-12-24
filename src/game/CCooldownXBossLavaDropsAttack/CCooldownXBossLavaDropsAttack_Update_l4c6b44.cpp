@@ -2,7 +2,7 @@
 // the AI component's (+0x240 of the owner) timer at +0x1581c has run out, updates the state machine at +0x68; then,
 // with the animation (+0x220) and the target there, steps the AI and the attack and plays the pattern at +0x308:
 // each due entry toggles one of four flags (+0x310), puts the entry's value into the tunable g_tunable_char_class_tweak_play_rate_track and
-// sends the matching action. Names and layouts are placeholders.
+// sends the matching action. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/math/CVector.h"

@@ -2,7 +2,7 @@
 
 // UnkTU257: functions of this translation unit that other files call (tools/tu_map.py unit 257,
 // 0x71001c3cdc-0x71001c471c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkLabelTextNode;

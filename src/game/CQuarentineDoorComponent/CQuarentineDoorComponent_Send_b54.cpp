@@ -3,7 +3,7 @@
 // descriptor (src/game_s2/UnkSpitSend.h), a local block {-1, 1.0f, 1}; then fn_71007df12c(1).
 // fn_71007df384 (same unit) does nothing while the flag at +0x7a or +0x2a0 is set; it sends a
 // fixed hash (as UnkSpitSend), gives the owner's weak target (fn_71002b3b84) the hash of "opened"
-// (fn_71009c0f1c), then sets the flag at +0x2a1. Names are placeholders.
+// (fn_71009c0f1c), then sets the flag at +0x2a1. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CNavMeshItemComponent.h"

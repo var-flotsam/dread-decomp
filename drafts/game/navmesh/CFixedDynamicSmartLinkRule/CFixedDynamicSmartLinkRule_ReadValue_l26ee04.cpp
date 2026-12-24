@@ -1,7 +1,7 @@
 // navmesh::CFixedDynamicSmartLinkRule's unit (tools/tu_map.py unit 354): reads one value of the rule's
 // tree from a file (a direction by name, flags, a comparison, a cell kind, the side its normal points
-// to) into the rule's root or as a new child of `parent`, then its children. Names and layouts are
-// placeholders.
+// to) into the rule's root or as a new child of `parent`, then its children.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "../../../../src/game/navmesh/CFixedDynamicSmartLinkRule/UnkNavRuleValues_A1_b75.h"

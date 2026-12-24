@@ -1,7 +1,7 @@
 // CCharClassForceUpdateEnvironmentEvent's unit (tools/tu_map.py): when the sub-area manager
 // (g_unk_7101d47360, 0xae8 bytes, created on first use) has a current entry at +0x3f0, forces the
 // environment manager (g_unk_7101d47368, 0x4c8 bytes, created on first use) to that entry's id
-// (+0x98) through fn_7100d8e32c. Names and layouts are placeholders.
+// (+0x98) through fn_7100d8e32c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

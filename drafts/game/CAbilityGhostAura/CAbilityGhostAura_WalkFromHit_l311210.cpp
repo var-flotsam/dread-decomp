@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: probes the navigation mesh along a sweep and walks the sides of the cells from what it
 // hits, one way for the first walk and the other way for the second, for as long as the sweep leaves distance.
-// Returns how far along the sweep the hit is. Names and layouts are placeholders.
+// Returns how far along the sweep the hit is. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -2,7 +2,7 @@
 
 // CComponent: functions of this translation unit that other files call (tools/tu_map.py unit 2684,
 // 0x71010c23cc-0x71010c7284). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHandleOwner_71010c4230;

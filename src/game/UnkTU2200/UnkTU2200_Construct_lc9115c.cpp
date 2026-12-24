@@ -1,5 +1,5 @@
 // Unit 2200 (hint CCutSceneDef): the constructor of the 0x40-byte take record: empty string ids and an empty
-// path id; the plain values are left unset. Names and layouts are placeholders.
+// path id; the plain values are left unset. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

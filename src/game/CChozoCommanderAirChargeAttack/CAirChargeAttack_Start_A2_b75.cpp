@@ -4,7 +4,8 @@
 // range (+0x15d1c / +0x15d24) widened by the tunable's margin (+0x2c of g_tunable_char_class_chozo_commander_air_attack; which bound depends on
 // fn_7101178e6c(anim, 4)), sends the animation a mode-0 request (as src/game_s2/UnkSpitSend.h) and hooks the
 // callback fn_71004263c4 (link at +0x68, handle at +0x80) up to it, as
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and layouts are placeholders.
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

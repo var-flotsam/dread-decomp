@@ -1,7 +1,7 @@
 // Unit 327 (tools/tu_map.py: 0x7100222970-0x710022323c), next to the media::CMovie* units: an object
 // with a worker thread at +0x0, a multi-wait over two events (each with a holder and a "linked"
 // flag), a mutex at +0x338 and a fixed ring of 64 16-byte entries at +0x358 (with a vtable of its
-// own). Names and layouts are placeholders.
+// own). Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include <stdint.h>
 

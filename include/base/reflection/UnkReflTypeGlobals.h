@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Reflected types the hand-written sources pass to the reflection registrations by address

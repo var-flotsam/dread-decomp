@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::snd::SoundHandle: a handle on a playing sound: the record of the sound system's pool slot that

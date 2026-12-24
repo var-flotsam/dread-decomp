@@ -1,6 +1,6 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py): takes the last collider off the removed list
 // for `key` (when its shape fits on screen at the key's position), places it there and maps it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CRntVector.h"

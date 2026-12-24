@@ -1,7 +1,7 @@
 // Two helpers of reflected types (base::reflection::CType's unit, 0x710009c7b4): the dynamic
 // type of an object through a descriptor's getter, and the assignment of a typed value into
 // another type's value (declared in base/reflection/UnkReflTypedPtr.h and
-// base/UnkCloneHelpers.h).
+// base/UnkCloneHelpers.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"

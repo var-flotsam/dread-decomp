@@ -1,6 +1,6 @@
 // CCharClassFXLinkEvent's unit (tools/tu_map.py unit 1790): plays the event's linked effect on an actor
 // whose effects component has the named effect, with the event's offset, rotation and extra name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/math/CVector.h"

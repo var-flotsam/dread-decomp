@@ -1,6 +1,6 @@
 // CCameraComponent's unit (tools/tu_map.py): applies a camera description to the controller its id
 // names (offsets, the values at +0xe4/+0x258) and, when asked, makes that controller the current one
-// unless it already is and is active. Names and layouts are placeholders.
+// unless it already is and is active. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

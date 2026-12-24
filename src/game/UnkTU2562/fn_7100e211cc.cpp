@@ -1,6 +1,6 @@
 // UnkTU2562 (the dropped-item manager's unit): its constructor. Eight drops in place, each registered,
 // seven id/path records, a small dictionary and the defaults around them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CBaseObject.h"

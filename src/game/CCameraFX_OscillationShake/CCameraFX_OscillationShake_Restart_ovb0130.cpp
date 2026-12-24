@@ -1,4 +1,5 @@
-// CCameraFX_OscillationShake's unit (tools/tu_map.py, unit 1170). Names and layouts are placeholders.
+// CCameraFX_OscillationShake's unit (tools/tu_map.py, unit 1170).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraFX_Shake.h"
 #include "types.h"
 

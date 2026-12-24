@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): sets up the beam's state machine (registers its four
 // states once by id and binds their callbacks to the component), then enters state 1 unless entry is held off.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

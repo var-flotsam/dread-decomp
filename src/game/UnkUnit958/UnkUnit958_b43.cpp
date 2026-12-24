@@ -1,6 +1,6 @@
 // Unit 958 (tools/tu_map.py, no name hint). fn_710063c0bc: whether any active entry (flag at +0x28) of
 // the array at +0x8 (count at +0x10, 0x30-byte entries) has no object (+0x20) or an object whose
-// +0x10 is null. Names and layouts are placeholders.
+// +0x10 is null. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkObject_958_b43a2 {

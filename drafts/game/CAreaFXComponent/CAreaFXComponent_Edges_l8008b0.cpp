@@ -1,6 +1,6 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): for each of the four strips around a rectangle, queries
 // the collision tree for what overlaps the strip and spawns an effect over each pair of hits found there.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CAreaFXComponent.h"
 #include "game/UnkBox2D.h"

@@ -1,5 +1,6 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py): the ability's per-frame check. Moves the boost state machine to
-// state 3 when the owner may not keep boosting, else keeps the boost animation in step. Names and layouts are placeholders.
+// state 3 when the owner may not keep boosting, else keeps the boost animation in step.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

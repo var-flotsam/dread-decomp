@@ -6,8 +6,8 @@
 // - TActorTileStatesMap: parallel arrays of 16-byte-element arrays and string-id keys; erase, shrink, copy
 //   construction and insertion, and the key/value pair its iterators give.
 // - the parameter types of the reflected CreateNewTile (fn_710075d430).
-// fn_7100760774 (the map's reserve) is defined in src/base/tunable/CTunable/fn_71001358e0.cpp. Names and
-// layouts are placeholders.
+// fn_7100760774 (the map's reserve) is defined in src/base/tunable/CTunable/fn_71001358e0.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

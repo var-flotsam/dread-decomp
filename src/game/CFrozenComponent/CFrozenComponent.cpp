@@ -1,8 +1,8 @@
 // CFrozenComponent: starts the frozen state (fn_71007fa0c4). Stores the remaining time (+0x58 minus
 // +0x5c of the definition at +0x2d8) at +0x40 and applies it (fn_71007fa144), hands the actor (+0x30)
 // the definition's timeline id (+0x60, +0x30; fn_7100d7c828) and, when the actor has a movement
-// component (+0x218), stops it with a unit-local zero vector (fn_71010d08d4). Names and layouts are
-// placeholders.
+// component (+0x218), stops it with a unit-local zero vector (fn_71010d08d4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMovementComponent.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"

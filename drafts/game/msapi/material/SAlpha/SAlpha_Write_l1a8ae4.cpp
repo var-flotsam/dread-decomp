@@ -1,5 +1,5 @@
 // Unit msapi::material::SAlpha: finds an entry by id (own entries first, then each group's) and copies
-// up to 16 bytes into its data. Names and layouts are placeholders.
+// up to 16 bytes into its data. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cstring>
 

@@ -1,6 +1,6 @@
 // Unit 356 (navmesh query state): asks the navmesh manager whether the query's start cell connects to its
 // target cell, or to any of its target cells (each distinct cell asked once); a query that is not enabled
-// passes. Names and layouts are placeholders.
+// passes. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // Sets two global mode values (0-9). When either changes, marks two flags dirty, records the
 // new values, maps each into a second numbering (0-3 -> 1-4, 4-5 -> 9-10, 6-9 -> 5-8), and
 // passes the mapped pair, twice, to a global callback.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU177.h"
 #include "types.h"

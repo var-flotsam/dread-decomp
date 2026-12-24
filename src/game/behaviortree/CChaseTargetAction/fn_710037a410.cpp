@@ -1,6 +1,7 @@
 // Constructor of an object derived from fn_7100393e68's: sets its vtable, clears its members and sets
 // a few flags and sentinel values (-1 for an index and a float pair). The same initialisation as
 // fn_710037ca84, without the call that one finishes in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBehaviorTree.h"
 #include "game/behaviortree/CChaseTargetAction.h"
 #include "types.h"

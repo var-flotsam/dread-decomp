@@ -1,5 +1,6 @@
 // CEnemyMovement unit: limits a move from `from` to `to`, stopping at the path's ends, at the
-// player's collision or where the navigation's rule says. Names and layouts are placeholders.
+// player's collision or where the navigation's rule says.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

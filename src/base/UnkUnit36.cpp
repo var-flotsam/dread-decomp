@@ -1,8 +1,8 @@
 // Unit 36 of tools/tu_map.py (0x710002a028-0x710002d964, no reflected class; its static initialiser
 // is src/game_s1/fn_710002d840.cpp): an object served by a worker thread. Holds fn_710002d3e0, which
 // posts a request: marks it pending (+0x9), clears the result (+0x450), keeps the caller's event
-// (+0x460, cleared for the answer) and wakes the worker (the event at +0x628). Names and layouts
-// are placeholders.
+// (+0x460, cleared for the answer) and wakes the worker (the event at +0x628).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "types.h"

@@ -1,5 +1,5 @@
 // Unit 2579 (tools/tu_map.py): removes a sensor from the sensor owner's array (the object, when it is a
-// hearing sensor). Names and layouts are placeholders.
+// hearing sensor). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

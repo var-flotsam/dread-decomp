@@ -1,5 +1,6 @@
 // Unit 442: a polyline path (points of 12 bytes: position and a kind word; a closed flag at +0x2c) that
-// also keeps the length of each leg (+0x48) and one word per leg (+0x70). Names are placeholders.
+// also keeps the length of each leg (+0x48) and one word per leg (+0x70).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"

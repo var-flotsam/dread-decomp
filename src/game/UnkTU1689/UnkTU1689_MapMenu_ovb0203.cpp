@@ -1,6 +1,6 @@
 // The map menu's unit (tools/tu_map.py unit 1689, hint GUI::CMapMenuController): the controller's open and
-// close messages and flags, its id list, its state steps, the page list wiring and a few lookups. Names and
-// layouts are placeholders.
+// close messages and flags, its id list, its state steps, the page list wiring and a few lookups.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

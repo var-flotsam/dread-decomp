@@ -1,5 +1,5 @@
 // UnkTU34: step lookup in a keyed float curve (value of the last key not above the input).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCurve {

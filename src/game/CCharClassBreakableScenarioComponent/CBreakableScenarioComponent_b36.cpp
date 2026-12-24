@@ -1,5 +1,5 @@
 // Functions in the CCharClassBreakableScenarioComponent unit (tools/tu_map.py; the
-// CBreakableScenarioComponent side). Names and layouts are placeholders.
+// CBreakableScenarioComponent side). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableVignetteComponent.h"
 #include "game/CCharClassBreakableScenarioComponent.h"
 #include "game/UnkBreakablePart.h"

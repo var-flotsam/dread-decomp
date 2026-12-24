@@ -1,7 +1,7 @@
 // A unit of tools/tu_map.py (63, no reliable name; the registry of base/UnkRegistry.h): the paths a
 // registry's handler lists below a path, each paired with the handler's id and appended to `out`.
-// The handler is the one stored under the path's id in the registry's chained map. Names and layouts
-// are placeholders.
+// The handler is the one stored under the path's id in the registry's chained map.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

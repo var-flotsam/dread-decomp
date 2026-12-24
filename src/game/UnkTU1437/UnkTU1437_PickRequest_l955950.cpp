@@ -1,6 +1,7 @@
 // Unit 1437: picks the action a walker asks its animation for. The movement's own request comes first; without
 // one a standing walker idles (or ends its last walk), and a moving one walks forward or backward by the side
-// its velocity points to. `state` remembers which: 1 idle, 2 forward, 3 backward. Names and layouts are placeholders.
+// its velocity points to. `state` remembers which: 1 idle, 2 forward, 3 backward.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

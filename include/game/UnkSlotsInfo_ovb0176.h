@@ -1,7 +1,8 @@
 #pragma once
 
 // The slot table's state that unit 218 steps every frame (src/game/UnkTU218/UnkTU218_Slots_ovb0215.cpp) and the
-// slot blend reads (src/game/UnkTU253/UnkTU253_SlotBlend_ovb0176.cpp). Names and layouts are placeholders.
+// slot blend reads (src/game/UnkTU253/UnkTU253_SlotBlend_ovb0176.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBoneArray;

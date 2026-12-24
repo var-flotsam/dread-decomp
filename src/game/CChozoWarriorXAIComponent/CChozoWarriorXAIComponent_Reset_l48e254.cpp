@@ -1,6 +1,6 @@
 // CChozoWarriorXAIComponent unit: after the base reset, clears the component's flags and drops its two
 // handles, clears the owner's model flag g_unk_7101649990 and switches off two of the owner's parts.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkSwitchObject.h"

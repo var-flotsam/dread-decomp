@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells base::global::CRntDictionary<u32, GUI::EventHandlerList*> as a member (GUI::CDisplayObject's

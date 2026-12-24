@@ -1,6 +1,6 @@
 // Unit 2644 (sound::CMusicVolumeOverride tunable): constructs the tunable in place: zeroed, the base
 // tunable constructor, its vtable, every volume override set to -1 (unset), then the post-construction
-// virtual call (slot 3). Names and layouts are placeholders.
+// virtual call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

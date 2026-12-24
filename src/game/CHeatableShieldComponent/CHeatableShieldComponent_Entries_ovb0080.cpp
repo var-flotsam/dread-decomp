@@ -4,7 +4,7 @@
 // both arrays freed), the constructor of the four groups of three arrays and a flag (fn_710086abb4), an
 // entry's copy constructor (fn_710086dbb0), and three reflected functions' invokers: fn_710086cc04
 // passes its nine arguments to fn_710086c218; fn_710086d380 adds a name to the named entry's list
-// (+0x20) and fn_710086d530 sets its id at +0x88. Names and layouts are placeholders.
+// (+0x20) and fn_710086d530 sets its id at +0x88. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

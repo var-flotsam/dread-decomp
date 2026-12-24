@@ -1,6 +1,6 @@
 // A path query (tools/tu_map.py unit 1130, no class name). fn_7100707c80: whether the current
 // path node (index at +0x37fc8 into 0x120-byte entries at +0x12ad4) has both links set, when the
-// path at +0x12ac0 is active. Names and layouts are placeholders.
+// path at +0x12ac0 is active. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPathList_b50 {

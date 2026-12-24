@@ -1,6 +1,6 @@
 // From unit 2622 of tools/tu_map.py (0x7100fc71ac-0x7100fc7f6c, no class hint): the load request
 // the user data's owner fills before it starts a scenario load (src/game/UnkUserDataOwner.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100fc7920 and fn_7100fc7500.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

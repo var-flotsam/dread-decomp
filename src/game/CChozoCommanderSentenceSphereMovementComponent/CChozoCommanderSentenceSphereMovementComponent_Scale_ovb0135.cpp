@@ -2,8 +2,8 @@
 // (+0x5dc, over its base radius +0x5e0) to the owner's model part (fn_7101152b90) and its collider
 // (fn_71008640a4, a sphere: fn_7100d618f8), then lifting the owner so the sphere's bottom stays above the
 // navigation mesh point under it (the movement's vf_0x2d8, as
-// src/game/CAutsharpAIComponent/CAutsharpAIComponent_NotAcross_A2_b71.cpp reads it). Names and layouts
-// are placeholders.
+// src/game/CAutsharpAIComponent/CAutsharpAIComponent_NotAcross_A2_b71.cpp reads it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"

@@ -1,6 +1,6 @@
 // Unit 2739: walks the item list at +0xc8 and drops every item that is no longer active, or whose
 // value at vf_0x148 is out of [0, 6] while vf_0x78 is past 6, handing each dropped one to
-// fn_71011a91c4; then finishes with fn_71011a9980. Names and layouts are placeholders.
+// fn_71011a91c4; then finishes with fn_71011a9980. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2739.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Unit 300 of tools/tu_map.py (0x7100211a84-0x710021234c): applying a pair of three-word records
 // (+0x20 and +0x2c of the source) through the target's vf_0xb0, the second only when the first
-// was accepted. Names and layouts are placeholders.
+// was accepted. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRecord300 {

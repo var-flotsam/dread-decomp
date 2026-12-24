@@ -1,6 +1,6 @@
 // CTunableAIManager's unit: takes the first free slot of the kind named by its hash (from one of two sets, by
 // the flag), marks it as used, switches its object on and returns it; null if no slot is free.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkSwitchObject.h"

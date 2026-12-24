@@ -1,5 +1,5 @@
 // CRedenkiSwarmControllerComponent unit (tools/tu_map.py, the name from reflection): dispatches on
-// the state at +0x530 to a virtual or a neighbour. Names are placeholders.
+// the state at +0x530 to a virtual or a neighbour. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRedenkiSwarm_b64a4 {

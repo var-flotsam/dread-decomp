@@ -1,6 +1,6 @@
 // CModelUpdaterComponent unit: advances the timed node fades, moving each named node toward its
 // target position by a fade weight and dropping the nodes whose time has run out.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

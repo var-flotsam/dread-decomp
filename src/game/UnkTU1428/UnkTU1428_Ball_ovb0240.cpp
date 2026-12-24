@@ -1,5 +1,5 @@
 // CMorphBallMovement's unit (hint only; the unit has no reliable name in tools/tu_map.py): functions of the ball movement.
-// Each function is described above its code. Names and layouts are placeholders.
+// Each function is described above its code. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <math.h>
 
@@ -36,8 +36,8 @@
 
 // CMorphBallMovement's unit: whether the ball is free of the checks that block it. Not in mode 2 with a
 // collision component whose id is the one at g_unk_7172739458, not in mode 5, no ignore-collision track
-// on the owner's animation component, and the game manager's fn_7100df5a4c off. Names and layouts are
-// placeholders.
+// on the owner's animation component, and the game manager's fn_7100df5a4c off.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
@@ -95,8 +95,8 @@ bool fn_710094b7c4(UnkMorphBall_b7c4* self) {
 
 // CMorphBallMovement's unit: looks up (and caches at +0x25a0 and +0x25b8) the two components of the
 // owner's object (+0x30, its +0x280) that the ids at +0x2560 and +0x2570 name, then tells the object
-// about the first with a flag that is set while its byte at +0x121 is clear. Names and layouts are
-// placeholders.
+// about the first with a flag that is set while its byte at +0x121 is clear.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkObject;
 struct UnkComponent;
@@ -154,7 +154,8 @@ void fn_7100949970(UnkMorphBall_9970* self) {
 
 // CMorphBallMovement's unit: switches the part the id at +0x2588 names on (fn_710114fe8c), hands it the
 // owner's position (vf_0x10), then turns it about z by the angle of the up vector at +0x248c/+0x2490,
-// taken from a quarter turn and wrapped to be positive (vf_0x18). Names and layouts are placeholders.
+// taken from a quarter turn and wrapped to be positive (vf_0x18).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkObject;
 struct UnkComponent;
@@ -221,7 +222,7 @@ void fn_710094c0ac(UnkMorphBall_c0ac* self) {
 // CMorphBallMovement's unit: the hit flags of a breakable tile group hit, as the movement's
 // fn_71009ecd98 (src/game/UnkTU1501/UnkTU1501_Movement_ovb0152.cpp) gives them without the gun check:
 // bit 0 when fn_71010d9638 accepts the hit and the player is not in the state of fn_7100df5874, plus the
-// flags of the query object for the tile. Names and layouts are placeholders.
+// flags of the query object for the tile. Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkMove_b152;
 struct UnkQueryObj;
@@ -280,7 +281,8 @@ UnkHitFlags_b152 fn_710094dcf0(UnkMorphBall_dcf0* self, UnkHitInfo_dcf0* hit) {
 // CMorphBallMovement's unit: spawns the ball's effect at the owner's position (moved ahead by five
 // times the velocity at +0x1a4 while bit 4 of the flags at +0x1b4 is set), turned half a turn about
 // x when the heading at +0x1d8 points against the delta from +0x2440 to +0x2448, and about z by the
-// heading's angle; as the grapple beam's fn_710081ba20 does. Names and layouts are placeholders.
+// heading's angle; as the grapple beam's fn_710081ba20 does.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkFxObject_ovb0041;
 struct UnkMorphBallFxVtable_75b0 {
@@ -362,7 +364,7 @@ void fn_71009475b0(UnkMorphBall_75b0* self) {
 // effect (+0x228, +0x50) through fn_7100199420, hands the value vf_0x2a8 gives to vf_0x2b0 and, when the
 // object at +0x2280 has a preset path (+0xc0), resolves the preset ids at +0x2370 from
 // "audiopreset:system/snd/presets/" and that name, as fn_7100be4760 does (src/game/CCharClassStopAudioPresetEvent/).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 using base::global::CRntString;
 using base::global::CStrId;

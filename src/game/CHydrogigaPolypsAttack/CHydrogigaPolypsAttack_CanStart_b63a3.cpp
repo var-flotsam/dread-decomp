@@ -1,7 +1,7 @@
 // CHydrogigaPolypsAttack's unit (tools/tu_map.py unit 877): fn_71005b6274. True when the base test
 // (fn_71005b2ec4) holds and, if the owner has a CHydrogigaAIComponent (+0x240) and a target with a
 // helper (+0x208), that helper holds the target neither way (fn_71009e6f9c, fn_71009e6434).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CHydrogigaAttack.h"

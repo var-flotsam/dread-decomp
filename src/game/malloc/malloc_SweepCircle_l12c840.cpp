@@ -1,5 +1,6 @@
 // Unit 110 (2D geometry): a moving point against a circle. On a hit it fills the contact: the point,
-// the normal at it, the opposite normal and the fraction of the path. Names and layouts are placeholders.
+// the normal at it, the opposite normal and the fraction of the path.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

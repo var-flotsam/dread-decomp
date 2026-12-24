@@ -1,4 +1,5 @@
-// CMorphBallMovement's unit: a bool setter at +0x23b0 that writes only on change. Names are placeholders.
+// CMorphBallMovement's unit: a bool setter at +0x23b0 that writes only on change.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMorphBallMovement_A5_b65 {

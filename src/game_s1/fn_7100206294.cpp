@@ -2,6 +2,7 @@
 // current one (read through fn_710002614c): copies it in, marks the matrix valid and clears the
 // flags in g_unk_716e598cf0, marks the node dirty, then hands the position from the node's
 // virtual at 0x98 to the sphere at +0x80 (fn_7100216978).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

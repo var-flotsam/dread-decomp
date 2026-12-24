@@ -1,6 +1,7 @@
 // CChozoCommanderBeamBurstAttack's unit: the burst's update, by state. 0 waits until the target is close
 // enough and starts the burst; 1 aims, then charges; 2 charges, then casts the beam; 3 turns the beam and
-// hurts what it hits; 4 sends the fired request once. Names and layouts are placeholders.
+// hurts what it hits; 4 sends the fired request once.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

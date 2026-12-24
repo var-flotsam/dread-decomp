@@ -1,6 +1,7 @@
 // CAutclastChargeAttack's unit: while the charge lasts, counts its timer down, grows a rotated box in front
 // of the owner and, when the player's body touches it (and the player is not speed-boosting or
-// shinesparking), sends the player's life component a damage request. Names and layouts are placeholders.
+// shinesparking), sends the player's life component a damage request.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

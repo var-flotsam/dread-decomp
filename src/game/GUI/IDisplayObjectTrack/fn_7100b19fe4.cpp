@@ -1,6 +1,6 @@
 // Destructors of a class (vtable 0x7101a9a628) with a string at 8 and an array (base::global::CRntVector's
 // layout) of 0x38-byte records holding a string at 8: the records are destroyed and the array
-// freed, then the string.
+// freed, then the string. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

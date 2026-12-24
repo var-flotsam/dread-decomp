@@ -1,5 +1,6 @@
 // Unit 2523 (CEntity's unit): the point on the ground below an entity (or below a given point), found by
-// casting a segment 2000 units down and lifted by the entity's standing height. Names and layouts are placeholders.
+// casting a segment 2000 units down and lifted by the entity's standing height.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"

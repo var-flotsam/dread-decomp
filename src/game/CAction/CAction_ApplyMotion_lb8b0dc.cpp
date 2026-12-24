@@ -1,6 +1,6 @@
 // CAction's unit (timeline motion): applies the motion an action makes from `time` over `step` seconds, when it has one
 // of the motions asked for. An action that loops goes on from its start with what is left of the step.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cmath>
 

@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): an AI component's second and third path candidates: among the navigation
 // mesh cells in a box around the target, the nearest upward side that a vertical side follows at the end the
-// target is nearest to, and the side the target is on. Names and layouts are placeholders.
+// target is nearest to, and the side the target is on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "base/math/CVector.h"

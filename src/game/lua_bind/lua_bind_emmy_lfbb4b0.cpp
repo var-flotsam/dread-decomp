@@ -1,6 +1,6 @@
 // lua_bind's unit (tools/tu_map.py): a script binding that finds an entity's door-like logic object
 // (fn_710055b104) and a second entity by name, and when the second one's AI component is a
-// CEmmyAIComponent, hands it the first object. Names and layouts are placeholders.
+// CEmmyAIComponent, hands it the first object. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

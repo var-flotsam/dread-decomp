@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "reflected/CGun.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // animtree::CAnimatedNode's unit: an update step that sets the player's looping flag, advances it by the
 // context's time, blends the player's motion into the context's two motion parts around it while the
-// motion has a mode, then runs the shared update (fn_71002dfbec). Names and layouts are placeholders.
+// motion has a mode, then runs the shared update (fn_71002dfbec).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

@@ -1,7 +1,7 @@
 // CSabotoruTurnInDoorAttack: fn_7100673b60 runs the attack base step (fn_71003609b8), then, when the
 // weak handle at +0x50 still has a target, hands the target the object at +0x38 (fn_710117b3f0) and
 // drops the handle (as fn_71005c7210); finally tells the actor's AI component (+0x240), when it is
-// a CSabotoruAIComponent, fn_7100679410 with 1. Names and layouts are placeholders.
+// a CSabotoruAIComponent, fn_7100679410 with 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSabotoruAIComponent.h"

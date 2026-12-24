@@ -1,8 +1,8 @@
 // An event scenario component reading its "EventFinished" flag (tools/tu_map.py: the
 // CCharClassEventScenarioComponent unit): looks the property's name up in the component's key list
 // (+0xb8, count +0xc0; the values, 16 bytes each, at +0xb0) and, when the game manager's blackboard
-// has the section named by the current scenario id, reads the flag into +0x1ed. Names and layouts
-// are placeholders.
+// has the section named by the current scenario id, reads the flag into +0x1ed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventScenarioComponent.h"

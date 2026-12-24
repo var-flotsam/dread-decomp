@@ -1,8 +1,8 @@
 // Creates an object through the global allocator from a type description: the description is
 // chosen by whether the source's type id is the global's, checked with the is-kind-of test
 // (fn_710009d50c), and, when it has a constructor hook (CType::m_construct), its storage is allocated
-// (CType::m_size, alignment 8) and constructed through the hook. Returns the object or null. Names and
-// layouts are placeholders.
+// (CType::m_size, alignment 8) and constructed through the hook. Returns the object or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2527.h"

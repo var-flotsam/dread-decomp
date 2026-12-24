@@ -1,7 +1,7 @@
 // CAudioComponent unit (tools/tu_map.py): updating the listener. When the component's actor (+0x30) is
 // the player, the sound manager gets the actor's position (+0x44, +0x54, +0x64, the matrix's translation)
 // with the vectors at +0xd0 and +0xdc (fn_710010807c); then it always gets those with the one at +0xc4
-// (fn_7100108084). Names and layouts are placeholders.
+// (fn_7100108084). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkGameManager.h"

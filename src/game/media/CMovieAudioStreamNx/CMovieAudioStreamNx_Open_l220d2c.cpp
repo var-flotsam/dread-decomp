@@ -1,5 +1,6 @@
 // media::CMovieAudioStreamNx (unit 326): opens the movie's audio output, sets up a resampler when the
-// output's rate differs from the movie's, and queues four zeroed buffers. Names and layouts are placeholders.
+// output's rate differs from the movie's, and queues four zeroed buffers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stddef.h>
 
 #ifdef NNSDK

@@ -2,8 +2,8 @@
 
 // The AI component of the boss character classes (the unit tools/tu_map.py names after
 // CCharClassBossAIComponent). The concrete components derive from it and add their own members
-// from +0x528. Only the members the sources share are spelled out; the name and the layout are
-// placeholders.
+// from +0x528. Only the members the sources share are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Copy constructors of a 0x40-byte record: plain fields up to 0x2c, a string id at 0x30 (retained
 // by base::global::CStrId's copy) and a word at 0x38 (fn_71001b3a3c, fn_71001b3a94). They have no
-// direct callers.
+// direct callers. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

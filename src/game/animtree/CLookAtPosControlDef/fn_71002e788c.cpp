@@ -1,5 +1,6 @@
 // Assignment operator of a record of two string ids and 16 and 20 bytes of other data (after a first word
 // that isn't copied): the first id is copied, the second is moved (the source keeps the empty id).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

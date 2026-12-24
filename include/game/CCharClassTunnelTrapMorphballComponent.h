@@ -2,7 +2,7 @@
 
 // CCharClassTunnelTrapMorphballComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1560,
 // 0x7100a42d70-0x7100a45414). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

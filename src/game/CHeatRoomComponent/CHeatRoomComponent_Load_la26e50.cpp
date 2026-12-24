@@ -2,7 +2,8 @@
 // current heat parameters as fn_7100a26758 does, reads the room's stored state (under the owner's name in
 // the current scenario's blackboard section, as CHeatRoomComponent_b49.cpp stores it), switches the entity
 // at +0x18 to it, and when it is on at full strength hands that strength to every part's effect object
-// (slot 0x168); then refreshes the room (fn_7100a26828). Names and layouts are placeholders.
+// (slot 0x168); then refreshes the room (fn_7100a26828).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassBaseTriggerComponent.h"

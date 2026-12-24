@@ -1,6 +1,6 @@
 // Returns the lazily constructed sound system (include/game/UnkAtkSystem.h; its constructor is
 // fn_7101213858). The getter is a template in the original: the guard and the object are weak
-// and reached through the GOT.
+// and reached through the GOT. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkSystem.h"
 #include "types.h"
 

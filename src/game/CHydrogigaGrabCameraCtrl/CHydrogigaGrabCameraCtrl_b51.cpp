@@ -1,6 +1,7 @@
 // CHydrogigaGrabCameraCtrl (unit 1324): after the base update, hands the game manager the pending
 // camera id at +0x1d8 and clears it; while the timer at +0x1ec runs, resets the manager's blend
-// (fn_7100df6c78) and clears the timer and the id at +0x1f8. Names and layouts are placeholders.
+// (fn_7100df6c78) and clears the timer and the id at +0x1f8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"

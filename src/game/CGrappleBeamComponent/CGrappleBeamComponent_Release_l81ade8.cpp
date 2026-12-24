@@ -1,6 +1,6 @@
 // Unit 1277 (CGrappleBeamComponent): while the grapple is held (+0x715), checks whether it should let go
 // and moves the component's state machine (+0x480) to state 1 or, from state 3, to state 4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"

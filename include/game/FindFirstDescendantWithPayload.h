@@ -2,7 +2,7 @@
 
 // FindFirstDescendantWithPayload: functions of this translation unit that other files call (tools/tu_map.py unit 212,
 // 0x7100194a9c-0x710019545c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRecord98_b54a1;

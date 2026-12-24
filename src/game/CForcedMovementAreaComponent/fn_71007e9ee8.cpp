@@ -1,7 +1,7 @@
 // CForcedMovementAreaComponent's unit (tools/tu_map.py unit 1256): fn_71007e9ee8 handles a collider touching
 // the area: it registers the area with the sub-area manager (placing its push direction from the toucher when
 // it has none), runs the emmy door logic, and either flags the central unit's emmy or pushes the toucher.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

@@ -1,6 +1,6 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py unit 435): stops the speed booster. While active, swaps the
 // player's timeline ids by the movement state and `on`, re-arms the shinespark ids when it is charged, then
-// calls fn_71002f9460(self, 0). Names and layouts are placeholders.
+// calls fn_71002f9460(self, 0). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

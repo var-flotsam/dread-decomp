@@ -1,6 +1,6 @@
 // CFXComponent's unit: grows the effect list's parallel arrays (0x20-byte entries at +0x0, string-id names
 // at +0x8, count +0x10, capacity +0x14, allocator +0x20) to `capacity`: the entries are copied over, the
-// names moved over and released. Names and layouts are placeholders.
+// names moved over and released. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

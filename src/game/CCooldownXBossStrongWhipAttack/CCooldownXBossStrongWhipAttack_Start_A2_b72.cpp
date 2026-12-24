@@ -1,7 +1,7 @@
 // CCooldownXBossStrongWhipAttack's unit (tools/tu_map.py): the attack's start, as fn_71004c98dc
 // (src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp): after fn_71004c1944 and setting +0x70
 // to -1, hooks the callback fn_71004cb0e8 (link at +0x78, handle at +0x90) up to the object the owner (+0x8)
-// tracks at +0x220. Names and layouts are placeholders.
+// tracks at +0x220. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"

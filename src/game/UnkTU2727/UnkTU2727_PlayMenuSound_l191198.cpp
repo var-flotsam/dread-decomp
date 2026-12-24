@@ -1,6 +1,6 @@
 // UnkTU2727 (main menu script unit): starts a sound (group 7, volume 1.4) unless the one already
-// started through this object is still playing; the handle is kept at +0x440. Names and layouts are
-// placeholders.
+// started through this object is still playing; the handle is kept at +0x440.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

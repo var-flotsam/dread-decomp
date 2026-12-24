@@ -1,5 +1,5 @@
 // CMeleeComponent's unit: copies a hit description, swaps its two ends (handles and points), flips its
-// ratio and hands the copy to the target's handler. Names and layouts are placeholders.
+// ratio and hands the copy to the target's handler. Inferred names, layouts and comments are unchecked unless marked.
 #include <utility>
 
 #include "base/CountedRef.h"

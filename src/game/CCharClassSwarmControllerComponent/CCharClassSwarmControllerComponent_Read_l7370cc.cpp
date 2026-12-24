@@ -1,7 +1,7 @@
 // CCharClassSwarmControllerComponent's unit: the component's read. After the base read, each of its three
 // id lists is emptied and refilled from the file (a count, then that many strings), the two groups of path
-// resources are set from three texts each, and +0xdc caches the square of +0xd8. Names and layouts are
-// placeholders.
+// resources are set from three texts each, and +0xdc caches the square of +0xd8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -2,8 +2,8 @@
 
 // Checked casts of reflected objects (ReflectedObject, CClass.h): the object's class (vtable
 // slot 0) is tested against a class descriptor with fn_710009d50c (an is-kind-of test). Overrides that call their base and
-// then cache a cast pointer are instantiated per copy by tools/gen_clones.py. Names are
-// placeholders inferred from the code.
+// then cache a cast pointer are instantiated per copy by tools/gen_clones.py.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflValue.h"

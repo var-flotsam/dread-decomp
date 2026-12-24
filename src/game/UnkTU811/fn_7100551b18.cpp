@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): fn_7100551b18 answers a message by its string id: for one id it
 // lets the grab object at +0x260 go (when the bumped-track check is armed, only for that class) and
-// returns 2; for another it tells whether the bumped-track check holds. Names and layouts are placeholders.
+// returns 2; for another it tells whether the bumped-track check holds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

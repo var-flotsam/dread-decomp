@@ -1,5 +1,5 @@
 // A unit of the shader loading code (tools/tu_map.py: unit 204): the path of a shader binary,
-// "system/shd/<name>_nx.bshdat", as a file-path id.
+// "system/shd/<name>_nx.bshdat", as a file-path id. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CFilePathStrId.h"

@@ -1,6 +1,7 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): member-wise assignments of small settings
 // structs, the string-id/value arrays of its transitions (resize, set-at, push-back, assign), the
-// iterator values over them and a keyed chained map's insert. Names and layouts are placeholders.
+// iterator values over them and a keyed chained map's insert.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkClone.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells CCharClassSceneModelAnimationComponent's `animations`: its reader (fn_71009f1f60) reads the scene models'

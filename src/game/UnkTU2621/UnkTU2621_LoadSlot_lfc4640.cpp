@@ -1,7 +1,7 @@
 // Unit 2621 (the save system): loads a save slot. Records the slot's path (without its "savedata://"
 // prefix) and the path itself, reads the slot's file and the "common" file of its directory into two
 // game blackboards, and when both read, takes the profile name from the second and reads the slot's
-// values from the two. Names and layouts are placeholders.
+// values from the two. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkNoArg.h"
 #include "base/UnkHashStream.h"

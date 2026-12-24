@@ -4,7 +4,7 @@
 // bytes). Each element type has a vtable of its own, which the list's constructor and destructor
 // store by hand, so the vtable is a plain pointer here and each list keeps its constructor and
 // destructor (the destructor stores the vtable, then usually Clear or ClearDestroying). The count
-// is UnkLinkedList's union member. Names are placeholders.
+// is UnkLinkedList's union member. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkLinkedList.h"
 #include "types.h"

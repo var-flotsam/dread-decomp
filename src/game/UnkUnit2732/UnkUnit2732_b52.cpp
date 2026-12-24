@@ -1,6 +1,6 @@
 // Unit 2732 (tools/tu_map.py; no reflected class): a list of objects (count, head, tail, allocator at
-// +0x8..+0x20, nodes of value and next), the same shape as src/game_lo/fn_710070f240.cpp. Names and
-// layouts are placeholders.
+// +0x8..+0x20, nodes of value and next), the same shape as src/game_lo/fn_710070f240.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2732.h"
 #include "types.h"

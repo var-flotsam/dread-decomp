@@ -1,6 +1,6 @@
 // The static initialiser of GUI::CDisplayObjectContainer's unit (helpers in game/UnkTUInit.h): the
 // header, the pointer and iterator types of the container vector, its key-element value types, the
-// vector type itself, and the class. Names and layouts are placeholders.
+// vector type itself, and the class. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // Unit 1115 (tools/tu_map.py, no class name): the registry deletes the object at an index, takes it out
-// of its id index and files the remaining objects again. Names and layouts are placeholders.
+// of its id index and files the remaining objects again.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1115.h"

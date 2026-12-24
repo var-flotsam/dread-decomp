@@ -1,6 +1,6 @@
 // CCharClassLiquidPoolComponent (tools/tu_map.py unit 1394): fn_71009000bc, the constructor. On the damage
 // trigger base (fn_7100a45a30): the vtable, a callback bound to this object, five empty paths, an empty
-// 2D bounding box and a flag in the base. Names and layouts are placeholders.
+// 2D bounding box and a flag in the base. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"

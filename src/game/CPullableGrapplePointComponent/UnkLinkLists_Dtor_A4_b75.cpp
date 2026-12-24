@@ -2,7 +2,7 @@
 // first word: the destructor clears every back pointer, empties the three arrays and frees them in reverse order.
 // Four identical copies, one per unit (tools/tu_map.py): CPullableGrapplePointComponent (fn_710082c928),
 // CMultiLockOnBlockComponent (fn_7100882460), CMorphBallLauncherComponent (fn_710088602c) and CItemLifeComponent
-// (fn_71008e03dc). Names and layouts are placeholders.
+// (fn_71008e03dc). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

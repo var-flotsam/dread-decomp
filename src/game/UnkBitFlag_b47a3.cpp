@@ -1,5 +1,5 @@
 // Unit of 0x7100faced0 (tools/tu_map.py, no name hint): sets or clears one bit of the mask at +0x178 when it
-// differs. Names and layouts are placeholders.
+// differs. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBitMaskHolder_b47a3 {

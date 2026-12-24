@@ -4,8 +4,8 @@
 // fn_7100aff9fc lays out the row of entry `index` of the menu data: the label (vf_0x40) and the
 // entry's name (+0x30 of the element fn_7100affc6c gives) are copied, and a name starting
 // "[SUBMENU]" (fn_710007f240) splits the row 70/30 between the text (+0x230) and the submenu marker
-// (+0x238); otherwise the text takes the whole row and the marker is hidden. Names and layouts are
-// placeholders.
+// (+0x238); otherwise the text takes the whole row and the marker is hidden.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

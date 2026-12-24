@@ -1,5 +1,5 @@
 // Unit CRailCameraCtrl: blends two poses (position, direction) by a factor; the direction is renormalised.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Vector3.h"

@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 146 (no class hint): returns a copy of the shared pointer held at +0x18 (one
-// more owner). Names are placeholders.
+// more owner). Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "types.h"

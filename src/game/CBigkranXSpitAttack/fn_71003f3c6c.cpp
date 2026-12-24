@@ -1,4 +1,5 @@
 // CBigkranXSpitAttack (reflection: size 0x128): its copy constructor, out of line.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "game/UnkMember_7100331c7c.h"
 #include "game/UnkWord12.h"

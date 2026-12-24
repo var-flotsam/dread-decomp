@@ -1,7 +1,8 @@
 // CChozoCommanderEnergyShardsAttack's unit (tools/tu_map.py unit 647): launches the energy shards. With
 // a shard actor already out it is released and the attack moves on; otherwise the shard actor is spawned
 // and held through a weak handle, placed at the owner (or at the owner's launch point) facing the middle
-// of the commander's range, and its movement is aimed there. Names and layouts are placeholders.
+// of the commander's range, and its movement is aimed there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkMatrix44Words.h"

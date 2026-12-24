@@ -3,8 +3,8 @@
 // gun's entry (+0x1874) in g_unk_71726af0b0 for slot 3 (fn_7100ed6af0) and, when the owner has its
 // sub-object at +0x220 and vtable slot 0x60 says yes, sends it one hash with mode 0 (as UnkSpitSend,
 // src/game_s2/UnkSpitSend.h) and another under kind 0x5d523009b8f43e5f with mode 0x80 and second
-// descriptor g_anim_time_ref_end; then clears the flags at +0x1880 and +0x18e8. Names are
-// placeholders.
+// descriptor g_anim_time_ref_end; then clears the flags at +0x1880 and +0x18e8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../UnkNamedSend_b54.h"
 #include "game/CAbilityEnergyWave.h"

@@ -1,6 +1,6 @@
 // CCharacterMovement unit (tools/tu_map.py, the name from reflection): asks the object at +0x158 of the
 // owner for a pair of 3D vectors (virtual slot 5, given its sub-object at +8), projects both onto the
-// XY plane and returns the negated Y of the first. Names are placeholders.
+// XY plane and returns the negated Y of the first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

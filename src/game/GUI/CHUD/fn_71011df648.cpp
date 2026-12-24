@@ -1,6 +1,6 @@
 // Constructor of a GUI object: runs the base constructor (fn_71011d8d24), sets the vtable and
 // default-initialises the rest, including two arrays, ten callbacks bound to itself and two
-// string ids copied from the global defaults.
+// string ids copied from the global defaults. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -2,7 +2,7 @@
 // (hashed by the two words at +0x30 of the object; the layout of src/game/CActor/CActor_PtrMapErase_b61.cpp):
 // the node is unlinked from its bucket chain (+0x40) and the list of all nodes (prev +0x30, next +0x38),
 // destroyed with fn_710024515c and freed through the map's allocator. Returns the node before it in
-// the list. Names and layouts are placeholders.
+// the list. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CBossAIComponent unit: the step after the base one (fn_7100369650). Unless the settings say otherwise,
 // stores the positions of the two named landmarks, then reads the linked boss's blackboard flag named
-// after its actor. Names and layouts are placeholders.
+// after its actor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

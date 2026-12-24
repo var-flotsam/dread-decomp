@@ -1,5 +1,5 @@
 // Unit 2566 (minimap manager): removes the first string id equal to `id` from an array of ids,
-// moving the later ones down. Names and layouts are placeholders.
+// moving the later ones down. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

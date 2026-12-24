@@ -1,4 +1,5 @@
 // The copy constructors of UnkUnit2601_VecCopy_b56.h.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkUnit2601_VecCopy_b56.h"
 
 void fn_7100f85f00(UnkPathRecordVec_b56* self, const UnkPathRecordVec_b56* other) { self->CopyFrom(*other); }

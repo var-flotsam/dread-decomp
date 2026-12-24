@@ -1,6 +1,7 @@
 // navmesh::CNavMesh: whether going round the corner after side `*side` of cell `*cell` (forwards or
 // backwards) through crossable edges leads somewhere other than the start edge's neighbour; true for an id
-// out of range or a side that cannot be crossed with `flags`. Names and layouts are placeholders.
+// out of range or a side that cannot be crossed with `flags`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshCell.h"
 #include "types.h"
 

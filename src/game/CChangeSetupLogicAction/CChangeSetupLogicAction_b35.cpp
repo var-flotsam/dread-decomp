@@ -1,6 +1,6 @@
 // A constructor in the CChangeSetupLogicAction unit: the base constructor fn_7100a55aa4, the vtable, an
-// empty string id at +0x10, then the flags at +0x18 and +0x1a set (+0x19 cleared). Names and layouts are
-// placeholders.
+// empty string id at +0x10, then the flags at +0x18 and +0x1a set (+0x19 cleared).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

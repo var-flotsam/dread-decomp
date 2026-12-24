@@ -1,6 +1,6 @@
 // Unit 2666 (lua_bind): a script binding that asks the music manager to play a music file ("LuaMusic") in a
 // slot, with its loop points and count, two fade times and a value; the volume is the manager's own for the
-// file. Names and layouts are placeholders.
+// file. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCopyVec_b56.h"
 #include "base/global/CFilePathStrId.h"

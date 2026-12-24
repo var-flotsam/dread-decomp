@@ -1,5 +1,5 @@
 // Unit 809's pose picker (tools/tu_map.py hint "CCharClassEmmyMovement"): the table entry of the
-// movement for the owner's current situation. Names and layouts are placeholders.
+// movement for the owner's current situation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

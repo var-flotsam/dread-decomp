@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells the reflected collections of owned objects that one or two components hold as members: the ice of a

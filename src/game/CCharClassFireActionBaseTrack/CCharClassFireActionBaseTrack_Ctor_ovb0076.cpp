@@ -1,6 +1,6 @@
 // CCharClassFireActionBaseTrack's unit (tools/tu_map.py): a constructor on the middle class
 // (fn_7100d2c4e0) whose class vtable is 0x7101aa6cd8, with four string ids from 0x38 copied from
-// the global empty id and a cleared byte at 0x58. Names and layouts are placeholders.
+// the global empty id and a cleared byte at 0x58. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CStrId.h"
 #include "types.h"

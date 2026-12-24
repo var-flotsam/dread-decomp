@@ -2,7 +2,7 @@
 // Resets a three-state value holder (state at +0x38): state 1 holds an id/value element at
 // +0x18, which is destroyed (its base vtable is restored, then its string id released);
 // state 2 holds nothing to destroy. Both go back to state 0; any other state is left alone.
-// Six copies, one per element type.
+// Six copies, one per element type. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU936.h"
 #include "types.h"

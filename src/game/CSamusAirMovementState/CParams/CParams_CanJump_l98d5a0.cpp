@@ -2,7 +2,7 @@
 // air. The movement (+0x38) must allow it (fn_71009e75e8) with nothing left at +0x51ac, and the game manager
 // must not block it. With the tunable's flag (+0x23) it may; otherwise, with ITEM_DOUBLE_JUMP (and the
 // manager's byte at +0x430 clear) or ITEM_SPACE_JUMP in the owner's (+0x30) inventory (+0x270), the player's
-// state fn_7100df5874 decides. Names and layouts are placeholders.
+// state fn_7100df5874 decides. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

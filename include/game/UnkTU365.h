@@ -2,7 +2,7 @@
 
 // UnkTU365: functions and globals of this translation unit that other files use (tools/tu_map.py unit 365,
 // 0x7100288e2c-0x71002ac2f4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCountedRef_l2a6d38.h"

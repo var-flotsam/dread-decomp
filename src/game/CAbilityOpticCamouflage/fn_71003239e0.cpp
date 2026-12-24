@@ -1,6 +1,7 @@
 // CAbilityOpticCamouflage (unit 432): after the ability base step (fn_71002f9de8), marks +0x390 and, in
 // state 6, moves the listener at +0x3a0 from the gun component it watched to the actor's current one
-// (+0x2a8), then clears the flag at +0x35c of the actor's +0x228 part. Names and layouts are placeholders.
+// (+0x2a8), then clears the flag at +0x35c of the actor's +0x228 part.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbility.h"
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CGunComponent.h"

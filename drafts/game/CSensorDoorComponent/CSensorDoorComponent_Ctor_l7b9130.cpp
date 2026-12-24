@@ -1,5 +1,6 @@
 // CSensorDoorComponent unit: constructor. Runs the component base constructor, sets the vtable and
-// default field values, then the base object's default-value pass. Names and layouts are placeholders.
+// default field values, then the base object's default-value pass.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "game/CComponent.h"

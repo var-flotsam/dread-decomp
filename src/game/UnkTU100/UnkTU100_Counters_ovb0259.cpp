@@ -1,8 +1,8 @@
 // Unit 100's counters (tools/tu_map.py; no class hint): a limit and an array of counters keyed by id,
 // each with its own limit and a count of uses. The array's element accessor (grows on demand), the
 // use counting (adds a counter with the shared limit for a new key) and the load from a file (the
-// shared limit, then the counters with their limits and keys by name hash). Names and layouts are
-// placeholders.
+// shared limit, then the counters with their limits and keys by name hash).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkHashStream.h"

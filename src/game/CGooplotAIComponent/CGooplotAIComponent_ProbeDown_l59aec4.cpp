@@ -1,5 +1,6 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): probes the collision tree straight down from the owner's
-// position, 10 units past its radius at +0x37c, and gives the hit. Names and layouts are placeholders.
+// position, 10 units past its radius at +0x37c, and gives the hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"

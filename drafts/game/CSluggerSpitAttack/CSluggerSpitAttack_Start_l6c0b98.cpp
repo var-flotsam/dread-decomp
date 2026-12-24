@@ -1,5 +1,6 @@
 // CSluggerSpitAttack unit: the attack's start. Listens to the owner's animation, picks the facing from the
-// owner's matrix, hands it to the owner's facing and effect sink, then aims. Names and layouts are placeholders.
+// owner's matrix, hands it to the owner's facing and effect sink, then aims.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

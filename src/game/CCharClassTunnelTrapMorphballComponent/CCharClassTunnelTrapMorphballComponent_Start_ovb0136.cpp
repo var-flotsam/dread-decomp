@@ -11,7 +11,8 @@
 // does, the player's forced movement told "ForcedMovementAreaComponent" (a function-local static id), and
 // the target link dropped; false when the player has no forced movement object. fn_7100a435b0 is the
 // component's destructor body (the parts, the id table at +0x80, the id at +0x78 and the target link at
-// +0x50 destroyed, then the component base's fn_71010c4194). Names and layouts are placeholders.
+// +0x50 destroyed, then the component base's fn_71010c4194).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

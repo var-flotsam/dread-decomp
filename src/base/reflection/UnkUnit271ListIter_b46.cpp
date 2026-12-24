@@ -1,7 +1,7 @@
 // base::reflection's unit 271 (tools/tu_map.py): iterators of reflected linked lists (next node at
 // +0x10, payload at +8) whose current element is kept in a two-state variant with a trivially
 // destructible value (state 1 holds a value, state 2 a pair of pointers: the node and its payload).
-// Advancing, assigning and starting one. Names and layouts are placeholders.
+// Advancing, assigning and starting one. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkListNode_b46a1_271 {

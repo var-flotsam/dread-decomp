@@ -1,6 +1,7 @@
 // Unit 330 of tools/tu_map.py: under the player's mutex, takes each finished track id from the movie
 // extractor and hands it to the matching movie stream; when the extractor reports the end (0x2000), every
-// movie stream gets one last call. True on success or end. Names and layouts are placeholders.
+// movie stream gets one last call. True on success or end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

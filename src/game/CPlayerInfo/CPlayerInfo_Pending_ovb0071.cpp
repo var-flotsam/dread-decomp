@@ -4,7 +4,7 @@
 // gravity-suit flag at +0x8e when the message's id is ITEM_GRAVITY_SUIT and tells fn_7100f0be58 about a
 // change; fn_7100f0c988 counts down the timed entries (map at +0x320, 0x30-byte values) and erases the
 // finished empty ones; fn_7100f0dd3c stops the effect behind the handle at +0x260 and frees +0x138;
-// fn_7100f0bc50 resets everything. Names and layouts are placeholders.
+// fn_7100f0bc50 resets everything. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

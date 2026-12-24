@@ -3,7 +3,7 @@
 // the source's capacity and pushes a copy of each source element, through that type's own
 // out-of-line Truncate, Reserve and PushBack. fn_710090cf20 is in the CCharClassWaterPoolComponent
 // unit, fn_7100a3b7f4 in CChangeStateDoorsLogicAction's, fn_7100a955cc in CThermalDeviceComponent's.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChangeStateDoorsLogicAction.h"
 #include "game/CCharClassWaterPoolComponent.h"
 #include "game/UnkCallbackSet_7101a33fa0.h"

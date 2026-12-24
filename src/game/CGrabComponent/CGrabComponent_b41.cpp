@@ -1,6 +1,6 @@
 // CGrabComponent unit (tools/tu_map.py, the name from reflection): a reflected getter of whether
 // either of the component's two links (+0xc8, +0xd0) holds a target (its +0x10), as a reflected
-// bool. Names and layouts are placeholders.
+// bool. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CCutsceneComponent unit (1208): the reflected invoker of fn_71007a9d8c (CCutsceneComponent_b40.cpp), inlined:
 // places the cutscene object at +0x200 at the actor's position plus the current take's offset and returns an
-// empty reflected value. The types repeat CCutsceneComponent_b40.cpp's. Names and layouts are placeholders.
+// empty reflected value. The types repeat CCutsceneComponent_b40.cpp's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

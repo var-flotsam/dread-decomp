@@ -2,7 +2,8 @@
 // follows, if any: the fall timer starts at 0 when that one has a movement of its own and at -1 otherwise, the
 // ledge byte at +0x2608 is copied to both grab bytes, and the slow-motion flag (+0x2308) is raised when the
 // other movement had +0xf9 set while the game manager's slow motion is on and not paused. Then the push timer
-// and its direction are cleared, as are the six words at +0x2cdc. Names and layouts are placeholders.
+// and its direction are cleared, as are the six words at +0x2cdc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
 #include "types.h"

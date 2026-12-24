@@ -1,5 +1,6 @@
 // CQuetzoaChargeAttack's unit: sweeps the owner's collision shape from `from` along the charge direction,
-// writes the stop point to `out` and tells whether something solid is there. Names and layouts are placeholders.
+// writes the stop point to `out` and tells whether something solid is there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"

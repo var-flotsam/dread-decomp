@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): the AI component's update: advances its timers by `dt`, tracks whether
 // the AI is ignored, refreshes the path flags, runs the per-frame steps and clears three blackboard flags.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

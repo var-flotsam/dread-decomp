@@ -1,7 +1,7 @@
 // GUI::CLabel unit (tools/tu_map.py, unit 2752): after the display object's handler (fn_71011cf70c), when a page
 // is pending (+0x314 positive) it becomes the current one (+0x310); on a change the object's vf_0xa0 runs once
 // (+0x184). Then the range at +0x318 is reset to (-1, 1) and the callbacks at +0x198 are told `true`.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "game/UnkGuiDisplayObject.h"

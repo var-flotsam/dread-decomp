@@ -1,8 +1,8 @@
 // CGrabComponent unit (tools/tu_map.py unit 2709): the component's destructor. Takes the component
 // out of the registry of grabbing components, unregisters the object at +0x1e0, then destroys the
 // members (the grab id, the grab description at +0xf8, four counted links, three arrays whose first
-// one's entries point to slots that are cleared) and the component base. Names and layouts are
-// placeholders.
+// one's entries point to slots that are cleared) and the component base.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"

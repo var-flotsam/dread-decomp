@@ -2,7 +2,7 @@
 
 // CMainMenuComposition: functions of this translation unit that other files call (tools/tu_map.py unit 1688,
 // 0x7100b3699c-0x7100b37360). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // Unit 301 (tools/tu_map.py): the view box (a box with virtual accessors, src/base/spatial/UnkFrustumCull.cpp,
 // followed by its corners quantised to tenths): its default constructor (a box of the largest range,
 // fn_710021234c), its copy of another box (fn_7100212438) and growing a box to take in a range of
-// boxes (fn_710021257c). Names and layouts are placeholders.
+// boxes (fn_710021257c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkSphere.h"

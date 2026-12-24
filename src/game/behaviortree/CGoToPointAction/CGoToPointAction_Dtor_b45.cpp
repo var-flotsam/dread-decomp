@@ -1,7 +1,7 @@
 // behaviortree::CGoToPointAction's destructors: its vtable, its path object (0x50, destroyed by
 // fn_71002ad0dc) and a string id (0x30) destroyed, then the base's destructor fn_7100393ea0 (the shape of
-// fn_7100da619c and fn_7100da621c, src/game/sound/UnkMusicTrigger_Unit2538_Dtor_b44.cpp). Names and
-// layouts are placeholders.
+// fn_7100da619c and fn_7100da621c, src/game/sound/UnkMusicTrigger_Unit2538_Dtor_b44.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CGoToPointAction.h"

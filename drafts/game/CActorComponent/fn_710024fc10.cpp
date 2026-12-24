@@ -1,7 +1,7 @@
 // CActorComponent's unit (tools/tu_map.py unit 342): the property handler. Three properties run a virtual
 // of the component on the stream (two with the stream, one without), one reads a flag and switches the
 // component's on/off virtuals when the flag's effect changes, and one looks a function up by name in the
-// class's entry table. Anything else answers 2. Names and layouts are placeholders.
+// class's entry table. Anything else answers 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s7/UnkPropS7.h"
 #include "base/UnkClassEntry.h"
 #include "base/global/CRntFile.h"

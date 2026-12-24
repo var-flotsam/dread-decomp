@@ -3,7 +3,7 @@
 // collider class's static descriptor refined twice, as refl_PointeeTyped in
 // include/base/reflection/UnkReflTypedPtr.h), or with the static descriptor alone when there is
 // none. The class getter runs once per branch, through a second function the linker folded into
-// it. Names are placeholders.
+// it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game_s2/WeakHandle.h"

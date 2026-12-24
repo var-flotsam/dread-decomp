@@ -1,5 +1,6 @@
 // Unit 2579 (tools/tu_map.py): the sensor owner's constructor: an empty array of sensors, an empty array of
-// shared objects, and a string-id dictionary with 11 empty buckets. Names and layouts are placeholders.
+// shared objects, and a string-id dictionary with 11 empty buckets.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

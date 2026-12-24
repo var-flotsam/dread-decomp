@@ -1,6 +1,6 @@
 // CShelmitPlasmaRayAttack's unit (tools/tu_map.py): sets the flag at +0x71 and, when the owner (+0x8) has a
 // navigation object (+0x298) and the state at +0x30 is at most 6, hands it a kind-5 parameter block
-// (game_s2/UnkParams.h) with the byte at +0x3d set. Names and layouts are placeholders.
+// (game_s2/UnkParams.h) with the byte at +0x3d set. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkParams.h"
 #include "types.h"
 

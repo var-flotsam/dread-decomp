@@ -1,5 +1,6 @@
 // Static initialiser of the unit of GUI::CMapMenuController::SState: the header ids, then the
-// unit's own statics and registrations (helpers in UnkStaticInitS7.h). Layouts are placeholders.
+// unit's own statics and registrations (helpers in UnkStaticInitS7.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEmmyProtoAIComponent.h"

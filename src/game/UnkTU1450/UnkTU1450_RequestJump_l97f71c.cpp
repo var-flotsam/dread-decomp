@@ -1,5 +1,6 @@
 // Unit 1450: resets the target's matrix, turns its transform a quarter turn towards the side it faces, then
-// builds a movement state request and stores it in the caller's reflected value. Names and layouts are placeholders.
+// builds a movement state request and stores it in the caller's reflected value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"

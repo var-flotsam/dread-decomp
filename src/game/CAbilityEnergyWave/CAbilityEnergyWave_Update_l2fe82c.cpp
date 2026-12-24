@@ -1,7 +1,7 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py unit 429): CAbilityComponent's update. After the base
 // update, while the component is active and the game not halted, follows the game manager's flag at
 // +0x1af0 (dropping the selected ability when it clears), updates the selection and the input, runs the
-// fire-button hold and updates every ability. Names and layouts are placeholders.
+// fire-button hold and updates every ability. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
 #include "game/CActorComponent.h"

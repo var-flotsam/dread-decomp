@@ -1,6 +1,7 @@
 // CChozoWarriorAttack's unit (tools/tu_map.py unit 728): while the CCharClassChozoWarriorEnableGlaiveTrack
 // holds, sweeps the glaive's collider (a 2D polygon collection, created on first use) over the triangle
-// between the hand, the glaive's tip now and its tip last time. Names and layouts are placeholders.
+// between the hand, the glaive's tip now and its tip last time.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

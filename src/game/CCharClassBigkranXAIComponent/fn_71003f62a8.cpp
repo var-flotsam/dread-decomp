@@ -2,7 +2,7 @@
 // is: the state at 0x530 when the squared distance between the object's position (values at
 // 0x44, 0x54, 0x64) and the position object's is below the squared radius at 0x608, else 0x5c0 when
 // it is not below the squared radius at 0x60c, else 0x578. Without an object, its body or a
-// position object the answer is 0x578.
+// position object the answer is 0x578. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // base::animation::CBlendSpaceResource: looks a reflected value up by key in the resource's own table, then
-// (when asked and nothing was found) in the table of its parent. Names and layouts are placeholders.
+// (when asked and nothing was found) in the table of its parent.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,8 +1,8 @@
 // Sets up the boss rush results screen: looks up its composition ("bossrushresults") through
 // the GUI registry, finds its labels, fills in the time, the defeated-boss count and the record
 // flag from the stats, and binds the accept (and, outside survival, quit) button to vf_0x48.
-// Class names come from reflection (GUI::CLabel, GUI::CSprite); names and layouts are
-// placeholders.
+// Class names come from reflection (GUI::CLabel, GUI::CSprite);
+// inferred names, layouts and comments are unchecked unless marked.
 #include "UnkGuiS7.h"
 
 using namespace unk_gui;

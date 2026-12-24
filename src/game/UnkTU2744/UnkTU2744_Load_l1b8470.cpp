@@ -1,6 +1,6 @@
 // Unit 2744 (gui manager): loads the object for a file path unless the path is already in the cache: the
 // render manager's pool creates it, it goes on layer 0 and is kept in the cache under the path. Null when the
-// path was already there. Names and layouts are placeholders.
+// path was already there. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

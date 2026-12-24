@@ -2,7 +2,7 @@
 // The destructors of reflected property types (vtable 0x7101aa52d0, used for
 // CBreakableTileManager's "PB_AND_SM" and "VIGNETTE" properties, and 0x7101ca9ea0): the string
 // id at 0x170 is released, then the base property (vtable 0x7101a889c8) destroys its value
-// holder at 0x10 (a member at 0xe0, then a name).
+// holder at 0x10 (a member at 0xe0, then a name). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

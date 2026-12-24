@@ -1,5 +1,6 @@
 // Unit 178: flips the state a bool selects (a mirrored axis: the scale is doubled and subtracted from
-// one, the next word is minus twice the last, which becomes -1.0). Names and layouts are placeholders.
+// one, the next word is minus twice the last, which becomes -1.0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFlipState_b0151 {

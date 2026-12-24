@@ -1,7 +1,8 @@
 // Unit 99 of tools/tu_map.py (base::snd::CSoundSystemATK): looks a sound up by id in the system's map at
 // +0x400788 (the id map layout of src/base/snd/CSoundSystemATK.cpp) and, when it is there and not flagged
 // (+0x79), sets its volume from a level: a fixed value below 80 and at 16000 or more, else a logarithmic
-// one, clamped to [-1, 0] (fn_71000f424c), then fn_71000f42c0(-1, 0). Names are placeholders.
+// one, clamped to [-1, 0] (fn_71000f424c), then fn_71000f42c0(-1, 0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "types.h"

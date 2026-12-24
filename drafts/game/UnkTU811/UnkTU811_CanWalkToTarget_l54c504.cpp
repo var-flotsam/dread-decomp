@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): whether the E.M.M.I. can walk straight along the floor to below its target:
 // finds the side of the navigation mesh it stands on (at the end of its smart link or on its path), and walks the
-// sides in line with it towards the target. Names and layouts are placeholders.
+// sides in line with it towards the target. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkEmptyDtorElem.h"

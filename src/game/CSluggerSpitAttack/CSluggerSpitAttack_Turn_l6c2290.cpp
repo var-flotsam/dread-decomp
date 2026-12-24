@@ -1,6 +1,6 @@
 // CSluggerSpitAttack unit: picks the animation to play from where the target is relative to the owner, sends it
 // to the owner's track and, when that entry is a turn track, turns the owner toward the facing side.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

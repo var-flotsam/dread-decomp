@@ -1,7 +1,7 @@
 // State-change handler of a component (old state in w1, new one in w2). Going from state 1 to 2 flips the
 // flag at +0x146e8 when the value at +0x146e4 is negative; going from 2 to 1 hands a parameter block
 // (vtable g_unk_7101a25fb0, kind 6, carrying that flag) to fn_71006f4b0c and stores three components of
-// the owner's matrix as a vector at +0x146e0.
+// the owner's matrix as a vector at +0x146e0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CGoToSideAction.h"

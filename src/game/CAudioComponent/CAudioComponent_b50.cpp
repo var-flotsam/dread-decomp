@@ -3,7 +3,7 @@
 // owner's (+0x30) component at +0x28, when of the class fn_71011abbd4 names, hasn't reached its
 // limit (+0x15c) of sounds of that kind (fn_7100108254); a playing sound whose object asks for it
 // (+0x124) gets the component's position (+0x40, fn_7100106024). Returns the sound's handle, or the
-// empty one. Names and layouts are placeholders.
+// empty one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/CSoundSystem.h"

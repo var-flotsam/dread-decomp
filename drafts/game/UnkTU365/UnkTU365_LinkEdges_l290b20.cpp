@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): for each link of a list, finds the outline
 // edges that end at its two points and files the pair in one of two lists, by whether the outline runs on in
-// line with the link at both ends. Names and layouts are placeholders.
+// line with the link at both ends. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

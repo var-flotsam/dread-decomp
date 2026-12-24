@@ -3,6 +3,7 @@
 // of the global object, and unless the game manager's object at 0x498 is already in place
 // (vf_0x68), sets it up (vf_0x70) and records two flags, applying each (fn_71011cdc30) that is
 // set. Finally the global at 0x7101d47340 (created on first use) gets 0xfd.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "UnkArmMemberFn.h"
 #include "base/DeferredSet.h"

@@ -1,5 +1,5 @@
 // UnkTU211: writes one entry of an output table with a value blended between three keyed values by the
-// progress of a timed object. Names and layouts are placeholders.
+// progress of a timed object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU208.h"
 #include "types.h"
 

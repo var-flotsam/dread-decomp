@@ -1,5 +1,6 @@
 // Unit 45 (hint nn::time): sets the point kept for a string id in a list of keyed 2D points, adding a node
 // when the id has none, and notifies the listeners when the point is away from the last one. Placeholder names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/math/UnkScaleTolerance.h"

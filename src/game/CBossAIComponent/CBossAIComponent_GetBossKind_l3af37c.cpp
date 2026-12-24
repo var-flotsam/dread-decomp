@@ -1,6 +1,6 @@
 // CBossAIComponent's unit (tools/tu_map.py unit 549): works out which boss (or boss variant) the owner's AI
 // component (+0x30, +0x240) is, from its reflected class and the given spawn point's id; -1 when none. With
-// `any`, a variant counts whatever its state is. Names and layouts are placeholders.
+// `any`, a variant counts whatever its state is. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

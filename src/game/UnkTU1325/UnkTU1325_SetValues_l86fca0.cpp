@@ -1,5 +1,5 @@
 // UnkTU1325: resets (or adds) the timed entry of a key, copies a list of flag values into it and sets
-// its two flags. Names and layouts are placeholders.
+// its two flags. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

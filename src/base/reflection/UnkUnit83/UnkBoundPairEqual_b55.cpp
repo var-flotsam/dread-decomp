@@ -1,5 +1,6 @@
 // Unit 83 (tools/tu_map.py; base::reflection): equality of two (key, float) values that are each
 // held either in place or, with kind 2, through pointers (two identical copies).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBoundKeyFloat {

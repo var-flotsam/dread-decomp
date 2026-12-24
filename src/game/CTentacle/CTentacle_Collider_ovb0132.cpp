@@ -1,5 +1,5 @@
 // CTentacle's unit (tools/tu_map.py unit 1133): a segment's corners (fn_710070a5f8) and the tentacle's
-// collider, recreated and enabled (fn_7100709c8c). Names and layouts are placeholders.
+// collider, recreated and enabled (fn_7100709c8c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkTU108.h"

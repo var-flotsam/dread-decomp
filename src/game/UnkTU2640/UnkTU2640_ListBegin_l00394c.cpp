@@ -1,6 +1,6 @@
 // Unit 2640: the begin of a reflected keyed linked list: the iterator points at the list's first node and its
-// current pair refers to that node's key and element, or is reset when the list is empty. Names and layouts
-// are placeholders.
+// current pair refers to that node's key and element, or is reset when the list is empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2640.h"
 #include "game/UnkTU2640Elem.h"
 #include "game/UnkTU2640List.h"

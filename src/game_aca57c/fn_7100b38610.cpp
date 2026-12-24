@@ -1,7 +1,7 @@
 // Constructor of a class in the family whose destructors are in fn_7100b395fc.cpp: the base
 // (vtable 0x7101a9c8e0) holds flags, an empty string at 0x28, three floats of 1, a string with
 // 0x20 bytes of inline storage at 0x70 and a few words; the class (vtable 0x7101a9c888) adds a
-// word and the empty string id.
+// word and the empty string id. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstddef>
 #include <new>
 

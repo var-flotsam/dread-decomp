@@ -1,7 +1,7 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI manager's set-up. It builds its root display object,
 // adds the four named render layers and a fifth one, clears its focus state, copies two values from
 // the sound group, registers itself with the item list and runs the Lua script.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"

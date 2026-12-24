@@ -1,5 +1,5 @@
 // CMeleeComponent unit: whether any listed owner's linked object has its flag set.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // How close the second object is, from 1 at the near limit (at 0x20) down to 0 at the far limit
 // (at 0x24): the distance between the first object's position (values at 0x44, 0x54, 0x64) and
 // the second's, clamped to the limits and scaled. Returns 0 without a position object or with limits
-// that aren't ordered and non-negative.
+// that aren't ordered and non-negative. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

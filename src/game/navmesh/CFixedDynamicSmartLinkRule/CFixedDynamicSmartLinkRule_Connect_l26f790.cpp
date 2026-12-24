@@ -1,5 +1,6 @@
 // Applies the rule to one side of a cell, one way: finds where the rule's shape starts and ends on the mesh,
-// checks both places, and adds the link between them to the list. Names and layouts are placeholders.
+// checks both places, and adds the link between them to the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

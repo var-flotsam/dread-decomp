@@ -1,5 +1,6 @@
 // Destructor body: tears down the object's trees, pooled arrays, strings and string ids in
 // reverse member order, then runs the base-class destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"

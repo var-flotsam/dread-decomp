@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The sweep that moves a character's collider through the level (the names are inferred: no RTTI, reflected type or

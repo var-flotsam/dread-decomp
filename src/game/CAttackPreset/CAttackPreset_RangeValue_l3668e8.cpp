@@ -1,6 +1,6 @@
 // CAttackPreset (unit 446): the preset's value for a target, picked by the range band the team manager's
-// distance falls in and by the request's flag; zero without a target or ranges. Names and layouts are
-// placeholders.
+// distance falls in and by the request's flag; zero without a target or ranges.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBufferStringPool.h"

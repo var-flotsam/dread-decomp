@@ -4,7 +4,7 @@
 // tail nodes, the allocator and the flags its nodes are allocated with (0x28 bytes). Lists with a
 // vtable or a word before it (base/UnkVtableList.h, base/CDeviceQueue.h's UnkDeviceList,
 // base/UnkSList.h) have the same body at +8. `Node` is any type with a `next` pointer to its own
-// type. Names are placeholders.
+// type. Inferred names, layouts and comments are unchecked unless marked.
 //
 // The count is a union member: Clang gives union accesses no type-based alias info, so it is
 // reloaded after the node links are stored, as in the original (the behaviour tree's pending

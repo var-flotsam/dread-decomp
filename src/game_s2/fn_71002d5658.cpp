@@ -1,4 +1,5 @@
 // Calls virtual slot 0x48 on each child object of the array at +0xa0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkChild.h"
 #include "types.h"
 

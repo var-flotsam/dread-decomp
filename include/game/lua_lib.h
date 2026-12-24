@@ -2,7 +2,7 @@
 
 // lua_lib: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2618,
 // 0x7100fbd320-0x7100fc17d0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflValue.h"

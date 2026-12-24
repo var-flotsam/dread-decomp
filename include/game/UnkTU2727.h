@@ -2,7 +2,7 @@
 
 // UnkTU2727: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2727,
 // 0x71011902d4-0x7101192628). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMenuSoundOwner_l191198;

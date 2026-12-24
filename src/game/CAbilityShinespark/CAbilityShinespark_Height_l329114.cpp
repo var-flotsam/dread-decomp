@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit: probes the ground below the actor, switches the actor's timeline ids as the
 // height (+0x398) crosses the tunable's threshold, and aims the bone control at the hit point.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

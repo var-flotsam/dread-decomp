@@ -1,6 +1,7 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py): inserts a copy of an element (a string id
 // and two words) at an index of an array with base::global::CRntVector's layout, moving the later elements up
-// one place; growing like PushBack (including its hang). Names and layouts are placeholders.
+// one place; growing like PushBack (including its hang).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

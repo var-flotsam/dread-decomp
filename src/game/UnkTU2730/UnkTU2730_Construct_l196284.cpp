@@ -1,6 +1,6 @@
 // From unit 2730 of tools/tu_map.py: the cutscene manager's constructor. It sets up its containers, the
 // white-texture quad node, registers two callbacks and makes sure the helper singleton exists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

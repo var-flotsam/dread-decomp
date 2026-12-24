@@ -1,4 +1,5 @@
-// CFootstepPlatformComponent (unit 1255): the constructor. Names and layouts are placeholders.
+// CFootstepPlatformComponent (unit 1255): the constructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"

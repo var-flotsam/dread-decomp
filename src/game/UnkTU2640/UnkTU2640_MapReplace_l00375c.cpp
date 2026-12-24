@@ -1,5 +1,5 @@
 // Unit 2640: move-assigns `value` into the record stored under a key in a hash map keyed by object pointers
-// (hashed by the two words at +0x30 of the object). Names and layouts are placeholders.
+// (hashed by the two words at +0x30 of the object). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkElem78.h"

@@ -1,5 +1,6 @@
 // CYamplotXAIComponent's unit: whether the owner's collision object is clear of the world: a 2D box shape
-// from the object's bounds, placed at its position, overlaps nothing. Names and layouts are placeholders.
+// from the object's bounds, placed at its position, overlaps nothing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

@@ -1,5 +1,6 @@
 // CFloatingPropActingComponent's deleting destructor (fn_71007e6358): the body of fn_71007e62f0
-// (CFloatingPropActingComponent.cpp) followed by operator delete. Names and layouts are placeholders.
+// (CFloatingPropActingComponent.cpp) followed by operator delete.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/CFloatingPropActingComponent.h"
 #include "game/UnkComponent.h"

@@ -2,6 +2,7 @@
 // and within fTime) it rolls a new random offset scaled by the curve's strength and the shake's
 // falloff (fn_71010f3f20) and adds it to the camera position and to the value at `roll`; then runs the
 // base step. The helpers are CCameraFX_RandShake_Offset_ovb0131.cpp's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CCameraFX_Shake.h"

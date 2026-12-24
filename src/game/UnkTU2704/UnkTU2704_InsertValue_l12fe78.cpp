@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit (2704): reflection's insert for the component's voActorBlueprint
 // (CRntVector<CSpawnerActorBlueprint>): copies a value in at the index, moving the later elements up
-// one place. Names and layouts are placeholders.
+// one place. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkHashStream.h"

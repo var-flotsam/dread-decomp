@@ -1,7 +1,7 @@
 // GUI::CButton unit: whether the list a button's label names is shown. The label for the given state
 // (one of the four ids at +0x230: states 0, 1, 3, 2) is a path when it contains a "."; the child it names in the button's
 // container (+0x270, its object at +0x10) holds a list at +0x120, whose state flag +0x3c is the result.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

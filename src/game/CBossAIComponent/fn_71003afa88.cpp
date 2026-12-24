@@ -1,5 +1,6 @@
 // Constructor of a small record: a name (copied from the argument), a second id set to a
 // global default, a pointer and a float initialised to -1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

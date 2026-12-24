@@ -1,5 +1,5 @@
 // CRodotukSuckAttack unit (tools/tu_map.py, the name from reflection): calls its virtual at slot 0xf0
-// with 3 when the mode at +0x60 is 1, else 1. Names are placeholders.
+// with 3 when the mode at +0x60 is 1, else 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRodotukSuckAttack_b64a4 {

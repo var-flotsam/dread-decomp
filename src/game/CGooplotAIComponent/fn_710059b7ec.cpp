@@ -1,6 +1,6 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): takes the last point off the AI's point list and
-// returns it; with no points left, the up axis of the owner's transform. Names and layouts are
-// placeholders.
+// returns it; with no points left, the up axis of the owner's transform.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CGooplotAIComponent.h"
 #include "game/CGooplotAIComponentLayout.h"
 #include "game/UnkXformNode.h"

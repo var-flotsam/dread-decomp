@@ -1,6 +1,6 @@
 // Unit 177 (tools/tu_map.py): when both singletons (fn_7100162980, fn_7100154470) exist and both
-// are active (+0x1c and +0x10), runs fn_7100161250 and fn_7100159ce0 and returns true. Names
-// and layouts are placeholders.
+// are active (+0x1c and +0x10), runs fn_7100161250 and fn_7100159ce0 and returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
 #include "types.h"

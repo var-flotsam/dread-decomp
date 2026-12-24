@@ -1,6 +1,6 @@
 // CCharClassScourgeAIComponent's unit (tools/tu_map.py; the name from reflection): a state code, 2
 // while the actor's character class (+0x220) runs a CCharClassAllowCrazyTrack, else 1 (the shape of
-// fn_71006ace64 without a base code). Names are placeholders.
+// fn_71006ace64 without a base code). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

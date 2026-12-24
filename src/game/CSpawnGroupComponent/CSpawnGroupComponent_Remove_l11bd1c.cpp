@@ -1,6 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_710111bd1c drops an actor from the group:
 // from its targets (+0x90, one fewer counted at +0x198) and then notifies (fn_710111bb74), or else from
-// its objects (+0x40), or, held in neither, only notifies. Names and layouts are placeholders.
+// its objects (+0x40), or, held in neither, only notifies.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU432.h"

@@ -1,6 +1,6 @@
 // Unit 267 (render pass, no reliable name): sets the render target up for one draw (scale, offsets, blend
 // flags and the two tint colours) and draws with a copy of the pass's viewport.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"
 #include "game/UnkRenderTargetA1.h"

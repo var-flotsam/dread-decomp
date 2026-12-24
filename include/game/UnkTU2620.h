@@ -2,7 +2,7 @@
 
 // UnkTU2620: functions of this translation unit that other files call (tools/tu_map.py unit 2620,
 // 0x7100fc22a0-0x7100fc350c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/CClass.h"
 #include "types.h"

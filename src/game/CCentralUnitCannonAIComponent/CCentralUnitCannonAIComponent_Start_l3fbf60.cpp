@@ -1,5 +1,6 @@
 // CCentralUnitCannonAIComponent unit: starts the cannon: after the base's part, takes the owner's heading
-// from its transform and moves the component's state machine to state 1. Names and layouts are placeholders.
+// from its transform and moves the component's state machine to state 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/UnkCountedArray.h"
 #include "base/math/Matrix44.h"

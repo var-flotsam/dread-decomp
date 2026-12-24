@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What some of the GUI's compositions hold by value. No reflection type, RTTI or string names these classes or their

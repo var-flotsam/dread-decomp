@@ -1,7 +1,7 @@
 // CCharClassSetRelativeCameraAnimationWithDirectionEvent's unit (tools/tu_map.py): the event's constructor
 // (fn_7100bddff8: on the base event fn_7100bda678, the vtable and four empty file-path ids at +0x70..+0x88,
 // one per direction) and its copy assignment (fn_7100bde2c4: the base's, fn_7100bdb724, then the four ids).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

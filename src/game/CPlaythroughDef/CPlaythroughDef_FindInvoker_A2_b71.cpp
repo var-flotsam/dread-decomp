@@ -1,6 +1,7 @@
 // CPlaythroughDef's unit (tools/tu_map.py unit 425): a reflected invoker (src/reflection/function_inits_00.cpp)
 // returning the entry of the object's list (+0x68, count +0x70) whose id (+0x10) is the string id argument,
-// or null, as a value of fn_71002f239c's pointer type. Names and layouts are placeholders.
+// or null, as a value of fn_71002f239c's pointer type.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): releases three sets of lists, last first; each set clears
-// the slots its first list points at, empties its lists and frees their arrays. Names and layouts are
-// placeholders.
+// the slots its first list points at, empties its lists and frees their arrays.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

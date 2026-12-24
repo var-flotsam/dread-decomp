@@ -1,7 +1,7 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): the property handler. One key is
 // accepted and ignored; another reads a model's name and path (and a third string, unused) from the
 // property's stream and adds the model (fn_710093852c); other keys go to the base handler
-// (fn_7101171fcc). Names and layouts are placeholders.
+// (fn_7101171fcc). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"

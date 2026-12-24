@@ -1,6 +1,6 @@
 // Unit 99 (sound system thread): the body of the sound update thread. Until the thread's state is 3
 // (stopping), it passes the time since the last pass (clamped to 1/60..1/30 s) to the sound update
-// and sleeps out the rest of a 33 ms period. Names and layouts are placeholders.
+// and sleeps out the rest of a 33 ms period. Inferred names, layouts and comments are unchecked unless marked.
 #include <atomic>
 
 #include <nn/os.h>

@@ -1,6 +1,6 @@
 // CEmmyAIComponent unit (tools/tu_map.py, the name from reflection): whether `part` is named
 // "collision_head" (its string id at +0x20 against a function-local static id). Same shape as
-// fn_71008ca968. Names are placeholders.
+// fn_71008ca968. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

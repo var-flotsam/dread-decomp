@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A callback registered with the sub-area manager (CSubAreaManager, its set at +0xa60; fn_71005c41bc adds and

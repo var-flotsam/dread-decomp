@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): appends a copy of a 0x48-byte record to a fixed array of eight, reports
-// a status code (1 added, 2 full, 3 when this filled the last slot). Names and layouts are placeholders.
+// a status code (1 added, 2 full, 3 when this filled the last slot).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "game/CAbilityShinespark.h"
 #include "types.h"

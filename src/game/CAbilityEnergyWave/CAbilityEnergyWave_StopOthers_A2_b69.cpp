@@ -1,7 +1,7 @@
 // CAbilityEnergyWave's unit (the name from reflection): every ability of the owner's list (+0x40, count +0x48)
 // other than `except` whose state (CAbility's, state 7 deferring to the ability at +0x20; as
 // src/game/CAbility/CAbility_StateChecks.cpp) is 3 or more is told about `except` through vtable slot 0x138.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityLayout.h"
 #include "types.h"
 

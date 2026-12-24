@@ -1,5 +1,5 @@
 // Unit 2730: removes the first 16-byte entry equal to a key from an array, shifting later ones down.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntry_l199768 {

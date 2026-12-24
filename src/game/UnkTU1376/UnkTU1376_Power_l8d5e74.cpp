@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): switches the door's power on or off: its shield colours on the graphics
 // slots, the light colour, the fade target, and the timeline cue that goes with the new state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"

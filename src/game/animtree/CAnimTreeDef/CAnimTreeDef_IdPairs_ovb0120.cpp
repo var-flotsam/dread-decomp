@@ -3,7 +3,8 @@
 // assignment (fn_71002da7a4), each pair appended with both ids retained; the copy (fn_71002d9808) and move
 // (fn_71002d9994) assignments of a record holding a word and a pair of ids, both out of line in mode 2;
 // and a definition's destructor (fn_71002d8010: the pairs, two lists of owned objects and two string
-// ids, the last in the base with vtable g_unk_7101a21718). Names and layouts are placeholders.
+// ids, the last in the base with vtable g_unk_7101a21718).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

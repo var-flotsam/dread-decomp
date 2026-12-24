@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // An unidentified class holding a file-path string id at +0x500, and the lazily created 0x70-byte

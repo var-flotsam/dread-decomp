@@ -1,4 +1,5 @@
 // Static initialiser of a reflected component's unit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CDemolitionBlockComponent.h"

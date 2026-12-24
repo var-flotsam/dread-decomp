@@ -4,8 +4,8 @@
 // are built, moved and destroyed out of line); and the update (fn_7100a7d594): after the base update
 // (fn_7100aa3264) it raises the render parameter BLACKOUT_LEVEL's x or y (mode 0 or 1 at +0x578) to 1,
 // then places the owner's scenario object (fn_7100774014) relative to the player: the player's position
-// minus the owner's and the difference of their y angles (fn_710116c128). Names and layouts are
-// placeholders.
+// minus the owner's and the difference of their y angles (fn_710116c128).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

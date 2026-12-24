@@ -3,8 +3,8 @@
 // out) at an index (fn_7100892528). When the array may grow and the index is past the end, it reserves the
 // next multiple of the step and then exactly index + 1 entries (the array's Reserve, fn_7100895498) and
 // value-initialises the new entries: an empty array of callables (step 10, flags 0xf, the default
-// allocator) under the set's two vtables, no owner and the empty string id. Names and layouts are
-// placeholders.
+// allocator) under the set's two vtables, no owner and the empty string id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

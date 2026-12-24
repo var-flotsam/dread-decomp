@@ -1,6 +1,7 @@
 // CEmmyProtoAIComponent unit (tools/tu_map.py unit 791): the per-frame step of the prototype EMMI's grab
 // tutorial. Marks the tutorial launched once the player is ahead, starts the slow-motion slide when the player
-// is close, ends it when the player has got past, and counts down the push. Names and layouts are placeholders.
+// is close, ends it when the player has got past, and counts down the push.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"

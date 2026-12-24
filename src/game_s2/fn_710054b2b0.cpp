@@ -3,6 +3,7 @@
 // at 0x27720 is clear; otherwise only when the flag at 0x14c14 is set, neither timer (0x29350,
 // 0x29418) is running, the owner's object isn't an ignore-perception track and the flag at
 // 0x29f26 is clear; then the sub-object decides (fn_7100573d54).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU39.h"

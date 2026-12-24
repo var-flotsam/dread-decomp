@@ -3,7 +3,7 @@
 // body inlined after the fields are set: fn_71000a1828 and fn_71000a1978 take the pair as it is,
 // fn_71000a1a24 and fn_71000a1ae4 skip a null pointer; fn_71000a1a24 calls fn_710009dcd8 on the
 // pair first (its result unused), fn_71000a1ae4 takes the pointer fn_71000a16e0 gives for it.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

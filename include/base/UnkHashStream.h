@@ -5,7 +5,8 @@
 // fn_710007c3f0, fn_710007c1a4 and fn_710007c0e4; the digest is fn_710007b750(data, buffer, -1).
 // The same 0x38-byte object, built with the allocation flags 0x3d, is the property bag's stream
 // (game/PropertyBag.h). It is base::global::CRntFile (base/global/CRntFile.h; UnkHashStream_0x38
-// is another name for it, and the digest's destination is its `data`). Names are placeholders.
+// is another name for it, and the digest's destination is its `data`).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntFile.h"
 #include "types.h"

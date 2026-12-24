@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // An intrusively counted object: a vtable, then the count at +8. The name is inferred: no RTTI, reflection

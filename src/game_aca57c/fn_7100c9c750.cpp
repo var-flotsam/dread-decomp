@@ -1,4 +1,5 @@
 // Destructors of static arrays of string ids (base/UnkStaticStrId.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStaticStrId.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"

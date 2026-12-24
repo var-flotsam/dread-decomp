@@ -1,6 +1,7 @@
 // CCharClassSteamJetComponent unit: creates the steam jet's collider once (unless +0xc08 says not to) and
 // sizes its box from the jet's length (+0xbe4) and width (+0xbe8), laid along the way the owner's up axis
-// points (up, down, right or left), then enables it. Names and layouts are placeholders.
+// points (up, down, right or left), then enables it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

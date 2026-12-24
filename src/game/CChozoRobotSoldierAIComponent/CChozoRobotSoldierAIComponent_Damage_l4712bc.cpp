@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): the cannon shot's damage set-up for a
 // request. After the base step, when the owner's target is this soldier's own part, the request takes the
 // owner's facing; it is marked (+0xc8) and, for a charged shot, gets the charged (or elite) damage name and
-// tunable value. Names and layouts are placeholders.
+// tunable value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"

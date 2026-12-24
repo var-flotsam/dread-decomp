@@ -4,8 +4,8 @@
 // (base/UnkResKey.h) and what a registry record is built from (base/UnkResDesc.h). Each is a
 // static, built at start-up by fn_7100004698 from its name and a list of formats (as in
 // src/base/animation/CAnimationResource/fn_7100005700.cpp) and destroyed at exit by fn_7100004b94
-// (src/base/animation/CAnimationResource/CAnimationResource_Registry_ovb0033.cpp). Names are
-// placeholders; the layout is the one fn_7100004698 fills in.
+// (src/base/animation/CAnimationResource/CAnimationResource_Registry_ovb0033.cpp).
+// Inferred names, layouts and comments are unchecked unless marked; the layout is the one fn_7100004698 fills in.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

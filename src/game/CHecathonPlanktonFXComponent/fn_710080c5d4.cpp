@@ -1,7 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): starts the effect. Every one of the ten
 // emitters (created when missing) is switched on, the component is marked active and, on the first
 // start of a pending fade, records `value` and the fade step; `value` is stored last.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/FixedVector.h"

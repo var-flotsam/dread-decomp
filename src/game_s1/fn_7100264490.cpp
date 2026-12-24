@@ -1,4 +1,5 @@
 // The static initialiser of CActorSublayer's TU (helpers in game/UnkTUInit.h): the header and the class.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

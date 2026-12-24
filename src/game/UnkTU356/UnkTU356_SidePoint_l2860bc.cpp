@@ -1,5 +1,6 @@
 // From unit 356: the point a path crosses a cell side at: the side's midpoint, or, with a goal set,
-// that midpoint moved by the side solver for the agent's size. Names and layouts are placeholders.
+// that midpoint moved by the side solver for the agent's size.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/InitNavQueryFromActor.h"

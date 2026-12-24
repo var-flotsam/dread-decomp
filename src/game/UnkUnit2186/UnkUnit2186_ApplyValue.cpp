@@ -1,7 +1,7 @@
 // Unit 2186: a small callable. With its state at +0x38 set it ends in fn_7100c7b920 (never returns);
 // otherwise, when the id it points to (+0x10) is valid (not -1) and the owner (+0x30) resolves to an
 // object (fn_71008d5d2c), hands the object the id, the value it points to (+0x0) and 0
-// (fn_71008e7f98). Names and layouts are placeholders.
+// (fn_71008e7f98). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1376.h"
 #include "types.h"
 

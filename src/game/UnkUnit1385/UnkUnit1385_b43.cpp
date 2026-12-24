@@ -1,7 +1,7 @@
 // Unit 1385 (tools/tu_map.py, no name hint). fn_71008e8df4: pushes two of the object's values
 // (+0xac, +0xb0) to its owner (+0x120): the first, at least zero, into the owner's +0x140 -> +0x78 object
-// (+0x7c); the second, at least 5, through fn_710020c9ac on the owner's member at +0x28. Names and
-// layouts are placeholders.
+// (+0x7c); the second, at least 5, through fn_710020c9ac on the owner's member at +0x28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU290.h"
 #include "types.h"
 

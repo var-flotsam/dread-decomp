@@ -1,6 +1,6 @@
 // CBigkranXMagmaRainAttack's unit: ends the attack (state 3) once the target is out of range, or has been behind
-// the owner for too long, provided the owner's current action lets an attack be aborted. Names and layouts are
-// placeholders.
+// the owner for too long, provided the owner's current action lets an attack be aborted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -2,7 +2,7 @@
 // (fn_710112b7c4), sends the owner's (+0x30) shape target (+0x228) the flag named for the spawn kind
 // at +0x3b8 (0 or 1) and clears +0x400. fn_7100a144c8: when the entity's AI component (+0x240 of
 // the components at +0x10 of +0x40) is a CAutsharpAIComponent, hands it a copy of the string id
-// g_unk_7172744430 (fn_71003c91cc). Names and layouts are placeholders.
+// g_unk_7172744430 (fn_71003c91cc). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

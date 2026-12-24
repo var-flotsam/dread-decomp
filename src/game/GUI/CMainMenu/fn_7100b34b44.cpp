@@ -1,5 +1,5 @@
-// Refills an object's list with the addresses of fourteen of its members. Layout is a
-// placeholder; the members' types are unknown.
+// Refills an object's list with the addresses of fourteen of its members.
+// Inferred names, layouts and comments are unchecked unless marked; the members' types are unknown.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // CChozoWarriorXAIComponent unit: after the base start step, switches music tracks 0 and 1 over (0.2 s), sets
 // 2.3 on a key of the player's ability list (+0x5a8) and, in the scenario with hash 0xee3d114b1ff93c77 while the
-// player lacks the power bomb, sets id 0x2000 on the owner's and the game manager's controllers. Names and
-// layouts are placeholders.
+// player lacks the power bomb, sets id 0x2000 on the owner's and the game manager's controllers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"

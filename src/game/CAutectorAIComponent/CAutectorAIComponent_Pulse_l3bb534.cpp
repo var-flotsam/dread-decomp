@@ -1,5 +1,5 @@
 // Unit 560 (CAutectorAIComponent): while the owner plays the "fly" track, flashes its model slots between black
-// and white with a sine of the track's time. Names and layouts are placeholders.
+// and white with a sine of the track's time. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

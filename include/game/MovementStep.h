@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // One step of a character's movement (the name is inferred: no RTTI, reflected type or string names it), 0x118 bytes:

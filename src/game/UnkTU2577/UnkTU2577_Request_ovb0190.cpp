@@ -1,4 +1,5 @@
-// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee4704: handles a sub-area request that names an entry of the current sub-area: with the set of changes it makes non-empty the manager switches to it (fn_7100ee6884); otherwise the objects of that name are told the ids (fn_7100eee61c). Names and layouts are placeholders.
+// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee4704: handles a sub-area request that names an entry of the current sub-area: with the set of changes it makes non-empty the manager switches to it (fn_7100ee6884); otherwise the objects of that name are told the ids (fn_7100eee61c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChangeStageNavMeshItemComponent.h"

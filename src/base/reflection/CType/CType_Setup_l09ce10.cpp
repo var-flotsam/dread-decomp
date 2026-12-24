@@ -1,5 +1,6 @@
 // base::reflection::CType (tools/tu_map.py unit 81): runs the class set-up function (+0x70) of every type in
-// a class's parent chain on the class, the root first. Names and layouts are placeholders.
+// a class's parent chain on the class, the root first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/reflection/CClass.h"

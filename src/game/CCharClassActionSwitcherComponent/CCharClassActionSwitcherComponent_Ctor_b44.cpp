@@ -2,7 +2,8 @@
 // The object is cleared first, then the base constructor fn_71011acd10 runs; the vtable, two copies
 // of the empty string id (base::global::CStrId::Empty(), the id and the pool's empty one read once, as in
 // src/game/CBarelyFrozenIceInfo/CBarelyFrozenIceInfo_Ctor_b44.cpp) at +0x58 and +0x60, a cleared
-// half-word at +0x68, then the vtable's slot at +0x18 on itself. Names and layout are placeholders.
+// half-word at +0x68, then the vtable's slot at +0x18 on itself.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

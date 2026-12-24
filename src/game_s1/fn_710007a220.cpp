@@ -1,5 +1,6 @@
 // Wraps each component of an angle vector (radians) into (-pi, pi]: subtract the multiple of
 // 2 pi below it, then step back one turn if the remainder is past pi.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

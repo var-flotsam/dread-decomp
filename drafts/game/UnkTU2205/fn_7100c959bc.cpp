@@ -1,5 +1,5 @@
 // Unit 2205: finds the entry of a time-keyed array that covers a given time.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSegment {

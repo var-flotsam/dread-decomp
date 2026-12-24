@@ -1,6 +1,6 @@
 // CGooplotAIComponent (unit 851): sets the first colour component of each of the owner's model
 // materials from the remaining count, then reapplies the "gooplottail" effect part's first
-// material colour. Names and layouts are placeholders.
+// material colour. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CCharClassGooplotAIComponent.h"

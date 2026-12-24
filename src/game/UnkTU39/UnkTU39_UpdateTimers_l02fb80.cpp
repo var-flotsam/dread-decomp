@@ -1,5 +1,6 @@
 // Unit 39: counts down the timers of a keyed list and removes the entries that run out (a negative time never
-// does), telling the callbacks when the list becomes empty. Names and layouts are placeholders.
+// does), telling the callbacks when the list becomes empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

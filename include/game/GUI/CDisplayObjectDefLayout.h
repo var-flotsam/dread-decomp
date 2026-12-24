@@ -3,7 +3,7 @@
 // GUI::CDisplayObjectDef's layout (tools/tu_map.py unit 1669; 0x90 bytes), for the sources that search its tree
 // (the unit header game/GUI/CDisplayObjectDef.h stays declarations only). The constructor and destructor in
 // src/game/GUI/CDisplayObjectDef/CDisplayObjectDef_Lifecycle_ovb0108.cpp still write the same layout out on
-// their own (UnkDisplayObjectDef_ovb0108). Names and layouts are placeholders.
+// their own (UnkDisplayObjectDef_ovb0108). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

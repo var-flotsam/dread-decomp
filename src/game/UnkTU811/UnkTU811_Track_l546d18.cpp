@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent): fills a tracking record for an actor: a weak reference to it, the time, its
 // position (given, or its movement's) and navmesh cell, and what kind of state it is in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflCast.h"

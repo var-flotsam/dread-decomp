@@ -1,7 +1,7 @@
 // Unit 1303: one entry of a spread of shots: when the table (+0x28, rows of +0x24 entries, offset by
 // +0x3c) has the entry set, gives its offset (a direction scaled by a strength, rolled between the
 // minimum and 1 when that is below 1) with the spread across the entries, and the scale and extra
-// values to go with it. Names and layouts are placeholders.
+// values to go with it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkSpreadEntry_ovb0262g.h"

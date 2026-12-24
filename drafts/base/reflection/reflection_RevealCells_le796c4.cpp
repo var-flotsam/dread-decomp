@@ -1,6 +1,6 @@
 // Unit 2565: reveals the minimap cells a rectangle covers: those that no blocking shape holds become seen, and those
 // within the player's box (or left out of the map) visited; the blocked ones are marked. Stores the changed rows.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkMinimapRect.h"

@@ -1,6 +1,6 @@
 // Unit 2508: scales a vector so its component along an axis is at most a limit (a negative limit
-// flips the axis); a vector nearly perpendicular to the axis is returned as it is. Names and
-// layouts are placeholders.
+// flips the axis); a vector nearly perpendicular to the axis is returned as it is.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

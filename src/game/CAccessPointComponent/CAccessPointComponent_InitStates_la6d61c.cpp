@@ -1,6 +1,7 @@
 // CAccessPointComponent unit (tools/tu_map.py, unit 1581): fn_7100a6d61c runs the usable component's state
 // setup, registers the access point's four states on its machine (+0x5e8) and binds their callbacks, then
-// fills the registry map at +0x928 under the owner's name. Names and layouts are placeholders.
+// fills the registry map at +0x928 under the owner's name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CUsableComponent.h"

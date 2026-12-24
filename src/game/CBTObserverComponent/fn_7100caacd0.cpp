@@ -1,5 +1,6 @@
 // CBTObserverComponent unit: finds the entry a numeric id names in the manager's map of parallel
-// arrays at +0x128 and, when there is one, hands it and the id to fn_7100ca0118. Names and layouts are placeholders.
+// arrays at +0x128 and, when there is one, hands it and the id to fn_7100ca0118.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 #include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"

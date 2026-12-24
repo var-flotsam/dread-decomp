@@ -1,6 +1,6 @@
 // CFactionComponent's constructor (the name from reflection): the component base's (fn_71010c4148),
 // an empty string at +0x40, a cleared word at +0x70, then the component's own set-up through its
-// vtable slot 0x18. Names and layouts are placeholders.
+// vtable slot 0x18. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

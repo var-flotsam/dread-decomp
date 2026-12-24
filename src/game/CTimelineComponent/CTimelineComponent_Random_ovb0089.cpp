@@ -1,6 +1,6 @@
 // CTimelineComponent unit (tools/tu_map.py): plays a random timeline event of the owner's
 // CCharClass (its events list at +0xf8, held by reference while in use), never the one played last
-// (+0x64) when there is a choice. Names and layouts are placeholders.
+// (+0x64) when there is a choice. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

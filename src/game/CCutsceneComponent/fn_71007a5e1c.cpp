@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: the destructor body: runs fn_71007a6214, releases the shared source, the
 // own entry, the path and name ids and the seven arrays, then the base destructor (fn_710024f6d4).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

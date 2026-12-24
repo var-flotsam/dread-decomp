@@ -1,7 +1,7 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): the string-id argument reader (beside the integer readers of
 // src/game/lua_bind/lua_lib_GetInteger_b48a3.cpp): when the argument at the reader's index is a string,
 // it is read (luaL_checklstring) and interned as an id (fn_71000003d4) that replaces `out`'s, the old id
-// released. Names and layout are placeholders.
+// released. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/global/CStrId.h"

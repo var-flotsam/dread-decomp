@@ -1,6 +1,6 @@
 // CActorComponentDef's unit (tools/tu_map.py unit 343): reads a reflected object's fields from a file: a count, then
 // for each field its name, the name of its value's type and the value; a nested object is read the same way. False
-// as soon as a field's value cannot be read. Names and layouts are placeholders.
+// as soon as a field's value cannot be read. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkCloneHelpers.h"

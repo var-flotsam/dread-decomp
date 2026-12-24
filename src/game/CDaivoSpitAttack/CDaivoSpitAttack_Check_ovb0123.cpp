@@ -1,7 +1,8 @@
 // CDaivoSpitAttack's unit (tools/tu_map.py): whether the spit attack may start. After the base check
 // (fn_7100360b84) the target (fn_7100d7c990) must be on the side the actor faces: the sign of the
 // x offset to it is within 0.1 of the sign of the actor's facing (its matrix's +0x8). Then the Daivo
-// AI component (+0x240) has the last word (fn_71004df920). Names and layouts are placeholders.
+// AI component (+0x240) has the last word (fn_71004df920).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

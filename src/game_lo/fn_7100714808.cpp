@@ -2,6 +2,7 @@
 // flags) it is replaced by the other (fn_7100714604). Otherwise the matrices are multiplied,
 // the flags merged, and the position either becomes the weighted average (mode 1, weights
 // summed) or the product's translation divided by the larger weight.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU1141.h"

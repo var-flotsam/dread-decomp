@@ -1,5 +1,6 @@
 // GUI::CDisplayObject unit (tools/tu_map.py, the name from reflection): a reflected getter that returns a copy of the
-// CStrId at +0x18 of the object at 8 as a reflected value. Names and layouts are placeholders.
+// CStrId at +0x18 of the object at 8 as a reflected value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

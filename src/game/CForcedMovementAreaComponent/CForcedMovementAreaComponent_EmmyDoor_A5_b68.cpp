@@ -1,6 +1,7 @@
 // CForcedMovementAreaComponent's unit: tells the emmy registry (g_unk_71726af0a8, fn_7100daec80) about the actor at
 // +0x18 walking through an emmy door, then calls the scenario's Lua callback with the actor and the flags (on: true
-// and the registry's flag at +0x124; off: false, false, then fn_71007ea408). Returns true. Names are placeholders.
+// and the registry's flag at +0x124; off: false, false, then fn_71007ea408). Returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/UnkTU0.h"

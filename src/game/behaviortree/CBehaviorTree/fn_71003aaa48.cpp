@@ -1,5 +1,6 @@
 // behaviortree::CBehaviorTree (unit 548): pushes a pending entry with state 1 and the tree's
-// object (+0x88) at the front of its list of pending entries. Names and layouts are placeholders.
+// object (+0x88) at the front of its list of pending entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

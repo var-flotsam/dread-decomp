@@ -1,6 +1,7 @@
 // Unit 182 of tools/tu_map.py (0x71001604e0-0x7100162530; the graphics device layer next to
 // src/engine/UnkGfxSlotSetters_b50.cpp): the constructor of a pooled graphics object's first 0xb8 bytes
-// and the refresh of the dirty slots of the three slot groups. Names and layouts are placeholders.
+// and the refresh of the dirty slots of the three slot groups.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkStaticZero_ovb0224.h"
 #include "game/UnkTU172.h"

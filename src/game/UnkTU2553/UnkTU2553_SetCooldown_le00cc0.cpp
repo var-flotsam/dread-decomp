@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): sets the cooldown flag unless the blackboard says the
-// cooldown has finished, tells its watchers and stores it in the blackboard. Names and layouts are placeholders.
+// cooldown has finished, tells its watchers and stores it in the blackboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

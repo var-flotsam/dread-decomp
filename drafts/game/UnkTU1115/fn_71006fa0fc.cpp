@@ -1,6 +1,6 @@
 // Unit 1115 (tools/tu_map.py, no class name): the registry forgets one id list filed under a key, marks the
-// objects of those ids as unowned, and drops the key once it has no lists left. Names and layouts are
-// placeholders.
+// objects of those ids as unowned, and drops the key once it has no lists left.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

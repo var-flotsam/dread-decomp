@@ -1,6 +1,6 @@
 // nn::atk unit (tools/tu_map.py): small accessors of the sound library's objects (a clamped volume setter,
-// a kind mask test, list counts and walks, a buffer initialiser, two size computations). Names and
-// layouts are placeholders.
+// a kind mask test, list counts and walks, a buffer initialiser, two size computations).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

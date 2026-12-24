@@ -1,7 +1,8 @@
 // CHydrogigaPolypsAttack's unit (tools/tu_map.py unit 877): fires one polyp salvo. Picks the fall pattern for the
 // target's distance (far, middle or close, by chance when the last salvo had that one), then sets up the next
 // three polyps: the play rate of each one's animation from the pattern, which of them are breakable (the glow,
-// the colours and the shown nodes), and the animation it plays. Names and layouts are placeholders.
+// the colours and the shown nodes), and the animation it plays.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

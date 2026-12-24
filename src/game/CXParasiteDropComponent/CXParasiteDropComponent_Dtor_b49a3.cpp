@@ -1,6 +1,7 @@
 // CXParasiteDropComponent unit (tools/tu_map.py unit 1231). Its destructors: the vtable, the list of
 // owned objects at +0x48 (game_s2/UnkOwnedList.h) destroyed, then the component destructor
-// fn_71010c4194; fn_71007cec94 also frees the object. Names and layouts are placeholders.
+// fn_71010c4194; fn_71007cec94 also frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkComponent.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

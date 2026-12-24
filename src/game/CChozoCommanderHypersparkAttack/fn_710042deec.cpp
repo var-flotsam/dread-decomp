@@ -1,4 +1,5 @@
 // Copy constructor of a layered class with a refcounted pointer at +0x90.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"

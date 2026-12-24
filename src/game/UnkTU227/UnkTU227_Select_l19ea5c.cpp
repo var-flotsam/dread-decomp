@@ -1,5 +1,5 @@
 // Unit 227: hands fn_710019ebb4 the entry named by the owner's id from its source object's list
-// (the first entry when the id is empty). Names and layouts are placeholders.
+// (the first entry when the id is empty). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "types.h"

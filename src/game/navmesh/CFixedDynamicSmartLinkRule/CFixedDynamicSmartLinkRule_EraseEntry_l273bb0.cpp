@@ -1,7 +1,7 @@
 // CFixedDynamicSmartLinkRule's unit: erases the value an element pointer names from the array in
 // UnkNavRuleValues_A1_b75.h, moving later values down one, and returns the pointer to the value now at that position.
-// The values move as the 0x50-byte entries CFixedDynamicSmartLinkRule_PushBack.cpp appends. Names and layouts are
-// placeholders.
+// The values move as the 0x50-byte entries CFixedDynamicSmartLinkRule_PushBack.cpp appends.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkNavRuleValues_A1_b75.h"

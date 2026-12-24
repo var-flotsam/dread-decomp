@@ -1,6 +1,7 @@
 // CMorphBallMovement unit (tools/tu_map.py): sets the state flag through the base setter (fn_71010d15a0);
 // when the flag at +0x170 changed, clears the timer at +0x2654 and, when it went off, takes the pair at
-// +0x9c of the object at +0x2280 and raises two flags. Names and layouts are placeholders.
+// +0x9c of the object at +0x2280 and raises two flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMorphBallSource_b47 {

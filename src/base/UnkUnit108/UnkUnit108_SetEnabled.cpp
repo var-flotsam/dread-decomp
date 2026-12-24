@@ -2,7 +2,7 @@
 // reflection: reads the bool out of a value holder (in place, or behind a pointer when the holder
 // is in mode 1 or its type is wider than 8 bytes), stores it at +0x2c of the target and, when set,
 // moves state 1 to 3 and 2 to 4 before fn_7100119c1c. Answers a 0x18-byte status {0, 0, 2, 1}.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStatus108.h"
 #include "base/UnkValue108.h"
 #include "base/UnkValueType108.h"

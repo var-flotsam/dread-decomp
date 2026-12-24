@@ -3,7 +3,7 @@
 // +0x38/+0x40) whose nodes hold a string id and an entry of two string ids, an array of 0x50-byte records
 // (UnkUnit2601_VecCopy_b56.h) and an array of polymorphic elements, and the operations on that entry:
 // move-insert, copy-assignment, move-assignment, the iterator value's move construction and copy
-// assignment, and the record array's growth. Names and layouts are placeholders.
+// assignment, and the record array's growth. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

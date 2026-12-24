@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: maps the current state (fn_710032f678) through a u32 flat map (values,
 // keys, count at +0x400) to a direction 1-8 and writes the unit vector of the tunable angle for it
-// (cos, sin, 1), with x mirrored for the odd directions 3, 5 and 7. Names are placeholders.
+// (cos, sin, 1), with x mirrored for the odd directions 3, 5 and 7.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CAbilityShinespark.h"

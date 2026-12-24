@@ -1,7 +1,7 @@
 // Unit 211 of tools/tu_map.py (no name hint): fn_710019199c builds the player for one curve
 // description of a track, by the description's kind: a constant, a range, two wrappers and a
 // labelled wrapper around a nested description, a five-value node, or an emitter over a value list
-// (fn_710016d154) with its argument node. Names and layouts are placeholders.
+// (fn_710016d154) with its argument node. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkKeyRequest_b0197.h"
 #include "game/UnkTU208.h"

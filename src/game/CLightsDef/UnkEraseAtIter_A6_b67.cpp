@@ -1,6 +1,6 @@
 // CLightsDef's unit: reflected collection slot 0x128, erase the 0x60-byte entry an index iterator names through
 // fn_7100d9ec8c. The index goes through a 64-bit byte offset from the collection and a pointer difference, which keeps
-// the original's unfolded exact division. Names are placeholders.
+// the original's unfolded exact division. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCollection_Lights_A6_b67;

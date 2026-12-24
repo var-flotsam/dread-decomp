@@ -1,6 +1,6 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): whether the trigger's shape (+0x58) touches the
 // player's shape named `name` (the player's own shape for the empty id); the contact point goes to `point`.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

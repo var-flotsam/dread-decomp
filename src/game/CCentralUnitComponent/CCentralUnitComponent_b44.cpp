@@ -2,7 +2,7 @@
 // 0x40-byte objects of the shape fn_71004076e4 builds at +0x14750 (each stores its base vtable,
 // clears its array, capacity 10, flags 0xf, the default allocator, then its own vtable).
 // The fields are addressed by offset, as in src/game/CCentralUnitAIComponent/fn_71004076e4.cpp.
-// Names and layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU341.h"

@@ -1,6 +1,6 @@
 // Unit 1445 (CCharacterMovement): initialises a movement state from a weight and a source's parameter
 // block, keeping a second copy of the parameters, an identity transform and a valid flag.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"

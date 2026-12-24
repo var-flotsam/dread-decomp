@@ -1,5 +1,5 @@
 // Unit 174 of tools/tu_map.py (no reflected class): the word at +0x10 of an object, 0 without one.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit174Object_b65a1 {

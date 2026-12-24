@@ -1,5 +1,5 @@
 // Unit 2689: clears three allocator-backed arrays (the first with 4-byte elements that are
-// destructed one by one) and frees their storage. Names and layouts are placeholders.
+// destructed one by one) and frees their storage. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/UnkEmptyDtorElem.h"
 

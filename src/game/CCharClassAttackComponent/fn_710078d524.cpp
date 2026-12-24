@@ -1,7 +1,7 @@
 // CCharClassAttackComponent's unit (unit 1185): sets the string id at +0xc8 and refills the id list at
 // +0xd0 from the comma-separated pieces of the new id's text (the tokenizer fn_71000fc570), unless the id is
-// the empty one; the bump tracks' fn_7100c1dc78 does the same for theirs at +0x18. Names and layouts are
-// placeholders.
+// the empty one; the bump tracks' fn_7100c1dc78 does the same for theirs at +0x18.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"

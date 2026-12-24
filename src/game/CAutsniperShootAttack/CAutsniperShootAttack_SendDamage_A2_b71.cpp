@@ -2,7 +2,7 @@
 // component at +0x1c0 a damage request (fn_71008c0c74, virtual 0x188) with the unit's static string id at
 // +0xb8, the weak handle of the owner (fn_7100d78378) at +0x8, the tunable's value (+0x54 of
 // g_tunable_char_class_attack_component, fn_71008c1538), flags 0x400000 (+0xb4), the attack's point (+0x70) at +0x6c and bit 3
-// of +0x94 set. Names and layouts are placeholders.
+// of +0x94 set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

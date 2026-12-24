@@ -1,5 +1,5 @@
 // sound::SGUISoundEventsSelector's unit: stops the sounds a list's entries still hold, empties the
-// list and hands it on to fn_7100fc9990. Names and layouts are placeholders.
+// list and hands it on to fn_7100fc9990. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkHandle.h"

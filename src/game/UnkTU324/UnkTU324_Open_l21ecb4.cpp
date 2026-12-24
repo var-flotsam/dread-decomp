@@ -1,5 +1,6 @@
 // Unit 324 (the media stream object): opens a source under the object's lock, taking its id and path
-// and, when asked, registering the path with the file registry. Names and layouts are placeholders.
+// and, when asked, registering the path with the file registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

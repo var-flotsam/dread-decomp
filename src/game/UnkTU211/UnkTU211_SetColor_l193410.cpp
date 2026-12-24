@@ -1,6 +1,6 @@
 // UnkTU211: sets one of two colour sets (selector 0 or 1) of an owner from a vector, mirroring it into the
-// indexed entry's colours and into the vector of the target bound there. Names and layouts are
-// placeholders.
+// indexed entry's colours and into the vector of the target bound there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU211.h"

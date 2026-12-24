@@ -1,7 +1,7 @@
 // Unit 329 (tools/tu_map.py; next to media::CMovieStreamNx): two twins that walk another object's
 // list of streams (+0x60, count at +0x68) and pass each media::CMovieStreamNx among them (its
 // part at +0x60) to fn_7100222cc8 with the list at +0x68 of their own object (flag set in the first, clear in
-// the second).
+// the second). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkMediaCollector.h"

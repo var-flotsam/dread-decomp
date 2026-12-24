@@ -1,6 +1,6 @@
 // Copy-constructs a value-or-reference holder: kind 1 holds a value (an id and an entry) in
 // place, kind 2 points at them; the copy always holds them in place (kind 1).
-// fn_71008aa61c is an identical copy.
+// fn_71008aa61c is an identical copy. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"

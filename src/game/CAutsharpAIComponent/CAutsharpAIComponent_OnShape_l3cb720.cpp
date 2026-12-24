@@ -1,6 +1,6 @@
 // CAutsharpAIComponent's unit (tools/tu_map.py unit 572): whether the point ahead of the owner (its position
 // plus the component's direction times twice the owner's reach) lies on the shape the central unit's tracker
-// holds, tested with the shared shape tester. Names and layouts are placeholders.
+// holds, tested with the shared shape tester. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

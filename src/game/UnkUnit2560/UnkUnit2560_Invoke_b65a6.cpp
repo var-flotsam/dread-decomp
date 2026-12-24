@@ -1,5 +1,5 @@
 // Unit 2560: calls the callback stored at +0x38 (context at +0x30, or +0x48 with context +0x40) with two
-// arguments; false when none is set. Names are placeholders.
+// arguments; false when none is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit2560Callback_b65a6 {

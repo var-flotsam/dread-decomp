@@ -2,8 +2,8 @@
 
 // An array of string ids, moved by releasing its own ids and taking over the other's buffer; the value
 // of an iterator over a keyed collection of (string id, array) pairs. Its move assignment is compiled into
-// CAccessPointComponent's unit (fn_7100a749e4) and unit 2563's (fn_7100e5c990). Names and layouts are
-// placeholders.
+// CAccessPointComponent's unit (fn_7100a749e4) and unit 2563's (fn_7100e5c990).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/UnkMissionLogRecords.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU218.h"

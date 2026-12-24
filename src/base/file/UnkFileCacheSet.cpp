@@ -1,5 +1,5 @@
 // The CFileCacheDevice unit's chained hash set (base/file/UnkFileCacheSet.h): setting up its storage,
-// with nodes of 0x18 bytes.
+// with nodes of 0x18 bytes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/file/UnkFileCacheSet.h"
 
 void fn_7100086510(UnkFileCacheSet* self, u32 buckets, u32 nodes) {

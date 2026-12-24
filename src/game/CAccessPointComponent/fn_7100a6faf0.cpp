@@ -2,8 +2,8 @@
 // GUI (+0x91c) it takes the composition's flag; once that is clear it hands the names kept for the current
 // key (the map at +0x5a0) to the manager g_unk_717274ea80 with the callback fn_7100a74650. When the user's
 // animation plays the char class's animation it asks the save-station question (callbacks fn_7100a7465c and
-// fn_7100a74668); then fn_7100a6fe44 runs, unless there is no composition. Names and layouts are
-// placeholders.
+// fn_7100a74668); then fn_7100a6fe44 runs, unless there is no composition.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAccessPointComponent.h"

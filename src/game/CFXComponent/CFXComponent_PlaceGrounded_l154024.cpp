@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py unit 2712): places an effect at a part of the owner (its own position, its
 // model's, a bone's, a given point, what +0x258 or the AI component gives), then drops it on the ground below when
-// there is any. Names and layouts are placeholders.
+// there is any. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CStrId.h"

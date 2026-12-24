@@ -1,5 +1,5 @@
 // Asks the object's optional component at +0x2e8 to handle a key, with the mask of all timeline layers and -1
-// parameter.
+// parameter. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTimelineComponent.h"

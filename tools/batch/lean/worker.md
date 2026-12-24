@@ -198,8 +198,8 @@ their addresses): the tools find padding by those names only. Each function of t
 - Types from "types.h" (u8..u64, s8..s64, f32, f64). Headers are relative to include/.
 - Real control flow, structs with named fields, no pointer arithmetic soup. Never copy disassembly or
   decompiler output into any file.
-- A file starts with a one- to three-line comment: which unit, what the function does, "Names and layouts
-  are placeholders."
+- A file starts with a one- to three-line comment: which unit, what the function does, "Inferred names, layouts
+  and comments are unchecked unless marked."
 - Globals reached through a GOT slot: plain `extern` declarations of the target, named after the target
   (`g_unk_<target address>`), never after the slot. Hidden (PC-relative) ones:
   `__attribute__((visibility("hidden"))) extern`.

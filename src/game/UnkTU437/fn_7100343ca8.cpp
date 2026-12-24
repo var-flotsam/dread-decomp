@@ -1,6 +1,6 @@
 // In unit 437 (CAimComponent's neighbourhood): resets the aim state (targets, timers, the held
 // reference at +0x970, the two weak-spot links), then, when asked, requests state 1 from the state
-// machine at +0x40. Names and layouts are placeholders.
+// machine at +0x40. Inferred names, layouts and comments are unchecked unless marked.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU437.h"

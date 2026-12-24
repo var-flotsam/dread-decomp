@@ -1,5 +1,5 @@
 // Unit 2702 (hint CAIComponent): resets an AI component's state block to its defaults.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"
 

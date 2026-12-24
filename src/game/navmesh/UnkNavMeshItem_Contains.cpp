@@ -1,6 +1,6 @@
 // From unit 372 of tools/tu_map.py (the navigation-mesh item of UnkNavMeshItem.cpp): whether the
 // item's list of 0x40-byte records at +0xf0 (count at +0xf8) holds one whose first word is the
-// given key. Names and layouts are placeholders.
+// given key. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkNavMeshItemRecord {

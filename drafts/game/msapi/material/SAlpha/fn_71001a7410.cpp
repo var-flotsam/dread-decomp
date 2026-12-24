@@ -1,6 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): after the uniform locations are found,
 // picks for each of ten uniforms of the vertex and fragment stages the four-float value block bound
-// to it and copies its values. Names and layouts are placeholders.
+// to it and copies its values. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "game/UnkTU194.h"

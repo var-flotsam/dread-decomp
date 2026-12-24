@@ -1,7 +1,7 @@
 // UnkTU437 (the CAimComponent unit): finds what the aim laser points at: the target the thin ray hits first when
 // asked for it, or else the last one the beam (as wide as the aim frame) sweeps over that is inside the beam or
-// hit by one of its edges. Records the target, its name and centre and where the aim meets it. Names and layouts
-// are placeholders.
+// hit by one of its edges. Records the target, its name and centre and where the aim meets it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"

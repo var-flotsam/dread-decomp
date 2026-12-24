@@ -1,6 +1,6 @@
 // The logic path's unit (SLogicPathNode; translation unit 2657 of data/tu_map.csv): a path holds
 // an array of 0x20-byte polymorphic nodes whose vf_0x18 gives the node's position.
-// fn_7101059530 measures the path up to a node.
+// fn_7101059530 measures the path up to a node. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

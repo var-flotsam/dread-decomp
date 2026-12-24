@@ -1,7 +1,7 @@
 // Unit 2573 (tools/tu_map.py; no reflected class): when the pending flag at +0x14b is set, clears the
 // nine flags there and, unless the value at +0x170 is within 0.1 of zero, hands the record at +0x158
 // and `source` (or the default at +0xd0) to the manager at g_unk_7101d47318 (fn_7101024b28).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU0.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"

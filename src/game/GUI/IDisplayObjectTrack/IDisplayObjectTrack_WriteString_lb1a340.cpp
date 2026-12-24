@@ -1,6 +1,6 @@
 // GUI::IDisplayObjectTrack's unit: writes a string, as a 256-byte field, under a pointer-sized key into a keyed stream,
-// at the key's recorded position or at a new one with a new record (kind 's'). Names and layouts are
-// placeholders.
+// at the key's recorded position or at a new one with a new record (kind 's').
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cstring>
 

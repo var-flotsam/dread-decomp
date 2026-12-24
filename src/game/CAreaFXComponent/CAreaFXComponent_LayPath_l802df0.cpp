@@ -1,6 +1,6 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): lays effect points along a path: for each segment, its
 // start and then a point every spacing along it, each with the segment's angle (into a second list).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/FixedVector.h"

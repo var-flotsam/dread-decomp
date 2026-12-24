@@ -1,5 +1,6 @@
 // Unit 2525 (base::reflection): stops the sound of kind 5, frees the three owned objects and clears
-// the record's ids and values back to their defaults. Names and layouts are placeholders.
+// the record's ids and values back to their defaults.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

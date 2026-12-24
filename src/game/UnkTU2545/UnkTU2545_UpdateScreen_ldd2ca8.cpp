@@ -1,5 +1,6 @@
 // Unit 2545: a GUI screen's update. It runs its small state machine, places its display objects for the current
-// layout and language, and answers with a mode from the current state. Names and layouts are placeholders.
+// layout and language, and answers with a mode from the current state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"

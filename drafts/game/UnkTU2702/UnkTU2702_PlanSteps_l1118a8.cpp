@@ -1,7 +1,7 @@
 // UnkTU2702 (CAIComponent's unit): while the owner walks (movement state 1) and no step plan is set, plans
 // one: the distance left (to the navigation goal by the side search, or to the movement's tracked point,
 // whichever is nearer) over the step length gives a whole number of steps and the stretch to apply.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <functional>
 #include <math.h>

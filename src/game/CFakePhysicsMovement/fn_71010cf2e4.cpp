@@ -1,6 +1,6 @@
 // CFakePhysicsMovement unit (unit 2687 of tools/tu_map.py): resets the movement's state to its defaults
 // (gravity 1500 down, a drag of 50, the velocity, direction and angles zero), with a random spin
-// between 0 and 3.14. Names and layouts are placeholders.
+// between 0 and 3.14. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

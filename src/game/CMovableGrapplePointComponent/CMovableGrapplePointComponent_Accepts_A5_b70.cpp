@@ -1,7 +1,8 @@
 // CMovableGrapplePointComponent's unit (1292): after the pull components' base test (fn_710082cb24), a pull counts
 // when it is strong enough (|+0x20| at least 0.96) and comes from the source fn_710082a500 picks for the side the
 // puller is on (the sign of its +0x44 x against the point's position, virtual slot 0x188). Shape of fn_710082e1cc
-// (CPullOffGrapplePointComponent_Accepts_A5_b65.cpp). Names and layouts are placeholders.
+// (CPullOffGrapplePointComponent_Accepts_A5_b65.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMovableGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
 #include "types.h"

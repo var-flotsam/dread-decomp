@@ -1,5 +1,5 @@
 // The static initialiser of base::spatial::CPolygonCollection2D's unit (helpers in game/UnkTUInit.h), whose
-// header is built in the other order.
+// header is built in the other order. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

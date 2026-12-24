@@ -1,6 +1,6 @@
 // CTentacle's unit: rebuilds the tentacle's collider for this frame: one rectangle per pair of joints, a quad that
 // joins it to the segment's previous rectangle, and one more rectangle past the last joint.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

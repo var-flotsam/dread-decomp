@@ -4,8 +4,9 @@
 // see it: fn_71010c4194 is a destructor (a 4-byte thunk to fn_710024f6d4, which stores the component
 // vtable and runs the base destructor fn_7101043934) and
 // fn_71010c4250 is the base property handler (it reads or writes a named setting of the component
-// through a property record and falls back to fn_710024fc10 for unknown keys). The names and the
-// layout are placeholders; the classes derived from it start their own members at 0x40.
+// through a property record and falls back to fn_710024fc10 for unknown keys).
+// Inferred names, layouts and comments are unchecked unless marked;
+// the classes derived from it start their own members at 0x40.
 
 #include "types.h"
 

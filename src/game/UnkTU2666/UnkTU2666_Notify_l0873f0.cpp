@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: reads a table ("t"), takes the string it holds under one reflected id as a file
-// path and hands the table with that path to the game manager's receiver. Names and layouts are
-// placeholders.
+// path and hands the table with that path to the game manager's receiver.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/PropertyBagS7.h"

@@ -1,5 +1,5 @@
 // Move assignment of a record of two string ids (each released, then taking the other's; the source keeps
-// the empty id).
+// the empty id). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

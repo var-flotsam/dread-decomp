@@ -1,5 +1,6 @@
 // Copy of fn_71011ac8e8 (src/game/UnkResIdTableClear.cpp): a table of counted resources (at 0) and
-// string ids (at 8) sharing a count, cleared; the arrays stay. Names and layouts are placeholders.
+// string ids (at 8) sharing a count, cleared; the arrays stay.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkResKey.h"
 #include "types.h"

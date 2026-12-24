@@ -1,6 +1,7 @@
 // lua_lib unit (tools/tu_map.py): a reflected value visited with a small stack visitor (vtable 0x7101cab628, address point 0x7101cab638, unit-local)
 // that carries the first argument and two words; its result word is returned. The typed pair's type is
-// refined once through fn_710009dcd8 before fn_71000a1784 walks it. Names are placeholders.
+// refined once through fn_710009dcd8 before fn_71000a1784 walks it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/lua_lib.h"

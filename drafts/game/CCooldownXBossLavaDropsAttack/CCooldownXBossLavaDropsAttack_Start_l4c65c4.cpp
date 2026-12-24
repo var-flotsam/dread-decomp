@@ -1,6 +1,7 @@
 // CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py): starts the attack. The base starts, the state machine
 // goes to state 1, the animation component gets the attack's listener, and the drop pattern is picked and its
-// four tracks sent, each in the variant its flag selects. Names and layouts are placeholders.
+// four tracks sent, each in the variant its flag selects.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

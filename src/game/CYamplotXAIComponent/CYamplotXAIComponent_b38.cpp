@@ -2,6 +2,7 @@
 // +0x14728 when it is a Yamplot X AI component (null otherwise), registers two embedded entries in
 // the list at 0x161c (each initialised from a fixed offset into that component) and installs a
 // callback with its context. Returns bit 0 of the base step's result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

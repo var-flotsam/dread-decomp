@@ -1,6 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): hides the effect. Every emitter's model is
 // taken off the render manager and its points cleared, the model at +0x12c0 has its slots 0 and 1
-// turned off, then the base component's handler runs. Names and layouts are placeholders.
+// turned off, then the base component's handler runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/FixedVector.h"

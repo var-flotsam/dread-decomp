@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::tunable::CTunableManager, the global every CTunable* class registers its tunable object with (the

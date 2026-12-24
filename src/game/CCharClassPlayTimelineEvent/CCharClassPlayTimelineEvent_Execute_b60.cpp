@@ -1,7 +1,8 @@
 // CCharClassPlayTimelineEvent (unit from tools/tu_map.py, the name from reflection): when the event's
 // timeline id (+0x10) is set, the actor has a timeline component (+0x2e8) and the event's mode
 // condition holds (fn_7100bc8e88), sets the timeline to the value of the track's action (+0x70), or
-// to the all-flags mask when there is no track or action. Names and layouts are placeholders.
+// to the all-flags mask when there is no track or action.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"

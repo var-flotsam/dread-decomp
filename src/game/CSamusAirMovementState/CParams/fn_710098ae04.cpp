@@ -1,5 +1,6 @@
 // Handles a movement-state params message: forwards it to the matching state, records the requested
 // state id and, unless state changes are locked, switches the active state to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

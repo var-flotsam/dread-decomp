@@ -3,6 +3,7 @@
 // (src/game_aca57c/fn_7100ad2800.cpp): fn_71000e0e8c, fn_7100273dbc, fn_71000d5f4c. Move-assignments of engine arrays
 // (base/global/CRntVector.h), and the reflected End of the same arrays, whose elements' destructor is out of line (0x18-byte
 // elements destroyed by fn_71000a1c60, 0x30-byte ones by fn_710007ecd4, 0x50-byte ones by fn_710026ead0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

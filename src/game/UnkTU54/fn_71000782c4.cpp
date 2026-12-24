@@ -1,4 +1,5 @@
-// Unit 54: the transpose of a 4x4 matrix, returned through x8. Names and layouts are placeholders.
+// Unit 54: the transpose of a 4x4 matrix, returned through x8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

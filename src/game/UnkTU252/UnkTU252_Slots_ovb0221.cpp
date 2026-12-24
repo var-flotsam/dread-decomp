@@ -1,6 +1,7 @@
 // Unit 252 (0x71001bdeac-0x71001c071c, no reflected class): the slot `index` of the slot array (16-byte elements:
 // a word and a flag), growing it with empty slots when it is past the end (base::global::CRntVector::GrowAt; the original
-// shape of src/engine/UnkUnit252/UnkUnit252_SetSlotFlag.cpp's array). Names and layouts are placeholders.
+// shape of src/engine/UnkUnit252/UnkUnit252_SetSlotFlag.cpp's array).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU252.h"
 #include "types.h"
 

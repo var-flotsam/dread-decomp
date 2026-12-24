@@ -2,7 +2,7 @@
 // Answers with a damage request the other way round: the struck actor's AI component or its movement says what
 // becomes of the hit. A plain one is scaled by the target's life or swarm component and dealt; one that stops
 // the boost also throws the owner back, puts it in the air and ends the boost. Returns whether the hit is
-// taken care of. Names and layouts are placeholders.
+// taken care of. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

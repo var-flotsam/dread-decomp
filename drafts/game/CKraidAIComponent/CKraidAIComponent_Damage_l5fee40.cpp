@@ -1,7 +1,8 @@
 // CKraidAIComponent's unit (tools/tu_map.py unit 921): the damage handler. Unless the base handler answers, a hit on the
 // head depends on the side it came from and on whether the mouth is open (it may open or close it, and plays the
 // impact voice); a hit on the belly takes from the belly's health and darkens it. Answers 0 for a hit that counts, 1 for
-// one that is taken elsewhere, 2 for one that is ignored. Names and layouts are placeholders.
+// one that is taken elsewhere, 2 for one that is ignored.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPathIdsFromText.h"
 #include "base/core/CAsset.h"
 #include "base/core/CAssetLink.h"

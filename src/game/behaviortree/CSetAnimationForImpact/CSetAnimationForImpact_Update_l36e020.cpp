@@ -1,5 +1,6 @@
 // behaviortree::CSetAnimationForImpact unit: updates the node. 6 until started; 2 while the owner plays the node's
-// animation unfinished, or while the owner is frozen if that is waited for; else 5. Names and layouts are placeholders.
+// animation unfinished, or while the owner is frozen if that is waited for; else 5.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

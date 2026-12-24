@@ -1,5 +1,6 @@
 // Unit 2523 (CEntity's sound helpers): reads a sound's path, four settings and a flag from a stream and
-// plays it on the entity's sound player, when it has one. Names and layouts are placeholders.
+// plays it on the entity's sound player, when it has one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

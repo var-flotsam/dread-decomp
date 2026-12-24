@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): hands a callback the player, the
 // objects of a global list, the manager's target and, when asked, every entity of the manager's map,
-// each with a time scale. Names and layouts are placeholders.
+// each with a time scale. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

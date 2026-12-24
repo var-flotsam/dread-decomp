@@ -2,7 +2,7 @@
 
 // UnkTU2564: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2564,
 // 0x7100e65204-0x7100e768b0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"

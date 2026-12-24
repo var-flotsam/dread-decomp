@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkAtkLoader: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkAtkLoader: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkItemRefs.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"

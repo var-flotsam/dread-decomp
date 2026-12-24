@@ -1,5 +1,6 @@
 // CInfesterShootAttack's unit: whether a circle of radius 38 at the Infester AI component's muzzle, swept 38
-// units back along the owner's facing, hits the collision tree. Names and layouts are placeholders.
+// units back along the owner's facing, hits the collision tree.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

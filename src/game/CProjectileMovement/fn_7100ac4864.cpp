@@ -1,7 +1,8 @@
 // CProjectileMovement's unit (tools/tu_map.py, unit 1623): reacts to a hit. Unless the hit actor is held
 // (state kind 2), classifies the hit (fn_7100ac82c0) and answers it as one that took effect (its collision effect through slot 0x348) or a blocked one
 // (slot 0x350), starting the owner's hit timeline once, copying the position back to the owner and telling the
-// listener for some classes; then runs the owner's "OnCollision" script. Names and layouts are placeholders.
+// listener for some classes; then runs the owner's "OnCollision" script.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

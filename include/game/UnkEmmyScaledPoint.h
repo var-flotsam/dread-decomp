@@ -1,8 +1,8 @@
 #pragma once
 
 // A point the E.M.M.I.'s AI places relative to itself (unit 811, fn_7100551e4c and fn_7100551f0c): a base
-// point from unit 815's table scaled by a value of the object at +0x29ee0, with w = 1. Names and layouts
-// are placeholders.
+// point from unit 815's table scaled by a value of the object at +0x29ee0, with w = 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEmmyScaleSource {

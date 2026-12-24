@@ -1,7 +1,7 @@
 // Move-assignment of a string id, as fn_7100ead030 (src/game/logic/collision/CCollider/fn_7100d3d424.cpp) does for an
 // id with two values: unless assigning to itself, the old id is released and the other's taken
 // (leaving the pool's empty string): in CFilePathStrId's pool (fn_710000cc44) or the default one
-// (fn_710000ba0c).
+// (fn_710000ba0c). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

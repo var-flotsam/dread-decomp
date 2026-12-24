@@ -1,5 +1,6 @@
 // nn::atk unit: sets a voice's biquad filter from the coefficients derived for the source's cutoff
-// value, or from cleared ones when the value is out of range. Names and layouts are placeholders.
+// value, or from cleared ones when the value is out of range.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkSystem.h"
 #include "game/UnkTU99.h"
 #include "types.h"

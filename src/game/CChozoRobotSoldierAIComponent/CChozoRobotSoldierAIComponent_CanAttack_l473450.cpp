@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit: whether this robot soldier may start its attack timer: its owner, the
 // tuning's switch or its own flag, the distance and the last attack allow it, no other soldier's attack is under
-// way, and it is alone or not the one the manager holds. Names and layouts are placeholders.
+// way, and it is alone or not the one the manager holds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttackComponent.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"

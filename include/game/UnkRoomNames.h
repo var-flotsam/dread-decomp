@@ -1,8 +1,8 @@
 #pragma once
 
 // The lists of room names the heat and freeze rooms keep in the current scenario's blackboard section
-// (HEAT_ROOMS, FREEZE_ROOMS): the list itself, its qualified id and its store. Names and layouts are
-// placeholders.
+// (HEAT_ROOMS, FREEZE_ROOMS): the list itself, its qualified id and its store.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -4,7 +4,8 @@
 // actor, otherwise it hands the sub-area's settings to the environment manager and the camera and applies the
 // full mask to it; then it collects the sub-area's two render lists, steps the change once with no time and,
 // outside state 3, reports the previous and the current sub-area's ids. The manager's view is that of the
-// unit's other files (src/game/UnkTU2577/UnkTU2577_Fade_ovb0190.cpp). Names and layouts are placeholders.
+// unit's other files (src/game/UnkTU2577/UnkTU2577_Fade_ovb0190.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/UnkGameManager.h"

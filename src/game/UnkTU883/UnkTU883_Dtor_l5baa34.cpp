@@ -1,6 +1,7 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): the destructor. Its members go last first: the
 // navigation links, the listeners, the parts holding string id arrays, the callback lists, the reflected
-// values, the dictionary and two counted pointers, then the boss base destructor. Names and layouts are placeholders.
+// values, the dictionary and two counted pointers, then the boss base destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"

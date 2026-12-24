@@ -1,5 +1,5 @@
 // base::global::CRntFile (include/base/global/CRntFile.h): the file held in memory. Only the
-// position change is defined here so far.
+// position change is defined here so far. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 
 using base::global::CRntFile;

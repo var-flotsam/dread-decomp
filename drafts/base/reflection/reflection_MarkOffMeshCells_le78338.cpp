@@ -1,5 +1,6 @@
 // Unit 2565: sets the grid's origin and extent, then marks in its bitmap every 100-unit cell (650 x 300)
-// whose centre and four corners all lie off the navigation mesh. Names and layouts are placeholders.
+// whose centre and four corners all lie off the navigation mesh.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshManager.h"

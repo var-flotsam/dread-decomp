@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit (tools/tu_map.py unit 1163): links a path point to the nearest other point
 // seen so far. The squared distance between the two is kept per point; a nearer one replaces the old link.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/math/CVector.h"
 #include "types.h"

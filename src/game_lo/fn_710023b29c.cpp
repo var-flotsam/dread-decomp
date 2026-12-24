@@ -1,5 +1,6 @@
 // Copy-assigns an engine array of 16-byte type-erased values: destroys the current elements,
 // grows the buffer to the other array's count if needed, then appends a copy of each element.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 
 ErasedValueVector* fn_710023b29c(ErasedValueVector* self, const ErasedValueVector* other) {

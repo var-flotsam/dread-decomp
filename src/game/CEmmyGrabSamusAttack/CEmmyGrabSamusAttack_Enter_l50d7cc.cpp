@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack: state entry. Runs fn_710050cd98, on state 3 blends two animation tracks on the
 // owner and on its target, then sets the grab tunables at 0x6b8/0x6bc and 0x6c8 from the Emmy AI.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

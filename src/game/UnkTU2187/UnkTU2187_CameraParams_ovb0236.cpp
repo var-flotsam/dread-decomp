@@ -1,6 +1,6 @@
 // Unit 2187 (no reliable name): when the game manager has no camera controller to ask, or the current one is a
 // CAnimatedCameraCtrl, hands two values of a pair (read from the owner's pointer, in swapped order) to the render manager
-// under two pass-parameter hashes (fn_7100219294). Names and layouts are placeholders.
+// under two pass-parameter hashes (fn_7100219294). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkCameraCtrl.h"

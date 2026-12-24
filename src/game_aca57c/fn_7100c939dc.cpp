@@ -1,5 +1,6 @@
 // Two constructors of a record: a copy of the global id base::global::CStrId::Empty(), a word (zero or the
 // argument), the mask of all timeline layers, then zeroed fields.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

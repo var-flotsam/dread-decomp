@@ -1,6 +1,6 @@
 // The "DefaultValue" attribute key (fn_7100075240, in base::input's tunable unit 51): the shape of
 // tools/gen_statics.py's attribute keys, with no value type and 2 at +0x10 (gen_statics.py does not
-// emit keys without a type). Names are placeholders.
+// emit keys without a type). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 
 using base::reflection::CType;

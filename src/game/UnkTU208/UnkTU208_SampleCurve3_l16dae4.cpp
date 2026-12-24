@@ -1,5 +1,5 @@
 // Unit 208: samples the three Hermite curves of a vector at a time and keeps the result in front of them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

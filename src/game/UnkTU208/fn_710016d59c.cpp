@@ -1,5 +1,5 @@
 // Unit 208: constructor of a node that keeps an owner, a value and two short value lists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -2,7 +2,7 @@
 // (fn_7100e050b0: the string ids in the key array at +0x8 are released, the owned values at +0x0 deleted
 // through their vf_0x8, the count at +0x10 zeroed) and the deleting destructor of the object holding the two
 // tables (fn_7100e04f2c), as fn_7100e04e80 (CTunableGameManager_Dtor_b43.cpp) with that Clear inlined.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,4 +1,5 @@
-// nn::atk (unit 2772 of tools/tu_map.py): small setters. Names and layouts are placeholders.
+// nn::atk (unit 2772 of tools/tu_map.py): small setters.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkListNode.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

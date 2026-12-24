@@ -1,7 +1,7 @@
 // Passes the object to the global manager (fn_7100de9540) under a fixed name, runs fn_7100ac3880
 // and takes the "damage" entry's value of its class definition (the component is used when its
 // kind is 2, read without a null check as in the original). Then the counter at 0x600 is cleared and the
-// flag at 0x64 of the object at 0x1b8 set.
+// flag at 0x64 of the object at 0x1b8 set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkCollisionRecord.h"

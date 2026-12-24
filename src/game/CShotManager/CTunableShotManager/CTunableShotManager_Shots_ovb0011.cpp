@@ -2,7 +2,7 @@
 // effect vectors, the per-type shot sounds, the shot lights and the explosion models; the layout
 // src/game/CShotManager.cpp spells out) and the containers it is built from: a key and value that
 // are held or pointed at, a callback bound to an object, and growable arrays of reference-counted
-// records. Names and layouts are placeholders.
+// records. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkStrIdPathPair.h"

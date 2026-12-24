@@ -1,6 +1,6 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): the destructor. Its members go last first:
 // the navigation links, listeners, the callback lists, then the attacks and helper parts, then the boss
-// base destructor (fn_71003ac388). Names and layouts are placeholders.
+// base destructor (fn_71003ac388). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

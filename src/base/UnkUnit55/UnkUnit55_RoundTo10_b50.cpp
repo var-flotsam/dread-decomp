@@ -1,5 +1,5 @@
 // Unit 55 of tools/tu_map.py: rounds both components of a 2D float vector to the nearest multiple of 10
-// (halves away from zero). Names are placeholders.
+// (halves away from zero). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec2fR {

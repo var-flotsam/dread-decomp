@@ -2,7 +2,7 @@
 // onto the lists of its map). A chained map from an event kind to a list of handlers {handle, mask,
 // guard}, its nodes also linked in insertion order (head +0x40, tail +0x38). fn_7100b1e0d0 destroys
 // every handler and list and empties the map; fn_7100b1e3fc runs the handlers whose mask meets the event's, dropping the ones whose guard
-// says they are done. Names and layouts are placeholders.
+// says they are done. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "types.h"
 #include "base/UnkVtableList.h"

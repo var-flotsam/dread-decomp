@@ -1,5 +1,6 @@
 // Right-handed perspective projection matrix from a vertical field of view (radians), aspect
 // ratio and near/far distances (depth range 0 to 1, w = -z).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMat4f.h"
 #include "types.h"
 

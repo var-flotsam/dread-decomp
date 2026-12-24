@@ -2,7 +2,7 @@
 // After the base update, when the movement allows it and the camera's controller is a
 // CAutofocusAimCameraCtrl it asks for another movement state (the movement's track request, or a fixed
 // one); then, while the movement moves, it runs four steps on its state of kind 1 as long as the target
-// stays in state 15. Names and layouts are placeholders.
+// stays in state 15. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedArray.h"
 #include "base/core/CBaseObject.h"

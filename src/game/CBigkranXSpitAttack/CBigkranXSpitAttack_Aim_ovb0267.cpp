@@ -1,5 +1,5 @@
 // CBigkranXSpitAttack: the aim query fn_71003f2024 and what the attack keeps of its answer.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 
 #include "game/UnkActor.h"

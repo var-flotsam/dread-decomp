@@ -1,7 +1,7 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): the gun component's destructor. It destroys the
 // weapons of both group lists, then its members last first: the listener lists, the list set, the id
 // and id list, the group lists, the "GUN_INPUT" listener, the two callbacks and the life handle, and
-// ends in the component base's destructor. Names and layouts are placeholders.
+// ends in the component base's destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

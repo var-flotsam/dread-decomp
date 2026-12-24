@@ -1,6 +1,6 @@
 // CTakumakuAIComponent unit (tools/tu_map.py, reflection hint). fn_71006d58f4: whether an id is one
 // of the two the unit keeps (g_unk_7172709bc8, two words) or names the string whose hash
-// (+0x30) is 0x893ccc073b5acb20. Names and layouts are placeholders.
+// (+0x30) is 0x893ccc073b5acb20. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkIdData_b42 {

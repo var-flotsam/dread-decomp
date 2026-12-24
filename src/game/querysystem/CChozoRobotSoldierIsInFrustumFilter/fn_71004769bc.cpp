@@ -1,5 +1,6 @@
 // Constructor of a query-system parameter named "FRUSTUM": runs the base constructor, sets the vtable
 // and names the parameter with the string id built from its tag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkQueryParam.h"
 #include "game/querysystem/CFilter.h"

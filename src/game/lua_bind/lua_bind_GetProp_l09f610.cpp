@@ -1,7 +1,8 @@
 // lua_bind's unit (unit 2674), fn_710109f610: a script binding that reads the property named by the
 // second argument in the section named by the first, from the game manager's blackboard at +0x820,
 // and returns it to the script as a bool, number, integer or string (nothing when it is missing).
-// A twin of fn_71010a0190, which reads the blackboard at +0xeb8. Names and layouts are placeholders.
+// A twin of fn_71010a0190, which reads the blackboard at +0xeb8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

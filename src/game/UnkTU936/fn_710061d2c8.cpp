@@ -1,6 +1,6 @@
 // Unit 936 (tools/tu_map.py): the entry at an index of an array of 0x20-byte polymorphic entries (a vtable, a
 // string id and two words), growing the array up to it with default entries: CRntVector::GrowAt written out.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

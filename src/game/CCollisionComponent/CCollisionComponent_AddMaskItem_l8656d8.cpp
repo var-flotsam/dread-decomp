@@ -1,6 +1,6 @@
 // CCollisionComponent (unit 1319): adds an item to the set kept under a mask key (at most eight per key),
 // registers the key with the collision manager and applies it to the matching colliders and nodes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

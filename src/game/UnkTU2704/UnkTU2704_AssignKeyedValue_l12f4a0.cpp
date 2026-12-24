@@ -1,5 +1,6 @@
 // CSpawnPointComponent's unit (2704): assigns a holder of a (key, reflected value) pair, held inline
-// (state 1) or referred to (state 2), from another one. Names and layouts are placeholders.
+// (state 1) or referred to (state 2), from another one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkReflValue.h"

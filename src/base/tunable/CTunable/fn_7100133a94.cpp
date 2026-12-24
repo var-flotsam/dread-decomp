@@ -1,6 +1,6 @@
 // base::tunable::CTunable's unit: the entry of a map from string ids to owned lists (two parallel
 // arrays, as in fn_71001358e0), added empty when the id is not in it; returns the entry.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

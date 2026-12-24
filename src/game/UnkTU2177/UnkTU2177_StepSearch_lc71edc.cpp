@@ -1,6 +1,6 @@
 // Unit 2177: one step of a search over nodes: takes the first open node not looked at yet, expands it
 // (fn_7100c72708), then adds the newest open node to the path unless the path passes there already.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkNodePoint_lc71edc {

@@ -1,5 +1,5 @@
 // Unit 117: constructor of an object tagged for debugging, with a widget sub-object at +0x18.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU273.h"
 #include "types.h"
 

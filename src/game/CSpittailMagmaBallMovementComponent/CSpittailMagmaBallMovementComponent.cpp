@@ -1,6 +1,6 @@
 // In the CSpittailMagmaBallMovementComponent unit: an override that runs its base (fn_71006dfa84) and,
 // when that succeeds and the flag at +0x5d8 is clear, passes the fourth argument on to
-// fn_71006ca5d4. Returns the base result. Names and layouts are placeholders.
+// fn_71006ca5d4. Returns the base result. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "types.h"
 

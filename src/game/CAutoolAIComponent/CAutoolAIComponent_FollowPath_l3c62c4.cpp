@@ -1,7 +1,7 @@
 // CAutoolAIComponent's unit (tools/tu_map.py unit 570): sends the robot along a path to the free smart object at
 // `pos`: turns it to the side the object is on, writes both positions to the blackboard, starts listening to the
 // owner's animation when the object is the one it is working on, and hands the movement its next position and
-// time. Returns whether it set off. Names and layouts are placeholders.
+// time. Returns whether it set off. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CKraidSpinningNailsAttack's unit: whether the attack can start. The base test must hold; with a
 // CKraidAIComponent in mode 1 and a target, the attack must pass the component's tests, not be its
-// current attack, and not be crowded out by the attack list. Names and layouts are placeholders.
+// current attack, and not be crowded out by the attack list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAIComponent.h"

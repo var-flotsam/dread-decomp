@@ -1,7 +1,7 @@
 // Copies of fn_71007cebf0 / fn_71007cec94 (src/game/CXParasiteDropComponent/
 // CXParasiteDropComponent_Dtor_b49a3.cpp) in CChozoRobotSoldierCannonShotPattern's unit: the
 // vtable, the list of owned objects at +0xf0 destroyed, then the base destructor fn_7100364430;
-// fn_710045ef18 also frees the object. Names and layouts are placeholders.
+// fn_710045ef18 also frees the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassAttack.h"
 #include "game/CChozoRobotSoldierCannonShotPattern.h"
 #include "game/UnkComponent.h"

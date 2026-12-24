@@ -1,8 +1,8 @@
 // CLightsDef unit (tools/tu_map.py unit 2529): the destructors of the object inside
 // src/game/CLightManager/fn_7100e0ccf8.cpp's pair (the 0x58-byte base, fn_7100016f88, then a
 // file-path id at +0x58 and an array at +0x60): the vtable, the array cleared (fn_7100da0870) and
-// freed, the id released, then the base destructor; fn_7100d9ef14 also frees the object. Names and
-// layouts are placeholders.
+// freed, the id released, then the base destructor; fn_7100d9ef14 also frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"

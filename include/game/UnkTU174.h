@@ -2,7 +2,7 @@
 
 // UnkTU174: functions and globals of this translation unit that other files use (tools/tu_map.py unit 174,
 // 0x7100153f40-0x7100154538). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHeap_71001541a0;

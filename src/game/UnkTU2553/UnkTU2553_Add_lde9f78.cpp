@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): adds an entity to the manager,
 // dropping it from the list of taken objects and filing it by id in one of two maps.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

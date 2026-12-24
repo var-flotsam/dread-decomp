@@ -1,6 +1,6 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): creates a collider under a name, with the shape its type
-// names and the shape's callbacks, records it in the component and registers it. Names and layouts are
-// placeholders.
+// names and the shape's callbacks, records it in the component and registers it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

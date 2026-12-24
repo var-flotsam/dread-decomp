@@ -1,5 +1,5 @@
-// CMissionLog's unit (tools/tu_map.py): the reflected End of the array of mission log elements. Names and
-// layouts are placeholders.
+// CMissionLog's unit (tools/tu_map.py): the reflected End of the array of mission log elements.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/GUI/CMissionLog/UnkMissionLogPair.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::core::AssetTypePaths: how the files of one asset type are found, the value of an AssetPathTable

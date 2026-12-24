@@ -3,6 +3,7 @@
 // object on the second look), narrows it to two components, runs fn_71005528fc on it, then
 // fn_7100552a34 with the result and the flag. Returns whether a pair of state bytes at +0x14c34
 // allows the transition (running fn_7100544fb8 when the first byte is clear).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,7 @@
 // Unit 54 (tools/tu_map.py): blends two transforms by `weight`: each is split into translation,
 // rotation (a quaternion) and scale, translation and scale are interpolated linearly and the
-// rotations normalized-linearly, and the parts are put back together. Names and layouts are placeholders.
+// rotations normalized-linearly, and the parts are put back together.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU54.h"

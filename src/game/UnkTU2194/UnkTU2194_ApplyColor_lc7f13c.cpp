@@ -1,5 +1,6 @@
 // Unit 2194: sampler handler that sends a clamped color to one material constant color slot of
-// one model part, or of every part when no part is named. Names and layouts are placeholders.
+// one model part, or of every part when no part is named.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

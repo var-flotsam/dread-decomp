@@ -1,8 +1,8 @@
 // CThermalDeviceComponent unit (tools/tu_map.py, name from reflection): fn_7100a93208 runs the
 // update step (fn_7100a9fad8), then while the timer at +0x598 runs, counts it down by `dt` and sets
 // the w of the render parameter named by the hash g_unk_710164b5f8 to 1 - 2 * timer (read with
-// fn_710021a0bc, written with fn_710021a0b4); 1 once the timer runs out. Names and layouts are
-// placeholders.
+// fn_710021a0bc, written with fn_710021a0b4); 1 once the timer runs out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkRenderManager.h"

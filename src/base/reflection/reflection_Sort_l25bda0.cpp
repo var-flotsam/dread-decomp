@@ -1,6 +1,6 @@
 // base::reflection's unit: when marked out of date, rebuilds a map of link sets from another one. Each set is
 // added again under its name and gets copies of the links whose target actor is live, ordered by the id the
-// actor's name holds. Names and layouts are placeholders.
+// actor's name holds. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

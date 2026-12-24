@@ -2,7 +2,7 @@
 
 // The draw entry lists of the graphics system (unit 259) as fn_71001ce2f0 and fn_71001cf790 fill them: the entries
 // kept by value, the list of entries by pointer, the active list both fill, and the pack that makes sort codes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU258.h"

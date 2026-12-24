@@ -1,5 +1,6 @@
 // Unit 55 (tools/tu_map.py, no reliable name): the table-driven CRC-32 update over a byte range,
-// unrolled eight, then four, then one byte at a time. Names and layouts are placeholders.
+// unrolled eight, then four, then one byte at a time.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "types.h"
 

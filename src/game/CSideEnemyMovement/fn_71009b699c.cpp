@@ -1,6 +1,7 @@
 // CSideEnemyMovement unit. fn_71009b699c: the movement's direction. Outside state 1 it is the stored one
 // (+0x58); in state 1 it is the fixed direction (+0x9dc) or the one between two points (+0x9a0 to +0x9a8,
-// turned round when the animation's flag 2 is set), normalised. Names and layouts are placeholders.
+// turned round when the animation's flag 2 is set), normalised.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CAnimationComponent.h"

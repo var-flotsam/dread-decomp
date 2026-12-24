@@ -1,6 +1,6 @@
 // CBillboardComponent's unit (tools/tu_map.py): runs the billboard's callback on one of its
 // entries and, when it answers 1 and the configuration names a sound, plays a random variant of
-// it ("<name><n>.wav") at the given position. Names and layouts are placeholders.
+// it ("<name><n>.wav") at the given position. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <stdlib.h>
 

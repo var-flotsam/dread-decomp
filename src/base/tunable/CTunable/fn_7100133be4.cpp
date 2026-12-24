@@ -1,6 +1,6 @@
 // Destructor of a record of three string ids and a string (base::global::CRntString's layout,
 // as UnkString30_133be4 in src/game/GUI/IDisplayObjectTrack/fn_7100b1ae74.cpp), which is cleared (fn_710007ed40) before
-// the members are destroyed: fn_7100133be4.
+// the members are destroyed: fn_7100133be4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

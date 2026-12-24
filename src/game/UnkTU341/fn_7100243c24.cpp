@@ -1,5 +1,5 @@
 // Unit 341 (CActor): moves an owned-object slot into an array at the given index, shifting the later
-// ones up: CRntVector::Insert written out. Names and layouts are placeholders.
+// ones up: CRntVector::Insert written out. Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "base/global/CRntVector.h"

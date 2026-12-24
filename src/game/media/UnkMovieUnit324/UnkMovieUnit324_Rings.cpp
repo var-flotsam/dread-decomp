@@ -1,6 +1,7 @@
 // media unit 324 (a movie stream like media::CMovieStreamNx): the same fixed rings of 64 words
 // (a vtable, the read and write positions, the count and the entries) as that class; taking a word
-// from the front (fn_71002202e0) or the back (fn_710022034c). Names and layouts are placeholders.
+// from the front (fn_71002202e0) or the back (fn_710022034c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMovieWordRing_71002202e0 {

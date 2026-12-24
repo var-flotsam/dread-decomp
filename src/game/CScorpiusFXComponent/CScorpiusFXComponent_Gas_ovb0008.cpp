@@ -4,8 +4,8 @@
 // creation (fn_710080f4c8) makes the 50 gas effects from the render pool (fn_7100339d48), puts each
 // one's scene node on layer 0 and switches it off; the release (inlined in fn_710080f624, the
 // shutdown fn_710080f710 and the destructors fn_710080f184 and fn_710080f284) hands each one back
-// to the model manager. Reading the array past its count grows it with zeroed slots. Names and
-// layouts are placeholders.
+// to the model manager. Reading the array past its count grows it with zeroed slots.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CFilePathStrId.h"

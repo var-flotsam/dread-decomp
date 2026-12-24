@@ -1,6 +1,6 @@
 // CCameraComponent (unit 2691): drops the finished cameras at the front of the list at +0x58 (count, head,
 // tail, allocator), stopping the first one, and starts the first unfinished one behind them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCameraCtrl.h"
 #include "types.h"

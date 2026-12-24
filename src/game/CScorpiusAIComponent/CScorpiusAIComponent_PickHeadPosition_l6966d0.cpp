@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: picks the head's next position (1 to 3) from the last three: one that is missing from
 // them, else at random one other than the newest; 2 is left out while a track avoids the medium position. The
-// poisonous spit always takes 3. Names and layouts are placeholders.
+// poisonous spit always takes 3. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/reflection/CClass.h"

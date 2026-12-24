@@ -1,5 +1,6 @@
 // UnkTU99 (base::snd::CSoundSystemATK): tears down the sound system's maps, vectors and node pool in
-// reverse member order, then hands the rest to fn_71000f7710. Names and layouts are placeholders.
+// reverse member order, then hands the rest to fn_71000f7710.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 #include "base/BlockFreeList.h"

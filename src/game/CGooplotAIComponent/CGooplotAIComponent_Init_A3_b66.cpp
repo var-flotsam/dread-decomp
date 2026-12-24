@@ -1,7 +1,7 @@
 // CGooplotAIComponent's unit (tools/tu_map.py unit 851): fn_7100599e0c. After the base
 // (fn_7100369650), the actor (+0x30) is handed to the lazily created manager's list at +0x138
 // (fn_710059c970); then the component's state is reset (flags, counters, a vector set to the
-// zero vector) and fn_7100599ec4 runs. Names and layouts are placeholders.
+// zero vector) and fn_7100599ec4 runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkManager_71726af468.h"

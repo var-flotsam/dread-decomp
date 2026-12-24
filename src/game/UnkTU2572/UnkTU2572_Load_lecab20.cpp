@@ -1,6 +1,6 @@
 // Unit 2572 of tools/tu_map.py: fn_7100ecab20 caches every unloaded factory resource, loads the sub-area
 // manager's files and then the files listed under a given path through the file device.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"

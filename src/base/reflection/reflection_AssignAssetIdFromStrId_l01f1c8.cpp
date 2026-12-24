@@ -1,6 +1,6 @@
 // Unit 25: the conversion of a string id to an asset id (base::core::AssetID): the asset id takes a copy of
-// the string id and a copy of the global empty path (unless it is the pair itself). Names and layouts are
-// placeholders.
+// the string id and a copy of the global empty path (unless it is the pair itself).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/AssetID.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

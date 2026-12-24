@@ -4,7 +4,7 @@
 // request's hash (fn_7101176d34), the delay becomes that entry's length (+0x28) minus the time, at
 // least 0.1, and the request is sent with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h); then
 // gives the owner's weak target (fn_71002b3b84) a second hash (fn_71009c0f1c) and, when the time is
-// not positive, calls fn_71008de71c with the delay. Names are placeholders.
+// not positive, calls fn_71008de71c with the delay. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"

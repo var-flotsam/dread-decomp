@@ -1,6 +1,6 @@
 // CAINavigationComponent unit. fn_71006f4fc0: hands itself a kind-5 parameter block with a direction from the
 // owner (+0x30) to the actor fn_7100d7c990 picks: only its side along x (`sideOnly`), or the unit direction.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"

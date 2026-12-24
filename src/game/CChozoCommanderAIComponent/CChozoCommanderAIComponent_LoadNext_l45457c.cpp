@@ -1,5 +1,6 @@
 // CChozoCommanderAIComponent's unit (665): hands the owner (+0x30) a delay of a tenth of a second and has the game
-// manager load the scenario that the unit's three ids name. Names and layouts are placeholders.
+// manager load the scenario that the unit's three ids name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

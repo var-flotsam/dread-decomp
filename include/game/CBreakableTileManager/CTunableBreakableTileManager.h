@@ -2,7 +2,7 @@
 
 // CTunableBreakableTileManager: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2215,
 // 0x7100ca3be4-0x7100ca6844). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // Unit 2596 (tools/tu_map.py): the rewards screen. Its text getters (the time and the counters as text
 // from the timer singleton g_unk_71726bc558), the "REWARDS" mode object's constructor and its steps (the
-// per-frame update, the start, the wait for the music/effects, the timed advance). Names and layouts
-// are placeholders.
+// per-frame update, the start, the wait for the music/effects, the timed advance).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <string.h>
 

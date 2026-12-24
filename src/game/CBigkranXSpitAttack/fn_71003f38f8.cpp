@@ -1,7 +1,7 @@
 // A CBigkranXSpitAttack method: runs the base's part (fn_71003609b8), clears the state it keeps
 // (+0x30, +0xec/+0xf0, a float at +0xf4), unregisters and releases the listener's owner
 // (listener at +0x38, owner at +0x50), then, when the attack's own owner holds an object at
-// +0x2d0, hands that to fn_71009f92d0.
+// +0x2d0, hands that to fn_71009f92d0. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CShotComponent.h"
 #include "game/UnkAttack.h"

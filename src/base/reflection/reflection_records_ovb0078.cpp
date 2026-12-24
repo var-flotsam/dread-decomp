@@ -1,5 +1,5 @@
-// base::reflection unit (tools/tu_map.py): three helpers of reflected records. Names and layouts are
-// placeholders.
+// base::reflection unit (tools/tu_map.py): three helpers of reflected records.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -11,7 +11,7 @@ using base::global::CStrId;
 // base::reflection unit (tools/tu_map.py): fn_7100b7e8ac destroys a record: every non-null entry of the
 // owned-pointer array at +0x18 (count +0x20, capacity +0x24) is destroyed (fn_7100b82ab0), deleted and
 // cleared; the buffer goes back to the allocator at +0x38 (vf_0x48); then the file-path id at +0x8 is
-// released. Names and layouts are placeholders.
+// released. Inferred names, layouts and comments are unchecked unless marked.
 
 
 struct UnkReflOwnedEntry_ovb0078;
@@ -68,7 +68,7 @@ void fn_7100b7e8ac(UnkReflEntryRecord_ovb0078* self) {
 
 // base::reflection unit (tools/tu_map.py): fn_7100b7e994 finds the entry of a record's pointer array
 // (+0x18, count +0x20) whose string id equals `key`, comparing through a copy of each entry's id;
-// null when none does. Names and layouts are placeholders.
+// null when none does. Inferred names, layouts and comments are unchecked unless marked.
 
 
 struct UnkReflIdEntry_ovb0078 {
@@ -93,7 +93,8 @@ UnkReflIdEntry_ovb0078* fn_7100b7e994(UnkReflIdEntries_ovb0078* self, const CStr
 
 // base::reflection unit (tools/tu_map.py): fn_7100b7faf8 default-constructs a record laid out like
 // fn_7100b7fbb0's UnkPathWords (a word, a file path, a word, a vector of 8-byte values): the path is
-// built from g_empty_text, the vector takes flags 0xc and reserves 40 entries. Names are placeholders.
+// built from g_empty_text, the vector takes flags 0xc and reserves 40 entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 
 struct UnkPathEntries_ovb0078 {

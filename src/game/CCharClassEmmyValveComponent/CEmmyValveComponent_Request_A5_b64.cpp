@@ -1,6 +1,6 @@
 // CCharClassEmmyValveComponent's unit (CEmmyValveComponent): requests on the component's state machine at
 // +0x40 (last state 3, "none" 4), with the request template of src/game/UnkStateMachineSet_b60.cpp copied
-// under this file's names. Names and layouts are placeholders.
+// under this file's names. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: appends a new, empty entry to the list at 0xd0 and returns it. When the
 // component has a source (0x200), the entry takes it and gets that many zeroed bytes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

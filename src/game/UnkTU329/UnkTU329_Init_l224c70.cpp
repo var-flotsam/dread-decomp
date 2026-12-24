@@ -1,5 +1,5 @@
 // UnkTU329: static initialiser, the unit header ids and two sub-allocators.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

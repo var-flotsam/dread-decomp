@@ -1,6 +1,7 @@
 // The spawn group component's unit (CSpawnGroupComponent; translation unit 2703 of
 // data/tu_map.csv): fn_710111c0fc calls a script function of the group by name, remembering the
 // names the script doesn't define so they aren't looked up again.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 
 #include "../game_aca57c/UnkBufferString.h"

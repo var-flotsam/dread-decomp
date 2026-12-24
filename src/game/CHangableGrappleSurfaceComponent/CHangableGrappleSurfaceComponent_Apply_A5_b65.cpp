@@ -1,5 +1,5 @@
 // CHangableGrappleSurfaceComponent's unit: applies a factor (fn_710082566c), 1 when forced, else the
-// tunable's value at +0x68 of the object at +0x98. Names are placeholders.
+// tunable's value at +0x68 of the object at +0x98. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGrappleSurfaceTunable_A5_b65 {

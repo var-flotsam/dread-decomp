@@ -1,6 +1,6 @@
 // UnkTU2566 (the minimap's unit): repaints the minimap texture's pixels of the listed grid cells, coloured by
 // kind or by how recently they were visited, and hands the texture and the changed rectangle to the render
-// passes. Names and layouts are placeholders.
+// passes. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2566.h"

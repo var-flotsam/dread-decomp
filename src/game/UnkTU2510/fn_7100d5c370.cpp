@@ -1,5 +1,6 @@
 // Unit 2510 (collision world): a shape placed by a transform against every collider of a sub-tree's plain list,
-// keeping those whose layers and bounds overlap it and adding their results. Names and layouts are placeholders.
+// keeping those whose layers and bounds overlap it and adding their results.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"

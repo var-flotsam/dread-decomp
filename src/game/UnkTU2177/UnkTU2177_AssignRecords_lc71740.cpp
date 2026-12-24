@@ -1,5 +1,5 @@
 // Unit 2177: assignment of an in-place counted array of 0x28-byte records.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"

@@ -1,5 +1,6 @@
 // CScorpiusAIComponent: the position of the hit object when the owner's collision container maps
-// it to the id at 0x7172704230 (its matrix's translation column). Names are placeholders.
+// it to the id at 0x7172704230 (its matrix's translation column).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkCollisionRecord.h"

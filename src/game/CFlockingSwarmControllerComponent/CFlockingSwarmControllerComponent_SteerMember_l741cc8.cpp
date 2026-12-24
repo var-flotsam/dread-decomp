@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit (unit 1158 of tools/tu_map.py): steers one swarm member's velocity
 // towards its desired velocity, turning by at most a tunable rate per second, scales it to the swarm's
-// speed and moves the member by it. Names and layouts are placeholders.
+// speed and moves the member by it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

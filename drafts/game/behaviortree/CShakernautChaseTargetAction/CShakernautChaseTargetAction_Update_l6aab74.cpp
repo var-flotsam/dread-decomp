@@ -1,7 +1,8 @@
 // behaviortree::CShakernautChaseTargetAction's unit: the action's update. It picks the distance to keep to the
 // target, a goal at that distance inside the owner's limits, and the owner's state (moving, standing, turning),
 // then asks the owner's navigation to go to the goal at 1 or 0 of its speed, or to stand and look, and keeps
-// what it asked for. Names and layouts are placeholders, but for the reflected class's members.
+// what it asked for. Inferred names, layouts and comments are unchecked unless marked,
+// but for the reflected class's members.
 #include <math.h>
 
 #include "base/global/CStrId.h"

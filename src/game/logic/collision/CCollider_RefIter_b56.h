@@ -3,7 +3,7 @@
 // Iterators over linked lists whose current element is kept in a two-state variant (the shape of
 // src/game/CLightManager/UnkListIterVariantNext_b43.cpp), in CCollider's unit: Sync sets the variant
 // from the current node, as a pair {node, node + 8}, or resets it at the end. State 1 holds a
-// {string id, refcounted pointer} object. Names and layouts are placeholders.
+// {string id, refcounted pointer} object. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

@@ -1,8 +1,8 @@
 // CSabotoruAIComponent's unit (tools/tu_map.py), fn_71006792e8: after the base update (fn_7100369c44), unless the
 // actor's +0x1b8 is in state 2: runs fn_71006786ec once when the flag at +0x146e8 is set (clearing it), stores
 // the position of the actor's target (fn_7100d7c990) as "vPlayerPos" in the blackboard section g_unk_71726b7cb8
-// (+0x1260), unless the blackboard is locked, and calls fn_7100679410 with 0. Names and layouts are
-// placeholders.
+// (+0x1260), unless the blackboard is locked, and calls fn_7100679410 with 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

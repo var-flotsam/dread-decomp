@@ -2,8 +2,8 @@
 // melee override (+0x2f8 of the actor fn_7100d7c990 gives) is set from the attacker's character
 // class (+0x220): when it has a CCharClassOverrideSamusMeleeActionTrack (fn_710117b348) the
 // override's flag (+0x1e8) is set and it takes the track's string id (fn_710117b08c's record,
-// +0x18); otherwise the flag is cleared. Then the base update runs (fn_710068685c). Names and
-// layouts are placeholders.
+// +0x18); otherwise the flag is cleared. Then the base update runs (fn_710068685c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttack.h"

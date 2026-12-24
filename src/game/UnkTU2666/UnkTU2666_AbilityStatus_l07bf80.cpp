@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: fills a property table with the selected ability's name and, for every ability of
 // the ability component, whether it is activated, unlocked and affordable with the special energy, plus the
-// number of unlocked abilities. Names and layouts are placeholders.
+// number of unlocked abilities. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include "base/global/CStrId.h"
 #include "game/CAbilityLayout.h"

@@ -2,7 +2,7 @@
 // object (state 1, the object at +0x18, released with vf_0x90 then vf_0x10) or points at one
 // (state 2: +0x10 the link itself, +0x18 the object). Assigning copies the word at +0 and the
 // object at +8, drops what the link held, and points it at the new object when there is one.
-// One instantiation per link type. Names and layouts are placeholders.
+// One instantiation per link type. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkOwnedObject_b54a1 {

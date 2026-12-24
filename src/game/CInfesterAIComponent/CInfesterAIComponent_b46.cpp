@@ -1,7 +1,7 @@
 // An Infester AI one-shot (tools/tu_map.py: the CInfesterAIComponent unit): the first time, with the
 // owner's animation component (+0x30, then +0x220), runs two animation calls around a lookup of one
 // action by key; when found, fills an identity matrix for it and keeps its translation at +0x146e4.
-// The flag at g_unk_71726ec411 marks it done. Names are placeholders.
+// The flag at g_unk_71726ec411 marks it done. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkMtx44_b46a2.h"
 #include "types.h"

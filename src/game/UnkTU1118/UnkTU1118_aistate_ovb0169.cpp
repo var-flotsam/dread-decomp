@@ -1,4 +1,4 @@
-// Unit 1118 (no class hint): an AI state object. Names and layouts are placeholders.
+// Unit 1118 (no class hint): an AI state object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAIComponent.h"
 #include "game/UnkListObject_b0169.h"
 #include "game/UnkReadyObject_b0169.h"

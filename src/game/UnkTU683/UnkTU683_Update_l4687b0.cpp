@@ -1,6 +1,6 @@
 // Unit 683 (CChozoRobotSoldierDashSlashAttack): the update. Until the slash has been sent, sends it once the
 // owner has moved far enough, or once another soldier (or the point it heads for) is close ahead of the owner.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"

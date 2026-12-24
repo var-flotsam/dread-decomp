@@ -1,5 +1,5 @@
 // Unit 958: picks the nearest candidate of the highest priority from the list at +0x40 and, when it is
-// the given actor, keeps a weak reference to it. Names and layouts are placeholders.
+// the given actor, keeps a weak reference to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

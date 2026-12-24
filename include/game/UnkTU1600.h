@@ -2,7 +2,7 @@
 
 // UnkTU1600: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1600,
 // 0x7100a8d6d0-0x7100a8fbd8). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTeleporterFxEntry_b0233.h"
 #include "types.h"
 

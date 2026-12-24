@@ -1,7 +1,7 @@
 // Looks up the entry for the current profile's id (+0x4a8 of the object at +0x10 of the slot at
 // +0xd63f40 of the game manager's +0x2228): first by id (fn_7100ea6120), then, for a non-empty id, by
-// id and the profile's index (fn_7100ea6164), and finally falls back to fn_7100ea61c4. Names and
-// layouts are placeholders.
+// id and the profile's index (fn_7100ea6164), and finally falls back to fn_7100ea61c4.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

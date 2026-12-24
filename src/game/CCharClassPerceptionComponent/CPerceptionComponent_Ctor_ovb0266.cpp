@@ -1,6 +1,7 @@
 // CPerceptionComponent's constructor: the base constructor fn_71011acd10, the vtable, the list of owned
 // perception objects at +0x58 (CPerceptionComponent_Dtor_b52.cpp's layout) with one entry added: the
-// "Hearing" perception (a 0x10-byte object: its vtable and the name). Names and layouts are placeholders.
+// "Hearing" perception (a 0x10-byte object: its vtable and the name).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

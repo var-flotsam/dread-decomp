@@ -1,5 +1,5 @@
 // Unit 1118: runs and forgets the pending callback, then resets the kept follow-path request by assigning
-// a fresh one over it. Names and layouts are placeholders.
+// a fresh one over it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU1118.h"

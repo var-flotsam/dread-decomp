@@ -1,6 +1,6 @@
 // base::reflection::CClass's unit (72): grows a class's keyed array of reflected functions (0xb8 bytes
 // each) and their names to `capacity`: each function is moved over and destroyed, each name moved and
-// released. Names and layouts are placeholders.
+// released. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

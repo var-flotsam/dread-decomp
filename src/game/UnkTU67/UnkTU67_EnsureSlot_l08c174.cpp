@@ -1,5 +1,6 @@
 // UnkTU67: returns the path-id slot at `index` of a growable list, growing it first (rounded up to
-// its step) and filling new slots with the empty file-path id. Names and layouts are placeholders.
+// its step) and filling new slots with the empty file-path id.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkDestructors.h"
 #include "base/UnkResPathVec.h"

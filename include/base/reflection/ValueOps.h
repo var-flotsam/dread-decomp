@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A reflected type's value operations: the functions its descriptor's CType slots point to

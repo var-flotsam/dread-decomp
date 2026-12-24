@@ -1,5 +1,5 @@
 // CShotManager::CTunableShotManager's unit: the address of entry `index` of an array of 0x40-byte
-// entries. Names are placeholders.
+// entries. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShotEntry_b65a6 {

@@ -1,5 +1,6 @@
 // Unit 1691: opens the boss rush screen on its menu: sets up the background for the state the menu comes
-// from, shows the screen's labels and lays out its entries. Names and layouts are placeholders.
+// from, shows the screen's labels and lays out its entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

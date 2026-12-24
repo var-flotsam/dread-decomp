@@ -1,6 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams' unit (tools/tu_map.py unit 1466): Samus climbs to the end of a magnet wall
 // and runs on, moves to its next segment, falls (going down) or hangs (going up). Returns whether they stay in the
-// state. Names and layouts are placeholders.
+// state. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/timeline/TLayers.h"

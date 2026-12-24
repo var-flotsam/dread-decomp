@@ -1,5 +1,5 @@
 // UnkTU1485: constructor that appends one entry (the empty string id, flag set) to its entry list.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

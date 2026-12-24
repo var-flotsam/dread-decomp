@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkIter.h"
 #include "game/UnkTU2510.h"
 #include "types.h"

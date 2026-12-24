@@ -1,6 +1,6 @@
 // CBlendSpaceResource unit: reads a value of a reflected class through the function the class's
 // "sBinaryDeserialize" attribute names, which gets the file's unread bytes and their size and returns
-// the number of bytes it read. Names and layouts are placeholders.
+// the number of bytes it read. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"

@@ -1,5 +1,6 @@
 // A 2D segment's unit normal: the direction from start to end turned a quarter turn
 // counter-clockwise, or zero for a degenerate segment.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/UnkSegment2D.h"

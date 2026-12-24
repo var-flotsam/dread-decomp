@@ -105,7 +105,7 @@ def header_text(header: Path, block: str, needs: list[str], name: str) -> str:
     includes = "".join(f'#include "{n}"\n' for n in [*needs, "types.h"])
     return ("#pragma once\n\n"
             f"// {name.split('::')[-1]}: one definition of a type that several sources had each written out with the same\n"
-            "// text (tools/struct_migrate.py). Names and layouts are placeholders.\n" + includes + "\n" + block + "\n")
+            "// text (tools/struct_migrate.py). Inferred names, layouts and comments are unchecked unless marked.\n" + includes + "\n" + block + "\n")
 
 
 def main() -> int:

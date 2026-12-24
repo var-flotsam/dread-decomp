@@ -2,7 +2,7 @@
 
 // CChozoCommanderGroundAttack: functions of this translation unit that other files call (tools/tu_map.py unit 648,
 // 0x710042b828-0x710042bee0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHypersparkAttack3_ovb0023;

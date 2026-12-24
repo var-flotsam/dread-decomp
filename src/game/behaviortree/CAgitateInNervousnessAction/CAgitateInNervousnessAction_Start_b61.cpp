@@ -1,7 +1,8 @@
 // behaviortree::CAgitateInNervousnessAction (tools/tu_map.py unit 995): starts the animation. When the
 // owner has a character class (+0x220): if its AI component has a navigation object, that object gets a
 // kind-5 parameter block (game_s2/UnkParams.h); then the class is sent the animation id at +0x38 with
-// mode 0 (as src/game_s2/UnkSpitSend.h). Names and layouts are placeholders (the action's layout is
+// mode 0 (as src/game_s2/UnkSpitSend.h). Inferred names, layouts and comments are unchecked unless marked
+// (the action's layout is
 // CAgitateInNervousnessAction.cpp's).
 #include "../../../game_s2/UnkSpitSend.h"
 #include "game/UnkAIComponent.h"

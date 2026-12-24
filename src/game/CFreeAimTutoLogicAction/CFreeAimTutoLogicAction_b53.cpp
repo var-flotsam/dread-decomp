@@ -3,7 +3,7 @@
 // (+0x2270) has a composition, leaves the tutorial and is done. Otherwise, on the first pass (state 1 at
 // +0x40) takes the handle fn_7100353be8 builds from +0x18 into the slot at +0x48 and moves to state 2,
 // then is done when the slot's target has a LIFE component whose flag fn_71008c5970 reads as set.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/CountedRef.h"

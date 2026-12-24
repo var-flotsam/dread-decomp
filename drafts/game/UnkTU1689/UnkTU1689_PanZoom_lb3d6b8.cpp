@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): the map menu's per-frame input: the jump to the player's area, the
-// pan from the stick and the zoom from the two triggers. Names and layouts are placeholders.
+// pan from the stick and the zoom from the two triggers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

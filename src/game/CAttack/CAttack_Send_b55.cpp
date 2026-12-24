@@ -2,7 +2,7 @@
 // vf_0x48 agrees (and, when the owner (+0x8) has the object at +0x1b8, its state at +0x70 isn't 2),
 // takes the preset's string id (vf_0x50), or the one at +0x2b8 of the owner's sub-object at +0x220
 // when that is empty, and sends its hash to that sub-object with mode 2 (descriptors as UnkSpitSend,
-// src/game_s2/UnkSpitSend.h). Names are placeholders.
+// src/game_s2/UnkSpitSend.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "types.h"

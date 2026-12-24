@@ -1,6 +1,6 @@
 // Unit 1449: fn_710097d81c grapples onto the gun owner's named target when it accepts; otherwise asks fn_710097db3c
 // for a point and either records it and rebinds the weak target, or switches the state machine at +0x30 to state 2.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

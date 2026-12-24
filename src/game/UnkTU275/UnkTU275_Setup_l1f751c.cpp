@@ -1,6 +1,6 @@
 // Unit 275: sets up a ribbon trail for a length, a width and a distance between its points: drops the first
 // point at the current position and fills both buffers of its model with a strip collapsed onto that point.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"

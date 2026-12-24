@@ -4,8 +4,8 @@
 // running list (+0x70: count, head, tail; entries from the allocator at +0x88 with the flags at
 // +0x90). The result is 4 when any started, else 6. Also the destructor (fn_71003a7db4): the vtable,
 // then the running list at +0x68 (a pooled node list, base/UnkNodeOwner.h: next link at +0x8, nothing
-// to destroy in a node), then the node's base destructor (fn_71003961e8). Names and layouts are
-// placeholders.
+// to destroy in a node), then the node's base destructor (fn_71003961e8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"

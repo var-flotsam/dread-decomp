@@ -1,5 +1,5 @@
 // Unit 365 (navmesh::CNavMeshGenerator): the polygon at an index of a growable polygon array; an index
-// past the end grows the array to it first. Names and layouts are placeholders.
+// past the end grows the array to it first. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

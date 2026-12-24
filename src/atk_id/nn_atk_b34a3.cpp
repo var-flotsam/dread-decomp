@@ -1,5 +1,5 @@
 // nn::atk unit: a sound archive ("FSAR") file header, copied out when its magic, byte-order mark and
-// version are valid. Names and layouts are placeholders.
+// version are valid. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkItemRefs.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
@@ -278,7 +278,8 @@ void fn_7101213f20(UnkAtkTaskManager* self, UnkAtkTask* task, void* a, void* b, 
 
 // Pushes a voice's parameters to its output (+0x20) unless the state at +0xa8 is 1 (or 2 while
 // fn_710123a690 says no): the value at +0x2c clamped to [-128, 128], the one at +0x30 to
-// [1/16, 16], the mix at +0x95, then fn_710122f9e0 and fn_710122faa0. Names are placeholders.
+// [1/16, 16], the mix at +0x95, then fn_710122f9e0 and fn_710122faa0.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkAtkVoiceOut;
 struct UnkAtkVoiceMix {
     u8 field_0x0;

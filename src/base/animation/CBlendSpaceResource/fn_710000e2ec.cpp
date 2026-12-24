@@ -1,7 +1,7 @@
 // Copy of fn_7100a954c8 (src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp) for another element type, naming its own callees and data (the
 // comments are adapted from the original's): fn_710000e2ec. Copy-construction of an array of 0x18-byte elements: the
 // settings are taken over, the array reserves the other's capacity (out of line, fn_710000e610) and appends a copy of
-// each element (fn_710000e7a4).
+// each element (fn_710000e7a4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

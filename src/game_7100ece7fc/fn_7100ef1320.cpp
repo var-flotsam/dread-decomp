@@ -1,6 +1,6 @@
 // Destructors (complete and deleting) of a fixed ring of 64 entries (string id + 8 bytes): restores the vtable,
 // destroys the entries from head to tail, wrapping at the end of the buffer, and empties the
-// ring.
+// ring. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

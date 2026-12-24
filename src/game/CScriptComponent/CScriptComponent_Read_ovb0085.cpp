@@ -4,7 +4,7 @@
 // up to 0x200 bytes while the file has data left, stored as the two names at +0x68 and +0x98; when both are
 // set the script manager, created on first use, loads the script) and the property handler
 // (fn_7101139e08: the id table's key at +0x16a0 writes or reads the name at +0x68 as a string; other keys
-// go to the base handler). Names and layouts are placeholders.
+// go to the base handler). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,7 +1,7 @@
 // Unit 1452 of tools/tu_map.py (no name hint): the destructor and deleting destructor of the event holder that
 // fn_710099a084 (src/game_hi/fn_710099a084.cpp) embeds at +0x8e0: three callback-slot members (+0xe8, +0x158,
-// +0x1c8), the record at +0x30, then the base (vtable g_unk_7101a85c80, member at +0x18). Names and layouts are
-// placeholders.
+// +0x1c8), the record at +0x30, then the base (vtable g_unk_7101a85c80, member at +0x18).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1449.h"

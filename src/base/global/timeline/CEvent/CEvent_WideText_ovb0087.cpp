@@ -4,8 +4,8 @@
 // engine thread wrapper's start (src/base/UnkEngineThread.cpp): from state 0 it records the entry (+0x1d8), the core
 // flag (+0x1e0) and the user word (+0x1f0), initializes both light events, creates the thread on a 64 KiB stack
 // (priority 27 when the priority argument is negative, else 2) on core 1 or 0, starts it and moves to state 1. The
-// name argument is not used. Returns whether it started (the callers declare it void). Names and layouts are
-// placeholders.
+// name argument is not used. Returns whether it started (the callers declare it void).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stddef.h>
 #include <atomic>
 

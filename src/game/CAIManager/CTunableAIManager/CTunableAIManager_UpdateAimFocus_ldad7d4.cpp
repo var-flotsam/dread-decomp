@@ -1,6 +1,6 @@
 // CAIManager::CTunableAIManager unit (tools/tu_map.py unit 2540): works out whether the player's aim
 // camera should take focus and hands the answer to fn_7100dae000.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutofocusAimCameraCtrlTunable.h"

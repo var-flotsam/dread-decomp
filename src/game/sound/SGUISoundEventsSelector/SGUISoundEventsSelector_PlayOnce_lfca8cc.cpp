@@ -1,6 +1,6 @@
 // sound::SGUISoundEventsSelector's unit: plays a sound event once per key. A key already playing gives back
 // its sound; otherwise the sound (and its rumble, if the event has one) is started and recorded under the key.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"

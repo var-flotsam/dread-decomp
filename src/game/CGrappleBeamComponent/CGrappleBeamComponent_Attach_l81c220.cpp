@@ -1,5 +1,6 @@
 // CGrappleBeamComponent unit: attaches the beam to a grapple point it hit, tells the hit collider's owner, and
-// points the beam from the owner towards the point's anchor. Names and layouts are placeholders.
+// points the beam from the owner towards the point's anchor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

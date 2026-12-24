@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::TRntString256, the name reflection gives it (src/reflection_types/, 0x148 bytes by its

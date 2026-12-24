@@ -1,6 +1,7 @@
 // CInfesterShootAttack's unit (tools/tu_map.py unit 887): whether the shot may start. The base check and a
 // target are needed, the actor's AI must be a CInfesterAIComponent and its CEnemyMovement in mode 1, the
-// AI must find a side to shoot from within reach, and the AI's state checks must pass. Names and layouts are placeholders.
+// AI must find a side to shoot from within reach, and the AI's state checks must pass.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

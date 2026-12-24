@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): the position the swarm heads for.
 // The player's position (the owner's without a player), lowered while the player is in state 6, or,
 // outside the swarm's area or off a walkable navmesh cell, the position of the player's "damage" collider.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

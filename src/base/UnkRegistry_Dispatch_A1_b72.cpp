@@ -4,7 +4,7 @@
 // the value stored under the id in the registry's chained map (bucket = (high ^ low) of the
 // string's 64-bit hash % capacity; next node at +0x20). A result of 0 is success; 1 is a quiet
 // failure; any other result goes to the registry's error callback (+0x68, context at +0x60).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/file/IDevice.h"
 #include "base/global/CStrId.h"
 #include "types.h"

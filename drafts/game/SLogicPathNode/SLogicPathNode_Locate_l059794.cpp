@@ -1,5 +1,6 @@
 // SLogicPathNode unit: walks the path's 0x20-byte nodes (slot 3 answers a position) and finds the segment a
-// distance along the path falls in, with the fraction along it. Names and layouts are placeholders.
+// distance along the path falls in, with the fraction along it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // From unit 53 of tools/tu_map.py (see src/base/UnkCurveModifiers.cpp): a timed curve's value at the
 // fraction `u` of its run, shaped by its modifier letters (fn_7100076020) when it has any.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkTimedCurve.h"
 #include "game/UnkTU53.h"
 #include "types.h"

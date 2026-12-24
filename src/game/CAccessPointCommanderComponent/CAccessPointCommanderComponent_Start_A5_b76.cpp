@@ -1,8 +1,8 @@
 // CAccessPointCommanderComponent unit (tools/tu_map.py, unit 1580): the start. Runs fn_7100a700ec, eases the game
 // manager's three values over what is left of 13.5 (+0xa1c), then once (+0x9e0) resolves the lazily resolved
 // handle at +0x9d8 (as fn_7100897f48), notifies its object, flags the sub-area manager around fn_7100eed85c
-// and requests state 1 from the two state machines (+0x5e8, "none" 5; +0x100, "none" 8). Names and layouts are
-// placeholders.
+// and requests state 1 from the two state machines (+0x5e8, "none" 5; +0x100, "none" 8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/CountedRef.h"
 #include "game/CAccessPointCommanderComponent.h"

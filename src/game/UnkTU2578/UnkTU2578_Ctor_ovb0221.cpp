@@ -2,7 +2,7 @@
 // layout src/game/UnkSoundIdRegistry.cpp describes, created by src/engine/UnkStartupManagers.cpp): a chained map of
 // registrations with 11 buckets, three lists of (id, instance) nodes and one of instances, each behind a vtable
 // pointer (the objects of src/game_7100ece7fc/fn_7100f02528.cpp), the two item pointers, the blend colour (1, 1),
-// the enabled flag and the stack of blend ids. Names and layouts are placeholders.
+// the enabled flag and the stack of blend ids. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include <new>
 

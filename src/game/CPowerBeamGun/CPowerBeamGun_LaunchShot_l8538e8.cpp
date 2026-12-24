@@ -1,6 +1,7 @@
 // CPowerBeamGun's unit (tools/tu_map.py unit 1312): launches one shot. Takes a shot from the gun (slot 0x40), sets
 // its place, direction, damage and start velocity, and hands it to the shot manager with the sub-area it is in; a
-// shot whose way from the gun is blocked loses a flag. Names and layouts are placeholders.
+// shot whose way from the gun is blocked loses a flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

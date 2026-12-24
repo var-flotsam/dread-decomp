@@ -1,5 +1,6 @@
 // The static initialiser of CActorComponent's unit (helpers in game/UnkTUInit.h): the class, kept after the header,
 // and the dictionary of components by string id with its iterator value types.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

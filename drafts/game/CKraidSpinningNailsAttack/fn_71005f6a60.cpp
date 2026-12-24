@@ -2,7 +2,7 @@
 // definition, places it at the launch point the entry's kind names on Kraid's model, aims it along the
 // entry's angle (mirrored to Kraid's facing) and gives its movement the speed and gravity that make its
 // arc reach the player (or a point by Kraid in his second phase); then plays the kind's throw on Kraid's
-// animation. Names and layouts are placeholders.
+// animation. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"

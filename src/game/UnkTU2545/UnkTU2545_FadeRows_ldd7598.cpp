@@ -1,6 +1,6 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer, polls for a skip, fades the rows
 // in one after another (0.8 s each) and, once all have faded in (or it was skipped), moves to state 8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiDisplayObject.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2545.h"

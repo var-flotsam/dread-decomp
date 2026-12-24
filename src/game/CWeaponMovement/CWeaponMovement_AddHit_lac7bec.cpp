@@ -1,6 +1,6 @@
 // CWeaponMovement unit: appends a hit on `actor` to the hit list: a counted reference to its weak handle and
 // the part it was hit on (the collision record index, or the result of fn_7100ac6ed0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

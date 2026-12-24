@@ -1,6 +1,6 @@
 // Unit 2525 (base::reflection): the environment manager's sound setter. A new sound replaces the
-// current one (same stream: only the levels change) and its name is kept. Names and layouts are
-// placeholders.
+// current one (same stream: only the levels change) and its name is kept.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkMask.h"
 #include "game/UnkSoundHandle_b46a1.h"

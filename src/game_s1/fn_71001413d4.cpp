@@ -1,7 +1,7 @@
 // Objects that hold a Transform at +0x40 (include/game/UnkXformNode.h) and a transform node at
 // +0x28. Out-of-line angle and scale getters of three of them (each derives and caches the value
 // on first use), and two that apply a transform to the node while keeping their own scale
-// (fn_7100140f8c, fn_7100145f80).
+// (fn_7100140f8c, fn_7100145f80). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 
 struct UnkXformHolder_0x40 {

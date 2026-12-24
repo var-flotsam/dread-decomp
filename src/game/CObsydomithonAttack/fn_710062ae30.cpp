@@ -1,5 +1,6 @@
 // Static initialiser of the unit of the CObsydomithonAttack::EState enum: the header ids, the
-// class registration, the enum, the animation ids and two vectors. Names and layouts are placeholders.
+// class registration, the enum, the animation ids and two vectors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/global/CRntVector.h"

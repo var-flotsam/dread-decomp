@@ -1,5 +1,6 @@
 // CLogicCamera's unit (tools/tu_map.py unit 2655): the counted weak reference to the logic camera that a
-// reflected property value holds, directly or through a pointer. Names and layouts are placeholders.
+// reflected property value holds, directly or through a pointer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkResolvedValue.h"

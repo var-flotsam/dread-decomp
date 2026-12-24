@@ -1,6 +1,7 @@
 // CShotVariableAngleLaunchConfig's unit: one of the two launch angles that reach a shot's target, from a root of the
 // equation in the angle's squared cosine: how far it is from the middle of the limits, whether it lies between them
-// (or is brought between them) and whether its trajectory gets there. Names and layouts are placeholders.
+// (or is brought between them) and whether its trajectory gets there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Vector3.h"

@@ -1,6 +1,7 @@
 // Unit 1444 of tools/tu_map.py: puts the owner against the wall its stored target names: moves it to the
 // wall's point, turns it to the target's angles (the side axes mirrored when +0x1ff is set) and, unless it
-// already faces that way or is a side enemy, stores the new angles. Names and layouts are placeholders.
+// already faces that way or is a side enemy, stores the new angles.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // Unit 241: finds the index of the first entry whose name equals the given name, compared
 // case-insensitively (the name is lower-cased into a string with inline storage), bumping the
-// entry's use count while it looks; -1 when none. Names and layouts are placeholders.
+// entry's use count while it looks; -1 when none. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU57.h"

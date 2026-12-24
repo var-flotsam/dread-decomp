@@ -1,6 +1,6 @@
 // CCharClassFXComponent's unit: the component's destructor. Releases each of its effect paths from the
 // effect cache of the lazily created model manager, frees the paths, then runs the base's destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

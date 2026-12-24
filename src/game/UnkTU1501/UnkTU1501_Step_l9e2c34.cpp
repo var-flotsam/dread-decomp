@@ -1,6 +1,6 @@
 // Unit 1501 (CSamusMovement): one movement step. Runs the base motion, applies the morph-ball displacement,
 // clamps the vertical speed to the definition's range, moves the body and runs the timed push.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

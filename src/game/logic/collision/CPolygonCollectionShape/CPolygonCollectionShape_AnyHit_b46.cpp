@@ -1,6 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape's unit (tools/tu_map.py unit 2515): whether any
 // 0x48-byte entry of the array (data, count) answers fn_7100116de0 for `query` (with 0, 1 and a
-// scale of 1). Names and layouts are placeholders.
+// scale of 1). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU108.h"
 #include "types.h"
 

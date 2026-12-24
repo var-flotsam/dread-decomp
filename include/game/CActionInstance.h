@@ -2,7 +2,7 @@
 
 // CActionInstance: functions of this translation unit that other files call (tools/tu_map.py unit 2206,
 // 0x7100c95b2c-0x7100c97f80). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "types.h"
 

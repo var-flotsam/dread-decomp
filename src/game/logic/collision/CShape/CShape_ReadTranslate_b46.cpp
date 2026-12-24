@@ -1,6 +1,6 @@
 // game::logic::collision::CShape's unit (tools/tu_map.py): reads an offset (three floats) from a
 // file when there is data left (zero otherwise) and moves the shape's matrix translation by it;
-// always succeeds. Names and layouts are placeholders.
+// always succeeds. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/math/CVector.h"
 #include "types.h"

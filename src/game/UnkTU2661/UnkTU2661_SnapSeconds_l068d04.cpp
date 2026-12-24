@@ -1,5 +1,5 @@
 // Unit 2661 (CCutscene::CTunableCutscene): converts a frame count to seconds, snapping to a whole frame when within 0.01.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "types.h"

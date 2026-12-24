@@ -2,8 +2,8 @@
 // target at +0x8 a default request (fn_710098ae04): the reflected params base holding an unset action
 // insert request (no action, the default time and start, the all-flags mask), then the derived part
 // (vtable g_unk_7101a22d18) with 3 and zeros, as fn_71009a9434
-// (src/game/CSamusMagnetGloveMovementState/CParams/CParams_Fall_ovb0082.cpp). Names and layouts are
-// placeholders.
+// (src/game/CSamusMagnetGloveMovementState/CParams/CParams_Fall_ovb0082.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"

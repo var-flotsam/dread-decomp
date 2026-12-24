@@ -1,5 +1,6 @@
 // malloc unit (tools/tu_map.py unit 110): where two 2D segments meet. Crossing segments meet at a point;
-// parallel ones overlap along the part of each that lies on the other. Names and layouts are placeholders.
+// parallel ones overlap along the part of each that lies on the other.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"

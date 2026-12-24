@@ -1,6 +1,6 @@
 // Constructor of a component: runs the base and two member constructors, then sets its defaults (ids
 // of -1.0, an empty array of step 10 with flags 0xf, a copy of the default string id) and finishes
-// by calling the vtable's slot at +0x18 on itself.
+// by calling the vtable's slot at +0x18 on itself. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

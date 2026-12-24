@@ -1,6 +1,6 @@
 // The static initialiser of the system fonts' unit: the header, the default allocator kept in a
 // global, the two font texture paths with an empty handle each (destroyed by fn_7100154538), and
-// two identity matrices.
+// two identity matrices. Inferred names, layouts and comments are unchecked unless marked.
 #include "../game_s7/UnkStaticInitS7.h"
 
 using namespace unk_static_init;

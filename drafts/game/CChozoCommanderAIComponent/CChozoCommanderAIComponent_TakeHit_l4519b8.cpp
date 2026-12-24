@@ -1,5 +1,6 @@
 // CChozoCommanderAIComponent unit (665): the damage handler. It restarts the player's entry while grabbing, soaks
-// hits while shielded, else scales and caps the damage and may start the stage change. Names are placeholders.
+// hits while shielded, else scales and caps the damage and may start the stage change.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,7 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): for every breakable actor, makes the per-cell
 // link lists of each smart-link rule its AI component names (one list a mesh cell, per scenario and rule),
-// then runs the link builder over the given cells, or over every cell when none is given. Names and layouts
-// are placeholders.
+// then runs the link builder over the given cells, or over every cell when none is given.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

@@ -1,6 +1,6 @@
 // CRailCameraCtrl unit (tools/tu_map.py unit 1497): the constructor of fn_71009d63bc
 // (CRailCameraCtrl_Ctor_A5_b73.cpp) followed by the base object's class-entry pass (fn_7100023854).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CRailCameraCtrl.h"

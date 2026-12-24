@@ -1,7 +1,7 @@
 // CPlaythroughDef's unit (tools/tu_map.py): the record's id list (+0xa8) as text. fn_71002f25ec sets
 // it from a comma-separated string (split by fn_71002f271c into a string list, base/UnkNodeOwner.h,
-// destroyed by fn_71002f2974); fn_71002f2478 joins it back with commas. Names and layouts are
-// placeholders.
+// destroyed by fn_71002f2974); fn_71002f2478 joins it back with commas.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneRecords.h"

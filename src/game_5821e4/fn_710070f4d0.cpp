@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the CAnimationPrefix::SPrefix::Enum enum.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInit.h"
 #include "base/reflection/TypeObject.h"
 

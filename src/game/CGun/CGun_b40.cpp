@@ -1,7 +1,7 @@
 // CGun unit (tools/tu_map.py unit 1302): fn_7100835d38, when the gun is active (+0x78), resets its
 // entry (+0x1874) in the manager g_unk_71726af0b0 for the three slots 0, 2 and 1 (fn_7100ed6af0), then
 // gives the actor (+0x18) the timeline key at +0xb0 or +0xa8 (chosen by `second`) unless it is -1
-// (fn_7100d7c828). Names and layouts are placeholders.
+// (fn_7100d7c828). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkTimelineComponent.h"

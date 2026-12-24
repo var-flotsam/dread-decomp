@@ -1,6 +1,6 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): the reflected wrapper of fn_71003010e0 (select an ability by
 // name; src/game/CAbilityEnergyWave/CAbilityEnergyWave_Select_ovb0022.cpp), answering whether it was
-// selected. Names and layouts are placeholders.
+// selected. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

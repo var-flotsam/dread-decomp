@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): while the cutscene plays, seeks to the start of the take with the
 // given id (rounded up to a whole frame it is close to), and starts the cutscene when that is past its end.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // CCutsceneComponent's unit (tools/tu_map.py): asks the cutscene manager (g_unk_7101d47330,
-// fn_71011986e0) about the component's path id (+0x150), passed as a copy. Names are placeholders.
+// fn_71011986e0) about the component's path id (+0x150), passed as a copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"

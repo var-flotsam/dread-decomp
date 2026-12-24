@@ -3,7 +3,7 @@
 // with the vtables g_unk_7101a33fa0 over g_unk_7101a20998, then a string id). The entry an index iterator names
 // is destroyed inline, each later entry is moved down one (the list through fn_71007b1928, the id inline) and
 // the moved-from one destroyed. The index goes through a byte offset from the vector itself
-// (build/b67/b67a6.md). Names are placeholders.
+// (build/b67/b67a6.md). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"

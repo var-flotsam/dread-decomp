@@ -1,7 +1,7 @@
 // CAbilityGhostAura's unit: changes the ability's state. Adds or removes its aim override, sends the
 // state's action, leaves the dash into a hang or the magnet glove when its end asks for one, and back in
 // the idle state unhooks its listeners and moves the actor out of what it ended in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

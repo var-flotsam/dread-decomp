@@ -1,6 +1,6 @@
 // CFleeInPathAction's unit: picks the end of the AI's path to flee to, the one the movement is not already at or
 // else the one farther from the target, and sends the navigation there unless the owner is within the radius.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // CChozoRobotSoldierCannonShotAttack's unit: its update. After the base update it ends the attack when the
 // recoil track is gone, may switch to a dash slash, counts down the shot timer and sends the shot actions.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkVtableList.h"

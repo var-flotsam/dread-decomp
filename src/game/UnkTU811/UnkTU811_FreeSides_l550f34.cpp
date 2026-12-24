@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): which sides of the owner are free. Queries the collision tree with the owner's
 // bounds (scaled 2 by 0.9) under its collision transform and clears a side for each wall contact found there;
-// contacts of the owner's own collision components and of smart objects are skipped. Names and layouts are
-// placeholders.
+// contacts of the owner's own collision components and of smart objects are skipped.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

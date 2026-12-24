@@ -1,4 +1,5 @@
 // Finds the item with a given id and forwards it to a handler; false if absent.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkItem_71001fd8a0 {

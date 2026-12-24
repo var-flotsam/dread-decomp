@@ -1,5 +1,5 @@
 // Unit 2205: drops the reference to the counted resource at +0x18 (base/core/CAsset.h).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 
 struct UnkUnit2205_b65a6 {

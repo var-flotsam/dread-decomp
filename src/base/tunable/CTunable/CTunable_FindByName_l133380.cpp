@@ -1,5 +1,5 @@
 // base::tunable::CTunable's unit: the record named `name` in the array, or null when there is none.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/tunable/UnkTunableRecords.h"
 #include "types.h"

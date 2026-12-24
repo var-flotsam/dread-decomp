@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::snd::SoundSlot: the sound system's record for one slot of its pool of sounds: the sound the slot

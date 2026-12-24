@@ -1,7 +1,7 @@
 // behaviortree::CEmmyPatrolBaseAction unit (tools/tu_map.py, the name from reflection): clears the flag at
 // +0x11c and the action's node list (+0x38: count, head, tail, allocator), resets a few fields, empties
 // the list at +0x14728 of the owner's AI component when it is a CEmmyAIComponent, then calls
-// fn_710051564c(self, 1). Names and layouts are placeholders.
+// fn_710051564c(self, 1). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"

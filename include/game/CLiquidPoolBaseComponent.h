@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CLiquidPoolBaseComponent's reflected enum. The class itself is not declared in the tree yet, so its name is a

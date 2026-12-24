@@ -1,7 +1,7 @@
 // behaviortree::CComposite unit (tools/tu_map.py): stores the behaviour tree at +0x10 (CBehavior::tree) and
 // passes it on to every child (virtual slot 0x48), the children array (+0x30, count +0x38) re-read after each
 // call. fn_710039672c does the same for the entity at +0x18 (CBehavior::entity) and slot 0x50. The views'
-// other names and layouts are placeholders.
+// inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 class CEntity;

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A set of names that hold something, each until it is taken off or its time is over (the name is inferred: no RTTI,

@@ -1,6 +1,6 @@
 // CQuetzoaChargeAttack's unit (tools/tu_map.py): the charge's update. After the base update, while the
 // owner plays the charge animation it steers toward the target; while it plays the turn animation it
-// decides whether to stop charging (fn_7100644780). Names and layouts are placeholders.
+// decides whether to stop charging (fn_7100644780). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

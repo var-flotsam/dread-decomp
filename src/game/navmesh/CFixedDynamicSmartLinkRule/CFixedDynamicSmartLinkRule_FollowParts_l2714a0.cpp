@@ -1,6 +1,6 @@
 // navmesh::CFixedDynamicSmartLinkRule's unit: follows the parts of a rule's shape from the last to the first, each
 // from the side where the one before it ended, and each with its own parts in turn.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/navmesh/CFixedDynamicSmartLinkRule.h"
 #include "game/navmesh/UnkShape_l26f790.h"

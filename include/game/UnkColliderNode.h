@@ -4,7 +4,7 @@
 // CCollisionComponent): the owner and name a group is created with (fn_71008625a0; the group is the
 // 0x330-byte object fn_7100d45754 constructs, game::logic::collision::CColliderGroup by its class
 // getter's reflection), the groups a collider is in, the colliders a group holds, a flag word the
-// members' vf_0x58 adds to and two flags passed on. Names and layouts are placeholders.
+// members' vf_0x58 adds to and two flags passed on. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

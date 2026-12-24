@@ -4,7 +4,7 @@
 // contact is tested by the boost's mode (2 or 3, the direction flag at +0x3a0): tile groups and frozen
 // collisions are skipped, a facing contact may stop the scan, the others ask the owner's movement for a
 // bump or a turn animation, and in the end the boost is ended once the actor has lost enough height
-// while a hold object is missing. Names and layouts are placeholders.
+// while a hold object is missing. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

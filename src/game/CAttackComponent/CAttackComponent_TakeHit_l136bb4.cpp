@@ -1,6 +1,7 @@
 // CAttackComponent unit (tools/tu_map.py unit 2706): handles a hit on an actor. Copies the hit's
 // data, lets a speed booster or shinespark (or the Samus gun) absorb it, asks the actor's life
-// component, then walks the listeners and runs the hit callback. Names and layouts are placeholders.
+// component, then walks the listeners and runs the hit callback.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

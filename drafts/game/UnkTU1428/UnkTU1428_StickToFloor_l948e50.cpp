@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit: keeps the ball on what it stands on while that moves: on the edges of a moving
 // platform, on a round collider, or on the nearest corner of a box; it is placed one radius off and its floor
-// contact is kept up to date. Names and layouts are placeholders.
+// contact is kept up to date. Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

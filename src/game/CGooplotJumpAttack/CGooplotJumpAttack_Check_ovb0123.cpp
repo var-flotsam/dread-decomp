@@ -10,7 +10,7 @@
 // Gooshocker AI know (fn_710059f058) and enters state 0. The copy assignment (fn_7100596304) copies the
 // CAttack part and the plain fields as blocks, shares the listener's (+0x38) counted reference to its
 // owner's weak handle unless the attack is assigned to itself, and copies the six words at +0x64 one
-// by one. Names and layouts are placeholders.
+// by one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

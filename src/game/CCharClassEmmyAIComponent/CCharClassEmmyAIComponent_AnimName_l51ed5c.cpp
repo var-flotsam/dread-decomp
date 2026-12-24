@@ -1,7 +1,7 @@
 // CCharClassEmmyAIComponent unit (tools/tu_map.py): picks the animation name for the owner's
 // situation: none while the movement holds still, the cell's own when the target's cell has one
 // the animation knows, else by the target's state (3 or 4) and whether the Emmy AI is free to act.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

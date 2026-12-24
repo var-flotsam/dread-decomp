@@ -1,6 +1,6 @@
 // Unit 2509 (collision contacts): a swept query against a segment shape placed by a transform. A hit is
 // offered to the shape's filter, then reported to the sink at the shape's depth.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU110.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"

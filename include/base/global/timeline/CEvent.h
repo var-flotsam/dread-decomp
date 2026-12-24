@@ -2,7 +2,7 @@
 
 // CEvent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 41,
 // 0x7100066630-0x71000684e4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

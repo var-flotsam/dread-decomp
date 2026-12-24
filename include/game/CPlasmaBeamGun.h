@@ -2,7 +2,7 @@
 
 // CPlasmaBeamGun: functions of this translation unit that other files call (tools/tu_map.py unit 1311,
 // 0x7100850d30-0x7100852924). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

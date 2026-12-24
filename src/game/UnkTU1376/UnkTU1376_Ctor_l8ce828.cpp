@@ -1,7 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): the door's constructor. After the
 // life component base constructor it builds two callback lists, the state machine and its three states, the
 // door's colours (copied from two global sets), bounds, the vector groups (fn_71008cec30), three bound
-// callbacks, two timers and a list. Names and layouts are placeholders.
+// callbacks, two timers and a list. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

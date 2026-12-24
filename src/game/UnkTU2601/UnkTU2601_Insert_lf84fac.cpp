@@ -1,6 +1,7 @@
 // Unit 2601: inserts a copy of a {vtable, string id, 16-byte value} element (0x7101cab400's class) at an
 // index of an array of them, moving the later elements up one place; inserting at the end is an inlined
-// push-back. Either way the array grows first when it is full. Names and layouts are placeholders.
+// push-back. Either way the array grows first when it is full.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkClone.h"

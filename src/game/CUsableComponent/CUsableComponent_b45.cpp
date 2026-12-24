@@ -1,6 +1,6 @@
 // CUsableComponent's unit (tools/tu_map.py unit 1607): the string id for a kind, from one of five
 // virtuals (kind 1: slot 0x1b8; 4 to 7: slots 0x198 to 0x1b0), else the empty id
-// (base::global::CStrId::Empty()). Names are placeholders.
+// (base::global::CStrId::Empty()). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
 #include "types.h"

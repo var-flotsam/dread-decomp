@@ -2,7 +2,7 @@
 // CEmmyGrabSamusAttack_Tick_b54.cpp's (timer +0x6b4, level +0x6d4 lowered by 0.8 per second, effects
 // restarted through fn_710050f26c, here with the colours (0.8, 0, 0) and (1, 0, 0)), each followed by a
 // countdown at +0x6c0: when not negative it runs down by `dt` and, at zero or below, is parked at -1.
-// The second clears +0x6cc first. Names and layouts are placeholders.
+// The second clears +0x6cc first. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkColorIn_710050f26c.h"
 #include "game/UnkRGB_710050f26c.h"

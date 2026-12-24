@@ -1,6 +1,6 @@
 // CSPBGun (unit 1317): after the base step, registers the power beam's two explosion effects with
-// the effect cache of the lazily created model manager, once (flag at +0x1870). Names and layouts
-// are placeholders. fn_710085e328 unregisters them again.
+// the effect cache of the lazily created model manager, once (flag at +0x1870).
+// Inferred names, layouts and comments are unchecked unless marked. fn_710085e328 unregisters them again.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CGun.h"

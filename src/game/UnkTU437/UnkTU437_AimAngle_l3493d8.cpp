@@ -1,6 +1,7 @@
 // Unit 437 (tools/tu_map.py, CAimComponent by its hint): the aim angle towards the target, relative to
 // `base`: from the aim action's shot pose when there is one, else from the shooting point (an offset per
-// pose track) to the target, wrapped into (-pi, pi]. Names and layouts are placeholders.
+// pose track) to the target, wrapped into (-pi, pi].
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

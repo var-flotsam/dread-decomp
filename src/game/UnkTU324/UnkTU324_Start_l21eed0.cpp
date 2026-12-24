@@ -1,6 +1,6 @@
 // Unit 324 of tools/tu_map.py: starting a media instance: state 2 for the listeners, the tracks
 // sorted into one list per kind, the worker thread ("MoviePlayer Thread"), the movie texture, state 3.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include <string.h>
 

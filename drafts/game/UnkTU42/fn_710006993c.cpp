@@ -1,5 +1,5 @@
 // Unit 42: finds the first entry whose key is not below a value in a sorted key table and returns the matching value slot.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include <algorithm>
 

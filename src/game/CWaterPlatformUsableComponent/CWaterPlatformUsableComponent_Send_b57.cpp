@@ -3,7 +3,7 @@
 // is of the class fn_71002e2544 describes) through fn_71002e2958, and when the level at +0x54c minus a
 // hundredth of the result's +0x1c reaches the one at +0x554, sends the sub-object a fixed hash with mode
 // 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h, written out so the result keeps the top stack slot); then
-// clears the flag. Names are placeholders.
+// clears the flag. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

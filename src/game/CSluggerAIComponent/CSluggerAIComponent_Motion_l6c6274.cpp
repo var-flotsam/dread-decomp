@@ -1,6 +1,6 @@
 // CSluggerAIComponent unit: fn_71006c6274 gives the whole-timeline motion of the animation action `key` names,
 // from the unit's cache or, the first time, sampled from the owner's animation and cached. False when there is
-// no such action. Names and layouts are placeholders.
+// no such action. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"

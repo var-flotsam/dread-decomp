@@ -3,7 +3,7 @@
 // scale the tuning speed (+0x146d0, vf_0xb0) by the walk progress; a wall probe (fn_71003cc304) casts the
 // facing (+0x14760) through the collision tree as src/game/CCharacterMovement.cpp does; a stuck check
 // (fn_71003ca8a8) compares the owner's translation every 0.1 s; the movement hooks (fn_71003cc7dc,
-// fn_71003cca50) adjust the velocity. Names and layouts are placeholders.
+// fn_71003cca50) adjust the velocity. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

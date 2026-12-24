@@ -3,7 +3,7 @@
 // list of words (+0x100); vtable unk_7101a1b260. They start from the function's own constructor
 // (fn_710009a5b4) and end in its destructor (fn_710009aae8; UnkReflFunctionData's in
 // src/base/reflection/fn_7100097550.cpp). The constructor copies the value and finishes in
-// fn_7100094fc0. Names and layouts are placeholders inferred from the code.
+// fn_7100094fc0. Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

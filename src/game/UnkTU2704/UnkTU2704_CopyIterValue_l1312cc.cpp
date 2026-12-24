@@ -1,5 +1,6 @@
 // UnkTU2704 (CSpawnPointComponent's unit): copy-constructs the cached (index, callback set) value of an iterator,
-// from one that owns its pair or refers to it; the copy owns its own. Names and layouts are placeholders.
+// from one that owns its pair or refers to it; the copy owns its own.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

@@ -1,6 +1,6 @@
 // Unit 2691 (camera component): casts from a point to the left and right along the camera area's collision
 // shape and reports the width between the two hits and the room ahead and behind in the facing direction.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"

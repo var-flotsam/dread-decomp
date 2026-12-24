@@ -5,7 +5,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// CAutsharpAIComponent as its patrol and walk code reads it. Names and layouts are placeholders.
+// CAutsharpAIComponent as its patrol and walk code reads it.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkAutsharpOwner_b0117 {
     void** vtable;

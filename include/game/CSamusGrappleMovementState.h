@@ -1,5 +1,5 @@
-// CSamusGrappleMovementState's unit (tools/tu_map.py unit 1461): shared declarations. Names and layouts are
-// placeholders.
+// CSamusGrappleMovementState's unit (tools/tu_map.py unit 1461): shared declarations.
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 #include "types.h"

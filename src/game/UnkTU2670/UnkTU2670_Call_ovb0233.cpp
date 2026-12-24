@@ -1,4 +1,5 @@
-// Unit 2670: a script call helper that formats its arguments and calls into the state (fn_710109e620). Names and layouts are placeholders.
+// Unit 2670: a script call helper that formats its arguments and calls into the state (fn_710109e620).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 
 #include "game/UnkTU2677.h"

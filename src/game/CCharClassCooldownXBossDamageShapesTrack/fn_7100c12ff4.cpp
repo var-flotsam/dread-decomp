@@ -1,6 +1,7 @@
 // Copy constructors of records over a base of two words (vtable g_unk_7101a1a138): a string id
 // and a vector of string ids, plus a second string id and a word in one kind. Each of the four
 // classes (one vtable each) has two identical copies.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CTrack.h"

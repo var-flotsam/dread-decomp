@@ -1,5 +1,6 @@
 // Destructor of an object holding an array of owned objects and five string ids: deletes the
 // owned objects, releases the string ids, then frees the array.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "game/CCharClassAttack.h"
 #include "game/UnkVtable_7101a24158.h"

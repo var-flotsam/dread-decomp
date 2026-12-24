@@ -1,7 +1,7 @@
 // Copies of fn_7100895194 (src/game/CCharClassShootActivatorComponent/fn_71008947b8.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_71011141e8.
 // Copy-constructs a value-or-reference holder: kind 1 holds a value (an id and an entry) in
 // place, kind 2 points at them; the copy always holds them in place (kind 1).
-// fn_71008aa61c is an identical copy.
+// fn_71008aa61c is an identical copy. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"

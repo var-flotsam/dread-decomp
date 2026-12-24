@@ -3,7 +3,7 @@
 // (+0x5e0). fn_7100ac2014 is the update: after the base update (fn_7100ac40fc), while the target is
 // alive, points the direction (+0x40) from the position (+0x84) at the homing point (vf_0x370) plus
 // the offset at +0x5e8, keeps the distance at +0x5d0 and normalises the direction unless it is
-// zero. Names and layouts are placeholders.
+// zero. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

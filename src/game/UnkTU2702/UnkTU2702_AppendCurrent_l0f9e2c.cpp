@@ -1,6 +1,7 @@
 // Unit 2702 (CAIComponent's neighbourhood): after the base update (fn_710024facc), copies the
 // object's current callback set and word into an element, appends it to the object's list unless an
-// equal element is already there, then clears a flag pair. Names and layouts are placeholders.
+// equal element is already there, then clears a flag pair.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "game/CActorComponent.h"

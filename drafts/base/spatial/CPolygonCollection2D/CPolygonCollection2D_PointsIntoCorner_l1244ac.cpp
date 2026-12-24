@@ -1,6 +1,6 @@
 // base::spatial::CPolygonCollection2D's unit (109): whether a probe lies inside the edge a handle names (bits 16
-// to 30 the polygon, the low 16 bits a vertex) or, at either end of it, points into the corner there. Names and
-// layouts are placeholders.
+// to 30 the polygon, the low 16 bits a vertex) or, at either end of it, points into the corner there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/spatial/CPolygonCollection2D.h"
 
 #include <math.h>

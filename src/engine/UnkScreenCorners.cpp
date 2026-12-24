@@ -1,6 +1,7 @@
 // From unit 223 of tools/tu_map.py (0x710019bd2c-0x710019c69c): the four corners of the screen in
 // clip space, kept in a global for full-screen passes. The graphics system sets them up when it
-// adds its camera (src/engine/UnkGraphicsSystem.cpp). Names are placeholders.
+// adds its camera (src/engine/UnkGraphicsSystem.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_710019c198.
 #include "game/UnkTU53.h"
 #include "types.h"

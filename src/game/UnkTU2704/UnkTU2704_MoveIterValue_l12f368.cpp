@@ -1,5 +1,6 @@
 // Unit 2704: moves an iterator's current value (a u32 index and a reflected value, held or referred to) into
-// an empty one, which then holds it. The reflected value is moved out of line. Names and layouts are placeholders.
+// an empty one, which then holds it. The reflected value is moved out of line.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "types.h"
 

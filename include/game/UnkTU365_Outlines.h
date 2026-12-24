@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkTU365: an outline whose edges are linked to the edges of other outlines. Names and layouts are placeholders.
+// UnkTU365: an outline whose edges are linked to the edges of other outlines.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTileOutline.h"

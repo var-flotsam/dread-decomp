@@ -2,7 +2,7 @@
 // tongue part (+0x14738) exists: unless the class is the extend-tongue track and the owner's +0x2c8 does
 // not answer fn_71007f9f20, it hands the part's (+0x608) entry for the owner to fn_7100d35a98 (flag off);
 // otherwise it calls fn_7100709f20 for the part with the owner, the 2D projection of the part's position
-// (+0x64c) and its value at +0x648. Names and layouts are placeholders.
+// (+0x64c) and its value at +0x648. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"

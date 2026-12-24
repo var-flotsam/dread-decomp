@@ -1,6 +1,7 @@
 // base::reflection's unit (unit 82): a visitor's step into a typed pointer. In mode 1 it follows a pointer
 // type's dereference function (+0xf0) to the object it points at and lets that object's type visit it with
-// its dynamic type; then the visitor's own handler (vf_0xd8) runs. Names and layouts are placeholders.
+// its dynamic type; then the visitor's own handler (vf_0xd8) runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

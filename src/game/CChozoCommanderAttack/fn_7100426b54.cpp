@@ -1,6 +1,7 @@
 // When the owner has the sub-object at +0x220, forwards a request to it (the one
 // CBigkranXSpitAttack sends, UnkSpitSend.h): the caller's id, a fixed 64-bit one, a mode (2 when
 // `flag` is set, else 0), the two global descriptors and the all-bits mask.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "types.h"

@@ -1,5 +1,5 @@
 // CMeleeComponent's unit (hint only): finds the CGun with the given id in a gun component's grouped lists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkGunGroups.h"
 

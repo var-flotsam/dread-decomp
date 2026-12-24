@@ -1,5 +1,5 @@
 // Unit 852, fn_710059cc60: removes `actor` from the record's list of counted weak references when
-// the list refers to it. Names and layouts are placeholders.
+// the list refers to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkHandleList.h"
 #include "game/UnkRefList_l59cecc.h"
 #include "game/UnkTU852.h"

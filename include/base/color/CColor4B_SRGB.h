@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::color::CColor4B_SRGB, a color in four bytes: the reflected primitive type of that name (its descriptor in

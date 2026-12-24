@@ -1,6 +1,7 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): the "GenerateHoleDiagonals" pass: from every
 // sharp corner of the collider's outlines, casts a segment along the normal of each edge that meets there
-// and lists the corner with the outline point it reaches. Names and layouts are placeholders.
+// and lists the corner with the outline point it reaches.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"

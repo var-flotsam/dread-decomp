@@ -1,5 +1,5 @@
 // CLogicDroppedItemManager unit: per-frame update of one dropped item (collection timers, pull towards the player).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

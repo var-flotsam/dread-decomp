@@ -1,6 +1,7 @@
 // CCameraCtrl (tools/tu_map.py unit 2693): the camera controller's constructor, on the game object
 // base: its defaults (two poses looking along y with a 45 degree field of view), copies of the default
-// string id and two sets of three empty arrays (flags 0xf). Names and layouts are placeholders.
+// string id and two sets of three empty arrays (flags 0xf).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

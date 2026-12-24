@@ -1,6 +1,6 @@
 // Two identical copy assignments of a reflected 0x40-byte value type in unit 233 (pattern of
 // fn_71007ccd1c): three words at +0x0 are copied as a block, the member at +0x18 is assigned by
-// fn_71001abd04. Names and layouts are placeholders.
+// fn_71001abd04. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 void fn_71001abd04(void* self, const void* other);

@@ -1,6 +1,6 @@
 // Unit 2640: the "set by copy at index" slot of an array of 0x50-byte records (a word, an array of file-path
-// records and a block of settings). An index past the end of a growable array grows it first. Names and
-// layouts are placeholders.
+// records and a block of settings). An index past the end of a growable array grows it first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

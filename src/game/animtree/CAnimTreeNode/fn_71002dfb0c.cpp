@@ -1,4 +1,5 @@
 // The largest value returned by virtual slot 0x80 of the child objects in the array at +0x38 (0 when empty).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkChild.h"
 #include "types.h"
 

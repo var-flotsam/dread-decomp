@@ -1,6 +1,6 @@
 // base::file::CThreadSafeDevice's unit (tools/tu_map.py unit 68: 0x710008c7d4-0x710008ef54). Holds
 // fn_710008d680, which builds a string id and file-path id pair (base/UnkStrIdPathPair.h) from a
-// path. Names and layouts are placeholders.
+// path. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdPathPair.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"

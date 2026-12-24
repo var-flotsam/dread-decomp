@@ -1,5 +1,5 @@
 // Unit 1691: the boss rush menu button's prompt asking, on the main menu's pop-up composition, whether to
-// clear the record of the button's mode. Names and layouts are placeholders.
+// clear the record of the button's mode. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

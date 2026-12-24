@@ -2,7 +2,7 @@
 
 // CGooplotAIComponent's layout (tools/tu_map.py unit 851), as far as the sources that include this know it: the
 // owner and the list of jump points at +0x14808 (the unit header game/CGooplotAIComponent.h stays declarations
-// only). Names and layouts are placeholders.
+// only). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

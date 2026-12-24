@@ -1,6 +1,7 @@
 // lua_bind's unit (tools/tu_map.py): a script binding that finds an entity's door-like logic object
 // (fn_710055b104), looks a list of names up as world graph nodes and hands their indices, with a number,
-// to the object the second argument names (fn_71006fa0fc). Names and layouts are placeholders.
+// to the object the second argument names (fn_71006fa0fc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"

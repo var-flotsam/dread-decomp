@@ -1,5 +1,6 @@
 // CInfesterAIComponent's unit: spawns the Infester's projectile (a belly mine or a ball), places it at the
-// owner's launch node (else the owner's position) and hands it the owner. Names and layouts are placeholders.
+// owner's launch node (else the owner's position) and hands it the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/math/Matrix44.h"

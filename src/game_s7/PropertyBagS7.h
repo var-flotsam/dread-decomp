@@ -1,7 +1,8 @@
 #pragma once
 
 // Helpers of the sources that fill a property bag (game/PropertyBag.h). The keys are string ids of the
-// game manager's id table (game/UnkGameManagerIdTable.h). Names and layouts are placeholders.
+// game manager's id table (game/UnkGameManagerIdTable.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

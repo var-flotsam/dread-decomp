@@ -1,6 +1,7 @@
 // Unit 284: the update of a timed fade effect: when active, it follows its owner's transform, scales the
 // time step by the global time scale, counts down its three timers (the second fades every slot of the
-// model between two levels), then lets the model update. Names and layouts are placeholders.
+// model between two levels), then lets the model update.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"
 #include "game/GetScaledBoneChainMatrixById.h"

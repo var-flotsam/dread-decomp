@@ -1,6 +1,6 @@
 // CDredhedAIComponent unit (tools/tu_map.py): the hit handler. After the base handler, a hit from the
 // side the owner faces is ignored; otherwise it is accepted (answer 2) unless the owner is frozen.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkTU2702.h"

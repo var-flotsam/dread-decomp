@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (694): what the component does when the soldier is defeated. Ends its timed
 // state, turns the owner to the side it faces and stops the music when it was the last soldier; then the scenario's
 // defeat message goes to the mission log (the second one of a pair) or to the game manager's listeners (the first),
-// and the boss base handler runs. Names and layouts are placeholders.
+// and the boss base handler runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "../CChozoRobotSoldierDashSlashAttack/UnkRobotSoldierAttack_b49.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"

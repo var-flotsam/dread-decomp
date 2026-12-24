@@ -1,7 +1,7 @@
 // Unit 1175's destructor (tools/tu_map.py hint "CCentralUnitWeightedEdges"): an object with its own
 // vtable, a string id at +0x8, a callback set (vtable 0x7101a20950, whose base class has vtable
-// 0x7101a20998) at +0x10 and an id holder (fn_71002b24e8) at +0x58. Names and layouts are
-// placeholders.
+// 0x7101a20998) at +0x10 and an id holder (fn_71002b24e8) at +0x58.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCallbackSetVector.h"

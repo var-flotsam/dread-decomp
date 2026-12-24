@@ -19,7 +19,7 @@ struct UnkTimeKeys {
 UnkTimeKey* GetTimeKeyAtGrowingWithDefaults(UnkTimeKeys* self, u32 index);
 
 // A motion's timeline: its frame count and last frame, which motions it has, its time keys, its tracks
-// and its events. Names and layout are placeholders.
+// and its events. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkTimeline {
     u8 pad_0x0[0x24];
     s32 frame_count;

@@ -1,6 +1,6 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): loads the spawn group's settings from a file
 // after the base component's and sets each on its reflected field by name; the later values are
-// read only while the file has more. Names and layouts are placeholders.
+// read only while the file has more. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // A navigation-mesh item of unit 372 (tools/tu_map.py), as src/game/navmesh/UnkNavMeshItem.cpp builds
-// it and src/game/UnkTU372/UnkTU372_Move_l2b3114.cpp moves it. Names and layouts are placeholders.
+// it and src/game/UnkTU372/UnkTU372_Move_l2b3114.cpp moves it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"

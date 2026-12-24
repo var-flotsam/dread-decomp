@@ -2,7 +2,8 @@
 // CCooldownXBossAIComponent, follows the handle that fn_71003b0c4c gives for its +0x15690 to an entity; when that
 // entity is enabled (+0x1b4) and, if it needs one (+0x1b0), has its +0x1a8, sets the id 0x370180b673bdeb7f on the
 // entity's timeline (+0x2e8) to the all-flags mask unless it is already set, or switches the entity off
-// (fn_7100232864) when its timeline does not know the id. Names are placeholders.
+// (fn_7100232864) when its timeline does not know the id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

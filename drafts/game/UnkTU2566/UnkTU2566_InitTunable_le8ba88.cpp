@@ -1,6 +1,6 @@
 // The minimap manager's unit (CTunableMinimapManager): constructor of the tunable minimap record: three empty
-// string ids, some bounds, a text block, then the unit's text style copied into the block. Names and layouts
-// are placeholders.
+// string ids, some bounds, a text block, then the unit's text style copied into the block.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../../src/game_s7/UnkStaticInitS7.h"

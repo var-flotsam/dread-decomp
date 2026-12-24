@@ -1,5 +1,6 @@
 // From unit 2746 of tools/tu_map.py: the component-wise product of two GUI colours (returned in
-// s0-s3), as src/game/UnkGuiItemState.cpp declares and uses it. Names are placeholders.
+// s0-s3), as src/game/UnkGuiItemState.cpp declares and uses it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiColor.h"
 #include "types.h"
 

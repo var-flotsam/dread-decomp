@@ -1,7 +1,7 @@
 // behaviortree::CXParasiteGoToPointAction unit (tools/tu_map.py unit 1095). fn_71006e3504: a destructor:
 // the vtable, the plain array at +0x78 freed, the string ids at +0x38 and +0x30 released, then the
 // base's destructor fn_7100393ea0 (as behaviortree::CGoToPointAction's, CGoToPointAction_Dtor_b45.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1095.h"

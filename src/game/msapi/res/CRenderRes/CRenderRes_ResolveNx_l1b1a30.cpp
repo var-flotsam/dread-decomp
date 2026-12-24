@@ -1,5 +1,6 @@
 // msapi::res::CRenderRes's unit (tools/tu_map.py unit 238): resolves a key's pair; a key path under /nx/ is
-// replaced by the resolved path prefixed with "../nx/". Names and layouts are placeholders.
+// replaced by the resolved path prefixed with "../nx/".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPooledStrId.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkTunableLine.h"

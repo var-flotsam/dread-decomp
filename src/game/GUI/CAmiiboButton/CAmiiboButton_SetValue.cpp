@@ -1,5 +1,6 @@
 // GUI::CAmiiboButton unit (unit 1649 of tools/tu_map.py): rounds a value to the nearest integer (halves away
-// from zero) and passes it with a flag to the object's slot 0x78. Names and layouts are placeholders.
+// from zero) and passes it with a flag to the object's slot 0x78.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAmiiboButtonTarget {

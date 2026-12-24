@@ -1,5 +1,6 @@
 // Unit 333 (media::CMovieVideoStreamNx): checks a video frame's media time against the playback clock,
-// counting frames that are late and flagging ones that are far early. Names and layouts are placeholders.
+// counting frames that are late and flagging ones that are far early.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
 #include "types.h"

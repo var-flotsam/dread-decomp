@@ -3,7 +3,7 @@
 // Reserve of a growable array of reference-counted pointers (base::global::CRntVector's layout): moves
 // each pointer into the new storage by copying it (taking a reference) and releasing the old
 // slot, then frees the old storage. Four array types share the same body. Also the arrays'
-// destructor and Clear.
+// destructor and Clear. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

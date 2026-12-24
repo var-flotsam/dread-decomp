@@ -1,5 +1,6 @@
 // behaviortree::CQuetzoaFollowInPathAction's unit: the action's start. Unless the Quetzoa AI is already following,
-// it hands the owner's navigation a goto-point request towards the AI's path point. Names and layouts are placeholders.
+// it hands the owner's navigation a goto-point request towards the AI's path point.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // Constructor of a component (shared by 25 derived constructors): runs the base constructor,
 // sets the vtable and default-initialises the members (empty ids, unit scales, -1 markers)
-// and a callback bound to the object.
+// and a callback bound to the object. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

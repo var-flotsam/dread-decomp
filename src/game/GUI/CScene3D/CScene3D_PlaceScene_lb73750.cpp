@@ -1,6 +1,6 @@
 // GUI::CScene3D (tools/tu_map.py unit 1715): eases the camera and the model toward their targets, then places the
-// scene's entity, its props and the camera, as GUI::CModel3D does for its model (fn_71011f48dc). Names and layouts are
-// placeholders.
+// scene's entity, its props and the camera, as GUI::CModel3D does for its model (fn_71011f48dc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAim.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

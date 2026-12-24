@@ -1,6 +1,7 @@
 // CThermalRoomConnectionFX's unit (tools/tu_map.py unit 1334): the destructor. Its vtable, the four
 // counted references at +0x118 down to +0x100, the callback lists at +0xc0 and +0x80, then the
-// activatable component's destructor (fn_71007b00cc). Names and layouts are placeholders.
+// activatable component's destructor (fn_71007b00cc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CDemolitionBlockComponent.h"

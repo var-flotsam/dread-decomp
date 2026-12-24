@@ -1,6 +1,6 @@
 // CYamplotXStepAttack's unit: whether the attack can step (the owner's movement is of kind 1, the actor and
 // its target are not both at the origin, they are within 250 across and the actor is above the target by
-// less than 200). Names and layouts are placeholders.
+// less than 200). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

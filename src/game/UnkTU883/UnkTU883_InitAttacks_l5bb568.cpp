@@ -1,5 +1,6 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): initialisation. Keeps the class data, registers the
-// five attacks and, unless LUA:HYDROGIGA_DEAD is set, links with the sub-area manager. Names and layouts are placeholders.
+// five attacks and, unless LUA:HYDROGIGA_DEAD is set, links with the sub-area manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

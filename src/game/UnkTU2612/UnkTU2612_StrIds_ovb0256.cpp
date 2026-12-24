@@ -1,5 +1,6 @@
 // Unit 2612 of tools/tu_map.py (no name hint): string ids reset to the empty id (one element, and nine in a
-// row), each as a move from a freshly built empty id. Names and layouts are placeholders.
+// row), each as a move from a freshly built empty id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "types.h"

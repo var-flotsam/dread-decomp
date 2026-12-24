@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // NavigationCallback (inferred name; no reflection type, RTTI or string names it): what a behaviour action has

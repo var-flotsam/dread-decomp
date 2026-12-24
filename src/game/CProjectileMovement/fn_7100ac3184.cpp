@@ -2,6 +2,7 @@
 // from the owner's transform, resolves two named targets (by the ids in its definition) into
 // weak handles, resets its state, re-registers its id with the owner's table (fn_7100a2cddc)
 // and binds its callback to a lazily created global dispatcher.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/reflection/ReflectedAttributes.h"

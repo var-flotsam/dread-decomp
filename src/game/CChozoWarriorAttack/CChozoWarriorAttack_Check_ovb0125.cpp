@@ -1,7 +1,7 @@
 // CChozoWarriorAttack's unit (tools/tu_map.py unit 728): fn_7100493b00, whether the attack may start: the
 // base check (fn_7100360b84) must pass, and then the player's power bomb gun (the item named at +0x4c8 of
-// the reflection singleton) must not answer vf_0x60 (any missing link allows the attack). Names and
-// layouts are placeholders.
+// the reflection singleton) must not answer vf_0x60 (any missing link allows the attack).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"

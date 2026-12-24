@@ -1,6 +1,7 @@
 // CChozoWarriorXUltimateGrabAttack's unit (tools/tu_map.py): sets up the attack's state machine
 // (+0x80): registers its twelve states (each once, by id), binds each state's callbacks to the
-// attack, then switches to state 1 unless the machine is locked. Names and layouts are placeholders.
+// attack, then switches to state 1 unless the machine is locked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

@@ -1,4 +1,5 @@
-// CCharClassSaveStationUsableComponent's unit (tools/tu_map.py, unit 1595). Names and layouts are placeholders.
+// CCharClassSaveStationUsableComponent's unit (tools/tu_map.py, unit 1595).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

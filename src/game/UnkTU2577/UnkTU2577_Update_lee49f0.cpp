@@ -1,6 +1,6 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100ee49f0 steps the sub-area change, then, while no
 // change runs, switches to the sub-area whose id is pending (or forgets the pending ids) and handles one queued
-// request. Names and layouts are placeholders.
+// request. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"

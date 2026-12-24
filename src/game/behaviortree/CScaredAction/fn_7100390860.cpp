@@ -1,7 +1,7 @@
 // A message handler: for a message that carries a non-empty string id (the one in the message's
 // payload, or the default id), switches the handler's state word at +0x30 to 3 (kind-3 message,
 // id of the first known hash) or to 5 (kind-1 message, id of the second known hash).
-// Always returns 1.
+// Always returns 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkMessage.h"

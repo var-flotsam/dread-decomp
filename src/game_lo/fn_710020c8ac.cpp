@@ -1,6 +1,7 @@
 // Sets an enabled flag (0xf9) on an object. When it changes: tells the owner (if any) about the
 // new state, refreshes a block of values from the object's description, notifies itself through
 // a virtual hook, and mirrors the flag into the description.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkTU290.h"
 

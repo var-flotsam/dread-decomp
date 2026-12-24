@@ -1,5 +1,6 @@
 // Unit 818 (no reliable name): a file-path loader that creates two assets on first use, a watch test comparing a
-// progress value with a threshold taken from the owner's class, and an aim update. Names and layouts are placeholders.
+// progress value with a threshold taken from the owner's class, and an aim update.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"

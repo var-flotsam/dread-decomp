@@ -2,7 +2,7 @@
 // 0x48 says 1) this record's target (+0x20, through slot 0x20) and then its three members (+0x8,
 // +0x10, +0x18), its two flags (+0x158, +0x159) and the caller's arguments through slot 0x28, then
 // releases the members at +0x18 (fn_71001ea5a8) and +0x10 (fn_71001ebe58). The vector is passed by
-// value (its copy is written out). Names and layouts are placeholders.
+// value (its copy is written out). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkApplyVec_ovb0108 {

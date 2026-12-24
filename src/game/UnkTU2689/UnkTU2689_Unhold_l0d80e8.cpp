@@ -1,6 +1,6 @@
 // Unit 2689 (the player movement): fn_71010d80e8 ends the hold state (+0x18a4): clears its timers, unlocks the
 // owner's input and plays the timeline ids of `kind` (or of the owner's dead state, which ends there), then
-// removes the unit's key from g_unk_71726af0a8. Names and layouts are placeholders.
+// removes the unit's key from g_unk_71726af0a8. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAIManager/CTunableAIManager.h"

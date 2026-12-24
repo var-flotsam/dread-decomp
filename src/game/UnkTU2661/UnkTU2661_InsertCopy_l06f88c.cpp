@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): inserts a copy of a 0x30-byte polymorphic holder into an engine
-// array at the given index, shifting the later ones up: CRntVector::InsertCopy written out. Names and layouts
-// are placeholders.
+// array at the given index, shifting the later ones up: CRntVector::InsertCopy written out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkTunableHolderInsert_l06f88c.h"

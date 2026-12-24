@@ -1,5 +1,6 @@
 // CFulmiteBellyMineAIComponent's unit: the mine goes off. In the current sub-area it spawns its shock wave and
-// stops; anywhere else it only runs the shared finish (fn_710057df04). Names and layouts are placeholders.
+// stops; anywhere else it only runs the shared finish (fn_710057df04).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

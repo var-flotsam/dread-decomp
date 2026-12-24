@@ -1,8 +1,8 @@
 // GUI::CCopySlotButton's unit (tools/tu_map.py unit 1658): the press on a target slot. The main menu's display
 // is switched off; when the main menu's save screen shows the target slot (+0x2c4) as used, the pop-up
 // asks "#GUI_FILESELECT_OPTIONS_PROMPT_OVWR_CONFIRM_<slot + 1>" with the button's two callbacks
-// (fn_7100afb870 on accept, fn_7100afb874 on back); otherwise the copy goes ahead (fn_7100afb2b8). Names
-// and layouts are placeholders.
+// (fn_7100afb870 on accept, fn_7100afb874 on back); otherwise the copy goes ahead (fn_7100afb2b8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // CMoveToTargetLastKnownPositionAction's unit: builds a path to the target's last known position and, if there is
-// one, sends the owner's navigation object a go-to-point request. Names and layouts are placeholders.
+// one, sends the owner's navigation object a go-to-point request.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

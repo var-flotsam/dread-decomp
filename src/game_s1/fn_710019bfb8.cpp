@@ -2,6 +2,7 @@
 // objects at 0x68 and 0x70 to their pool (fn_7100161b90), clears the word at 0x80 and releases a
 // string id at 0x150, above the base whose destructor is fn_710019e82c: fn_710019bfb8 and
 // fn_710019c058. fn_7101141558 is a relative. Called only through the vtable.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

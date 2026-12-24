@@ -1,7 +1,8 @@
 // media::CMovieAudioStreamNx (unit 326): stopping the stream: fn_7100225e14 first, then under the
 // lock at 0xcd8 the position reset as fn_7100221b00 does, fn_7100220710 on the movie's part at
 // +0xae0 (with -1), fn_7101239af0 on the stream state's +0xc8 (flagging +0x2b0 when it answers 0),
-// the stop flag at 0xc28 and a wake of the thread at 0xa28. Names and layouts are placeholders.
+// the stop flag at 0xc28 and a wake of the thread at 0xa28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/timeline/CEvent.h"
 #include "types.h"

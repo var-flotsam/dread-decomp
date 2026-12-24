@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): adds to a distance how far the E.M.M.I. can go straight on: the length of
 // the navigation mesh's sides in line with the one its path stands on, ahead and behind, up to a goal that lies
-// straight ahead. False when it doesn't walk on a valid cell. Names and layouts are placeholders.
+// straight ahead. False when it doesn't walk on a valid cell.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

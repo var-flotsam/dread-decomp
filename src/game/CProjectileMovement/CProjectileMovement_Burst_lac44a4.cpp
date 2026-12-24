@@ -1,7 +1,7 @@
 // CProjectileMovement's unit (tools/tu_map.py, unit 1623): spawns the movement's burst effect (+0x488, or the
 // given path when it is set) through the model manager at a point raised by 20, pushes its node along the given
 // direction and sets a scaled record on it, then sends the definition's event (+0x5c8, +0xf0) if it has one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

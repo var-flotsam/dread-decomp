@@ -1,6 +1,6 @@
 // A collider group read from the collision file (unit 1319, CCollisionComponent): its name, then the
 // names of its members, each looked up among the records already read and linked both ways; the
-// group is appended to the list of groups. Names and layouts are placeholders.
+// group is appended to the list of groups. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"

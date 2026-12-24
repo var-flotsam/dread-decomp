@@ -1,7 +1,7 @@
 // Unit 275 of tools/tu_map.py (0x71001f4dcc-0x71001f84ec, no reflected class): the destructor of an
 // object that owns a helper (destroyed by fn_71001be078, then freed) and an array, over a base with a
 // string id at 0x10, a counted resource at 0x78 and a member at 0x80 (destroyed by fn_7100216934); the
-// base marks the word at 0x100 with 0xdeaddead. Names and layouts are placeholders.
+// base marks the word at 0x100 with 0xdeaddead. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"

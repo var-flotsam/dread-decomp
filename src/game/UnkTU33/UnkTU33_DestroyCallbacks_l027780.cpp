@@ -1,5 +1,5 @@
 // UnkTU33: exit-time destructor of the unit's global of five callbacks (the fifth, then an array of four,
-// last first). Names and layouts are placeholders.
+// last first). Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "game/UnkTU33.h"

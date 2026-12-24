@@ -2,7 +2,7 @@
 
 // CCharClassMushroomPlatformComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1345,
 // 0x710088a0b8-0x710088d2c4). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMushroomLinkTarget_ov110;

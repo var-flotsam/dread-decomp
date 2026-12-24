@@ -1,6 +1,7 @@
 // CAbilityOpticCamouflage unit (tools/tu_map.py unit 432): after the base step (fn_71002fa298), when the
 // state at +0xb4 is 6 (or 7 with the sub-state at +0x20 in 6), calls vtable slot 0xa0 with whether the
-// owner's +0xb8 differs from the global at 0x71726dbf68. Names and layouts are placeholders.
+// owner's +0xb8 differs from the global at 0x71726dbf68.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU785.h"
 #include "types.h"
 

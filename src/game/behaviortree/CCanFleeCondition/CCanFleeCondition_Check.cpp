@@ -1,6 +1,6 @@
 // behaviortree::CCanFleeCondition's unit (tools/tu_map.py unit 523): caches the owner's (+0x18)
 // +0x240 object at +0x38, then holds when that object is set, its flag +0x3e is on and its flag
-// +0x14674 is off (1, else 0). Names are placeholders.
+// +0x14674 is off (1, else 0). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkInner523 {

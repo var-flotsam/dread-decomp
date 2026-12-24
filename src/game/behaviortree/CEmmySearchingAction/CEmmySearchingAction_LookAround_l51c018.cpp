@@ -1,5 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): the look-around at a search stop, which
-// plays the movement's pending target animation or a look animation. Names and layouts are placeholders.
+// plays the movement's pending target animation or a look animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

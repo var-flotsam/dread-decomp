@@ -1,5 +1,5 @@
 // Unit 426: asks the resource manager (virtual slot 2) for the resource two ids name and returns a
-// new counted handle to it. Names and layouts are placeholders.
+// new counted handle to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkResourceHandle.h"
 #include "game/UnkResourceManager.h"
 #include "game/UnkTU426.h"

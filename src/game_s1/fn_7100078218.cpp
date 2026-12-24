@@ -1,6 +1,6 @@
 // Transforms a 4-component vector by a 4x4 float matrix (each result is a row dotted with the
 // vector). The result type has a user-provided copy constructor, so it is returned through the
-// hidden result pointer.
+// hidden result pointer. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMat4f.h"
 #include "types.h"
 

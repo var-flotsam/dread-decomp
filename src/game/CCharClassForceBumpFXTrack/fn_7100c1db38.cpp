@@ -1,7 +1,7 @@
 // Destructors of two classes holding a string id at 0x18 and an array of string ids at 0x20:
 // the class's vtable is set, the array's ids are released and the array freed, the id at 0x18
 // is released, then the base destructor (fn_710006b5dc) runs. Also two destructors of a key
-// with an array of id/word records.
+// with an array of id/word records. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

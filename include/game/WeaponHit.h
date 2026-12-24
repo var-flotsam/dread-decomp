@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // WeaponHit (inferred name; no reflection type, RTTI or string names it): one entry of CWeaponMovement's

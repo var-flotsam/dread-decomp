@@ -1,6 +1,7 @@
 // A key/value pair whose value holds a word, a string id and a vector of string ids
 // (base::UnkStrIdVec, reserved to the source's capacity and filled by appending): its copy
 // constructor and its constructor from a key and a value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

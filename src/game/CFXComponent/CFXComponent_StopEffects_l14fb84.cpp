@@ -1,5 +1,6 @@
 // CFXComponent's unit: stops every named effect, switches off those of the active effect set,
-// detaches the owner's scene and hands the two render nodes back. Names and layouts are placeholders.
+// detaches the owner's scene and hands the two render nodes back.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "game/IsPositionOnScreen.h"
 #include "game/UnkModelManager.h"

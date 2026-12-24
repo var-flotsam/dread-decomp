@@ -1,6 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): removing one record from the component's
 // record list (+0x48, a base::global::CRntVector of 0x68-byte records): it is destroyed and the later
-// ones move down. Names and layouts are placeholders.
+// ones move down. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

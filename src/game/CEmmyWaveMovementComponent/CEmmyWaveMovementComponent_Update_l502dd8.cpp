@@ -1,6 +1,7 @@
 // CEmmyWaveMovementComponent's unit: the update step. After the base movement update it flags the wave as
 // blocked when it leaves any area of the central unit's shape, starts a pending wave, and kills the owner when
-// the wave has passed its end heading away from the player. Names and layouts are placeholders.
+// the wave has passed its end heading away from the player.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

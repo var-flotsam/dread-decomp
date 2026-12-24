@@ -1,4 +1,5 @@
-// CPowerBombGun's unit (tools/tu_map.py, unit 1313). Names and layouts are placeholders.
+// CPowerBombGun's unit (tools/tu_map.py, unit 1313).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBombGun.h"

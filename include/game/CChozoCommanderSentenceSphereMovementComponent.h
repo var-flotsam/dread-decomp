@@ -2,7 +2,7 @@
 
 // CChozoCommanderSentenceSphereMovementComponent: functions of this translation unit that other files call (tools/tu_map.py unit 673,
 // 0x710045b400-0x710045cd1c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkActor;

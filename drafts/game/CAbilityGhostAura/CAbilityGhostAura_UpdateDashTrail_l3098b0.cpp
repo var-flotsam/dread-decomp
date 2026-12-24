@@ -1,6 +1,6 @@
 // CAbilityGhostAura's unit: the ability's per-frame update. Switches to the state asked for, opens the shield door
 // that the dash trail runs into and closes it again once the owner is clear of it, starts the aura when it can and
-// counts the retry delay down. Names and layouts are placeholders.
+// counts the retry delay down. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

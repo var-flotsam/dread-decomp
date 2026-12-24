@@ -1,6 +1,6 @@
 // Unit 816 (tools/tu_map.py, 0x71005725f8-0x7100573104): fn_71005726c0 switches an object on or off; switching
 // on arms it (+0x5c = 1, +0x60 = +0x38) and calls vtable slot 3 with 0, switching off clears +0x64; both end in
-// vtable slot 7. Names and layouts are placeholders.
+// vtable slot 7. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkToggle_b62a3 {

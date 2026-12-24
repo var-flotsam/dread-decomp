@@ -2,7 +2,7 @@
 // (asked through the GUI composition, the game manager's +0x2258 and its +0x10, as
 // src/game/GUI/CLoadCheckPointButton/CLoadCheckPointButton_Prompt_ovb0118.cpp does), its opening (unless a
 // marker is selected it plays its event, tells the GUI sound selector, and waits on its "Panel" child's set) and
-// its destructor. Names and layouts are placeholders.
+// its destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

@@ -2,8 +2,7 @@
 
 // A pointer paired with its dynamic type descriptor, as a reflected pointer type's helper
 // returns it for the object a T* points to (fn_710009bda4, fn_710000bc10 and their copies;
-// tools/gen_clones.py, kind "pointee_typed"). Names and roles are placeholders inferred from
-// the code.
+// tools/gen_clones.py, kind "pointee_typed"). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

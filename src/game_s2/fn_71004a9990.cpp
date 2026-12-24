@@ -1,4 +1,5 @@
 // Begin of an array of owned-object lists (base::refl_Begin): the iterator at index 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "game_s2/UnkOwnedList.h"
 

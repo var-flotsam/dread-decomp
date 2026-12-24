@@ -1,5 +1,6 @@
 // CCharClassFadeOutEvent (unit 2241): starts the fade-out effect on the game manager's effect player at the
-// event's position, for the event's duration at full scale. Names and layouts are placeholders.
+// event's position, for the event's duration at full scale.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkVec_710048a194.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The string-id vector's Reserve, a call in the original where CStrId's vector is copied (0x710000542c,

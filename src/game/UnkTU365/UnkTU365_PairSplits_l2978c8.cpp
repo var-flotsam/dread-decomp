@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): pairs every splitting corner of a sorted corner list
 // (kind 1 looks back, kind 2 ahead) with the nearest corner it sees past a polygon collection shape, unless the
-// pair is already there. Names and layouts are placeholders.
+// pair is already there. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365_Corners.h"

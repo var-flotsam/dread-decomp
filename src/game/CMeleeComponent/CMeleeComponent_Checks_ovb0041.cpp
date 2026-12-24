@@ -11,8 +11,8 @@
 // owner's facing.
 // fn_7100931804 decides whether a hit message (kind at +0x1c, victim through +0x8 then +0x10) lands, from the
 // owner's melee tracks and the victim's tracks or weapon movement. fn_7100931d54 spawns the hit effect
-// (g_unk_71727385b0) at the message's position (+0x14) through the model manager. Names and layouts are
-// placeholders.
+// (g_unk_71727385b0) at the message's position (+0x14) through the model manager.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

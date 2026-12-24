@@ -1,6 +1,6 @@
 // CFXComponent's unit: for every active named effect, reads its two flags from the effect's property bag
 // (when it has one), restarts it and switches it on only when both flags are set.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

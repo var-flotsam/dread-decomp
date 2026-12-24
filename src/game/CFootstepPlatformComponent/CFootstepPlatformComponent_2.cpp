@@ -1,7 +1,7 @@
 // CFootstepPlatformComponent: fn_71007e8804, the twin of fn_71007e8744 (CFootstepPlatformComponent.cpp)
 // reached through the part at +0x40 of the component:
 // marks the flag at +0xc8 when the player's movement stands on something, then runs vf_0x168.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkFootstepMode.h"
 #include "game/UnkFootstepMovement.h"

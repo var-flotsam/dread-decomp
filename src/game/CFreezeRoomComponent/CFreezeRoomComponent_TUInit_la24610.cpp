@@ -1,7 +1,7 @@
 // CFreezeRoomComponent's unit static initialiser (tools/tu_map.py unit 1537): the unit header and a
 // pair of -1 limits with a flag, the "FREEZE_ROOMS" property, the room type enum with its converters,
-// the two config classes, the component's class registration and its id. Names and layouts are
-// placeholders.
+// the two config classes, the component's class registration and its id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdRegistry.h"
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CClass.h"

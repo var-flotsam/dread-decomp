@@ -1,6 +1,6 @@
 // CBeamDoorLifeComponent's unit (tools/tu_map.py unit 1356): a hit on the door. Three hits are counted,
-// each beam kind marking its own slot; after the third, all three marked opens the door. Names and
-// layouts are placeholders.
+// each beam kind marking its own slot; after the third, all three marked opens the door.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"

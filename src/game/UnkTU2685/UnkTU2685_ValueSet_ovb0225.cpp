@@ -1,6 +1,6 @@
 // Unit 2685 (no reliable name): a named set of reflected values with its byte stream. Two string ids
 // (a copy of the caller's, and one made from a string), the array of reflected values at +0x10 (flags 5), the
-// hash stream at +0x38 (kind 0x16) and two words. Names and layouts are placeholders.
+// hash stream at +0x38 (kind 0x16) and two words. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkHashStream.h"

@@ -1,4 +1,5 @@
-// CGunComponent unit (tools/tu_map.py, the name from reflection). Names and layouts are placeholders.
+// CGunComponent unit (tools/tu_map.py, the name from reflection).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

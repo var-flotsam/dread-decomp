@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): reads the chase target's name from the E.M.M.I.'s blackboard (taking a
 // pending request first) and, when it names one, decides whether to keep chasing it through fn_7100546074,
-// clearing the name when that says so. Answers false while the chase timer has run out. Names and layouts
-// are placeholders.
+// clearing the name when that says so. Answers false while the chase timer has run out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

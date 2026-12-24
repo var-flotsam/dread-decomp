@@ -1,5 +1,5 @@
 // A cooldown-boss component's update step: if it is active, lets the owner's boss AI know and
-// runs the base update with the same arguments.
+// runs the base update with the same arguments. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"

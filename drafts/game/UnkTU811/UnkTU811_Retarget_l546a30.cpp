@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent): builds a tracking record for an actor, keeps it as the current one unless
 // the search has not moved from the last position, and runs the virtual for the current record's state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 
 #include "base/math/CVector.h"

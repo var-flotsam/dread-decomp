@@ -1,6 +1,6 @@
 // CCharClassFanComponent's unit (tools/tu_map.py unit 1336): pushing the caught bombs. Each bomb in the fan's
 // list is moved along the fan's direction by its time in the fan; a bomb that has exploded or left the area
-// is taken out of the list and its node freed. Names and layouts are placeholders.
+// is taken out of the list and its node freed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "game/UnkVec3fOps.h"

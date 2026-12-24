@@ -1,5 +1,5 @@
 // CGameBlackboard unit: its copy of the equality of two holders of an id and a keyed array of floats, held
-// either in place or by reference (kind 2). Names and layouts are placeholders.
+// either in place or by reference (kind 2). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkKeyedFloats_laedb24 {

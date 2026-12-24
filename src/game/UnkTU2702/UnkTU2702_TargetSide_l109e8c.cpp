@@ -1,6 +1,6 @@
 // Unit 2702 (CAIComponent?): the navigation-mesh side of the owner's target, by the target's kind
 // (a path segment, a remembered hit, or the owner's own position). False when there is none.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"

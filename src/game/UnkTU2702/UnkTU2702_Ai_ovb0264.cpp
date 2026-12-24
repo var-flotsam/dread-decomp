@@ -1,5 +1,5 @@
-// Unit 2702 (tools/tu_map.py, hint CAIComponent): small AI component helpers, run overnight batch b0264. Names and
-// layouts are placeholders.
+// Unit 2702 (tools/tu_map.py, hint CAIComponent): small AI component helpers, run overnight batch b0264.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_s2/UnkSpitSend.h"

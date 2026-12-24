@@ -2,7 +2,7 @@
 // while the owner's slot at +0x278 is held by this component's record at +0x14bf0, when the answer is
 // fn_710092b6f8 of the object at +0x2f8 of the actor the owner acts against (fn_7100d7c990); false
 // without either.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"

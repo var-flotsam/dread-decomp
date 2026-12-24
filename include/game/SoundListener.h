@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What a component gives a playing sound to hear that it is over and to answer for its owner (the names are inferred:

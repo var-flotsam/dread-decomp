@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A link to an object of the scene (reflection: CGameLink<CActor>, the type of every wp* member of the spawn

@@ -1,5 +1,6 @@
 // Two copies of an array's Truncate: the records past the new count (0x20 bytes, string ids at
 // 0 and 8) are destroyed, the later id first, and the count is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): fires one of the gun's two weapons, the alternative one (+0x118)
 // or the main one (+0x120). While a grab holds the gun the shot is only buffered, or handed to the gun of the
-// player's other body. A charge that was put off is completed first and ended after the shot. Names and layouts are
-// placeholders.
+// player's other body. A charge that was put off is completed first and ended after the shot.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

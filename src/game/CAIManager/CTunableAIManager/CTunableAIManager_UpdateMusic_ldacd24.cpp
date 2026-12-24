@@ -1,6 +1,7 @@
 // CTunableAIManager unit: the E.M.M.I. group's update. Picks the music and the levels of the two group sounds
 // from the listed E.M.M.I.s' states, applies the stealth walk's volumes and the outside-room filter, then
-// updates every listed E.M.M.I. with the slot of the nearest one. Names and layouts are placeholders.
+// updates every listed E.M.M.I. with the slot of the nearest one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

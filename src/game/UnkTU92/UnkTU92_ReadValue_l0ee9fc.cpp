@@ -1,6 +1,6 @@
 // Unit 92 (tools/tu_map.py): reads one value into a typed reference from the listing's current entry,
-// by kind (0 and 2 through their own readers, 1 as the name of the entry's type). Names and layouts
-// are placeholders.
+// by kind (0 and 2 through their own readers, 1 as the name of the entry's type).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"

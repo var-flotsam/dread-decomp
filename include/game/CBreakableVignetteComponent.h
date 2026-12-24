@@ -2,7 +2,7 @@
 
 // CBreakableVignetteComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1168,
 // 0x7100762388-0x7100763c78). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 

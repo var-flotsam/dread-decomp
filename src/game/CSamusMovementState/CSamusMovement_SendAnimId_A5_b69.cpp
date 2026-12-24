@@ -1,6 +1,6 @@
 // CSamusMovement's unit: after fn_71010dbcbc, sends id 2 to the actor's +0x220 controller (when there is
 // one) through fn_7101178564 while the flag at +0x7e4 is set, else through fn_71011785a8, then runs
-// fn_71009e4598. Names and layouts are placeholders.
+// fn_71009e4598. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU1501.h"
 #include "types.h"

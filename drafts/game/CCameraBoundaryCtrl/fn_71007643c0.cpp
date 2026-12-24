@@ -1,7 +1,7 @@
 // CCameraBoundaryCtrl unit: the camera boundary's update. While it is holding (+0x265) it follows the sub-area
 // manager's state and tells the camera component the new stage's blend time; otherwise it measures the segment its two
 // end points span, stores the origin and direction and keeps the cached extent where it moved less than a threshold.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

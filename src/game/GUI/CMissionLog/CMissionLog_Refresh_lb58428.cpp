@@ -1,7 +1,7 @@
 // GUI::CMissionLog (unit 1706): after the base update, while the log is shown, hides the page
 // counter and both scroll arrows, then shows the counter and the arrows that apply for the
-// current list and page, and labels the close button "close" or "back". Names and layouts are
-// placeholders.
+// current list and page, and labels the close button "close" or "back".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"

@@ -1,6 +1,6 @@
 // media::CMovieAudioStreamNx (unit 326): under the mutex at +0xcd8, takes the decoder's oldest output buffer into the
 // first queued movie::Buffer (whole, or filled up to the chunk size with the rest carried over) and moves a full
-// buffer to the pending array. Names and layouts are placeholders.
+// buffer to the pending array. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

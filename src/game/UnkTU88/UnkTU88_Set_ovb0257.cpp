@@ -2,8 +2,8 @@
 // registry is built in src/base/UnkResRegistry.cpp). fn_71000ea16c empties a set of named nodes (each node
 // destroys its list and name and is freed), fn_71000eb7c4 erases the node an iterator points at (keeping
 // the set's first bucket and node right), and fn_71000eb628 takes a resource out of the registry: its path
-// leaves the path set, then the type node's, and the type node goes when it has no paths left. Names and
-// layouts are placeholders.
+// leaves the path set, then the type node's, and the type node goes when it has no paths left.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/UnkCache.h"
 #include "base/UnkResKey.h"

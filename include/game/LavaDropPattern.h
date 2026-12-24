@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // One pattern of the Cooldown X boss's lava drops: how the four arms are held and the steps that follow. The

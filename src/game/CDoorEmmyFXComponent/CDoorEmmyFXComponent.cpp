@@ -1,7 +1,7 @@
 // Constructor of a component in the CDoorEmmyFXComponent unit: the component base constructor
 // fn_71010c4148, the vtable, a pair of floats (-1, 75) at +0x40, a link at +0x58 (owner and the callback
 // fn_71007b70d8), the member at +0x70 (fn_710002f4e4), cleared fields, then the class-entry pass of
-// base::core::CBaseObject (fn_7100023854). Names and layouts are placeholders.
+// base::core::CBaseObject (fn_7100023854). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "game/UnkTU39.h"

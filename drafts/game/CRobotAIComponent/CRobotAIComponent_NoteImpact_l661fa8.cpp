@@ -1,7 +1,7 @@
 // CRobotAIComponent's unit: after the base step, when the player lies in front of the owner (positive dot
 // product of the owner's direction at +0x218 and the vector to the player), stores true under "bImpacted"
-// in the owner's blackboard section g_unk_71726fd2f8 unless the blackboard is locked. The base step gets the hit's arguments. Names and layouts
-// are placeholders.
+// in the owner's blackboard section g_unk_71726fd2f8 unless the blackboard is locked. The base step gets the hit's arguments.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/ReflectedAttributes.h"

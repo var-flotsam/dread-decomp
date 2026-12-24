@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The engine array (base::global::CRntVector's layout) of 16-byte type-erased values: a value of at

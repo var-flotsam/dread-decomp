@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 110: whether two 4-component float vectors are equal within 0.001 per component.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec4fE {

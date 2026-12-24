@@ -1,6 +1,6 @@
 // UnkTU1428 (CMorphBallMovement's unit): keeps the rolling sound in step with the ground's material,
 // restarting it on the new material with the old one's settings, then sets its volume, pitch and position.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/UnkSound.h"

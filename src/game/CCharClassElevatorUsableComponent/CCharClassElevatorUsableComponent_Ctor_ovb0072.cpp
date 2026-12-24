@@ -1,7 +1,7 @@
 // CCharClassElevatorUsableComponent's unit (tools/tu_map.py): two constructors of the same object:
 // the base constructor fn_7100a7b494 (src/game/CCharClassShipRechargeComponent/), the vtable
 // (unk_7101a91170) and four string ids (+0x1b8 to +0x1d0) set to the empty id; the second also calls
-// the object's own vtable slot 3, as a tail call. Names and layouts are placeholders.
+// the object's own vtable slot 3, as a tail call. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassUsableComponent.h"
 #include "types.h"

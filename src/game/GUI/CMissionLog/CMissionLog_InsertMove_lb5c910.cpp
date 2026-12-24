@@ -1,6 +1,7 @@
 // GUI::CMissionLog's unit (tools/tu_map.py): moves a mission-log record (a value, a string id and an array
 // of ids) in at an index of the array of 0x38-byte records, moving the later records up one place;
-// appending grows like PushBack, including its hang. Names and layouts are placeholders.
+// appending grows like PushBack, including its hang.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

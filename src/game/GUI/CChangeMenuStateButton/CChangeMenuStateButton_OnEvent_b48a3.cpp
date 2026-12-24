@@ -1,6 +1,6 @@
 // GUI::CChangeMenuStateButton (tools/tu_map.py; the name from reflection): after the base handler
 // (fn_71011cf39c), events of kinds 7, 8, 15 and 16 copy the flag at +0xb5 of the object at +0x260 into
-// +0x248. Names and layout are placeholders.
+// +0x248. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2747.h"
 #include "types.h"
 

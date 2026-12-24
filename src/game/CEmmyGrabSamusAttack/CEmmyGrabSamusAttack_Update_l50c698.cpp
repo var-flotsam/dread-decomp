@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack unit (tools/tu_map.py): one grab-hold update. Without the flag at +0x700 it runs
 // fn_7100507a28 and hands the player's +0x1c0 part a string id; otherwise it counts the timers and, once
-// the countdown at +0x6bc runs out, moves the state machine at +0x28 to state 5 or 8. Names and layouts are placeholders.
+// the countdown at +0x6bc runs out, moves the state machine at +0x28 to state 5 or 8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

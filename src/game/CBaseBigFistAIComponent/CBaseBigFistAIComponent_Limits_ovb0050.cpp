@@ -1,7 +1,8 @@
 // CBaseBigFistAIComponent unit (tools/tu_map.py unit 591): after the base step (fn_71003acb5c), asks
 // fn_71010fc864 for the limits of kind 1. An owner whose x lies outside them is put back inside, a
 // radius (+0x37c) away from the nearer limit, its flag at +0x3b0 set, and turned to face away from that
-// limit (a y angle of +/- pi/2); then the flag at +0x3c0 is set. Names and layouts are placeholders.
+// limit (a y angle of +/- pi/2); then the flag at +0x3c0 is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossAIComponent.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"

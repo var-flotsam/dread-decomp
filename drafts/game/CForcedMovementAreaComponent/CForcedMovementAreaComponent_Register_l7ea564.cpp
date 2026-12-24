@@ -1,7 +1,7 @@
 // CForcedMovementAreaComponent's unit (1256): registers an actor with the component: finds or adds the actor's
 // record (a vector of weak handles keyed by its string id), sets the timeline's mask, appends the handle of
 // the given object and hooks the component's link into the object's link list.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

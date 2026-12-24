@@ -1,6 +1,6 @@
 // Unit 1122 of tools/tu_map.py: the step of the unit 1124 family's kind-6 handler. When the owner's movement is
 // in mode 1 and free, it is sent a parameter block with the direction to go; at the end of the path the owner
-// follows, the handler's callback is called. Names and layouts are placeholders.
+// follows, the handler's callback is called. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GetPathSegmentEntryOrFallback.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"

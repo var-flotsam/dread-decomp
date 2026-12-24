@@ -1,6 +1,6 @@
 // CBombMovement unit (tools/tu_map.py unit 1610): the constructor of CBombMovement_ctor.cpp
-// (fn_7100aa9ee4) followed by the post-construction virtual call (slot 3). Names and the layout are
-// placeholders.
+// (fn_7100aa9ee4) followed by the post-construction virtual call (slot 3).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

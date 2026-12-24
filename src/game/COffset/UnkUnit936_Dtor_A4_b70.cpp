@@ -1,7 +1,7 @@
 // Unit 936's (tools/tu_map.py; hint COffset) destructor of a class with vtable 0x7101a561c8: two arrays of
 // owned objects (game_s2/UnkOwnedList.h's UnkOwnedPtr) at +0x798 and +0x770, the members at +0x638
-// (fn_71006241c4) and +0x510 (fn_710060a5c8), then the base's destructor fn_7100416e80. Names are
-// placeholders.
+// (fn_71006241c4) and +0x510 (fn_710060a5c8), then the base's destructor fn_7100416e80.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"

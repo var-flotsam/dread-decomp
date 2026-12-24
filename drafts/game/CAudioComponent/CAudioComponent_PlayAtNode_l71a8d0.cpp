@@ -1,6 +1,7 @@
 // CAudioComponent unit: plays a sound request at a node of the owner's model (the owner's own position, or its
 // default node, when the model has no such node), with a rumble when it asks for one, and keeps it in a sound
-// slot. Nothing plays out of range or while sub-areas load. Names and layouts are placeholders.
+// slot. Nothing plays out of range or while sub-areas load.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

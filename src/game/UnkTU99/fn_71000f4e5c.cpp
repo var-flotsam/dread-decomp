@@ -1,5 +1,5 @@
 // Unit 99 (CTunableSoundSystemATK): progress of the position through the current section's range.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSection {

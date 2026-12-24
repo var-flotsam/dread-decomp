@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkHashedTypeNode: one definition for the 3 sources that each wrote it out. Name and layout are placeholders.
+// UnkHashedTypeNode: one definition for the 3 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkInner.h"
 #include "types.h"
 

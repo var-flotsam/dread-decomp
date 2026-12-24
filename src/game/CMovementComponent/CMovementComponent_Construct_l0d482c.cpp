@@ -1,6 +1,6 @@
 // CMovementComponent unit: constructs a movement component in place (the constructor fn_71010d0754, inlined:
 // component base, vtable, members, the reset values and the virtual at +0x220), then calls its virtual at +0x18.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkInitRecord_0x5c.h"

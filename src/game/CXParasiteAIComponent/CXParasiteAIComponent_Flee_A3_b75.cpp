@@ -2,7 +2,8 @@
 // "v3FleePos" (g_unk_717270b870, built in src/game_s7/fn_71006e1010.cpp) in the blackboard section
 // g_unk_71726b7cb8 of the component (+0x1260) a point far behind the owner (+0x30) as seen from its target
 // (fn_7100d7c990), unless the blackboard is locked (the setter as in
-// src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp). Names and layouts are placeholders.
+// src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/ReflectedAttributes.h"

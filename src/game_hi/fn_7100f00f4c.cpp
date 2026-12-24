@@ -1,5 +1,6 @@
 // Unregisters an id: unless forced, a locked id is refused; otherwise any running entries for it
 // are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU324.h"

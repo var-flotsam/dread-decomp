@@ -1,6 +1,6 @@
 // Constructor: runs the base constructor, sets the vtable and builds two records of the same
 // layout at 0x38 and 0x50: an empty string id (creating the pool first when there is none) followed
-// by a cleared word and a cleared 32-bit value.
+// by a cleared word and a cleared 32-bit value. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

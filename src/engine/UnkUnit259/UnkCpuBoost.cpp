@@ -2,7 +2,7 @@
 // the CPU boost on or off when the graphics system is up (fn_71001598c0) and the request changes it:
 // the flag is kept under a mutex, a light event (fn_7100066698) is signalled when turning it on,
 // then the SDK is told. The flag and the mutex are unit statics laid out together (0x14c apart);
-// the event is reached on its own. Names are placeholders.
+// the event is reached on its own. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

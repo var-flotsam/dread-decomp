@@ -1,7 +1,7 @@
 // CAbilityShinespark's unit (tools/tu_map.py, unit 433): a contact while sparking (state 4). Hands the
 // contact to one of three handlers by the spark's direction (vertical, horizontal or diagonal), then records
 // whether the body moved under 50 units, unless a breakable tile among the contact points took the hit.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

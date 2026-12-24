@@ -1,7 +1,7 @@
 // tools/tu_map.py unit 196 (no class hint): a constructor over the base built by fn_710019e76c
 // (fn_71001691ac): sets the vtable unk_7101a1d848, two identity 4x4 matrices (+0x20, +0x60; zeroed, then the diagonal
 // set from the last element), clears two words, and takes the default scale from fn_7100132fa0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/tunable/CTunable.h"

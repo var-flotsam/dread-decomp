@@ -1,6 +1,6 @@
 // Unit 2545 of tools/tu_map.py: the boss rush results panel shows the time difference (coloured by its
-// sign, its title put before it in some languages) and three pairs of counts. Names and layouts are
-// placeholders.
+// sign, its title put before it in some languages) and three pairs of counts.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/UnkAtExit.h"

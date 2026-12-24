@@ -2,7 +2,7 @@
 
 // CDoorCentralUnitLifeComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1375,
 // 0x71008c94d0-0x71008cac70). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkDoorHitKind_l8ca3f8;

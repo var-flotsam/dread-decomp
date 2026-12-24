@@ -1,6 +1,6 @@
 // CActionSet's unit (unit 1729): reads one action from the action set's file (fn_7100b8c420), adds a node
 // for it to the action map (keyed by its id and its name's key) and fills it from the file.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntFile.h"

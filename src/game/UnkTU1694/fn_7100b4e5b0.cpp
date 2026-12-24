@@ -1,7 +1,7 @@
 // Unit 1694 (tools/tu_map.py): sets the difficulty selector up. Reads whether hard and expert mode are
 // unlocked from the user data, fades the panels, describes the two difficulty buttons (greyed out while
-// locked), selects the default entry and titles the screen after the current difficulty. Names and
-// layouts are placeholders.
+// locked), selects the default entry and titles the screen after the current difficulty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

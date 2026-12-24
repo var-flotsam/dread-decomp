@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Helpers for the per-TU static initialisers (src/base/reflection/fn_7100b04900.cpp,

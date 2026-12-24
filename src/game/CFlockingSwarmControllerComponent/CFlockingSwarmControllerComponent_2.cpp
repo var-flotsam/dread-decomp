@@ -1,6 +1,7 @@
 // CFlockingSwarmControllerComponent: a per-frame step (fn_710073d870). Clears the word at +0x2a0, moves
 // the value at +0x2bc toward the target (vtable slot 0x208) by at most the rate (slot 0x210) times the
 // frame time, then runs slot 0x258 with the frame time.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSwarmController_73d870;

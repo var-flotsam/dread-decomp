@@ -1,6 +1,6 @@
 // In the CDoorEmmyFXComponent unit: switches the door's effect on or off. Hands the actor one of two timeline
 // ids picked by the game manager's cooldown flag, adds or removes a unit-local id in the key list, passes the
-// state on to fn_71007b5c48 and returns 0. Names and layouts are placeholders.
+// state on to fn_71007b5c48 and returns 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameManager.h"

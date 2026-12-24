@@ -1,7 +1,7 @@
 // behaviortree::CRotateToPlayer's unit: runs the action. The unit direction from the actor (+0x18) to the
 // actor it acts against (fn_7100d7c990), along x only when +0x34 is set, goes as the desired direction to
 // the actor's target object (+0x298, fn_71006f4b0c) or else to its effect sink (+0x218, fn_71010c7e6c).
-// Returns 2 when +0x2c is set, 5 otherwise. Names and layouts are placeholders.
+// Returns 2 when +0x2c is set, 5 otherwise. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

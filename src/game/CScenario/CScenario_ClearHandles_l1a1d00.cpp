@@ -1,5 +1,6 @@
 // CScenario's unit: every handle in the array at +0x828 that still has a target has it removed from the
-// manager, then all the handles are released and the array emptied. Names and layouts are placeholders.
+// manager, then all the handles are released and the array emptied.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CScenario.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"

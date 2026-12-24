@@ -1,6 +1,6 @@
 // CCharClassStopChargeEvent unit (tools/tu_map.py): stops the charge of the component at +0x2a8 of the
 // actor (fn_710083e33c), passing the event's flag at +0xc only while the charge (+0x17c) has reached its
-// threshold (+0x174) and +0x178 is set. Names and layouts are placeholders.
+// threshold (+0x174) and +0x178 is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkChargeComponent_b47a3 {

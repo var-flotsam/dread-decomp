@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the CCharClassHecathonAIComponent::ESubspecies enum.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

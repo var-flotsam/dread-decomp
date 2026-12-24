@@ -1,5 +1,6 @@
 // GUI::CHUD (unit 2751): takes the size and position of the HUD's anchored display object in screen
-// units and writes them to the world's active marker slot. Names and layouts are placeholders.
+// units and writes them to the world's active marker slot.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/tunable/CTunable.h"

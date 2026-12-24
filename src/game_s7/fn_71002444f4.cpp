@@ -5,7 +5,7 @@
 // moved from the other variant's own or from the referenced ones (fn_7100ca9a30 and its
 // copies). The vector is moved field by field, leaving the source's data and sizes empty. The
 // referenced vector is the engine's (another type with the same layout: the original keeps the
-// two moves' loads apart).
+// two moves' loads apart). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

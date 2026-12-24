@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // SDropProbabilities (reflected/SDropProbabilities.h lays it out): what an enemy or a block drops and how likely each

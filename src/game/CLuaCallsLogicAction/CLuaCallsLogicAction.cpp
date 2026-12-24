@@ -1,5 +1,6 @@
 // CLuaCallsLogicAction's destructors (complete and deleting): restore the vtable, destroy the two
 // strings (fn_710007ecd4), the last one first, and run the base destructor (fn_7100a55ab8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CTriggerLogicAction.h"
 #include "reflected/CLuaCallsLogicAction.h"
 #include "types.h"

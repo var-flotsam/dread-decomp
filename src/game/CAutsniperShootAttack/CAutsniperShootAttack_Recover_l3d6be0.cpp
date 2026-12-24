@@ -1,5 +1,6 @@
 // CAutsniperShootAttack's unit (576): turns the aim angle back to pi/2 at a speed the movement mode picks,
-// publishes it to the character class's properties, and releases the attack once back. Names and layouts are placeholders.
+// publishes it to the character class's properties, and releases the attack once back.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // CCharClassPlayMusicEvent's default constructor (the name from reflection): on the event base
 // (fn_7100067ea4), an empty file path at +0x10, then a word of 5, a volume of 1, a cleared flag and
-// -1 at +0x24. Names and layouts are placeholders.
+// -1 at +0x24. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

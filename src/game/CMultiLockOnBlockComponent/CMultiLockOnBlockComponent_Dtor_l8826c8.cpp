@@ -1,6 +1,7 @@
 // CMultiLockOnBlockComponent's unit (tools/tu_map.py unit 1339): a destructor (fn_71008826c8). The dictionary
 // at +0xd0, the array of 0x40-byte polymorphic entries at +0xa8, the string-id table at +0x80, the name at
-// +0x78 and the listener at +0x50, then the base component's destructor. Names and layouts are placeholders.
+// +0x78 and the listener at +0x50, then the base component's destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntDictionary.h"

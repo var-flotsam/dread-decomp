@@ -2,7 +2,7 @@
 // the shape of src/game/CMinimapDef_ShrinkToFit_b49.cpp: the values are moved over and the
 // moved-from ones released, the keys copied and released, and the old arrays freed. Here the
 // values are string ids (fn_71000d9c10) or file-path ids (fn_71000db654); fn_71000d97fc and
-// fn_71000db238 are the same arrays' reserve. Names and layouts are placeholders.
+// fn_71000db238 are the same arrays' reserve. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

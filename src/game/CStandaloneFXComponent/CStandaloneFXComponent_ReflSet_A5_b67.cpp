@@ -1,7 +1,8 @@
 // CStandaloneFXComponent's unit (tools/tu_map.py): a reflected setter for the position at +0x10 (three words copied
 // from the argument); when the effect at +0x38 exists it rebuilds the transform from the position, the angles at
 // +0x1c and the unit scale (fn_71000791a8, g_vector3d_one), then passes it to the effect (vf_0x170, vf_0x168).
-// fn_710081541c is the same for the angles. Answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// fn_710081541c is the same for the angles. Answers the empty status {0, 0, 2, 1}.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/UnkOneVector3.h"
 #include "base/math/UnkZeroVector3.h"

@@ -1,8 +1,8 @@
 // CPowerGeneratorComponent unit (tools/tu_map.py): unless the flag at +0x138 is set, resolves the lazily
 // resolved handle at +0xf0 (source at +0xc0; state at +0xe8 is 1 until the handle takes its value and 2
 // after; the shape of CMagmaKraidScenarioControllerComponent_b45.cpp's fn_710091793c) and clears the
-// byte at +0x568 of what fn_7100a7eba0 finds for the object the handle names. Names and layouts are
-// placeholders.
+// byte at +0x568 of what fn_7100a7eba0 finds for the object the handle names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"

@@ -1,5 +1,6 @@
 // CWeaponMovement unit (tools/tu_map.py unit 1624): drops the hits whose actor still has what fn_7100286ad4 looks
-// up from the hit list at +0x450, keeping the others in order. Names and layouts are placeholders.
+// up from the hit list at +0x450, keeping the others in order.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <new>
 

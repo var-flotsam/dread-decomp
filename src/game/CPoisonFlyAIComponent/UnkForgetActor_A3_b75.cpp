@@ -1,6 +1,6 @@
 // fn_710063a748: the poison-fly manager part forgets an actor: finds the 0x30-byte entry whose
 // ref-counted handle (+0x20) points at the actor, releases the handle (vf 0x10 when the count reaches
-// zero) and clears it. Names are placeholders.
+// zero) and clears it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkTU958.h"
 #include "types.h"

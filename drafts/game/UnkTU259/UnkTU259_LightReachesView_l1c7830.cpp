@@ -1,5 +1,5 @@
 // UnkTU259: whether a light's volume (cone, sphere or capsule; the other kinds reach everything) may touch
-// what a view sees. Names and layouts are placeholders.
+// what a view sees. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Vector3.h"

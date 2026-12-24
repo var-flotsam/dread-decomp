@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit (tools/tu_map.py, unit 433): after the base update, while the ability's state
 // (+0x6b0) is 2 and the owner's animation plays a fixed track, sends it a fixed request; in state 4 runs the
-// two state-4 steps. Names and layouts are placeholders.
+// two state-4 steps. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"

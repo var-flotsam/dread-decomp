@@ -1,6 +1,7 @@
 // CEmmySancAIComponent's unit (tools/tu_map.py unit 793): the component's destructor (vtable 0x7101a46180):
 // two callback lists (base::UnkCallbackListShort) at +0x2a770 and +0x2a730, an array of 0x40-byte
-// polymorphic elements at +0x2a700, then the base's destructor fn_710053f510. Names are placeholders.
+// polymorphic elements at +0x2a700, then the base's destructor fn_710053f510.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

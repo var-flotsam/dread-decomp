@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit (tools/tu_map.py unit 2704): after the base setup, creates the component's
 // collider (named after the owner, configured from `shape`) and a second collision object that is
-// registered with the tracker. Names and layouts are placeholders.
+// registered with the tracker. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

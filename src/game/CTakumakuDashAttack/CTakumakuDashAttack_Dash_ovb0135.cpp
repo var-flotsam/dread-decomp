@@ -2,7 +2,7 @@
 // the target (fn_71006d0244) and its animation events (fn_71006d0494). The attack (see
 // CTakumakuDashAttack_Start_b58.cpp) keeps the Takumaku AI component at +0x30, its state at +0x38 and the
 // requested one at +0x3c, a countdown at +0x60, whether the target is in front (+0x64) and the distance
-// to it (+0x68). Names and layouts are placeholders.
+// to it (+0x68). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

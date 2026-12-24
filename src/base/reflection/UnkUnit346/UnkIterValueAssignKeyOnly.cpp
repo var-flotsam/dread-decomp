@@ -1,7 +1,7 @@
 // From unit 346 of tools/tu_map.py: two copy assignments of reflected iterator values
 // (base/UnkCollectionIter.h) whose element's assignment does nothing, so only the index is
 // copied: a u64 index with a 0xc8-byte element (fn_7100260c50) and a string-id key with a
-// 0x60-byte element (fn_710025f084). Names and layouts are placeholders.
+// 0x60-byte element (fn_710025f084). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkUnassignedElem.h"
 #include "base/global/CStrId.h"

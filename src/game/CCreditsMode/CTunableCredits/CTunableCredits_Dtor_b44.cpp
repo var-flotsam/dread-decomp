@@ -1,7 +1,7 @@
 // The complete destructor of the object whose deleting destructor is fn_7101185ea8 (same unit,
 // CCreditsMode::CTunableCredits by tools/tu_map.py): restores the vtable, releases two references,
 // destroys a member (fn_710119ad3c) and a list of plain nodes, then runs the base destructor
-// (fn_71011867d4). Names and layouts are placeholders, as in fn_7101185ea8.cpp.
+// (fn_71011867d4). Inferred names, layouts and comments are unchecked unless marked, as in fn_7101185ea8.cpp.
 #include "base/global/CRntVector.h"
 #include "game/CCreditsMode/CTunableCredits.h"
 #include "game/UnkTU2725.h"

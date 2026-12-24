@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): ends a cutscene: tells the director, runs the cutscene's script
 // function, hides its actors while the camera and the last take are settled, and gives rumble, music and
-// environment back to the game. Names and layouts are placeholders.
+// environment back to the game. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // Sets a record's number and builds its two ids from a base string: the string with the number
 // appended, and then with "_border" appended as well.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkBufferString.h"
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"

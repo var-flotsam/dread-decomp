@@ -1,6 +1,6 @@
 // behaviortree::CInPathPatrolAction's unit: the start step. Runs the base start, takes the owner's AI,
-// navigation and animation, sets up its callbacks, picks a wait and listens to the animation. Names and
-// layouts are placeholders.
+// navigation and animation, sets up its callbacks, picks a wait and listens to the animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

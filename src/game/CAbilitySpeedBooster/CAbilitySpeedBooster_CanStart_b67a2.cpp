@@ -1,7 +1,7 @@
 // CAbilitySpeedBooster unit (tools/tu_map.py, the name from reflection): false while the owner actor (+0x30 of
 // the object at +0xc0) has something at +0x210, or unless the state at +0x3b8 is in mode 1; otherwise true unless
-// the actor's character class (+0x220) is the one fn_7100c35498 names (fn_710117b348). Names and layouts are
-// placeholders.
+// the actor's character class (+0x220) is the one fn_7100c35498 names (fn_710117b348).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

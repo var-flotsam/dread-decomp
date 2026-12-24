@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Times on an animation's clock and the two parts of an ActionInsertRequest built from them. All names here

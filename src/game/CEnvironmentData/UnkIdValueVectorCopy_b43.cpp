@@ -4,8 +4,8 @@
 // instead), grow to the other's capacity (the elements copied over and destroyed through their
 // vtables), then push a copy of each of the other's elements with the class's out-of-line push-back.
 // The assignment is base::refl_IdValueAssign. Copies in CEnvironmentData::SFogTransition's unit
-// (vtables 0x7101cab220, 0x7101cab338) and in unit 2601 of tools/tu_map.py (0x7101cab400). Names and
-// layouts are placeholders.
+// (vtables 0x7101cab220, 0x7101cab338) and in unit 2601 of tools/tu_map.py (0x7101cab400).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkIdValueVecSize_b43a3.h"

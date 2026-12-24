@@ -1,6 +1,7 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): the component's update: when the rumble
 // manager (created on first use) is active, the stopped records whose rumble has ended are erased,
-// then the marked ones are placed and the rest updated. Names and layouts are placeholders.
+// then the marked ones are placed and the rest updated.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

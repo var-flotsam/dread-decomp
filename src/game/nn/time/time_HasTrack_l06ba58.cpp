@@ -1,6 +1,6 @@
 // From unit 45 of tools/tu_map.py (named after nn::time; the timeline code of
 // src/base/global/UnkTimelineTracks.cpp): whether a track list holds a track of the given class (+0x8
-// of each track). Names and layouts are placeholders.
+// of each track). Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../../game_s7/UnkIter.h"

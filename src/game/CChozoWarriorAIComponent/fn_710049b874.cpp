@@ -1,7 +1,7 @@
 // Per-frame step of a component: runs the base step, and when the state at +0x14a08 is 1 builds a
 // counted reference with fn_710023b580 on the member at +0x149e0, hands it to the one at +0x14a10
 // (fn_7100234f78) and moves to state 2. Then, if the object that member points at has a target at
-// +0x10, runs fn_710049b920 on the component.
+// +0x10, runs fn_710049b920 on the component. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkBossAIComponent.h"

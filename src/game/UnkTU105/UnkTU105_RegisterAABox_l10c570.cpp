@@ -1,5 +1,5 @@
 // Unit 105: registers the reflected class base::spatial::CAABox and its two named values.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,5 +1,6 @@
 // CInventoryComponent: appends three report records, each a key id with the inventory's amount
-// of one item (max life, missile max, power bomb max) as an integer. Names and layouts are placeholders.
+// of one item (max life, missile max, power bomb max) as an integer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

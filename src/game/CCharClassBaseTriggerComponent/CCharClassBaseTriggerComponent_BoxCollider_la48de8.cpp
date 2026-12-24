@@ -1,5 +1,5 @@
 // CCharClassBaseTriggerComponent's unit: replaces the trigger's collider with a new one shaped as an
-// axis-aligned box. Names and layouts are placeholders.
+// axis-aligned box. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 #include "base/global/CStrId.h"

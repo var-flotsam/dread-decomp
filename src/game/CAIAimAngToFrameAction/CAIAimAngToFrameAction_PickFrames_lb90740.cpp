@@ -1,5 +1,6 @@
 // CAIAimAngToFrameAction's unit (tools/tu_map.py unit 1733): picks the entry the action plays from the action's
-// table by one id, or by a second id when the owner's "Recoil" property is set. Names and layouts are placeholders.
+// table by one id, or by a second id when the owner's "Recoil" property is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

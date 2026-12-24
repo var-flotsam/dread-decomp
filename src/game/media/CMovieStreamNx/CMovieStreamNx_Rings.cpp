@@ -1,7 +1,8 @@
 // media::CMovieStreamNx (unit 332): its fixed rings of 64 entries (a vtable, the read and write
 // positions, the count and the entries): taking an entry from the front or the back of the ring of
 // 4-byte words (fn_7100226038, fn_7100226344) and from the back of the ring of 24-byte records
-// (fn_71002263ec) and queueing a record under the lock (fn_7100226224). Names and layouts are placeholders.
+// (fn_71002263ec) and queueing a record under the lock (fn_7100226224).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "types.h"
 

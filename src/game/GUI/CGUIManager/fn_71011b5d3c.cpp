@@ -1,6 +1,7 @@
 // In the GUI manager's unit (unit 2744 of tools/tu_map.py): the display object a path names, from
 // the root's menu (game/UnkGuiRoot.h). "[Root]" names the menu itself; any other path is looked up
 // among its children (fn_71011d9508). Null without a menu.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/StringPoolInternals.h"
 #include "game/UnkGuiRoot.h"

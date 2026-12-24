@@ -1,6 +1,7 @@
 // CMeleeComponent unit (unit 1421 of tools/tu_map.py): per-frame melee step. Tracks whether the owner's
 // animation is on a melee track and a dash-melee track, advances the melee timer, and when the owner turns
-// against the facing at +0xa0 sends the turn request to the animation. Names and layouts are placeholders.
+// against the facing at +0xa0 sends the turn request to the animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCollisionComponent.h"

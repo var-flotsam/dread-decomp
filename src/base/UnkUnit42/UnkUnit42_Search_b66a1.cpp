@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 42 (see UnkUnit42_KeyValue.cpp): a table of 8-byte entries with a parallel
-// sorted float array and a count; the range from an entry to the end. Names and layouts are placeholders.
+// sorted float array and a count; the range from an entry to the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSearchTable42_b66a1 {

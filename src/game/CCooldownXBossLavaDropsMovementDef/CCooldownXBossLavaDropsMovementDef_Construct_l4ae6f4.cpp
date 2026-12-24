@@ -1,7 +1,7 @@
 // CCooldownXBossLavaDropsMovementDef's unit (tools/tu_map.py unit 741): the constructor of the lava drops
 // attack definition (its fields as CCooldownXBossLavaDropsMovementDef_Dtor_ovb0072.cpp has them): the attack
-// definition's base, the vtable, the tuning values, the initial state and the empty list of patterns. Names
-// and layouts are placeholders.
+// definition's base, the vtable, the tuning values, the initial state and the empty list of patterns.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassCooldownXBossAttack.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"

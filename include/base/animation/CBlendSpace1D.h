@@ -2,7 +2,7 @@
 
 // CBlendSpace1D: functions and globals of this translation unit that other files use (tools/tu_map.py unit 13,
 // 0x7100006254-0x710000928c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRegistry_7100d92158;

@@ -1,7 +1,7 @@
 // The move-assignments of CHearingStimulusDef's and CStimulusDef's units (tools/tu_map.py units 2582
 // and 2589): a record with a string id at +8 and a word at +0x10; the id is released as a
-// destructor would, takes the other's (left empty), then the word is copied. Names and layouts are
-// placeholders.
+// destructor would, takes the other's (left empty), then the word is copied.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

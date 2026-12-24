@@ -1,6 +1,6 @@
 // CQuetzoaMultiTargetProjectileMovementComponent unit (tools/tu_map.py unit 964): one step of a projectile along its
 // path of points on the plane z = 0: steers the velocity back onto the segment at its own speed, then moves.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/UnkTU83.h"
 #include "game/UnkVec3fOps.h"

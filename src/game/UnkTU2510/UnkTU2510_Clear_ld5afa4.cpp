@@ -1,6 +1,6 @@
 // Unit 2510: empties an owner of reference-counted pointer arrays without freeing their storage. It first
 // unlinks every target that still points back at the owner, then releases each array's references.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVectorReloading.h"
 #include "game/UnkTU107.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // UnkTU2730 unit: gives every sound object in the volume list back the volumes it had when it was first set
 // (audio component, positional sound or sound controller), then empties the list.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

@@ -1,6 +1,6 @@
 // CSamusHangMovementState::CParams' unit (tools/tu_map.py unit 1463): the hang state's jump. Without a wall to hold
 // on to Samus drops; pushing towards it they climb or jump over the ledge when there is room, else they jump off it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

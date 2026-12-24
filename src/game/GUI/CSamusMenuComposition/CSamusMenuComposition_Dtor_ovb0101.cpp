@@ -1,8 +1,8 @@
 // GUI::CSamusMenuComposition's unit (tools/tu_map.py): the destructor of a named list of 0x20-byte
 // entries (fn_7100b6fd18) and the composition's destructor (fn_7100b6d26c): its deferred-set
 // registration, string ids, the sub-object at +0x288 (fn_7100b6d41c) and the chained map of named
-// entry lists at +0x240, then the display-object container's destructor. Names and layouts are
-// placeholders.
+// entry lists at +0x240, then the display-object container's destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"

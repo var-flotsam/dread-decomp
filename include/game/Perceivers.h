@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CPerceptionComponent makes its perceivers from (the names are inferred, after its

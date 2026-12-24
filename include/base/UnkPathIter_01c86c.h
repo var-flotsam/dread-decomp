@@ -2,7 +2,7 @@
 
 // Unit 25's iterator whose current element is kept in a two-state variant: state 1 holds a string id and a
 // file-path id (+0x8, +0x10 of the variant), released in reverse; state 2 the pair {iterator, node}. Sync makes
-// it the pair when there is a node, else resets it. Names and layouts are placeholders.
+// it the pair when there is a node, else resets it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // From unit 2452 (CCharClassModifyColliderStateBaseTrack): the track's copy constructor: the base
-// track's two words, then the six groups of string ids and id lists. Names and layouts are placeholders.
+// track's two words, then the six groups of string ids and id lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

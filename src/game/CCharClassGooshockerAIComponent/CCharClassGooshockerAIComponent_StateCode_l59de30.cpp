@@ -1,5 +1,6 @@
 // CCharClassGooshockerAIComponent's unit (tools/tu_map.py unit 853): a state code, 4 when the object at
-// +0x60 of the fourth argument has the id table's +0xec8 id, else 1. Names and layouts are placeholders.
+// +0x60 of the fourth argument has the id table's +0xec8 id, else 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 

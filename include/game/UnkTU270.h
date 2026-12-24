@@ -2,7 +2,7 @@
 
 // UnkTU270: functions and globals of this translation unit that other files use (tools/tu_map.py unit 270,
 // 0x71001ea860-0x71001ec8bc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

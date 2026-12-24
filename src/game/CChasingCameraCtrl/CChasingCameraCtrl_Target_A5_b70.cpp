@@ -1,7 +1,7 @@
 // CChasingCameraCtrl unit (1202): picks the chased position (+0x68): the followed object's (+0xb8's +0x10, at
 // +0x24) or the transform node's translation (+0x18's +0x20, fn_7100206154); the player's x and y replace it per
-// the axis flags at +0x1d8. Then it becomes the target (+0x38) with the direction (0, 0, -1) at +0x44. Names and
-// layouts are placeholders.
+// the axis flags at +0x1d8. Then it becomes the target (+0x38) with the direction (0, 0, -1) at +0x44.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

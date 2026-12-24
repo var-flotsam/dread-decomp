@@ -1,5 +1,5 @@
 // Unit 108: equality of two arrays of 2D points: the same count, each component within a global tolerance.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"

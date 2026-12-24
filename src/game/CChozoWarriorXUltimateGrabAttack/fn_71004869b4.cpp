@@ -1,7 +1,7 @@
 // CChozoWarriorXUltimateGrabAttack's constructor: CAttack's part (fn_7100493608), then the class's
 // vtable, its two listeners (+0x40, +0x60), the property list (+0x80), the twelve property entries at
-// +0x148 (ids 1 to 12, each with an empty reflected value) and the state after them. Names and
-// layouts are placeholders.
+// +0x148 (ids 1 to 12, each with an empty reflected value) and the state after them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"

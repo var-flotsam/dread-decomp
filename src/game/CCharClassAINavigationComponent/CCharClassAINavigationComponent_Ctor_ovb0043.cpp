@@ -1,5 +1,5 @@
-// CCharClassAINavigationComponent's unit (tools/tu_map.py): the constructor (fn_71006f7a78). Names and
-// layouts are placeholders.
+// CCharClassAINavigationComponent's unit (tools/tu_map.py): the constructor (fn_71006f7a78).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CItemLifeComponent's unit (tools/tu_map.py): the destructor. The listener at +0x318, the three arrays at
 // +0x290 (the first one's entries point to slots that are cleared), the string-id table at +0x268 and the
-// name at +0x260, then the base destructor fn_710115f91c. Names and layouts are placeholders.
+// name at +0x260, then the base destructor fn_710115f91c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"

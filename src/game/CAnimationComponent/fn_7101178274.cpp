@@ -1,5 +1,6 @@
 // Calls fn_710070d864 on the object of the track whose name hash is `key`, if there is such an entry
 // with an object; the lookup is fn_7101177cac's (src/game/CAnimationComponent/fn_710117af10.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 

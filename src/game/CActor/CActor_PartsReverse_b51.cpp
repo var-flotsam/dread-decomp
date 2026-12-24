@@ -1,6 +1,6 @@
 // A step in the CActor unit (unit 341 of tools/tu_map.py): calls the virtual at 0x80 of each object
 // in the actor's map at +0xa0 (as src/game/CActor/fn_710023259c.cpp walks them), last to first.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 class UnkActorPart_71002325f8 {

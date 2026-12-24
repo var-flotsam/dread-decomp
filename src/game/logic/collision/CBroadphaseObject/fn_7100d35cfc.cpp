@@ -2,6 +2,7 @@
 // vf_0x10): while dispatching, the owner is marked busy; a handler is called when the owner's
 // mask matches the event's first mask and the handler's mask its second. Stops at the first
 // handler that returns 1; the result is the last handler's result (0 when none ran).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEvent_d35cfc {

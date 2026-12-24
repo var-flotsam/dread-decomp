@@ -1,7 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py): a runtime asset's path,
 // "_runtime_assets/<name>.runtime", with the name taken from a string id (whose pooled data counts its reads
 // at +0x44 and holds the text at +0x10). The pattern is a guarded static string with inline storage,
-// destroyed at exit by fn_7100de9f54. Names and layouts are placeholders.
+// destroyed at exit by fn_7100de9f54. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CFilePathStrId.h"

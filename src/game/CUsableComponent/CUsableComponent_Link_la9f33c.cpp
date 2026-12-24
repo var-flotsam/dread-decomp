@@ -1,6 +1,6 @@
 // CUsableComponent's unit: when enabled, finds the one sub-area whose entries refer to the owner's
 // object and keeps a weak reference (+0x510) to the object its linked entries name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CElectricGeneratorComponent.h"
 #include "game/CScenario.h"

@@ -1,7 +1,7 @@
 // Unit 1545 (tools/tu_map.py; reflection hint CAllowCoolShinesparkLogicAction): the destructors of a
 // class with vtable g_unk_7101a8e340 (fn_7100a33260, and the deleting form fn_7100a3331c). They
 // release a string id at +0x60 and free two arrays (+0x38, +0x10), then run the base destructor
-// (fn_7100a55ab8). Names and layouts are placeholders.
+// (fn_7100a55ab8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CTriggerLogicAction.h"
 #include "types.h"

@@ -2,8 +2,8 @@
 // actor's spawn point (+0x398, its component at +0x10) has an area (fn_7101127964), stores in the blackboard
 // section g_unk_71726b7cb8 (+0x1260) as "bIsInCombatArea" whether the area holds (vf 0x50) the 2D projection of
 // the target's (fn_7100d7c990) position, unless the blackboard is locked (as
-// src/game/CYamplotXAIComponent/CYamplotXAIComponent_Message_b69a4.cpp stores "bCombat"). Names and layouts are
-// placeholders.
+// src/game/CYamplotXAIComponent/CYamplotXAIComponent_Message_b69a4.cpp stores "bCombat").
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

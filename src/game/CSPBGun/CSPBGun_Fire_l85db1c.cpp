@@ -1,7 +1,7 @@
 // CSPBGun's unit (tools/tu_map.py unit 1317): firing. Keeps the shot (+0x18a0); once the gun's slot 0x48
 // allows it and the shot is live, fires a projectile (fn_710085ddb4) at each entry of the spread (+0x18a8)
 // around the owner's position along the animation's bone direction, steps the spread's cooldown and row,
-// then calls the script's "bb" hook. Names and layouts are placeholders.
+// then calls the script's "bb" hook. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

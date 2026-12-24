@@ -1,5 +1,5 @@
 // Unit 108: the polygon at an index of a growable polygon array; an index past the end grows the array
-// to hold it first. Names and layouts are placeholders.
+// to hold it first. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

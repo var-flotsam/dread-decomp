@@ -1,6 +1,6 @@
 // GUI::CSlotInfoComposition's unit (tools/tu_map.py unit 1718): shows a save slot's summary: the time played,
-// the item percentage, the difficulty, the missiles, the power bombs, the life and its energy tanks. Names and
-// layouts are placeholders.
+// the item percentage, the difficulty, the missiles, the power bombs, the life and its energy tanks.
+// Inferred names, layouts and comments are unchecked unless marked.
 #define _GNU_SOURCE  // libc++'s streams use musl's locale functions, declared only with it
 #include <iomanip>
 #include <sstream>

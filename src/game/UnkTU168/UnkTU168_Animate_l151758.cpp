@@ -1,6 +1,6 @@
 // Unit 168: moves an animated camera to a time: samples its transform, target, roll and projection curves
 // (sorted keys, Hermite between them) and rebuilds its view and projection matrices.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkMat4f.h"

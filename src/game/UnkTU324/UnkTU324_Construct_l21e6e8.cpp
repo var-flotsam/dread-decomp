@@ -1,6 +1,6 @@
 // Unit 324 (media instance): the constructor. Sets the vtable (twice, base then derived), the state
 // fields, a file-path pair and a string id copy, four vectors, a listener queue and three mutexes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDefaultAllocator.h"

@@ -1,6 +1,6 @@
 // GUI::CText unit (tools/tu_map.py): bumps the use count of the source entry, copies its text into a
 // local text with 0x100 bytes of inline storage and, when it differs from the text at 0x1f8, passes it
-// to fn_7100b868b0. Names and layouts are placeholders.
+// to fn_7100b868b0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CText.h"
 #include "types.h"

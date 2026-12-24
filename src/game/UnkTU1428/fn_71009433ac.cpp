@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit (hint only): rolls the ball around the circle it touches. The circle's turn since
 // last time (+0x6f8) is added to the ball's angle about its centre; the owner is placed on the rim at the two
 // radii and the contact (+0x128) and its copy (+0x178) get the touching point and the normal. Returns the
-// turn, or zero without a contact between two circles. Names and layouts are placeholders.
+// turn, or zero without a contact between two circles.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

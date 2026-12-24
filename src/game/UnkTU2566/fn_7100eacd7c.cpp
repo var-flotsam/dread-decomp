@@ -1,5 +1,5 @@
 // Unit 2566 (minimap manager): equality of two records with the same owner and a position within a tolerance.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/UnkScaleTolerance.h"
 

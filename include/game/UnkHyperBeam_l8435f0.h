@@ -1,7 +1,7 @@
 #pragma once
 
-// CHyperBeamGun as its unit (tools/tu_map.py, unit 1305) reads it, and the gun's owner. Names and layouts are
-// placeholders.
+// CHyperBeamGun as its unit (tools/tu_map.py, unit 1305) reads it, and the gun's owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/SoundHandle.h"
 #include "types.h"
 

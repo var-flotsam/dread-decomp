@@ -2,7 +2,8 @@
 // refl_PointeeTyped in include/base/reflection/UnkReflTypedPtr.h): the object a pointer points to,
 // paired with its dynamic type descriptor (the static descriptor, fn_7100adc1d8, refined twice), or
 // with the static descriptor alone when the pointer is null. The descriptor getter is called once
-// per branch, through a second function the linker folded into it. Names are placeholders.
+// per branch, through a second function the linker folded into it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "types.h"
 

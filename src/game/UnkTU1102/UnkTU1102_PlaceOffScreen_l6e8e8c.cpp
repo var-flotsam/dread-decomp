@@ -1,6 +1,7 @@
 // UnkTU1102 (CXParasiteAIComponent unit): places a waiting parasite just outside the camera's view, once its target is
 // in view (or the player is in the spawn point's activation area): beside the edge the target is nearest to, or at the
-// far side of the view. The place counts only when it is off screen. Names and layouts are placeholders.
+// far side of the view. The place counts only when it is off screen.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

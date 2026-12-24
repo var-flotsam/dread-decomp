@@ -2,7 +2,8 @@
 // (+0x78) with one entered in the registry g_unk_716e34c2e0 for the reflected object given
 // (fn_71001bd7bc, kind 0x33, with the owner's +0x80 as its key), then moves the sphere at +0x20 to the
 // new source's centre and radius (as fn_71001bdc3c) and sets the float at +0x8c to 1 when the source
-// says so (fn_710019fd88). Nothing happens without an object. Names and layouts are placeholders.
+// says so (fn_710019fd88). Nothing happens without an object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU204.h"

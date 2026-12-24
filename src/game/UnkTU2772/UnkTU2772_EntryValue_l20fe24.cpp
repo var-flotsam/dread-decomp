@@ -1,6 +1,7 @@
 // UnkTU2772 (nn::atk): resolves a packed id (kind in the top byte, index in the low 24 bits) through
 // the reference table for that kind and returns the first word of the entry, or -1. A kind 2 entry
-// starts with the id of a kind 1 entry, whose word is returned. Names and layouts are placeholders.
+// starts with the id of a kind 1 entry, whose word is returned.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkHolder.h"
 #include "game/UnkAtkRef.h"
 #include "game/UnkAtkRefTable.h"

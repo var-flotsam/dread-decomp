@@ -1,7 +1,7 @@
 // UnkTU85 (tools/tu_map.py unit 85): checks a reflected field's default value. The value stored under the
 // id table's slot +0xda8 in the field's attributes is copied, the field's current value is read from the
 // object (when one is given) and the default is taken as the field's type; the comparison itself is
-// compiled out. Names and layouts are placeholders.
+// compiled out. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"

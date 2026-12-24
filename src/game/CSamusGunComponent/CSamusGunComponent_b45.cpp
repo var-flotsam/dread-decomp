@@ -1,5 +1,5 @@
 // CSamusGunComponent (tools/tu_map.py; the name from reflection): with the flag at +0x340 set,
-// whether the kind is 0, 1 or 6. Names are placeholders.
+// whether the kind is 0, 1 or 6. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSamusGun_b45a2 {

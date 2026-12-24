@@ -1,5 +1,6 @@
 // Unit 1501 (CSamusMovement): fills in Samus's jump request (the action from the tweak-jump track, the
-// movement state or the id table) and the jump impulse. Names and layouts are placeholders.
+// movement state or the id table) and the jump impulse.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

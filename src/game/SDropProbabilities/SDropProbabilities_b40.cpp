@@ -3,6 +3,7 @@
 // assignment, then the six words one by one and the tail bytes. The layout is the one of
 // src/game/SDropProbabilities/fn_71007c8028.cpp. fn_71007c7ddc and fn_71007c7fb8 are two identical
 // copies of its default constructor: the defaults, an id built from "", the rest cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

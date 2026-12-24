@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CGooplotJumpAttack's layout, for the 2 sources that each wrote it out (the unit header game/CGooplotJumpAttack.h stays declarations only). Members are placeholders.

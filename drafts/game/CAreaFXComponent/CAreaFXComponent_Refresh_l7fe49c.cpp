@@ -1,8 +1,8 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): refreshes the area effect. Enables the owner's
 // effect (or its shape), takes the area's centre (the owner's position or the saved one), builds the
 // area's rectangle around it, fits it (fn_71007fefc4, which also gives an offset the owner is moved by
-// when it is not zero), creates the effect with it and keeps the new centre. Names and layouts are
-// placeholders.
+// when it is not zero), creates the effect with it and keeps the new centre.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

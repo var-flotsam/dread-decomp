@@ -6,7 +6,7 @@
 // (base::global::CRntVector) of 0x18-byte records led by a file path id at +0x10 of the object, destroyed
 // inline (the ids released, the array freed); src/game/UnkUnit2640/UnkUnit2640_VariantReset_b55.cpp
 // resets them. Sync makes the variant the pair {iterator, element} when there is an element, else
-// resets it. Names and layouts are placeholders.
+// resets it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

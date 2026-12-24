@@ -1,7 +1,8 @@
 // CCharClassDropItemOverwriteProbabilitiesEvent's unit (tools/tu_map.py): its constructor, on the
 // event base (fn_7100067ea4): the vtable, a cleared block, a copy of the empty string id
 // (base::global::CStrId::Empty()), another cleared block, a second copy, the pair (0, 1), a third copy and an
-// empty base::global::CRntVector (allocator flags 0xf). Names and the layout are placeholders.
+// empty base::global::CRntVector (allocator flags 0xf).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

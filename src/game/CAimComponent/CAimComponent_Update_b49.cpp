@@ -2,8 +2,8 @@
 // +0x67c (with fn_710034f934 while +0x6a2 is set), runs fn_710034a7b4, winds the angle at +0x2d0 by a
 // turn per second up to the tunable's (+0x2b0) limit at +0x7c, steps the aim (fn_71003460ec on +0x580,
 // fn_7100349f28) and, in state 7 (+0x69c) when the animation (+0x220 of the owner at +0x30) plays none
-// of three actions, moves to state 6; in state 6 runs fn_7100350da0. Ends with fn_7100347540. Names
-// and layouts are placeholders.
+// of three actions, moves to state 6; in state 6 runs fn_7100350da0. Ends with fn_7100347540.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU437.h"
 #include "types.h"

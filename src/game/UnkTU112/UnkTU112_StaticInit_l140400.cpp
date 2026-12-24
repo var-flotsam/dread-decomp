@@ -1,6 +1,6 @@
 // Unit 112 (the tunable manager): the unit's static initialiser. The header ids and function records,
 // base::tunable::CTunableManager's reflected types, the tunables resource type and the config file paths.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResType.h"

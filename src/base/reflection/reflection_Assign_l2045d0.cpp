@@ -1,6 +1,6 @@
 // Unit 281 ("base::reflection"): the rectangle-entry owner's copy assignment (the owner
-// src/base/reflection/reflection_rects_ovb0061.cpp constructs), member by member. Names and
-// layouts are placeholders.
+// src/base/reflection/reflection_rects_ovb0061.cpp constructs), member by member.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

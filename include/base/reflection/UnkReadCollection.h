@@ -7,7 +7,7 @@
 //   Version(reader)                      the version of what is read
 //   ReadValue(self, type, dynamic_type)  0 on failure, 1 when read
 //   SkipValue(self, type)
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/reflection.h"
 #include "base/reflection/UnkReadFrame.h"

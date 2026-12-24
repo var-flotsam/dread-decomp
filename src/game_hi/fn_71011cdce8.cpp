@@ -2,6 +2,7 @@
 // flag at +0xb4: marks the object stale and, if its derived visibility changed, sends a change
 // event. fn_71011cf2a4 sets the flag at +0x181: when the object is shown and active and the flag
 // changed, tells the GUI root that the object gained or lost it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"

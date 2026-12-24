@@ -1,5 +1,5 @@
 // CActionSet unit: the "Version" attribute of a class, 0x30000 plus the 16-bit number in
-// g_unk_710164b950. Names are placeholders.
+// g_unk_710164b950. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 

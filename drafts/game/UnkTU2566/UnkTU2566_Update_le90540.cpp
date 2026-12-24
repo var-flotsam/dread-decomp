@@ -1,6 +1,6 @@
 // Unit 2566 (the minimap manager): advances every item of the item table (a chained hash set walked from its
 // first node, stopping when the set changes under the walk), then the transitions of two arrays of records and
-// three single ones, by `dt`. Names and layouts are placeholders.
+// three single ones, by `dt`. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/ChainedHashSet.h"
 #include "game/UnkTU2567.h"
 #include "types.h"

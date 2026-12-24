@@ -1,7 +1,7 @@
 // CCharClassLiquidPoolComponent (tools/tu_map.py unit 1394): fn_7100900cf4 keeps the pool's bounds in the
 // current scenario's blackboard section: reads the dictionary of bounds by owner name stored under the
 // component's property, sets (or, when inactive, removes) the owner's entry and stores it back. Nothing
-// happens while the blackboard is locked. Names and layouts are placeholders.
+// happens while the blackboard is locked. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntSmallDictionary.h"

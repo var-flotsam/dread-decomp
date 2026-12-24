@@ -6,8 +6,8 @@
 // (fn_7100a2b7b8, fn_7100a2be94, fn_7100a2cb7c ...) in the unit it names after
 // CTimelineComponent, so the placeholder is named after that component; whether the slot is that
 // component is unverified. The functions are defined in src/game_hi/ (one file each); fn_7100d7c828
-// reaches the component through the actor. Only the members the sources share are spelled out; the
-// names and the layout are placeholders.
+// reaches the component through the actor. Only the members the sources share are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"

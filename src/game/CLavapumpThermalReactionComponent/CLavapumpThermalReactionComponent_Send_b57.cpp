@@ -3,7 +3,7 @@
 // (g_unk_7172759278, "COOLDOWNFINISHED", built on first use: game/UnkGameBlackboard.h) and, when it is
 // set, sends the owner's (+0x30) sub-object at +0x220 a fixed hash with mode 0 (UnkSpitSend,
 // src/game_s2/UnkSpitSend.h, written out so the flag keeps the top slot; the mode is a 4-byte local, so
-// it shares the callee-save padding with the flag). Names are placeholders.
+// it shares the callee-save padding with the flag). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,5 +1,5 @@
 // Unit 2523 (CEntity): constructs the entity's state: base init from the empty id's text, vtables, two empty
-// lists and flag defaults. Names and layouts are placeholders.
+// lists and flag defaults. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 #include <new>
 

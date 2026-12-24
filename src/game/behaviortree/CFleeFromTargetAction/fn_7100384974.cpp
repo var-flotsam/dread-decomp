@@ -1,5 +1,6 @@
 // Per-frame step of a component: runs the base step, clears the flag at +0x7c, then hands a default
 // parameter block with its flag at +0x30 set to fn_71006f4b0c, with the target at +0x38 and 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/UnkParams.h"
 

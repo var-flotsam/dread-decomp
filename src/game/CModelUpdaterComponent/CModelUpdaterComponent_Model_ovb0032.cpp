@@ -2,8 +2,8 @@
 // record (fn_7101170da0), the wobble it restarts with random offsets (fn_7101172cec, fn_7101172de0),
 // the random part shown of the model's slot table (fn_7101173a04) and a lookup in it (fn_71011743bc), its transform pushed to the model
 // (fn_7101173824), the events it queues (fn_7101173c60), a reflected call that targets another
-// actor's model updater (fn_7101173ddc), and the release of its loaded model (fn_7101174314). Names
-// and layouts are placeholders inferred from the code.
+// actor's model updater (fn_7101173ddc), and the release of its loaded model (fn_7101174314).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkVtableList.h"
 

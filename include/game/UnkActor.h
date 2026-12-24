@@ -4,7 +4,7 @@
 // sets the position, a transform at +0x38 (the Transform of game/UnkXformNode.h, whose translation column the callers read directly
 // as the three floats at +0x44, +0x54 and +0x64), component and object slots from +0x1b8 to
 // +0x2e8, and the target slot at +0x290 that fn_7100d7c990 below follows. Only the members the
-// hand-written callers share are spelled out; the names and the layout are placeholders.
+// hand-written callers share are spelled out; inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

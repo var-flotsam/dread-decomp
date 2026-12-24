@@ -1,5 +1,6 @@
 // CObsydomithonAIComponent's unit: when its effect path is set, gathers up to eight points from the
-// component and spawns the effect, looping and reversed, at each of them. Names and layouts are placeholders.
+// component and spawns the effect, looping and reversed, at each of them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"

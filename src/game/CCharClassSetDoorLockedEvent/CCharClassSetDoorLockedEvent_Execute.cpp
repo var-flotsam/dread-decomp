@@ -1,7 +1,7 @@
 // CCharClassSetDoorLockedEvent (unit 1847 of tools/tu_map.py, the name from reflection): finds the
 // entity named by the event's key (+0x10) in the game manager and, when it has a door
-// (fn_71002af860), locks it (fn_71008d586c with true, 0 and an empty string id). Names and layouts
-// are placeholders.
+// (fn_71002af860), locks it (fn_71008d586c with true, 0 and an empty string id).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"

@@ -2,7 +2,7 @@
 // new 0x120-byte shape (operator new, fn_7100083b60) built as the reflected copy constructor fn_7100d665c8 does
 // (CPolygonCollectionShape_b42.cpp): the base shape copied (fn_7100d6c0e4), the vtable, the member
 // at +0xa8 copied (fn_7100123f1c), the flag at +0xe8 and an empty array (allocator flags 7) at
-// +0xf0. Names and layouts are placeholders.
+// +0xf0. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

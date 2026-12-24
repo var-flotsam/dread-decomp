@@ -1,7 +1,8 @@
 // CChangeStageNavMeshItemComponent unit (tools/tu_map.py): when the stage test (fn_71009b9f6c) holds
 // (fn_71009ba334) or fails (fn_71009ba3a0) and the target at +0x30 resolves (fn_71002b3b84), sends
 // it the id of the stage name at +0x58 or +0x60 of the settings (+0x40) when that is not empty
-// (fn_71009c0f1c), then refreshes it (fn_71009bffdc). Names and layouts are placeholders.
+// (fn_71009c0f1c), then refreshes it (fn_71009bffdc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkTU372.h"

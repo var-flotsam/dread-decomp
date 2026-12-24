@@ -2,7 +2,7 @@
 
 // The mesh of a dashed line or a quad (src/game/UnkDashedPathMesh.cpp fills it; the minimap,
 // src/game/CMinimapData.cpp, draws with it): its vertices, the triangles' indices and the 2D
-// bounds of the vertices. Names and layouts are placeholders.
+// bounds of the vertices. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

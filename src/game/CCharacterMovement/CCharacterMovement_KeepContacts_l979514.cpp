@@ -1,6 +1,7 @@
 // CCharacterMovement's unit (tools/tu_map.py unit 1445): for every contact of a step that does not face up and
 // whose object is of a wanted kind, keeps a timed weak reference to that object (fn_7100979144) when another
-// contact is with a different object and faces another way. Names and layouts are placeholders.
+// contact is with a different object and faces another way.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/math/CVectorOps.h"
 #include "game_s2/WeakHandle.h"

@@ -1,7 +1,8 @@
 #pragma once
 
-// A sound voice record of the voice pool (unit 99's lists of live voices and unit 101's reset). Names
-// and layout are placeholders; the offsets are the ones src/base/snd/UnkSoundVoiceList_b56.cpp and
+// A sound voice record of the voice pool (unit 99's lists of live voices and unit 101's reset).
+// Inferred names, layouts and comments are unchecked unless marked;
+// the offsets are the ones src/base/snd/UnkSoundVoiceList_b56.cpp and
 // fn_710010519c read and write.
 #include "types.h"
 

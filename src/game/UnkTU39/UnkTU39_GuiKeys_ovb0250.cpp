@@ -1,7 +1,8 @@
 // Unit 39 of tools/tu_map.py (no reliable name): the keyed list the GUI root keeps at +0xca8 (game/UnkGuiRoot.h's
 // UnkGuiKeyList; nodes of {string id, float, next}). fn_710002fd10 adds a key, or sets the float of the node it
 // has to -1.0f; fn_710002fe64 sets the float of a key's node (adding the node when it is missing). Both tell the
-// callback set at +0x30 (with true) when the list was empty. Names and layouts are placeholders.
+// callback set at +0x30 (with true) when the list was empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

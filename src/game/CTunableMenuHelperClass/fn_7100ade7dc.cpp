@@ -1,5 +1,5 @@
 // Constructor of a pair of empty string ids (each creating the string pool if there is none).
-// Two identical copies.
+// Two identical copies. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -2,7 +2,7 @@
 
 // CScourgeAIComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1035,
 // 0x710069ef40-0x71006a0bb0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

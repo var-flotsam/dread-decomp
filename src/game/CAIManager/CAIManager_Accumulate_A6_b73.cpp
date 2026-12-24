@@ -2,7 +2,7 @@
 // object at +0x118 has something at +0x10, walk the packed list at +8 (u32 count, then the
 // pointers from +0xc). Each non-null entry is held (count at +8) while its object at +0x10 is
 // tested with fn_710110c83c; a hit adds `delta` to the float at +0x120. Dropping the last hold
-// calls the entry's slot 0x10. Names and layouts are placeholders.
+// calls the entry's slot 0x10. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2702.h"
 #include "types.h"
 

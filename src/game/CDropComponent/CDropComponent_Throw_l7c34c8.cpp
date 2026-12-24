@@ -1,6 +1,6 @@
 // CDropComponent's unit: picks the drop an actor gives and throws it: once, or twice when it is one of the two
 // drops that stand for a pair of smaller ones. Returns the drop, or null when there is none.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

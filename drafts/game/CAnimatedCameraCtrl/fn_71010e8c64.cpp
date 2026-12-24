@@ -1,7 +1,8 @@
 // CAnimatedCameraCtrl's unit: the per-frame step of the animated camera. It advances the clock by the
 // animation track's speed (negated when the actor plays backwards, held while the timer runs), keeps it
 // inside the duration, and while idle starts the blend once the placement is close to its target; it ends
-// the camera when the clock has run out, then runs the base step. Names and layouts are placeholders.
+// the camera when the clock has run out, then runs the base step.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

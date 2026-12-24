@@ -1,7 +1,7 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py): the descriptor constructor of a
 // reflected class built by the unit's static initialiser (fn_7100eb4510) rather than by a getter;
 // the class's name is not known. Same shape as the generated T::refl_InitClass instantiations in
-// src/reflection/. Names are placeholders.
+// src/reflection/. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 
 DREAD_REFL_TAG(7100e7e428);

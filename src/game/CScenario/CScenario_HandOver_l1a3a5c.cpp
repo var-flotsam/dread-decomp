@@ -1,6 +1,6 @@
 // CScenario unit: for the layer `index` of a scenario, hands over from the entry stored under `from` to the one
-// stored under `to`: takes the actors of `to` off the lists, except those `from` also holds. Names and layouts
-// are placeholders.
+// stored under `to`: takes the actors of `to` off the lists, except those `from` also holds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CDrop.h"

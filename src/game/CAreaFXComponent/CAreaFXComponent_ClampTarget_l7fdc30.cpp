@@ -1,6 +1,6 @@
 // CAreaFXComponent unit: the point the effect reaches for a target: the target's point clamped into the area's
 // rectangle, then the first collision hit on the segment from there to the target, or the target's own point
-// when nothing is hit. Names and layouts are placeholders.
+// when nothing is hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "game/CAreaFXComponent.h"

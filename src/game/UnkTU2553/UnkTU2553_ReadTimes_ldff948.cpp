@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): registers one of the game manager's blackboards and, when it
-// has the game section, reads three time values from it. Names and layouts are placeholders.
+// has the game section, reads three time values from it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"

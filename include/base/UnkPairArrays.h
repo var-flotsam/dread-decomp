@@ -1,7 +1,8 @@
 #pragma once
 
 // A pair of parallel arrays of 8-byte elements (keys, values) that share a count, a capacity and
-// a growth step, allocated from an allocator with the given flags. Names are placeholders. The
+// a growth step, allocated from an allocator with the given flags.
+// Inferred names, layouts and comments are unchecked unless marked. The
 // layout is embedded at +0xf0 of the object behind fn_71002d2740's owner and is also built on its own
 // (fn_71002d4e50).
 

@@ -1,6 +1,6 @@
 // CPowerBombMovement unit (tools/tu_map.py, unit 1612): casts from a position to bomb point a, then along the
 // edges a->b and b->c, skipping points already marked in the mask, and returns the bits of the points whose
-// cast hit. Names and layouts are placeholders.
+// cast hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CPowerBombMovement.h"
 #include "types.h"

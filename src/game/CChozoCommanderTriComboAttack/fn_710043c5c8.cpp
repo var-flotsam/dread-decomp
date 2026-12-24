@@ -1,5 +1,6 @@
 // Destructor body: runs the base destructor (fn_710042bb40), then, when the weak handle at +0x78 still has a
 // target, hands the target the object at +0x60 (fn_710117b3f0) and drops the handle.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CComponent.h"
 #include "game_s2/WeakHandle.h"

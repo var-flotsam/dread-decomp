@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkCutsceneActor_l7a58c0: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkCutsceneActor_l7a58c0: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "types.h"
 

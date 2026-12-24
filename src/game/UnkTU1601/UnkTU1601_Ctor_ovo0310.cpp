@@ -1,6 +1,7 @@
 // CThermalDeviceComponent's unit (unit 1601): the component's constructor. The base constructor runs, the
 // device list (a base::global::CRntVector written as flat members) is emptied with step 10 and flags 0xf, the five
-// ids start empty, and the component's vf_0x18 finishes. Names and layouts are placeholders.
+// ids start empty, and the component's vf_0x18 finishes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

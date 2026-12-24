@@ -2,7 +2,7 @@
 
 // The movement of the shots the Nailong family fires (the Nailong's thorn, the Nailugger's acid ball), as
 // far as their hit tests use it: the bounce off an armed player and the word sent to the
-// owner's timeline. Names and layouts are placeholders.
+// owner's timeline. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CName.h"
 #include "base/global/timeline/TLayers.h"

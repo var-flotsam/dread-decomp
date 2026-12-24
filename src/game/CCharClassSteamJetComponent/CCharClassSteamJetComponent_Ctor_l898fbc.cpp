@@ -1,6 +1,6 @@
 // CCharClassSteamJetComponent's unit (tools/tu_map.py): a constructor: the base, four empty lists,
 // two list holders, two listeners bound to this object, a string-id list and a zero vector.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

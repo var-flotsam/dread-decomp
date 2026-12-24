@@ -1,6 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009a6310 decides whether a magnet surface can be
 // grabbed: fast enough, accepted by fn_71009a64cc, facing it, the input pushing towards it and enough time since
-// the last grab (unless it is the same surface again). Names and layouts are placeholders.
+// the last grab (unless it is the same surface again).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,6 +1,6 @@
 // CChozoCommanderPowerPulseAttack (name from reflection, src/reflection/CChozoCommanderPowerPulseAttack.cpp):
 // the two copy assignments its descriptor points at (0x78 bytes, polymorphic: everything after the
-// vtable is copied). Member layouts are placeholders.
+// vtable is copied). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkLevel0.h"
 #include "game/UnkPolyBase.h"
 #include "types.h"

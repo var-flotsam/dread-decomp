@@ -3,7 +3,7 @@
 // classes and the owner is not frozen (+0x2c8, fn_71007f9f20), sends the animation component one of four
 // hashes by side (whether `actor` is behind the owner) and by whether the enemy movement's current id
 // plays (fn_710117ae38); when the actor is behind and the send took, hands the owner's +0x298 a facing
-// query (fn_71006f4b0c). Names and layouts are placeholders.
+// query (fn_71006f4b0c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"

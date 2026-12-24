@@ -1,7 +1,8 @@
 // Unit 1118 (no name hint): the step of the path-following state. While the followed path is active (and the owner's
 // character class does not ignore following it) it eases its speed to the wanted one and picks a direction to the point
 // on the path; otherwise it stays where the owner is. Then it marks the owner's movement as near its path and, in mode
-// 3, sends the owner's effect sink a kind-3 parameter block. Names and layouts are placeholders.
+// 3, sends the owner's effect sink a kind-3 parameter block.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

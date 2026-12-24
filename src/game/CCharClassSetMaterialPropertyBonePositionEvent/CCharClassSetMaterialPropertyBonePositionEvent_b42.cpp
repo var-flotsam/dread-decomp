@@ -1,7 +1,7 @@
 // CCharClassSetMaterialPropertyBonePositionEvent's unit (tools/tu_map.py): its constructor, the shape of
 // fn_7100cbe13c (CCharClassFXFadeEvent): the base constructor (fn_7100067ea4), the vtable, four string
 // ids built from "", then the event's fields (a word pair (0, 1), a cleared pointer, a float of 1 and a
-// cleared flag). Names and the layout are placeholders.
+// cleared flag). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU0.h"
 #include "types.h"

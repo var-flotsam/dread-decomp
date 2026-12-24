@@ -1,5 +1,6 @@
 // UnkTU1691: updates the boss rush screen's mode from its owner, looks up the report composition by name
-// when it has none, then shows the practice title pop-up. Names and layouts are placeholders.
+// when it has none, then shows the practice title pop-up.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

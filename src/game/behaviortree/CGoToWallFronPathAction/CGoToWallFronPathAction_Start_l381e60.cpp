@@ -1,5 +1,6 @@
 // behaviortree::CGoToWallFronPathAction's unit: the node's start. Casts from the second-to-last point of the linked
-// actor's path to 1000 units past its last one; on a hit the owner navigates there. Names and layouts are placeholders.
+// actor's path to 1000 units past its last one; on a hit the owner navigates there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

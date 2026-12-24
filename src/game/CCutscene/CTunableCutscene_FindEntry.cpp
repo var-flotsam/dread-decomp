@@ -1,5 +1,6 @@
 // CCutscene::CTunableCutscene unit: the value of the first entry (0x30 bytes, at +0x150, count at
-// +0x158) whose key object's first word equals `key`'s, or null. Names and layouts are placeholders.
+// +0x158) whose key object's first word equals `key`'s, or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCutsceneEntryKey {

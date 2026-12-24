@@ -1,6 +1,6 @@
 // Unit 263 (the minimap render passes): draws the minimap for a scene. Uploads the pending texels, runs the zone,
 // colour and mask passes, composes their targets with the filter program and its parameters, runs the 2D pass and
-// registers the result as the "MINIMAP" texture. Names and layouts are placeholders.
+// registers the result as the "MINIMAP" texture. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/ResizeStrIdEntryArray.h"
 #include "game/UnkTU151.h"

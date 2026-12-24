@@ -1,6 +1,7 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): chains a list of loose segments into closed
 // polygons: from each remaining segment, follows the best-turning segment that starts where the last one
-// ends until the chain returns to its first point, then adds the polygon. Names and layouts are placeholders.
+// ends until the chain returns to its first point, then adds the polygon.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

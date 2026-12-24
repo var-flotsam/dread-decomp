@@ -1,7 +1,7 @@
 // CCameraFX_OscillationShake's reflected construction, as CCameraFX_RandShake's
 // (src/game/CCameraFX_RandShake/fn_71010f2b68.cpp): the class's constructor, inlined (the base
 // constructor, the virtual table, an empty sFunction and the reflected members zeroed), then the virtual
-// call in slot 3.
+// call in slot 3. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "reflected/CCameraFX_OscillationShake.h"

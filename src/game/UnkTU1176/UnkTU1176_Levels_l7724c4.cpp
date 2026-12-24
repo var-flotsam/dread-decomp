@@ -1,6 +1,6 @@
 // Unit 1176 (near CCentralUnitComponent): picks a level and a scale for the caller, from the unit's float
 // list when it has entries, otherwise from the sub-area manager, the animation and the current mode.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkAnimationComponent.h"

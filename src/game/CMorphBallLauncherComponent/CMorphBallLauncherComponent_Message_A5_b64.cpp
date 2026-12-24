@@ -2,7 +2,7 @@
 // component whose owner has its +0x210 set and the launcher's state machine (+0x208, last state 4, "none" 5)
 // is in state 1, the launcher keeps a weak handle to that owner (+0x310) and requests state 2. It always
 // answers false. The request template is src/game/UnkStateMachineSet_b60.cpp's, copied under this file's
-// names. Names and layouts are placeholders.
+// names. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

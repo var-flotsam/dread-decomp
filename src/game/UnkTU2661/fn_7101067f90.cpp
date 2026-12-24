@@ -1,6 +1,7 @@
 // Unit 2661 (tools/tu_map.py, hint CCutscene::CTunableCutscene): the destructor matching fn_71010673fc: unloads
 // the stream (fn_710106838c), drops its clips, its render items, its resource and its models' paths, then
-// destroys its members in reverse order and leaves the counted media base. Names and layouts are placeholders.
+// destroys its members in reverse order and leaves the counted media base.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

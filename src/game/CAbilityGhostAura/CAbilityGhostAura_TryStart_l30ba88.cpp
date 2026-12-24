@@ -1,7 +1,7 @@
 // CAbilityGhostAura's unit (tools/tu_map.py, unit 430): tries to start the aura. Refreshes the cached values from
 // the owner, then, when the owner has a movement, no "ignore ghost aura" track and the ability is idle, starts it
 // (state 2) facing the owner's direction if the gravity suit is owned or the game forces it; otherwise arms the
-// retry delay. Names and layouts are placeholders.
+// retry delay. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

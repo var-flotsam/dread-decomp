@@ -1,7 +1,8 @@
 // The CEmmyAIComponent unit: fn_7100551ce4 and fn_7100551d98, two identical tests. False when the
 // flag at +0x14779 is clear, when fn_710002fb70 holds for the object at +0x29350, or when the
 // owner's +0x260 slot passes fn_710113d83c; otherwise true unless the owner's character class
-// (+0x220) is playing a CCharClassIgnorePerceptionTrack. Names and layouts are placeholders.
+// (+0x220) is playing a CCharClassIgnorePerceptionTrack.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"

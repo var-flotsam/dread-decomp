@@ -1,7 +1,7 @@
 // behaviortree::CXParasiteGoToPointAction unit (tools/tu_map.py unit 1095): the constructor
 // (fn_71006e2404). The action node's base constructor, the vtable, two empty string ids at +0x30 and
-// +0x38, cleared fields from +0x44 and an array at +0x78 (allocator flags 0xf). Names and layouts are
-// placeholders.
+// +0x38, cleared fields from +0x44 and an array at +0x78 (allocator flags 0xf).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBehaviorTree.h"

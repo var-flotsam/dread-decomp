@@ -1,5 +1,5 @@
 // CChozoCommanderKiStrikeAttack unit: copy assignment of a record of plain fields (an assignment
-// to itself changes nothing). Names and layouts are placeholders.
+// to itself changes nothing). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBlock40_437038 {

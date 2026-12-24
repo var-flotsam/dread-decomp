@@ -1,6 +1,7 @@
 // CCharClassShootActivatorComponent unit: turns the elapsed time into a progress, tints the indicator by it,
 // passes it to both lists of parts and, at either end, finishes or resets the activator (storing true under
-// g_unk_717272c420 in the scenario's blackboard section once complete). Names and layouts are placeholders.
+// g_unk_717272c420 in the scenario's blackboard section once complete).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,7 +1,7 @@
 // CCharClassHydrogigaAIComponent unit (tools/tu_map.py unit 880): the constructor (fn_71005b981c). The
 // boss AI component's base, the vtable, an array of owned objects at +0x528 (allocator flags 4), four
 // tuning floats, the members from +0x578 (each by its own constructor), and the flags at +0x409,
-// +0x40b, +0x4dc and +0x4fc. Names and layouts are placeholders.
+// +0x40b, +0x4dc and +0x4fc. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassHydrogigaAIComponent.h"
 #include "game/CDamageSourceFactor.h"

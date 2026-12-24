@@ -1,5 +1,5 @@
 // Copy assignments of records of a word, two string ids and a last field (8, 4 or 1 bytes),
-// past their first eight bytes. Eight copies.
+// past their first eight bytes. Eight copies. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

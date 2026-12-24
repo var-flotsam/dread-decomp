@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // animtree::AnimTreeInstance: the running animation tree built from an animtree::CAnimTreeRes (tools/tu_map.py

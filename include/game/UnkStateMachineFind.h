@@ -4,7 +4,7 @@
 // of pointers after a u32 count, and the original walks them with a byte count it tests after the shift,
 // stepping the pointer before the count. Only files under drafts/ still use this one: a source keeps its states
 // in a base::UnkCountedArray and calls base::FindState (base/UnkCountedArray.h), which needs no barrier.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <class StatePtr, class Id>

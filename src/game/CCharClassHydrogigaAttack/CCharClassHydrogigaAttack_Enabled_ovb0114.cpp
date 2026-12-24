@@ -1,6 +1,6 @@
 // CCharClassHydrogigaAttack's unit (tools/tu_map.py): a bool tunable of Hydrogiga,
 // read by the attack's name through reflection (the field whose name hash matches), as 1.0 or 0.0;
-// 1.0 when there is no such field. Names and layouts are placeholders.
+// 1.0 when there is no such field. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU85.h"

@@ -1,5 +1,5 @@
 // CAIAimAction unit: picks the entry the action plays from its table by a fixed id, or by a second id when the
-// owner's properties have "Recoil" set. Names and layouts are placeholders.
+// owner's properties have "Recoil" set. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

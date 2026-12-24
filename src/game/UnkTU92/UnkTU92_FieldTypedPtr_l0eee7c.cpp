@@ -1,5 +1,5 @@
 // Unit 92: the typed pointer of the field of a reflected object whose name hash matches, null when its class
-// has no such field. Names and layouts are placeholders.
+// has no such field. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

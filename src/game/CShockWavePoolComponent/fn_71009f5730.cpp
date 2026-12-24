@@ -1,6 +1,7 @@
 // CShockWavePoolComponent's unit (tools/tu_map.py): fn_71009f5730 constructs the member at +0x40: its vtable,
 // the damage request at +0x8 (fn_71008c0c74), cleared values and defaults, empty string, file-path and
-// runtime string ids (the last file-path id with its constructor inlined) and a string id built from "shockwavepool". Names and layouts are placeholders.
+// runtime string ids (the last file-path id with its constructor inlined) and a string id built from "shockwavepool".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

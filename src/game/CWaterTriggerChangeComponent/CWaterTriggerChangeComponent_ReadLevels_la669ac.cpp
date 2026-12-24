@@ -1,6 +1,7 @@
 // CWaterTriggerChangeComponent's unit (unit 1579): resolves the two pools of a water change (their components,
 // collision polygons and current levels) and restores each surface's depth, height and corner vertices from the
-// scenario's blackboard, or works them out from the polygon and stores them. Names and layouts are placeholders.
+// scenario's blackboard, or works them out from the polygon and stores them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

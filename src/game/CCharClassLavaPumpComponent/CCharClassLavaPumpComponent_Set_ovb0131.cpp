@@ -3,7 +3,7 @@
 // tunable's minimum (g_tunable_lava_pump_component, +0x24) towards 1; a level within 0.001 of zero while started
 // switches to the timed run down (+0x91, the time +0x94 is the tunable's +0x24 times +0x28). Unless
 // running down, the level goes to the floating prop (as fn_7100879fb0), then the key for full, partial
-// or zero level is played. Names and layouts are placeholders.
+// or zero level is played. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"

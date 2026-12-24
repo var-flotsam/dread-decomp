@@ -1,7 +1,7 @@
 // Unit 108 (tools/tu_map.py, no name hint): a reflected function's invoker (fn_710011df5c) taking an
 // index and a 3D point. The point's x and y (z = 0) are stored at that index (fn_7100122b2c), the
 // object is flagged at +0x2d, and the stored entry (fn_7100118950) is answered by reference, described
-// by the type at g_unk_7108b6da30. Names are placeholders.
+// by the type at g_unk_7108b6da30. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

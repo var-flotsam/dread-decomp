@@ -1,6 +1,6 @@
 // CCharClassGooplotAIComponent unit (tools/tu_map.py, the name from reflection): 2 when the actor's +0x1f0
 // object has its flag at +0xf9 set or its animation (+0x220) plays a CCharClassAllowCrazyTrack
-// (fn_7100ce9338), else 1. Names and layouts are placeholders.
+// (fn_7100ce9338), else 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

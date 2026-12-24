@@ -1,6 +1,6 @@
 // Unit 174 (no reliable name): takes a pooled buffer object from the slot table, fills in its size and
 // format, allocates its memory from one of two heaps (chosen by flag bit 0) and registers it with the
-// device. Names and layouts are placeholders.
+// device. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGfxHeap.h"
 #include "game/UnkTU170.h"
 #include "game/UnkTU172.h"

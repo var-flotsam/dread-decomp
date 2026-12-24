@@ -1,6 +1,7 @@
 // CScourgeTongueSlashAttack unit (tools/tu_map.py unit 1031): picks the attack's side from which tongue outline the
 // Scourge AI can build (0, then 1, else 2), plays the matching action on the owner's animation component, then
-// builds the final outline and hands it to the breakable-tile blocker. Names and layouts are placeholders.
+// builds the final outline and hands it to the breakable-tile blocker.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

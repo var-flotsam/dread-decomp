@@ -1,6 +1,6 @@
 // CSwarmControllerComponent unit: counts down the delayed releases of the swarm controller; each one
 // whose time has run out releases every entry of its group (fn_7100d35a98) and is erased.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkBroadphaseObject.h"

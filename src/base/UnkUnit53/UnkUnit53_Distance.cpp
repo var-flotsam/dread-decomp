@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 53: the square root of fn_71000764d0's squared distance, with all six
-// arguments passed through. Names are placeholders.
+// arguments passed through. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkTU53.h"

@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): traces an outline from a link between two
 // polygon edges, walking each polygon's edges and crossing over at the links of a list until it is back at
-// the start. Names and layouts are placeholders.
+// the start. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

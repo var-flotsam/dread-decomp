@@ -1,6 +1,6 @@
 // Unit 2506: removes a collider's group from the group array, first taking the collider's record out of the
 // group of every object it touches (both sides are told; a group left empty goes too).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"
 #include "game_s2/WeakHandle.h"

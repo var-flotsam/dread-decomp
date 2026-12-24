@@ -1,7 +1,7 @@
 // CSabotoruTurnInDoorAttack's unit: fn_710067342c switches the attack to a state. State 1 goes to 3 when the
 // Sabotoru AI's point lies in front of the owner, else to 2; state 3 ends the attack (state 4) once the door
 // lock reached from the spawn point has its flag set, otherwise gives the movement its parameter blocks and
-// picks the turn animation. Names and layouts are placeholders.
+// picks the turn animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

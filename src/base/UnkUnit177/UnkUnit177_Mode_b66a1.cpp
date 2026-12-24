@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 177 (the graphics state of game/UnkGraphicsState.h): sets a global flag; when
 // it changes, marks two dirty flags and passes either a stored value or 8 to an NVN callback on a
-// global object. Names are placeholders.
+// global object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU176.h"
 #include "game/UnkTU177.h"

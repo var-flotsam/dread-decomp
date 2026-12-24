@@ -1,7 +1,7 @@
 // CCharClassChozoCommanderSentenceSphereMovementComponent's unit (tools/tu_map.py unit 669): a
 // reflected property setter (invoker of fn_71004590e4's function): stores the float argument, in
-// degrees, at +0x134 of the object at +8 and its value in radians at +0x138. Names and layouts are
-// placeholders.
+// degrees, at +0x134 of the object at +8 and its value in radians at +0x138.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

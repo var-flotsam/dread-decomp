@@ -2,7 +2,8 @@
 // to its target (src/game/UnkTimelineMotion.cpp calls it): while there are frames and a mode, the
 // target keeps the frames (+0x6c), the per-frame translation (the matrix's last column divided by the
 // frames with mode bit 1, else the zero vector; +0x60), the matrix (+0x0), the mode (+0x5c) and a
-// flag 8 in its flags (+0x58), minus the bits of g_unk_717270ec80's first word. Names and layouts are placeholders.
+// flag 8 in its flags (+0x58), minus the bits of g_unk_717270ec80's first word.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkTU1141.h"

@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for a container of object pointers (through its own
 // iterator class), ordered by a float in each
 // object's info block. The comparator copies both blocks into default-constructed temporaries
-// before comparing them. Names and layouts are placeholders.
+// before comparing them. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "types.h"
 #include "UnkIter.h"

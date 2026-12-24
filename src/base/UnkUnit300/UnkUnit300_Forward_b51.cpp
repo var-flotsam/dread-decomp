@@ -1,6 +1,6 @@
 // From unit 300 of tools/tu_map.py (0x7100211a84-0x710021234c): reads two values from `source` (its
 // virtuals at 0x38 and 0x40, each returned through a temporary) and hands each to the receiver's
-// virtual at 0x60. Names and layouts are placeholders.
+// virtual at 0x60. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit300Value {

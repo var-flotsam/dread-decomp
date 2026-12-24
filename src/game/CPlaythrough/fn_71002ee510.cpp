@@ -1,5 +1,6 @@
 // Builds a result (kind 2, empty) in place and hands it the playthrough definition of the
 // owner's object at 0x70 (when it is one) to fill in.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPlaythrough.h"

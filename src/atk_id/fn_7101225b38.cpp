@@ -1,5 +1,5 @@
 // nn::atk::detail::driver::StreamSoundLoader::StreamDataLoadTask vtable slot 0x10:
-// forwards its stored arguments to the loader.
+// forwards its stored arguments to the loader. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStreamLoader;

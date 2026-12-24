@@ -1,6 +1,5 @@
 // Unit 224: setting a screen object's scale (+0x3c), unless every coordinate is within 0.001 of
-// the current one; a change clears a flag (+0x1ac). Names and layouts are placeholders inferred
-// from the code.
+// the current one; a change clears a flag (+0x1ac). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkXformNode.h"
 #include "types.h"

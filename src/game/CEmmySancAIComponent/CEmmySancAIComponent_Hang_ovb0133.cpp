@@ -3,7 +3,8 @@
 // must be in the state of the kind fn_71009a60fc names, and one of the links of the array at
 // +0x2a700 (64-byte entries; resolved first in state 1 through fn_710023b580, as
 // src/game/CBossAIComponent/CBossAIComponent_CanAct_b49.cpp) must hold a target whose +0x30 is that
-// state's (fn_71009ad440). Otherwise fn_7100552314 answers. Names and layouts are placeholders.
+// state's (fn_71009ad440). Otherwise fn_7100552314 answers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,6 @@
 // Unit 431 (CAbilityMultiLockon): the per-frame update: the aim state is told whether the aim is held, each
 // target of a copy of its list is stepped, and the lock-on gun's controller picks state 3 or 1.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

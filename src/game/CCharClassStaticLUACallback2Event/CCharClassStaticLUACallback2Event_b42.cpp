@@ -1,6 +1,6 @@
 // CCharClassStaticLUACallback2Event's unit (tools/tu_map.py): its constructor, on the event base
 // (fn_7100067ea4): the vtable, a string id built from "" and two copies of the empty string id
-// (base::global::CStrId::Empty()). Names and the layout are placeholders.
+// (base::global::CStrId::Empty()). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

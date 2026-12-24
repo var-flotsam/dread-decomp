@@ -1,5 +1,5 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): leaves the in-game menu and revives the player.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

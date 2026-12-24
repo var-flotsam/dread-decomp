@@ -1,5 +1,6 @@
 // behaviortree::CSwitchBetweenAIModesAction: the constructor. The action base runs, the ids start empty, the
-// counters and flags get their defaults and vtable slot 3 finishes the object. Names and layouts are placeholders.
+// counters and flags get their defaults and vtable slot 3 finishes the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

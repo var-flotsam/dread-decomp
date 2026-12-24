@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // game::logic::collision::CBroadphaseObject's flag setter (src/game/logic/collision/CBroadphaseObject/

@@ -3,8 +3,8 @@
 // (the name looked up in the key list at +0x4d8, count +0x4e0, values at +0x4d0, as in
 // CEventScenarioComponent_b46.cpp; the setter as in CDoorLifeComponent.cpp), hands the game manager
 // (fn_7100dfaf88) the name at +0x10 of the id fn_7100de9bf8 gives (counting its use, +0x44) with the tag
-// "[MANTAIN]", then runs fn_7100aa30bc. CElevatorUsableComponent_b48.cpp has the same code. Names and
-// layouts are placeholders.
+// "[MANTAIN]", then runs fn_7100aa30bc. CElevatorUsableComponent_b48.cpp has the same code.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

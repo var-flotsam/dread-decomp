@@ -1,6 +1,6 @@
 // CSecondaryGun's unit (tools/tu_map.py unit 1316): plays the gun's timeline entry (+0x50) under the source
 // id the owner's CCharClassAddWeaponTimelineSuffixTrack names, or the power bomb's entry when the player
-// stands in an unfrozen lava pool. Names and layouts are placeholders.
+// stands in an unfrozen lava pool. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

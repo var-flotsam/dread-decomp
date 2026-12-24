@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): the AI component's constructor: the component base, the vtable, then every
 // member in order (lists, bounds, the blackboard at +0x1260, callback sets, pools and the navigation path).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkParentPoolList.h"

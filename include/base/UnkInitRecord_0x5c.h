@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // fn_7100025624 initialises a 0x5c-byte record in place (zeroes and unit scales; the owners embed

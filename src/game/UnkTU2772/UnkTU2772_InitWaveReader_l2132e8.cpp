@@ -1,5 +1,6 @@
 // UnkTU2772 (nn::atk): sets up a wave file reader. In mode 1 the data is kept as it is; in mode 0 the "FWAV"
-// header is checked and the bodies of its INFO and DATA blocks are found. Names and layouts are placeholders.
+// header is checked and the bodies of its INFO and DATA blocks are found.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

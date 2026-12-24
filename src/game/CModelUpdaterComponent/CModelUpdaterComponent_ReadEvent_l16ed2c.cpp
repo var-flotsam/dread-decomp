@@ -1,6 +1,6 @@
 // CModelUpdaterComponent's unit: reads a queued model event from a property bag: its position, its three
 // times (each stored as a float or an int) and the name of the node it applies to.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

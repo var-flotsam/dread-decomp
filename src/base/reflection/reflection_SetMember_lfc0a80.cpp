@@ -1,7 +1,8 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): __newindex of the typed values: sets the member named `name` of a
 // reflected value from the Lua value on top of the stack. A class sets the field of that name; a collection adds
 // the element under the name as a key or, when the name converts to no key, sets the element at the name read as
-// an index; a pointer passes the assignment on to its pointee. Names and layouts are placeholders.
+// an index; a pointer passes the assignment on to its pointee.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "../../../lib/lua/lua.h"

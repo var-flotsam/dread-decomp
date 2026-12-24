@@ -1,6 +1,6 @@
 // Unit 2557: the pool's creator for 0x158-byte tagged widget objects loaded from a file path; one that fails to
 // load is destroyed and freed, the rest are added to the pool's chained hash set and returned (also through `out`).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResKey.h"

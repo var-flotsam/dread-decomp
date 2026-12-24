@@ -1,5 +1,6 @@
 // CBillboardCollisionComponent unit: finds whether the given object's sub-area holds the owner's position and
-// passes that to the collision object of every active billboard. Names and layouts are placeholders.
+// passes that to the collision object of every active billboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

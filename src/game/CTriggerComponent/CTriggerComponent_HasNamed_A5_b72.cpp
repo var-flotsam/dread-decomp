@@ -1,6 +1,7 @@
 // CTriggerComponent unit (tools/tu_map.py, unit 1578): whether a packed list of 0x18-byte records (u32 count at
 // +0x60, records from +0x64) holds one whose object's target (+0x10, then +0x30) has the given string's key (+0x30).
-// Each visited target's counter at +0x44 is bumped first. Names and layouts are placeholders.
+// Each visited target's counter at +0x44 is bumped first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

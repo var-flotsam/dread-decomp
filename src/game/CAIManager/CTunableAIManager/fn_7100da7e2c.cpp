@@ -1,6 +1,6 @@
 // Constructor of a large navigation component: constructs its members in order, sets up its
 // containers and fixed-size arrays empty, and names its state-machine pool
-// "NavComponentStateMachinePool".
+// "NavComponentStateMachinePool". Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

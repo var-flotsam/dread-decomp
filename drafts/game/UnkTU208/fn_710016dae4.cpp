@@ -1,5 +1,5 @@
 // Unit 208: evaluates three Hermite key curves at a time and writes the results into a vector.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee29a0 finds the last
 // object of the manager's list at +0x930, other than `skipped`, whose flags have a bit of `mask`, whose
-// polygons contain `point` and whose id names a sub-area that is not loaded. Names and layouts are
-// placeholders.
+// polygons contain `point` and whose id names a sub-area that is not loaded.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2577.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"

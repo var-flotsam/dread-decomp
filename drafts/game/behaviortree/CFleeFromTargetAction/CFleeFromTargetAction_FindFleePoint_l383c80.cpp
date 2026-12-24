@@ -1,5 +1,6 @@
 // behaviortree::CFleeFromTargetAction's unit: picks the point to flee to and which way to move and face there
-// from the end of the owner's walkable limits it is at. Names and layouts are placeholders.
+// from the end of the owner's walkable limits it is at.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntString.h"

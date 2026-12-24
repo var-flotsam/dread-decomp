@@ -1,6 +1,7 @@
 // GUI::CHUD (unit 2751): one frame of the power bomb counter animation: counts the shown ammo up to its
 // end value on the bomb counter, fires "OnBombFill" with its sound at the end, "OnBombRecover" on the
-// first frame and "OnAllDefault" once the count is reached. Names and layouts are placeholders.
+// first frame and "OnAllDefault" once the count is reached.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/global/CRntString.h"

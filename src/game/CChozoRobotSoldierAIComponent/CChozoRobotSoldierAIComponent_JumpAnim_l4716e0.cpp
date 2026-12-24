@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): picks a jump animation. When a spin
 // jump is not allowed and the animation's name has "_spinjump" in it, the "_jump" one is used instead if the
-// actor's animations have it; otherwise the base's choice (fn_710110fbc8). Names and layouts are placeholders.
+// actor's animations have it; otherwise the base's choice (fn_710110fbc8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

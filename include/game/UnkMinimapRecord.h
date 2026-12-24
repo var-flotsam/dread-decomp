@@ -4,7 +4,8 @@
 // tools/tu_map.py): a name, a small dictionary of 0x20-byte items that each start with a string id,
 // and eight words. The records are the values of a CRntSmallDictionary with 4-byte keys (its grow,
 // fn_7100ea9c1c, moves them and destroys the old ones) and the last member of the 0x90-byte groups
-// that fn_7100e97c60 grows and fn_7100eb3648 clears. Names and layouts are placeholders.
+// that fn_7100e97c60 grows and fn_7100eb3648 clears.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"

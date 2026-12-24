@@ -1,7 +1,7 @@
 // CAIComponent unit: a reach radius. The tracked object's reach (fn_7100977b90, as
 // src/game/CAIComponent.cpp declares it), its radius overridden by the tunable's value at +0xf8 when
 // that is not negative, halved; the tunable's value at +0xf4 wins when it is not negative.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "types.h"

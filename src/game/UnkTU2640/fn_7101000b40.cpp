@@ -1,5 +1,5 @@
 // Unit 2640: the move helper of the iterator value over a reflected array of records of a word, two arrays and a
-// 29-byte block: both arrays give up their buffers. Names and layouts are placeholders.
+// 29-byte block: both arrays give up their buffers. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2640Array.h"

@@ -1,7 +1,7 @@
 // CPowerBombBlockLifeComponent's unit (tools/tu_map.py): its destructor (the two listeners, the
 // string-id table at +0x250, the id at +0x248, then the base destructor), and the model and
-// collider updates that show or hide the parts whose names contain "_BREAK". Names and layouts are
-// placeholders.
+// collider updates that show or hide the parts whose names contain "_BREAK".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

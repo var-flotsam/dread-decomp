@@ -2,8 +2,8 @@
 // destructor, its update (language, layout, pages and scrolling), its page buttons, its line and
 // run bookkeeping (the lines at +0x2c0, a list of lines each holding a list of runs, each run a text
 // object with its glyphs) and a number shown as its text. The layouts follow
-// src/game/GUI/CLabel.cpp's UnkLabelLayout, UnkLabelLine, UnkLabelRun and UnkLabelGlyph. Names and
-// layouts are placeholders.
+// src/game/GUI/CLabel.cpp's UnkLabelLayout, UnkLabelLine, UnkLabelRun and UnkLabelGlyph.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 #include <wchar.h>

@@ -1,6 +1,7 @@
 // A CSluggerSpitAttack method: runs the base's part (fn_71003609b8), unregisters and releases the
 // listener's owner (listener at +0x38, owner at +0x50), hands the actor's object at +0x2d0 (when
 // there is one) to fn_71009f92d0, then runs fn_71006c0930. The shape of fn_71003f38f8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CShotComponent.h"
 #include "game/UnkAttack.h"

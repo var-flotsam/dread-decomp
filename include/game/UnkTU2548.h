@@ -2,7 +2,7 @@
 
 // UnkTU2548: functions of this translation unit that other files call (tools/tu_map.py unit 2548,
 // 0x7100ddbcec-0x7100dddf4c). One declaration per symbol: include this instead of declaring one.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCutsceneHolder;

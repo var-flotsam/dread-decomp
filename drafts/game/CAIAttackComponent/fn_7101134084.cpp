@@ -1,5 +1,6 @@
 // CAIAttackComponent unit: runs the base update, then while the owner's frostbite component is not frozen
-// forwards the time step to the attack object's virtual slot 0x40. Names and layouts are placeholders.
+// forwards the time step to the attack object's virtual slot 0x40.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/CFrozenComponent.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // CCharClassSetSubAreaSetupEvent's default constructor (shaped as fn_71002536b0,
 // src/game/CActorComponentDef/CActorComponentDef_Ctor.cpp): on the event base (fn_7100067ea4), two
-// string ids copied from the empty id base::global::CStrId::Empty(), then a cleared flag. Names and
-// layouts are placeholders.
+// string ids copied from the empty id base::global::CStrId::Empty(), then a cleared flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "types.h"

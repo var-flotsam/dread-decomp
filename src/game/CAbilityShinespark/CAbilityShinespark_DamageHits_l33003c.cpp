@@ -2,7 +2,7 @@
 // "ShinesparkActiveHits" collider, moved by the shinespark offset (+0x3ac), is checked for overlaps; every
 // overlapped actor with a collision component gets a damage request pointing away from the owner, which its
 // movement may refuse; an accepted one is scaled by the target's life or swarm component and sent to the
-// target's damage receiver (+0x1b8). Names and layouts are placeholders.
+// target's damage receiver (+0x1b8). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

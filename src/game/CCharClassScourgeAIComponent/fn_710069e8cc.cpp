@@ -1,6 +1,7 @@
 // CCharClassScourgeAIComponent's unit (tools/tu_map.py unit 1033): a state code: 4 when the actor's
 // collision maps the object at +0x60 of the fourth argument to the string id g_unk_7172704c38, 1 otherwise
-// (the empty id stands in when there is no object or no collision). Names are placeholders.
+// (the empty id stands in when there is no object or no collision).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "types.h"

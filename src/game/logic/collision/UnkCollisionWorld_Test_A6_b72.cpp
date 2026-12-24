@@ -1,6 +1,6 @@
 // The collision world's unit (game::logic::collision, src/game/logic/collision/UnkCollisionWorld.cpp): whether two
 // collision objects hit, through the dispatcher fn_7100d5761c with each object's own layer mask (vf_0x58); false
-// when either is missing. Names and layouts are placeholders.
+// when either is missing. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/UnkColliderResult.h"

@@ -1,6 +1,6 @@
 // CFrozenAsFrostbiteComponent's unit: breaks the ice. Replaces the ice objects with the parts' broken ones, each
 // turned by how far across the actor it is, keeps every other one, and plays an effect at each of the two marks
-// on the actor. Names and layouts are placeholders.
+// on the actor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

@@ -2,8 +2,8 @@
 // reach. With an AI component (+0x240 of the owner) and an actor to act against
 // (fn_7100d7c990), the attack check (slot 0x58) runs on a query built from the AI's attack
 // parameters (+0x1168, fn_71002c6f80, as CScourgeTongueSlashAttack_Tongue_ovb0115.cpp builds it)
-// with both distances set to the x distance to the target, and the AI's mode (+0x1140). Names and
-// layouts are placeholders.
+// with both distances set to the x distance to the target, and the AI's mode (+0x1140).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/UnkVtableList.h"
 
@@ -100,8 +100,8 @@ bool fn_71006298d4(UnkObsydomithonCheck_b0119* self) {
 // with a string id (the event's +0x8, its +0x10, its id at +0x38). Kind 1 with the id
 // g_unk_71726f8e10 in stage 5 stops the attack (fn_710062a268). Kind 3 moves stage 3 on to 4 and
 // stage 1 on to 2 on their own event hashes, and to 6 while the owner's character class (+0x220)
-// plays a CCharClassAttackFailTrack (fn_710117b348). Always returns true. Names and layouts are
-// placeholders.
+// plays a CCharClassAttackFailTrack (fn_710117b348). Always returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkObsydomithonOwner_b0119 {
     u8 pad_0x0[0x220];

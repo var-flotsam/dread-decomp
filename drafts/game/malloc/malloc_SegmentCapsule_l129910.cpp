@@ -1,6 +1,6 @@
 // Unit 110 (2D geometry): a segment against an upright capsule: its lower and upper end circles, then its left
 // and right sides, up to two contact points at different heights; with `inside`, a segment that starts in the
-// capsule and crosses nothing gives its middle. Names and layouts are placeholders.
+// capsule and crosses nothing gives its middle. Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 #include <new>

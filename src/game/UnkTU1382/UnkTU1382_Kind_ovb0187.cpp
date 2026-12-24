@@ -1,4 +1,4 @@
-// Unit 1382: a vector picked by kind. Names and layouts are placeholders.
+// Unit 1382: a vector picked by kind. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

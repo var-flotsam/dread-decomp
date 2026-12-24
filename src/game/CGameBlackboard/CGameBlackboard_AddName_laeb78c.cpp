@@ -1,6 +1,6 @@
 // CGameBlackboard's unit: adds `name` to the set of the section `key`, creating the section's set (a
 // dictionary of 11 buckets) when there is none; the entry's value is what the registry holds for the name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkParallelFind.h"

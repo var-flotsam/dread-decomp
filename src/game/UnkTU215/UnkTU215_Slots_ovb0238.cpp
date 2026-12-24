@@ -1,5 +1,6 @@
 // Unit 215 (tools/tu_map.py): a table of 0x84-byte slots with a list of the active ones: a slot's
-// parameters are copied in and the slot switched on (fn_710019684c). Names and layouts are placeholders.
+// parameters are copied in and the slot switched on (fn_710019684c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSlotTable_b0238.h"
 #include "types.h"
 

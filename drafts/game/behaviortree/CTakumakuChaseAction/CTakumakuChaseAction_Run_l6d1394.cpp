@@ -1,7 +1,7 @@
 // behaviortree::CTakumakuChaseAction's unit (tools/tu_map.py unit 1076): the node's run (fn_71006d1394): it
 // projects the actor and its target onto the AI's current path segment and, by how far apart they are, has the
-// navigation go to a point short of the target, turn on the spot, or back off and play a turn. Names and
-// layouts are placeholders.
+// navigation go to a point short of the target, turn on the spot, or back off and play a turn.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

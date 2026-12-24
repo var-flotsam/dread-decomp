@@ -2,7 +2,7 @@
 
 // CFXComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2712,
 // 0x710114d604-0x7101158410). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "types.h"

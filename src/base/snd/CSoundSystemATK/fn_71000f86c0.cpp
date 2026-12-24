@@ -1,6 +1,6 @@
 // The base::snd::CSoundSystemATK unit's copy of the block pool's creation (base/UnkBlockArrayPool.h),
 // with blocks of 0x128 bytes: the sound system's pool at +0x388, over its heap's sub-allocator
-// (src/base/snd/CSoundSystemATK.cpp).
+// (src/base/snd/CSoundSystemATK.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkBlockArrayPool.h"
 #include "base/UnkDefaultAllocator.h"
 

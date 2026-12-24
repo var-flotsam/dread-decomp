@@ -1,5 +1,5 @@
 // Scales a 4x4 matrix along y by `scale` (a default scale when it is not positive), then flips
-// the sign of element [7].
+// the sign of element [7]. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU178.h"

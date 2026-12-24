@@ -2,7 +2,7 @@
 
 // UnkTU2636: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2636,
 // 0x7100fd10cc-0x7100fd1c7c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMusicRequest_b55;

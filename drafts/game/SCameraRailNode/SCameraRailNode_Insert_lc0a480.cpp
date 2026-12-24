@@ -1,6 +1,7 @@
 // SCameraRailNode's unit (tools/tu_map.py): moves an element (0x50 bytes: vtable, an array, a flag, six
 // words) into an array of them at an index, shifting the later elements up one place (growing the array
-// first when it is full): CRntVector::Insert written out. Names and layouts are placeholders.
+// first when it is full): CRntVector::Insert written out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

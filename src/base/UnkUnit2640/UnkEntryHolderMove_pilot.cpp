@@ -1,6 +1,6 @@
 // Move-constructs an entry holder (kind at +0x58: 0 none, 1 an owned key/value pair, 2 references to a
 // key and a value elsewhere): the new holder always owns its pair (kind 1), moving the value's array
-// out of the source. Names and layouts are placeholders.
+// out of the source. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

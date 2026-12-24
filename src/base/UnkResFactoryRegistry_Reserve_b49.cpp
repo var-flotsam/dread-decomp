@@ -1,7 +1,7 @@
 // Unit 27: the factory registry's keyed array of 0x48-byte entries (the types of
 // src/base/UnkResFactoryRegistry.cpp, which calls this). fn_7100022e2c grows both arrays to
 // `capacity`: the entries are moved over and destroyed (fn_7100020164), the keys moved and
-// released. Names and layouts are placeholders.
+// released. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkRegistryCallback.h"

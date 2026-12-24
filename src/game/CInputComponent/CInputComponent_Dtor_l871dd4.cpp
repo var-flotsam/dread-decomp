@@ -1,7 +1,7 @@
 // CInputComponent (tools/tu_map.py unit 1326): the destructor. Unregisters the member at +0x40 from the
 // item list singleton, empties and frees the three arrays at +0xc70 (the first one's entries point to
 // slots that are cleared), destroys the members from +0xbc0 down to +0x40, then the component base.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkSList.h"
 #include "base/UnkVtableList.h"

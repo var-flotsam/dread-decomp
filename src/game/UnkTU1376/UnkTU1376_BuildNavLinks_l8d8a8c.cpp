@@ -1,6 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): links the navigation-mesh items on
 // either side of the door: notes the door's place and size, gathers the items and their cells' open sides, finds the
-// four corner links and joins them, then hands the door's own links to the mesh. Names and layouts are placeholders.
+// four corner links and joins them, then hands the door's own links to the mesh.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkIdKindKey.h"

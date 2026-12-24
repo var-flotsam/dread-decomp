@@ -1,7 +1,7 @@
 // Units 2565 and 2566 (tools/tu_map.py): lookups by a u32 key in arrays with a key array alongside
 // (values at +0, keys at +8, count at +0x10), the shape of fn_71000dc0c8 (value or null) and
-// fn_71000ddafc (erase when present) with u32 keys and 0x248- or 0x118-byte values. Names and
-// layouts are placeholders.
+// fn_71000ddafc (erase when present) with u32 keys and 0x248- or 0x118-byte values.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2566.h"
 #include "types.h"
 

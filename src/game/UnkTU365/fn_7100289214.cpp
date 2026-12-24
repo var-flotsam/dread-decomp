@@ -1,6 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): assigns a 0x48-byte record from another: the list at +0 (out
 // of line), two values and a flag, then the record's own list of 0x18-byte nodes is emptied and
-// refilled with empty nodes, one for each entry of the source. Names and layouts are placeholders.
+// refilled with empty nodes, one for each entry of the source.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

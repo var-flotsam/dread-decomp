@@ -1,6 +1,6 @@
 // CLogicActionTriggerComponent: fn_710090f4a8 hands the member at +0x68 a counted copy of the
 // owner's (+0x18) name id at +0x30 (fn_710090f53c), the shape of base::refl_CallWithOwnerId
-// (base/UnkCloneHelpers.h) without the base call. Names and layouts are placeholders.
+// (base/UnkCloneHelpers.h) without the base call. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

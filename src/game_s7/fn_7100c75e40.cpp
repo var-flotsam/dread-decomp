@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for 0x28-byte entries: by the key at +0xc, and on equal
 // keys nearest first by the squared 2D distance from the comparator's point. The comparator type
 // has external linkage, so std::__sort keeps __insertion_sort_3 out of line as the game's copy
-// does. Names and layouts are placeholders.
+// does. Inferred names, layouts and comments are unchecked unless marked.
 //
 // The two insertion sorts are not exact: the original's are a few instructions longer, and they hold the
 // moved entry's fields and the store addresses in other registers. Same behaviour.

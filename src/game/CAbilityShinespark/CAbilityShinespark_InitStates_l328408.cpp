@@ -1,6 +1,6 @@
 // CAbilityShinespark unit: fn_7100328408 runs the base ability's state setup, then binds each of the shinespark's
 // five states' three callbacks to the object and registers the state on its machine (+0x6a0) once by id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 void fn_7100332310();

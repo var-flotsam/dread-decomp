@@ -2,7 +2,7 @@
 
 // CCharClassStartPointComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2717,
 // 0x710116aa9c-0x710116d334). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

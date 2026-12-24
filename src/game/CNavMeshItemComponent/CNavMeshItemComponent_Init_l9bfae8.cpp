@@ -1,8 +1,8 @@
 // CNavMeshItemComponent unit (tools/tu_map.py): after the base step, registers the component with the game
 // manager and, when it has no current source yet, selects one: the source id stored in the current
 // scenario's blackboard section under the owner's name (the default id when none is stored), as the
-// reflected setter src/game/CNavMeshItemComponent/fn_71009c2d74.cpp selects by id. Names and layouts are
-// placeholders.
+// reflected setter src/game/CNavMeshItemComponent/fn_71009c2d74.cpp selects by id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CComponent.h"

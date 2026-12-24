@@ -1,7 +1,8 @@
 // Unit 269 of tools/tu_map.py (0x71001ea42c-0x71001ea85c, no reflected class): the constructor of the object
 // src/base/UnkUnit269/UnkUnit269_Dtor_b40.cpp destroys: the vtable and a flag, then 256 entries of 0xa0
 // bytes (an identity matrix at 0x818 and a sphere at 0x858 each, built by fn_710021685c, and a -1 index after it), and the
-// words after them. Names and layouts are placeholders; fields are written by offset in the order the
+// words after them. Inferred names, layouts and comments are unchecked unless marked;
+// fields are written by offset in the order the
 // original stores them.
 #include "game/UnkTU269.h"
 #include "game/UnkTU308.h"

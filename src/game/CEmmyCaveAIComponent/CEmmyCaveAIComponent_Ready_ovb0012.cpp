@@ -1,5 +1,5 @@
 // CEmmyCaveAIComponent's unit (tools/tu_map.py unit 782): whether the E.M.M.I. AI check fn_71005436e8
-// holds while the flag at +0x27720 is clear. Names and layouts are placeholders.
+// holds while the flag at +0x27720 is clear. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU811.h"
 #include "types.h"
 

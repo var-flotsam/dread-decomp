@@ -2,7 +2,7 @@
 // constructor fn_71005cce80 builds the list with room for 10 nodes per block): a vtable, then a
 // pooled list of {value, next} nodes (base/UnkNodeOwner.h's layout, with the node list vtables
 // g_unk_7101a32660/g_unk_7101a32680). The destructors and the add that skips values already
-// present. Names and layouts are placeholders.
+// present. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNodeOwner.h"
 #include "base/UnkSList.h"
 #include "game/UnkTU604.h"

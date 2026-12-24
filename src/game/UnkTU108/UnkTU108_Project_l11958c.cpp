@@ -1,5 +1,5 @@
 // Unit 108: projects a point onto one polygon edge (clamped to the edge) and passes the nearest point on.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"

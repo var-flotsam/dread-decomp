@@ -1,8 +1,8 @@
 // The CRinkaUnitComponent unit. fn_710065f364: the component's deleting destructor. Members (three value
 // holders at +0x58, +0xc8 and +0x138 whose base part, vtable 0x7101a5be00, is refl_ValueHolderDtor in
 // base/UnkCloneHelpers.h; the zeroed record at +0x1a8, vtable 0x7101a5be58, clears 0x10..0x24; the counted
-// reference at +0x260) are destroyed in reverse order before the component base (fn_71010c4194). Names and
-// layouts are placeholders.
+// reference at +0x260) are destroyed in reverse order before the component base (fn_71010c4194).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CRinkaUnitComponent.h"

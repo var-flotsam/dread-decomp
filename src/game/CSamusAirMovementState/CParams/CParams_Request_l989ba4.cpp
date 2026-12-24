@@ -1,6 +1,6 @@
 // CSamusAirMovementState::CParams unit (tools/tu_map.py, unit 1455): builds a request, asks fn_710098abc0
 // with the update context's three words at +0xc4/+0xd4/+0xe4 and, when that holds, passes the request on
-// (fn_710098ae04). Names and layouts are placeholders.
+// (fn_710098ae04). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CSamusAirMovementState/CParams.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"

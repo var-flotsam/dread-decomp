@@ -1,6 +1,6 @@
 // GUI::IDisplayObjectTrack unit (tools/tu_map.py, unit 1671): gets a track's text value as a string
-// (fn_7100b1a1d0) and hands it, with the track's key (+0x28), to `out` (fn_7100b1a340). Names and layouts are
-// placeholders.
+// (fn_7100b1a1d0) and hands it, with the track's key (+0x28), to `out` (fn_7100b1a340).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/UnkStringTrack.h"
 #include "types.h"
 

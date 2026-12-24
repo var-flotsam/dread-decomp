@@ -1,5 +1,6 @@
 // Unit 234 (msapi::res::CLightResource): moves the pointers of one list entry's data, and of the
-// blocks it refers to, from one base address to another. Names and layouts are placeholders.
+// blocks it refers to, from one base address to another.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkOwner_71001ac6f8;

@@ -1,5 +1,5 @@
 // Unit 263 (minimap rendering): sorts a list of render items into four lists by their type and
-// kind, then sorts the last list. Names and layouts are placeholders.
+// kind, then sorts the last list. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 263 (minimap rendering): sets the render parameter named by a hash from `value`: a colour, the screen
-// setup, the texel buffer, or a region of it to upload (merged into a pending one). Names and layouts are
-// placeholders.
+// setup, the texel buffer, or a region of it to upload (merged into a pending one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMinimapRenderStatics.h"
 #include "types.h"
 

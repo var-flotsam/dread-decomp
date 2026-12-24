@@ -1,7 +1,8 @@
 // CCharClassYamplotXAIComponent's unit (tools/tu_map.py, the name from reflection): an override that
 // answers g_unk_717270c328 when the actor's class data (+0x218) has its flag at +0xf9 set and the
 // actor's AI component (+0x240, cast to CYamplotXAIComponent) has the byte at +0x14761 clear; else it
-// defers to the base fn_7100414170 with the same arguments. Names and layouts are placeholders.
+// defers to the base fn_7100414170 with the same arguments.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

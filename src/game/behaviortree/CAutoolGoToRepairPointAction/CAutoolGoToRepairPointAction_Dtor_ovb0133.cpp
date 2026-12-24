@@ -2,8 +2,8 @@
 // g_unk_7101a2cf58). The listener at +0x380 (vtable g_unk_7101a22d48) leaves its target's list
 // (fn_710117b3f0) and drops its link (+0x398); the object at +0x2d0 (vtable g_unk_7101a2d008, built by
 // fn_71003c2468) is cleared; the six value holders from +0x260 down to +0x30 (vtable g_unk_7101a2d0a0,
-// as fn_71003c2484) are destroyed; then the base destructor fn_7100393ea0 runs. Names and layouts are
-// placeholders.
+// as fn_71003c2484) are destroyed; then the base destructor fn_7100393ea0 runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

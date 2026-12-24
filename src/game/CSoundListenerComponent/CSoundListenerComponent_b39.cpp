@@ -1,6 +1,6 @@
 // CSoundListenerComponent unit (tools/tu_map.py, the name from reflection): a Vec3 property setter, the
-// same code as fn_710105ce04 (src/game/SLogicPathNode/SLogicPathNode_SetPos.cpp). Names and layouts are
-// placeholders.
+// same code as fn_710105ce04 (src/game/SLogicPathNode/SLogicPathNode_SetPos.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

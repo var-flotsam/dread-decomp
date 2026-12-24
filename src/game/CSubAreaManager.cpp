@@ -2,7 +2,7 @@
 // CSubAreaManager::CTunableSubAreaManager): the sub-area manager's scenario loading and its
 // change of the current sub-area. The file reader's types repeat src/game/UnkObjectFileLoader.cpp's
 // (the same names and layouts; the read target and the parse context are in
-// base/reflection/UnkReflObjectRead.h); names and layouts are placeholders.
+// base/reflection/UnkReflObjectRead.h); inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100ee30dc (reads the reflected global object from a scenario file), fn_7100ee327c
 // (loads a scenario's files) and fn_7100ee4f84 (makes a sub-area the current one), and the two steps
 // that hand the new sub-area's settings to the environment manager (fn_7100eea4c8) and the main
@@ -412,7 +412,7 @@ update:
     self->field_0x3f0->field_0x181 = false;
 }
 
-// What the reset (fn_7100ee34f0) calls. Names are placeholders.
+// What the reset (fn_7100ee34f0) calls. Inferred names, layouts and comments are unchecked unless marked.
 base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
 
 // A request taken off the queue: the id moved out of the queued one (released as CStrId is), and

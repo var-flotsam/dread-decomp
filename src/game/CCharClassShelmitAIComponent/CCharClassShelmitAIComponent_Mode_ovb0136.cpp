@@ -1,7 +1,7 @@
 // CCharClassShelmitAIComponent's unit (tools/tu_map.py unit 1053): fn_71006b92b8, after the base character
 // class's check (which wins when it answers), 2 when the actor's track allows crazy mode, 1 when it allows
 // pushing, 0 when the info's name (its +0x60, +0x20) has the hash 0xae488c85e788b697, else 3 or 4 by the
-// Shelmit AI's fn_71006bc178. Names and layouts are placeholders.
+// Shelmit AI's fn_71006bc178. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

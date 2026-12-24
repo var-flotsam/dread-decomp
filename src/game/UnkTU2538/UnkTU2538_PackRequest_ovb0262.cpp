@@ -1,7 +1,7 @@
 // Unit 2538: resets a pack request: when the path (+0x58) is not the empty one, clears the request's
 // string and counters, releases the pack held for it (fn_7101199f08), re-registers the callback and
 // asks the pack manager for the path again (as src/game/UnkTU2666/UnkTU2666_lua_ovb0163.cpp does),
-// then sets the path to the global one. Names and layouts are placeholders.
+// then sets the path to the global one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "game/UnkCallback_kr.h"

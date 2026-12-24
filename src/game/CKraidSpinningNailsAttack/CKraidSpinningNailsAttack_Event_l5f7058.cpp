@@ -1,6 +1,6 @@
 // CKraidSpinningNailsAttack's unit (tools/tu_map.py unit 918): on its event, takes the next nail entry and sends the
 // owner's character class a track: relax when none is left or Kraid (phase 1) is high above its target, else the
-// entry's track by kind and side. Names and layouts are placeholders.
+// entry's track by kind and side. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

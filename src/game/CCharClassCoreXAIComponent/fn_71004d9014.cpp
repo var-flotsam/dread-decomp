@@ -1,6 +1,6 @@
 // Constructor of an object derived from fn_710041a198's: sets its vtable, makes the two string ids
 // at +0x538 and +0x558 the empty string (creating the pool first when there is none) and sets a few
-// flags.
+// flags. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkBossAIComponent.h"
 #include "types.h"

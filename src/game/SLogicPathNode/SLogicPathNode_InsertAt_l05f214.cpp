@@ -1,6 +1,6 @@
 // SLogicPathNode unit: inserts a copy of a 0x50-byte item at an index of an item array, moving the later
 // ones up one place (growing the array first when it is full); inserting at the end appends through
-// fn_71004dccac. Names and layouts are placeholders.
+// fn_71004dccac. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

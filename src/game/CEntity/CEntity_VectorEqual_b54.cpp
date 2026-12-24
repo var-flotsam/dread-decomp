@@ -1,8 +1,8 @@
 // CEntity's unit (tools/tu_map.py unit 2523): equality of two base::UnkVectors of 0x40-byte lazy links,
 // a copy of fn_710113192c (src/game/CSpawnPointComponent/CSpawnPointComponent_c3_1.cpp) resolving
 // through this unit's fn_7100353be8 and fn_710031d208. The signature is the one
-// src/game_s1/fn_71000d4d50.cpp declares (the 0x28-byte operands are the vectors). Names and
-// layouts are placeholders.
+// src/game_s1/fn_71000d4d50.cpp declares (the 0x28-byte operands are the vectors).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

@@ -1,7 +1,7 @@
 // CCharClassScorpiusAttack's unit (tools/tu_map.py unit 1007): fn_710067e048 lowers `*distance` to the
 // actor's target's horizontal gap from the Scorpius AI's reference point (vf_0x5e0), less 20, the target's
 // body reach (fn_7100977b20) and the char class's reach (+0x124), when the actor is within that reach plus
-// 20 of the point. Names and layouts are placeholders.
+// 20 of the point. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"

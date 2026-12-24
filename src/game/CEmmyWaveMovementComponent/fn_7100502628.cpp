@@ -1,7 +1,7 @@
 // Starts the charge: sets the rate at +0x7c (the tunable rate for the current mode times the value at
 // +0x5f8, divided by the scale object's), flags the owner's objects at +0x1b8 and +0x2a0, runs
 // fn_71005026d0 with the tunable's start value, clears the flag at +0x5e4 and passes the component to
-// fn_7100de9540.
+// fn_7100de9540. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionComponent.h"
 #include "game/CEmmyWaveMovementComponent.h"
 #include "game/CProjectileMovement.h"

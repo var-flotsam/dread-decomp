@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What a launch configuration works out for a shot (the names are inferred: no RTTI, reflected type or string names

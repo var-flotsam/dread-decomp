@@ -1,6 +1,7 @@
 // CBossCameraCtrl's unit (1164): the box the boss camera frames: the player's box widened by what is free on its
 // sides, grown by the box of every target, which each target's boss AI may then change. Empty without a player
-// or targets. Also what finds the free space on both sides. Names and layouts are placeholders.
+// or targets. Also what finds the free space on both sides.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

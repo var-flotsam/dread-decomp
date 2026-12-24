@@ -1,6 +1,6 @@
 // Unit 2568 (the navigation-mesh manager): follows the mesh's border from a point on a cell's side, in the
 // direction given, until there is room for the width asked for or the distance is used up; when neither way
-// has room, the point it started from is returned. Names and layouts are placeholders.
+// has room, the point it started from is returned. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"

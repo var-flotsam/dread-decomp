@@ -1,7 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009a9434 builds the fall request (the reflected
 // params with the wall or ceiling track id), lets the current CCharClassTweakFallActionTrack fill it in, forces
 // flag bit 0 and the time descriptor g_action_blend_time_zero, and passes it to the target at +0x8 (fn_710098ae04).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"

@@ -3,7 +3,7 @@
 // kind-1 event's id hash (+0x8 -> +0x10 -> +0x38 -> +0x30) is 0x9f0ae64d14118a66, sends a fixed
 // request with mode 1 to that sub-object unless the target's helper (+0x208) is busy
 // (fn_71009e6f9c) or fn_71009e6434 holds; descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
-// Always returns true. Names are placeholders.
+// Always returns true. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

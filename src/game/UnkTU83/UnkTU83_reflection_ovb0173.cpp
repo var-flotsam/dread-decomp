@@ -1,6 +1,6 @@
 // Unit 83 (tools/tu_map.py; base::reflection): reflected collection slots of keyed arrays, string-id vectors
 // and string vectors: array equality, move and copy assignment, element erase, grow-and-set, Reserve, and the
-// Begin/End iterator values. Names and layouts are placeholders.
+// Begin/End iterator values. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <utility>
 

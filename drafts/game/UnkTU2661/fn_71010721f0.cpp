@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the in-place merge step of the stable sort of a node's
 // children, deepest subtree first (libc++'s __inplace_merge, with its helpers written out).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <iterator>
 
 #include "types.h"

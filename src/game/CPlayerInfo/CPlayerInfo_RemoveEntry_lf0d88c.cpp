@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): removes the flag entry whose weak handle refers to
-// `source` from the inline list at +0x90; later entries move down one place. Names and layouts are
-// placeholders.
+// `source` from the inline list at +0x90; later entries move down one place.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkCountedArray.h"

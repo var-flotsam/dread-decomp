@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): starts the swarm's formation: finds where
 // it goes, sends every active member to the place of it that suits it best, and makes the member at the first
-// place the leader. False when no member is active or no place is found. Names and layouts are placeholders.
+// place the leader. False when no member is active or no place is found.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

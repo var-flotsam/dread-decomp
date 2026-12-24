@@ -1,7 +1,7 @@
 // The CKraidAIComponent unit. fn_71005fe634: unless the owner's (+0x30) sub-object at +0x220 is in a
 // CCharClassKraidBellyGrabTrack track, sends it the hash of its own string id at +0x2b8 under kind
-// 0xf4061ff25a2163d6 with mode 2 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are
-// placeholders.
+// 0xf4061ff25a2163d6 with mode 2 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

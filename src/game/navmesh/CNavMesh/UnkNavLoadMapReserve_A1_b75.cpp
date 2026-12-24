@@ -3,7 +3,7 @@
 // shape of src/game/CMinimapDef_ShrinkToFit_b49.cpp's fn_7100e71984: the inner maps are moved over
 // (the moved-from ones keep their capacity, growth and allocator) and destroyed inline (emptied
 // out of line, then both arrays freed), the keys taken over and released in two steps, and the
-// old arrays freed. Names and layouts are placeholders.
+// old arrays freed. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

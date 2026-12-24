@@ -1,5 +1,6 @@
 // CLightManager's unit (2556): reads the file a device path names into the entries again, keeping the entry's
-// users counted, and returns a handle to the entry (or an empty one). Names and layouts are placeholders.
+// users counted, and returns a handle to the entry (or an empty one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CAnimationResource.h"

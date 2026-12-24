@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): loads the debug in-game menu composition and creates the
 // in-game menu root, keeping weak handles to both, adding them to the GUI root's menu container and
-// starting the in-game menu. Names and layouts are placeholders.
+// starting the in-game menu. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

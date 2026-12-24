@@ -1,4 +1,5 @@
 // Copy assignment: copies two fields, then a helper finishes the copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 

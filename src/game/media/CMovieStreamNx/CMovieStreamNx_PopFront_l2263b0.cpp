@@ -1,5 +1,5 @@
 // media::CMovieStreamNx: pops the front entry of a ring of 64 three-word entries and returns it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMovieEntry2263b0 {

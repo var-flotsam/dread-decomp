@@ -1,7 +1,7 @@
 // Unit 2666 Lua bindings: fn_7101095cf0 reads a string id from argument 1, makes an instance of the
 // type registered under it, reads the optional argument 2 into it and pushes it; fn_7101079e20 reads
 // a playthrough path, requests that resource, keeps it when it is a CPlaythrough and pushes it as a
-// typed value. Names and layouts are placeholders.
+// typed value. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

@@ -1,6 +1,6 @@
 // base::animation::CAnimationBlendSkeletonTransformer's unit (tools/tu_map.py unit 10):
 // fn_7100002e74 empties a pose buffer's six growable arrays and resets its other members.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "game/UnkTU9.h"

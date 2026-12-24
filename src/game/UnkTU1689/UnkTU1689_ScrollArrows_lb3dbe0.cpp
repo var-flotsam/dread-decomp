@@ -1,6 +1,6 @@
 // Unit 1689 (map menu): clamps the player's map position to the area's bounds widened by 550, shows whether the
 // stick is scrolling the map, and plays on each of the four edge arrows "OnUsing", "OnLimitReached" or "OnRest".
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

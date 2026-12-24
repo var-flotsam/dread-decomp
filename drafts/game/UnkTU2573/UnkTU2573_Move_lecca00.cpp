@@ -1,7 +1,7 @@
 // Unit 2573: the update of a shot (the shot manager calls it for every live one). A shot that has left its
 // area, or is far from its owner and off the screen, dies unless its owner still aims along it; otherwise it
 // turns towards its target or the player's locked one, moves (the first moments eased out from the muzzle) and
-// dies when something is in the way. Names and layouts are placeholders.
+// dies when something is in the way. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

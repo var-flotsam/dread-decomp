@@ -1,8 +1,8 @@
 // CInfesterAIComponent (the name from reflection, tools/tu_map.py): a check run while the owner's
 // component at +0x278 (fn_7101136308) is active. When that component's +0x1a0 is the AI's own
 // entry at +0x14758 the flag at +0x146de is set; otherwise the flag at +0x146df is set when the
-// owner's character class has a CCharClassPushCanChangePrefixTrack (fn_710117b348). Names and
-// layout are placeholders.
+// owner's character class has a CCharClassPushCanChangePrefixTrack (fn_710117b348).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkActor.h"

@@ -2,7 +2,7 @@
 // event base (fn_7100067ea4): the vtable, a file-path id built from the empty id's string
 // (refl_GlobalRntString), a cleared flag, a cleared word and a float of 1, three string ids built
 // from "" with a cleared flag between, flags and floats (5, -1), a fourth string id and a last set
-// flag. Names and the layout are placeholders.
+// flag. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

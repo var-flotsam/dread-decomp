@@ -1,6 +1,6 @@
 // Unit 224 (tools/tu_map.py): sets a quad grid's size and, when it outgrows what was built before, regrows
 // its per-cell vectors, its vertex array and its index array and rebuilds the vertex and index buffers.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

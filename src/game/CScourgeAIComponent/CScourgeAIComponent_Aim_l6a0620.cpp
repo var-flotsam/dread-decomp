@@ -1,6 +1,7 @@
 // CScourgeAIComponent's unit (tools/tu_map.py, unit 1035): after the base update, when `target` is the
 // actor's current target, writes the signed angle in degrees between the actor's forward axis and the
-// offset to the target into the animation component's values. Names and layouts are placeholders.
+// offset to the target into the animation component's values.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../game_s7/PropertyBagS7.h"

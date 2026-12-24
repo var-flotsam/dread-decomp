@@ -1,5 +1,5 @@
 // CChozoZombieXPoisonClawsAttack's unit (tools/tu_map.py unit 735): the attack's start and the length it
-// reads from its animation. Names and layouts are placeholders.
+// reads from its animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"

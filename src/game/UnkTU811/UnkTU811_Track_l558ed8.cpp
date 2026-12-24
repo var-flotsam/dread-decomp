@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent): when the target stands where the EMMI could see it and close enough for
 // its current state, records a sighting of the player against the stored tracking record.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

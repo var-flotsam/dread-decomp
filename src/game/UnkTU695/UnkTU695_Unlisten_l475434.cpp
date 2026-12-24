@@ -1,5 +1,5 @@
 // Unit 695: removes a listener from a singly linked list held by the object, then clears the
-// object's current-listener slot if it is that one. Names and layouts are placeholders.
+// object's current-listener slot if it is that one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

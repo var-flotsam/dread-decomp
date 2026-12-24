@@ -1,4 +1,5 @@
-// CAbilityEnergyWave unit: returns the component named `id`, or null. Names and layouts are placeholders.
+// CAbilityEnergyWave unit: returns the component named `id`, or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbilityLayout.h"
 #include "types.h"

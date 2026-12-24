@@ -1,6 +1,6 @@
 // CNailongAIComponent's unit (tools/tu_map.py unit 937): the component's start. After the base's it picks the kind
 // from the model's skeleton, copies its bone ids, samples where the thorn bones point, starts the animations, draws
-// the first wait and sets the model's colour. Names and layouts are placeholders.
+// the first wait and sets the model's colour. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include <new>

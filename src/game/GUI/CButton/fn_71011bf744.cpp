@@ -2,7 +2,8 @@
 // +0x230: states 0, 1, 3, 2). A label with a "." is a path to a child of the button's container (+0x270, its
 // object at +0x10); a child inside a GUI::CList selects itself in the list (by name when it is the flag
 // +0xb4's kind, else by moving the list to its first or last entry) and takes the focus when the list can;
-// any other target plays the select sound and takes the focus. Names and layouts are placeholders.
+// any other target plays the select sound and takes the focus.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

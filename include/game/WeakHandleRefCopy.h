@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The copies of a WeakHandleRef, which need the handle's own layout (game_s2/WeakHandle.h).

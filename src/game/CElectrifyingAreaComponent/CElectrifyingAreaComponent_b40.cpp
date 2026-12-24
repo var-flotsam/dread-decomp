@@ -1,6 +1,6 @@
 // CElectrifyingAreaComponent unit (tools/tu_map.py unit 1236): fn_71007d2b3c tells whether the owner's
 // collision container (+0x2a0) has the object named by the id at +0xec8 of the game manager's id table,
-// and that object's flag at +0x6a is set. Names and layouts are placeholders.
+// and that object's flag at +0x6a is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"

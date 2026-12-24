@@ -1,7 +1,7 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the property handler. The front camera
 // gets the first look at the property; then the component sets itself up from three floats and
 // two objects, switches a named state, or reads or writes two floats and a flag. Other keys go
-// to the base handler (fn_71010c4250). Names and layouts are placeholders.
+// to the base handler (fn_71010c4250). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"

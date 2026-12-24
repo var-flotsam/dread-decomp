@@ -1,7 +1,7 @@
 // Sets a value for an id (-1 = none). With a delay that is positive or about zero, it is
 // queued on a timed list (once per id when `unique`); otherwise it is applied now, or queued
 // for addition while the table is locked. With `unique`, an id not yet known is ignored on
-// the immediate path.
+// the immediate path. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,5 @@
 // From unit 2607 of tools/tu_map.py: starts the environment fade's channel 15 (a 2D value), after setting a flag.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

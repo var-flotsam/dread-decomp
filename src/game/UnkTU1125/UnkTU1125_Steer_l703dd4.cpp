@@ -1,6 +1,7 @@
 // Unit 1125: the step after the base's: while the owner has a movement, the velocity restarts from the owner's,
 // takes this step's acceleration and is limited at the owner's position; a movement in mode 3 is then sent the
-// direction and the speed as a share of its maximum. Names and layouts are placeholders.
+// direction and the speed as a share of its maximum.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

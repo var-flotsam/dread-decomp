@@ -1,6 +1,6 @@
 // base::tunable::CTunable's unit (unit 111): copying a registry of named objects
 // (base/UnkNamedRegistry.h) and the two words and the pointer after it: its object pointers in one
-// block, then its keys one by one. Names and layouts are placeholders.
+// block, then its keys one by one. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkNamedRegistry.h"

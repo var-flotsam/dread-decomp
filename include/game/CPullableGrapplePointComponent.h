@@ -2,7 +2,7 @@
 
 // CPullableGrapplePointComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1295,
 // 0x710082c6a8-0x710082d53c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPickList_ovb0094;

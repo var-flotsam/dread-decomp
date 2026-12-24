@@ -3,7 +3,7 @@
 // (+0x240, cast to CGoliathAIComponent) with fn_71010fc68c. Above the AI's +0x14a28 plus 10 it sends,
 // with mode 1, the id the object at +0x70 gives for the owner (its slot 0x18); otherwise it sends the id
 // fn_71003627f8 builds and drops the flag. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

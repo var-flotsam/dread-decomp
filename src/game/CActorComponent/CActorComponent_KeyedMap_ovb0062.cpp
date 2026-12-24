@@ -1,8 +1,8 @@
 // CActorComponent's unit (tools/tu_map.py): the copy assignment of a flat map of 8-byte values
 // (+0) keyed by string ids (+8), count at +0x10 and capacity at +0x14 (fn_7100251e10; the same
 // code as CComponent's fn_71010c6a10, src/game/CComponent/CComponent_KeyedMap_ovb0062.cpp, with
-// this unit's own helpers), and a component's enable toggle (fn_710024f918). Names and layouts
-// are placeholders.
+// this unit's own helpers), and a component's enable toggle (fn_710024f918).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CActorComponentDef.h"
 #include "game/UnkTU341.h"

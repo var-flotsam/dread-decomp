@@ -3,7 +3,8 @@
 // +0xcc8) placed 400 times (instance handles at +0x48); otherwise a list of up to 50 models of its own
 // (count +0xcd8, slots +0xcdc), whose accessor extends the list with empty slots. fn_7100803490 sets
 // the component up after the base step and loads the model at +0xe70; fn_71008036a8 loads, fn_7100803394
-// shows, fn_71008038cc releases and fn_71008035ec clears them. Names and layouts are placeholders.
+// shows, fn_71008038cc releases and fn_71008035ec clears them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/UnkZeroVector3.h"

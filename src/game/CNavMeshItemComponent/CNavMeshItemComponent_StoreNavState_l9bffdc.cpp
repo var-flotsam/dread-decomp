@@ -1,6 +1,6 @@
 // CNavMeshItemComponent unit (tools/tu_map.py unit 1482): stores the item's navigation state in the current
 // scenario's blackboard section (its position when it moved, and per actor the nodes of its sources).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

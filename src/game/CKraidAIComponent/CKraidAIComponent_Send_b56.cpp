@@ -1,7 +1,7 @@
 // The CKraidAIComponent unit. fn_71005fe760 clears the two words at +0x149a0 and sends the hash of the id
 // g_unk_71726f3788 to the owner's sub-object (+0x220 of the owner at +0x30) under kind
-// 0x9317bfcf28edee2b with mode 1 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names
-// are placeholders.
+// 0x9317bfcf28edee2b with mode 1 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CKraidAIComponent.h"

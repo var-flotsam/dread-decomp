@@ -1,6 +1,6 @@
 // Unit 2562 (CLogicDroppedItemManager): the point on a cubic Bezier path at a fraction of its length,
 // found by walking the path's sampled points to the segment that holds that distance.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

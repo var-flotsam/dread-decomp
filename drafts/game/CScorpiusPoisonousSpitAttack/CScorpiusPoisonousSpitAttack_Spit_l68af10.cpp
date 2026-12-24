@@ -1,7 +1,7 @@
 // CScorpiusPoisonousSpitAttack's unit (tools/tu_map.py unit 1021): spits a poison projectile. Loads the
 // projectile's actor definition, places it at the owner's spit node (else the owner's position), and gives
 // its movement component a direction 45 degrees up, facing the owner's way, and the launch speed that
-// reaches the target (or the player). Names and layouts are placeholders.
+// reaches the target (or the player). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

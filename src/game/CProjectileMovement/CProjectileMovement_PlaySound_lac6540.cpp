@@ -1,7 +1,7 @@
 // CProjectileMovement unit (tools/tu_map.py): starts the projectile's sound. Unless it plays already (+0x579),
 // marks it, keeps `id` at +0x57c, plays the record at +0x580 at `at` (or at the owner's position) when the
-// projectile moves, and sets every group of the owner's audio component to `level`. Names and layouts are
-// placeholders.
+// projectile moves, and sets every group of the owner's audio component to `level`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAudioComponent.h"
 #include "game/UnkAudioGroupMasks.h"
 #include "game/UnkTU0.h"

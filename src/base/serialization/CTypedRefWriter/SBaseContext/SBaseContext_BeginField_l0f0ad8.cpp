@@ -1,6 +1,6 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): begins a field of the innermost context's object: opens a
 // context for the field's value, finds the function that takes the field's elements, and points the new context at
-// the field or at a value to fill. Names and layouts are placeholders.
+// the field or at a value to fill. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

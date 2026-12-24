@@ -1,8 +1,8 @@
 #pragma once
 
 // The blend stack of unit 177 (game/UnkTU177.h): a base blend state, the state last applied, and up to 0x3f
-// pushed states; the top one (the base when the stack is empty) is applied to NVN. Names and layouts are
-// placeholders.
+// pushed states; the top one (the base when the stack is empty) is applied to NVN.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBlendState {

@@ -1,6 +1,6 @@
 // CShockWaveComponent's unit: spawns the shock wave's actor (the definition at +0x1b0); when it is an entity,
 // links it to the owner's target, hands the description to its component and plays the effect (+0x150) at the
-// spawned actor's place. Names and layouts are placeholders.
+// spawned actor's place. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

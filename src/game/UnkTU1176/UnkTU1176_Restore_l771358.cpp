@@ -1,6 +1,6 @@
 // Unit 1176 (near CCentralUnitComponent): reads the saved state id from the scenario's blackboard section and
 // puts the unit's state machine in that state (2, 5, 6 or 7); state 5 also relinks the unit's target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"

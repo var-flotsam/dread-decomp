@@ -1,6 +1,6 @@
 // In CMeleeComponent's unit (unit 1421 of tools/tu_map.py): whether the owner (+0x30) is playing a
-// CCharClassMeleeTrack (fn_7100d1ab58; through its animation component at +0x220). Names
-// and layouts are placeholders.
+// CCharClassMeleeTrack (fn_7100d1ab58; through its animation component at +0x220).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkAnimationComponent.h"

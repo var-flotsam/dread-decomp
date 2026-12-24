@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (tools/tu_map.py), fn_71009432e4: when the owner (+0x30) has its sub-object at +0x220,
 // passes the id it holds under the usual track kind (fn_7101177ae8 returns a pointer to it) to the game manager's
-// fn_7100df31b8 (true, false, 0, id, false). Names are placeholders.
+// fn_7100df31b8 (true, false, 0, id, false). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"

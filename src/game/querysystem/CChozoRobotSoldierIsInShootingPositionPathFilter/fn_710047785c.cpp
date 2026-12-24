@@ -1,5 +1,6 @@
 // Constructor of a query-system parameter named "IN_MELEE_PATH": runs the base constructor, sets the vtable
 // and names the parameter with the string id built from its tag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassScorpiusPoisonousGasAttack.h"
 #include "game/UnkQueryParam.h"

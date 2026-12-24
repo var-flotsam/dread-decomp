@@ -1,5 +1,5 @@
 // CMorphBallMovement's unit (hint only): resets the movement's transient state and stops its effects and
-// material transitions. Names and layouts are placeholders.
+// material transitions. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"

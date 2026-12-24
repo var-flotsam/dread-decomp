@@ -1,6 +1,6 @@
 // GUI::CScene3D's unit (tools/tu_map.py): samples the scene's camera track, then sets the camera's
 // height, its yaw towards the target, its distance and its field of view, refreshing after each change.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/tunable/CTunable.h"
 #include "game/GUI/CModel3D.h"

@@ -1,6 +1,6 @@
 // CChozoCommanderAIComponent unit: unless the owner's running attack already targets this component's
 // slot, hands the owner's actor to the grab component and starts the matching animation request.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAttackComponent.h"

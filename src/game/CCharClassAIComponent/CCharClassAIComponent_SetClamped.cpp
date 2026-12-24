@@ -1,5 +1,6 @@
 // In the CCharClassAIComponent unit: a reflected setter of the float at +0x23c of the object,
-// clamped from below at 0 (a NaN is kept). It returns the empty value. Names are placeholders.
+// clamped from below at 0 (a NaN is kept). It returns the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

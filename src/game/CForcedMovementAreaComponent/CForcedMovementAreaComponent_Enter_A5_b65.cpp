@@ -1,7 +1,7 @@
 // CForcedMovementAreaComponent's unit: on an area event (flag 4, or flag 2 unless the collider's
 // vf_0x58 says no), when the collider's entity (+0x10) is of the class fn_710085fc44 names, hands
 // the collider to fn_71007eb998. Two copies: the second is the override seen from the base at +0x38.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

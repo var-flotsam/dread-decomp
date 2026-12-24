@@ -3,7 +3,7 @@
 // and a change count at +0x50, as base/UnkHashMap.h's chained sets have them), another container
 // at +0x58, the file-path ids of files it loaded at +0xa8 and a directory path at +0xd0 whose files
 // it loaded. The file device lists a folder into an UnkFilePathList (base/UnkFilePathList.h).
-// Holds fn_7100ecb00c (releases everything). Names and layouts are placeholders.
+// Holds fn_7100ecb00c (releases everything). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFilePathList.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CPackManagerDevice.h"

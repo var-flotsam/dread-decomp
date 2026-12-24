@@ -1,5 +1,5 @@
 // Unit 20: how an animation track's matrix moves between two times: the whole matrix's change, only its translation's,
-// or, without the translation, only its rotation's. Names and layouts are placeholders.
+// or, without the translation, only its rotation's. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAnimTrack_b67a1.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

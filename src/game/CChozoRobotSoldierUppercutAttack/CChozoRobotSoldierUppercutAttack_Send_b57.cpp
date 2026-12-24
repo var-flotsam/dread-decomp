@@ -1,6 +1,7 @@
 // CChozoRobotSoldierUppercutAttack's unit (tools/tu_map.py): sends the owner's (+0x8) sub-object at +0x220
 // the value 1 under a fixed hash, with a local parameter block (a null pointer and 12.0) as the second
-// descriptor (refl_EmitU32 written out, base/reflection/UnkReflStatics.h). Names are placeholders.
+// descriptor (refl_EmitU32 written out, base/reflection/UnkReflStatics.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

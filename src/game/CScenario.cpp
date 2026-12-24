@@ -3,7 +3,7 @@
 // manager keeps at +0x608 (game/UnkGameManager.h's UnkGameManagerSub_0x608, the type the other
 // hand-written files pass it as). Its reflected ids are sLevelID (+0x10) and sScenarioID (+0x18);
 // the scenario's blackboard section is named by the second, mapped through the game manager.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71011a2fbc (the section's id), fn_71011a224c (loads the scenario's collision objects), fn_71011a2190 (reads an object file through unit
 // 2660's reader), fn_71011a2500 (switches to the active collider the blackboard names, or to the
 // default one) and fn_71011a4050 (the scenario's start).

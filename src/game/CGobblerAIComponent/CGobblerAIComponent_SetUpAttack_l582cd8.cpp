@@ -1,5 +1,6 @@
 // CGobblerAIComponent (unit 832): sets up an attack request after the base step, marking it for attack tracks and,
-// in the custom-impulse track, giving it an impulse blended by distance. Names and layouts are placeholders.
+// in the custom-impulse track, giving it an impulse blended by distance.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"

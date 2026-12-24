@@ -1,7 +1,7 @@
 // CChozoWarriorXUltimateGrabAttack's destructor: the twelve property entries at +0x148.. clear
 // their blocks, reset their vtable and destroy their reflected value (last first), then the
-// property list's vtable, the two listeners (+0x60, +0x40) and CAttack's destructor. Names and
-// layouts are placeholders.
+// property list's vtable, the two listeners (+0x60, +0x40) and CAttack's destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"

@@ -1,6 +1,6 @@
 // CActor's unit (tools/tu_map.py unit 341): replaces the actor's registration (+0x1a8, as in
 // src/game/CActor/CActor_ShutdownComponents.cpp) and, when it changed, tells the actor through its
-// virtual slot 38 (+0x130), passing the old one. Names are placeholders.
+// virtual slot 38 (+0x130), passing the old one. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkActor341_2;

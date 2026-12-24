@@ -1,6 +1,6 @@
 // Unit 2604: the copy assignment of a record of three ids, a block of plain data and a map from string ids
 // to (string id, data) values; the other record's map entries are copied into this one's (nothing happens
-// on a self-assignment). Names and layouts are placeholders.
+// on a self-assignment). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

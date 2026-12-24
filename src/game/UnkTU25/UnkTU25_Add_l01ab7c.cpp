@@ -1,5 +1,5 @@
 // Unit 25: appends a type id with a new empty record to an asset path table, growing its dictionary by
-// its step when full, and returns the record. Names and layouts are placeholders.
+// its step when full, and returns the record. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/AssetPathTable.h"

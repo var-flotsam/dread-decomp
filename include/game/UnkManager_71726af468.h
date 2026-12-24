@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A lazily created 0x2610-byte manager (fn_7100da7e2c constructs it): actors whose AI component

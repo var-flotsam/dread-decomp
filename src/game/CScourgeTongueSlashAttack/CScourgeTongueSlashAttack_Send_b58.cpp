@@ -3,7 +3,7 @@
 // owner's position to the given point (fn_710069f604); then, unless the owner's character class (+0x220)
 // already holds one of three ids under the usual track kind (fn_7101177ae8), it is sent the id of the
 // attack's side (+0x38, from a three-entry table; -1 beyond it) with mode 0 (as src/game_s2/UnkSpitSend.h).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

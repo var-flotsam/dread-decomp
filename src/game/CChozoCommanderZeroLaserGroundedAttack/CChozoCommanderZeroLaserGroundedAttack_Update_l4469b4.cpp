@@ -1,6 +1,6 @@
 // CChozoCommanderZeroLaserGroundedAttack's unit (661): the attack's update. Notes when the player's power bomb goes
 // off (+0x70), then runs the state at +0x58: turn to the target (0, 2), aim (1), charge (3) and fire (4), and ends
-// with the ground attacks' update. Names and layouts are placeholders.
+// with the ground attacks' update. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

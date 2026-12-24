@@ -1,6 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py): whether `point` is within `radius` of the owner's (+0x30)
 // position in the plane (fn_710007b430 drops z); with a negative radius, or when it is not, asks the
-// part at +0x14780 (fn_7100573918 with 0.5 and 150). Names are placeholders.
+// part at +0x14780 (fn_7100573918 with 0.5 and 150).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "types.h"

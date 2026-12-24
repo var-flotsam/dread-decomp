@@ -2,7 +2,7 @@
 // of a camera-rail node, and the array helpers around its records: element moves and erasure,
 // iterator Begin/End (their cached value re-pointed by fn_7100c0621c / fn_7100c051e8), the cached
 // (index, element) value's move constructor and move assignment, and an array of word pairs (copy
-// constructor, insertion, grow-to-index). Names and layouts are placeholders.
+// constructor, insertion, grow-to-index). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

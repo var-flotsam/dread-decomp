@@ -2,7 +2,8 @@
 // effect records whose destructor is fn_710081348c (src/game/CStandaloneFXComponent/fn_710081348c.cpp). The
 // iterator caches its (index, record) pair in a holder that is empty, owns a copy, or refers to the iterator's
 // own index and record (base/UnkCollectionIter.h's shape); the assignment resets an owned copy through the
-// out-of-line destructor, while the temporary's destructor has it inlined. Names and layouts are placeholders.
+// out-of-line destructor, while the temporary's destructor has it inlined.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CStandaloneFXComponent.h"

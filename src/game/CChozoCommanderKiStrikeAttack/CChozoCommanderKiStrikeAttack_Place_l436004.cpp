@@ -1,6 +1,6 @@
 // CChozoCommanderKiStrikeAttack unit: places the target actor on the owner's root-track bone, then
 // turns it a quarter turn to face away from the side the owner faces.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"

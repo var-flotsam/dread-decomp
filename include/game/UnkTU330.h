@@ -1,7 +1,7 @@
 #pragma once
 
 // UnkTU330: functions of this translation unit that other files use (tools/tu_map.py unit 330). One declaration per
-// function: include this instead of declaring one. Names are placeholders.
+// function: include this instead of declaring one. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMoviePlayer_l2250ac;

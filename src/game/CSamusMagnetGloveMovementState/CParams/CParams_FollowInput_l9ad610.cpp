@@ -1,6 +1,6 @@
 // The CSamusMagnetGloveMovementState::CParams unit: follows the input's direction. A held direction is let go when
 // the input is too weak or has turned too far from it, and the pending turn is dropped once the input points low
-// enough. Names and layouts are placeholders.
+// enough. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

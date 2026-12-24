@@ -1,7 +1,7 @@
 // Dropped-item manager (unit 2562, hint CLogicDroppedItemManager::CTunableDroppableBillboard): registers the
 // three "relax" movements of the small X-Parasites with the billboard manager. Each follows a closed curve
-// through a list of points while its scale swings between the tunable's factors. Names and layouts are
-// placeholders.
+// through a list of points while its scale swings between the tunable's factors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

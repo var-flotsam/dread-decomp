@@ -1,6 +1,7 @@
 // CHyperBeamGun's unit (tools/tu_map.py): the reasons the beam can't fire, its reset, and the array of
 // 0x14-byte entries (copy assignment and the grow-to-index accessor), and the beam's collision query
-// (each hit handed to fn_71008472d4, then the shape to the hit manager). Names and layouts are placeholders.
+// (each hit handed to fn_71008472d4, then the shape to the hit manager).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CDroppableComponent.h"

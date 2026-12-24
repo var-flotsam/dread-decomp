@@ -1,6 +1,6 @@
 // CBossRushSurvivalConfiguration unit: assignments of a two-word alternative (index 2) into a
 // variant whose index sits at +0x10; alternatives 1 and 2 are reset to the empty state first.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBossRushVariant {

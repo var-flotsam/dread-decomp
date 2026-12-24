@@ -5,7 +5,7 @@
 // listener at +0x4d8, the members at +0x3e0 (fn_7100b49a64), listeners at +0x3d0, +0x3c0, +0x3b0, +0x398, +0x350
 // and +0x340, the member at +0x2f8 (fn_7100b52460), a listener at +0x2e0, the pointer list, the string at
 // +0x288 and the two callbacks at +0x248 and +0x230 (each leaving its deferred set, fn_71004f3ea4); then the
-// display object's destructor (fn_71011d8e90). Names and layouts are placeholders.
+// display object's destructor (fn_71011d8e90). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

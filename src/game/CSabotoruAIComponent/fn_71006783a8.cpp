@@ -1,6 +1,6 @@
 // Destructor (fn_71006783a8) and deleting destructor (fn_710067844c) of an object that embeds a
 // CSabotoruTurnInDoorAttack at +0x14780: the attack's destructor (its listener at +0x38, then CAttack's),
-// then the base's (fn_7100369380).
+// then the base's (fn_7100369380). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
 

@@ -1,6 +1,6 @@
 // CArenaManager::CTunableArenaManager's unit (tools/tu_map.py): reads an arena entry's "AllDead" flag from the
 // scenario's blackboard section and, while it is not set, hands the entry on with the item named by the
-// second property, or without one. Names and layouts are placeholders.
+// second property, or without one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "game/CArenaManager/CTunableArenaManager.h"

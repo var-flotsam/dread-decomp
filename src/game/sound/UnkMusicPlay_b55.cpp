@@ -2,8 +2,8 @@
 // src/game_7100ece7fc/fn_7100fce86c.cpp): while the id at 0x2238 of the game manager is set, a
 // music request is played through the request object (fn_7100fd147c with the object's value at
 // +0x10 and the unit's callback), unless it is flagged at +0x30 and fn_7100fd1ad8 takes it first;
-// otherwise the music manager singleton (created on first use) gets fn_7100fdb9e0. Names and
-// layouts are placeholders.
+// otherwise the music manager singleton (created on first use) gets fn_7100fdb9e0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"

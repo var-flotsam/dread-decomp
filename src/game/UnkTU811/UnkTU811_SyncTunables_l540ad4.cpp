@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): copies each tunable whose value differs from the cached copy into
-// the cache (and back into the tunables), then refreshes. Names and layouts are placeholders.
+// the cache (and back into the tunables), then refreshes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/UnkTU811.h"
 

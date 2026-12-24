@@ -3,7 +3,7 @@
 // A string with 0x20 bytes of inline storage (0x50 bytes): a CRntString whose allocator is the object at
 // +0x30, its vtable g_unk_7101a479c8. CEmmyGrabSamusAttack's unit keeps several as statics
 // (src/game/CEmmyGrabSamusAttack/fn_71005113b0.cpp) and fills an array of four (fn_7100505000). Members by
-// their uses; the names and the layout are placeholders.
+// their uses; inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "types.h"

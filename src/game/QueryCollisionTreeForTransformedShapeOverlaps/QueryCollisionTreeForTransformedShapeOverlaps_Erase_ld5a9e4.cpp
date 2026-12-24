@@ -1,6 +1,6 @@
 // Unit 2510: erases one collider's handle from the collision world's list, then takes the collider out of the
 // indexed list (or has it rebuilt later) or out of the sub-trees on its layers.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

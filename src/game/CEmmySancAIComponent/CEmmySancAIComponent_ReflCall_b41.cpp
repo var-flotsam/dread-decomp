@@ -1,7 +1,7 @@
 // CEmmySancAIComponent unit (tools/tu_map.py, the name from reflection): a reflected function, the same
 // code as fn_7100adec94 (CTunableMenuHelperClass), that passes its first two arguments (null when an
-// argument has no type) to fn_71004ffc38 on the object at 8 and returns the empty value. Names are
-// placeholders.
+// argument has no type) to fn_71004ffc38 on the object at 8 and returns the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

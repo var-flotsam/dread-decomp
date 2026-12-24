@@ -1,7 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): the composition's destructor. Its members go
 // last to first: the string ids, the two set registrations, the strings, the regions by id, the six value
 // holders and the state machine, then the display object container's destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"

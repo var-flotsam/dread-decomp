@@ -1,6 +1,6 @@
 // GUI::CText unit: sets a label's wide text. Unless it equals the held one, its characters are appended to a
 // local text which, when it differs from the shown one, is stored with the source and the label updated.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CText.h"

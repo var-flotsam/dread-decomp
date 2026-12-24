@@ -2,6 +2,7 @@
 // to CScourgeLifeComponent's unit; no reflected class of its own). fn_71006a1ef0 picks, from the
 // candidates whose CScourgeAIComponent ranks highest, the one the object follows (unless its
 // current one is still held), then empties the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

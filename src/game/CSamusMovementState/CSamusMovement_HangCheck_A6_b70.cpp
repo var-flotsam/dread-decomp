@@ -1,7 +1,7 @@
 // A CSamusMovement check (tools/tu_map.py, the CSamusMovement unit): whether the given object's +0x30
 // is what fn_71009ad440 gives for the movement's state of the kind fn_71009a60fc names, taken only
 // while that state is the current one (+0x2d08, of kind 13). An owner whose character class has no
-// CCharClassHangTrack passes. Names and layouts are placeholders.
+// CCharClassHangTrack passes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"

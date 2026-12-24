@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What the life components' headers need beyond the reflected types: the callbacks a life component tells of

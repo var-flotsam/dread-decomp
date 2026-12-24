@@ -1,7 +1,8 @@
 #pragma once
 
 // The hangable grapple surface as unit 1283 (CHangableGrappleSurfaceComponent) uses it: its hang point,
-// its definition and the grapple message it answers. Names and layouts are placeholders.
+// its definition and the grapple message it answers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

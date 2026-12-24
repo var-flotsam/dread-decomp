@@ -1,6 +1,6 @@
 // UnkTU259 unit: stores a 4-float colour, each clamped to 0..1, into slot idx (0x14 bytes each,
 // from +0x317aab8, after the slot's scale);
-// returns false for idx > 1. Names and layouts are placeholders.
+// returns false for idx > 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTU259Slot_l1d2e0c {

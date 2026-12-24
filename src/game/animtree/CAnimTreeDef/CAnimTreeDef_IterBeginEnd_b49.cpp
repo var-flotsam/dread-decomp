@@ -1,7 +1,8 @@
 // animtree::CAnimTreeDef's unit: the begin and end functions of a reflected collection of
 // 0x10-byte entries (two string ids). The iterator's constructor and assignment re-point its
 // cached value through fn_71002d8bac, kept out of line (as
-// src/base/UnkUnit25/UnkIdPathIterBeginEnd_b49.cpp). Names are placeholders.
+// src/base/UnkUnit25/UnkIdPathIterBeginEnd_b49.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "types.h"

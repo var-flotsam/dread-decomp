@@ -1,6 +1,7 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): the constructor of a 0xd0-byte object (the size the
 // unit's CSubareaInfo is reflected with) on the base fn_7101043904: copies of the default string and path
-// ids, nine empty ids, two empty lists (flags 0xf), -1 and two cleared flags. Names and layouts are placeholders.
+// ids, nine empty ids, two empty lists (flags 0xf), -1 and two cleared flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

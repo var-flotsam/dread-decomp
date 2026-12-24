@@ -1,6 +1,6 @@
 // CSamusMovement unit (tools/tu_map.py): true while the timer at +0x2314 runs, when the game manager's
 // member at +0x38 says so (fn_7100f0ca8c), or when the owner's animation is in a
-// CCharClassIgnoreHangTrack. Names and layouts are placeholders.
+// CCharClassIgnoreHangTrack. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkAnimationComponent.h"

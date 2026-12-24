@@ -2,7 +2,7 @@
 // for an actor: 2 when the actor's +0x220 component has a CCharClassAllowCrazyTrack
 // (fn_710117b348); otherwise 5 when the actor's AI (+0x240) is a CGobblerAIComponent that accepts
 // the third argument's +0x60 (fn_71005824cc) and the second argument's +0x2f8 passes
-// fn_710092b6f8; else 4. Names and layouts are placeholders.
+// fn_710092b6f8; else 4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMeleeComponent.h"

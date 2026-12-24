@@ -1,7 +1,7 @@
 #pragma once
 
 // The side search's result as the functions of behaviortree::CSabotoruIsFarFromCornerCondition's unit hold it.
-// Names and layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

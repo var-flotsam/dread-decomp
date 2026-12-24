@@ -1,7 +1,7 @@
 // Unit 322 (tools/tu_map.py: 0x710021c4cc-0x710021d8ac), next to the media units: an object holding a
 // counted resource (+0x10), an array of shared objects (+0x18, with its allocator at +0x38) and a
-// member at +0x40. Its destructor (fn_710021c808) and deleting destructor (fn_710021c9d8). Names and
-// layouts are placeholders.
+// member at +0x40. Its destructor (fn_710021c808) and deleting destructor (fn_710021c9d8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "game/UnkTU322.h"
 #include "types.h"

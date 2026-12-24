@@ -1,6 +1,6 @@
 // CCharClassEventScenarioComponent unit (tools/tu_map.py unit 1251): counts down each pending action's timer
 // and, when one runs out, sends its action to the animation of the linked actor and records its value.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

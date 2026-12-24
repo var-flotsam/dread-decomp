@@ -1,8 +1,8 @@
 // CMaterialFXComponent unit (tools/tu_map.py): records a material colour change. The change's key is bound
 // to the component; while it is live, the record for the same key, slot and kind is overwritten (or a new
 // one is added to the table of 50), and when its time is about zero the colour is applied to the key's slot
-// at once (kind 0: +0x240 and its target +0x2e0; kind 1: +0x14c and +0x1f0). Names and layouts are
-// placeholders.
+// at once (kind 0: +0x240 and its target +0x2e0; kind 1: +0x14c and +0x1f0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent's unit: the swarm's group at an index, growing the array of groups
 // (0x38 bytes: a list of ids, a word and a name) to reach it and value-initialising the new ones.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

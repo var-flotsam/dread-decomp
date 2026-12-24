@@ -1,7 +1,7 @@
 #pragma once
 
-// The list of input values that CInputComponent and its input block (UnkTU1325) pass on. Names and layouts are
-// placeholders.
+// The list of input values that CInputComponent and its input block (UnkTU1325) pass on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CEmmyProtoAIComponent.h"
 #include "types.h"

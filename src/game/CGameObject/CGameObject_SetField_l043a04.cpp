@@ -1,6 +1,6 @@
 // CGameObject's unit (tools/tu_map.py, unit 2650): sets a reflected field of an object from a Lua argument;
 // the field name's first letter says the type (b bool, e enum by name, f float, i int, s string, v vector).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"

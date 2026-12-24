@@ -2,7 +2,7 @@
 // (fn_7100360b84) must pass with the owner's AI component a CQuetzoaXAIComponent that holds no target
 // (its weak reference at +0x14a20), the owner's +0x298 part must not be in state 1 with its flag set,
 // and no attack in the list before the first one with the default name (g_unk_71726fa880) may share
-// this attack's name (fn_7100360890). Names and layouts are placeholders.
+// this attack's name (fn_7100360890). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"

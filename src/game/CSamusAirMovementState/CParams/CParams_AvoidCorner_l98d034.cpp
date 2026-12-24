@@ -1,6 +1,6 @@
 // CSamusAirMovementState::CParams' unit (1455): while Samus rises, probes upward from the collider's centre
 // and from its two sides; when only one side is blocked, pushes the move sideways away from it, by less near
-// a polygon's corner, and marks the push done. Names and layouts are placeholders.
+// a polygon's corner, and marks the push done. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,6 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): ends the innermost context of the writer's
-// stack, first writing its value into the enclosing object's field. Names and layouts are
-// placeholders.
+// stack, first writing its value into the enclosing object's field.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkHeldType_f29a0.h"

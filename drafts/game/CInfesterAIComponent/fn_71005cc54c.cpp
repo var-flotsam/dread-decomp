@@ -1,6 +1,7 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): whether the infester can go from its own place along
 // the navigation mesh's sides, one after another to one side, for a distance (or up to a point nearer than
-// that) without meeting a side that faces against the way it goes. Names and layouts are placeholders.
+// that) without meeting a side that faces against the way it goes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

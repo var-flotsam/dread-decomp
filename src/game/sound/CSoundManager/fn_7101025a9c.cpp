@@ -2,6 +2,7 @@
 // table at 0x80: restore the vtable, clear the table (fn_71010287d4) and free its two arrays,
 // delete the owned objects (fn_710102796c) and free their array, then run the base destructor
 // (fn_7100016f88); the deleting one then frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkBase_0x58.h"
 #include "game/sound/CSoundManager.h"

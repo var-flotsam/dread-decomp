@@ -1,5 +1,5 @@
 // Hands a default parameter block (kind 5, with the two bytes at +0x38 set) to fn_71006f4b0c, with the
-// target at +0x298 of the owner (+0x18).
+// target at +0x298 of the owner (+0x18). Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkParams.h"
 
 struct UnkOwner_3c286c {

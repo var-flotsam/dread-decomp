@@ -1,5 +1,6 @@
 // Destroys an object's inline array of 12-byte elements (each with an out-of-line destructor),
 // clears the count, then releases the refcounted pointer at +0x58.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU362.h"

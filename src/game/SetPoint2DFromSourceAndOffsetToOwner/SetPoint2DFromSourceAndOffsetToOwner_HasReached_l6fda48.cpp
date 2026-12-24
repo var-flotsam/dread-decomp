@@ -1,6 +1,6 @@
 // Unit 1118: whether the owner has reached the current point: it is within the arrival distance, or it has
 // already passed the point (it is then put on it). Otherwise keeps the nearest distance seen.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

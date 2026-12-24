@@ -1,7 +1,7 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): fills the mesh's cells from the generator's
 // polygons, a cell a polygon and an edge a side; first into a mesh of its own, around which the default
-// allocator's free size and allocation count are read (no one uses them), then into the caller's. Names and
-// layouts are placeholders.
+// allocator's free size and allocation count are read (no one uses them), then into the caller's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

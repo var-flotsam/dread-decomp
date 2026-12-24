@@ -1,5 +1,6 @@
 // CHydrogigaAIComponent unit: fn_71005c3d38 handles one message id (the global id g_unk_71726eb3d0): it clears a
-// flag of the lazily created manager g_unk_7101d47360 and reports the message handled. Names are placeholders.
+// flag of the lazily created manager g_unk_7101d47360 and reports the message handled.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"

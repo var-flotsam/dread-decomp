@@ -1,6 +1,7 @@
 // CFulmiteBellyMineAIComponent's unit: on a hit message, probes the segment below the actor; with ground
 // there it hands the message to the owner, otherwise it launches back along the hit normal, flips its
-// direction, tells the actor's +0x298 and sends an event for that side. Names and layouts are placeholders.
+// direction, tells the actor's +0x298 and sends an event for that side.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

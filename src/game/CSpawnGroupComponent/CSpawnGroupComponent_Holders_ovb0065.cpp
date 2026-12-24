@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703; the name from reflection): the group's
 // holders of lazily resolved handles, its counters stored in the blackboard, its spawned actors'
 // weak handles, its update and its notifications. Each section below says what its functions do.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkVtableList.h"
 
@@ -47,8 +47,7 @@ using base::global::CStrId;
 // (src/game/CCentralUnitAIComponent/CCentralUnitAIComponent_Value_b49.cpp), as a reflected value of
 // the type fn_71011201e4 describes, holding a counted reference to it; fn_710111f280 passes the objects of
 // the component's holders (+0x68, count +0x70) to fn_710112bec4 while the flag at +0x139 is set, then
-// clears it. Names and layouts are
-// placeholders.
+// clears it. Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkEnumType;
 UnkEnumType* fn_71011201e4();
@@ -213,7 +212,8 @@ void fn_710111952c(const u64* id, base::global::CRntVector<UnkSpawnGroupHolders_
 // CSpawnGroupComponent unit (tools/tu_map.py): a reflected call on the component behind the
 // object (+0x8) that fills a temporary list (vtable g_unk_7101a32680, nodes from the default
 // allocator with flags 0x13) through fn_710111b230, frees it again and returns an empty value, as
-// fn_71011199cc (CSpawnGroupComponent_Collect_b51.cpp) does. Names and layouts are placeholders.
+// fn_71011199cc (CSpawnGroupComponent_Collect_b51.cpp) does.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkCollectList_ovb0065Node {
     u64 value;
@@ -346,7 +346,7 @@ void fn_710111abb8(UnkSpawnGroupUpdate_ovb0065* self, f32 dt) {
 // group's counter (+0x19c) and stores it, as an int, in the given blackboard, in the section of the
 // current scenario, under its property (the name looked up in the key list at +0x3f8, count +0x400,
 // values at +0x3f0), unless the blackboard is locked; the shape of fn_7101119b7c
-// (CSpawnGroupComponent_StoreFlag_b49.cpp). Names and layouts are placeholders.
+// (CSpawnGroupComponent_StoreFlag_b49.cpp). Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkSpawnGroupValue_ovb0065 {
     union {
@@ -470,8 +470,8 @@ s32 fn_710111f07c(UnkSpawnGroupCount_ovb0065* self) {
 
 // CSpawnGroupComponent unit (tools/tu_map.py): after the base step (fn_71010c4228), passes the
 // owner's id (the object at +0x18, its +0x30) to fn_710111f418 on the list at +0x3e0 and registers
-// the component with the game manager under the key g_unk_7172a067c0. Names and layouts are
-// placeholders.
+// the component with the game manager under the key g_unk_7172a067c0.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkParent;
 
@@ -498,7 +498,7 @@ void fn_710111f35c(UnkSpawnGroupStart_ovb0065* self) {
 
 // CSpawnGroupComponent unit (tools/tu_map.py): calls a member function of the component on the
 // object (+0x10) of every non-empty entry in one of its two handle arrays (+0x40/+0x48 and
-// +0x90/+0x98). Names and layouts are placeholders.
+// +0x90/+0x98). Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkSpawnEntry_ovb0065 {
     u8 pad_0x0[0x10];
@@ -541,7 +541,7 @@ void fn_710111c470(UnkSpawnGroupEach_ovb0065* self, UnkSpawnEachFn_ovb0065 fn) {
 // constructed one: the base part (vtable g_unk_7101a20998) and then the holder's own (vtable
 // g_unk_7101cb2880) are set up empty, the handle and the vector are taken over (fn_710023b29c) and the
 // other is left empty (fn_7100ad3588). The shape of the callback sets' move
-// (src/game_s7/fn_71011141e8.cpp). Names and layouts are placeholders.
+// (src/game_s7/fn_71011141e8.cpp). Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkSpawnHolderBase_ovb0065 {
     char* vtable;
@@ -581,7 +581,7 @@ void fn_710111fd80(UnkSpawnHolderMoved_ovb0065* self, UnkSpawnHolderMoved_ovb006
 // fn_7100deba8c) has its counter (+0x388 of fn_7100360044's result) cleared, or decremented unless the
 // game manager's flag (+0x178) is set, and the group's two counters (+0x194, +0x198) drop by one
 // without going below 0. The actor's +0x240 is then told (vtable slot 0x170) and the actor handed to
-// fn_7100232c68. Names and layouts are placeholders.
+// fn_7100232c68. Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkSpawnActorState_ovb0065 {
     u8 pad_0x0[0x70];
@@ -662,7 +662,7 @@ bool fn_710111c56c(UnkSpawnGroupCounters_ovb0065* self, UnkSpawnedActor_ovb0065*
 // list of weak handles (+0x40; base::global::CRntVector's layout): the entries that are gone are dropped first
 // (fn_710111aeb8), then the actor's weak handle (created on first use) is appended, the array grown
 // by fn_710031da18 as CBossCameraCtrl's targets are (src/game/CBossCameraCtrl/CBossCameraCtrl_Targets_ovb0008.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 struct UnkHandlePtr_ovb0008;
 template <class Tag>

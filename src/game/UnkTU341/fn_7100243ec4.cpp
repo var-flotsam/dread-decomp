@@ -1,5 +1,5 @@
 // Unit 341 (CActor): the owned-object slot at an index of an array, growing the array up to it with
-// empty slots: CRntVector::GrowAt written out. Names and layouts are placeholders.
+// empty slots: CRntVector::GrowAt written out. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

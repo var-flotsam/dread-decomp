@@ -1,6 +1,6 @@
 // CChozoRobotSoldierCannonShotAttack unit: scores a candidate cannon transform by how well its x axis
 // points at the target on the 2D plane, keeping the best one seen so far.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

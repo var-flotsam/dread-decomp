@@ -1,7 +1,7 @@
 // behaviortree::CAutoolFollowPathAction's unit (tools/tu_map.py unit 568): the start. After the base start it
 // hands the Autool's navigation a follow-path request (kind 2) for the path of the AI's state: from the state's
 // node, or the one nearest to the owner (or the one after it, when that lies further ahead), in the state's
-// direction, or towards the node when it has none. Names and layouts are placeholders.
+// direction, or towards the node when it has none. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

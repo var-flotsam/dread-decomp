@@ -2,7 +2,7 @@
 // tables of pre-allocated records (2048 of 0xc0 bytes, 1024 of 0x150 bytes, the second holding
 // shader programs: fn_710015c690 releases one), a sync object and a memory pool, all created by
 // fn_710015c520 during the device set-up (fn_71001587f0); and the uniform setter fn_710015e1f0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU170.h"
 #include "game/UnkTU172.h"

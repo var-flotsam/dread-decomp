@@ -1,5 +1,6 @@
 // SLogicPathNode unit: erase the 0x20-byte path point an index iterator names from a vector: destroy it, move each
-// later point down one and destroy the moved-from one. Names and layouts are placeholders.
+// later point down one and destroy the moved-from one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/SLogicPathNode.h"
 #include "types.h"

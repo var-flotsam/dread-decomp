@@ -1,5 +1,5 @@
 // Unit 2702 (hint CAIComponent): resets an AI component's whole state: its base, its pending lists, its
-// request and its owner's flag. Names and layouts are placeholders.
+// request and its owner's flag. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/UnkEmptyDtorElem.h"
 #include "game/CComponent.h"

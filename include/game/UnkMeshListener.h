@@ -1,7 +1,8 @@
 #pragma once
 
 // A listener on a list of navigation-mesh listeners (the E.M.M.I.'s AI holds two, unit 811): the list it
-// is on, and detaching takes it off (fn_7100566080). Names and layout are placeholders.
+// is on, and detaching takes it off (fn_7100566080).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMeshListeners;

@@ -2,7 +2,7 @@
 // after the base attack's (fn_7101105c90): it clears the two flags at +0xd4, sets the amount (fn_71008c1538)
 // from a per-state table of values while the state at +0x146b8 is 0-4, and clears the amount when the flag at
 // +0x146c8 is set or any central unit (fn_7100772c98's list) has a linked (fn_71003b0c4c, +0x438) record whose
-// state at +0x70 is 2. Names and layouts are placeholders.
+// state at +0x70 is 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossAIComponent.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1370.h"

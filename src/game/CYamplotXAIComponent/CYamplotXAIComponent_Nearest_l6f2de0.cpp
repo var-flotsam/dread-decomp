@@ -1,6 +1,6 @@
 // CYamplotXAIComponent unit: which of three candidate points is nearest, in the plane, to the owner's
 // resolved actor; falls back to the base class's choice when there is no actor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"

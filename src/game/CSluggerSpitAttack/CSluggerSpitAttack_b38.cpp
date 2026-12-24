@@ -1,7 +1,7 @@
 // CSluggerSpitAttack: after the base attack's check, whether the spit can start: the target must
 // exist and the state at +0x70 of the object reached through +0xe0 must be 2 (or that chain must be
 // incomplete); then, when the owner's AI component is a CSluggerAIComponent, the attack's own check
-// (fn_71006c1108) decides. Names and layouts are placeholders.
+// (fn_71006c1108) decides. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

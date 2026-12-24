@@ -2,7 +2,7 @@
 // fn_71006b1f04 says so, when there is no target actor (fn_7100d7c990 of the owner at +0x30), or when
 // its helper (+0x208) is missing or not ready (fn_71009e12d0); otherwise the helper's position
 // (fn_71009ebe68), projected to 2D (fn_710007b430), is looked up within 250 in the area at +0x68
-// (fn_71001176e8). Names and layouts are placeholders.
+// (fn_71001176e8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU108.h"

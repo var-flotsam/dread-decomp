@@ -1,7 +1,8 @@
 // CFootstepPlatformComponent unit (tools/tu_map.py unit 1255): fn_71007e7b5c runs the base step
 // (fn_71010c4230), then, when the component names a script function (the string id at +0xe0 is not
 // the empty one), counts a use of that name (+0x44 of its string entry) and, if the script state has
-// the function, calls it with the owner (+0x30) as its argument. Names and layouts are placeholders.
+// the function, calls it with the owner (+0x30) as its argument.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
 #include "game/UnkTU2668.h"

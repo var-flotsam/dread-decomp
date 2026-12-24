@@ -1,6 +1,6 @@
 // Maps the name hash held in the object (at +0x0) to the index of one of 20 known names: "water" is
 // 1, "speedbooster" 2, "speedbooster45up" 3, "left" 4, "right" 5, "patrol" 6, "search" 7 and so on up
-// to "presetc" 19. Any other name gives 0.
+// to "presetc" 19. Any other name gives 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

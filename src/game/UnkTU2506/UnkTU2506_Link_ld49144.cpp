@@ -1,6 +1,6 @@
 // UnkTU2506 (tools/tu_map.py unit 2506): links two ids both ways in a dictionary of flag masks: b's
-// flags join a's mask and a's join b's, adding either id that has no mask yet. Names and layouts are
-// placeholders.
+// flags join a's mask and a's join b's, adding either id that has no mask yet.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // Unit 2553 (CGameManager::CTunableGameManager): adds an object to the manager's list unless it is
-// already listed or flagged. Names and layouts are placeholders.
+// already listed or flagged. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

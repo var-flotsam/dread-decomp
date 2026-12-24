@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // TEventPropsFlags: the flag set of a timeline event's properties (base::global::timeline::CEvent's `props`).

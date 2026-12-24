@@ -1,7 +1,7 @@
 // CDummyMovement unit (1232): the target position is the owner's actor position (+0x230's +0x10, translation at
 // +0x44/+0x54/+0x64) plus the offset at +0x238; over a time step above FLT_EPSILON the velocity from the last
-// position (+0x84) goes to +0x10c and its length to +0x118. Returns the position. Names and layouts are
-// placeholders.
+// position (+0x84) goes to +0x10c and its length to +0x118. Returns the position.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "types.h"
 

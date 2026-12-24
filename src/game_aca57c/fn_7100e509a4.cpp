@@ -1,7 +1,7 @@
 // Copy constructors of two records with arrays copied out of line (fn_710011d8b4,
 // fn_71000cbae4) and a u16 array copied inline with its settings. The 0xa8-byte record resets
 // its bounds at 0x30 (to an empty box) instead of copying them; the 0x80-byte one holds a string
-// id at 0x10.
+// id at 0x10. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

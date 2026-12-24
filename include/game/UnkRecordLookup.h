@@ -1,7 +1,7 @@
 #pragma once
 
-// The lookup of a property bag's record by its key, which the functions that write a value once inline. The names
-// are placeholders.
+// The lookup of a property bag's record by its key, which the functions that write a value once inline.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../src/game_s7/UnkIter.h"

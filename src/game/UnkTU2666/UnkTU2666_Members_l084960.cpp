@@ -1,6 +1,6 @@
 // Unit 2666 (Lua bindings): looks up the object named by argument "s" and returns a table ("t") mapping
-// the name of each of its members' actors to that actor's second name. Names and layouts are
-// placeholders.
+// the name of each of its members' actors to that actor's second name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CStrId.h"

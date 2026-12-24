@@ -1,6 +1,6 @@
 // Unit 2573: (re)launches a shot: drops its old references, takes weak references to the shooter and the
 // target, sets flags, velocity, angle, rotation and a random spin, then clears its state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

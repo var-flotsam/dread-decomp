@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit (2704): reflection's erase for the component's voActorBlueprint
 // (CRntVector<CSpawnerActorBlueprint>): destroys the element at the index and moves the later ones
-// down. Names and layouts are placeholders.
+// down. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

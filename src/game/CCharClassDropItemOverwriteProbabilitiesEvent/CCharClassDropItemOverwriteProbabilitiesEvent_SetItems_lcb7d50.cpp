@@ -1,5 +1,5 @@
 // CCharClassDropItemOverwriteProbabilitiesEvent's unit: sets the event's item string and splits it at
-// '|' into a list of item ids. Names and layouts are placeholders.
+// '|' into a list of item ids. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntString.h"

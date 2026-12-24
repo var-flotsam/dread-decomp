@@ -1,7 +1,7 @@
 // Unit 85 of tools/tu_map.py: resolves a member field's two accessors (CVariable::getter and ::setter) that still
 // hold a function's index (the u64 type, fn_7100010e58) into a pointer to that function of the class
 // (CClass::m_functions; null for index -1), re-typed as `const CFunction*` (fn_710009ba1c): the old value
-// destroyed, the new one copy-constructed.
+// destroyed, the new one copy-constructed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"

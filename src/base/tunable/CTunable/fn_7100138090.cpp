@@ -1,6 +1,7 @@
 // Constructor of a class (vtable unk_7101a1a478) above the base built by fn_7100023838: three
 // empty string ids at 8, 0x10 and 0x18 (fn_71000003d4), a cleared flag at 0x20, then a call of
 // its own slot 0x18. fn_710039b35c is a relative. It has no direct callers.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/core/CBaseObject.h"
 #include "game/UnkTU0.h"

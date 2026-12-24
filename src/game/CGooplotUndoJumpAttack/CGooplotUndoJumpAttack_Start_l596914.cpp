@@ -1,7 +1,8 @@
 // CGooplotUndoJumpAttack unit (tools/tu_map.py): the undo jump's start. Records the owner's position and
 // the AI component's jump direction (fn_710059b7ec), enters state 1, writes the signed angle in radians
 // between the owner's up axis and that direction (clamped to a quarter turn either way) into the
-// animation values, and lets a Gooshocker AI know (fn_710059f058). Names and layouts are placeholders.
+// animation values, and lets a Gooshocker AI know (fn_710059f058).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../game_s7/PropertyBagS7.h"

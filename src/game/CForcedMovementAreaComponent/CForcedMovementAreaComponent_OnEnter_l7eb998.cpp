@@ -1,5 +1,6 @@
 // CForcedMovementAreaComponent's unit (1256): when a collider enters and its target is listed for the
-// collision component's owner, appends its weak handle to the area's list. Names and layouts are placeholders.
+// collision component's owner, appends its weak handle to the area's list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

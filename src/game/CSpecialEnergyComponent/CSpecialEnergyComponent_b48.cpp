@@ -2,7 +2,7 @@
 // (fn_71010c4234). While recovery is on (+0x49), the delay (+0x4c) first runs up to the tunable's
 // fTimeToStartEnergyRecover (+0x24); then the energy (fn_7100a1fa98) moves from +0x44 by +0x40 over
 // the recovery time, the faster one (+0x50) while fn_7100a1f84c's test holds (inlined here), else
-// +0x54. Names and layouts are placeholders.
+// +0x54. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CComponent.h"

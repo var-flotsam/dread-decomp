@@ -1,6 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape: the query segment's tree walk leaf visitor.
-// Intersects the segment with the leaf's edge and reports the contact to the query's sink. Names and
-// layouts are placeholders.
+// Intersects the segment with the leaf's edge and reports the contact to the query's sink.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"

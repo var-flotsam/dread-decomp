@@ -1,6 +1,6 @@
 // In the CCharClassSteamJetComponent unit: fn_71008996ec hands the member at +0x1b8 a counted copy of the owner's (+0x18)
 // name id at +0x30 (fn_7100890754), a copy of fn_710090f4a8 with another member offset (CLogicActionTriggerComponent.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CTakumakuDashAttack's unit: ends the dash. Counts down how long the target may stay behind or be missing, picks
 // the stopping action (turning or not) once it is time or the wall is near, plays it and, when it turns, faces the
-// navigation the other way. Whether the dash ended. Names and layouts are placeholders.
+// navigation the other way. Whether the dash ended. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

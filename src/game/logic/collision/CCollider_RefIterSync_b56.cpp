@@ -1,4 +1,4 @@
-// Sync of the iterators of CCollider_RefIter_b56.h.
+// Sync of the iterators of CCollider_RefIter_b56.h. Inferred names, layouts and comments are unchecked unless marked.
 #include "CCollider_RefIter_b56.h"
 
 void fn_7100d3d538(UnkRefListIter_b56<0>* self) { self->Sync(); }

@@ -1,5 +1,5 @@
 // Grows a growable array of words to the requested element count and zero-fills the new elements;
-// a smaller request only shortens the count.
+// a smaller request only shortens the count. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

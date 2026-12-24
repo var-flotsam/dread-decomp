@@ -1,6 +1,6 @@
 // Unit 263's static initialiser: the two header string ids every unit copies ("binaries",
 // "sources", after a u32 6), the minimap render pass ids and the "MINIMAP" id, each registered
-// for destruction. Names and layouts are placeholders.
+// for destruction. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

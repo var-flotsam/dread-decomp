@@ -1,6 +1,6 @@
 // CCharClassAttackComponent (unit 1185): the destructor. Frees the string-id array and the id table,
-// releases the string ids, then runs the char-class component's destructor. Names and layouts are
-// placeholders.
+// releases the string ids, then runs the char-class component's destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

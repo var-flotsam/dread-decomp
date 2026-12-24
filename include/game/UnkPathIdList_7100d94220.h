@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkPathIdList_7100d94220: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkPathIdList_7100d94220: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

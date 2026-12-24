@@ -1,5 +1,6 @@
 // CTrainUsableComponent's unit (tools/tu_map.py unit 1604): the constructor. On the usable base: the
-// vtable, four empty string ids (one apart from the other three) and two flags. Names and layouts are placeholders.
+// vtable, four empty string ids (one apart from the other three) and two flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CTrainUsableComponent.h"
 #include "game/CUsableComponent.h"

@@ -1,6 +1,6 @@
 // Initialises an object: runs the base initialisation, clears four words at 0x5c and sets a
 // three-bit flag set to "all bits" (the complement of a shared empty set, both lazily created
-// statics).
+// statics). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkInitRecord_0x5c.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

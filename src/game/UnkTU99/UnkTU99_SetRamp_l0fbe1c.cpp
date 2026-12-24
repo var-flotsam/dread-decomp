@@ -1,5 +1,5 @@
 // Unit 99 (CTunableSoundSystemATK): sets a channel's target value, ramping to it over a duration.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU99.h"
 #include "types.h"

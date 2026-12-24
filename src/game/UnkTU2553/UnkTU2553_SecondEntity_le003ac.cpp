@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): returns the game manager's second entity, creating it from its
 // character class first (turned a quarter turn and switched off) when the weak reference to it is empty.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

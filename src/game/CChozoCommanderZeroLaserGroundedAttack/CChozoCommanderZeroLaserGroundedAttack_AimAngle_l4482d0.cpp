@@ -1,6 +1,6 @@
 // CChozoCommanderZeroLaserGroundedAttack: asks the owner's aim action for the "DC_Shot" angle towards the
 // position held in the attack and returns it in radians, mirrored into [-pi/2, pi/2] in state 5, or 0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

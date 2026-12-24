@@ -2,7 +2,7 @@
 // CSamusModelUpdaterComponent that goes with this component's actor (+0x30): the player's
 // (fn_7100defcd4) when the actor is not the player, else the one of the object at +0x10 of the game
 // manager's +0x29a0 entry; it hands it `id` (fn_7100938ebc), then runs fn_710093aad0.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"

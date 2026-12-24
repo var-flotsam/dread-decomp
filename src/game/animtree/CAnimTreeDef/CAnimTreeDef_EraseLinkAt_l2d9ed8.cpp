@@ -1,6 +1,6 @@
 // animtree::CAnimTreeDef's unit: erases the TAnimTreeLinkDef (a pair of string ids) an index iterator names from a
 // base::global::CRntVector: destroys it, then moves each later link down one and destroys the moved-from one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

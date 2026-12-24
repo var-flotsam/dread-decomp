@@ -1,6 +1,6 @@
 // CEmmyProtoAIComponent's unit (tools/tu_map.py unit 791): runs fn_71005417b0, then clears the two
 // words at +0x720 and +0x728 of the game manager (include/game/UnkGameManager.h, inside its
-// placeholder padding). Names are placeholders.
+// placeholder padding). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 
 // The two words, seen through a layout of this file's own.

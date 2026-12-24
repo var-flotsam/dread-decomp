@@ -1,5 +1,5 @@
 // CPoisonFlyDiveAttack's unit: probes the collision tree along the dive direction (100 units from the
-// owner's position) and, on a hit, gives the hit. Names and layouts are placeholders.
+// owner's position) and, on a hit, gives the hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"

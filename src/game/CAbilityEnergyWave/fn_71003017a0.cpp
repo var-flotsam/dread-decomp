@@ -1,4 +1,5 @@
 // Calls virtual slot 0x128 on each child object of the array at +0x40, collecting a result through an out parameter.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityLayout.h"
 #include "types.h"
 

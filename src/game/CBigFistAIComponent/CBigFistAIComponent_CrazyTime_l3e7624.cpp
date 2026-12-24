@@ -1,6 +1,6 @@
 // CBigFistAIComponent unit: the time (in seconds) at which the current "crazy" animation's crazy tracks end,
 // cut short by its first auto-lock-on-forbidden track; -1 without animations, 0 without the animation.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

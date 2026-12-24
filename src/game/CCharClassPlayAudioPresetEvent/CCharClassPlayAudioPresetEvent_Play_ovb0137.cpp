@@ -1,5 +1,5 @@
 // CCharClassPlayAudioPresetEvent's unit (tools/tu_map.py): the event's run. The preset (+0x18) is resolved on first use from "audiopreset:system/snd/presets/" and the name at +0x10, then played on the owner (fn_7100d7c45c) with the parameters at +0x30.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

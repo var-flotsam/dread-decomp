@@ -1,5 +1,6 @@
 // Unit 2557 (tools/tu_map.py): the loading screen's constructor (fn_7100e0f89c): an array of 17 entries
-// of 0x18 bytes, a few flags and a block of seven words, all cleared. Names and layouts are placeholders.
+// of 0x18 bytes, a few flags and a block of seven words, all cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2557.h"
 #include "types.h"
 

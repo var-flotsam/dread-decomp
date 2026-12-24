@@ -1,4 +1,5 @@
 // CGoliathAttack's destructor: its listener (+0x48), its string id (+0x40), then CAttack's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 
 extern void* g_unk_7101a4c108[];  // CGoliathAttack's vtable

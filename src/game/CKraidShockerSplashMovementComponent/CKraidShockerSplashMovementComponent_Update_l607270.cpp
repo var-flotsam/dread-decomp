@@ -1,6 +1,7 @@
 // CKraidShockerSplashMovementComponent's unit: after the base movement update the owner faces along the
 // velocity; then, while both ends are present, the splash's four effect parts follow the two ends as a timer
-// runs, and once one end is gone the parts are switched off. Names and layouts are placeholders.
+// runs, and once one end is gone the parts are switched off.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/color/CColor4F.h"

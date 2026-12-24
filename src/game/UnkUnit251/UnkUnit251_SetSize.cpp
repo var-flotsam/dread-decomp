@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 251 (no class hint): stores a size (+0x4) and, for the sizes 0x80, 0x100,
 // 0x200 and 0x400, the matching code (1, 2, 3, 5) in the part held at +0x78 (+0x20).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSizePart251 {

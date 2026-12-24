@@ -1,6 +1,6 @@
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c87958 names each 0xa0-byte entry after its file path:
 // the file's name without its extension, or, for a file whose name starts with "actor", the name of the
-// folder it is in. Names and layouts are placeholders.
+// folder it is in. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntString.h"

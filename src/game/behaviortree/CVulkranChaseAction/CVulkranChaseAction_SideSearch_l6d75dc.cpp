@@ -1,6 +1,6 @@
 // CVulkranChaseAction's unit: runs the path follower's side search (fn_710035e8d8) from the actor toward its
 // target, and gives the point of the path it finds and the side when it found an edge there.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"

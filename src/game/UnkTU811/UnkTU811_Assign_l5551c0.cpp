@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): fn_71005551c0 copies one fixed-capacity list of string ids over
 // another: the ids both hold are assigned, the other's extra ids are appended, and the count taken.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

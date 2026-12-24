@@ -1,6 +1,6 @@
 // UnkTU1126: steers the owner's movement towards the goal, or towards a point 150 further along the path when there
-// is one, looking along the way or as the request says; marks the request done once the target is in range. Names
-// and layouts are placeholders.
+// is one, looking along the way or as the request says; marks the request done once the target is in range.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

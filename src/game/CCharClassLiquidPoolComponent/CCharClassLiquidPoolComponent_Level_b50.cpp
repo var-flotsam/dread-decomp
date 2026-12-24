@@ -1,7 +1,7 @@
 // CCharClassLiquidPoolComponent unit (tools/tu_map.py, the name from reflection): after fn_7100a45ac4,
 // moves the level (+0xc50) from its start (+0xc54) towards the target (+0xc58) over the duration at
 // +0xc5c, advancing the elapsed time (+0xc60) by `dt`, then applies it (fn_7100900928); nothing happens
-// once the level is within 1e-5 of the target. Names and layouts are placeholders.
+// once the level is within 1e-5 of the target. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "types.h"

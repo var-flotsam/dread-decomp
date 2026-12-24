@@ -1,7 +1,8 @@
 // CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py): clears the counter at +0x2e8, sends the owner's
 // (+0x8) character class (+0x220) a request (descriptors as UnkSpitSend), sets the owner's timeline
 // (+0x2e8) value for a fixed id (g_unk_7101649b10) to the all-bits mask, then hands the block at +0x2f0 to
-// the owner's CCooldownXBossAIComponent (+0x240) vf_0x838. Names are placeholders.
+// the owner's CCooldownXBossAIComponent (+0x240) vf_0x838.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

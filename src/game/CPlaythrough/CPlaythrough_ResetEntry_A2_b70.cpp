@@ -1,6 +1,6 @@
 // CPlaythrough's unit (tools/tu_map.py): replaces an owning pointer with the one at +8 of `other` and deletes
 // the previous entry (its owned object at +0x30, then its string id at +8, released as base::file::
-// UnkDeviceName). Names and layouts are placeholders.
+// UnkDeviceName). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CDeviceQueue.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

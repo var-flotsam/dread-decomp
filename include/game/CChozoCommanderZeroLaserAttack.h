@@ -2,7 +2,7 @@
 
 // CChozoCommanderZeroLaserAttack: functions of this translation unit that other files call (tools/tu_map.py unit 659,
 // 0x710044383c-0x7100445ef0). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkZeroLaserAttack_b47;

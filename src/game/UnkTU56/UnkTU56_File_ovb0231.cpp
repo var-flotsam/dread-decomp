@@ -1,5 +1,5 @@
 // Unit 56 (tools/tu_map.py; base::global::CRntFile's neighbours, base/global/CRntFile.h): the line reader
-// and the copy constructor. Names and layouts are placeholders.
+// and the copy constructor. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

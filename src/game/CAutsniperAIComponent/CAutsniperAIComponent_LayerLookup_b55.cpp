@@ -1,5 +1,6 @@
 // CAutsniperAIComponent's unit (fn_71003db2c4 and its copy fn_71003db3cc): looks up an anim-tree node by a fixed key in a flat map (parallel
-// key and value arrays) and, when it is a CLayerNode, forwards the value to it. Names are placeholders.
+// key and value arrays) and, when it is a CLayerNode, forwards the value to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsniperAIComponent.h"

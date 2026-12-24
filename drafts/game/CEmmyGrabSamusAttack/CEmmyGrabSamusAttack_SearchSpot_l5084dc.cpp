@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit (tools/tu_map.py unit 800): looks for a stretch of floor wide enough for two bodies side
 // by side, below the spot's point: drops onto the navigation mesh, walks along its sides both ways to the nearest one
-// that can be stood on, and places the two bodies there. Names and layouts are placeholders.
+// that can be stood on, and places the two bodies there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

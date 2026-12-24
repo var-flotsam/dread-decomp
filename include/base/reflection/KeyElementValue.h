@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The pair a collection's key-element iterators yield, the key and the element as they are read

@@ -1,7 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): a load request that came through: when the
 // loaded profile has its three properties, copies the reserve tanks' flags from the archive to the group table, closes
-// the two GUI flag objects, hands the groups to the blackboard at +0xab0 and tells the script. Names and layouts are
-// placeholders.
+// the two GUI flag objects, hands the groups to the blackboard at +0xab0 and tells the script.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistry.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/global/CRntString.h"

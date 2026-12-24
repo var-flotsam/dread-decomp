@@ -1,7 +1,7 @@
 // Iterator increments of two reflected arrays of refcounted pointers: step the index and element
 // and re-point the cached value at them, releasing a value it owned (fn_7100236ff4 and
 // fn_7100237494). fn_710011aa2c is the same for larger elements. Called only through their
-// collection function tables.
+// collection function tables. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"

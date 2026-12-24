@@ -1,6 +1,6 @@
 // Follows a transform (Transform, include/game/UnkXformNode.h): when its matrix differs from the
 // copy kept at +0xa4, passes its translation to the sphere at +0x20 (fn_7100216978) and takes a
-// new copy of the matrix.
+// new copy of the matrix. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

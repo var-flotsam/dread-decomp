@@ -1,6 +1,7 @@
 // CFrozenComponent's unit (tools/tu_map.py unit 1260): the frozen component's constructor. After the
 // component base constructor it sets the vtable, a listener, four numbered stages, a timer-like member,
-// three engine arrays (flags 0xf) and a callback link back to itself. Names and layouts are placeholders.
+// three engine arrays (flags 0xf) and a callback link back to itself.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

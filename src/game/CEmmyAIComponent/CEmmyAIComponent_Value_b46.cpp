@@ -1,6 +1,6 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): 0 while the timer at +0x29418 runs
 // (fn_710002fb70) or the flag at +0x29f26 is set, else the base AI component's value
-// (fn_710110f6d8). Names and layouts are placeholders.
+// (fn_710110f6d8). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU39.h"
 #include "types.h"
 

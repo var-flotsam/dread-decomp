@@ -1,6 +1,7 @@
 // CUsableComponent's unit (tools/tu_map.py unit 1607): the use by an actor. When the component cannot be used
 // it shows "ShowDialogCanNotUse"; otherwise it picks one of its two animation prefixes, stops what the user is
-// doing, starts the side animation and the use, and lists itself. Names and layouts are placeholders.
+// doing, starts the side animation and the use, and lists itself.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit: resizes an array of 12-byte records to `n` entries: it grows
 // to exactly `n` (the records copied word by word) and the new records are zeroed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"

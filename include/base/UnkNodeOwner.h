@@ -5,7 +5,8 @@
 // with its own allocator at +0x38). Its destructor (fn_71002f2974,
 // src/game/CPlaythroughDef/fn_71002f2974.cpp, and the copies for other node types) frees the nodes
 // and the sub-object's block, then the base part runs the list cleanup again. Each user names its
-// node type (the offset of the next link) and the two vtables. Names and layouts are placeholders.
+// node type (the offset of the next link) and the two vtables.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"

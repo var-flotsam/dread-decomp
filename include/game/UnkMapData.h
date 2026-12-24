@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_7100e8d8b0 returns it to both; views of 14040384 and 14040904 bytes whose shared offsets agree). Names and layouts are placeholders.
+// One object that 2 files viewed in part (fn_7100e8d8b0 returns it to both; views of 14040384 and 14040904 bytes whose shared offsets agree).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/global/CStrId.h"
 

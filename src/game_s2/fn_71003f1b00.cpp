@@ -1,6 +1,7 @@
 // Runs fn_7100360b84 (with the pointer and mode it is given) and requires the owner's position object to exist. When the owner's object at
 // +0x240 is a Bigkran AI component and that all held, passes the negation of its fn_71003f4bc0
 // to fn_71003f1ba8 (a tail call). Otherwise returns the combined result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"

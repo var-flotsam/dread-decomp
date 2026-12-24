@@ -1,6 +1,6 @@
 // CGroundShockerAIComponent's unit: finds (or creates) the owner's ground collider and, when the model reports a
-// ground point below the owner, spans the collider's box from that point up to the owner. Names and layouts are
-// placeholders.
+// ground point below the owner, spans the collider's box from that point up to the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CModelUpdaterComponent.h"

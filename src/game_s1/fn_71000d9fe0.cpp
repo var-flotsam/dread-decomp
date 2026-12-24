@@ -1,7 +1,7 @@
 // Copies of fn_7100e7224c and fn_7100e7232c (src/game_aca57c/fn_7100e4ee60.cpp) for a table of records holding only a
 // string id, naming their own callees and data (the comments are adapted from the original's): fn_71000d9fe0,
 // fn_71000da0c0. The table's Begin and End, which point an iterator value at the first key and value or one past the
-// last.
+// last. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,7 +1,7 @@
 // Unit 2702 (hint CAIComponent): the AI component's base handler of its owner's death. Notes where it died and
 // the direction the blow came from, plays the death timelines that fit the damage (or lets the drop handler take
-// over), hands out the drop when a frozen owner shatters and takes the owner off the manager's list. Names and
-// layouts are placeholders.
+// over), hands out the drop when a frozen owner shatters and takes the owner off the manager's list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

@@ -1,6 +1,6 @@
 // Unit 1303 (tools/tu_map.py, no name hint; next to CGunComponent::CTunableGunComponent): returns the
 // parameter record of a gun kind (1-3), refreshed from the gun tunable's pair of values for that kind,
-// or null. Names are placeholders.
+// or null. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
 

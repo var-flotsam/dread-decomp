@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (both pass it to fn_7100745440, declared in game/UnkTU1159.h; both views are 0x184 bytes). Names and layouts are placeholders.
+// One object that 2 files viewed in part (both pass it to fn_7100745440, declared in game/UnkTU1159.h; both views are 0x184 bytes).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTarget {

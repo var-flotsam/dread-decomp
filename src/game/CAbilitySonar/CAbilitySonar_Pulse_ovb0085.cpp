@@ -4,8 +4,8 @@
 // model and pulse paths (fn_710033652c), and the pool's factories for models and switch objects
 // (fn_7100339900, fn_7100339d48: the object is filed in the pool's chained hash map, keyed by its scene
 // node at +0x8, as in src/game/UnkUnit347/UnkUnit347_Add_A1_b72.cpp; when the path is set and the
-// resource does not load (fn_7100339a50, fn_7100339ea0 in CAbilitySonar.cpp) the object is deleted). Names
-// and layouts are placeholders.
+// resource does not load (fn_7100339a50, fn_7100339ea0 in CAbilitySonar.cpp) the object is deleted).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkCountedArray.h"
 #include "base/UnkPooledStrId.h"

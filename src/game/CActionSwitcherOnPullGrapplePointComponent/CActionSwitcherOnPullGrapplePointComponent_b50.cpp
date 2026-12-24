@@ -1,7 +1,8 @@
 // CActionSwitcherOnPullGrapplePointComponent unit (tools/tu_map.py). fn_71008261e0: after the
 // base test (fn_710082cb24) passes and the switcher isn't on (+0x98), a pull counts when it comes
 // from the grapple point its definition (+0x90) names (+0x78) and is at least as strong (+0x20 of
-// the message, by size) as the definition's threshold (+0xa0). Names and layouts are placeholders.
+// the message, by size) as the definition's threshold (+0xa0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPullableGrapplePointComponent.h"
 #include "types.h"
 

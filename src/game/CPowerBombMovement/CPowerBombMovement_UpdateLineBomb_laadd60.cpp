@@ -1,7 +1,7 @@
 // CPowerBombMovement unit (tools/tu_map.py unit 1612): the line bomb's update. After the bomb's own update, an
 // exploded bomb runs on in four steps of 0.1 s: each step finds which of the next four of the twelve points around
 // the bomb can be reached, and opens or closes them. The explosion at each open point then grows and hits what it
-// reaches. Names and layouts are placeholders.
+// reaches. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "game/CPowerBombMovement.h"

@@ -1,7 +1,7 @@
 // Destructors (complete and deleting) in the CCharClassGoliathXAIComponent unit (vtable
 // 0x7101a4b340): the members at +0x720 and +0x628 (fn_71005839ac, fn_71005835c0), then the base's
 // vtable (0x7101a4c200), its member at +0x530 (fn_710058d990) and the base destructor fn_710041a230.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/CCharClassBossAIComponent.h"

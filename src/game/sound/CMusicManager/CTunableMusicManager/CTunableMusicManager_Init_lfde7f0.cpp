@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: its static initialiser (the unit header, the
 // CMusicManager class, the tunable, and the music definition and test stream paths).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection.h"

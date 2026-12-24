@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): creates the game manager's two helper entities from their
-// character classes when the weak references to them are empty, and returns the first. Names and layouts are
-// placeholders.
+// character classes when the weak references to them are empty, and returns the first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

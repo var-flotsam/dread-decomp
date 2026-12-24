@@ -1,7 +1,7 @@
 // Unit 399 (animtree, near CAnimatedNode): looks an entry up by key in the node's flat map
 // (values +0x78, keys +0x80, count +0x88), hands it to fn_71002dfa18, refreshes the node
 // (fn_71002dfaf0), then passes the entry's +0x28 object to the owner's (+0x70) listener at +0x8.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/animtree/CAnimTreeNode.h"
 #include "types.h"
 

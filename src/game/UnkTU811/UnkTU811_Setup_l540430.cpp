@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): sets the E.M.M.I.'s AI up after the base step: resets its members
 // and switches, names the current area "default", sets a model flag, watches the owner's life part, takes
-// its ranges from the tunables and puts 200 into the animation's bag. Names and layouts are placeholders.
+// its ranges from the tunables and puts 200 into the animation's bag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassTweakPlayRateTrack.h"

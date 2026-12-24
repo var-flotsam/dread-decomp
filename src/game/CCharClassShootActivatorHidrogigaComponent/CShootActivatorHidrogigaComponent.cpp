@@ -2,7 +2,7 @@
 // (fn_7100890ae4), looks the owner's object up (fn_71005c1008); on the first pass (state 1) takes
 // the handle fn_7100353be8 builds from +0x588 into the slot at +0x5b8 and moves to state 2, then
 // gives the object the slot's target refers to a back pointer (+0xa0). Clears the flag at +0x601.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"

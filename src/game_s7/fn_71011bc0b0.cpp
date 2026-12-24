@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for a list of object pointers (through its own iterator
 // class), largest key first: the s32 at +0x140, or the one at +0x13c while that is INT32_MAX. The
 // field at +0x140 is a union member, so the inserted element's key is read again after each store
-// as in the game. Names and layouts are placeholders.
+// as in the game. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "UnkIter.h"
 #include "types.h"

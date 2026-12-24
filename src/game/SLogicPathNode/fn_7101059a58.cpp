@@ -1,5 +1,6 @@
 // SLogicPathNode unit: erase element `index` of an array of 0x20-byte polymorphic path points: destroy it,
-// then move each later element down one and destroy the moved-from one. Names and layouts are placeholders.
+// then move each later element down one and destroy the moved-from one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/SLogicPathNode.h"
 #include "game/UnkPathPointVec.h"
 #include "types.h"

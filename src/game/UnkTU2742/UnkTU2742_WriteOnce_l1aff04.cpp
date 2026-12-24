@@ -1,5 +1,6 @@
 // Unit 2742: writes a 4D vector into a property bag under a key that has no record yet: the value
-// goes to the end of the stream and a record of kind 'w' is appended. Names and layouts are placeholders.
+// goes to the end of the stream and a record of kind 'w' is appended.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "base/math/CVector4D.h"
 #include "game/PropertyBag.h"

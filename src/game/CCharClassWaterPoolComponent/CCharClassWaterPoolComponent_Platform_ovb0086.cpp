@@ -1,7 +1,7 @@
 // CCharClassWaterPoolComponent's unit (tools/tu_map.py): the copy assignment of the callback-set array
 // iterator's cached value (fn_710090c404), the start that links the pool's platform through its weak
-// handle (fn_7100909368) and the component's destructor (fn_7100908424). Names and layouts are
-// placeholders.
+// handle (fn_7100909368) and the component's destructor (fn_7100908424).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"

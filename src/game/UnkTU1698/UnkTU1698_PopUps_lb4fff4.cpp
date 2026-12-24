@@ -1,6 +1,7 @@
 // Unit 1698 (tools/tu_map.py, no name hint): a GUI screen's set-up: hands its root to the owner, resets its
 // fade values, and when the user data asks for any mode or rush pop-up, clears its word and adds its key to
-// the GUI root's key list; then shows its three children. Names and layouts are placeholders.
+// the GUI root's key list; then shows its three children.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

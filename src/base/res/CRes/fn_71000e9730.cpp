@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkCloneHelpers.h"

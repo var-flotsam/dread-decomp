@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: one step of a climb along navigation-mesh cell sides, a callback over a side: stops at
 // sides that turn down, turn too sharply or rise too far, probes the headroom at the top of a wall and records
-// the points to land on. Names and layouts are placeholders.
+// the points to land on. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

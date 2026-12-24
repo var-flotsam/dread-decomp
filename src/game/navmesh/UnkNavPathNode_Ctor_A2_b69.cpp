@@ -1,5 +1,6 @@
 // The navigation search node's unit (unit 358, src/game/navmesh/UnkNavPathNode.cpp): the constructor that
 // takes the cell, side, kind and position (fn_71002871cc and fn_7100287298 in one).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavPathNode.h"

@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit (1277): adds a target to the 16 nearest kept in a fixed array, then sorts them
-// nearest first (fn_710081ccd0); returns 1 added, 3 added and now full, 2 the array was full. Names and layouts
-// are placeholders.
+// nearest first (fn_710081ccd0); returns 1 added, 3 added and now full, 2 the array was full.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkCountedArray.h"

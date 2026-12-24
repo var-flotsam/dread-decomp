@@ -1,4 +1,5 @@
 // Node routine that calls fn_71004c1894, fn_7100d62b04, sets its vtable and initialises or clears fields.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

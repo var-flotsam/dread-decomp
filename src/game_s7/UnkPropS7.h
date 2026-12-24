@@ -3,8 +3,8 @@
 // A named setting passed to an object's property handler: the handler compares the property's
 // name with keys from the id table built by fn_7100031894, then reads the value from the
 // property's stream or writes it there. Handlers return a u32 flag (whether the property was
-// handled): with bool, returning the base handler's result would mask it first. Names and
-// layouts are placeholders.
+// handled): with bool, returning the base handler's result would mask it first.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

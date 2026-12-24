@@ -1,5 +1,6 @@
 // Unit 266 (tools/tu_map.py): a constructor of an object with a vtable, a few cleared fields, an identity
-// matrix at +0x6c, two arrays (flags 8) and a helper object. Names and layouts are placeholders.
+// matrix at +0x6c, two arrays (flags 8) and a helper object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/math/Matrix44.h"

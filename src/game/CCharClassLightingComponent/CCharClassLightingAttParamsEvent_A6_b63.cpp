@@ -1,6 +1,7 @@
 // CCharClassLightingAttParamsEvent unit (tools/tu_map.py, the name from reflection): the same code as
 // fn_7100bbd750 (CCharClassLightingSetColorEvent_b51.cpp), handing the light's hash, the parameters at +0x18
-// and the value at +0x28 to fn_71008e7f18 (CCharClassLightingComponent.cpp). Names and layouts are placeholders.
+// and the value at +0x28 to fn_71008e7f18 (CCharClassLightingComponent.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1376.h"
 #include "types.h"

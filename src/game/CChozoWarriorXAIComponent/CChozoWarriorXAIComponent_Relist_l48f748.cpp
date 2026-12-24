@@ -1,7 +1,7 @@
 // CChozoWarriorXAIComponent unit: runs the base handler (fn_710049b40c, its flag off) and then, once, when
 // the pending flag (+0x15502) is set and the component's entry (+0x14d08) is already in the other object's
-// list (+0x28), clears the flag and moves the entry to the front of that list. Names and layouts are
-// placeholders.
+// list (+0x28), clears the flag and moves the entry to the front of that list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "types.h"
 

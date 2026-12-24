@@ -1,7 +1,7 @@
 // CBossAIComponent's unit (tools/tu_map.py unit 549): the lazily resolved weak link of a boss's
 // door-lock entries (fn_71003b0c4c) and the walks over those entries that notify or lock the doors,
 // the colour-slot timer and its update, the active/inactive timers that hand the camera back, the
-// slot blink and the death handling. Names and layouts are placeholders.
+// slot blink and the death handling. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

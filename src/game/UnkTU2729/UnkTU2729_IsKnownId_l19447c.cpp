@@ -1,5 +1,5 @@
 // Unit 2729: whether a string id is one of eleven fixed names of the game manager's id table.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"

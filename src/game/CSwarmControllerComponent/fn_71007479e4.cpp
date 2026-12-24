@@ -1,7 +1,7 @@
 // CSwarmControllerComponent unit (tools/tu_map.py unit 1163): the controller's destructor. It destroys
 // the members in reverse (dictionaries, arrays of arrays and named arrays, the refcounted object at
 // +0xe8, the callback set at +0x40), then runs the component base's destructor (fn_71010c4194).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

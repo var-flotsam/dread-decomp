@@ -2,7 +2,7 @@
 // (fn_7100394bd0) it clears +0x3b and, when the effect name (+0x30) is set and the owner (+0x18) has a
 // world (+0x280) in which the named effect (by its hash, +0x30 of the name's data) is live, keeps it
 // (+0x40), switches its emission on (fn_7100146dac) or off (fn_7100146e60) after +0x38, and marks
-// +0x3b; otherwise forgets it. Names and layouts are placeholders.
+// +0x3b; otherwise forgets it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkSwitchObject.h"

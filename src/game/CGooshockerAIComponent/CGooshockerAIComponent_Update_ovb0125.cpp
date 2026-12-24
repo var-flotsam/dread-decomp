@@ -1,8 +1,8 @@
 // CGooshockerAIComponent's unit (tools/tu_map.py unit 854): the update (fn_710059e384). After the base
 // update, the shock timer (+0x148c8) runs out by waking the owner's part, fading the shock sound and, with
 // no charges left, stopping (fn_710059aa2c); the second timer (+0x148e4) sets the "on" timeline unless the
-// flag at +0x148e8 defers it; a pending move (+0x148e1) goes to the owner's AI (fn_71010d08d4). Names and
-// layouts are placeholders.
+// flag at +0x148e8 defers it; a pending move (+0x148e1) goes to the owner's AI (fn_71010d08d4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSound.h"
 #include "game/CAutomperAutomaticIrradiationAttack.h"
 #include "game/CElectrifyingAreaComponent.h"

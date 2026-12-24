@@ -1,5 +1,5 @@
 // Unit 268: finds or hands out a pooled object for an owner from a slot table.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkOwnerInfo {

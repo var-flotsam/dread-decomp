@@ -1,6 +1,7 @@
 // CGobblerAIComponent (tools/tu_map.py): after the base AI handler, sends the owner's animation (+0x220 of the
 // owner at +0x30) a mode-2 request whose descriptor depends on how far apart along x the owner and the other
-// actor are (600 or more, 500 to 600, 400 to 500, closer). Names and layouts are placeholders.
+// actor are (600 or more, 500 to 600, 400 to 500, closer).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cmath>
 
 #include "../../../src/game_s2/UnkSpitSend.h"

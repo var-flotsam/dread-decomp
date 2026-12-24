@@ -1,6 +1,6 @@
 // Unit 237: rebases a block of linked lists after it was copied from oldBase to its current address,
 // rewriting every stored pointer so it points into the block at newBase.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // Moves a pointer that points into a block at `from` to the same place in a block at `to`.

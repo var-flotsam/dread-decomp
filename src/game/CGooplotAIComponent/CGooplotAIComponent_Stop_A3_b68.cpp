@@ -3,7 +3,7 @@
 // owner (+0x30); then it sets the owner's movement (+0x218) velocity (+0x10c) to the zero vector and its
 // speed (+0x118) to that vector's length, applies it with fn_71010d08d4, sets the two flags of
 // src/game/CGooplotAIComponent/CGooplotAIComponent_Reset_b49.cpp on the component at +0x228 and calls
-// slot 0x180 of the owner's +0x1b8 with (1, false). Names and layouts are placeholders.
+// slot 0x180 of the owner's +0x1b8 with (1, false). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

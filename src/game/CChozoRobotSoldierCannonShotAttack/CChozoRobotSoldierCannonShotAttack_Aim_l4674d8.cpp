@@ -1,6 +1,6 @@
 // CChozoRobotSoldierCannonShotAttack's unit: the cannon's shot matrix for an aim angle, taken from the
 // sampled table g_unk_71726cb9c8 (one sample per degree), turned by the frame's rotation and moved to its
-// translation; identity until the table is sampled. Names and layouts are placeholders.
+// translation; identity until the table is sampled. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkTU54.h"

@@ -1,6 +1,6 @@
 // Unit 2584: updates every entry of a reference-counted list with the time step and removes the
 // entries that have finished (inactive and out of time), moving the last entry into the gap.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntry_lf04520 {

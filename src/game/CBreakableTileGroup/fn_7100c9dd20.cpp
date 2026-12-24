@@ -1,6 +1,6 @@
 // CBreakableTileGroup's unit: the destructor of one 0xa8-byte breakable tile (game/UnkBreakableTile.h):
 // removes its render object, then its three id/path slots (last first) and its name id go.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBreakableTile.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

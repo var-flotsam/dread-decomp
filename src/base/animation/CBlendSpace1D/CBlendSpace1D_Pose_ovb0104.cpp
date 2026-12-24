@@ -2,7 +2,7 @@
 // (its entries are a vector of positions with shared sources; the mask at +0x40 comes from two
 // guarded statics), the pose blend of its two current inputs, and the two shared_ptr constructors
 // from a unique_ptr with a std::function deleter whose control blocks UnkSharedFunctionDtors.cpp
-// covers. Names and layouts are placeholders.
+// covers. Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 #include <functional>
 

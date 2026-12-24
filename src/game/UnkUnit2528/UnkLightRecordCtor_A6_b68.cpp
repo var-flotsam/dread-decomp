@@ -1,6 +1,6 @@
 // Unit 2528 (no name hint, between the light definitions' units): two identical constructors of a 0x60-byte
 // record: a word 1, string ids "Light" and "", cleared values and two floats of 1 (+0x3c and +0x58).
-// Names and the layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU0.h"
 #include "types.h"
 

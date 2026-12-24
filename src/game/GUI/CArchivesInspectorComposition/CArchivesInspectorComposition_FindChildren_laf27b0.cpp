@@ -1,7 +1,7 @@
 // GUI::CArchivesInspectorComposition's unit (tools/tu_map.py unit 1651): fn_7100af27b0 runs the base
 // composition's set-up and, the first time, finds its children: the "Content" container and in it the
-// "Image" sprite and the "Label-Number", "Label-Left" and "Label-Right" labels. Names and layouts are
-// placeholders.
+// "Image" sprite and the "Label-Number", "Label-Left" and "Label-Right" labels.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

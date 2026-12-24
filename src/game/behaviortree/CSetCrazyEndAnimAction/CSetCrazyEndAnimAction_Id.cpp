@@ -1,6 +1,6 @@
 // behaviortree::CSetCrazyEndAnimAction's unit (tools/tu_map.py unit 453): the string id at +0x168
 // of the record that the owner's (+0x18) +0x240 object holds at +0x1610, or the global empty id when
-// a link is missing. Names are placeholders.
+// a link is missing. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

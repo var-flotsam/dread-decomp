@@ -2,8 +2,8 @@
 
 // A chained hash map as some reflected collections use it: an allocator at +0, the entry count
 // at +0xc, the bucket array at +0x10 (used/allocated counts at +0x18/+0x1c, its allocator at
-// +0x30) and a list of all nodes (+0x38/+0x40; the walk starts at +0x40). Layout and names are
-// placeholders inferred from the code.
+// +0x30) and a list of all nodes (+0x38/+0x40; the walk starts at +0x40).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <string.h>
 

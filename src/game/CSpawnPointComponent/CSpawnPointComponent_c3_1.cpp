@@ -1,7 +1,7 @@
 // CSpawnPointComponent unit (tools/tu_map.py): equality of two vectors of links (reflection:
 // CRntVector<CGameLink<CActor>>, the type of the component's tXCellTransformTargets and
 // tDynamicSpawnPositions). Each link is resolved first (game/CGameLink.h); links are equal when their
-// targets are. Names and layouts are placeholders.
+// targets are. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CBatalloonAIComponent.h"

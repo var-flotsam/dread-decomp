@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent unit: turns a position inside the boss's area into a -1..1 aim, moves the
 // current aim towards it by a step of the lava drops attack's speed, and writes it as hFactor/vFactor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // Unit 2571: stores three counters under their names in the game manager's blackboard (section 0x229
-// of the reflection id table), unless the blackboard is locked. Names and layouts are placeholders.
+// of the reflection id table), unless the blackboard is locked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

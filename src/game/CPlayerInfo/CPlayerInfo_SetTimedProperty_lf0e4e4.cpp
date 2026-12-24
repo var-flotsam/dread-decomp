@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): sets a property of a timed entry: finds (or adds, starting
 // at the frame timer's time) the entry under `name` in the map at +0x320, then finds (or adds) its value under
-// `key` and hands it `value` (fn_710002fd10). Names and layouts are placeholders.
+// `key` and hands it `value` (fn_710002fd10). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

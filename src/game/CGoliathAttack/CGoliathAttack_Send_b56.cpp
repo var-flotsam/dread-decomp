@@ -1,7 +1,7 @@
 // Three sends in the CGoliathAttack unit to the owner's sub-object (+0x220 of the owner at +0x8),
 // descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). fn_710058e94c sends the hash of the
 // sub-object's id at +0x2b8 with mode 1 and clears the state at +0x28; the other two try a fixed
-// request with mode 0 first and fall back to it. Names are placeholders.
+// request with mode 0 first and fall back to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "types.h"

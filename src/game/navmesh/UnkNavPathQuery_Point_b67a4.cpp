@@ -1,7 +1,7 @@
 // A path query (tools/tu_map.py unit 1130, no class name), as UnkNavPathQuery_b50.cpp's fn_7100707c80:
 // when the path at +0x12ac0 is active and the current node (index at +0x37fc8 into 0x120-byte entries at
-// +0x12ad4) has both links set, copies the node's point (+0x24) out and answers true. Names and layouts
-// are placeholders.
+// +0x12ad4) has both links set, copies the node's point (+0x24) out and answers true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPathList_b67a4 {

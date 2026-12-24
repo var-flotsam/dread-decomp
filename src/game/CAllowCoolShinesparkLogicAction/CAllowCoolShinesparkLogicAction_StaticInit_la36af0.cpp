@@ -1,6 +1,6 @@
 // Static initialiser of CAllowCoolShinesparkLogicAction's unit: the header, the class registration, and the
 // vectors of EShinesparkTravellingDirection and ECoolShinesparkSituation with their iterator value types.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeGlobals.h"

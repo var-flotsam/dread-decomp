@@ -1,6 +1,6 @@
 // UnkTU1428: adds to the ball's velocity a direction, turned by the side of the contact, times a speed
 // eased between two limits over time; on the top end of some edges the push follows the touched actor's
-// facing. Names and layouts are placeholders.
+// facing. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

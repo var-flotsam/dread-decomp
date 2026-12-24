@@ -1,6 +1,7 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): finishes a change of sub-area. In state 3 it first shows
 // the new sub-area, hands it to the camera and the environment and tells everyone; then it hides the previous
-// one, restores the faded render items and runs the listeners. Names and layouts are placeholders.
+// one, restores the faded render items and runs the listeners.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

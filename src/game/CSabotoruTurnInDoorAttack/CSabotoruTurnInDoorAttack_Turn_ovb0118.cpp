@@ -5,7 +5,7 @@
 // neither. fn_7100673a18: steps the turn: states 1 and 2 go to 3 and 1 (fn_710067342c); in state 3,
 // a CSabotoruAIComponent owner whose door turn (+0x146d8) is not running starts it on the owner's
 // animation (+0x1b8, slots 0x170 and 0x168); otherwise the attack goes to state 4 and plays its end.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

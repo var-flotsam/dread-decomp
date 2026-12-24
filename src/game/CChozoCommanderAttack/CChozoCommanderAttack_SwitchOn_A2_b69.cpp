@@ -1,7 +1,8 @@
 // CChozoCommanderAttack's unit (the name from reflection): finds (once, cached at +0x40) the component with hash
 // 0x8b2dcb0a00297e03 of the owner's (+0x8) object at +0x280 and, unless it is already on, switches it on; then
 // sets the flag at +0x38. As CChozoCommanderBeamBurstAttack's start
-// (src/game/CChozoCommanderBeamBurstAttack/CChozoCommanderBeamBurstAttack_Start_b61.cpp). Names are placeholders.
+// (src/game/CChozoCommanderBeamBurstAttack/CChozoCommanderBeamBurstAttack_Start_b61.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // CAbilityGhostAura's unit: plans the dash and starts it. Picks the side, records the trail the dash follows, lets go
 // of the grapple beam, moves the trail's end onto an edge to hang from or a magnet surface when the movement finds
 // one there, and starts the dash; under water without the gravity suit it only arms the retry delay.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

@@ -1,6 +1,6 @@
 // Unit 281 (base::reflection): finds the first active entry of an item's list, hands its object to
 // the target record and applies it with the entry's vector (or the default one when that is all
-// zero). Names and layouts are placeholders.
+// zero). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "types.h"
 

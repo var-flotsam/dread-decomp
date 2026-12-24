@@ -1,8 +1,8 @@
 // CRodotukSuckAttack unit (tools/tu_map.py unit 990). Its destructors: the vtable, the member at +0x70
 // (fn_7100d62bd8), then the list at +0x28 (its vtable, then each node, which holds a counted reference
 // and the next node, released and freed through the allocator at +0x48; the count and both ends
-// cleared) and CAttack's destructor (fn_71003606c0); fn_710066a4b0 also frees the object. Names and
-// layouts are placeholders.
+// cleared) and CAttack's destructor (fn_71003606c0); fn_710066a4b0 also frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CRodotukSuckAttack.h"

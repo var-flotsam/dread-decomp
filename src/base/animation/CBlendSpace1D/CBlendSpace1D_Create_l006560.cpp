@@ -1,5 +1,6 @@
 // base::animation::CBlendSpace1D's unit: makes the instance of a blend space resource, with an entry per sample
-// of the resource (an animation or another blend space, shared). Names and layouts are placeholders.
+// of the resource (an animation or another blend space, shared).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x7100008bb0, so it is declared under that address before <functional> defines it.

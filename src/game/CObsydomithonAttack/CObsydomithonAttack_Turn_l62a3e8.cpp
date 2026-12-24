@@ -1,6 +1,7 @@
 // CObsydomithonAttack's unit (tools/tu_map.py unit 945): sends the owner's animation the attack's action,
 // picked by whether the target lies behind the owner's facing and whether a charge pose plays; when a turn
-// track takes it, asks the AI to turn toward the owner's side. Names and layouts are placeholders.
+// track takes it, asks the AI to turn toward the owner's side.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

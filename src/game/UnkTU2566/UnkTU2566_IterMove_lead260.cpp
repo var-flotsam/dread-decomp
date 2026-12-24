@@ -1,7 +1,7 @@
 // Unit 2566 (tools/tu_map.py; hint CMinimapManager::CTunableMinimapManager): the move helper (CType+0x38) of
 // the iterator value over the keyed array of 0x118-byte records by u32 key. A record's move: a word, three
 // string ids taken over, plain words and blocks, a string moved (fn_710007eab4) and a string with 0x20 bytes
-// of storage copied. Names and layouts are placeholders.
+// of storage copied. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

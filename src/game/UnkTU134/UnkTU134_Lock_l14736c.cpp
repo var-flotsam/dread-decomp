@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 134: makes a switch object busy, recording off when its owner's member flag
-// is set and on otherwise (off too when the object is not on). Names and layouts are placeholders.
+// is set and on otherwise (off too when the object is not on).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU285.h"
 #include "types.h"

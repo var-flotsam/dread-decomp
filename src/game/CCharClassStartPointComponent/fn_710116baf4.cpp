@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of an object with a name string at 0x40 and a string id
 // at 0x70: restore the vtable, release the id, destroy the string and run the base destructor
 // (fn_71010c4194); the deleting one then frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

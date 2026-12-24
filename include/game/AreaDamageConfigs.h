@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // How an area hurts who is in it: the reflected value types CDamageTriggerConfig (CDamageTriggerComponent's oConfig)

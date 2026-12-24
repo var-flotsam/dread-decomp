@@ -4,7 +4,7 @@
 // fn_7100031894 and read all over the game. Only the slots some hand-written file reads have a member here;
 // their real names are not known. A file that reads a slot as something else than a string id (the id's
 // data as a key record, a property name) says so with a cast where it does.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

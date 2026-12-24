@@ -1,7 +1,7 @@
 // CHeatableShieldEnhanceWeakSpotComponent: its constructor (fn_71007d4f20). The component base
 // constructor fn_71010c4148, the flags at +0x3d (set) and +0x3e (clear) as one halfword, the vtable, the
-// byte at +0x48, then the class-entry pass of base::core::CBaseObject (fn_7100023854). Names and
-// layouts are placeholders.
+// byte at +0x48, then the class-entry pass of base::core::CBaseObject (fn_7100023854).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "types.h"

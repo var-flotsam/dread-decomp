@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): the base state change from `from` to `to`. Entering a state sets the
 // state colour on the actor's two patrol materials and the cone search effect's colours; entering state 3
 // from another state also replays the effect named by its hash at the stored position, then the state's
-// timeline key is pushed. Names and layouts are placeholders.
+// timeline key is pushed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"

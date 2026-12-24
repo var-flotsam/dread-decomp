@@ -1,6 +1,6 @@
 // Unit 2666 (lua_bind): a script binding that, when the named official pack's scenario is loaded, plays a
 // cutscene through the game manager, then runs the pack loader; returns whether the scenario was loaded.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

@@ -1,6 +1,6 @@
 // CWorldGraph's unit (tools/tu_map.py unit 1627): links the graph's nodes: each node whose neighbour ids do
 // not number its neighbour pointers gets a pointer to every node it names that it lacks.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

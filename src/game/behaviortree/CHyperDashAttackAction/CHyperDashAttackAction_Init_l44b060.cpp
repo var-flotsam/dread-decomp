@@ -1,5 +1,6 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): keeps the owner and reads the
-// motion's end (+0x2c) of two of its timelines into +0xbc and +0xc0. Names and layouts are placeholders.
+// motion's end (+0x2c) of two of its timelines into +0xbc and +0xc0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

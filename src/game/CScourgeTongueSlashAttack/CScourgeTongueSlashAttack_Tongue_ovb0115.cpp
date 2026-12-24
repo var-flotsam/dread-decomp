@@ -6,7 +6,7 @@
 // fn_710069afac updates the aim (+0x64 angle, +0x68 distance) from the CScourgeAIComponent and hands it to
 // the AI (stored at +0x14748 while the CCharClassScourgeBlockAimTrack holds, else fn_710069f604).
 // fn_710069b8a0 gives the tongue's collider (created on first use as a 2D polygon collection) an outline.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

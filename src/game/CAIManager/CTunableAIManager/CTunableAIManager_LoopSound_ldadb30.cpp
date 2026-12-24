@@ -1,6 +1,6 @@
 // CAIManager::CTunableAIManager's unit: keeps a looping sound going while a level is above a threshold.
 // Starts the sound at that level if it is not playing, updates its level while it plays, and fades it out
-// once the level drops to the threshold. Names and layouts are placeholders.
+// once the level drops to the threshold. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,7 +1,7 @@
 // UnkTU437 (tools/tu_map.py unit 437, the CAimComponent unit): per-frame aim mode and angle. Takes the aim mode
 // from fn_710034e490, raises the turn limit at +0x4d4 for the active conditions, then turns the angle at +0x340
 // towards its target (+0x33c, or a CCharClassForceAnalogInputAngTrack's) by the tunable's speed times `value`
-// and wraps it into [0, 2pi). Names and layouts are placeholders.
+// and wraps it into [0, 2pi). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGunComponent.h"
 #include "game/CMovementComponent.h"

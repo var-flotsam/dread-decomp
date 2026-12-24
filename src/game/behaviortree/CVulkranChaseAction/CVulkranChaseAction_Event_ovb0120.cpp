@@ -2,8 +2,8 @@
 // (kinds 1 and 2; fn_71006d808c): when the event names the action's animation (+0x40) and the owner's AI
 // (+0x30) and the animation set (+0x38) are there, starts the chase (fn_71006d7f78), tells the AI
 // (fn_71006dcdc8) and sets the delay at +0x60: a random one between the set's bounds (+0x6b8, +0x6bc)
-// for the set's two animations (fn_71006dac40, fn_71006dac4c), else 0.002. Names and layouts are
-// placeholders.
+// for the set's two animations (fn_71006dac40, fn_71006dac4c), else 0.002.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassVulkranAIComponent.h"
 #include "game/behaviortree/CVulkranChaseAction.h"

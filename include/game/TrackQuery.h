@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What an animation component is asked for (fn_710117b08c; the name is inferred: no RTTI, reflected type or string

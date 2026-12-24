@@ -1,6 +1,6 @@
 // Unit of 0x7100fb94d4 (tools/tu_map.py, no name hint): hands the sound manager (g_unk_7101d4d820,
 // fn_7100108acc) the member at +0x90 of the object the weak handle at +8 still refers to (or 0x90 when it
-// is gone, as the original computes it). Names and layouts are placeholders.
+// is gone, as the original computes it). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU23.h"
 #include "types.h"
 

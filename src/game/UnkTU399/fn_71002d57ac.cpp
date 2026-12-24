@@ -2,8 +2,8 @@
 #include <algorithm>
 #include <algorithm>
 // Unit 399 (tools/tu_map.py): finds the entry of a registry's pointer array (+0xa0, count +0xa8) whose
-// name (the first word of what fn_71002dba48 returns for it) is `key`; null when none is. Names and
-// layouts are placeholders.
+// name (the first word of what fn_71002dba48 returns for it) is `key`; null when none is.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU399.h"
 #include "game/animtree/CAnimTreeElement.h"

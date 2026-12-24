@@ -1,6 +1,6 @@
 // Unit 1442: the edge of a 2D polygon next to edge `i`, the following one when `forward` and the previous
 // one otherwise; past the end of an open polygon it is the degenerate segment at that end.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/math/CVector.h"

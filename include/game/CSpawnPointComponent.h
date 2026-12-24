@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The spawn point component (reflection: CSpawnPointComponent, 0x3b8 bytes, base CComponent of 0x40; unit 2704

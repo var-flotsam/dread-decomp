@@ -1,6 +1,6 @@
 // Unit 257: lays out the glyphs of a UTF-32 text in a glyph batch: metrics from the font scaled by the
 // text scale, "{cN}" tags change the tint, control characters 1-9 escape the next character.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkTU250.h"

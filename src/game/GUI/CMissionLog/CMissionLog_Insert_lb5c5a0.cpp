@@ -1,6 +1,6 @@
 // GUI::CMissionLog's unit (tools/tu_map.py): inserts a copy of a mission-log record (a value, a string id and
 // an array of ids) at an index of the array of 0x38-byte records, moving the later records up one place;
-// at the end it appends (fn_7100b593d0). Names and layouts are placeholders.
+// at the end it appends (fn_7100b593d0). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

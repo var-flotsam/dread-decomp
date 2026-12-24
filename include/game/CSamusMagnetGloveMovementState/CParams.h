@@ -2,7 +2,7 @@
 
 // CParams: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1466,
 // 0x71009a4770-0x71009afd3c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376): blends the door's slot colour towards the colour at
 // +0x6e8, brightened by the target level, over a time from the level difference and speed (at once when zero).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/color/CColor4F.h"

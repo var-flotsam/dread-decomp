@@ -1,6 +1,6 @@
 // UnkTU2661 (CCutscene::CTunableCutscene unit): finishes the cutscene step unless it is not forced and
 // cannot end yet: plays the closing effect, sets the state to 6 and stops its sound.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"

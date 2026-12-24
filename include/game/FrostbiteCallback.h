@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A callback in the frostbite component's set at +0x2e0 (fn_710088d004 adds one, fn_710088c874 removes it), called

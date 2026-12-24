@@ -1,6 +1,6 @@
 // From unit 329 of tools/tu_map.py (0x71002236ac-0x7100224d44, no class hint): the second render
 // singleton (0x1278 bytes, built by fn_71002236ac; src/game/UnkRenderManager.cpp creates it) and the
-// render-target slots it sets up. Names and layouts are placeholders.
+// render-target slots it sets up. Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100223c2c.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"

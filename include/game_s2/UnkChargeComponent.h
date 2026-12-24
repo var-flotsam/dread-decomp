@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A component with a charge and the tunable it reads its rates from (g_tunable_emmy_ai_component, built by

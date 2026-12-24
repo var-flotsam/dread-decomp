@@ -1,7 +1,7 @@
 // CharClassLaunchKraidMorphballGrabEvent (unit 1808 of tools/tu_map.py, the name from reflection):
 // finds the entity named by the unit's string id (g_unk_7172770220, by its hash) in the game
 // manager and, when its component at +0x240 is of the class fn_71005fac74 returns, hands it to
-// fn_7100600c98. Names and layouts are placeholders.
+// fn_7100600c98. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"

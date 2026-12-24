@@ -1,5 +1,6 @@
 // Unit 1118: steps the state's selection by its step, wrapping or bouncing at the ends of the list as
-// its mode says, records whether the item there is ready and selects it. Names and layouts are placeholders.
+// its mode says, records whether the item there is ready and selects it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkListObject_b0169.h"
 #include "game/UnkReadyObject_b0169.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CDemolitionBlockSonarTargetComponent unit: appends the entries (0x20 bytes each, array at +0x48, count at
-// +0x50) that pass a test to a list holding at most 0x40 pointers. Names and layouts are placeholders.
+// +0x50) that pass a test to a list holding at most 0x40 pointers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSonarEntry {

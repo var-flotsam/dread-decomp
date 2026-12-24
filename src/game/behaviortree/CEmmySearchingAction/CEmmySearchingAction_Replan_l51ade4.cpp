@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): drops the search path's steps
 // after a given one (or all of them on a restart) and picks as many new ones, never going back to the
-// records the given step and its parent stand on. Names and layouts are placeholders.
+// records the given step and its parent stand on. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

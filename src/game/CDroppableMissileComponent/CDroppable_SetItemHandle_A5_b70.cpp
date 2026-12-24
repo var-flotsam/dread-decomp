@@ -1,6 +1,6 @@
 // CDroppableMissileComponent and CDroppablePowerBombComponent units (1218, 1219): setters that build a string-id
 // handle from the given id (fn_7100ae986c) and copy it into the component (+0xa8 or +0xb8). One template for the
-// four. Names and layouts are placeholders.
+// four. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkStrIdHandle.h"
 #include "types.h"

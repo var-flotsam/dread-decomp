@@ -2,7 +2,7 @@
 
 // CMapAcquisitionComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1594,
 // 0x7100a84880-0x7100a88868). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 extern void* g_unk_7101a91d50[];

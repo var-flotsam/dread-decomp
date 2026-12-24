@@ -1,5 +1,5 @@
 // Unit 50 (tools/tu_map.py): per-frame update of a rumble effect: three fading channels that notify a listener.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFader_l072038;

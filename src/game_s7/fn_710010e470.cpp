@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for 0x14-byte boxes (a 2D rectangle and a word), sorted
 // by the centre's coordinate on the comparator's axis. std::__sort is the adapted copy in
-// lib/libcxx/sort.h. The tree builder that sorts with them (fn_710010d9fc) is at the end. Names and
-// layouts are placeholders.
+// lib/libcxx/sort.h. The tree builder that sorts with them (fn_710010d9fc) is at the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 //
 // None of the five match yet. The original reloads a box's first two words for the swaps (as
 // integers) instead of reusing the values loaded for its centre, and computes each centre's y

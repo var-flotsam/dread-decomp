@@ -1,6 +1,6 @@
 // CWaterPlatformUsableComponent's unit (tools/tu_map.py unit 1608): tells whether no registered E.M.M.I.
-// stands on (or is pathing through) a navigation-mesh side whose cells the component lists. Names and
-// layouts are placeholders.
+// stands on (or is pathing through) a navigation-mesh side whose cells the component lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"

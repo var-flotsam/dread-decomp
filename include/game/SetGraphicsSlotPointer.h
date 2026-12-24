@@ -2,7 +2,7 @@
 
 // SetGraphicsSlotPointer: functions and globals of this translation unit that other files use (tools/tu_map.py unit 182,
 // 0x710015f100-0x7100162a48). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 void fn_7100160cf0(u32 index, u32 value, u32 slot);
 extern u32 g_unk_716e34ae0c;  // the next binding index

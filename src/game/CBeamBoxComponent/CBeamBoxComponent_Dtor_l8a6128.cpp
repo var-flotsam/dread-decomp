@@ -1,7 +1,7 @@
 // CBeamBoxComponent's unit (tools/tu_map.py unit 1355): the component's destructor (constructor fn_71008a5fb0):
 // its members last first (the string id, the registration in a deferred set, the two listeners, the id list
 // and the array of callback-set entries), then the life component base destructor (fn_71008e05e8).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"

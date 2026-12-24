@@ -3,7 +3,7 @@
 // position (the translation column of fn_7100dec788's transform, projected to 2D by fn_710007b430)
 // is inside its shape (+0x30, vtable slot 0x50): the break of fn_710076351c
 // (src/game/CBreakableVignetteComponent/CBreakableVignetteComponent_Break_A5_b66.cpp), inlined.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
 #include "game/CBreakableVignetteComponent.h"

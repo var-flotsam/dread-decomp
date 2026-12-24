@@ -2,7 +2,7 @@
 // and the owner's (+0x30) timeline (+0x2e8) has the entry g_unk_710164a718 (fn_7100a2c13c), that id is
 // set to the all-flags mask (as CShelmitAIComponent_Timeline_b59.cpp); then the square of the value (not
 // below 0) goes to all four components of slot 0 of the owner's +0x228 object's (+0x50) slot table
-// (+0x138, fn_71001c2764). Names and layouts are placeholders.
+// (+0x138, fn_71001c2764). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector4D.h"
 #include "game/CShelmitAIComponent.h"

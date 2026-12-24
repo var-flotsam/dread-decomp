@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A reflected value returned by a property read: base::reflection::CTypedValue (base/reflection/CTypedValue.h),

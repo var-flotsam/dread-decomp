@@ -1,5 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: whether the music a name stands for is what the
-// manager plays now, by the playing requests' names. Names and layouts are placeholders.
+// manager plays now, by the playing requests' names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

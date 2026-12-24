@@ -1,7 +1,8 @@
 // Unit 2566 (CMinimapManager tunables): grows the minimap's cell list, a pair of parallel arrays (the
 // 0x90-byte cells and their string ids), to a new capacity, moving the old elements into the new storage.
 // The cell is the one fn_7100e97f8c (src/game/UnkTU2566/UnkTU2566_Minimap_ovb0199.cpp) appends and
-// fn_7100eb3648 (UnkTU2566_Minimap_ovb0200.cpp) clears. Names and layouts are placeholders.
+// fn_7100eb3648 (UnkTU2566_Minimap_ovb0200.cpp) clears.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

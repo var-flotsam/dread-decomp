@@ -1,6 +1,6 @@
 // Unit 2545 (tools/tu_map.py): tallies each row's time into the running total, one row every 1.5 seconds,
 // with a tick sound while the total moves, then (or when skipped) moves to state 8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include "base/UnkStrIdPathRecord_b48.h"
 

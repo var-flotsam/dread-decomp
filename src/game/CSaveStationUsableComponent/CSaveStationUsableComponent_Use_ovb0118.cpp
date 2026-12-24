@@ -5,7 +5,7 @@
 // the callbacks fn_7100a8ad50 and fn_7100a8ad5c. fn_7100a8a438: counts the time (+0x554); unless the
 // music manager is still playing the char class's music (fn_7100fd6f74) and the tunable wait is set and
 // not yet over, has the object g_unk_7101d47368 run fn_7100d8e0a0, plays the user's timeline id and
-// calls its own slot 0x2b8. Names and layouts are placeholders.
+// calls its own slot 0x2b8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

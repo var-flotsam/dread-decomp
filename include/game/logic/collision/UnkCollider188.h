@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A collider (game::logic::collision::CCollider, vtable g_unk_7101aa85b0) as a 0x188-byte value that a

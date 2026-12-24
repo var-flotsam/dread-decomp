@@ -2,7 +2,7 @@
 
 // UnkTU315: functions and globals of this translation unit that other files use (tools/tu_map.py unit 315,
 // 0x71002182c0-0x710021aca4). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/global/CStrId.h"
 #include "types.h"

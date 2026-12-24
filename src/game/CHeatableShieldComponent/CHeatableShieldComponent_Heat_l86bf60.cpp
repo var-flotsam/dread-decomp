@@ -1,7 +1,7 @@
 // CHeatableShieldComponent unit (unit 1322): heats the shield entries a hit reaches. Each enabled entry whose
 // condition tunable holds and whose targets include the hit's source starts heating and gains the hit's heat
 // (scaled by a tunable factor and the owner's modifier), capped at the hit's maximum; the first entry left
-// under 1 is switched off and 12 returned. Names and layouts are placeholders.
+// under 1 is switched off and 12 returned. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

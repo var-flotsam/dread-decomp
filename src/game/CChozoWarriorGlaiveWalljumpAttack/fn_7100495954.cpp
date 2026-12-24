@@ -1,7 +1,7 @@
 // Takes the base's value (fn_7100362648) and, when the owner's object (+0x8, at +0x240) is a
 // CChozoWarriorAIComponent whose class data (+0x10) is a CCharClassChozoWarriorAIComponent with
 // its flag at +0x7f8 set, returns it only if the byte at +0x14999 of the component is set (else
-// 0).
+// 0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

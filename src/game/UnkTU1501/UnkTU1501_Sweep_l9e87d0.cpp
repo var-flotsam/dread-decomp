@@ -1,6 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): moves the body along its step in one or several parts (more for a fast body
 // whose animation projects its displacement on the floor), one or two collider probes for each part, and adds up what
-// they report. Names and layouts are placeholders.
+// they report. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

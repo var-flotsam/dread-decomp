@@ -1,5 +1,5 @@
 // GUI::CSamusMenuComposition's unit (1714): refills a pooled, doubly linked list of strings with the pieces of
-// `str` split at `separator`. Names and layouts are placeholders.
+// `str` split at `separator`. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/BlockPool.h"

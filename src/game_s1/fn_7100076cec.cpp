@@ -1,5 +1,6 @@
 // The scale of an affine matrix (Transform, include/game/UnkXformNode.h): the length of each of
 // the three basis columns of its 3x3 part. Feeds UnkXformNode's cached scale.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 
 extern "C" f32 sqrtf(f32);

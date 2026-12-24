@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): looks for a place to go to along the paths from the first of the component's
 // points to each of the others: the end of a floor of at least 400 units below a point of the path. Records the
-// first one it finds, when the E.M.M.I. can get there. Names and layouts are placeholders.
+// first one it finds, when the E.M.M.I. can get there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

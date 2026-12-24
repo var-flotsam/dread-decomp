@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): sets the id the menu shows, then either refreshes the
 // menu or, when the id changed or nothing valid was shown, resets a text block.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2567.h"
 #include "types.h"

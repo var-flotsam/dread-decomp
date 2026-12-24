@@ -1,5 +1,6 @@
 // Makes the weak reference at +0xf8 refer to the weak handle of `other` (created on first use), or to
 // nothing when `other` is null or has no handle slot, releasing what it referred to before.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 struct UnkSelf_2b6280 {

@@ -2,8 +2,8 @@
 // elements (vtable g_unk_7101cac8f0, five words from +0x8, destroyed through slot 1) laid out as
 // base::global::CRntVector (include/base/global/CRntVector.h). An index past the end grows the array to the next
 // multiple of the step (the elements moved over, the old array freed) and resizes it to index + 1
-// (fn_710106111c); then the element's first three words, or all five, are assigned. Names and
-// layouts are placeholders.
+// (fn_710106111c); then the element's first three words, or all five, are assigned.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/SLogicPathNode.h"
 #include "types.h"

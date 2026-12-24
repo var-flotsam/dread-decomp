@@ -1,6 +1,7 @@
 // Unit 2510 (collision world): one collider swept by a 2D offset against another. Nothing when the offset
 // is zero or the area the sweep covers misses the other's bounds; otherwise the shape pair is tested at the
-// two transforms, through the caller's filter when one is given. Names and layouts are placeholders.
+// two transforms, through the caller's filter when one is given.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

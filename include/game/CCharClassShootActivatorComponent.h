@@ -2,7 +2,7 @@
 
 // CCharClassShootActivatorComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1346,
 // 0x710088d2c4-0x71008969f0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSteamJetPart_b49;

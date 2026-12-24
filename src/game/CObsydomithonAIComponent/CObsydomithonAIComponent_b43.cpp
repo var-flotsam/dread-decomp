@@ -1,7 +1,7 @@
 // CObsydomithonAIComponent unit (tools/tu_map.py, reflection hint). fn_710062e80c fills a damage
 // request after the base attack's (fn_7101105c90) and clears the request's flag at +0x2a when its
-// source (+0x98) carries the id the unit keeps in g_unk_71726f9440 (at the source's +0x20). Names and
-// layouts are placeholders.
+// source (+0x98) carries the id the unit keeps in g_unk_71726f9440 (at the source's +0x20).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2702.h"
 #include "types.h"
 

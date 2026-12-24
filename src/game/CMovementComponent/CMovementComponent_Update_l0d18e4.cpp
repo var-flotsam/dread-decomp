@@ -1,7 +1,7 @@
 // CMovementComponent unit (tools/tu_map.py unit 2688): the update. It keeps a copy of the owner's
 // transform block (+0x38 of the owner), runs the base update and slot 0x1d0, then moves the position
 // (+0x1d8) by the velocity (+0x208) over the step (slowed for the player in slow motion) and clears
-// the velocity and the vector at +0x1e4. Names and layouts are placeholders.
+// the velocity and the vector at +0x1e4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CComponent.h"
 #include "game/UnkGameManager.h"

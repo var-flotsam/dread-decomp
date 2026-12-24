@@ -1,6 +1,7 @@
 // CFXComponent unit (tools/tu_map.py unit 2712): the component's destructor. After fn_710114e130, the id
 // array at +0x148 is deleted and the id list at +0x178 cleared, then the members go: the list, the ids, the
-// value arrays at +0x78 and the keyed ids at +0x50, then the base. Names and layouts are placeholders.
+// value arrays at +0x78 and the keyed ids at +0x50, then the base.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

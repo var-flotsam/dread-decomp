@@ -2,7 +2,7 @@
 // 3). In phase 2 the event with name hash 0x71b966d985d3d7c4 copies the tunable's value at +0x2c (when the
 // attack has a target at +0x28) and moves the step to 3; in phase 4 the event with hash 0xf05d756d06130ba3
 // copies the value at +0x30, tells the owner's CGroundShockerAIComponent (+0x240, fn_71005a50c8) and moves the
-// step to 5. Always handled. Names and layouts are placeholders.
+// step to 5. Always handled. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/CClass.h"

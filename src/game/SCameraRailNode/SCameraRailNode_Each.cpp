@@ -1,5 +1,5 @@
 // A function in the SCameraRailNode unit: fn_7100c03fec calls slot 0x30 of every 0x58-byte element of the
-// array at +0x8 (count at +0x10) with `arg`. Names and layouts are placeholders.
+// array at +0x8 (count at +0x10) with `arg`. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCameraRailElement {

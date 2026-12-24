@@ -1,5 +1,5 @@
 // Unit UnkTU2566 (tunable minimap manager): computes the 2D bounds of the area the camera sees,
-// as {min x, min y, max x, max y}. Names and layouts are placeholders.
+// as {min x, min y, max x, max y}. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkGameManager.h"

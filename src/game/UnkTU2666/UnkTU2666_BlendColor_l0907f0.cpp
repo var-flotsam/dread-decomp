@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: finds an object by name (the game manager, else the GUI), reads the colour of one
 // of its slots and blends it, over the given time, from that colour to one with the components the script
-// gave (non-negative ones) overridden. Names and layouts are placeholders.
+// gave (non-negative ones) overridden. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

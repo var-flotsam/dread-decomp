@@ -1,7 +1,8 @@
 // CFrozenAsFrostbiteComponent's unit: a hit message from the frozen owner itself (the sender's object at
 // +0x10 of +8 is the owner at +0x30) breaks the ice (state 3, fn_71007f9428) when the owner's component
 // at +0x240 allows it (vtable slot 0x4b8), the component is frozen (fn_71007f9f20) and neither
-// fn_71007f9fb0 nor fn_71007f9fd0 holds. Always answers false. Names are placeholders.
+// fn_71007f9fb0 nor fn_71007f9fd0 holds. Always answers false.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFrozenComponent.h"
 #include "types.h"
 

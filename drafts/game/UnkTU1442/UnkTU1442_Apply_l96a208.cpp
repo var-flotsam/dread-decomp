@@ -1,6 +1,6 @@
 // Unit 1442 of tools/tu_map.py: takes a movement message: hands its velocity and facing to the movement and the
 // owner's navigation, puts the owner back on its ground polygon where the message asks, and turns the track round
-// when the new way runs against it. Names and layouts are placeholders.
+// when the new way runs against it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

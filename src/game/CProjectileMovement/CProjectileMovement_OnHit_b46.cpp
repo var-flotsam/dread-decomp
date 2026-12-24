@@ -1,7 +1,7 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): when what `hit` refers to is a collision
 // component, passes its actor, the position of `at` (its translation), an empty record, the hit and
-// the target of its second handle on to the movement's virtual at slot 0x330. Names and layouts
-// are placeholders.
+// the target of its second handle on to the movement's virtual at slot 0x330.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

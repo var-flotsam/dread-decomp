@@ -1,6 +1,6 @@
 // CShockWaveComponent's unit (tools/tu_map.py unit 1505): the copy assignment of the component's 0x210-byte
 // member (fn_71009f3bf8): member by member, the trivial runs copied as blocks, the rest through their own
-// assignments. Names and layouts are placeholders.
+// assignments. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

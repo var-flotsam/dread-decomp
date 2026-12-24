@@ -1,6 +1,7 @@
 // CCharClassLockOnMissileMovement's unit: plans the lock-on missile's path to its target. The positions to fly
 // through start at the missile, follow the navigation mesh when it has a path (weaving from side to side along long
-// stretches) and otherwise go straight to the target. Names and layouts are placeholders.
+// stretches) and otherwise go straight to the target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassLockOnMissileMovement.h"

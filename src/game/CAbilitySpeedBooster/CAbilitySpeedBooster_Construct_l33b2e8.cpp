@@ -1,6 +1,7 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py): the ability's constructor. After CAbility's it clears the
 // boost fields, builds the boost state machine (+0x3a8) with its three states (ids 1 to 3, callbacks bound to
-// the ability) and the slot at +0x5a8, then enters state 1 unless the machine is busy. Names and layouts are placeholders.
+// the ability) and the slot at +0x5a8, then enters state 1 unless the machine is busy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbility.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "base/UnkCountedArray.h"

@@ -2,6 +2,7 @@
 // value (state 2): the array's destructor is inlined. It destroys each record through its
 // vtable, then frees the storage through its allocator. The array sits at `Array` with the
 // state after it (fn_7100c060d8 and its copies), as in fn_7100c05060.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkVariantPair.h"
 #include "types.h"

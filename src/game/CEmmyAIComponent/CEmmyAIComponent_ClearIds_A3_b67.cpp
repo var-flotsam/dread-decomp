@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): resets every string id of the list at +0x2a5a8
 // (count, then the ids from +0x2a5ac) to the empty string, releasing the old ones, and empties the list;
 // with `refresh`, also resets the object at +0x2a300 (fn_71002b2638) and passes it on
-// (fn_710110f8ac). Names and layouts are placeholders.
+// (fn_710110f8ac). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the reflected types.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "../../game_s7/UnkStatics_71004d7d80.h"
 #include "base/reflection/UnkClassGetters.h"

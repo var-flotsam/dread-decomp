@@ -1,6 +1,7 @@
 // CSclawkAIComponent's unit (tools/tu_map.py unit 1005): looks along the path the enemy walks, both ways, for
 // a corner within reach and says which side it turns to (1 or 2, 3 past the path's end); 0 when the way is
-// straight, after noting whether the floor's normal changed. Names and layouts are placeholders.
+// straight, after noting whether the floor's normal changed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

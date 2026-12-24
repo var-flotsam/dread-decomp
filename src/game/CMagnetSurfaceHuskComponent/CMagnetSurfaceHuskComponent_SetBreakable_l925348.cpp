@@ -1,6 +1,7 @@
 // CMagnetSurfaceHuskComponent unit (tools/tu_map.py unit 1417): fn_7100925348 sets the husk's "Breakable"
 // flag (+0x51): it swaps the two model flags, re-arms the timeline and collider when breakable, and stores the
-// flag in the blackboard section of the current scenario. Names and layouts are placeholders.
+// flag in the blackboard section of the current scenario.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

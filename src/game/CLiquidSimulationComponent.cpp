@@ -1,7 +1,7 @@
 // CLiquidSimulationComponent's unit (its reflection is src/reflection/CLiquidSimulationComponent.cpp):
 // a liquid surface simulated as a row of column heights, stepped at a fixed 1/60 s while its owner
 // is in the camera's view.
-// Holds fn_7100905e9c (the update). Names and layouts are placeholders.
+// Holds fn_7100905e9c (the update). Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <stdlib.h>
 

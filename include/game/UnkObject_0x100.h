@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A 0x100-byte object (flags and counters, a string id at +0x38, four growable arrays at +0x58,

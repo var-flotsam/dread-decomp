@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CAttackComponent keeps of its hits and who it tells of them. No RTTI, reflected type or string names these

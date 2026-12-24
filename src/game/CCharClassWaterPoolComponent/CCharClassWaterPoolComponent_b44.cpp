@@ -2,7 +2,8 @@
 // object fn_71004076e4 builds at +0x14750 (its base vtable, an empty array with capacity 10, flags
 // 0xf and the default allocator, then its own vtable g_unk_7101a33fa0), followed by a cleared word
 // and -1 at +0x40. Fields are addressed by offset, as in
-// src/game/CCentralUnitAIComponent/fn_71004076e4.cpp. Names and layout are placeholders.
+// src/game/CCentralUnitAIComponent/fn_71004076e4.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"

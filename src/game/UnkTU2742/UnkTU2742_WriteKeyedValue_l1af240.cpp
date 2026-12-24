@@ -1,6 +1,6 @@
 // Unit 2742: writes an 8-byte value under a pointer-sized key into a keyed stream,
-// at the key's recorded position or at a new one with a new record (kind 'U'). Names and layouts are
-// placeholders.
+// at the key's recorded position or at a new one with a new record (kind 'U').
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "game/UnkKeyedStream.h"

@@ -2,7 +2,7 @@
 // key's low 32 bits modulo the bucket capacity, as in fn_710019e100): returns the found entry's
 // flag, or true when the key isn't there. Also whether a key is in the hash set of
 // fn_710019e100's owner (at +8, buckets at +0x18): fn_710019e4fc; and one at 0x108 hashing both
-// key halves: fn_71001ef3f8.
+// key halves: fn_71001ef3f8. Inferred names, layouts and comments are unchecked unless marked.
 #include "engine/UnkKeyNode.h"
 #include "game/UnkKeySet.h"
 #include "game/UnkRntVector.h"

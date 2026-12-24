@@ -1,6 +1,6 @@
 // CCharacterLifeComponent's unit (tools/tu_map.py unit 2713): the angles an actor turns to when it is hit. Starts
 // from the owner's angles; a forced side, the attacker's movement or position, or the owner's own facing then
-// picks a yaw of plus or minus a quarter turn. Names and layouts are placeholders.
+// picks a yaw of plus or minus a quarter turn. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

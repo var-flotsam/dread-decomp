@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py): sets a named effect's fade. A value of (about) zero drops the
 // effect at once (fn_7101153c6c); any other value queues the name and the value on the list at +0x180.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

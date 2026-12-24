@@ -1,5 +1,6 @@
 // CEnemyMovement unit: after the character movement's contact step, takes the held ledge or leaves the ground,
-// then probes the ground below and slides the velocity along it. Names and layouts are placeholders.
+// then probes the ground below and slides the velocity along it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <algorithm>
 #include "base/math/CVectorOps.h"

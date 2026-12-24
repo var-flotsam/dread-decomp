@@ -1,5 +1,5 @@
 // Unit 2543: reads a behaviour node from a runtime file: its class id, its field values and its
-// children, recursively. Names and layouts are placeholders.
+// children, recursively. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/core/CBaseObject.h"

@@ -4,7 +4,7 @@
 // action) resets its override (fn_7100541dc8(1), clears the +0x29f25 flag, fn_7100545138, fn_7100541de4,
 // fn_7100544a34 with g_unk_71726ded60); in mode 1, when the actor's animation component plays a
 // fn_7100c0f988 track, the flag is clear and vtable slot 0x7d8 says no, calls fn_7100541dc8(0) and sets
-// the flag. Names and layouts are placeholders.
+// the flag. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/CountedRef.h"
 #include "game/CAbilityEnergyWave.h"

@@ -1,7 +1,7 @@
 #pragma once
 
-// Unit 23's table of matrices by key, with a cursor that steps over its entries. Names and layouts are
-// placeholders.
+// Unit 23's table of matrices by key, with a cursor that steps over its entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

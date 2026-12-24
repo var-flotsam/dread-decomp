@@ -1,6 +1,6 @@
 // Unit 2506: per-frame update of the owner: pairs up its two object arrays, runs two member
 // callbacks over the game manager, then flushes both pending release lists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"

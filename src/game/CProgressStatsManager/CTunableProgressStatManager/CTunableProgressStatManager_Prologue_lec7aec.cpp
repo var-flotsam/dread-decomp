@@ -1,7 +1,7 @@
 // CTunableProgressStatManager's unit (tools/tu_map.py unit 2571): the constructor of the prologue screen (a 0x60-byte
 // singleton, src/game/UnkUnit2595/UnkUnit2595_b49.cpp). It makes the black quad behind the text, the label the pages
 // are shown in and the arrow that asks for the next one, then lists the twelve pages: the sound of each, how long it
-// stays and its caption. Names and layouts are placeholders.
+// stays and its caption. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,5 @@
 // Reads or writes one of an object's named settings (mostly strings and flags). Unknown keys go
-// to the base handler (fn_71010c4250). Layouts are placeholders.
+// to the base handler (fn_71010c4250). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "game/UnkComponent.h"
 

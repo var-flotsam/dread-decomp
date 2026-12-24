@@ -1,6 +1,6 @@
 // Engine unit 258 (graphics draw-pass handlers): draws one 2D sprite. Switches to its overlay program,
 // binds its state, texture and buffers, draws its shadow (one copy to the lower right) or its outline
-// (ten copies around it), then the sprite. Names and layouts are placeholders.
+// (ten copies around it), then the sprite. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

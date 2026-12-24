@@ -1,7 +1,7 @@
 // CShotManager::CTunableShotManager's unit: sets the shot lights for the frame. Each live shot of the first four
 // types gets the light of its number, at the shot's place with the type's settings; the lights left over go off.
 // While the player's gun charges, one more light glows at the gun's muzzle in the gun's colour, the brighter the
-// further the charge is. Names and layouts are placeholders.
+// further the charge is. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

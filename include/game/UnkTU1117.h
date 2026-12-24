@@ -2,7 +2,7 @@
 
 // UnkTU1117: functions of this translation unit that other files call (tools/tu_map.py unit 1117,
 // 0x71006fbbfc-0x71006fc4fc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkObject1117_b0202;

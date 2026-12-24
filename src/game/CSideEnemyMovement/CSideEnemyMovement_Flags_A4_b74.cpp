@@ -1,7 +1,7 @@
 // CSideEnemyMovement unit (tools/tu_map.py, unit 1471): when the owner (+0x30) has a controller (+0x220), swaps
 // the two flag bits named by the config at +0x1c20 (+0x160, +0x164): whichever is set (fn_7101178524) is
 // cleared (fn_7101178564) and the other set (fn_71011785a8), as CShakernautAIComponent_Flip_b53.cpp sends them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"

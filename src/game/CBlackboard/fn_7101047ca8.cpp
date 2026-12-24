@@ -1,6 +1,6 @@
 // CBlackboard's unit: loads the blackboard from its users' files (each user names one; the first that
 // fails to parse stops the walk), or, when none of them opens, from the file its own two strings name;
-// whether it parsed. Names and layouts are placeholders.
+// whether it parsed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"

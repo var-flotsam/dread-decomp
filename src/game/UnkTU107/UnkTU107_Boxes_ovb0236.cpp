@@ -1,7 +1,7 @@
 // Unit 107 (0x710010d604-0x7100110c54, no reliable name; the 2D shapes of src/engine/SystemStartup.cpp): the boxes of a
 // kd-tree builder (the box is in src/game_s7/fn_710010e470.cpp). fn_710010e364 sets the number of boxes in their array
 // (constructing the new ones with fn_710010d604) and fn_710010ddc4 reads the array from a file: a count, then for each
-// box a word and four floats. Names and layouts are placeholders.
+// box a word and four floats. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "game/UnkBoxVector_b0236.h"

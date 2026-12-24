@@ -1,6 +1,6 @@
 // Unit 1161 of tools/tu_map.py (no class hint): resets an object: its ids and links cleared, its
 // sub-object at +0xe8 reset (fn_710074580c), and the entries of the list at +0xb8 (count at +0xc0)
-// released one by one. Names and layouts are placeholders.
+// released one by one. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1160.h"
 #include "types.h"

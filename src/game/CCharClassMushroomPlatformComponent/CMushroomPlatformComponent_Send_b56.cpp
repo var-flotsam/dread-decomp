@@ -6,7 +6,7 @@
 // and drops the handle; when the owner has the sub-object, it first sends it a fixed hash the same
 // way and afterwards hooks the link up to it (fn_7100316018, fn_710117b3e8), as the attack track
 // links in src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp do; then copies the
-// word at +0x3f4 to +0x3f0. Names are placeholders.
+// word at +0x3f4 to +0x3f0. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

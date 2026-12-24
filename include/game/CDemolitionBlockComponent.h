@@ -2,7 +2,7 @@
 
 // CDemolitionBlockComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1211,
 // 0x71007afa60-0x71007b1bac). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 void fn_71007b1528(char* self);

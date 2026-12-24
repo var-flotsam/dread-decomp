@@ -1,7 +1,7 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): a target visitor that keeps up to four
 // targets in a fixed list at +0x8 (a count, then the records). A target whose two vectors (words 1-3 and
 // 7-9) lie within 0.001 of a kept one's is skipped (the guarded "skip" result); otherwise it is added.
-// Results: 1 added, 2 full, 3 added and now full. Names and layouts are placeholders.
+// Results: 1 added, 2 full, 3 added and now full. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityShinespark.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU365.h"

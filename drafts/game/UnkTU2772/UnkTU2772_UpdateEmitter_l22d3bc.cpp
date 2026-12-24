@@ -1,5 +1,6 @@
 // nn::atk unit 2772: brings an emitter's voices up to date: starts them when asked to, applies a pending
-// pause, then updates each voice and switches its state. Names and layouts are placeholders.
+// pause, then updates each voice and switches its state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"

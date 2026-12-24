@@ -1,6 +1,6 @@
 // UnkTU214 (tools/tu_map.py unit 214): resizes a grid of quads: reallocates the column widths, row
 // heights and vertex arrays, lays the quads out and rebuilds the index and vertex buffers.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"

@@ -4,8 +4,8 @@
 // class is base::file::CPackManagerDevice; this object is 0x1348 bytes, far larger than that
 // class's reflected size 0x88, so it is another class of the unit). It holds a ring of 128 load
 // requests, the pack manager it mounts packs on and the "PackLoaderThread" that serves the ring
-// (src/base/file/CPackManagerDevice.cpp). Its vtable is at GOT 0x7101cbc488. Names and layout
-// are placeholders.
+// (src/base/file/CPackManagerDevice.cpp). Its vtable is at GOT 0x7101cbc488.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

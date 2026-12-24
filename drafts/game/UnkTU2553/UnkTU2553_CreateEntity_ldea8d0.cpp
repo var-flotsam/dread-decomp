@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): creates an entity named `name` (made unique) from a character
 // class: one kind of entity when the class is a CCharClass, another otherwise; optionally registers it in the
-// manager's entity list. Names and layouts are placeholders.
+// manager's entity list. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

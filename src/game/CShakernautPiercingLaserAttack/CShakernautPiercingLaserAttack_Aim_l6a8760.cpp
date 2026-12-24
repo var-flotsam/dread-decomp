@@ -1,6 +1,6 @@
 // CShakernautPiercingLaserAttack: aims the laser from the owner's laser node (or its own position),
 // casts a 4000-unit segment along the aim and stores where it hits and the beam's length.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

@@ -1,6 +1,6 @@
 // CMorphBallMovement unit (tools/tu_map.py, the name from reflection): a reflected setter that reads a
 // float from its argument, keeps it within [0.1, 1] and stores it at +0x5c of the object at 8; it returns
-// an empty reflected value. Names are placeholders.
+// an empty reflected value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

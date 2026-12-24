@@ -1,6 +1,7 @@
 // The CSamusFloorSlideMovementState::CParams unit: ends the floor slide in the way fn_7100995c28 picks.
 // Plays the end-wall request (kind 2), the end request the end track fills in, or a plain action for kinds
-// 1, 3 and 4, then sets the state to 3 and grows the body back. Names and layouts are placeholders.
+// 1, 3 and 4, then sets the state to 3 and grows the body back.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

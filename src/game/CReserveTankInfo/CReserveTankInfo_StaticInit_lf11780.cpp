@@ -1,6 +1,6 @@
 // CReserveTankInfo's unit (tools/tu_map.py unit 2593): the unit's static initialiser. The header
 // data, the two classes' registrations, the reserve tanks' tunable, the "AMIIBO" id and the seven
-// bool properties of the reserve tanks' flags. Names and layouts are placeholders.
+// bool properties of the reserve tanks' flags. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/reflection/CClass.h"

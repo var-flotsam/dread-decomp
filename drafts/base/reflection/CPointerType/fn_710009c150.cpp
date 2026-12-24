@@ -1,6 +1,6 @@
 // base::reflection::CPointerType's unit (tools/tu_map.py unit 80): the types a pointer type refers to (vtable
 // slot 0x30): the base's (fn_710009d020), the pointee, and, when the pointee has entries in its array at 0x90,
-// the types fn_710009d3b8 collects from it. Names and layouts are placeholders.
+// the types fn_710009d3b8 collects from it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CPointerType.h"
 #include "base/reflection/CType.h"

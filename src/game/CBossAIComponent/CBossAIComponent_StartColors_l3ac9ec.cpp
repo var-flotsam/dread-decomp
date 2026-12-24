@@ -1,6 +1,7 @@
 // CBossAIComponent's unit (tools/tu_map.py unit 549): after the base's step (fn_7100369508), when the boss's
 // settings ask for it, resets the color fade and, for each of the 15 color slots the boss's model knows, sets
-// that slot to white, records it and applies the cleared color. Names and layouts are placeholders.
+// that slot to white, records it and applies the cleared color.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/FixedVector.h"

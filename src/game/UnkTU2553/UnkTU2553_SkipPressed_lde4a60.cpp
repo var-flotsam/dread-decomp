@@ -1,5 +1,5 @@
 // Unit 2553 (CGameManager::CTunableGameManager): whether the in-game mode is running and one of four
-// buttons is pressed. Names and layouts are placeholders.
+// buttons is pressed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"

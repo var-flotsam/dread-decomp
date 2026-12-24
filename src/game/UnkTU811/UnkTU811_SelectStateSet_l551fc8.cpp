@@ -1,5 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): makes the database's state set with the given name the current one and tells
-// the listener; nothing happens when there is none or it is already current. Names and layouts are placeholders.
+// the listener; nothing happens when there is none or it is already current.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

@@ -2,7 +2,7 @@
 // (g_unk_7172731138, bool at +0x408) and "NextState" (g_unk_7172731160, the CDoorLifeComponent::SState enum
 // base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object at +0x40c) in the current scenario's blackboard section (unless it is locked). Keys at
 // +0x678 (count +0x680, values at +0x670), looked up as in src/game/CDoorLifeComponent/CDoorLifeComponent_b49.cpp.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

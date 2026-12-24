@@ -4,7 +4,7 @@
 // +0x348; constructed by fn_71008c0c74, destroyed by fn_71008c1558, the first copied into the second
 // by fn_7100400364), a kind mask at +0x448 and an array of 0x18-byte shots at +0x450, each holding a
 // counted reference. The reset points the first description's source at the owner's weak handle.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

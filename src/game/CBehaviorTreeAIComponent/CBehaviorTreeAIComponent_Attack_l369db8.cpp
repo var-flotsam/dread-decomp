@@ -1,6 +1,7 @@
 // CBehaviorTreeAIComponent's unit (tools/tu_map.py, unit 447): runs the current attack with a query built
 // from the actor and the attack parameters, filling in the distance to the target when the settings ask
-// for it; without the settings' flag it falls back to fn_7101105950. Names and layouts are placeholders.
+// for it; without the settings' flag it falls back to fn_7101105950.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"

@@ -1,6 +1,6 @@
 // CGunComponent (tools/tu_map.py unit 1304): ends the gun's charge. A full charge fires the active weapon
 // (its vf_0xd8) unless the grab state or a cancelling animation track holds it; the charge state is then
-// cleared. Names and layouts are placeholders.
+// cleared. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGunComponent.h"
 #include "game/UnkAnimationComponent.h"

@@ -3,7 +3,7 @@
 // "t" property bags and "_" for an argument it skips) or the display object at an argument
 // (fn_710109b870: a userdata's weak handle target, or a path looked up in the GUI root), then
 // forwards them to the GUI root (g_unk_717271e8f8), the game manager (g_unk_7101d47310) or the
-// display object itself, and returns no results. Names and layouts are placeholders.
+// display object itself, and returns no results. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkCloneRecords.h"

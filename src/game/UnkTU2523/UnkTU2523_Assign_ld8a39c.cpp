@@ -1,6 +1,6 @@
 // Unit 2523 (CEntity hint): copy assignment of a callback set behind a lazily resolved handle
 // (vtable g_unk_7101a33fa0): builds a resolved copy of the source and moves it in.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/UnkDestructors.h"

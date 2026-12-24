@@ -1,5 +1,6 @@
 // Unit 368: whether a navigation cell, and the cell across one of its sides, let something with the
-// given flags through; `reason` says which tile flag stopped it. Names and layouts are placeholders.
+// given flags through; `reason` says which tile flag stopped it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU368.h"
 #include "game/UnkTU372.h"

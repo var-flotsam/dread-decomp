@@ -1,7 +1,7 @@
 // CAreaSoundComponent's unit (tools/tu_map.py unit 2721): the two functions that start the component's sounds
 // after the base step. They share one file because the two function-local static descriptors of each are
 // placed in .bss in the order the functions follow each other in the original's unit.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

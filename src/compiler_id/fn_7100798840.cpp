@@ -1,4 +1,5 @@
 // Returns field_0x2a8 unless field_0x2c has reached 0.85.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStruct_0x2b0 {

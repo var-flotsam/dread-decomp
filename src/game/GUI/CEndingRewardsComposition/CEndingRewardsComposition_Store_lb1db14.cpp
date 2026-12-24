@@ -1,6 +1,6 @@
 // GUI::CEndingRewardsComposition's unit (tools/tu_map.py unit 1673): stores the composition's state in the
 // profile: an empty rewards list (the rewards are consumed) and the memories' hidden flags, then saves the
-// profile. Names and layouts are placeholders.
+// profile. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"

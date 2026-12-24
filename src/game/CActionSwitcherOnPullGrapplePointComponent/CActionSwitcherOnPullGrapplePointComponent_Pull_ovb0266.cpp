@@ -1,8 +1,8 @@
 // CActionSwitcherOnPullGrapplePointComponent's pull: after the base step (fn_710082ccec), sends the owner's
 // animation component (+0x220 of +0x30) a mode-0 request under the id of the pulled action (+0xa0) when
 // `pulled`, marking the pull done (+0x98), running fn_710082cee4/fn_710082cf08 and calling the component's
-// vf_0x1a8 with the game manager's blackboard (+0x968); under the id behind +0x90's +0x98 otherwise. Names
-// and layouts are placeholders.
+// vf_0x1a8 with the game manager's blackboard (+0x968); under the id behind +0x90's +0x98 otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkGameManager.h"

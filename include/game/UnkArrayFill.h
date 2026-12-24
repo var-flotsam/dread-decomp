@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The last step of base::global::CRntVector's GrowAt as a function of its own, for the copies of GrowAt that

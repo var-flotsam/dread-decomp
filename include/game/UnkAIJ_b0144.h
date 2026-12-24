@@ -1,6 +1,6 @@
 #pragma once
 // The UnkTU2702 AI component's layout as far as it is known: the owner at 0x30 and the current and
-// previous modes at 0x14570. Names and layout are placeholders.
+// previous modes at 0x14570. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkModeOwner_l0ff6f4;

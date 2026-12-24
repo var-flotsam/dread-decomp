@@ -2,7 +2,7 @@
 // step (fn_7100952688) it clamps the step along x: while rising (state 0) it stops at the top (+0x270)
 // and starts the owner's wobble; while falling it stops on the floor (+0x25c) and starts the platform
 // (fn_7100608bb4); otherwise it does not move. Then it sets flag 8 of the collider unless the player's
-// life component reports fn_7101161088. Names and layouts are placeholders.
+// life component reports fn_7101161088. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkGameManager.h"

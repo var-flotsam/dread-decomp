@@ -1,6 +1,6 @@
 // CUsableComponent's static initialiser (tools/tu_map.py, unit 1607): the unit header, the component's id,
 // four bool properties, the component's and its tunable's registrations, the tunable and one more static.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTUInit.h"

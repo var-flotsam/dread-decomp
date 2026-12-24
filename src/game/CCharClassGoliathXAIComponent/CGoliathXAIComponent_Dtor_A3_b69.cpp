@@ -1,6 +1,7 @@
 // CGoliathXAIComponent's unit (tools/tu_map.py unit 838): a destructor (vtable 0x7101a4b428) releasing a
 // callback list (base::UnkCallbackListShort) at +0x14c80, the attack at +0x14bf0 (fn_7100587280), the
-// object at +0x14b60 (fn_7100586078), then the base's destructor fn_7100590b6c. Names are placeholders.
+// object at +0x14b60 (fn_7100586078), then the base's destructor fn_7100590b6c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU341.h"

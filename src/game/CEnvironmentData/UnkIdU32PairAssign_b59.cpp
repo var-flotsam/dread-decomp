@@ -2,7 +2,7 @@
 // element) value of an iterator (as src/game/CEnvironmentData/UnkIdValuePairVariant_b42.cpp: owned in
 // state 1, referring to the iterator's key and element in state 2), for elements {vtable, string id,
 // u32}. Either side may be a reference; an empty source assigns nothing. Seven copies, one per element
-// class. Names and layouts are placeholders.
+// class. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

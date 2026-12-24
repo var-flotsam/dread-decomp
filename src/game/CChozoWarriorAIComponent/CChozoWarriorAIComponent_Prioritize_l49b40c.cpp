@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py unit 733): fills the other object's attack list (+0x28) through the
 // base handler, then reorders it: at times drops the attack at +0x14a78 when the owner faces the shorter end of its
-// path, at times picks the one at +0x14ae0, and moves the picked attack (+0x14b30) to the front. Names and layouts
-// are placeholders.
+// path, at times picks the one at +0x14ae0, and moves the picked attack (+0x14b30) to the front.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 #include "base/UnkSList.h"
 #include "base/math/Matrix44.h"

@@ -1,6 +1,6 @@
 // behaviortree::CScourgeComputeAttackPositionAction: asks the Scourge AI for an attack position, keeps the old
 // one while the new one stays within 5 units, and writes the answers to the named blackboard values.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

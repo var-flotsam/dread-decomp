@@ -1,6 +1,7 @@
 // Unit 2577 of tools/tu_map.py (CSubAreaManager::CTunableSubAreaManager, no reliable name): the sub-area
 // manager's request queue, its string-id slots, id lists and tables, the lookups of its objects and the
-// reflected helpers that remove entries. Names and layouts are placeholders (the full ones are in
+// reflected helpers that remove entries. Inferred names, layouts and comments are unchecked unless marked
+// (the full ones are in
 // src/game/CSubAreaManager.cpp).
 #include <new>
 

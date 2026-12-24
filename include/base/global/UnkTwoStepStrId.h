@@ -1,8 +1,9 @@
 #pragma once
 
 // String ids held as a bare pointer to the pooled string (no base class, unlike CStrId), as many
-// records and arrays in game code hold them. Which engine type they are is unknown; names are
-// placeholders. CStrId, UnkStrIdMemberOf (base/UnkDestructors.h) and UnkPooledStrId
+// records and arrays in game code hold them. Which engine type they are is unknown;
+// inferred names, layouts and comments are unchecked unless marked.
+// CStrId, UnkStrIdMemberOf (base/UnkDestructors.h) and UnkPooledStrId
 // (base/UnkPooledStrId.h) are the forms with copies and assignments.
 
 #include "base/global/CStrId.h"

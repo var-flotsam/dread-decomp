@@ -1,6 +1,6 @@
 // Unit 270 (tools/tu_map.py), the pool of placed entries: the entries seen from a view, found by walking
 // the tree of boxes for the first table (up to `capacity`) and taking all of the second table, then dropping
-// those whose sphere is outside the view. Names and layouts are placeholders.
+// those whose sphere is outside the view. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkNoArg.h"

@@ -1,6 +1,6 @@
 // Unit 437 (CAimComponent by its hint): aims at the locked target. Takes the target's position, leads it by the motion
 // it makes while a shot travels to it when `lead` asks for that, then turns the aim toward the point over `dt`.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/CountedRef.h"

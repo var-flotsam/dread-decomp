@@ -1,6 +1,6 @@
 // GUI::CDisplayObjectContainer's unit: the container's destructor (fn_71011d8e90). It destroys the child
 // list (a pooled node list, base/UnkNodeOwner.h) and the name, then runs the display object's destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CRntString.h"

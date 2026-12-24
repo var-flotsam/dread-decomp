@@ -1,5 +1,6 @@
 // Unit 235 (msapi::res::CModelResource): moves the pointers in the model block's linked lists, and in the data
-// each list entry refers to, from one base address to another. Names and layouts are placeholders.
+// each list entry refers to, from one base address to another.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSAlphaPointers;

@@ -1,5 +1,6 @@
 // Sets up an object's state machine: registers its seven states (each once, by id) and binds
 // each state's three callbacks to the object, then passes the owner's id to fn_7100a9ee2c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

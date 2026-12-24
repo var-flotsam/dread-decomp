@@ -2,7 +2,7 @@
 
 // CAbilityMultiLockon: functions and globals of this translation unit that other files use (tools/tu_map.py unit 431,
 // 0x71003162a8-0x710031d888). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

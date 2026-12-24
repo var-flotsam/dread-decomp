@@ -1,6 +1,6 @@
 // GUI::CSlotOptionsComposition: its event handler. After the container's own, an event of kind 2 titles
 // the options with the selected file, labels the two copy buttons with the other two slots (empty or in use)
-// and the delete button. Names and layouts are placeholders.
+// and the delete button. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

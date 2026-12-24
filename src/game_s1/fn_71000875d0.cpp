@@ -1,6 +1,6 @@
 // Adds an object to a string-id hash map held at +8, keyed by the id the object reports through
 // vtable slot 3, as the generated fn_7100121008 (base::refl_StrIdHashInsert) does for an id and an
-// 8-byte value: fn_71000875d0.
+// 8-byte value: fn_71000875d0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 
 struct UnkNamedObject_0875d0 {

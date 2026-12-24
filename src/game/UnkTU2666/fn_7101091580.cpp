@@ -1,5 +1,5 @@
 // Unit 2666 (Lua bindings): plays a music track by name on the music manager, the optional second
-// argument naming how it treats the music stack. Names and layouts are placeholders.
+// argument naming how it treats the music stack. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CRntString.h"

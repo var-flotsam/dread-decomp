@@ -1,5 +1,6 @@
 // behaviortree::CAutoolGoToRepairPointAction: updates the action's state machine and, unless state 5 is
-// current, sends the owner's navigation the repair point to go to. Names and layouts are placeholders.
+// current, sends the owner's navigation the repair point to go to.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"

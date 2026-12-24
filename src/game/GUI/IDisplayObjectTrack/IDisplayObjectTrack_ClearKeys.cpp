@@ -1,6 +1,6 @@
 // GUI::IDisplayObjectTrack unit: clearing an array (base::global::CRntVector) of 0x38-byte keys, each a word
 // followed by a string (base::global::CRntString) and destroyed by the string's destructor.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // WeakHandleRef (inferred name; no reflection type, RTTI or string names it): a counted reference to an object's

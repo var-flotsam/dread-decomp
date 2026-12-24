@@ -1,6 +1,6 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): the wave ability (state 6 active, state 7 deferring to the
-// parent's): stopping it when the local gun is not busy, taking a new primary gun, and ending it. Names and
-// layouts are placeholders.
+// parent's): stopping it when the local gun is not busy, taking a new primary gun, and ending it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

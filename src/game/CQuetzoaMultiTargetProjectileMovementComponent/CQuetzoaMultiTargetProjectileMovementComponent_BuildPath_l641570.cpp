@@ -1,8 +1,8 @@
 // CQuetzoaMultiTargetProjectileMovementComponent unit (tools/tu_map.py unit 964): the projectile's
 // launch. After the base's (fn_7100ac3880) it builds its path: the owner's position, a point along
 // the launch direction, a detour of 100 up or down when the target faces away from the projectile,
-// and the target point; then registers with the game manager under the class id. Names and layouts
-// are placeholders.
+// and the target point; then registers with the game manager under the class id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/math/Matrix44.h"

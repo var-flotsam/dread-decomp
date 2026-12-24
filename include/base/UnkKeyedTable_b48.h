@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkKeyedTable_b48: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkKeyedTable_b48: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedEntry.h"
 #include "types.h"
 

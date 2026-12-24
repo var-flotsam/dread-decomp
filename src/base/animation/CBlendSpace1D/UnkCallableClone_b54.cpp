@@ -1,6 +1,7 @@
 // The clone of a callable a std::function wraps in base::animation::CBlendSpace1D's unit (a vtable and
 // one captured word, allocated with operator new); a copy of fn_7100a2e0cc
-// (src/game/CTimelineComponent/UnkCallableClone.cpp). Names and layouts are placeholders.
+// (src/game/CTimelineComponent/UnkCallableClone.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"

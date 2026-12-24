@@ -2,7 +2,7 @@
 
 // CCharClassLifeComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1368,
 // 0x71008b4e90-0x71008bd078). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNamedString.h"
 #include "types.h"
 

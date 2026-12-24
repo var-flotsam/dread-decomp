@@ -1,6 +1,6 @@
 // CAbilityShinespark unit: the shinespark hits a surface. Sends the reversed velocity, pushes the mover off
 // a wall it faces unless the surface is a 45-degree slope, records the surface angle in degrees, then moves
-// the ability's state machine (+0x6a0) to state 5. Names and layouts are placeholders.
+// the ability's state machine (+0x6a0) to state 5. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

@@ -2,7 +2,7 @@
 // scenario's blackboard section whether the box was already placed (and where). Placed: it asks the
 // animation for the named track (or puts the owner at the saved place), sets three timeline ids and
 // marks the navigation item open. Otherwise it registers with the player's set, points along its path
-// and marks the item closed. Names and layouts are placeholders.
+// and marks the item closed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // From unit 1140 of tools/tu_map.py (0x71007132b0-0x71007142e8, CSamusAnimationComponent by
-// reflection): the aim angle the animation's "Angle" parameter is fed. Names and layouts are
-// placeholders.
+// reflection): the aim angle the animation's "Angle" parameter is fed.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100713e2c.
 #include "../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"

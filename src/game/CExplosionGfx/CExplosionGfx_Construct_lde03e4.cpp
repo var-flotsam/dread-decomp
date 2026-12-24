@@ -1,6 +1,6 @@
 // CExplosionGfx's unit (tools/tu_map.py unit 2552): the constructor. Its vtable, white colours, cleared
 // transitions, empty paths, defaults and ten entries; then the colours set to the unit vector and a
-// pointer to each entry kept. Names and layouts are placeholders.
+// pointer to each entry kept. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/color/CColor4F.h"

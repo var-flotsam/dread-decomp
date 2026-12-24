@@ -3,7 +3,7 @@
 // 1). The size setters keep the cell count (+0x1d4, +0x1d8) and the cell size (+0x1a8, +0x1ac), hand
 // the product to fn_71011cf8d0 and tell the sprite (vf_0x88); fn_71011fa63c stores a word at +0x1bc and,
 // when the sprite has a render object (+0x190), in that object's node too. Each returns an empty result of
-// kind 2. Names and layouts are placeholders.
+// kind 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU2747.h"
 #include "types.h"

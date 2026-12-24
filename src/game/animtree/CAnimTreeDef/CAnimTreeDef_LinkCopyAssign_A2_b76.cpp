@@ -1,6 +1,7 @@
 // animtree::CAnimTreeDef::TAnimTreeLinkDef's copy assignment (fn_0x48 of its reflected class,
 // src/reflection/animtree_CAnimTreeDef.cpp): a record of two string ids, each assigned with CStrId's copy
-// assignment. The move assignment is fn_71002db2a0.cpp. Names and layouts are placeholders.
+// assignment. The move assignment is fn_71002db2a0.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

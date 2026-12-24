@@ -1,7 +1,7 @@
 // Constructors of two droppable-item components (CDroppableMissileComponent's unit, vtable
 // 0x7101a71068, and CDroppablePowerBombComponent's, vtable 0x7101a711f8) over the same base
 // (fn_71007ba0d8): the vtable, the two 0x10-byte members at +0xa8 and +0xb8 (fn_71002ef5bc), then
-// the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// the post-construction virtual call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 

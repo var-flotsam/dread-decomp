@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkHashIter: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkHashIter: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/ChainedHashSet.h"
 #include "game/UnkHashNode.h"
 #include "types.h"

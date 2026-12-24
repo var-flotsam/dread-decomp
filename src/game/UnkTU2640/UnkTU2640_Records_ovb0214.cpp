@@ -1,5 +1,6 @@
 // Unit 2640's unit: the 0x50-byte record (a word, an array of 0x18-byte path records, a plain tail)
-// moved out of an array and in an entry holder, and a named map copied. Names and layouts are placeholders.
+// moved out of an array and in an entry holder, and a named map copied.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -135,7 +136,7 @@ UnkEntryHolder_ovb0214* fn_7100ffcaf8(UnkEntryHolder_ovb0214* self, UnkEntryHold
 
 // Copy constructor of a named map: a string id (the empty one at first), a chained hash map of 11
 // buckets and, in a list of all nodes, each of the other's nodes inserted anew (fn_7101005fcc), then
-// the name copied. Names and layouts are placeholders.
+// the name copied. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 struct UnkMapNode_ovb0214 {

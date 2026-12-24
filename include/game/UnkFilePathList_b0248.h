@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkFilePathList_b0248: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkFilePathList_b0248: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "game/UnkListedPath_b0248.h"
 #include "game/UnkTU63.h"

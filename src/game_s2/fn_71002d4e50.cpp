@@ -1,5 +1,5 @@
 // Constructs a pair of parallel arrays (growth step 10, the given flags, the default allocator)
-// and reserves room for `reserve` entries.
+// and reserves room for `reserve` entries. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPairArrays.h"
 
 // NON_MATCHING(minor): the copy loop compares the widened index in 64 bits (the original compares 32 bits);

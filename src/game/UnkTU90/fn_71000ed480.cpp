@@ -1,6 +1,6 @@
 // Unit 90 of tools/tu_map.py (no class hint): the version writer's (UnkVersionWriter_A1_b71.cpp)
 // write of one reflected value: a byte block (length and bytes), a string (as text with its end),
-// or the raw bytes of any other type. Names and layouts are placeholders.
+// or the raw bytes of any other type. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CFilePathStrId.h"

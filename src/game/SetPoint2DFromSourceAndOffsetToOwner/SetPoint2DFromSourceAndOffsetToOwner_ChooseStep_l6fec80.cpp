@@ -1,5 +1,5 @@
 // Unit 1118: picks which way (1 forward, -1 back) to step the selection, by comparing the directions to the
-// two neighbouring items with a wanted direction. Names and layouts are placeholders.
+// two neighbouring items with a wanted direction. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

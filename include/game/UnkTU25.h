@@ -2,7 +2,7 @@
 
 // UnkTU25: functions and globals of this translation unit that other files use (tools/tu_map.py unit 25,
 // 0x7100018a44-0x710001f9ac). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "types.h"
 

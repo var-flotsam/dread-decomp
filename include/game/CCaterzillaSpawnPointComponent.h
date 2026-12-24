@@ -1,7 +1,7 @@
 #pragma once
 
 // CCaterzillaSpawnPointComponent: functions of this translation unit that other files call. One declaration per
-// function: include this instead of declaring one. Names and layouts are placeholders.
+// function: include this instead of declaring one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // Unit 1441 (no reflection hint): on a message of type 1 whose sender's +0x10 object has the kind cached in the
 // hidden global at 0x717273a730, and when the owner (+0x30) has its +0x220 part, restarts the movement at +0x38
-// (fn_71010d08d4) with velocity + impulse / mass. Returns true. Names and layouts are placeholders.
+// (fn_71010d08d4) with velocity + impulse / mass. Returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CMovementComponent.h"
 #include "types.h"

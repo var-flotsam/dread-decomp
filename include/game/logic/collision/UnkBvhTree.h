@@ -4,7 +4,7 @@
 // around: the tree (UnkTree), its up to four sub-trees (UnkSubTree, each a plain list of colliders from +0x10),
 // its nodes, the query result bits (UnkFlags), the 2D boxes, the shape a query places with a transform
 // (UnkShape) and the collider a query tests (UnkBvhCollider). Only what the hand-written queries touch is
-// spelled out. Names and layouts are placeholders.
+// spelled out. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // A query's result: bit 0 a hit, bit 1 stop. Returned in memory: its copy is user-written.

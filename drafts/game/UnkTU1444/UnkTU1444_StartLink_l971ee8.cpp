@@ -1,7 +1,7 @@
 // Unit 1444 of tools/tu_map.py: starts the use of the stored smart link. It turns the owner to the link's angles
 // (playing the link's "_startturn" action where there is one), then plays the link's action, finds where the owner
 // has to stand for it and how far the action's motions leave it from the link's end. Returns whether the link has
-// started. Names and layouts are placeholders.
+// started. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"

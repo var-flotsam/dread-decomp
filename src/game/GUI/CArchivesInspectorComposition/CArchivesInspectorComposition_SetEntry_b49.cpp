@@ -5,7 +5,7 @@
 // dropped and the one at +0x248 moved to the set at +0x18 of the object at +0x30 of +0x2f0.
 // fn_7100af2db4 sets an entry: the sprite (+0x2e0) gets the image id and the label (+0x2e8) the text, each refreshed
 // (fn_71011cd5a0); the composition's key goes to the GUI root's key list (+0xca8) and +0x30c is set to
-// 0.12. Names and layouts are placeholders.
+// 0.12. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

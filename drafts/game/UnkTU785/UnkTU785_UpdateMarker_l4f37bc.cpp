@@ -1,5 +1,6 @@
 // Unit 785: per-frame update of an Emmy's marker: while the Emmy is active and the owner idle, a timer runs;
-// past its thresholds the marker is shown, tinted and reported. Names and layouts are placeholders.
+// past its thresholds the marker is shown, tinted and reported.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkActor.h"

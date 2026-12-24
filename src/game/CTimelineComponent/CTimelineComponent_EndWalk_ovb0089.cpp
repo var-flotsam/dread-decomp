@@ -1,8 +1,8 @@
 // CTimelineComponent unit (tools/tu_map.py): ends a walk over the component's listeners, a counted
 // deferred set (base/UnkCountedDeferredSet.h; a copy of fn_710113831c,
 // src/game/CAttackComponent/CAttackComponent_Targets_ovb0050.cpp): once the walk count is back to
-// zero, the listeners removed meanwhile leave the set and those added join it. Names and layouts are
-// placeholders.
+// zero, the listeners removed meanwhile leave the set and those added join it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

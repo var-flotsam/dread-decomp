@@ -1,6 +1,6 @@
 // The static initialiser of CBlackboard's unit (helpers in game/UnkTUInit.h): the header, the section
 // class, the section container's iterator value types and the container itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

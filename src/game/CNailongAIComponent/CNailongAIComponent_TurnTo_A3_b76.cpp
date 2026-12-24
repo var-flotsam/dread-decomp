@@ -1,7 +1,8 @@
 // CNailongAIComponent's unit (tools/tu_map.py), fn_710062175c: after the base step (fn_7101108124), when the
 // direction to the given actor, scaled on x by the speed (+0x148dc), points backwards outside +-0.01, the speed
 // is negated and, if the side (+0x1483c: 1 while the old speed was negative) changes, ids 4/8 are set and cleared
-// on the controller (+0x220) as CShakernautAIComponent_Flip_b53.cpp sends them. Names and layouts are placeholders.
+// on the controller (+0x220) as CShakernautAIComponent_Flip_b53.cpp sends them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVectorOps.h"
 #include "game/CAnimationComponent.h"

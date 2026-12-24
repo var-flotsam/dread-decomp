@@ -1,6 +1,6 @@
 // UnkTU1428: CMorphBallMovement's constructor: the player movement's, then the vtables, the speeds, the input
 // listener, the sounds and effects, the held hit, the timers and the buttons the ball listens to.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAssetLink.h"

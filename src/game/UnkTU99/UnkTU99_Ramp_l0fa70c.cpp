@@ -1,6 +1,6 @@
 // Unit 99 (base::snd::CSoundSystemATK): moves eight values towards their targets, each at its own speed
 // per second, stopping a value (and its speed) once it reaches its target; when any of them moved, marks the
-// values dirty (+0x347) and returns true. Names and layouts are placeholders.
+// values dirty (+0x347) and returns true. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRamps_l0fa70c {

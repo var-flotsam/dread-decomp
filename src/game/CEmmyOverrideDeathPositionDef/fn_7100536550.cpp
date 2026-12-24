@@ -1,6 +1,6 @@
 // Static initialiser of the unit of EIceMode, EMinimapMode,
 // CEmmyAIComponent::ETargetPerceptionType and others: the header ids, then the unit's own statics
-// and registrations (helpers in UnkStaticInitS7.h). Layouts are placeholders.
+// and registrations (helpers in UnkStaticInitS7.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

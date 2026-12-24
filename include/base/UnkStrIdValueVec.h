@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A polymorphic element holding a string id (in its base class, which has its own vtable) and

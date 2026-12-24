@@ -2,7 +2,7 @@
 // CScorpiusMovingPoisonousGasAttack_b38.cpp's start links (context = the attack). On an event of kind 2
 // whose source's descriptor (+0x8 -> +0x10 -> +0x38) is g_unk_7172703310, the owner's target (+0x298)
 // gets a kind-5 parameter block (game_s2/UnkParams.h) facing along the third column of the owner's
-// matrix. Always answers true. Names and layouts are placeholders.
+// matrix. Always answers true. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"

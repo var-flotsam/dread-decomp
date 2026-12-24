@@ -1,8 +1,8 @@
 // CActor's unit (unit 341): an actor's shutdown: unregistered from the game manager's object at
 // +0x608 when it has a registration (+0x1a8), each component (array +0xa0, count +0xb0) is told
 // (vf_0x68), then each component's shared holder (vf_0x28) is emptied, clearing its object's
-// back pointer and dropping the reference; then the actor's own vf_0x88. Names and layouts are
-// placeholders.
+// back pointer and dropping the reference; then the actor's own vf_0x88.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

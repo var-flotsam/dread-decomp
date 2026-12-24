@@ -3,7 +3,7 @@
 // attack's +0x2f0 with the tunables' size (+0x114), and when the owner's (+0x8, fn_7100d7c990) movement
 // cache (+0x200, fn_71010d7a6c) object meets it (fn_7100d57ca0) sends the owner's component at +0x258 a
 // damage request (fn_71008c0c74, virtual 0x190) with the tunable's value (+0x1a4 of g_tunable_char_class_attack_component) and
-// the unit's static string id at +0xb8. Names and layouts are placeholders.
+// the unit's static string id at +0xb8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

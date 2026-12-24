@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py unit 665): the per-frame update. Faces the animation the
 // way the owner looks, advances the timers, runs the boss update, sends the state-2 effect, moves the aim
 // values towards the owner's direction, and handles the grab, camera and cooldown checks.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"

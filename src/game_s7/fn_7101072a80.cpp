@@ -1,5 +1,6 @@
 // libc++ std::sort helpers instantiated for a list of object pointers (through its own iterator
-// class), ordered by fn_710019536c's value, largest first. Names are placeholders.
+// class), ordered by fn_710019536c's value, largest first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "UnkIter.h"
 #include "types.h"

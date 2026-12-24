@@ -1,5 +1,6 @@
 // The static initialiser of base::serialization::CTypedRefWriter's unit (helpers in game/UnkTUInit.h): the header
 // ids in the other order with the function records, and the writer's three context classes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

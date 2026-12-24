@@ -1,7 +1,7 @@
 // CInterpolationComponent unit: the per-frame update. Counts down the delays, then moves the
 // interpolated position (+0x40) and angles (+0x4c) towards the owner's, by the owner's interpolation
-// tracks when it has them and by the component's own modes otherwise. Names and layouts are
-// placeholders.
+// tracks when it has them and by the component's own modes otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CComponent.h"
 #include "game/UnkAnimationComponent.h"

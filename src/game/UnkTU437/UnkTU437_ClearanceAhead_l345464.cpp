@@ -1,6 +1,7 @@
 // Unit 437 (aim component): rates the room in front of the owner along its facing (or against it): the player's
 // probe gives a reach, that segment is tested against the scenario's collision tree, and the result (never below
-// zero) depends on how far the hit is and on what was hit. Names and layouts are placeholders.
+// zero) depends on how far the hit is and on what was hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

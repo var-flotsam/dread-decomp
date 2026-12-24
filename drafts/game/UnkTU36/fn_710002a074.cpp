@@ -1,7 +1,7 @@
 // Unit 36 of tools/tu_map.py (the NFP worker): the per-frame update of the NFP client. It steps the
 // worker's state machine, turns the state it is in (and, on the step it entered it, the client's
-// own phase) into a status code, and handles the start and cancel requests. Names and layouts are
-// placeholders.
+// own phase) into a status code, and handles the start and cancel requests.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 void* fn_710002c1b0(void* arg);

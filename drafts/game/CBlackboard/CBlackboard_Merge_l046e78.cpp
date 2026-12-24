@@ -1,6 +1,6 @@
 // CBlackboard: copies `other`'s sections into this blackboard, replacing a section of the same key
 // (when only changed sections are copied, a section already here is replaced only when changed).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

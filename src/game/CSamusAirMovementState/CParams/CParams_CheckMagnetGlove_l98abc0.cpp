@@ -1,6 +1,6 @@
 // CSamusAirMovementState::CParams unit (1455): whether the air state may hand over to the magnet glove, and
 // if so the glove state's own check, direct (fn_71009a64cc) or with the owner's stick (fn_71009a6310).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/IsNear.h"

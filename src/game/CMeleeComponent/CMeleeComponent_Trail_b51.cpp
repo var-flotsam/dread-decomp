@@ -1,7 +1,7 @@
 // CMeleeComponent (unit 1421): switching the melee trail effects on the owner's world. The names
 // come from the playing track's record when one matches the class of fn_7100d23b98, else from the
-// unit's "meleetrail" names (statics of CMeleeComponent_TUInit.cpp). Names and layouts are
-// placeholders.
+// unit's "meleetrail" names (statics of CMeleeComponent_TUInit.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"

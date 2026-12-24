@@ -1,8 +1,8 @@
 // Unit 182 (the device layer): rebuilds a vertex layout's NVN states. Resets the 16 attribute and 16
 // stream states, then gives each bound element with an attribute location its attribute (stream,
 // format, offset 0) and a stream of its own, with the element's stride (or its size from its format)
-// and no divisor. Records the stream count and the highest location. Names and layouts are
-// placeholders.
+// and no divisor. Records the stream count and the highest location.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU181.h"
 #include "game/UnkVertexLayout_l161fd0.h"
 #include "types.h"

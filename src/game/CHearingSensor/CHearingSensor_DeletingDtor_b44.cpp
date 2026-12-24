@@ -1,6 +1,6 @@
 // CHearingSensor's unit (tools/tu_map.py): a deleting destructor that releases the counted reference at
 // 0x10 (count at +0x30, deleted through its vtable). Shaped like fn_710063cac4 in src/clones/, with its
-// own vtable and member layout. Names and layouts are placeholders.
+// own vtable and member layout. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CHearingSensor.h"
 #include "types.h"

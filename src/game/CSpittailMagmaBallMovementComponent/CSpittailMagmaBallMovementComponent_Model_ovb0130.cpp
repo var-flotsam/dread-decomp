@@ -1,6 +1,6 @@
 // CSpittailMagmaBallMovementComponent's unit (tools/tu_map.py, unit 1069): the pool's factory for the ball's
 // model (fn_71006cae2c), the ball's handle appended to its spawner's list (fn_71006ca2ac) and the set-up
-// that creates its model (fn_71006ca3fc). Names and layouts are placeholders.
+// that creates its model (fn_71006ca3fc). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

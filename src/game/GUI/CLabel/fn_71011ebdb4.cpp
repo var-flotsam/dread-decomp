@@ -1,5 +1,6 @@
 // Constructor of a GUI class: runs the base constructor, then initialises three arrays, two
 // wide strings, a string id, a string, a list and assorted defaults.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/CEvent.h"
 #include "base/global/timeline/UnkWideStr_0x20.h"
 #include "game/GUI/CLabel.h"

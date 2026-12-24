@@ -1,6 +1,7 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): the damage handler. Unless the base handler answers,
 // a hit on one of the named colliders is scaled by the class data's damage factor for it and updates the
-// component's timers; two of them then play a timeline event on the owner. Names and layouts are placeholders.
+// component's timers; two of them then play a timeline event on the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"

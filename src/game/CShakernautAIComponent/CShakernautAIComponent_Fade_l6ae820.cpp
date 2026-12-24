@@ -1,5 +1,6 @@
 // CShakernautAIComponent unit: updates both sets of timed hit boxes and, once every one has run out, fades out
-// (0.2, fn_7100105a80) the sound its handle still points at. Names and layouts are placeholders.
+// (0.2, fn_7100105a80) the sound its handle still points at.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSound.h"
 #include "types.h"
 

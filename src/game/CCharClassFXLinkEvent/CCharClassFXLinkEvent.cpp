@@ -1,6 +1,7 @@
 // A constructor in CCharClassFXLinkEvent's unit: runs the base constructor (fn_7100067ea4), sets
 // the vtable, builds the string id at +0x10 from "" and makes the ids at +0x20 and +0x40 the empty
-// string (creating the pool first when there is none). Names and the layout are placeholders.
+// string (creating the pool first when there is none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

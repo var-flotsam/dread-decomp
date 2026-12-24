@@ -3,7 +3,7 @@
 // fn_71005436e8 tests (fn_7100da9990), and keeps two lists of screen labels: with the AI debug display
 // on (the tunable g_tunable_ai_manager, +0x30), each AI's label follows it and shows two of its values;
 // and the floating labels rise, fade out over their last half second and are removed when their time
-// is up. Names and layouts are placeholders.
+// is up. Inferred names, layouts and comments are unchecked unless marked.
 #include <wchar.h>
 
 #include "base/global/CRntVector.h"

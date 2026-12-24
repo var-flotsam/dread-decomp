@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py unit 2712): puts an effect where a link type says: placed once (the entity,
 // its model, one of the model's nodes, the last hit, the AI's or the movement's choice, the camera) or attached.
-// Returns whether it could. Names and layouts are placeholders.
+// Returns whether it could. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

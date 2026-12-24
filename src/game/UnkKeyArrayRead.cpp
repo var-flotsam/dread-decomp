@@ -1,6 +1,6 @@
 // From unit 1728 of tools/tu_map.py (0x7100b892d4-0x7100b8bb94, no class hint): an array of 12-byte
-// keys (two words and a value that defaults to 30) read from a file. Names and layouts are
-// placeholders.
+// keys (two words and a value that defaults to 30) read from a file.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100b8948c.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"

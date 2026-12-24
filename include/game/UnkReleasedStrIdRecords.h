@@ -1,7 +1,8 @@
 #pragma once
 
 // Records holding UnkReleasedStrId string ids that the CCollider, CGameBlackboard, CFXPool and
-// fn_7100241948 copies of one assignment family move and destroy. Names and layouts are placeholders.
+// fn_7100241948 copies of one assignment family move and destroy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkReleasedStrId.h"

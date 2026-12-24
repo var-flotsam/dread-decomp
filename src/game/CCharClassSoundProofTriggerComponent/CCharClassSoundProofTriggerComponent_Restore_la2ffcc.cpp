@@ -1,6 +1,6 @@
 // CCharClassSoundProofTriggerComponent unit: after the base trigger's update, once something is inside
 // (+0x9b8) and the trigger changed, sets the sound groups of the entities selected by its links.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit: starts the grab effect. Unless the E.M.M.I. character class says otherwise,
 // creates the effect on the owner, places it (moved by 17 for the id g_unk_71726de5a0), names it after the
-// given id, shows it at full scale and, when +0x790 is set, keeps it at half scale. Names and layouts are placeholders.
+// given id, shows it at full scale and, when +0x790 is set, keeps it at half scale.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

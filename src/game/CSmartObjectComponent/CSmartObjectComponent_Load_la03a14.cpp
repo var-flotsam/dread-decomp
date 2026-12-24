@@ -1,7 +1,8 @@
 // CSmartObjectComponent unit (tools/tu_map.py unit 1512): loads the component's settings from a file
 // after the base component's, and sets each on its reflected fields by name: sOnUseStart,
 // sOnUseFailure, sOnUseSuccess, sUsableEntity, sDefaultUseAction, sDefaultAbortAction and
-// bStartEnabled; two later values are read and dropped. Names and layouts are placeholders.
+// bStartEnabled; two later values are read and dropped.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

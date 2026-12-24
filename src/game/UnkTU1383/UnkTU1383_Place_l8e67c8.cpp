@@ -1,6 +1,7 @@
 // Unit 1383: places the target's node. Takes the actor's rotation (its world matrix with the translation
 // dropped and the scale divided out), or the named model frame's, turns its angles through fn_71008e62b8 and
-// moves the target node to a point rotated by them and the offset. Names and layouts are placeholders.
+// moves the target node to a point rotated by them and the offset.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"

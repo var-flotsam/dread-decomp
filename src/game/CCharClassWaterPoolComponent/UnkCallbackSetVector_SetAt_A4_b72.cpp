@@ -2,7 +2,7 @@
 // 0x48-byte callback sets that src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp handles. A growable array
 // is first grown to hold the index (Reserve to the next step multiple, then to index + 1) and the new entries
 // default-constructed (an empty callback list, scale -1.0f); then the entry at the index is assigned from the given
-// one. Names and layouts are placeholders.
+// one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

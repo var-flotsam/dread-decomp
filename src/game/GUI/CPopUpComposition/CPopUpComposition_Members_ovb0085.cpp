@@ -4,8 +4,8 @@
 // The members: two registrations in deferred sets (+0x230, +0x248), three entry lists (+0x260; the entries
 // of the first point back at their owner), a closing flag (+0x2e1), the mode (+0x2e8), a record array
 // (+0x2f0, emptied by fn_7100b607f0), the panel (+0x318, refcounted), string and path ids, and the actions
-// for accept, select and back (+0x330, +0x340, +0x350) of which one becomes pending (+0x360). Names and
-// layouts are placeholders.
+// for accept, select and back (+0x330, +0x340, +0x350) of which one becomes pending (+0x360).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/DeferredSet.h"

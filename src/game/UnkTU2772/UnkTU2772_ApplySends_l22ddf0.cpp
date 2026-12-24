@@ -1,6 +1,6 @@
 // nn::atk unit 2772: copies a player's send settings (an enabled flag, one flag per bus and two tables of
 // gains sized by the output) into its voice's current state, raising the dirty flag for whatever changed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkPlayer_l22db9c.h"
 #include "types.h"
 

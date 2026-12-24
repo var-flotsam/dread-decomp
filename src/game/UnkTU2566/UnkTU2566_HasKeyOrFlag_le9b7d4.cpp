@@ -1,5 +1,6 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py): whether the game manager's blackboard has a key, or
-// else holds true under the sub-id of the given name in the minimap section. Names and layouts are placeholders.
+// else holds true under the sub-id of the given name in the minimap section.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"

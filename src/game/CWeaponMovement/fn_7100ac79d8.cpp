@@ -1,6 +1,6 @@
 // CWeaponMovement unit: whether the hit list already holds a finished entry for `actor` and the part
 // it was hit on (the collision record index, or the result of fn_7100ac6ed0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

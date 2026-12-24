@@ -1,6 +1,7 @@
 // Constructor tail: runs the base constructor, clears the state at 0x58..0x75 and, when the owner
 // has an object at +0x298, sends it a query record whose direction is the third column of the
 // owner's matrix (fn_710002614c). Finishes with fn_7100426b54 on a fixed key.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"

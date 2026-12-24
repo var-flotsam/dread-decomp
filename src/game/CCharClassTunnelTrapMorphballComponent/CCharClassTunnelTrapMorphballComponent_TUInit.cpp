@@ -1,5 +1,6 @@
 // CCharClassTunnelTrapMorphballComponent's static initialiser: the unit header, the char class's
 // and the component's registrations, the component's id, two bool properties and four names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassTunnelTrapMorphballComponent.h"
 #include "game/UnkTUInit.h"

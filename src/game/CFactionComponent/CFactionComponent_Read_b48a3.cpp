@@ -1,6 +1,6 @@
 // CFactionComponent unit (tools/tu_map.py): reads a string from the stream (fn_710007cee4) after the
 // empty base step (fn_710024fc08), builds a keyed string from it (fn_710007e704), hands that to
-// fn_710113906c and destroys it (fn_710007ecd4). Names and layout are placeholders.
+// fn_710113906c and destroys it (fn_710007ecd4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "game/CActorComponent.h"

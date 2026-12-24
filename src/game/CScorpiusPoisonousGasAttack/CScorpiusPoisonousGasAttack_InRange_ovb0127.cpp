@@ -1,6 +1,7 @@
 // CScorpiusPoisonousGasAttack's unit (tools/tu_map.py): whether the actor is within the tunable
 // radius (g_tunable_char_class_scorpius_poisonous_gas_attack, +0x30) of the end of the Scorpius AI's path it faces: its last point when
-// the actor's matrix entry m[2] is positive, else its first, in 2D. Names and layouts are placeholders.
+// the actor's matrix entry m[2] is positive, else its first, in 2D.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

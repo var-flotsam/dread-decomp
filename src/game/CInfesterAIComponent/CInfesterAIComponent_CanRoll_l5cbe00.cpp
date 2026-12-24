@@ -1,6 +1,7 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): whether the infester ball can roll from the
 // movement's point along the navigation mesh's sides to one side and reach the target's body (a box over the
-// rolled part of a side touches it) before its roll distance runs out. Names and layouts are placeholders.
+// rolled part of a side touches it) before its roll distance runs out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

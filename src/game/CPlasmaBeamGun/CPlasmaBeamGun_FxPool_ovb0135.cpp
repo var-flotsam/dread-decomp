@@ -2,7 +2,8 @@
 // src/game/CFXPool/CDefinition/CDefinition_PathPool_ovb0068.cpp). The object array grows to the wanted
 // count (at least one), and each new slot gets an object the render manager's pool creates from the path
 // (fn_7100339d48 for switch objects, fn_7100339900 for models), put on layer 0 (fn_7100219ae0) and
-// switched off; its bit in the in-use mask is cleared. Names and layouts are placeholders.
+// switched off; its bit in the in-use mask is cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"

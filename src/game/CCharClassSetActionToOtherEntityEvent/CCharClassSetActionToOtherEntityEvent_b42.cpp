@@ -1,7 +1,7 @@
 // CCharClassSetActionToOtherEntityEvent's unit (tools/tu_map.py): its constructor, on the event base
 // (fn_7100067ea4): the vtable, a copy of the empty string id (base::global::CStrId::Empty()), a set flag, a cleared
-// word, another copy of the empty id, a cleared flag and a float of 1. Names and the layout are
-// placeholders.
+// word, another copy of the empty id, a cleared flag and a float of 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

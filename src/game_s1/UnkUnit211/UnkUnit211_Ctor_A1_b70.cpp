@@ -2,7 +2,7 @@
 // (fn_7100192994): sets the vtable g_unk_7101a1dc70, an array (step 16, flags 0x1a) reserved to 16 through
 // fn_71000231f4, a pair of 1/30 rates, an identity 4x4 matrix at +0x88, a cleared 0x144-byte block, an
 // allocator/flags pair and an array (flags 0xe) resized to 11 zeroed pointers, then three flags.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkPtrArrayHolder_b70.h"

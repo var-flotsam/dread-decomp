@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 852 (no class hint): the destructor of a node owner (base/UnkNodeOwner.h) whose
 // nodes hold a refcounted pointer at +0 and the next link at +8 (vtables 0x7101a4d8f8 and 0x7101a4d918).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkNodeOwner.h"
 #include "game/UnkTU852.h"

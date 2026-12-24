@@ -1,5 +1,6 @@
 // AddWeakRefOnceAndSetCurrentIfOnlyEntry's unit (tools/tu_map.py unit 958): whether the straight line from the
-// actor's target to a point is clear of the actor's collision shape. Names and layouts are placeholders.
+// actor's target to a point is clear of the actor's collision shape.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

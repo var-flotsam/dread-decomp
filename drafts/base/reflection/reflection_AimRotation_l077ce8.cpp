@@ -1,6 +1,6 @@
 // Unit 54: the rotation that turns one chosen axis from a point towards a target, with a second
 // chosen axis kept upright. Axes are 1 to 3 for x, y and z, and 4 to 6 for the same axes negated.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

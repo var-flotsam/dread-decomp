@@ -1,6 +1,6 @@
 // Unit 99 (base::snd::CSoundSystemATK): starts the sound of an id with up to eight tracks, each looked up by
 // its key. The sound is made on the engine heap when the id has none, and the sound thread is told what
-// happened. Names and layouts are placeholders.
+// happened. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include <nn/os.h>

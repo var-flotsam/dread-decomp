@@ -1,7 +1,7 @@
 // CChozoWarriorXUltimateGrabAttack unit: works out where the ultimate grab happens. The two bodies stand at the
 // edges of the path the Chozo Warrior X AI reports, the side chosen by where the owner stands; the owner's
 // place is then dropped onto the navigation mesh and both are set above it by the two bodies' heights.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"

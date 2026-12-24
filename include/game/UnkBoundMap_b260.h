@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkBoundMap_b260: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkBoundMap_b260: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkIdMap_b260.h"
 #include "types.h"
 

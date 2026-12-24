@@ -1,5 +1,5 @@
 // CMinimapDef's unit (2564): the list of the nine scenario ids, a static built on first use from the
-// unit's id globals and freed at exit. Names and layouts are placeholders.
+// unit's id globals and freed at exit. Inferred names, layouts and comments are unchecked unless marked.
 #include <initializer_list>
 
 #include "UnkClone.h"

@@ -1,5 +1,5 @@
 // CHydrogigaPolypsAttack unit: finds the main camera-kind entity by the "magnetsurface_hydrogiga" id and
-// switches its magnet surface on or off. Names and layouts are placeholders.
+// switches its magnet surface on or off. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CHydrogigaPolypsAttack.h"
 #include "game/UnkGameManager.h"

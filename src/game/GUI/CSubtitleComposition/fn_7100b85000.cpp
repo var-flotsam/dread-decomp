@@ -1,7 +1,7 @@
 // Destructors (complete and deleting) of four classes with three vectors at 0x230, 0x258 and
 // 0x280: the objects the first one points to have their first word cleared, the three are
 // emptied and freed, then the base destructor (fn_71011d8e90 for the first
-// two) runs.
+// two) runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "game/CMissileBaseGun.h"

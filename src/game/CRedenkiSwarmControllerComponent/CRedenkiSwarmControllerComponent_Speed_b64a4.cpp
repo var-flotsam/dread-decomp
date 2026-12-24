@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent unit (tools/tu_map.py, the name from reflection): 1000 in mode 2
 // with the state at +0x530 in 2..4; otherwise the angle over pi, clamped to [0, 1], picks between
-// 200 and 400. Names are placeholders.
+// 200 and 400. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRedenkiSpeed_b64a4 {

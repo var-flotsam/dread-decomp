@@ -1,7 +1,7 @@
 // CChozoCommanderTriComboAttack's unit (tools/tu_map.py): when the target stands on the side of the
 // owner's collider (g_unk_71726c8520 names it) that the owner faces, marks the result (+0x49) and fills
-// in the push: the facing direction (from the owner's matrix, fn_710007b444) and fixed scales. Names and
-// layouts are placeholders.
+// in the push: the facing direction (from the owner's matrix, fn_710007b444) and fixed scales.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"

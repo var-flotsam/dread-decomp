@@ -1,5 +1,5 @@
 // CSamusMovement's unit (unit 1501): the movement reset on entering/leaving morph ball, the per-frame
-// state clear, and the floor-slide check. Names and layouts are placeholders.
+// state clear, and the floor-slide check. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkMode_b152.h"

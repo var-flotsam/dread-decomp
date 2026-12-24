@@ -2,7 +2,7 @@
 // the object holding the flat map of src/base/input/UnkInputMap_Remove_b67a1.cpp (vtable
 // unk_7101a1a2b0; arrays at +0x18 (values, each a byte vector) and +0x20 (u32 ids), count at +0x28,
 // allocator at +0x38): frees every value's array, then the two arrays. fn_710006dc28 and its
-// identical copy fn_710006f230. Names and layouts are placeholders.
+// identical copy fn_710006f230. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU46.h"
 #include "types.h"

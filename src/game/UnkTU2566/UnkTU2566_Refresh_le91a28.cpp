@@ -1,7 +1,7 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): refreshes whether a door Emmy FX component is
 // active, reads the minimap's flag from the scenario's blackboard section and, when the hidden kinds list
-// holds g_unk_71727c81b0 and the blackboard says so, adds two kinds and rebuilds. Names and layouts are
-// placeholders.
+// holds g_unk_71727c81b0 and the blackboard says so, adds two kinds and rebuilds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

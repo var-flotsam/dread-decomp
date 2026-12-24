@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkPlayerObject: one definition for the 3 sources that each wrote it out. Name and layout are placeholders.
+// UnkPlayerObject: one definition for the 3 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPlayerObject {

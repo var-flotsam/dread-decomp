@@ -1,6 +1,6 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): a destructor of a class over the game object base
 // (fn_7101043934), likely CPlayerInfo's (its vtable): frees its named entry table, its members and two inline fixed vectors.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"

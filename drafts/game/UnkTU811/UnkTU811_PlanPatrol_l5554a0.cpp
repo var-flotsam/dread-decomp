@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): plans the E.M.M.I.'s patrol route. Wandering it only names its next goal;
 // otherwise it searches a path to a random goal of the current key's lists, or tries their goals in order while some
-// are blocked. Names and layouts are placeholders.
+// are blocked. Inferred names, layouts and comments are unchecked unless marked.
 #include <cfloat>
 #include <new>
 

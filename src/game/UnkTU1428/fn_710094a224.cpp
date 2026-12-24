@@ -1,5 +1,6 @@
 // CMorphBallMovement's unit (hint only): asks the movement to move to a target; on success runs its follow-up and
-// writes back the node translation the request changed, else remembers the target. Names and layouts are placeholders.
+// writes back the node translation the request changed, else remembers the target.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/CCharacterMovement.h"
 #include "game/UnkXformNode.h"

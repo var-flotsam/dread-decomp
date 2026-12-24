@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells base::global::CRntDictionary<u32, WeakHandle*> as a member (CPowerBombMovement's colliders, at

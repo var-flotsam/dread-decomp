@@ -1,7 +1,7 @@
 // Unit 131 of tools/tu_map.py (0x710014520c-0x710014569c, no reflected class): a tagged object's
 // constructor, the same code as fn_710014333c (src/base/UnkTaggedObjectSubCtors.cpp) with this unit's
 // vtable and sub-object constructor (fn_7100205bc4); fn_7100e13928 calls it with the object's name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU131.h"
 #include "game/UnkTU32.h"

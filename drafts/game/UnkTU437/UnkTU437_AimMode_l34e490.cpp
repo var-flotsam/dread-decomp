@@ -1,6 +1,6 @@
 // Unit 437 (tools/tu_map.py, CAimComponent by its hint): which direction the owner aims in, from a forced-aim
 // track, the aim angle against the tuned limits and the gun's state; sets the two out-flags on the way.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

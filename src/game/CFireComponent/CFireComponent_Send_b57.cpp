@@ -4,7 +4,7 @@
 // sub-object at +0x220 up for CCharClassCantFireTrack's record (fn_710117b08c) and, when found, sends
 // it the record's string id hash with mode 0 and second descriptor g_anim_time_ref_from_player_frames when the record's
 // flag (+0x28) is set, else g_anim_time_ref_start (first descriptor g_action_blend_time_zero). Returns whether the
-// message applied. Names are placeholders.
+// message applied. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

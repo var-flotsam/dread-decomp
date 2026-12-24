@@ -1,6 +1,6 @@
 // CCharClassLogicSoundEvent's unit: fires the sound event of this logic for an actor, at the position of
 // the actor, moved to the transform of the node its second id names when there is one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"

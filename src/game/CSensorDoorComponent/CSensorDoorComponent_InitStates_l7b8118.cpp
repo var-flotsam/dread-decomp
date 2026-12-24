@@ -1,6 +1,6 @@
 // CSensorDoorComponent's unit: sets up the door's state machine at +0x58, registering its two states once by id
 // and binding their callbacks to the component, then asks for state 2 and enters it unless the machine is locked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

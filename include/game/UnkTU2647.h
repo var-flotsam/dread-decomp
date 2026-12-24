@@ -2,7 +2,7 @@
 
 // UnkTU2647: functions of this translation unit that other files call (tools/tu_map.py unit 2647,
 // 0x710102cba4-0x710103d05c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAudioPresetBank_b0192;

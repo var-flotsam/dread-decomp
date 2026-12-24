@@ -1,6 +1,6 @@
 // CTimelineComponent unit: erases one entry of the keyed track table (values are unique_ptrs with a
 // std::function deleter, keys in a parallel array), moving the later ones down, and returns the entry now in
-// its place. Names and layouts are placeholders.
+// its place. Inferred names, layouts and comments are unchecked unless marked.
 
 // The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x7100a2e300, so it is declared under that address before <functional> defines it.

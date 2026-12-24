@@ -1,4 +1,5 @@
 // End of an array of owned-object lists (base::refl_End): the iterator one past the last list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "game_s2/UnkOwnedList.h"
 

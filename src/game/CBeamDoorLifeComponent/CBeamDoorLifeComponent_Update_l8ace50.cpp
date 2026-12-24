@@ -1,5 +1,5 @@
 // CBeamDoorLifeComponent unit (tools/tu_map.py): advances the timer of the current state; a state up to 2
-// ends once its timer reaches its duration. Names and layouts are placeholders.
+// ends once its timer reaches its duration. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBeamDoorLife_l8ace50 {

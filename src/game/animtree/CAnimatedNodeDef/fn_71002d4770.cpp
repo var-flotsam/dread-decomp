@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the animtree::CAnimatedNodeDef::EAnimNodeType.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "../../../game_s7/UnkStatics_71002d4770.h"
 #include "base/reflection/UnkClassGetters.h"

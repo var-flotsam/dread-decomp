@@ -1,4 +1,5 @@
 // Runs fn_71010c4228, then calls virtual slot 0x38 on each child object of the array at +0x40.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/CAbilityLayout.h"
 #include "types.h"

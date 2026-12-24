@@ -3,7 +3,7 @@
 // maps of layers (fn_71011ba3b0), text entries (fn_71011bd280, fn_71011b8344, fn_71011bbe4c) and
 // scene nodes (fn_71011b364c), the screen scale setter (fn_71011b33cc), the
 // focus check (fn_71011b3778), the script call (fn_71011b685c) and the name list add
-// (fn_71011b8be0). Names and layouts are placeholders.
+// (fn_71011b8be0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"  // first: its __assert_fail is [[noreturn]]
 
 #include <new>

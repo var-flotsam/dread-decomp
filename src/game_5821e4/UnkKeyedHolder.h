@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A holder that is empty (kind 0), holds a key and a record (1), or refers to a key and a record

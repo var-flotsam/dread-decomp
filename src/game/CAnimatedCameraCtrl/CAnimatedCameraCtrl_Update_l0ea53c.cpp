@@ -1,7 +1,7 @@
 // CAnimatedCameraCtrl unit (tools/tu_map.py unit 2692): the update. Once the animation is within the blend time
 // (+0x2cc) of its end, the player's input is given back, the camera manager releases the id at +0x5a0
 // (unless the game is paused or the player is grabbed) and the blend runs; then the base update.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGrabComponent.h"

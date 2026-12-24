@@ -1,6 +1,7 @@
 // CChozombieFXComponent's unit (tools/tu_map.py, unit 1270): fn_710080706c keeps the definition cast to
 // CCharClassChozombieFXComponent, copies its model path and creates the model, as
-// src/game/CAreaFXComponent/CAreaFXComponent_Models_ovb0081.cpp does. Names and layouts are placeholders.
+// src/game/CAreaFXComponent/CAreaFXComponent_Models_ovb0081.cpp does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

@@ -1,6 +1,6 @@
 // CCharClassTrainUsableComponent's unit (tools/tu_map.py): a constructor (the base constructor
 // fn_7100a7b494, the vtable, then twelve copies of the empty string id base::global::CStrId::Empty() at +0x1b8).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassUsableComponent.h"
 #include "types.h"

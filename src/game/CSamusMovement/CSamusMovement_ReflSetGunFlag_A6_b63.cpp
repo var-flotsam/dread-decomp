@@ -1,6 +1,7 @@
 // CSamusMovement's unit (tools/tu_map.py, the name from reflection): a reflected function that reads a bool from
 // the argument's stream (fn_710007cf30, "b") and, when the owner's (+0x30 of the movement at +8) component at
-// +0x2a8 is a CSamusGunComponent, passes it to fn_710085b76c; it returns the int 1. Names are placeholders.
+// +0x2a8 is a CSamusGunComponent, passes it to fn_710085b76c; it returns the int 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

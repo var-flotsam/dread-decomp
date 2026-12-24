@@ -1,7 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit (tools/tu_map.py, unit 2637; the manager's layout
 // is game/sound/CMusicManager.h): lookups in the tune table, the request array at +0xb8 (holding,
 // enabling and re-sending requests), the slot lists at +0xe0 (erasing and stopping nodes) and the two
-// string-id sets at +0x130 and +0x178. Names and layouts are placeholders inferred from the code.
+// string-id sets at +0x130 and +0x178. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

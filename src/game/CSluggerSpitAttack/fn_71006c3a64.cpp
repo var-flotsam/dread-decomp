@@ -1,5 +1,6 @@
 // CSluggerSpitAttack's destructor: its ref-counted pointer (+0xe0), the two pointers of the
 // member at +0x88, its listener (+0x38), then CAttack's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CSluggerSpitAttack.h"
 

@@ -1,6 +1,6 @@
 // CMinimapData's unit (2563): rebuilds the map from each breakable vignette's owner id to the ids of the
 // doors and the other keyed rectangles whose centres lie inside the vignette's shape.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"

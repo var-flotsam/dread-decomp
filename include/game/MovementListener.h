@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The registration of an object that listens to an actor's movement component (the name is inferred: no RTTI,

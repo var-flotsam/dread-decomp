@@ -2,7 +2,8 @@
 // 0xb0-byte value (UnkPropertyArrays' layout; values copied by fn_710002f588, destroyed by fn_710002f67c),
 // fn_7100f0ca9c erases one of the 0x30-byte timed entries (a head and the value map, moved inline,
 // destroyed by fn_7100f0e85c), both moving the last entry into the hole; fn_7100f0f7b4 reserves the timed
-// map like fn_7100f0f980 (CPlayerInfo_Reserve_b52.cpp). Names and layouts are placeholders.
+// map like fn_7100f0f980 (CPlayerInfo_Reserve_b52.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/UnkKeyedStrIds.h"

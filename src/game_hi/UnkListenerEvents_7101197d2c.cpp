@@ -1,6 +1,6 @@
 // From unit 2730 of tools/tu_map.py (no reflected class): tells every listener (an array of
 // callback and context pairs at +0x30, count at +0x38) about an event, 4, 5 or 6, passing the
-// argument on. Names and layouts are placeholders.
+// argument on. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEventListener_7101197d2c {

@@ -2,7 +2,7 @@
 
 // UnkTU2734: functions of this translation unit that other files call (tools/tu_map.py unit 2734,
 // 0x710119d484-0x710119ea2c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "reflected/base/core/CAsset.h"
 #include "types.h"

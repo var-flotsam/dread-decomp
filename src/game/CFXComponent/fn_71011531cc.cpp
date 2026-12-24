@@ -1,7 +1,7 @@
 // CFXComponent's unit: with a positive time, records it and the direction for later; otherwise attaches
 // the component to the owner's scene on one of the two last overlay models (by the direction's sign),
 // optionally restarting both models and switching on the named effect for that side.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"
 #include "game/UnkModelManager.h"

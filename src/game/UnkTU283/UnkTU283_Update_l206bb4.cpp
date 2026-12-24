@@ -1,6 +1,7 @@
 // Unit 283: the update of a timed fader: when active, scales the time step (zero while the global pause
 // flag is set), counts down its three timers (+0x110, +0x118 with a fade between two levels pushed to the
-// model, +0x124 with a callback when it runs out), then lets the model update. Names and layouts are placeholders.
+// model, +0x124 with a callback when it runs out), then lets the model update.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU167.h"
 #include "types.h"

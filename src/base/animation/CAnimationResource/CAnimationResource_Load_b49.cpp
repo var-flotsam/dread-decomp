@@ -2,8 +2,8 @@
 // object through the registry (g_unk_7101d4b5a0, created on first use), as CCurveResource's load
 // (src/base/curves/CCurveResource_Load_b45.cpp; tag 10 here). On success the object replaces the
 // one held at 0x58, its data (vf_0x38) is kept at 0x60, and the section of the data whose key is
-// the hash 0x6c164c71ad4ccaf4 at 0x68 (null without one). Returns whether it loaded. Names and
-// layouts are placeholders.
+// the hash 0x6c164c71ad4ccaf4 at 0x68 (null without one). Returns whether it loaded.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"

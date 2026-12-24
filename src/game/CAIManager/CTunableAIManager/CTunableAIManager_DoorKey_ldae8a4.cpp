@@ -1,6 +1,6 @@
 // CTunableAIManager unit: adds a key to (or removes it from) the key list at +0x68; when that
 // changes whether the list is empty, sets or clears flag 8 on the collision named g_unk_71727bc7c8
-// of every door life and door Emmy FX component. Names and layouts are placeholders.
+// of every door life and door Emmy FX component. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

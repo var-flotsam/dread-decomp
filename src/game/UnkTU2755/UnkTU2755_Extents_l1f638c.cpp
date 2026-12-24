@@ -1,6 +1,6 @@
 // Unit 2755, as src/game/UnkGuiAnchor.cpp: a GUI item's extents, the smallest and the largest corner. A
 // turned item takes them from its four corners; otherwise they are its offset and that plus its scaled
-// size. Names and layouts are placeholders.
+// size. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/UnkGuiItemState.h"

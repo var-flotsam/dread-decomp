@@ -9,7 +9,7 @@
 // parallel singly linked lists (points, their keys along a direction, and ids), unless a point with the same
 // key (within a thousandth) is already there. The key is the point's offset from an origin projected on a
 // direction. Inserting before a larger key goes through each list's out-of-line insert; past the last one the
-// three values are pushed back inline. Names and layouts are placeholders.
+// three values are pushed back inline. Inferred names, layouts and comments are unchecked unless marked.
 // A singly linked list of 4- or 8-byte values (count at +8, head and tail at +0x10/+0x18, nodes of
 // {value, next} from an allocator at +0x20 with flags at +0x28); base::UnkSList's layout.
 template <class T>

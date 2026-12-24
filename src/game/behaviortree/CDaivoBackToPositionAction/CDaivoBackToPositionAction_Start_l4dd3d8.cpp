@@ -1,5 +1,6 @@
 // behaviortree::CDaivoBackToPositionAction's unit: picks the end of the AI's range on the target's side, keeps it
-// as the goal and sends a go-to-point request with it to the navigation. Names and layouts are placeholders.
+// as the goal and sends a go-to-point request with it to the navigation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

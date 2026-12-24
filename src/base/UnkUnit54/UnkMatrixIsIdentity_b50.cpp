@@ -1,5 +1,6 @@
 // From unit 54 of tools/tu_map.py: whether a 4x4 matrix is bitwise equal to the identity
-// g_unk_7101a1a680 (as src/base/spatial/UnkBillboard.cpp declares it). Names are placeholders.
+// g_unk_7101a1a680 (as src/base/spatial/UnkBillboard.cpp declares it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

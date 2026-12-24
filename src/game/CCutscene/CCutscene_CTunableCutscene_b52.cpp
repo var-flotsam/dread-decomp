@@ -1,5 +1,6 @@
-// CCutscene unit (tools/tu_map.py; CCutscene::CTunableCutscene by reflection). Names and layouts are
-// placeholders; the cutscene is src/game/CCutscene.cpp's UnkCutscene.
+// CCutscene unit (tools/tu_map.py; CCutscene::CTunableCutscene by reflection).
+// Inferred names, layouts and comments are unchecked unless marked;
+// the cutscene is src/game/CCutscene.cpp's UnkCutscene.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU2661.h"

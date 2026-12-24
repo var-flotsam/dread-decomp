@@ -1,5 +1,5 @@
 // CShotManager::CTunableShotManager unit: move constructor of an iterator value (64-bit index)
-// whose 0x40-byte element is moved out of line. Names and layouts are placeholders.
+// whose 0x40-byte element is moved out of line. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "types.h"
 

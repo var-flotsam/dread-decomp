@@ -1,6 +1,7 @@
 // CSamusGunComponent's unit (tools/tu_map.py unit 1315): adds a target to a ten-entry list, one entry per owner: a
 // listed owner's entry is replaced when the target lies nearer to the list's point, else skipped. Results: 1 added
-// or replaced, 2 full, 3 added and now full, or the guarded "skip". Names and layouts are placeholders.
+// or replaced, 2 full, 3 added and now full, or the guarded "skip".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

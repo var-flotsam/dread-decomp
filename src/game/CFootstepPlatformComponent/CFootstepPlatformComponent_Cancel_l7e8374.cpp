@@ -1,6 +1,6 @@
 // CFootstepPlatformComponent's unit (tools/tu_map.py unit 1255): cancels the pending step, closing the door
 // lock of the object the link at +0x48 names and running the step's script, then clears the pending step of
-// the object the link at +0x88 names. Names and layouts are placeholders.
+// the object the link at +0x88 names. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAutoolAIComponent.h"

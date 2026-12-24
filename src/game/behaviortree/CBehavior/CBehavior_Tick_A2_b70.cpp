@@ -1,6 +1,7 @@
 // behaviortree::CBehavior's unit (tools/tu_map.py, the name from reflection): runs a behaviour for one
 // status: 3 resumes (slot 0x88), 1 starts (slot 0x78) and then updates (slot 0x80), 2 updates; a finishing
-// status (5-7) is reported through slot 0x90. Returns the status. Names and layouts are placeholders.
+// status (5-7) is reported through slot 0x90. Returns the status.
+// Inferred names, layouts and comments are unchecked unless marked.
 // (CBehaviorTree_ClearPending_A2_b69.cpp declared it returning void; it returns the status.)
 #include "types.h"
 

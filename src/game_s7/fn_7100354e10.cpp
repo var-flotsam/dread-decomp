@@ -2,7 +2,7 @@
 // nearest first: by the squared distance from the comparator's point to the entry's position
 // with z taken as 0, compared through the sign of the difference. The swaps are inlined in the
 // game's copy despite their size, so the entry has its own always-inline swap with std::swap's
-// steps. Names and layouts are placeholders.
+// steps. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "types.h"
 

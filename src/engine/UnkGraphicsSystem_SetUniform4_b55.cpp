@@ -1,6 +1,7 @@
 // Unit 259 (tools/tu_map.py; the graphics system of src/engine/UnkGraphicsSystem.cpp): set a
 // four-float uniform of the current program, its id mapped from an index by fn_7100167cc0 or
 // fn_7100167ce0, when the program's stage (1 or 0) has it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU180.h"
 #include "game/UnkTU194.h"
 #include "game/UnkTU230.h"

@@ -1,6 +1,7 @@
 // Navigation component handler: when the flags allow it and the current target value holds an
 // object of the expected class with its flag at +0x14 set, sends the navigation target a query
 // whose direction is the third column of the argument's matrix.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

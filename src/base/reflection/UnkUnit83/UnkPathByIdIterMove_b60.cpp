@@ -2,6 +2,7 @@
 // CRntSmallDictionary<CStrId, CFilePathStrId> (fn_71000c5868; fn_71000c5d44 is the same code):
 // a cached iterator value (base::UnkIterValue keyed by a string id, holding a file path id) is
 // reset, then takes the other's state and its 16 bytes bitwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"

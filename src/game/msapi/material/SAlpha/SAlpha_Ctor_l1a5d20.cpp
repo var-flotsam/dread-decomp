@@ -1,6 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): the material's constructor: the base
 // object, two empty ids, two sets of six header blocks, cleared uniform values, empty value block,
-// pass and id arrays, and an empty key. Names and layouts are placeholders.
+// pass and id arrays, and an empty key. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

@@ -3,7 +3,7 @@
 // the component base constructor fn_71010c4148, the vtable, the member at +0x40 (fn_71007d762c),
 // three cleared flags, then the post-construction virtual call (slot 3). fn_71007db53c builds a
 // derived component on that one (inlined): its own vtable, two cleared ranges, two containers on the
-// default allocator, then the same virtual call. Names and layouts are placeholders.
+// default allocator, then the same virtual call. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
 #include "game/CEmmyWakeUpComponent.h"

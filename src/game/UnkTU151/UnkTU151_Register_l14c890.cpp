@@ -1,6 +1,7 @@
 // Unit 151 (tools/tu_map.py): registers the object under the shader path its name gives, once (the handle
 // at +0x38 is still unset): the id at +0x30 is set from that path, the resource the path names is loaded
-// and handed to the registry, and the registry's handle is kept. Names and layouts are placeholders.
+// and handed to the registry, and the registry's handle is kept.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,7 +1,7 @@
 // CLockOnMissileMovement unit (hint CCharClassLockOnMissileMovement): one movement step when a
 // target is set (+0x30), with the time step clamped by bounds given as (1/30, 1/60), so a step above
 // 1/30 s becomes 1/60 s and anything else 1/30 s, passed on with the state at +0x4b8, +0x65c and
-// +0x660 (fn_7100ab7774). Names and layouts are placeholders.
+// +0x660 (fn_7100ab7774). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkLockOnMissileMovement_ab7734 {

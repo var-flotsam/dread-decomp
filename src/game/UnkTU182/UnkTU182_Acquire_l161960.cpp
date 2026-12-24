@@ -1,6 +1,6 @@
 // Unit 182: takes the next free object from the fixed pool (0x4000 slots), resets it, allocates its
 // buffer from one of two heaps by its flags and registers the buffer and its block with the device.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGfxHeap.h"
 #include "game/UnkStaticZero_ovb0224.h"
 #include "game/UnkTU170.h"

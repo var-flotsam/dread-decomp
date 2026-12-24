@@ -1,6 +1,6 @@
 // game::logic::collision::CBroadphaseObject's unit: the constructor, on the game object base
 // (fn_7101043904): both vtables, an empty name id, two empty boxes, identity current and previous
-// transforms and an empty handler list. Names and layouts are placeholders.
+// transforms and an empty handler list. Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 
 #include "base/global/CRntVector.h"

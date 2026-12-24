@@ -1,6 +1,7 @@
 // Appends an entry to a pair of parallel arrays (keys, values) embedded at +0xf0 of the object at
 // +0x18: when the count has reached the capacity, both arrays are reallocated (the capacity grows
 // by the step). The new key is the owner itself; the value comes from a global object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPairArrays.h"
 #include "game/UnkPairData.h"
 #include "game/UnkPairOwner.h"

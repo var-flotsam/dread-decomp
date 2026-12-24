@@ -1,4 +1,4 @@
-// Unit 2640 (tools/tu_map.py; no reflected class). Names and layouts are placeholders.
+// Unit 2640 (tools/tu_map.py; no reflected class). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU2640.h"
 #include "types.h"

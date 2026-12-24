@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit: releases one hold of the active requests (or all of them
-// when forced); when the last hold goes, every request with a file path is let go again. Names and layouts
-// are placeholders (shared with CTunableMusicManager_Requests_ovb0019.cpp).
+// when forced); when the last hold goes, every request with a file path is let go again.
+// Inferred names, layouts and comments are unchecked unless marked
+// (shared with CTunableMusicManager_Requests_ovb0019.cpp).
 #include <algorithm>
 
 #include "base/global/CRntVector.h"

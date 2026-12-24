@@ -1,6 +1,7 @@
 // GUI::CLabel unit (tools/tu_map.py, the name from reflection): two reflected getters that return
 // the names of the label's two layout values (+0x2b4 and +0x328, game/UnkGuiLabel.h) as reflected
-// string ids, named by fn_7100b87ac0 and fn_7100b87b10. Names and layouts are placeholders.
+// string ids, named by fn_7100b87ac0 and fn_7100b87b10.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

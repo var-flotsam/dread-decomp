@@ -1,4 +1,5 @@
 // End iterator of a vector of 12-byte elements (as in fn_71001205d0, src/game_s1/fn_71000d1f3c.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkElem_0xc.h"

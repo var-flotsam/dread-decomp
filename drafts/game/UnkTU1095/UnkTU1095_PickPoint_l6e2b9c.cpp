@@ -1,6 +1,6 @@
 // Unit 1095 (behaviortree::CXParasiteGoToPointAction): picks the point to go to (an entity named by
 // the blackboard, or the point its AI marks on its model, else a stored point) and keeps it and its
-// offset from the owner; otherwise the owner flees. Names and layouts are placeholders.
+// offset from the owner; otherwise the owner flees. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CRntString.h"

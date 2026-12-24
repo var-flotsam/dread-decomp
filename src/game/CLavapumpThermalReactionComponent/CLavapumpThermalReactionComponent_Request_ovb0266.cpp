@@ -1,6 +1,6 @@
 // CLavapumpThermalReactionComponent's request: sends the owner's animation component (+0x220 of +0x30) a
-// mode-0 request under one of two ids (as UnkSpitSend does), by the flag. Returns 0. Names and layouts are
-// placeholders.
+// mode-0 request under one of two ids (as UnkSpitSend does), by the flag. Returns 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

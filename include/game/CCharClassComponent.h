@@ -2,7 +2,7 @@
 
 // CCharClassComponent: functions of this translation unit that other files call (tools/tu_map.py unit 2741,
 // 0x71011aca90-0x71011ad580). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "types.h"
 

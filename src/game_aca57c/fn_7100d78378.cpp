@@ -1,5 +1,5 @@
 // An object's weak handle, created on first use, and a setter making the weak reference at 0x398
-// refer to another object's handle.
+// refer to another object's handle. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2523.h"
 #include "game/UnkWeakRef398.h"
 #include "game/UnkWeakRefAt.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CGunComponent and CSamusGunComponent keep beyond the engine's types (the names are inferred: no RTTI,

@@ -1,5 +1,5 @@
 // Unit 815: returns one of three lazily built colours (scaled by 5) by state, or the default
-// colour for INT_MAX. Names and layouts are placeholders.
+// colour for INT_MAX. Inferred names, layouts and comments are unchecked unless marked.
 #include <climits>
 
 #include "base/math/CVectorOps.h"

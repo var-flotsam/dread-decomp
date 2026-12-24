@@ -2,7 +2,7 @@
 
 // The follow-path request the behaviour-tree actions hand to an actor's navigation (fn_71006f4b0c), vtable
 // g_unk_7101a264d0: optional values, each with its "set" flag after it. The order in which the constructor clears
-// them is the original's. Names and layouts are placeholders.
+// them is the original's. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"

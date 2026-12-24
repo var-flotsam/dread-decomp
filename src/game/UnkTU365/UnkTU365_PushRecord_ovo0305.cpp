@@ -1,5 +1,5 @@
 // Unit 365: appends a copy of a named record (id, small fields, sub-object, u16 array) to a growable
-// array after reserving room. Names and layouts are placeholders.
+// array after reserving room. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

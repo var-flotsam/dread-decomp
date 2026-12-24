@@ -1,6 +1,7 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): the constructor. The boss base constructor, the
 // vtable, then the component's members: counters, the entry dictionary, six reflected values, a state, two
-// callback lists, the links with their callbacks, five parts, a listener. Names and layouts are placeholders.
+// callback lists, the links with their callbacks, five parts, a listener.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

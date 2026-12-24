@@ -1,7 +1,7 @@
 // CCharClassEmmyValveComponent's unit (CEmmyValveComponent): a reflected function's invoker that passes
 // its two bool arguments to fn_71007b3db8 (CEmmyValveComponent_Request_A5_b64.cpp) and answers the empty
 // status {0, 0, 2, 1}, as fn_71002609ac (src/base/reflection/UnkUnit346/UnkUnit346_ReflSetFlag_b60.cpp).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

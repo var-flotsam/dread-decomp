@@ -1,6 +1,6 @@
 // Initialises an entity's two smart-link group handles from the navmesh manager's registry
 // (game/UnkNavMeshManager.h; the manager is created on first use), runs two virtual set-up
-// steps and stores the squares of two floats.
+// steps and stores the squares of two floats. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassComponent.h"
 #include "game/UnkNavMeshManager.h"

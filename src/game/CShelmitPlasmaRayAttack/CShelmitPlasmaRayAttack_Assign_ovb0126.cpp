@@ -1,7 +1,7 @@
 // CShelmitPlasmaRayAttack (reflection: size 0xb0): its copy assignment (fn_71006b6b5c). CAttack's fields, the
 // attack's own plain fields, the listener at +0x38 (its words, then, unless it is assigned to itself, the
 // weak handle of whatever the other's owner refers to, created if needed), four more words and thirteen
-// u32s copied one by one. Names and layouts are placeholders.
+// u32s copied one by one. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

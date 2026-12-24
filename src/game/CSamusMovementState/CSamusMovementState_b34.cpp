@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CSamusFloorSlideMovementState/CParams.h"

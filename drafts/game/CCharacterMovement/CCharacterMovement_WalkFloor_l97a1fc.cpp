@@ -1,6 +1,6 @@
 // CCharacterMovement's unit: from a hit on a navmesh cell side, walks side to side round the cell corners while the
 // sides face down, returns where that floor ends and how far it is, and reports which way the first side that is not
-// floor slopes. Names and layouts are placeholders.
+// floor slopes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"

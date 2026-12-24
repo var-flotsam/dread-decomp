@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // How reflection walks a collection type C (CRntVector<T>, CRntDictionary<K, V>, ...): the iterator types

@@ -1,6 +1,7 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): one step of the block's slide. Waits out the
 // start delay, slows the speed by dt, lights the rail by the progress and, when the speed reaches zero, asks the
-// state machine at +0x280 for state 1 and plays the block's timeline key. Names and layouts are placeholders.
+// state machine at +0x280 for state 1 and plays the block's timeline key.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"

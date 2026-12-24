@@ -1,8 +1,8 @@
 // CPowerGeneratorComponent unit (tools/tu_map.py unit 1588): stores a value at +0x7c, calls virtual slot 17
 // unless the flag at +0x78 is set, then sends the owner's sub-object at +0x220 one of two fixed hashes:
 // the "already used" one when the "Used" flag (+0x138) is set, else the first-use one, after which it sets
-// the flag and stores it in the blackboard section of the current scenario. Names and layouts are
-// placeholders.
+// the flag and stores it in the blackboard section of the current scenario.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkActionSend.h"
 #include "game/CAbilityShinespark.h"

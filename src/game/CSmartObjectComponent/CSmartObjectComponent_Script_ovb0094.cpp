@@ -1,7 +1,7 @@
 // CSmartObjectComponent's unit (tools/tu_map.py): reading the object's name from a stream
 // (fn_7100a04210) and running its script function with the object and the player before handing the
 // player a grab request (fn_7100a042e0; the shape of fn_7100a04ae0 in CSmartObjectComponent_b48.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CGrabComponent.h"
 #include "game/CSmartObjectComponent.h"

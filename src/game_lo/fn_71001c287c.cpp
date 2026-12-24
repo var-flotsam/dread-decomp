@@ -1,6 +1,6 @@
 // Fetches the colour of a slot of the slot table (game/UnkSlots.h, at +0x78), clamps each
 // component to be non-negative and stores it through the colour's assignment, fn_7100030728
-// (which clamps again).
+// (which clamps again). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkSlots.h"

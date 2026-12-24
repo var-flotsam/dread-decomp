@@ -1,6 +1,7 @@
 // Destructor of an object with two name strings (0x68, 0x98) and a string id (0xd8): restore the
 // vtable, release the id, destroy both strings and run the base destructor (fn_710097b294).
 // Near copy of fn_71006c54dc (src/game/CCharClassStartPointComponent/fn_710116baf4.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassGoliathXBurstProjectionBombMovement.h"

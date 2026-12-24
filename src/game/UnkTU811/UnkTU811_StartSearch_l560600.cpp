@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): starts a path search. Empties the lists of nodes, copies the request,
 // makes the nodes of its two ends, pushes the first one on the open heap and stores the direction and distance
-// between the ends. Names and layouts are placeholders.
+// between the ends. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cfloat>
 #include <math.h>

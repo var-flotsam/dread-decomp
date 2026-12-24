@@ -1,6 +1,6 @@
 // Constructor of an unidentified polymorphic object: sets its vtable, clears a run of fields
 // (one sentinel of -1), copies a global string id, sets two empty string ids, then finishes
-// in fn_71008c0e30.
+// in fn_71008c0e30. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

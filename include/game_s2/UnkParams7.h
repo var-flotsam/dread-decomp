@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The larger parameter block (kind 7, vtable g_unk_7101a265a8) that some component handlers build on

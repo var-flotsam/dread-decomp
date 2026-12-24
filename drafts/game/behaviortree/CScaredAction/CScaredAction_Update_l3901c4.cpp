@@ -1,6 +1,6 @@
 // behaviortree::CScaredAction's unit (tools/tu_map.py unit 492): the update step. It steps the state (+0x30)
 // through the scared animations, counts the time left to stay scared down, and returns 2 (running), 5 (done) or
-// 6 (the scared track is lost). Names and layouts are placeholders.
+// 6 (the scared track is lost). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

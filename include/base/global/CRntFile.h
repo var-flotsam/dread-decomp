@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CRntFile: a file held in memory (0x38 bytes). The name comes from reflection: the

@@ -1,6 +1,6 @@
 // CChozoWarriorXSpitAttack's unit: the spit's stream. Lengthens or shortens it, stretches its collider and its effect
 // along it and, once it reaches the surface it is aimed at, starts the splash there (a sound, a round collider and
-// two effects). Names and layouts are placeholders.
+// two effects). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/core/CAsset.h"

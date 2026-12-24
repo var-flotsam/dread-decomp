@@ -1,6 +1,6 @@
 // CMaterialFXComponent unit (tools/tu_map.py): stops the effects a request names. With a named id the
 // id's index is looked up and the first kind-1 entry for it and the request's slot and kind is removed;
-// with no name every index is tried in turn. Names and layouts are placeholders.
+// with no name every index is tried in turn. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CMaterialFXComponent.h"
 #include "game/UnkTU218.h"

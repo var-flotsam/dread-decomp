@@ -1,7 +1,7 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): restores the player's life component after the
 // base reset (fn_710115fd10): the life shards from the inventory, the tunable life override, the owner's
 // sub-objects, the track's request, the position and angles of the actor the handle at +0x240 points at,
-// and empties the owner's node list at +0x320. Names and layouts are placeholders.
+// and empties the owner's node list at +0x320. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"

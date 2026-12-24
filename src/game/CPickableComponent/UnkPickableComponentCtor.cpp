@@ -1,7 +1,7 @@
 // Constructor of a component in the CPickableComponent unit (no post-construction virtual call): the
 // component base constructor fn_71010c4148, the vtable, two empty string ids at +0x40 and +0x48,
 // -1.0 at +0x50, an empty file-path id at +0x58 (its constructor inlined and folded), -1 at +0x68 and cleared
-// fields after it. Names and layouts are placeholders.
+// fields after it. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

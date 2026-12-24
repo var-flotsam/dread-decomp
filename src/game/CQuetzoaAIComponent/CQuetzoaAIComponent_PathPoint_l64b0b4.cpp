@@ -1,6 +1,6 @@
 // CQuetzoaAIComponent's unit: the point of the owner's path that is nearest to a point. Copies the
 // path, finds the nearest segment (fn_7101059fec) and takes its point (fn_71010596ac); with no path
-// the point comes back as it came in. Names and layouts are placeholders.
+// the point comes back as it came in. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/SLogicPathNode.h"

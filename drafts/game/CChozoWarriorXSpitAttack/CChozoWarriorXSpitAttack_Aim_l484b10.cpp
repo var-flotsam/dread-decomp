@@ -1,6 +1,7 @@
 // CChozoWarriorXSpitAttack's unit: aims the spit. On a new aim the start and direction are taken from the owner
 // towards its target (or from the mouth, when the model has it) and cast through the collision tree, keeping the
-// hit. Otherwise the spit's collider is created and turned along the aim. Names and layouts are placeholders.
+// hit. Otherwise the spit's collider is created and turned along the aim.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

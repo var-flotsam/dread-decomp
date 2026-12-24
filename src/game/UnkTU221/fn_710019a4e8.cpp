@@ -1,5 +1,6 @@
 // Unit 221: the billboard drawable's constructor: a table of `slotCount` entries, each given one 3x4
-// matrix and one source slot, an identity matrix and a grey colour. Names and layouts are placeholders.
+// matrix and one source slot, an identity matrix and a grey colour.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkBillboardDrawable.h"

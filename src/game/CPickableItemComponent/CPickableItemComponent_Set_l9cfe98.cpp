@@ -1,5 +1,6 @@
 // Unit 1493 (CPickableItemComponent): fills an item description: its ids, two values, a kind parsed
-// from its name, two strings and three flags derived from them. Names and layouts are placeholders.
+// from its name, two strings and three flags derived from them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntString.h"

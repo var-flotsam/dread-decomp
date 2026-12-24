@@ -1,6 +1,7 @@
 // CGobblerSpawnPointComponent's unit (tools/tu_map.py unit 1530): a reflected setter that copies the
 // link (a callback set holding a lazily resolved handle) passed as its argument into the component's
-// link at +0x3f8, unless either one is resolved to a dead target. Names and layouts are placeholders.
+// link at +0x3f8, unless either one is resolved to a dead target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

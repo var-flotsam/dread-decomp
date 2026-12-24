@@ -1,6 +1,6 @@
 // GUI::CList unit: lays out the visible entries (first to last): shows each one and, for buttons,
 // places it, its background and its label, sizing them to an equal share of the list when the list
-// stretches its entries (+0x260). Names and layouts are placeholders.
+// stretches its entries (+0x260). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

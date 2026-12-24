@@ -1,6 +1,6 @@
 // CTriggerComponent unit (tools/tu_map.py unit 1578): loads the trigger's settings from a file after the
 // base component's and sets each on its reflected fields by name; later fields are read only when the file
-// still has data. Names and layouts are placeholders.
+// still has data. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

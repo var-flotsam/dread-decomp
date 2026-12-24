@@ -1,5 +1,5 @@
 // Makes the slot `out` refer to the weak handle of `self` (created on first use), releasing what it
-// referred to before.
+// referred to before. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game_s2/WeakHandle.h"
 

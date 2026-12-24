@@ -1,5 +1,6 @@
 // Copies of fn_710035d230 (src/game/SDeathImpactDisplacement/fn_710035d230.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100a135f0, fn_7100a17b30, fn_7100a4f6d0.
 // Static initialiser of the unit of the ECutPathMode, EXpawnAngPolicy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "../../game_s7/UnkStatics_710035d230.h"
 #include "base/reflection/UnkClassGetters.h"

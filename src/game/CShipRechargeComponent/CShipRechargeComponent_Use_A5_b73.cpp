@@ -1,7 +1,7 @@
 // CShipRechargeComponent unit (tools/tu_map.py, unit 1598): the level-change use. Calls the owner's
 // "OnLevelChangeUse" script with the level name and the user's name, takes a weak handle to the user, starts the
 // use through fn_7100aa0b04 when a level is named (otherwise flags +0x53a) and requests state 6 from the usable
-// component's state machine at +0x100 ("none" 8). Names and layouts are placeholders.
+// component's state machine at +0x100 ("none" 8). Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/global/CRntString.h"
 #include "game/CAbilityEnergyWave.h"

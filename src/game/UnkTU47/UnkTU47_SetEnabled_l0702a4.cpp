@@ -1,5 +1,6 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Passes a flag to the player
-// registered under `key`, if the table holds a non-null one. Names and layouts are placeholders.
+// registered under `key`, if the table holds a non-null one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRumblePlayer_l0702a4;

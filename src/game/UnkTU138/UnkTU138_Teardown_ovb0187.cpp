@@ -1,4 +1,4 @@
-// Unit 138: a holder's teardown. Names and layouts are placeholders.
+// Unit 138: a holder's teardown. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "types.h"
 

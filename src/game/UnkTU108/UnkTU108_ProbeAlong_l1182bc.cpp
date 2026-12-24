@@ -1,6 +1,6 @@
 // Unit 108: from the edge of a 2D polygon nearest to a point, walks the edges along a direction while they turn
 // less than a given amount, and returns the corner it stops at, mapped back through the polygon's matrix.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"

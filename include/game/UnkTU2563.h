@@ -2,7 +2,7 @@
 
 // UnkTU2563: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2563,
 // 0x7100e31c18-0x7100e65204). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRecord60_7100e5493c;

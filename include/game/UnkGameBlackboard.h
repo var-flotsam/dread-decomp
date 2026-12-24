@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A blackboard property definition's qualified id, as the hand-written sources see it. The

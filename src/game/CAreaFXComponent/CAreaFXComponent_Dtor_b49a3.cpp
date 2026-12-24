@@ -1,7 +1,8 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263). Its destructors: the vtable, the render object at +0xe70 taken off the render manager
 // (fn_71002199d8, layer 0) and cleared, the word at +0xcd8 cleared, the file-path id at +0xcc8 reset to
 // the pool's empty id (released when its count drops to zero), then the component destructor
-// fn_71010c4194; fn_7100802d44 also frees the object. Names and layouts are placeholders.
+// fn_71010c4194; fn_7100802d44 also frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkComponent.h"
 #include "game/UnkFxRenderObject_b49a3.h"

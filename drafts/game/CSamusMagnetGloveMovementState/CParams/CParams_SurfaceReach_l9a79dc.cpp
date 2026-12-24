@@ -1,6 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit: stretches a segment along a direction by how far the magnet
-// surface reaches at each end, judged by the slope of the polygon edges next to the given edge. Names and
-// layouts are placeholders.
+// surface reaches at each end, judged by the slope of the polygon edges next to the given edge.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/UnkSegment2D.h"

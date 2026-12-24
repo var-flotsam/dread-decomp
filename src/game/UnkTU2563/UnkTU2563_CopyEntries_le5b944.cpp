@@ -1,5 +1,5 @@
 // Unit 2563 (CMinimapData hint): copy constructor of a keyed array of 0x28-byte entries with string id
-// keys. Names and layouts are placeholders.
+// keys. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

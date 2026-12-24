@@ -1,5 +1,6 @@
 // The CMinimapData unit (unit 2563): erasing a record from an array of array-pair records with a string id per
-// record alongside, by moving the last record and id into its place. Names and layouts are placeholders.
+// record alongside, by moving the last record and id into its place.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

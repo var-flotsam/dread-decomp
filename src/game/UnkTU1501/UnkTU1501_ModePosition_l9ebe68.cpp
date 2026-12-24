@@ -1,5 +1,5 @@
 // Unit 1501: the position held by the movement's mode of kind 6 when it has one, else the actor's own
-// position. Names and layouts are placeholders.
+// position. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU1501.h"
 

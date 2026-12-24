@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Placeholder template arguments for tools/gen_clones.py: functions that are copies of one

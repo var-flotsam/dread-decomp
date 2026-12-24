@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CRntVector's layout (include/base/global/CRntVector.h) with the element count as the

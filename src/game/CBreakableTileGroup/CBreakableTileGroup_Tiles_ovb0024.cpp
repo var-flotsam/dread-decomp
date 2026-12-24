@@ -1,8 +1,8 @@
 // CBreakableTileGroup's unit (tools/tu_map.py; the group of 0xa8-byte tiles, see
 // src/game/CBreakableTileGroup.cpp): a tile's render object refreshed (fn_7100c9e968) or recreated
 // from its type's model (fn_7100c9ea2c), a tile's four edges (fn_7100ca2ec4), resetting the tiles
-// (fn_7100ca3518) and switching the group on or off (fn_7100ca0b44). Names and layouts are
-// placeholders.
+// (fn_7100ca3518) and switching the group on or off (fn_7100ca0b44).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"

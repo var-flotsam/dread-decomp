@@ -1,8 +1,8 @@
 #pragma once
 
 // Unit 2661 (CCutscene::CTunableCutscene): the 0x30-byte polymorphic holder kept in an engine array, as the
-// array's reflected insertions (fn_710106f88c, fn_710106fb74) copy and move it. Names and layouts are
-// placeholders.
+// array's reflected insertions (fn_710106f88c, fn_710106fb74) copy and move it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (hint only): plays one of the two spider-ball "oil out" sounds, picked at
-// random, on the owner, with sound settings kept in a function-local static. Names and layouts are
-// placeholders.
+// random, on the owner, with sound settings kept in a function-local static.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CFilePathStrId.h"

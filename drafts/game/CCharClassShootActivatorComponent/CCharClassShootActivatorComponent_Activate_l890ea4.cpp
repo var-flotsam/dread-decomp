@@ -1,6 +1,6 @@
 // Unit of CCharClassShootActivatorComponent: after the base step, when the activator's flag is set in the
-// current scenario's blackboard section, restarts the timer and activates the entities. Names and layouts
-// are placeholders.
+// current scenario's blackboard section, restarts the timer and activates the entities.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

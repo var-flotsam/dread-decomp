@@ -1,7 +1,7 @@
 // CKraidAIComponent: fn_71005fcf9c builds a damage request on the stack (fn_71008c0c74), sets its
 // amount (fn_71008c1538) to 500 or, when the word at +0x1140 is set, 250, copies a unit-static id
 // into its id at +0xb8, hands it to the actor's component at +0x1b8 (virtual slot 49) and destroys
-// it (fn_71008c1558). Names and layouts are placeholders.
+// it (fn_71008c1558). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

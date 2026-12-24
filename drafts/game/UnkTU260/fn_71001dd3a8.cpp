@@ -1,6 +1,6 @@
 // Unit 260 (render passes): a temporal pass that rotates its three history targets, downsamples and
 // blurs two targets in two directions, then resolves into the new history slot with the inverse view and
-// projection matrices bound. Names and layouts are placeholders.
+// projection matrices bound. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

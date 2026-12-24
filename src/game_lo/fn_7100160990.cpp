@@ -1,5 +1,6 @@
 // Sets the state of one of 16 per-slot entries; on a change, records the kind of transition
 // (from/to the {0,1} or {2,3} state groups) and flags the entry as dirty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU182.h"
 #include "types.h"

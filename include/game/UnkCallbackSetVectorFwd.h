@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The callback-set array of game/UnkCallbackSetVector.h as the files that only pass it on see it,

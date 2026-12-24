@@ -1,5 +1,5 @@
 // Unit 83 (base::reflection): compares two arrays of 3-float vectors for equality within a small tolerance.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkVec83 {

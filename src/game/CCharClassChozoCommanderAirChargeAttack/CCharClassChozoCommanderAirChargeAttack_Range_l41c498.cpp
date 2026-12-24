@@ -1,6 +1,6 @@
 // CCharClassChozoCommanderAirChargeAttack's unit: the attack's range (+0x40), or -1 when the actor's
 // CChozoCommanderAIComponent puts it within half its reach plus 10 of the wall behind it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

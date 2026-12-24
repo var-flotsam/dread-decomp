@@ -1,5 +1,5 @@
 // CEnvironmentData transition unit (tools/tu_map.py): assignment of a {u32, CVector4D, u64 at +0x14} record,
-// skipped on self-assignment. Two copies. Names and layouts are placeholders.
+// skipped on self-assignment. Two copies. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

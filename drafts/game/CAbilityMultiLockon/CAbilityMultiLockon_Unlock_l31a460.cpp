@@ -1,6 +1,6 @@
 // CAbilityMultiLockon's unit (431): releases the lock on one actor. The lock timelines are played again unless
 // the missile gun still has room for another lock, the marks on the actor's object are cleared, and the pair
-// is replaced by the last one. Names and layouts are placeholders.
+// is replaced by the last one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "base/reflection/CClass.h"

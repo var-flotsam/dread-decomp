@@ -1,6 +1,7 @@
 // CNailongThornsAttack's unit: picks the Nailong AI's thorn node to attack from. With an aim point it is the
 // node whose direction best follows the way there; otherwise the first node facing the target whose circle,
-// swept along its direction, hits the target's body; else the empty id. Names and layouts are placeholders.
+// swept along its direction, hits the target's body; else the empty id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "base/UnkDestructors.h"

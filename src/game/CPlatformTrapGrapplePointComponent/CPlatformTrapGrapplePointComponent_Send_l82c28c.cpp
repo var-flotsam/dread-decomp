@@ -1,6 +1,6 @@
 // CPlatformTrapGrapplePointComponent's unit: passes its arguments to fn_710082cdb0, then for state 1 sends the
 // owner's animation (+0x30 -> +0x220) an action with no flags, or for state 0 a request that follows the action
-// already playing. Names and layouts are placeholders.
+// already playing. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActionSend.h"

@@ -2,7 +2,7 @@
 // (fn_0x28). After the beam gun base constructor (fn_710082fa78) it sets the vtable, clears its own fields, copies
 // the empty sound handle, sets its tunables (ranges, counts, an empty name) and the base's kind at +0x1874, then
 // runs the class entries (fn_7100023854). Defined under the `void()` symbol src/reflection/CSPBGun.cpp declares.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/UnkTU101.h"
 #include "base/snd/SoundHandle.h"

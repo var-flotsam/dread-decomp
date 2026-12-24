@@ -1,6 +1,6 @@
 // CTeamManager::CTunableTeamManager unit: the value a list keeps for an entity, found through each
 // node's weak reference (a block whose +0x10 is the target), or FLT_MAX when absent.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cfloat>
 
 #include "types.h"

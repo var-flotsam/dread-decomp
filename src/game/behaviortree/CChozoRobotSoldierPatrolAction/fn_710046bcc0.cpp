@@ -1,6 +1,6 @@
 // Per-frame step of a component: runs the base step, then when the owner (+0x18) has an object at +0x240
 // that fn_71010fccf8 turns into a target, builds a parameter block (vtable g_unk_7101a25b10, kind 5) on
-// the stack and hands it to fn_71006f4b0c with 1.
+// the stack and hands it to fn_71006f4b0c with 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/UnkParams.h"

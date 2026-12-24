@@ -1,6 +1,6 @@
 // CAbilityShinespark unit: how far the shape can move along a segment. Casts the segment against the
 // collision tree, then sweeps the shape along it, and moves `out` from `pos` by the free distance (less one
-// unit), flagging a hit. Names and layouts are placeholders.
+// unit), flagging a hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

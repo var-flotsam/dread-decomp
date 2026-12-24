@@ -1,5 +1,5 @@
 // UnkTU267 (unit 267): sorts a list of entries by kind into three arrays: payloads, flagged entries
-// and the rest. Names and layouts are placeholders.
+// and the rest. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

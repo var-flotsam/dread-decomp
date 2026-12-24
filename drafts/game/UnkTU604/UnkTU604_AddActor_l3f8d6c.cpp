@@ -1,6 +1,6 @@
 // Unit 604 of tools/tu_map.py: files an actor under the group keyed by its AI group (making the group on first
 // use); a later actor of the group has the weak handle of the group's last member stored in its slot.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

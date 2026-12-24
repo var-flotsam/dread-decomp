@@ -1,6 +1,6 @@
 // Static initialiser of the unit of S9PatchConfig, SMapIconDef, SMapLabelDef and others: the
 // header ids, then the unit's own statics and registrations (helpers in UnkStaticInitS7.h).
-// Layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

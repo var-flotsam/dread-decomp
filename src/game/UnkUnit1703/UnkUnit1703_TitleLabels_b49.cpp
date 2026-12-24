@@ -4,7 +4,8 @@
 // fn_7100b53b44 (delay at +0x20): a pending notice (+0x25) goes to the target (fn_7100b36770), the
 // screen steps on (fn_7100b53fa0) and the labels get -140 (with 0.5 at +0x28). fn_7100b53d58 (delay at
 // +0x18): the labels get 0, the screen finishes (fn_7100b541d0) and the main menu (when it is one,
-// fn_7100b34230) is told the word at +0x14 (fn_7100b35704). Names and layouts are placeholders.
+// fn_7100b34230) is told the word at +0x14 (fn_7100b35704).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

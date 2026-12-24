@@ -1,5 +1,6 @@
 // nn::atk unit: claims one or two voice handles at a priority, rolling back on failure, and on success
-// resets the owner's playback parameters and marks it active. Names and layouts are placeholders.
+// resets the owner's playback parameters and marks it active.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkSlotPool;

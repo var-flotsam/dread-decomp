@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system): loads the render resource of every shader binary ("<name>_nx.bshdat") in a list of
 // files, keeps each under its name and hands it to the program registry.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

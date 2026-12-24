@@ -1,5 +1,6 @@
 // Unit 2595: switches the game manager to the "INGAME" mode and runs its step, unless the unit's singleton has
-// its flag set and the manager's effect player is busy. Names and layouts are placeholders.
+// its flag set and the manager's effect player is busy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

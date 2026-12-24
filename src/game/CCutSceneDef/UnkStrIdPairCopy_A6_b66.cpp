@@ -1,5 +1,5 @@
-// CCutSceneDef unit (tools/tu_map.py): copy constructor of a record of two CStrIds and a u32. Names and layouts
-// are placeholders.
+// CCutSceneDef unit (tools/tu_map.py): copy constructor of a record of two CStrIds and a u32.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

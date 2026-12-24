@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (the name from reflection): reads the value `index` (fn_71008c2de8) of one
 // of three tables of the part at +0x149a0, chosen by fn_71011057fc and the flag at +0x27790 (+0xb48 or +0xad8 when
 // fn_71011057fc answers, else +0xa68 when the flag is set), into *out; false when there is none.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

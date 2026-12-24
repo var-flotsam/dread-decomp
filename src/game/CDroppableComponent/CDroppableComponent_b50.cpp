@@ -1,7 +1,7 @@
 // CDroppableComponent unit (tools/tu_map.py unit 1216). fn_71007ba484 resets the component: the
 // base reset (fn_71010c4228), cleared state, the empty sound handle at +0x78, and the id and path
 // pair at +0x88 assigned from the unit's path text (g_unk_717271ab80, built by fn_710001f074).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,6 +1,6 @@
 // behaviortree::CBehaviorTree (unit 548): replaces the pending entry for `key` with a new one
 // holding `state`, pushed at the front. False when there was no entry for the key.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

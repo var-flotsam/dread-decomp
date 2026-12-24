@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkSphereEntry: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkSphereEntry: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 

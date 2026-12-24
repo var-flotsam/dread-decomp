@@ -1,6 +1,6 @@
 // The CActor unit: points a two-state value at the weak handle of `target` (state 2, the handle
-// created on first use) or clears it (state 0) when there is no target. Names and layout are
-// placeholders.
+// created on first use) or clears it (state 0) when there is no target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

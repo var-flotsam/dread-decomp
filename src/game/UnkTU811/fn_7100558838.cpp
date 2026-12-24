@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): the 2D extent (max minus min) of the owner's collider, taken from the
 // object registered in the owner's collision container under a name when asked for, else from the
-// movement's shape (zero when there is none). Names and layouts are placeholders.
+// movement's shape (zero when there is none). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU811.h"

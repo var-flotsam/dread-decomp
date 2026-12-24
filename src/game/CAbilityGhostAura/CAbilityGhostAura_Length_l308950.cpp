@@ -1,7 +1,7 @@
 // CAbilityGhostAura unit: the length of the translation of the motion that the timeline reports over its whole
 // duration (fn_7100308950), and what the ability measures from its owner (fn_7100308d0c): that length for one
 // animation, two named colliders' values and half widths, and (once each) the heights of six animations'
-// motions, kept in globals. Names and layouts are placeholders.
+// motions, kept in globals. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,6 @@
 // CSamusFloorSlideMovementState (unit 1459): in mode 3, when the movement allows it, asks the movement
 // for an action request and, if it names an action, requests the floor-slide state with it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"

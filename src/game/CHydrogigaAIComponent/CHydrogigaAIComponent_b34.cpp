@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern u32 g_unk_7101a50bb8;  // the number of slots the counter cycles through

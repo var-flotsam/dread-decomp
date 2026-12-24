@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): gives the manager an empty list for each string id
-// in the id registry (the function-local static of fn_7100de8f78). Names and layouts are placeholders.
+// in the id registry (the function-local static of fn_7100de8f78).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

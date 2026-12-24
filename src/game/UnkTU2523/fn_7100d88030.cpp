@@ -1,5 +1,5 @@
 // UnkTU2523 (CEntity): removes the entry at an index from a vector of 0x40-byte polymorphic entries,
-// moving the later ones down. Names and layouts are placeholders.
+// moving the later ones down. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CDemolitionBlockComponent.h"
 #include "types.h"

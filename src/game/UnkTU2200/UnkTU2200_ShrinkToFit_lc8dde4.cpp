@@ -1,6 +1,6 @@
 // CCutSceneDef's unit (tools/tu_map.py unit 2200): shrinks two parallel arrays (0x18-byte records of two
 // string ids and a word, and a string id per record) to the count they share: the records are moved over, the
-// ids copied. Names and layouts are placeholders.
+// ids copied. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

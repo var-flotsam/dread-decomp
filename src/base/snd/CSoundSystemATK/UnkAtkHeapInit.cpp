@@ -1,7 +1,8 @@
 // From unit 99 (base::snd::CSoundSystemATK): the set-up of an ATK heap's sub-allocator, the shape
 // fn_71000f7800 inlines for its two "ATKHeap" heaps (see UnkAtkHeap in CSoundSystemATK.cpp): the
 // sub-allocator over [begin, end), nn::atk's heap over the same range, then the bookkeeping words
-// cleared. `self` is the sub-allocator at +0x8 of that heap. Names are placeholders.
+// cleared. `self` is the sub-allocator at +0x8 of that heap.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

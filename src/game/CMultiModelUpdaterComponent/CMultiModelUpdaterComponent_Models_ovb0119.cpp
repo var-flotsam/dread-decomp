@@ -2,7 +2,8 @@
 // named by a string id, as the reflected setter fn_7100939440
 // (CMultiModelUpdaterComponent_ReflSet_A5_b67.cpp) does inline: when it differs from the current one
 // (+0x210), the model map (entries of 0x20 at +0x1e8, keys at +0x1f0, count at +0x1f8) has it and
-// fn_7100938fcc accepts the entry, it takes the name; it returns whether it did. Names are placeholders.
+// fn_7100938fcc accepts the entry, it takes the name; it returns whether it did.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
@@ -54,7 +55,7 @@ bool CMultiModelUpdaterComponent_SelectModelByName(UnkMultiModel_b0119* self, co
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): fn_7100939678 grows the model
 // map's two arrays (0x20-byte entries, string-id keys) to a new capacity: each entry is
 // copy-constructed into the new array (fn_7100939804) and destroyed (fn_7100938dec), each key moved;
-// the old arrays are freed. Names and layouts are placeholders.
+// the old arrays are freed. Inferred names, layouts and comments are unchecked unless marked.
 
 // Its keys are string ids moved bitwise, the old one left holding the empty id and then released in
 // two steps (as CStrId::Reset).

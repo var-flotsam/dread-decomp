@@ -1,5 +1,6 @@
 // CAreaFXComponent's unit: when enabled and its animation is not already on a track, plays the named
-// animation from a start frame while a scoped 0x100-byte object exists. Names and layouts are placeholders.
+// animation from a start frame while a scoped 0x100-byte object exists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/ActionInsertRequest.h"

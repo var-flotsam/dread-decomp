@@ -1,7 +1,7 @@
 // Unit 52 (tools/tu_map.py): cancels a pending request of an active object: in states 3 and 4 the
 // completion callback (+0x20, with its context at +0x18) is told with no result and dropped; in
-// state 2 it is only dropped; the state (+0xb8) then goes back to 0. Names and layouts are
-// placeholders.
+// state 2 it is only dropped; the state (+0xb8) then goes back to 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit52Callback {

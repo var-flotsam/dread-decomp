@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): clears an AI component's path and hands its owner back to the
-// component's own virtual reset when the owner's target is not in a movement. Names and layouts are
-// placeholders.
+// component's own virtual reset when the owner's target is not in a movement.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkEmptyDtorElem.h"
 #include "game/CInputComponent.h"
 #include "game/CMovementComponent.h"

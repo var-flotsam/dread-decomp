@@ -1,6 +1,6 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): erase slot of a base::global::CRntVector of polymorphic
 // {vtable, string id, 24-byte value} elements: destroy the entry an index iterator names, then copy each later
-// entry down one and destroy the copied-from one. Names and layouts are placeholders.
+// entry down one and destroy the copied-from one. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkClone.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/CVector.h"
 #include "game/CModelUpdaterComponent.h"

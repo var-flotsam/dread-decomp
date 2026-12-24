@@ -4,8 +4,8 @@
 // with its own base destructor fn_7100900414, CMagnetSurfaceHuskComponent): the string-id table at
 // +0x50 (base/UnkStrIdTable.h; +0xcd8 and +0x68 in two copies) is reset and its arrays freed, the
 // string id before it (+0x48) released,
-// then the base destructor runs (fn_71010c4194, the component's). Names and layout are
-// placeholders.
+// then the base destructor runs (fn_71010c4194, the component's).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

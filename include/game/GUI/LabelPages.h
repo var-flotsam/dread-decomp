@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The text of a GUI::CLabel as it is laid out (GUI::CLabel's pages): pages of lines, each line a scene text with the sprites

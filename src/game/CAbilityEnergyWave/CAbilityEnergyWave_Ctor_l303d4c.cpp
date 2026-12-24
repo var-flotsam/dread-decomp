@@ -1,5 +1,6 @@
 // CAbilityEnergyWave unit: the energy wave's constructor. Builds the CAbility part, then four empty string
-// ids, cleared state, three handle pairs and three sets of lists. Names and layouts are placeholders.
+// ids, cleared state, three handle pairs and three sets of lists.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbility.h"

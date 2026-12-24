@@ -1,5 +1,5 @@
 // UnkTU253: looks a key up in the source's table and copies its `count` floats into `out`; false when there is
-// nothing to copy. Names and layouts are placeholders.
+// nothing to copy. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "game/SaveListFlagsToPreviousAndOptionallyClear.h"

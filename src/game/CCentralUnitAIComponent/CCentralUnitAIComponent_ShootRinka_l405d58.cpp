@@ -1,6 +1,6 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): has the object behind link `index` of the component's
 // links shoot a Rinka of the given kind, unless it refuses or still has a part out and the tunable forbids
-// simultaneous Rinkas; whether it did. Names and layouts are placeholders.
+// simultaneous Rinkas; whether it did. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"

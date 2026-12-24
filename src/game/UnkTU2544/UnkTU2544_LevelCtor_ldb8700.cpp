@@ -1,7 +1,7 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py unit 2544): the constructor of a boss-rush level's
 // record (0xa8 bytes; its destructor is fn_7100db8468): empty ids, unset times and counts, and two item lists,
-// the first holding the level's starting items (floor slide, and full special energy). Names and layouts are
-// placeholders.
+// the first holding the level's starting items (floor slide, and full special energy).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

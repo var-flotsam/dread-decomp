@@ -4,8 +4,8 @@
 // destructor It stores the vtables of the object
 // (0x7101cb2cb8, also at +0x40 with the second address point) and of the part at +0x98
 // (0x7101cb2ec0), clears the half-word at +0x48, frees the three arrays at +0xa0, +0xc8 and +0xf0
-// (last first) and runs the component base destructor fn_71010c4194. Names and layouts are
-// placeholders.
+// (last first) and runs the component base destructor fn_71010c4194.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

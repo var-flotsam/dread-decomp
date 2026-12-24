@@ -1,7 +1,7 @@
 // Unit 2609 of tools/tu_map.py (base::reflection names): arrays and pairs of owned id sets
 // (src/game_s7/fn_7100ef1e1c.cpp destroys one, fn_7100083c00 frees it): clearing an array, and
 // assigning a pair that either holds its key and set or refers to them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorReloading.h"
 #include "game/UnkTU2577.h"

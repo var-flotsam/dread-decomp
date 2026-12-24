@@ -1,5 +1,5 @@
 // CCharClassShootActivatorComponent unit: the shoot activator's constructor (fn_710088fce4).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

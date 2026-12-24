@@ -1,5 +1,6 @@
 // Unit 364: tells a set's listeners, last to first, about an id-and-kind key, detaching those that answer
-// true, then applies the removals and additions made meanwhile. Names and layouts are placeholders.
+// true, then applies the removals and additions made meanwhile.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU364.h"

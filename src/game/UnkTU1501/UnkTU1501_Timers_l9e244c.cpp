@@ -1,6 +1,6 @@
 // Unit 1501 (tools/tu_map.py names it after CSamusMovement): counts the movement's timers by the frame time, tracks
 // how long she has been on the grapple and falling, sets the owner's angle again when that is due, then runs the
-// updates that follow. Names and layouts are placeholders.
+// updates that follow. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

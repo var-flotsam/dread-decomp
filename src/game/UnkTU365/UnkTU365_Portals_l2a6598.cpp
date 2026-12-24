@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): for each side of a cell that is not blocked and whose two vertices
 // are allowed, asks every portal source for the portals across it and records each one under the cell it
-// leads to. Names and layouts are placeholders.
+// leads to. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

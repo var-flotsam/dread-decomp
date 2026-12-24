@@ -3,8 +3,8 @@
 // CCharClassDamageTriggerComponent; when the component is enabled (+0x21) the class's damage is
 // copied in: its amount (the value its id at +0x70 names, fn_7100789f5c, or the plain one at +0x68
 // for the empty id) and the four words after it go to both copies (+0xbe4, +0xbc4), then the type
-// id (+0x88), the word at +0xa0 and the flags at +0x90/+0x91/+0x94. Names and layouts are
-// placeholders.
+// id (+0x88), the word at +0xa0 and the flags at +0x90/+0x91/+0x94.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

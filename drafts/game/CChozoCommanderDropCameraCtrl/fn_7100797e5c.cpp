@@ -1,7 +1,7 @@
 // CChozoCommanderDropCameraCtrl (unit 1203): the camera's step. While the controller's progress (+0x2c)
 // is below 0.85 it frames the box around the active dropped items (fn_7100e2d4ec), limited to a step
 // of 50 per frame, and places itself on it; after, it blends from the placement it had to that of the
-// last camera in the chain. Names and layouts are placeholders.
+// last camera in the chain. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CHydrogigaAIComponent.h"

@@ -1,6 +1,6 @@
 // CXParasiteStayOnPlaceBehavior: its constructor (fn_71007cdebc). Stores the vtable and builds the
 // callback list at +0x20 (base vtable with an empty array of callables: step 10, flags 0xf; then the
-// list's vtable and its cleared fields). Names and layouts are placeholders.
+// list's vtable and its cleared fields). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CXParasiteStayOnPlaceBehavior.h"
 #include "game/UnkTU341.h"

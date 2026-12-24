@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: asks the delayed state machine at +0x2b8 for state `kind`
 // after `delay` when the manager's current state is state 3 or the request is forced (which lifts the hold),
-// unless requests are held. Names and layouts are placeholders.
+// unless requests are held. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMgr_0xf18;

@@ -2,7 +2,7 @@
 // +0x20): marks the object changed as its setters do (the first change runs vf_0xa0; the derived
 // flags go stale; change bit 0x40), tells the GUI root the object lost the focus when it has it,
 // runs vtable slot 0x1e0 with true, empties the string id at +0x20, and flags the event handled
-// (+0x1a). Names and layouts are placeholders.
+// (+0x1a). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"

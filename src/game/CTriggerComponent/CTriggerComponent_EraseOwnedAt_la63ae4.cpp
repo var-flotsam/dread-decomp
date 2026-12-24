@@ -1,5 +1,5 @@
 // CTriggerComponent unit: erases the owned trigger entry an index iterator names from a pointer vector,
-// shifting later entries down. Names and layouts are placeholders.
+// shifting later entries down. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CTriggerComponent.h"
 #include "types.h"

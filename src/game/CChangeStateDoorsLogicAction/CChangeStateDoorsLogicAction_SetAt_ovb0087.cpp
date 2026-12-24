@@ -3,7 +3,7 @@
 // src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp): the "set at index" slots (copy and move; copies of
 // fn_710090ca8c and fn_710090cc04 in UnkCallbackSetVector_SetAt_A4_b72.cpp, new entries zeroed), and the copy
 // assignment of the iterator's cached (index, element) value, which may own its pair or refer to the iterator's
-// (state 2). Names and layouts are placeholders.
+// (state 2). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

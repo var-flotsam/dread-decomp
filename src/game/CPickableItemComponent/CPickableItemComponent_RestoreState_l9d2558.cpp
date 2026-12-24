@@ -1,6 +1,6 @@
 // CPickableItemComponent unit (tools/tu_map.py unit 1493): fn_71009d2558 restores the pickable's state from a
 // blackboard (its "PickedUp" flags, the tank counter) and then hides it, or hooks it to the breakable
-// vignettes that cover it. Names and layouts are placeholders.
+// vignettes that cover it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"

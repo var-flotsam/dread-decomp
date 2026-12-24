@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The base movement state's update (unit 1468), in a header of its own: game/CSamusMovementState/CParams.h

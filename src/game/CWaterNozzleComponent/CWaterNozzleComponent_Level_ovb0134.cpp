@@ -3,8 +3,8 @@
 // shape of CCharClassWaterPoolComponent_Reset_b51.cpp). When the target's water object
 // (fn_71008a1ed0) has a level (fn_7100902abc, a fraction of the target's height from fn_7100d7bc70)
 // and the nozzle waits for it (+0x2f8), the owner (+0x30) gets g_unk_710164af50 (fn_7100d7c828) once
-// its height plus the offset (+0x2f0, its +0x58) reaches that level. Names and layouts are
-// placeholders.
+// its height plus the offset (+0x2f0, its +0x58) reaches that level.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassLiquidPoolComponent.h"

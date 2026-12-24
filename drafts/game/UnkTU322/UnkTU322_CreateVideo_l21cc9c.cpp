@@ -1,5 +1,5 @@
 // Unit 322 (no reliable name): creates a player's media object for a path, tags it "int", adds the
-// widget that shows it and returns the reference. Names and layouts are placeholders.
+// widget that shows it and returns the reference. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrPair.h"
 #include "game/UnkPathKey.h"
 #include "types.h"

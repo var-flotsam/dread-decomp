@@ -1,8 +1,8 @@
 // CMultiLockOnBlockComponent unit (tools/tu_map.py): fn_7100882bac reads the block's flag from the
 // blackboard section of the current scenario (the empty id without a scenario; fn_71010472e0 creates the
 // section when missing): the property's name is looked up in the key list at +0x88 (count +0x90, values at
-// +0x80) as in CEventScenarioComponent_b46.cpp. False when it is not found. Names and layouts are
-// placeholders.
+// +0x80) as in CEventScenarioComponent_b46.cpp. False when it is not found.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CMultiLockOnBlockComponent.h"

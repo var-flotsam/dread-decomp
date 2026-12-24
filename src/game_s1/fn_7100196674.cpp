@@ -1,6 +1,6 @@
 // A lazily computed matrix: on first use, the matrix of the Transform at +0x30
 // (include/game/UnkXformNode.h) with its y axis scaled by the aspect ratio of `size`
-// (fn_710015bf40), cached at +0xbc.
+// (fn_710015bf40), cached at +0xbc. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU178.h"
 #include "game/UnkXformNode.h"
 

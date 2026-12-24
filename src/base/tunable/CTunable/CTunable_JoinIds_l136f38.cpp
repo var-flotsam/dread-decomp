@@ -1,5 +1,6 @@
 // base::tunable::CTunable's unit: sets a third string id from two others: the second when the first is
-// empty, else the first's text, "|" and the second's text. Names and layouts are placeholders.
+// empty, else the first's text, "|" and the second's text.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

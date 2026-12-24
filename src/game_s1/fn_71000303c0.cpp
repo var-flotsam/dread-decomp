@@ -1,6 +1,7 @@
 // Calls of a deferred callback set (base::refl_DeferredInvoke, as in fn_7100566480 for a 4-byte
 // argument), each with its own out-of-line slot accessor: a bool argument in fn_71000303c0
 // (fn_71000305d8), a 2-byte one in fn_7100280934 (fn_7100280b4c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

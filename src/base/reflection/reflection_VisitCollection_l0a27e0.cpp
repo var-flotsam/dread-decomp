@@ -1,7 +1,7 @@
 // Unit 82 (base::reflection): walks a reflected collection for a visitor. When the visitor walks
 // the collection, an iterator runs from its begin to its end, handing each element, by its dynamic
 // type, to that type's visit slot until one declines; the collection is reported last.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection.h"
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/UnkClassGetters.h"

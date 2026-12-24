@@ -1,5 +1,6 @@
 // Unit 99 (the sound system's): one more (voice id, float) setter, the twin of fn_71000ffbb0
 // (src/base/snd/UnkSoundVoiceSetFloat_b55.cpp) with commands 0x18/0xd.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 

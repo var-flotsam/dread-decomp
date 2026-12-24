@@ -1,5 +1,6 @@
 // From unit 108 of tools/tu_map.py (no class hint): whether any point of a list of 12-byte entries (x, y at
-// +0, +4) lies in the square of half-size `r` around `p`. Names and layouts are placeholders.
+// +0, +4) lies in the square of half-size `r` around `p`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

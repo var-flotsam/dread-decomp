@@ -1,6 +1,7 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
 // into the frame's vertex buffer. This variant has one rotation, colour and texture pivot for all
-// particles, and a per-particle size, alpha, texture scale and texture angle. Names and layouts are placeholders.
+// particles, and a per-particle size, alpha, texture scale and texture angle.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

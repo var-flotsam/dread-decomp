@@ -2,7 +2,8 @@
 // registry at +0x80 of the manager g_unk_71726af468 (created on first use) for an attack offset for
 // the owner (+0x30) with flag 1, a zeroed position and a scratch object, as
 // CPoisonFlyRequestAttackOffset_Update_b65a4.cpp does; when one was found and the scratch's byte at +8
-// is set, the time at +0x14774 restarts, else it grows by `dt`. Names and layouts are placeholders.
+// is set, the time at +0x14774 restarts, else it grows by `dt`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkOffsetScratch_b65a4.h"

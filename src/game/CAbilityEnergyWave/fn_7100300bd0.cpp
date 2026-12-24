@@ -3,7 +3,7 @@
 // its slot 0x90 with 0 and its slot 0xd0 for each of the (slot 0xf0) count of its parts with the
 // vector (0, 0, 0, 1.0). Returns the object, or null when it isn't live. With bit 0 of the argument
 // set, first calls fn_71011e49fc on the in-game menu's HUD object (fn_7100deac84,
-// game/UnkGameManager.h).
+// game/UnkGameManager.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFXComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineComponent.h"

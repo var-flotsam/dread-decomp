@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The string-id constructors that take the tag StrIdInline (base/global/CStrId.h), defined inline: StrIdBase's,

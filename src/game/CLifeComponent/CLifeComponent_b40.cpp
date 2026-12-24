@@ -1,6 +1,6 @@
 // CLifeComponent unit (tools/tu_map.py, the name from reflection): a reflected function that reads
 // a string from the argument's stream into the string at +0xb0 of the component at 8 and returns
-// the int 0 as a reflected value. Names are placeholders.
+// the int 0 as a reflected value. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/ReflectedAttributes.h"

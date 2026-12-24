@@ -2,7 +2,7 @@
 // tracked object's move since the last update (+0x1f8), flattened to two components (fn_710007b430), is added
 // to the two offsets at +0x1d0 and +0x1d8; after the step (fn_71009ab50c) the position is kept for next time,
 // and when the owner's animation entry for one key changed, fn_710083daa4 runs on the owner's +0x2a8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkXformNode.h"

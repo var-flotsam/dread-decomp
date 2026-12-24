@@ -1,6 +1,6 @@
 // Unit 2573 (no reliable name): reports what an attack did to an actor: works out the kind of hit, keeps the hit on
 // the attack's list and, the first time this actor takes a hit of this kind, starts the explosion effect and tells
-// the attack's owner. Names and layouts are placeholders.
+// the attack's owner. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

@@ -1,7 +1,7 @@
 // Advances a timed state: reads the elapsed time of the record at +0x30 (fn_7100394e2c), adds the frame
 // time, hands the new value back (fn_71003954fc) and returns the current state (+0x58) while it is
 // below the limit at +0x5c; once it reaches the limit, resets the record when the flag at +0x38 is set
-// and returns 5.
+// and returns 5. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 

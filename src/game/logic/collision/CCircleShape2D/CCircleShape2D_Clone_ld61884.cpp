@@ -1,6 +1,6 @@
 // game::logic::collision::CCircleShape2D unit (tools/tu_map.py): the clone of a circle shape, a new 0xb0-byte
 // shape (the shape base fn_7100d6bfd8, then the circle's vtable) with the same translation and radius.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/logic/collision/CShape.h"

@@ -1,7 +1,7 @@
 // From unit 48 of tools/tu_map.py (0x7100070740-0x71000710b0, no class hint): the game's vibration
 // player (vtable unk_7101a1a3a8, derived from nn::hid::VibrationPlayer; its destructors are
 // src/game_s1/fn_71000707dc.cpp), which fades its strength towards a target and feeds two node
-// connections. Names and layouts are placeholders.
+// connections. Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100070a28 (the per-frame update).
 #include "base/input/UnkHidVibration.h"
 #include "types.h"

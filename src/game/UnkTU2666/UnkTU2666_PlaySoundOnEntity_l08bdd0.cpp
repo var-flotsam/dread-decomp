@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: plays a sound (a file path) on the entity named by the second argument, with
 // two float parameters and a flag (true by default), through one function-local set of sound
-// parameters. Names and layouts are placeholders.
+// parameters. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

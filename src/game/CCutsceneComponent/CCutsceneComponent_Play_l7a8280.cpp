@@ -1,7 +1,7 @@
 // CCutsceneComponent's unit: plays the loaded cutscene. Tells the cutscene manager, puts the actors in their
 // state for the first scene, tells the listeners who the player is, gives the manager the scenario's blackboard
 // section when asked, and starts the pack under a new id. A first call without a finished load only asks for it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

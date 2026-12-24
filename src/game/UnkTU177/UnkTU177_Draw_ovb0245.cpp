@@ -1,7 +1,7 @@
 // Unit 177 (tools/tu_map.py; the graphics state of game/UnkGraphicsState.h): draw and state setters that go through the
 // NVN entry points: the draw calls that flush the pending state first (fn_710015ac00, fn_7100159f90), the
 // target clear (fn_7100159660), the mode setter (fn_710015a8c0) and the blend state push
-// (fn_710015b650). Names are placeholders.
+// (fn_710015b650). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBlendStack.h"
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU172.h"

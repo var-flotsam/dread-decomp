@@ -2,7 +2,7 @@
 // src/base/UnkTaggedObjectSubCtors_b40.cpp but without a vtable: the flags word (0xff09f000), the live
 // tag 0x600d600d, no counted resource, the widget sub-object at +0x18 built with the caller's argument,
 // the self pointer, the flags' kind bits set (bit 0 kept set), and +0x128 (unit 137: +0x178; unit 136: none) copied from +0x120.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

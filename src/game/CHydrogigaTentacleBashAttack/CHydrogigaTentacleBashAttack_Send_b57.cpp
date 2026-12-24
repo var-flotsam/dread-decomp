@@ -1,7 +1,7 @@
 // A routine of the CHydrogigaTentacleBashAttack unit: after fn_71005b2c58, sends one of two fixed
 // requests with mode 1 to the owner's sub-object (+0x220 of the owner at +0x8), picked by whether the
-// owner's target is left of the owner; descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h). Names
-// are placeholders.
+// owner's target is left of the owner; descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CHydrogigaAttack.h"
 #include "game/UnkActor.h"

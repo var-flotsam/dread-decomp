@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): restarts the minimap's draw state, records the current scenario in the
 // visit history, redraws every layer, hands the lists to the camera and saves the history to the
-// blackboard. Names and layouts are placeholders.
+// blackboard. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

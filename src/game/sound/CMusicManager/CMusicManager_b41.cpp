@@ -3,7 +3,8 @@
 // argument up in a map of the object at 8 (buckets at +0x10, count at +0x18, modulus at +0x1c);
 // when found, erase it (fn_7100f87480 / fn_7100f89fd8) and tell the music manager (created on
 // first use, game/sound/CMusicManager.h) through fn_7100fd9bf8 / fn_7100fd9c00 /
-// fn_7100fd9e94 / fn_7100fd9e9c. Return whether it was found. Names and layouts are placeholders.
+// fn_7100fd9e94 / fn_7100fd9e9c. Return whether it was found.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

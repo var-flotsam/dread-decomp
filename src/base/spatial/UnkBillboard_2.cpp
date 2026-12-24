@@ -1,6 +1,6 @@
 // From unit 243 of tools/tu_map.py (see UnkBillboard.cpp): a setter for the billboard's visible flag
 // at +0x371, skipped while the lock byte at +0x375 is set and mirrored to the drawable at +0x1a8.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkBillboardFlagTarget {

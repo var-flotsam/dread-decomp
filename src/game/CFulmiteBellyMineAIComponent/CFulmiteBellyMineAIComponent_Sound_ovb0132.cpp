@@ -1,5 +1,5 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py unit 826): the mine's sound (fn_710057dadc).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

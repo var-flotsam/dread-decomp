@@ -1,7 +1,8 @@
 // CTimelineComponent unit (tools/tu_map.py): two message handlers that tell the component's listeners
 // (the lists at +0xf8, walked under their counter; fn_7100a2e4a0 ends the walk) about an event: a kind
 // (3 or 2), a value and a name id copied from the message's timeline. A listener without a callback, or
-// whose callback returns false, is removed (fn_7100a2e30c). Names and layouts are placeholders.
+// whose callback returns false, is removed (fn_7100a2e30c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

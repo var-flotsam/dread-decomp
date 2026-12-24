@@ -1,7 +1,8 @@
 // CSamusAirMovementState unit (tools/tu_map.py): when the object at +0x38 passes fn_71009e75e8, sends the
 // owner's (+0x30) sub-object at +0x220 the key of the id table's (fn_7100031894) string id at +0xfd0 with
 // mode 1 (as UnkSpitSend, src/game_s2/UnkSpitSend.h, with the mode as a parameter), then stops the
-// object at +0x38 with a zero vector (fn_71010d08d4). Names are placeholders.
+// object at +0x38 with a zero vector (fn_71010d08d4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"

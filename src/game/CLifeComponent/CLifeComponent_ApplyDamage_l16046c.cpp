@@ -1,7 +1,8 @@
 // CLifeComponent's unit (tools/tu_map.py unit 2715): applies a damage request. While invulnerable (+0x58) or
 // playing a CCharClassIgnoreDamageTrack the damage is refused (6); otherwise it is taken off the life through
 // SetLife (slot 0x168). Returns 1 when the life dropped, or the damage was meant to kill one that ignores death,
-// or enemies' life is locked; then the death handling (slot 0x1b8). Names and layouts are placeholders.
+// or enemies' life is locked; then the death handling (slot 0x1b8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassIgnoreDamageTrack.h"

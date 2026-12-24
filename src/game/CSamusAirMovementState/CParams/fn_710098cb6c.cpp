@@ -1,6 +1,6 @@
 // CSamusAirMovementState::CParams' unit (tools/tu_map.py): plays the spider ball's oil-out sound on the owner
-// (+0x30) from a sound description kept in a static, its path picked at random. Names and layouts are
-// placeholders.
+// (+0x30) from a sound description kept in a static, its path picked at random.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2772.h"

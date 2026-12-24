@@ -1,6 +1,6 @@
 // CBigkranXSpitAttack's unit: spawns one spit projectile from the definition the owner's character class
 // names, launches it at `target` from `position` when it can, and keeps a weak reference to it in `spit`;
-// one that was not launched is destroyed. Names and layouts are placeholders.
+// one that was not launched is destroyed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

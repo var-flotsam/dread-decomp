@@ -1,6 +1,7 @@
 // CSpotLightComponent's unit: a reflected setter for a float of the light reached through the owner's
 // +0x58 object (+0x138, +0x78; the value at +0x110), kept at 0.01 or more. Answers the empty status
-// {0, 0, 2, 1} (CEmmyValveComponent_ReflInvoker_A5_b65.cpp). Names are placeholders.
+// {0, 0, 2, 1} (CEmmyValveComponent_ReflInvoker_A5_b65.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkReflValue.h"

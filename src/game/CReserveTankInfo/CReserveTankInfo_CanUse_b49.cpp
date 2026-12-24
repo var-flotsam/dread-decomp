@@ -1,7 +1,8 @@
 // CReserveTankInfo (tools/tu_map.py unit 2593): whether the reserve tank can be used now: not while the game
 // manager is busy (fn_7100ded930), only when both checks of the info pass (fn_7100f10960, fn_7100f10a2c)
 // and the manager's word at +0x17c is clear; when its word at +0x180 is set, also only when the player's
-// inventory (fn_7100df55e4) holds the Varia suit (fn_71011428bc). Names and layout are placeholders.
+// inventory (fn_7100df55e4) holds the Varia suit (fn_71011428bc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CInventoryComponent.h"
 #include "game/CReserveTankInfo.h"
 #include "game/UnkGameBlackboard.h"

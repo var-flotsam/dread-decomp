@@ -1,6 +1,6 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): for each of the component's links at
 // +0x146d0, takes a copy of it, resolves the copy, and hands the linked object's part to fn_7100232c68.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"

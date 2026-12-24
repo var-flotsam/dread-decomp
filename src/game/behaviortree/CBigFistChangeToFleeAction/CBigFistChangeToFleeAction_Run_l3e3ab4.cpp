@@ -1,5 +1,6 @@
 // CBigFistChangeToFleeAction unit: the action's run. Stops three animation layers and, on a combat track, asks the
-// AI to flee, listens for its end and hands the owner's navigation a facing. Names and layouts are placeholders.
+// AI to flee, listens for its end and hands the owner's navigation a facing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

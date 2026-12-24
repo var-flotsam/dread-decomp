@@ -1,8 +1,9 @@
 // CEmmySancAIComponent's unit (tools/tu_map.py unit 793): when the owner's position lies outside the shape of
 // the component found on the target the holder at +0x2a7a8 refers to, writes the tunable's u32 at +0x22c to
 // `out`. In state 1 the holder is first given a counted reference built from the member at +0x2a778
-// (fn_710023b580, as src/game/CBossAIComponent/fn_71003b0160.cpp) and the state moves to 2. Names and
-// layouts are placeholders. The original reads the actor twice; a relaxed atomic load (a plain ldr) keeps
+// (fn_710023b580, as src/game/CBossAIComponent/fn_71003b0160.cpp) and the state moves to 2.
+// Inferred names, layouts and comments are unchecked unless marked.
+// The original reads the actor twice; a relaxed atomic load (a plain ldr) keeps
 // the second read.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"

@@ -1,5 +1,5 @@
 // CAction's unit (timeline motion): an animation's frames turned into seconds through its table of time keys,
-// found by binary search. Names and layouts are placeholders.
+// found by binary search. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <iterator>
 

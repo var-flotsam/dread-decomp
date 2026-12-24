@@ -1,6 +1,7 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): fn_71005caa1c enters the AI's state: after the base
 // (fn_7100369650) it hands the actor to one of the manager's two sets, resets the state at +0x146c8, plays the
-// actor's animations and stores the actor's position as "vPlayerPos" in the blackboard. Names and layouts are placeholders.
+// actor's animations and stores the actor's position as "vPlayerPos" in the blackboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

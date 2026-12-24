@@ -1,7 +1,7 @@
 #pragma once
 
 // A navigation-mesh cell's edge record and its table (translation unit 367 of data/tu_map.csv).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "types.h"

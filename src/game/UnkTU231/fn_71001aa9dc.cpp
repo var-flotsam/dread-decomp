@@ -1,6 +1,5 @@
 // Unit 231 (msapi::res::CCameraAnimationResource): moves three tracks of a resource block from one base address
-// to another, with the pointer each holds. Names and layouts are
-// placeholders.
+// to another, with the pointer each holds. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBlockRelocation.h"
 #include "game/UnkTU231.h"
 #include "types.h"

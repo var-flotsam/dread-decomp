@@ -1,6 +1,6 @@
 // Unit 36 of tools/tu_map.py: a state handler of the NFP worker's machine (g_unk_7101a19948, run by
 // fn_710002c1b0). It waits for the worker's answer event without blocking and, once it fired,
-// reads the answer and moves the machine on. Names and layouts are placeholders.
+// reads the answer and moves the machine on. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "UnkUnit36_Nfp.h"

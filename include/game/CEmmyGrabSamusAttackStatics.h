@@ -3,7 +3,7 @@
 // The statics of CEmmyGrabSamusAttack's unit (g_unk_71726de558), built by its static initialiser
 // (src/game/CEmmyGrabSamusAttack/fn_71005113b0.cpp): sound and effect paths, node and action ids, the
 // grab's distance bands (400, 300, 200 and 100) with their names ("4m".."1m"), and the suffixes the grab's
-// ids are built from. Names and layout are placeholders, by the strings they hold.
+// ids are built from. Inferred names, layouts and comments are unchecked unless marked, by the strings they hold.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CStrId.h"
 #include "game/UnkInlineStr50.h"

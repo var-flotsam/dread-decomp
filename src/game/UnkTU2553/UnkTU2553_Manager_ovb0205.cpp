@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553, hint only): game-manager helpers: the
 // player's ability objects, the "[MANTAIN]" save steps, the flag setters, the id-table
-// lookups and the clean-up walks over its handles and id set. Names and layouts are placeholders.
+// lookups and the clean-up walks over its handles and id set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <string.h>
 

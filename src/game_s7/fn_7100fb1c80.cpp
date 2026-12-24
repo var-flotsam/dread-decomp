@@ -1,6 +1,6 @@
 // Static initialiser of the unit of ESubAreaItem, base::global::CArray<base::global::CStrId,
 // EnumClass<ESubAreaItem>::Count, ESubAreaItem>: the header ids, then the unit's own statics and
-// registrations (helpers in UnkStaticInitS7.h). Layouts are placeholders.
+// registrations (helpers in UnkStaticInitS7.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"

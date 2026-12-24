@@ -1,7 +1,7 @@
 // Unit 1697 (tools/tu_map.py, no name hint): the counterpart of fn_7100b4fbd8
 // (src/game/UnkUnit1697Fadescreen_b43.cpp): hands the target (+0x270) the composition's root, switches
 // the root's "Fadescreen" child on (fn_71011cdce8), lets the target update (fn_7100b364dc) and turns the
-// render manager's two fade settings on. Names and layouts are placeholders.
+// render manager's two fade settings on. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiDisplayObject.h"

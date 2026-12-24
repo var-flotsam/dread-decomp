@@ -2,7 +2,7 @@
 
 // UnkTU2565: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2565,
 // 0x7100e768b0-0x7100e7cdfc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkCountedArray.h"

@@ -1,5 +1,5 @@
 // Dropped-item manager's unit (2562): hands the owner to every active slot with its flag (bit 1) set, under
-// the name "DC_RootMotion". Names and layouts are placeholders.
+// the name "DC_RootMotion". Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

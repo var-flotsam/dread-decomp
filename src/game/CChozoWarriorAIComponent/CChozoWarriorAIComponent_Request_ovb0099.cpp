@@ -1,4 +1,4 @@
-// CChozoWarriorAIComponent unit (tools/tu_map.py). Names and layouts are placeholders.
+// CChozoWarriorAIComponent unit (tools/tu_map.py). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CChozoWarriorAIComponent.h"

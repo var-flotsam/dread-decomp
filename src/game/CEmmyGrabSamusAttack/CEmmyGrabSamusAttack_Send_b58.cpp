@@ -4,7 +4,7 @@
 // animation (+0x220), sends a request with mode 0x81 under kind 0x7c5476647f60cdaa (descriptors as
 // UnkSpitSend_974c, src/game/UnkNamedSend_b54.h) whose hash depends on the AI's state at +0x29ef0 (0 or
 // 1). Then hands the owner's position and the third column of its matrix to fn_7100daeb50 of the
-// E.M.M.I. registry. Names and layouts are placeholders.
+// E.M.M.I. registry. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

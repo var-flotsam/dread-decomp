@@ -1,7 +1,7 @@
 // CAccessPointComponent's unit (tools/tu_map.py unit 1581): the access point's use step. Keeps a weak handle
 // to the user (+0xe8); with the question flag (+0x590) set it asks the save-station question with the
 // callbacks fn_7100a74680 and fn_7100a74684, otherwise runs slot 0x298 or 0x2a8 as slot 0x188 answers.
-// Always returns false. Names and layouts are placeholders.
+// Always returns false. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"

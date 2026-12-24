@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::animation::AnimationTrack: one bone's track in a skeletal animation file (.bcskla, base/animation/

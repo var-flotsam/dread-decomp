@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): works out the zoom-in time from the map's zoom bounds, hides the
-// indicator and, by the menu's mode, starts the two curves that run the change. Names and layouts are placeholders.
+// indicator and, by the menu's mode, starts the two curves that run the change.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../game_aca57c/UnkBufferString.h"

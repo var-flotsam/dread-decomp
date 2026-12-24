@@ -2,8 +2,8 @@
 // post-construction virtual call (slot 3): the component base constructor fn_71010c4148, the
 // primary and secondary vtables (+0x0, +0x40), the member at +0x48 (fn_710086023c with 1, 5, 7),
 // two empty arrays (step 10, flags 7, default allocator), a word 0x100 at +0xc8, a third array at
-// +0xd0, a cleared half-word at +0x100, a listener at +0x108 and a cleared flag at +0x128. Names and
-// layouts are placeholders.
+// +0xd0, a cleared half-word at +0x100, a listener at +0x108 and a cleared flag at +0x128.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCollisionComponent.h"

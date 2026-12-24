@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A string id of a given pool, released in two steps (the id and its count reloaded after the

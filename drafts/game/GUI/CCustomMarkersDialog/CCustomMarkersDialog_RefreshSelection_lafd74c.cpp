@@ -1,6 +1,6 @@
 // GUI::CCustomMarkersDialog's unit (tools/tu_map.py unit 1660): clears the selected marker, applies the
 // current profile's entry (fn_7100afd628) to the map menu and, with nothing selected, takes the map
-// menu's own id. Names and layouts are placeholders.
+// menu's own id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

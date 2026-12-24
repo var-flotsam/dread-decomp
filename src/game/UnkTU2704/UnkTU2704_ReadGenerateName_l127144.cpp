@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit: reads a spawn point's generation settings from a property bag: three string ids,
 // the "Generate" flag and a name, which the bag holds as a text or which is made of the second and third ids.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_aca57c/UnkBufferString.h"

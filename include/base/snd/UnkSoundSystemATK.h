@@ -4,7 +4,8 @@
 // class is base::snd::CSoundSystemATK::CTunableSoundSystemATK). Its setters (fn_71000fbc38,
 // fn_71000fbc7c, fn_71000fbbe0 ...) cache a value in a member and queue a command for the sound
 // thread through fn_71000faac4, which appends records to one of its command buffers under a mutex.
-// Only the members touched so far are spelled out; names and layout are placeholders, and the
+// Only the members touched so far are spelled out; inferred names, layouts and comments are unchecked unless marked,
+// and the
 // object's size is unknown.
 
 #include <nn/os.h>

@@ -1,8 +1,8 @@
 // CMagmaKraidScenarioControllerComponent (tools/tu_map.py unit 1403; the name from reflection):
 // resolves the lazily resolved handle at +0x48 (source; state at +0x70 is 1 until the handle at
 // +0x78 takes its value from the source and 2 after; the shape of fn_7100897458), then, when the
-// handle names an object, passes it to fn_7100d7c828 with a key and false. Names and layout are
-// placeholders.
+// handle names an object, passes it to fn_7100d7c828 with a key and false.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"

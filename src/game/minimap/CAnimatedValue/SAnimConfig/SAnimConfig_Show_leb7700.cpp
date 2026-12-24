@@ -1,6 +1,7 @@
 // Unit 2567 (the minimap's items): shows or hides an item with one of the icon animations. The item gets an
 // alpha modifier for it the first time, and a size modifier when its icon is sized from the item's box; any
-// other icon's size modifier goes back to the default curve, at its on value. Names and layouts are placeholders.
+// other icon's size modifier goes back to the default curve, at its on value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../../../game_aca57c/UnkBufferString.h"

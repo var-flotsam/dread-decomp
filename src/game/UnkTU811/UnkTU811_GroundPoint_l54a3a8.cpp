@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent): the point of the navigation mesh below a position, for the E.M.M.I. to walk to.
 // When the target stands on something other than the floor found, the mesh above is tried as well, and the
-// nearer of the two wins. Names and layouts are placeholders.
+// nearer of the two wins. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

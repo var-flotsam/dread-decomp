@@ -1,6 +1,6 @@
 // behaviortree::CFleeFromTargetAction's unit: sends the owner to the flee point and, once it is there, stops the
 // navigation if the action's text is empty. Returns whether a request was sent.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

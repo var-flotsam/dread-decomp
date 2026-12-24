@@ -1,4 +1,5 @@
 // Builds a typed value from an object's payload, using a global type descriptor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

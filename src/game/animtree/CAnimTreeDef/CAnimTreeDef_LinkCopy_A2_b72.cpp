@@ -1,6 +1,7 @@
 // animtree::CAnimTreeDef's unit (tools/tu_map.py): builds a link value (a word and two string ids, kind
 // at +0x18) from another holder: kind 1 holds the value inline, kind 2 holds pointers to the word and to
-// the pair of ids; anything else leaves the result empty (kind 0). Names and layouts are placeholders.
+// the pair of ids; anything else leaves the result empty (kind 0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

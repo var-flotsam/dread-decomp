@@ -1,6 +1,7 @@
 // CBreakableHintComponent (tools/tu_map.py unit 1166): stores the component's flag under its owner's name in
 // the BREAKABLE_HINTS dictionary of the current scenario's blackboard section (read, set or added, written
-// back). Nothing happens while the blackboard is locked. Names and layouts are placeholders.
+// back). Nothing happens while the blackboard is locked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"

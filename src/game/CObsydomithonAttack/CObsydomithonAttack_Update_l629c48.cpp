@@ -1,6 +1,6 @@
 // CObsydomithonAttack unit (unit 945): the attack's update. Enters the requested stage, runs it
 // (interrupt checks, stage timers and the AI's next action) and follows the AI's attack check.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

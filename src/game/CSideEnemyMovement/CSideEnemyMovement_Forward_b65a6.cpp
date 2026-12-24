@@ -1,4 +1,5 @@
-// CSideEnemyMovement's unit: forwards to the object's vtable slot 0x210 (a result returned in memory). Names are placeholders.
+// CSideEnemyMovement's unit: forwards to the object's vtable slot 0x210 (a result returned in memory).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // The result is returned through memory (x8).

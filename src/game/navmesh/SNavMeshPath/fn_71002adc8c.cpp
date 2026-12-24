@@ -2,7 +2,7 @@
 // 0x120-byte polymorphic elements, releases a refcounted pointer, resets some state, runs
 // fn_71002ad688, and when the handle at +0x12a68 points at an object whose +0x10 is set, removes
 // three registrations from their set; then releases that handle, clears two words and
-// continues with fn_71002addd4.
+// continues with fn_71002addd4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkNavMeshPath.h"
 #include "game/navmesh/SNavMeshPath.h"

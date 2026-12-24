@@ -1,5 +1,5 @@
 // CSamusStandMovementState::CParams unit: for kind 1 or 2, has the movement play the id table's action for that kind,
-// with the default time and start. Names and layouts are placeholders.
+// with the default time and start. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

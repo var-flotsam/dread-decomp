@@ -1,7 +1,8 @@
 // CAttackPreset's unit (tools/tu_map.py unit 446): whether the preset's attack may start. It needs
 // the preset's flag (+0x10) or the context's (+0x1a); with an AI component, a cooldown (+0x24) and
 // the AI's id at +0x1780 empty, the attack must also have ended at least the cooldown ago in the
-// context's list of attacks (each a CCharClassAttack). Names and layouts are placeholders.
+// context's list of attacks (each a CCharClassAttack).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // CEnemyLifeComponent's unit: the enemy dies of a hit. Notes how it died, plays the death animation that fits the
 // hit, stops the owner and takes it off its team, then plays the player's melee kill effect and sound.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

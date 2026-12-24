@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells CInventoryComponent's two maps as members. The first keeps the amount of each item by its id, each

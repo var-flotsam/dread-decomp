@@ -2,7 +2,8 @@
 // (buckets at Map, count at Map + 8, modulus at Map + 0xc) is keyed by objects whose 64-bit hash is
 // at +0x30; the found node (bucket chain at Chain) holds a packed list at +8 (u32 count, then
 // Stride-byte entries from +0xc) whose entries start with a pointer to an object hashed the same
-// way. Returns the entry whose hash equals `inner`, or null. Names and layouts are placeholders.
+// way. Returns the entry whose hash equals `inner`, or null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2560.h"
 #include "types.h"
 

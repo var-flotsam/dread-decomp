@@ -4,8 +4,8 @@
 // flag setters of its own unit see it (tools/tu_map.py puts fn_71011cdce8 and fn_71011cf2a4 in the
 // unit it names after GUI::CDisplayObject): the class getter in vtable slot 0, the flags the
 // setters keep at +0x74..+0x76 and +0x181..+0x184, and the name the game_s7 screens pass on at
-// +0x190. Only the members the callers share are spelled out; the names and the layout are
-// placeholders.
+// +0x190. Only the members the callers share are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiAnchor.h"

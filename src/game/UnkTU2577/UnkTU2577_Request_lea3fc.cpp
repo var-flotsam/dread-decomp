@@ -1,7 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eea3fc requests the sub-area
 // named by an id: with no change running (+0x110 clear) it is handled at once (fn_7100ee4550), otherwise a
-// request (a copy of the id and three flags, the first set) is appended to the ring buffer of 64 at +0x420. Names and layouts
-// are placeholders.
+// request (a copy of the id and three flags, the first set) is appended to the ring buffer of 64 at +0x420.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2577.h"
 #include "types.h"

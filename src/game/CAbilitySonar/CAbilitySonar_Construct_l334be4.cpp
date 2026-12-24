@@ -1,6 +1,6 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): the sonar's constructor. After CAbility's it clears the
 // models and the target list, builds its strings and id records and copies two values from its tunable.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

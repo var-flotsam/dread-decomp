@@ -1,6 +1,6 @@
 // A unit of tools/tu_map.py (67, no reliable name): the pooled map of file-path ids (a chained map
 // over a block pool, nodes keeping a string id and a list) torn down by its reset, and the node
-// clear that reset calls. Names and layouts are placeholders.
+// clear that reset calls. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/BlockFreeList.h"

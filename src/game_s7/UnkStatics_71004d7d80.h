@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkStatics_71004d7d80: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkStatics_71004d7d80: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "types.h"

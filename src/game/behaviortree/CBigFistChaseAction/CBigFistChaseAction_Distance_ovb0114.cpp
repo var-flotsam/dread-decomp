@@ -1,7 +1,7 @@
 // behaviortree::CBigFistChaseAction's unit (tools/tu_map.py): the chase distance. A negative configured
 // distance (+0x30) is replaced by the middle of the range the AI component's character class gives
-// (vf_0x90); 200 is added while the target's life object (+0x1b8) passes fn_7101161088. Names and
-// layouts are placeholders.
+// (vf_0x90); 200 is added while the target's life object (+0x1b8) passes fn_7101161088.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"

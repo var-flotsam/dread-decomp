@@ -1,6 +1,6 @@
 // CCharClassEventScenarioComponent's unit (tools/tu_map.py unit 1251): whether a point lies in the scenario's
 // shape (+0xf8): its box is checked first, then a circle of size 10 at the point is tested against the shape.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"

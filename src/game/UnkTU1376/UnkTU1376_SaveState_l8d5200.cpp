@@ -1,5 +1,6 @@
 // CDoorLifeComponent's unit (1376): writes the door's state into its scenario blackboard section, then asks the
-// state machine for state 1 or 2 and refreshes the door's cue. Names and layouts are placeholders.
+// state machine for state 1 or 2 and refreshes the door's cue.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game/UnkSmRequest_A5_b73.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/TypeObject.h"

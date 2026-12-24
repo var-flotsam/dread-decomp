@@ -1,7 +1,7 @@
 // Dropped-item manager (CLogicDroppedItemManager's unit, 2562, tools/tu_map.py; its reflected class is
 // CLogicDroppedItemManager::CTunableDroppableBillboard): the billboard tunable's constructor and
-// destructors, the per-entry copy, the manager's frame update and the pickup effects. Names and layouts
-// are placeholders.
+// destructors, the per-entry copy, the manager's frame update and the pickup effects.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"

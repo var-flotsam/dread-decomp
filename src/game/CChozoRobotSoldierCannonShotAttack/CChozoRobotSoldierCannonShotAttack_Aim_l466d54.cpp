@@ -1,6 +1,6 @@
 // CChozoRobotSoldierCannonShotAttack unit: finds the cannon angle that points best at a target, starting
 // from the frame's own angle to it and stepping a degree at a time each way while the score improves.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

@@ -1,6 +1,6 @@
 // CCharClassHideScenarioItemByNameEvent (unit 2257 of tools/tu_map.py): hides or shows
 // the target item (the word at +0x30 of the object at +0x10) by the event's two flags (+0x18, +0x19) through
-// the render manager's fn_7100219c5c. Names and layouts are placeholders.
+// the render manager's fn_7100219c5c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
 #include "types.h"

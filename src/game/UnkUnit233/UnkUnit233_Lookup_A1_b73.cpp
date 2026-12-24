@@ -1,6 +1,6 @@
 // From unit 233 of tools/tu_map.py (no class hint): when the object is enabled (+0) and has its link at
 // +0x10, looks a 32-bit key up in its flat map (values +0x18, keys +0x20, count +0x28) and returns the
-// value, or 0 when absent. Names and layouts are placeholders.
+// value, or 0 when absent. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit233Map_A1_b73 {

@@ -1,6 +1,7 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): appends to `out` every record whose object's
 // mask (vf_0x58) shares a bit with `mask`, skipping disabled objects unless `all` is set, and refreshing
-// each flagged record through the container's vf_0x170 first. Names and layouts are placeholders.
+// each flagged record through the container's vf_0x170 first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

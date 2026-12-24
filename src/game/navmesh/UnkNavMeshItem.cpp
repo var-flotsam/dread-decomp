@@ -1,6 +1,7 @@
 // From unit 372 of tools/tu_map.py (0x71002b2e9c-0x71002b4934, no reflected class; it names
 // "NAVMESHITEM" and "BreakableTile"): a navigation-mesh item, the record src/game_s2/fn_71002b2e9c.cpp
-// default-constructs. Names and layouts are placeholders (the same offsets as that file's
+// default-constructs. Inferred names, layouts and comments are unchecked unless marked
+// (the same offsets as that file's
 // UnkRecord).
 // Holds fn_71002b2f68 (the constructor from its values).
 #include <new>

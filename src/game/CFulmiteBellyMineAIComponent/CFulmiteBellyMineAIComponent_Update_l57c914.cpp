@@ -1,6 +1,6 @@
 // CFulmiteBellyMineAIComponent unit: the mine's update after the base one. It arms once the owner has stayed
 // still for a moment, runs the pending requests, paces the beeps by the fuse, warns the timeline near the end,
-// tints the model and checks whether to blow up. Names and layouts are placeholders.
+// tints the model and checks whether to blow up. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"

@@ -1,6 +1,7 @@
 // Returns a copy of a static string id of the CAIComponent unit (tools/tu_map.py), taking a
 // reference unless it is the pool's empty entry. Same shape as fn_71006c6b34 in
-// src/game/CObsydomithonAIComponent/UnkAIStaticStrIdGetters_b45.cpp. Names are placeholders.
+// src/game/CObsydomithonAIComponent/UnkAIStaticStrIdGetters_b45.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

@@ -1,4 +1,5 @@
-// CAIAttackComponent unit (tools/tu_map.py unit 2705). Names and layouts are placeholders.
+// CAIAttackComponent unit (tools/tu_map.py unit 2705).
+// Inferred names, layouts and comments are unchecked unless marked.
 // - fn_7101133dc8: with the owner's object at +0x218, unregisters the listener at +0x308 from what the
 //   weak handle at +0x320 points at (fn_71010cb2fc), drops the handle, has the object fill the slot
 //   again (fn_71006f552c) and registers the listener with the new target (fn_71010cb2f4).

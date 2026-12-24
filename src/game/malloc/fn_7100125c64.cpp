@@ -1,7 +1,7 @@
 // Whether a 2D point lies on a segment within a tolerance: for a degenerate segment, whether it
 // is (within 0.001) at the start point; otherwise its projection must fall on the segment
 // (or, when `extended`, within the tolerance past either end) and its distance from the
-// segment's line must be within the tolerance.
+// segment's line must be within the tolerance. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

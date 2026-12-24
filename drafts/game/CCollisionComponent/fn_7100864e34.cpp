@@ -1,6 +1,6 @@
 // CCollisionComponent unit (tools/tu_map.py unit 1319): tests a shape placed by a transform against the
 // component's records whose object bounds overlap the shape's, stopping when the visitor asks; returns
-// whether anything was hit. Names and layouts are placeholders.
+// whether anything was hit. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"

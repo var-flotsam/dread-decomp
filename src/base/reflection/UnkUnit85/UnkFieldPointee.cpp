@@ -3,7 +3,7 @@
 // lies in the object's data (its +0x8) and its type (+0x10) is refined for it (fn_710009dcd8); a
 // field without one is read through its accessor (+0x18, vf_0x10) into a temporary value, and the
 // result points at the value's storage, which the value's destruction (fn_71000a1c60) leaves
-// behind as in the original. Names and layouts are placeholders.
+// behind as in the original. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"

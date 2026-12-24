@@ -1,6 +1,7 @@
 // Attack "start" overrides that call their base, then hook a callback up to the object the owner
 // tracks: CChozoWarriorXGlaiveSpinAttack fn_71004817f4, CCooldownXBossReaperAttack fn_71004c98dc,
 // CKraidFierceSwipeAttack fn_71005f420c. Same shape as fn_7100932b48 (CMenuAnimationChangeComponent).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"

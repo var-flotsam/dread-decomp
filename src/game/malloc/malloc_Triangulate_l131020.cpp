@@ -1,6 +1,6 @@
 // Unit 110 (2D geometry): triangulates every polygon of a list (fn_7100131370) and appends the
 // vertices and the triangle indices, rebased onto the vertices already there, to two arrays.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

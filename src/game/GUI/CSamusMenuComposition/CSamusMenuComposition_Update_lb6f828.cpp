@@ -1,7 +1,7 @@
 // GUI::CSamusMenuComposition's unit (1714): the per-frame update. After the container's update, the colour
 // set registered under the focused object's name is applied to the form sprite's material; and when the
 // description timer runs out, the power description composition is linked and sent event 0x11.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

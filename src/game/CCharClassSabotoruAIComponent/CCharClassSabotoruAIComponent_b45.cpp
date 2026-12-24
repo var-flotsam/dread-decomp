@@ -1,6 +1,6 @@
 // CCharClassSabotoruAIComponent's unit (tools/tu_map.py; the name from reflection): a state code
 // from the actor's component at +0x2f8 while the state at +0x600 is 1: 1 when fn_710092b6f8 holds,
-// else 4 (the shape of fn_71003bd180). Names are placeholders.
+// else 4 (the shape of fn_71003bd180). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMeleeComponent.h"
 #include "types.h"
 

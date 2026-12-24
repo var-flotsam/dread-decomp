@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit: updates how far the head is raised. While one of the head timelines plays, its curve
 // resource gives the blend (first curve) and the turn of the head node about z (second curve); on the update after
 // it ends the blend goes to its phase's own value and the head keeps the timeline's last angle; otherwise the
-// head's angle is only noted. Names and layouts are placeholders.
+// head's angle is only noted. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/curves/CurveFile.h"
 #include "base/global/CRntVector.h"

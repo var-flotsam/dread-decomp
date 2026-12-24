@@ -1,4 +1,4 @@
-// Unit 54: the product of two quaternions. Names and layouts are placeholders.
+// Unit 54: the product of two quaternions. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkQuatMulVal {

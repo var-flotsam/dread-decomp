@@ -2,7 +2,7 @@
 // along the node graph. A member that has passed the node it heads for takes the next one: the members in the
 // list of leaders go along the swarm's path and leave the list at its end, the others go round their group or
 // change to another. Then the member's heading, distance and free width to the sides are refreshed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -4,7 +4,8 @@
 // (an id and four words) in arrays with a key array alongside: growth and copy of the 0xc8 array, the
 // swap-erase of both, the record's copy assignment, the moves of the iterator values that hold one, the
 // object that owns a table of each (constructor and destructor), the registry of icon kinds, the kind
-// lookup and reading a reflected resource from its file. Names and layouts are placeholders (siblings:
+// lookup and reading a reflected resource from its file.
+// Inferred names, layouts and comments are unchecked unless marked (siblings:
 // src/game/CMinimapDef_ShrinkToFit_b49.cpp, src/game/sound/CSoundManager/CSoundManager_tables_ovb0038.cpp).
 #include <new>
 

@@ -1,5 +1,5 @@
 // UnkTU811 (CEmmyAIComponent's unit): sets up the E.M.M.I.'s four lamps and its cone of light from the tunables,
-// for the state it is in, and shows or hides each. Names and layouts are placeholders.
+// for the state it is in, and shows or hides each. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"

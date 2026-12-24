@@ -1,6 +1,6 @@
 // CShakernautAIComponent's unit: once (until g_unk_7172706401 is set), stops two animation layers, restarts the
 // owner's main track, samples its aim action's "DC_FX_Eye" bone into g_unk_7172706408 and sends the track back at
-// the time it had. Names and layouts are placeholders.
+// the time it had. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"

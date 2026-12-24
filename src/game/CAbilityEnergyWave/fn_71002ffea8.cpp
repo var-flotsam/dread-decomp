@@ -1,4 +1,5 @@
 // Runs fn_71010c424c, then calls virtual slot 0x50 on each child object of the array at +0x40, passing `dt` through.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/CAbilityLayout.h"
 #include "types.h"

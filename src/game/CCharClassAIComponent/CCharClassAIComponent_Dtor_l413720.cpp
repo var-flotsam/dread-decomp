@@ -1,6 +1,7 @@
 // CCharClassAIComponent (unit 616): the destructor. The owned objects are released, the two registrations
 // with the navigation mesh manager are dropped, then the string ids, id arrays and string are released
-// last first and the char class component base's destructor runs. Names and layouts are placeholders.
+// last first and the char class component base's destructor runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

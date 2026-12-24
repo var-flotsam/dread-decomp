@@ -1,8 +1,8 @@
 // Unit 207 (fn_710016b0ec): entry `index`'s object, when the registry g_unk_716e34c2e0 still
 // holds it, after setting its flag and the flag of its name's hash when the entry has a name.
 // fn_710016b194: entry `index` of a list of { object, name } pairs is handed to fn_710019962c when
-// the registry g_unk_716e34c2e0 still holds the object and the entry has a name. Names and
-// layouts are placeholders inferred from the code.
+// the registry g_unk_716e34c2e0 still holds the object and the entry has a name.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CStrId.h"
 #include "game/UnkTU204.h"

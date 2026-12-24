@@ -1,7 +1,7 @@
 // CActorComponentDef's unit (tools/tu_map.py unit 343): the definition class registered for a type id.
 // For a component type it looks up "CCharClass" followed by the type's name without its leading "C",
 // otherwise the type's name followed by "Def", walking up the base types until one is registered.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

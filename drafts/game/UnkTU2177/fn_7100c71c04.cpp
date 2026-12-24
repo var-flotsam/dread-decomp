@@ -1,6 +1,6 @@
 // Unit 2177: copies the entry at an index of one fixed list, then the entries after it while each lies
 // within a tolerance of the first (wider when either belongs to the owner's current target), into
-// another list. Names and layouts are placeholders.
+// another list. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"

@@ -1,6 +1,7 @@
 // CDaivoAIComponent's unit (tools/tu_map.py unit 766): its reflected member fields. The three swarm links
 // (eLinkTarget), the base class's wpPathToFollow shown as "Swarm path" (with the flag at +0xa9 of its field
-// descriptor set), and fChaseForcedDistanceToWall (default -1). Names and layouts are placeholders.
+// descriptor set), and fChaseForcedDistanceToWall (default -1).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CName.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedFields.h"

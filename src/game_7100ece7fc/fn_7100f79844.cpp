@@ -1,7 +1,7 @@
 // The begin iterator of the string-id hash maps of fn_7100f79248 (five copies over five value types): a temporary
 // iterator starts at the map's first node and is advanced (fn_7100f5aff0 and its copy), the
 // result starts at the node it reached and is advanced in turn, and the temporary's cached
-// entry (kind 1: a key and a value) is destroyed.
+// entry (kind 1: a key and a value) is destroyed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection.h"

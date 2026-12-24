@@ -1,6 +1,6 @@
 // Unit 233 (msapi::res::CGlyphTableResource): on first use, resolves the loaded table's relative entry
-// pointer and indexes the entry values by key, keeping the first value of each key. Names and layouts
-// are placeholders.
+// pointer and indexes the entry values by key, keeping the first value of each key.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

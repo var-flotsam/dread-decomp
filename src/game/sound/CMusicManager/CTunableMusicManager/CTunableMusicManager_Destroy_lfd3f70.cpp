@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: the music manager's destructor (constructor
 // fn_7100fd3804): its sub-objects and maps last to first, then its three arrays, then the base.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

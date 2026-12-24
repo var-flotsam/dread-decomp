@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 222 (no class hint): the index of the first 0x98-byte slot whose pointer at
-// 0x60 is set, or -1. Names and layouts are placeholders.
+// 0x60 is set, or -1. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSlot222_b66a1 {

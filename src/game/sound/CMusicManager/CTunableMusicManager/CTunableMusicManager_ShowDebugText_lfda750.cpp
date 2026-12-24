@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: the debug line with the current music. While the music
 // tunable enables it, a label shows the file name and the volume of the first three requests whose slot is not
-// active; otherwise the label is removed. Names and layouts are placeholders.
+// active; otherwise the label is removed. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <stdlib.h>
 

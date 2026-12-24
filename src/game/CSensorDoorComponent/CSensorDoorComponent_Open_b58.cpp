@@ -1,7 +1,7 @@
 // CSensorDoorComponent's unit (tools/tu_map.py): fn_71007b8e48 sets the flag at +0x1e8, asks the door's
 // state machine (+0x58) for state 1, sends the owner's (+0x30) sub-object at +0x220, if any, "opened"
 // with mode 2 (UnkDoorStateMachine_b58.h) and gives the owner's weak target (fn_71002b3b84) the hash
-// fn_71007b877c gives it (fn_71009c0f1c). Names are placeholders.
+// fn_71007b877c gives it (fn_71009c0f1c). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkDoorStateMachine_b58.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkTU372.h"

@@ -1,6 +1,6 @@
 // CBossCameraCtrl unit (tools/tu_map.py, unit 1164): after the base update, either snaps through the vtable's
 // +0x148, or eases the framing position and distance towards their targets and ramps the blend up.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkXformNode.h"

@@ -2,7 +2,7 @@
 // game/UnkAttack.h), then the attack forgets its target (+0x30), unregisters its listener (+0x38) from
 // the object behind the weak handle at +0x50 and drops the handle; finally, when the actor's AI
 // component (+0x240) is a CBigkranXAIComponent (fn_71003f4454), clears its state (fn_71003f4f0c with 0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBigkranXAIComponent.h"

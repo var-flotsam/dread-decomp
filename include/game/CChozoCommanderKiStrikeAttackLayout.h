@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CChozoCommanderKiStrikeAttack's layout (tools/tu_map.py unit 653), as far as the sources that include this

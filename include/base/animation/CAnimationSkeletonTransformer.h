@@ -1,7 +1,8 @@
 #pragma once
 
 // base::animation::CAnimationSkeletonTransformer: functions of its translation unit that other files use.
-// One declaration per symbol: include this instead of declaring one. Names are placeholders.
+// One declaration per symbol: include this instead of declaring one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "types.h"

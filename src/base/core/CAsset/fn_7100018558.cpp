@@ -2,6 +2,7 @@
 // (the comments are adapted from the original's): fn_7100018558, fn_710025ff90. Copy-assignments of maps of ids to
 // records (values at 0, keys at 8, sharing one count): both sides are destroyed, the storage is reallocated when the
 // other's count differs from the capacity, then the values are assigned and the keys copied, counting a use of each.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/AssetPathTable.h"
 #include "base/core/AssetTypePaths.h"
 #include "base/global/CRntSmallDictionary.h"

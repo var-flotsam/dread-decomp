@@ -1,5 +1,5 @@
 // nn::atk-ish unit 2772: looks an id up in a bank's data and loads the item it names (as a wave index or a
-// whole file). Names and layouts are placeholders.
+// whole file). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"

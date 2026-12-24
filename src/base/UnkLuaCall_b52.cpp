@@ -1,4 +1,5 @@
 // Script-call helpers next to UnkLuaCall.cpp: call a pushed function and read its result.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "../../lib/lua/lua.h"

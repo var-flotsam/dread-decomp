@@ -1,7 +1,7 @@
 // Unit 71 of tools/tu_map.py (0x71000943bc-0x7100094fc0, no reflected class): the copy constructor
 // of a block of bytes that either owns its copy (+0x10 set) or borrows the memory it points at. An
 // owned, non-empty block is copied into a new allocation (fn_7100083ba0, flags 0xf); anything else
-// is copied as it is. Names are placeholders.
+// is copied as it is. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

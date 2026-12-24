@@ -1,5 +1,5 @@
 // Unit 2772 (nn::atk wrappers): sets a voice's mix volumes on its final or sub mix from a table of gains.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"

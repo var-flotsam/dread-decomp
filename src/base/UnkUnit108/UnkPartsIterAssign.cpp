@@ -1,8 +1,8 @@
 // From unit 108 of tools/tu_map.py: the copy assignment of a reflected iterator value
 // (base/UnkCollectionIter.h) with a u32 index and a 0x48-byte record whose leading part is
 // assigned by fn_710011dac0 after two values and a flag set on assignment, then one more value
-// (the start of the UnkPartsRecord of src/base/reflection/fn_710025f31c.cpp). Names and layouts
-// are placeholders.
+// (the start of the UnkPartsRecord of src/base/reflection/fn_710025f31c.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "game/UnkTU108.h"
 #include "types.h"

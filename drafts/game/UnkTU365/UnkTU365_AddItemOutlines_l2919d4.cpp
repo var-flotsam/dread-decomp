@@ -1,6 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): outlines every breakable tile and every navigation item's collider on
 // the grid, builds one collision object from the outlines and cuts it along the given polygons' segments into
-// `out`. Names and layouts are placeholders.
+// `out`. Inferred names, layouts and comments are unchecked unless marked.
 #include <cmath>
 #include <new>
 

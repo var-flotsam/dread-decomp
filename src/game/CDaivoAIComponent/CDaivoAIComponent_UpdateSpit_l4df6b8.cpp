@@ -1,6 +1,6 @@
 // CDaivoAIComponent's unit: counts down the spit attack's cooldown, holding it while a target is set and
 // restarting it from the CCharClassDaivoSpitAttack's cooldown once the hold ends.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

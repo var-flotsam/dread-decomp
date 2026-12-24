@@ -1,7 +1,7 @@
 // The engine's script-call helpers, next to the embedded Lua: push the arguments a format string
 // describes and call a script function by name.
 // Holds fn_71010bf400 (push the arguments), fn_71010c0b40 (its variadic form) and fn_71010c0e70 (call,
-// discarding the result).
+// discarding the result). Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 
 #include "../../lib/lua/lua.h"

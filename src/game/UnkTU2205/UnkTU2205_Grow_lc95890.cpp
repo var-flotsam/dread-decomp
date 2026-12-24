@@ -1,5 +1,5 @@
 // UnkTU2205: grows a vector of 0x28-byte entries (a counted asset reference inside) to a new capacity.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

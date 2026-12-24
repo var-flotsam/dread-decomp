@@ -2,7 +2,8 @@
 // reflection descriptor points to (fn_0x28). After the base constructor (fn_71010f813c) it sets the vtable,
 // clears the 7 bytes at +0x146ac and the 16 at +0x146b8, then runs the class entries (fn_7100023854). Defined
 // under the `void()` symbol src/reflection/CBehaviorTreeAIComponent.cpp declares (the b64a4 alias pattern, as
-// src/game/CBatalloonAIComponent/CBatalloonAIComponent_Ctor_b67a2.cpp). Names and layouts are placeholders.
+// src/game/CBatalloonAIComponent/CBatalloonAIComponent_Ctor_b67a2.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkTU2702.h"

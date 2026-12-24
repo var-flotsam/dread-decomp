@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811; no reliable name): growable-array helpers (the element
 // accessor of two arrays and the copy assignment of the 0x100-byte records), the destructor of a
 // component with three arrays and two file path ids, the Emmy AI's speed factor, the navigation query it
-// builds for a target and a navigation-cell test. Names and layouts are placeholders.
+// builds for a target and a navigation-cell test. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"

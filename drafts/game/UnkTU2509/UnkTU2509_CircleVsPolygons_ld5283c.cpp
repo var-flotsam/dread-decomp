@@ -1,6 +1,7 @@
 // Unit 2509 (collision contacts): a polygon collection shape against a circle shape. The circle is
 // placed in the collection's frame and run through the collection's tree; when that finds nothing,
-// each polygon is tried by its first vertex and by its outline around the circle. Names and layouts are placeholders.
+// each polygon is tried by its first vertex and by its outline around the circle.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCircle2D.h"
 #include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"

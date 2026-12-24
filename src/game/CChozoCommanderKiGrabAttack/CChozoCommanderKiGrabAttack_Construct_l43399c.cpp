@@ -1,6 +1,6 @@
 // CChozoCommanderKiGrabAttack's constructor (unit 652): the base attack's constructor, the two
 // listeners, the property list, the timing fields, the seven property entries (numbered 1 to 7) and
-// two zeroed lists of 2D vectors. Names and layouts are placeholders.
+// two zeroed lists of 2D vectors. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityGhostAura.h"

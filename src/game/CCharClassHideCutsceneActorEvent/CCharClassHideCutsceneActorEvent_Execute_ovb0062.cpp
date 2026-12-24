@@ -2,7 +2,7 @@
 // actor name (+0x10) the request goes to the cutscene manager (fn_71011986c8 on
 // g_unk_7101d47330); without one the event's own entity is hidden (fn_71002334fc) and, when the
 // flag at +0x18 is set, the entries of the object at +0x50 of its component (+0x228) are reset.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkCutsceneActorComponent_ovb0062.h"
 #include "game/UnkCutsceneActorEntity_ovb0062.h"

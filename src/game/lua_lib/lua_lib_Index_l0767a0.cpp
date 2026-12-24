@@ -1,6 +1,6 @@
 // Unit 2665 ("lua_lib"): __index of the scripts' display objects. A name the object's reflected class
 // has comes back as a closure that calls that method (fn_7101075c30, with the name as its upvalue);
-// any other name raises a Lua error and gives nil. Names and layouts are placeholders.
+// any other name raises a Lua error and gives nil. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "../../game_s7/PropertyBagS7.h"

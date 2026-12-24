@@ -1,7 +1,7 @@
 // The CShelmitAIComponent unit: sends 0x9f65ed8ea84722af with mode 1 to the owner's sub-object at
 // +0x220 when there is one (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h), then gives the
 // owner's object at +0x1b8 its value at +0x54 capped by the global tunable's +0x1ec (vf_0x170)
-// and its value at +0x50 (vf_0x168). Names are placeholders.
+// and its value at +0x50 (vf_0x168). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/UnkShelmitObject_b56a3.h"

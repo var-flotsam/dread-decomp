@@ -1,5 +1,6 @@
 // Unit 2525 (base::reflection hint): the environment manager starts the music of a resource, unless the
-// in-game state asks otherwise, and remembers it and its id. Names and layouts are placeholders.
+// in-game state asks otherwise, and remembers it and its id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "base/global/CRntString.h"

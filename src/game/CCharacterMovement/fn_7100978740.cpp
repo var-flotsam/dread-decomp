@@ -1,6 +1,6 @@
 // Unit 1445 (CCharacterMovement): sets up a movement state from a scale and a parameter block, kept twice
-// (current and initial), with a cleared offset pair and an identity transform. Names and layouts are
-// placeholders.
+// (current and initial), with a cleared offset pair and an identity transform.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMovementParams_l978740 {

@@ -1,7 +1,7 @@
 // CAreaFXComponent's unit: handles a collision message (type 0x10000). When the colliding object's
 // collision id is g_unk_7172721530 and it is flagged (+0x6a), sends the owner's damage target (+0x1b8)
 // a damage request built from the message, then refreshes the owner's listed collision objects.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

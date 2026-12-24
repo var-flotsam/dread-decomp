@@ -1,5 +1,6 @@
 // CCubeMapComponent's unit: sets the intensity, optionally scaled by the current one, either at once
-// (written to both render objects) or as a fade over a duration. Names and layouts are placeholders.
+// (written to both render objects) or as a fade over a duration.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCubeMapComponent.h"
 #include "types.h"
 

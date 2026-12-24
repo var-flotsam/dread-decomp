@@ -1,6 +1,6 @@
 // nn::atk unit: lays out a pool of 256-byte slots in a caller-supplied buffer (free list, slot index
 // table, then the 64-byte aligned slots), clears every slot and marks every index unused.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkWordPair {

@@ -1,6 +1,7 @@
 // The CYamplotXBiteAttack unit. fn_71006ecb84 sends the owner's (+0x8) sub-object at +0x220 the hash of
 // the string id fn_71006ecce4 returns for the attack, under the usual track kind with mode 2
-// (UnkSpitSend's descriptors, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (UnkSpitSend's descriptors, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "types.h"

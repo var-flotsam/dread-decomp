@@ -2,7 +2,7 @@
 
 // The engine's small state machine as its out-of-line update shows it: up to 16 states found by id, a pending
 // id (None when nothing is asked for) and a busy flag set while it updates. Each unit instantiates it with its
-// own state type, last valid id and "none" id. Names are placeholders.
+// own state type, last valid id and "none" id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

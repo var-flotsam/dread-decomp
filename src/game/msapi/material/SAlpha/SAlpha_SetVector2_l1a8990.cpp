@@ -1,5 +1,5 @@
 // Unit msapi::material::SAlpha: finds a parameter by id (own ones first, then each group's) and copies
-// up to 8 bytes into its data. Names and layouts are placeholders.
+// up to 8 bytes into its data. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "../../../../../src/game_s7/UnkIter.h"

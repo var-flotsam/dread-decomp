@@ -1,6 +1,7 @@
 // CDoorCentralUnitLifeComponent unit (tools/tu_map.py): the hit handler. Answers 2 in state 3; otherwise
 // the owner's part answers first, then an impact of the right kind runs vf_0x1e0 and sends
-// "CENTRAL_UNIT_DOOR_IMPACT"; anything else goes to the base handler. Names and layouts are placeholders.
+// "CENTRAL_UNIT_DOOR_IMPACT"; anything else goes to the base handler.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/CHeatableShieldComponent.h"

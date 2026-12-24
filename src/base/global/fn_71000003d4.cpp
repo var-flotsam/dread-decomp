@@ -1,6 +1,7 @@
 // The string-id constructors, out of line: from a C string (StrIdBase(const char*, bool),
 // fn_71000003d4), which game code calls for every CStrId it builds from a literal,
 // and from a CRntString (fn_7100000850), which reuses the string's cached CRC-64 as the pool hash.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"  // g_empty_text: the empty string passed when a CRntString has no text

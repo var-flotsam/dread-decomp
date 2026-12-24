@@ -1,6 +1,7 @@
 // Picks the hit effect of a melee attack: by attack kind (2, 5 or other) and by the owner's
-// suit (from its inventory), or the plain one while it is in some state. Layouts are
-// placeholders; the item globals are the item definitions of fn_710107a880.
+// suit (from its inventory), or the plain one while it is in some state.
+// Inferred names, layouts and comments are unchecked unless marked;
+// the item globals are the item definitions of fn_710107a880.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

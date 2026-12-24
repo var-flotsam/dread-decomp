@@ -1,5 +1,5 @@
 // Unit 2550: takes the next marker from one of the two pools, places it facing a direction with a scale and
-// a roll, sizes it and sets its two colours. Names and layouts are placeholders.
+// a roll, sizes it and sets its two colours. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

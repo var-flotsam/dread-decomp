@@ -1,6 +1,6 @@
 #pragma once
 
-// Unit 432 of tools/tu_map.py. Declarations only; names are placeholders.
+// Unit 432 of tools/tu_map.py. Declarations only; inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <class Tag>

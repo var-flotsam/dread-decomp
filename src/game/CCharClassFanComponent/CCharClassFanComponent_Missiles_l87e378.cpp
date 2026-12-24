@@ -1,5 +1,6 @@
 // CCharClassFanComponent's unit (1336): catches the fast missiles that fly against the fan inside its area and
-// appends them to the fan's missile list with their direction and angle. Names and layouts are placeholders.
+// appends them to the fan's missile list with their direction and angle.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,7 +1,7 @@
 // game::logic::collision::CCollider unit: copy constructor of a growable array of reference-counted
 // pointers (base::global::CRntVector's layout): takes the source's settings, reserves its capacity
 // and appends a counted copy of each element, growing like PushBack (including its hang).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

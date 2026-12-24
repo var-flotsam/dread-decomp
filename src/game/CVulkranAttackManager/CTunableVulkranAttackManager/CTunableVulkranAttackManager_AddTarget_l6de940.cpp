@@ -1,6 +1,6 @@
 // CVulkranAttackManager::CTunableVulkranAttackManager's unit (tools/tu_map.py), fn_71006de940: drops the handle held
 // at +0x8 when it refers to `target`, then hands a counted reference to `target`'s weak handle to the list at +0x18.
-// Nothing happens for a null target. Names and layouts are placeholders.
+// Nothing happens for a null target. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkHandleList.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU852.h"

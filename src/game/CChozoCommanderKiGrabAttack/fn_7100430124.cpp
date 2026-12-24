@@ -1,6 +1,7 @@
 // A constructor in CChozoCommanderKiGrabAttack's unit (652) for a sibling attack class: the base
 // attack's constructor, the two listeners, the property list, the timing fields, the seven property
-// entries (numbered 1 to 7) and two zeroed arrays of 2D vectors. Names and layouts are placeholders.
+// entries (numbered 1 to 7) and two zeroed arrays of 2D vectors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "types.h"

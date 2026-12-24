@@ -2,7 +2,7 @@
 
 // CModel3D: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2753,
 // 0x71011f0810-0x71011f5abc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkModel3DRange_b47a3;

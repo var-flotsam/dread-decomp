@@ -1,7 +1,7 @@
 // CCameraBoundaryCtrl unit: when the controller is active, tests the two colliders its owner's weak
 // references name against each other; on a hit it fits a 2D box to the camera's view (at most 50 units
 // inside each edge) and tests it against the second collider again, otherwise it drops the reference at
-// +0xc30. Names and layouts are placeholders.
+// +0xc30. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

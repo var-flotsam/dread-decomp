@@ -1,7 +1,7 @@
 // The unit tools/tu_map.py calls 2702 (hint CAIComponent): functions of an AI component. The component keeps its
 // owner (an actor) at +0x30, a blackboard at +0x1260 and a data block at +0x1610. They set a blackboard flag under a
 // property of the id table, switch a state in a list of states, rewind a fade effect on the owner's effect object and
-// resolve links. Names and layouts are placeholders.
+// resolve links. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/CountedRef.h"

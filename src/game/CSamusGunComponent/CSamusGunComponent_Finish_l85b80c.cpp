@@ -1,6 +1,6 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): applies the pending reset and beam change, runs
 // the parent's step (fn_7100839d70), then sends the owner's animation component a 0x82 under one id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

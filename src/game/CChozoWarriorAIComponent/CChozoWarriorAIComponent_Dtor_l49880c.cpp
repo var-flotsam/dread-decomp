@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py unit 733): the destructor. The listener at
 // +0x14b50, the three attacks at +0x14ae0, +0x14a78 and +0x14a30, the counted reference at +0x14a20
-// and the callback list at +0x149d8, then the boss AI's destructor. Names and layouts are placeholders.
+// and the callback list at +0x149d8, then the boss AI's destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"

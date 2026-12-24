@@ -1,6 +1,7 @@
 // SCameraRailNode unit (tools/tu_map.py, unit 1934): fn_7100c04264, a copy of fn_7100612f4c (CPattern_Dtor_b69a4):
 // the destructor of a class without a base destructor call (vtable 0x7101aa2830) holding a string id at +8 and,
-// at +0x10, a base::global::CRntVector of 0x50-byte polymorphic elements (destroyed through vtable slot 1). Names are placeholders.
+// at +0x10, a base::global::CRntVector of 0x50-byte polymorphic elements (destroyed through vtable slot 1).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

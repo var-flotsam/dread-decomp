@@ -1,8 +1,8 @@
 // CCameraBoundaryCtrl unit: when the controlled object's weak reference at +0xc30 names a live
 // target, takes a copy of the name of the target its reference at +0xc38 names (the empty id
 // otherwise), lets the sub-area manager (g_unk_7101d47360, created on first use) update
-// (fn_7100eeb834) and clears the reference at +0xc30 (fn_71010e6038). Names and layouts are
-// placeholders.
+// (fn_7100eeb834) and clears the reference at +0xc30 (fn_71010e6038).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU0.h"

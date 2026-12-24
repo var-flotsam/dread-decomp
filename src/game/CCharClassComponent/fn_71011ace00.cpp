@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of an object with an array of 0x98-byte entries at 0x30:
 // restore the vtable, destroy the entries (fn_71011ad580), free the array and run the base
 // destructor (fn_710025373c); the deleting one then frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

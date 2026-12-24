@@ -1,6 +1,6 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): caching the parameters from a reflected value,
 // applying the movement offset (by itself, or added to the target's position) and the E.M.M.I. contact
-// check while standing still. Names and layouts are placeholders.
+// check while standing still. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

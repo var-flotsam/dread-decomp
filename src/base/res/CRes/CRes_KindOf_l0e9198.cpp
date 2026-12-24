@@ -1,6 +1,6 @@
 // base::res::CRes's unit (tools/tu_map.py): the kind of a resource by its path's extension (lookup
 // textures, textures, models, particles, sounds), or `fallback` for any other path.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

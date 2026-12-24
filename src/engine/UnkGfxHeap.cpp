@@ -1,6 +1,6 @@
 // The device layer's heaps (tools/tu_map.py unit 170, 0x710015334c-0x7100153c20): a heap allocates
 // from its dlmalloc space at +0x120. Holds the reallocation fn_7100153a10 (src/engine/UnkGfxSamplerSlots.cpp
-// grows the descriptor storage with it). Names and layouts are placeholders.
+// grows the descriptor storage with it). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkDefaultAllocator.h"

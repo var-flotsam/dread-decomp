@@ -1,6 +1,6 @@
 // Unit 2647 (sound::CAudioPreset): its static initialiser. The unit header and two defaults, the reflected
 // types of sound::CAudioMaterial and sound::CAudioPresetModifier, the preset's class, and the types of its
-// array of materials by base::snd::EMaterial. Names and layouts are placeholders.
+// array of materials by base::snd::EMaterial. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // Copy-assignment of two ids and a 16-byte value after a field that is not copied (as in
 // fn_7100c8f87c, src/game/logic/collision/CCollider/fn_7100d3d424.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkValue_0x10.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): loads the scenario `name` with no
 // blackboards, after setting the pending load's string list (empty, room for one) and callback
-// (fn_7100e06210 on the game manager). Names and layouts are placeholders.
+// (fn_7100e06210 on the game manager). Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

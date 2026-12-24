@@ -2,8 +2,8 @@
 // forces the default action (or when asked to). In the air it takes the movement's air request (or the melee
 // one), else the fall one with the id table's default; on the ground the land request, unless no floor is
 // found below the owner, when the tweak-fall track's parameters are sent instead. The request goes to the state
-// machine (+0x8) unless its current state refuses it or forwards it to the animation. Names and layouts are
-// placeholders.
+// machine (+0x8) unless its current state refuses it or forwards it to the animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,7 +1,8 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): the colliders in the area. fn_71007fee9c collects
 // them from the owner's collision container (+0x2a0, fn_710086493c with flags 0x180) into the list at
 // +0x438 and hands each CCollider / CColliderGroup to its owner; fn_7100801fa4 hands them to the
-// scenario's tracker (+0x820) and drops the list's references. Names and layouts are placeholders.
+// scenario's tracker (+0x820) and drops the list's references.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

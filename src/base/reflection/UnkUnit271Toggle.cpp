@@ -1,7 +1,7 @@
 // From unit 271 of tools/tu_map.py (0x71001ec8bc-0x71001f2a08, hint base::reflection): sets the flag
 // at +0x15a, tells the two parts at +0x10 and +0x18 (fn_71001ebe30, fn_71001ea560) whether it is
 // clear, and sends the owner at +0x8 (its vf_0x78) one of two stack messages, which differ only in
-// their vtables (reached through the GOT). Names and layouts are placeholders.
+// their vtables (reached through the GOT). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern char g_unk_7101a1eef0[];  // the message's vtable when the flag is set

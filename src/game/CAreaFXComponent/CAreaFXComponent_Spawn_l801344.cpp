@@ -1,6 +1,6 @@
 // CAreaFXComponent's unit: spawns one of up to 20 numbered effects through the owner's entity manager,
 // sets its four-float value and, on the first forced spawn, registers the component's collision entry.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"

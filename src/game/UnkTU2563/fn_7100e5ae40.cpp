@@ -1,6 +1,6 @@
 // The CMinimapData unit (unit 2563): moves the (key, entry) pair an iterator value holds or refers to into
-// another, for a keyed collection of entries with six words, a string id and a half-word. Names and layouts are
-// placeholders.
+// another, for a keyed collection of entries with six words, a string id and a half-word.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "types.h"

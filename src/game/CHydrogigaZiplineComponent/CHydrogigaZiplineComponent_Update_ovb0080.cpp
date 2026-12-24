@@ -1,6 +1,7 @@
 // CHydrogigaZiplineComponent's unit (tools/tu_map.py unit 1410): a new value for the zipline. When it
 // moves past the transform's height (+0x64) in either direction, vf_0x178 is told (with 1.0, or the value
-// at +0x520 the first time the flag at +0x530 is set). Names and layouts are placeholders.
+// at +0x520 the first time the flag at +0x530 is set).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkZiplineComponent_b0080;

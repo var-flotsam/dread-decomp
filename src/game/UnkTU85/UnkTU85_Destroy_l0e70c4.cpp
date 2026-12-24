@@ -1,6 +1,7 @@
 // UnkTU85 (tools/tu_map.py unit 85): the destructor of a reflected class's 0xb0-byte field record. Its two
 // named-value dictionaries (names released, values destroyed) are cleared and freed, its two callbacks
-// destroyed and its name released, members last to first. Names and layouts are placeholders.
+// destroyed and its name released, members last to first.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

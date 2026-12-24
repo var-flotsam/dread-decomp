@@ -1,6 +1,6 @@
 // CSamusGunComponent's unit (tools/tu_map.py): after the base update, marks the charge full when its time
 // (+0x17c) reaches the limit (+0x174) and, unless the owner holds the screw attack, goes on to
-// fn_7100859d0c. Names and layouts are placeholders.
+// fn_7100859d0c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkActor.h"

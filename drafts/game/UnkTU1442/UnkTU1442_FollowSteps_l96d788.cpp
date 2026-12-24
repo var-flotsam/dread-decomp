@@ -1,6 +1,6 @@
 // Unit 1442: walks the object's list of path steps up to the first one that isn't passed yet, cutting the wanted
 // motion short at each, and hands out the step reached, if any (its wait then shortens the time left).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"

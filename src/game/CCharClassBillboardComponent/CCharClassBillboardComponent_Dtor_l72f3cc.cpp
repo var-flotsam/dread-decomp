@@ -1,7 +1,7 @@
 // CCharClassBillboardComponent unit: fn_710072f3cc is the destructor of the component fn_710072f1a4
 // builds: hands its two ids' keys to the billboard manager (made on first use), takes its items out of
 // the render manager, frees the arrays and releases the ids, then runs the component base's
-// destructor. Names and layouts are placeholders.
+// destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

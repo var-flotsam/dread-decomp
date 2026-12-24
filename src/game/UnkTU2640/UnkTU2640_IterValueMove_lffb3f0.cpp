@@ -1,5 +1,5 @@
 // Unit 2640: the move helper of the iterator value over a reflected array of 0x18-byte elements that begin with a
-// file-path id (copied, its count raised). Names and layouts are placeholders.
+// file-path id (copied, its count raised). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU2640PathData.h"

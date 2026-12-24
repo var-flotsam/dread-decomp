@@ -1,6 +1,7 @@
 // Unit 2544 (CBossRushSurvivalConfiguration's): starts level `level` of a boss rush: releases what the last level
 // left, fills the blackboard with the level's items and flags (a survival run keeps its missiles), stores the life
-// amounts, enters the "INGAME" mode and loads the level's scenario. Names and layouts are placeholders.
+// amounts, enters the "INGAME" mode and loads the level's scenario.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"

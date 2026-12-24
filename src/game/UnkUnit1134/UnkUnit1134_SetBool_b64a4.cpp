@@ -1,6 +1,6 @@
 // Unit 1134 of tools/tu_map.py (no name hint). fn_710070d778: the bool sibling of fn_710070d6f8
 // (UnkUnit1134_SetFlags_b49a3.cpp): stores the flag at +0x174 and, when there is one, at +0x58 and
-// +0xa0 of the object at +0x28. Names and layouts are placeholders.
+// +0xa0 of the object at +0x28. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit1134Target_b64a4 {

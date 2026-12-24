@@ -2,7 +2,7 @@
 // timer runs, the launched body (and, when the flag at +0x300 is set, the nearest target's) is eased from its
 // start to above the launcher; then a delay timer fires a timeline event, a blend timer drives a track value
 // through a named curve, and when the last timer runs out the state machine is asked for state 4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"

@@ -1,5 +1,5 @@
 // Unit 163: sends the parameters of a periodic sweep effect (strength and the range it covers).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cmath>
 

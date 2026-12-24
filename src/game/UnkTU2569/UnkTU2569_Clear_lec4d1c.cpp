@@ -1,5 +1,6 @@
 // Unit 2569: resets a record to its default: the kind to 6, both string ids to "", and its array of
-// 32-byte entries emptied and freed; then both ids are released. Names and layouts are placeholders.
+// 32-byte entries emptied and freed; then both ids are released.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

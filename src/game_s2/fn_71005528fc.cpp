@@ -2,7 +2,7 @@
 // takes the pending handle of the record at +0x10 of the object at +0x29558 when its state (+0x5d8)
 // is 1 (hands it to the sink at +0x5e0, releases the reference and moves to state 2), then walks the
 // record's entries (when its object at +0x30 answers 0x10 to vtable slot 0x18) calling
-// fn_7100116de0 on each until one reports true.
+// fn_7100116de0 on each until one reports true. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"

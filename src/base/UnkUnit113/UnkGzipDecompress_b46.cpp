@@ -1,6 +1,6 @@
 // Unit 113 of tools/tu_map.py (no class hint): unpacks a gzip stream into `out` (its size read
-// from `out_size`) with a work buffer on the stack (nn::util::DecompressGzip). Names are
-// placeholders.
+// from `out_size`) with a work buffer on the stack (nn::util::DecompressGzip).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace nn::util {

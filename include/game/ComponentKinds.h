@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The kind ids components of each class are registered under: one inline function per kind, its id a

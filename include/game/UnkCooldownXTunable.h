@@ -3,7 +3,7 @@
 #include "types.h"
 
 // The Cooldown X boss's tunables as its update reads them: a value range per phase and the time to cross it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 struct UnkCooldownXRange_l4d20a8 {
     f32 low;
     f32 high;

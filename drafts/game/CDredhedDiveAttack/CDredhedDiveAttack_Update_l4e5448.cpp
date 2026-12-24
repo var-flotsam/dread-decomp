@@ -1,6 +1,6 @@
 // CDredhedDiveAttack's unit (tools/tu_map.py): the attack's per-frame update. Runs the base update, steps the
 // dive's states (2: turn to the target, 3: wait on the dive track, 4: close in) and blends a value into the
-// owner's animation's property bag. Names and layouts are placeholders.
+// owner's animation's property bag. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../../src/game_s7/PropertyBagS7.h"

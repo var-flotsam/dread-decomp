@@ -4,8 +4,8 @@
 // 0x7100b37360-0x7100b49730, holds that reflected class and the functions that take it), as its
 // callers see it: the minimap manager's reference at +0xd63f40 points to it (src/game/
 // CMinimapManager.cpp, src/game/GUI/CIngameMenu/fn_7100b2de48.cpp), and src/game/GUI/CMapMenuController.cpp
-// lays out its markers. Only the members the callers touch are spelled out; the names and the
-// layout are placeholders.
+// lays out its markers. Only the members the callers touch are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

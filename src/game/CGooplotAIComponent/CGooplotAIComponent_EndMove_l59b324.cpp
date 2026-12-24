@@ -1,5 +1,6 @@
 // CGooplotAIComponent's unit (tools/tu_map.py unit 851): ends the AI's move, restoring the owner's angle and
-// position and sending the animation and movement their requests. Names and layouts are placeholders.
+// position and sending the animation and movement their requests.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"

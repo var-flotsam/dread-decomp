@@ -1,7 +1,7 @@
 // Looks up an entity's record in a hash map at 0xd64210 (keyed by the object at entity+0x30,
 // hashed from two words at 0x30; buckets read through fn_7100eb3814) and passes a box around
 // the record's position (100 units to either side, its height up) to fn_7100e796c4, first
-// initialising the record's part at 0xc once.
+// initialising the record's part at 0xc once. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkKeyObject.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU2566.h"

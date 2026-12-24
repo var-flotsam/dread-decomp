@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): whether an AI component may fire an event: a chance roll, a counter
 // window, and optional tests on the side, life, distances and path of the owner and its target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

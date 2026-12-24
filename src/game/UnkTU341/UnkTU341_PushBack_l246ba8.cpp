@@ -1,6 +1,6 @@
 // UnkTU341 (tools/tu_map.py unit 341): appends a copy of a callback set (0x40 bytes: vtable, callback vector,
 // state, refcounted owner) to a base::global::CRntVector of them, growing the array by moving the entries
-// (fn_71002458a4). Names and layouts are placeholders.
+// (fn_71002458a4). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/CountedRef.h"

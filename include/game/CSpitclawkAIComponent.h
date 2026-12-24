@@ -2,7 +2,7 @@
 
 // CSpitclawkAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1067,
 // 0x71006c8710-0x71006c9844). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "types.h"
 

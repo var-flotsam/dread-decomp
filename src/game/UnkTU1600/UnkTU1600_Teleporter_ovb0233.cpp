@@ -1,8 +1,8 @@
 // CTeleporterUsableComponent's unit (tools/tu_map.py hint): the start step with the usable object
 // (fn_7100a8f1d0), the handler that stores a pair of ids and runs a virtual step (fn_7100a8f34c), the
 // activation toggle (fn_7100a8f448), the effect started for the current mode (fn_7100a8e4c0) and the
-// handler that takes the object's handle and sets a blackboard flag (fn_7100a8e9b4). Names and layouts
-// are placeholders.
+// handler that takes the object's handle and sets a blackboard flag (fn_7100a8e9b4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

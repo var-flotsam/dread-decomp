@@ -1,5 +1,5 @@
 // nn::atk unit: fills a small result struct from seven flags and two counts: which of the flag cases apply
-// and the two numbers derived from them. Names and layouts are placeholders.
+// and the two numbers derived from them. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkWeighed {

@@ -1,6 +1,6 @@
 // Unit 1728 (tools/tu_map.py, no name hint): the constructor of a record of a string id (starting
 // empty), a base::global::CRntVector (allocator flags 0x58) and two members built out of line (fn_7100068eb4 at
-// +0x30, fn_710006b6a4 at +0xf8). Names and layouts are placeholders.
+// +0x30, fn_710006b6a4 at +0xf8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU42.h"

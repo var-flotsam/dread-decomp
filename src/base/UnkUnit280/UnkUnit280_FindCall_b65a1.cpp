@@ -1,6 +1,7 @@
 // Unit 280 of tools/tu_map.py (no reflected class): finds the entry whose id (its first word) is
 // `id` in the receiver's array of entry pointers and, when there is one and `target` is set, returns
-// what fn_7100202cdc does with it and the remaining arguments; false otherwise. Names are placeholders.
+// what fn_7100202cdc does with it and the remaining arguments; false otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit280Entry_b65a1 {

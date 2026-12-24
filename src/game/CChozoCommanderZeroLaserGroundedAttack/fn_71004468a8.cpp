@@ -1,7 +1,7 @@
 // Tears the component down: runs the two base steps (the first with the hash 0xd20a8883f919f07e),
 // removes the owner's object at +0x2a0 from its registry when it is in it, clears the pointers in
 // the list at +0x78 (when the owner has a manager at +0x280), unregisters the counted reference at
-// 0xb8 and releases it.
+// 0xb8 and releases it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderZeroLaserAttack.h"

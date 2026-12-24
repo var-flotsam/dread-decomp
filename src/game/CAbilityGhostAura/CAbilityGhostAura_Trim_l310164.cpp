@@ -1,5 +1,6 @@
 // CAbilityGhostAura unit: finds the first trail point recorded past distance `walked`, moves it back along
-// the trail to exactly that distance and drops the points after it. Names and layouts are placeholders.
+// the trail to exactly that distance and drops the points after it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

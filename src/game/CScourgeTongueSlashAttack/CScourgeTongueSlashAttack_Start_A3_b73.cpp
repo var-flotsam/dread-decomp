@@ -5,7 +5,7 @@
 // (+0x298) a kind-5 parameter block (game_s2/UnkParams.h, fn_71006f4b0c with 1); when the owner's AI
 // component (+0x240) is a CScourgeAIComponent, copies its pair at +0x14740 to +0x64 and calls fn_710069f43c
 // on it; finally hands the owner to the registry at +0x5e0 of the manager g_unk_71726af468 (created on
-// first use). Names and layouts are placeholders.
+// first use). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

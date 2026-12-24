@@ -1,6 +1,6 @@
 // In the CEvacuationCountDown unit: fn_71007daa8c shapes the share of the countdown that has passed with the
 // tunables' curve and sends the value it picks to the running effect, starting the effect when there is none.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

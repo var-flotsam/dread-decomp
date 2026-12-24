@@ -1,7 +1,7 @@
 // Unit 27 (tools/tu_map.py): grows an array of counted resource references to `capacity` elements
 // (base::global::CRntVector's Reserve written out, as fn_710117c2e4 in
 // src/game/CAnimationComponent/CAnimationComponent_b52.cpp). The signature is the one
-// src/engine/UnkGraphicsSystem.cpp declares. Names and layouts are placeholders.
+// src/engine/UnkGraphicsSystem.cpp declares. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCountedRef_b53.h"

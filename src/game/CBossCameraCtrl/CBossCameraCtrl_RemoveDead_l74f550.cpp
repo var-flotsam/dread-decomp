@@ -1,6 +1,6 @@
 // CBossCameraCtrl's unit (tools/tu_map.py, unit 1164): drops from the boss camera's target list (+0x2a0)
-// every handle that is empty or whose object is gone, closing the gap each time. Names and layouts are
-// placeholders.
+// every handle that is empty or whose object is gone, closing the gap each time.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossCameraCtrl.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

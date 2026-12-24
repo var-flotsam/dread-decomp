@@ -1,5 +1,5 @@
 // Unit 71 of tools/tu_map.py: the value of one base64 character, from a lazily built table indexed by
-// character. Names and layouts are placeholders.
+// character. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

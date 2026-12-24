@@ -1,6 +1,6 @@
 // Unit 1118: moves the followed point along the path until it is the look-ahead distance from the owner, picking
 // the next path point on the way, then records the offset from the owner to the current target.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <algorithm>
 

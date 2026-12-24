@@ -1,6 +1,6 @@
 // CDemolitionBlockLifeComponent's unit (tools/tu_map.py, unit 1374): the update. After the base life update,
 // while the colour differs from its goal, steps it (fn_71008c6b0c) and gives it to the target object (and to
-// the target's tint at +0x2e0, when there is one). Names and layouts are placeholders.
+// the target's tint at +0x2e0, when there is one). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/CDemolitionBlockLifeComponent.h"

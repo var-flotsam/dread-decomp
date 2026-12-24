@@ -1,6 +1,6 @@
 // CGrabComponent (unit 2709): probes the grabbed actor's movement collider along a path and moves the
 // out transform's position to where the probe ends; nothing happens when the actor has no character
-// movement or its animation ignores collision. Names and layouts are placeholders.
+// movement or its animation ignores collision. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,5 @@
 // Describes an object's settings in a property bag and hands the bag to a manager-owned
-// receiver. Layouts are placeholders.
+// receiver. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"

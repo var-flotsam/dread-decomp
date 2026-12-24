@@ -1,7 +1,7 @@
 #pragma once
 
-// UnkTU365: the pairs of outline edges that fn_71002a3088 finds between the corners of one outline. Names and
-// layouts are placeholders.
+// UnkTU365: the pairs of outline edges that fn_71002a3088 finds between the corners of one outline.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "game/UnkTU365_Corners.h"
 #include "game/UnkTileOutline.h"

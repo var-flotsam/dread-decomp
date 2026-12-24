@@ -1,7 +1,8 @@
 // GUI::CSprite's unit (tools/tu_map.py): the sprite's mode by name (the two names of
 // g_unk_7101cb6858), its constructor and reset (both use a guarded all-bits mask), setting its image by
 // a "sheet/image" id (and the reflected setter that does it), showing an image of a sheet or none,
-// refreshing the sprite for the current frame, and sizing it to its image. Names and layouts are placeholders.
+// refreshing the sprite for the current frame, and sizing it to its image.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

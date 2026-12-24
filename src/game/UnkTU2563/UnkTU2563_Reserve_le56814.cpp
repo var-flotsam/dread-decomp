@@ -1,5 +1,6 @@
 // CMinimapData's unit (2563): the Reserve of an array of array-pair records with a string id per record
-// alongside: the records are moved and destroyed, the ids moved. Names and layouts are placeholders.
+// alongside: the records are moved and destroyed, the ids moved.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

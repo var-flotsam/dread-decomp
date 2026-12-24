@@ -1,7 +1,7 @@
 // CBossAIComponent unit: resolves the boss object the owner's life holder refers to, resolves its linked
 // actor, and stores true under that actor's name in "aBossDiscovered" in the current scenario's section of
-// each of the game manager's three blackboards; then sets a flag on the component. Names and layouts are
-// placeholders.
+// each of the game manager's three blackboards; then sets a flag on the component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

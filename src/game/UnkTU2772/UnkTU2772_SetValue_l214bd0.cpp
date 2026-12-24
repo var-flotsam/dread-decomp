@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: stores a new value into one of the mixer's slots; when it changed, posts a command
-// and, if the mixer is on, refreshes every item and the main bank. Names and layouts are placeholders.
+// and, if the mixer is on, refreshes every item and the main bank.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include "game/UnkTU99.h"
 #include "types.h"

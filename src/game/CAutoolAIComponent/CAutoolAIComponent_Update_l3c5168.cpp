@@ -1,6 +1,6 @@
 // CAutoolAIComponent's unit: the update. Slows the robot down as it nears where its navigation goes and points the
 // way it leans; then runs the base update and the thrusters, and ends the wait that is over.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

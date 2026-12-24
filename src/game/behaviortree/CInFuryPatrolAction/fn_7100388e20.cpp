@@ -1,6 +1,7 @@
 // Constructor of an object derived from fn_7100393e68's: sets its vtable, clears its members, gives
 // a second vtable-bearing sub-object at +0x70 and makes the two string ids at +0x90 and +0x98 the
 // empty string (creating the pool first when there is none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkBehaviorTree.h"

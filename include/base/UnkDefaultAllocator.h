@@ -2,8 +2,8 @@
 
 // The default allocator (the one fn_7100083990 returns and operator new allocates through):
 // one object, created on first use by fn_7100083870 and named "Default", that hands each request
-// to one of four 0x38-byte sub-allocators held in place. Names and layouts are placeholders
-// inferred from the code; only the slots used so far are named.
+// to one of four 0x38-byte sub-allocators held in place.
+// Inferred names, layouts and comments are unchecked unless marked; only the slots used so far are named.
 
 #include <new>
 

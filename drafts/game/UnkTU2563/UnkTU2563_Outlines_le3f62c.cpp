@@ -1,6 +1,7 @@
 // Unit 2563 (CMinimapData hint): makes the outline records of the scenario's collision containers (one keyed array
 // per container, one record per solid collider): each collider's polygons or box, moved to its place, snapped to the
-// map's cells and flattened to one height, then their 2D bounds. Names and layouts are placeholders.
+// map's cells and flattened to one height, then their 2D bounds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

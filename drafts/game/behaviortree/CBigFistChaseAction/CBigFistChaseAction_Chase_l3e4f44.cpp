@@ -1,7 +1,7 @@
 // behaviortree::CBigFistChaseAction's unit (tools/tu_map.py 590): fn_71003e4f44 runs the chase. The target and
 // the owner are both moved onto the current segment of the AI's path; the point the chase distance short of the
 // target, towards the owner, is stored (+0x34) and handed to the owner's navigation as a point target, facing
-// the way the target lies. Names and layouts are placeholders.
+// the way the target lies. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"

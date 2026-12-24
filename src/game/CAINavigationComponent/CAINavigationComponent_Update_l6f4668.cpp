@@ -1,6 +1,7 @@
 // CAINavigationComponent's unit: the component's update. While an animation track, the AI or the ice holds the owner,
 // navigation is off and the point the track names is followed; when the hold ends, the movement is told how fast that
-// point moved. Otherwise the navigator updates and gives the position. Names and layouts are placeholders.
+// point moved. Otherwise the navigator updates and gives the position.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

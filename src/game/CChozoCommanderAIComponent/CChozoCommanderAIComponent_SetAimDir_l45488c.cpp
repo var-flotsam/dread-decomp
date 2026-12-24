@@ -1,6 +1,6 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py unit 665): stores the normalized aim direction at
 // +0x15ed4, then, when the owner has a value bag, reports the direction's angle in the owner's local
-// frame, in degrees, under "Angle". Names and layouts are placeholders.
+// frame, in degrees, under "Angle". Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/math/Matrix44.h"

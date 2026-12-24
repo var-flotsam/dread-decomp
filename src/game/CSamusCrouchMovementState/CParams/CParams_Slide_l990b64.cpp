@@ -1,6 +1,6 @@
 // CSamusCrouchMovementState::CParams unit: after the base update, once the movement has seen a
 // non-negative slope, sends it the id table's slot 0xcb0 action on a steep downward slope while it
-// is not rising and the owner's state is 1. Names and layouts are placeholders.
+// is not rising and the owner's state is 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkGameManagerIdTable.h"

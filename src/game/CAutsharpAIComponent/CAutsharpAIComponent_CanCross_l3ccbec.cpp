@@ -1,6 +1,7 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): fn_71003ccbec, whether the component may pass from
 // segment `from` to segment `to`: yes when they join, otherwise not between flat ground and a slope rising
-// the way it faces (flag +0x14708 picks the direction). Names and layouts are placeholders.
+// the way it faces (flag +0x14708 picks the direction).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"
 #include "types.h"

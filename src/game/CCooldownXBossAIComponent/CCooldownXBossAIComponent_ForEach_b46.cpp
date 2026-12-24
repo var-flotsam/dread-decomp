@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): hands every non-null entry of the
 // list at +0xc40 (count at +0xc48) of the object at +0x149a0 to fn_710070a75c, with the value at
-// +0x30. Names and layouts are placeholders.
+// +0x30. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCooldownEntry_b46a1;

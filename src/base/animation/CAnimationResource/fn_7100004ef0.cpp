@@ -1,6 +1,6 @@
 // base::animation::CAnimationResource's unit (tools/tu_map.py unit 11): finds the track with the given
 // id among the resource's tracks (+0x60) and, when there is one, applies it to the matrix at the time
-// scaled by the track list's rate (fn_7100012b60). Names and layouts are placeholders.
+// scaled by the track list's rate (fn_7100012b60). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAnimTrack_b67a1.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU20.h"

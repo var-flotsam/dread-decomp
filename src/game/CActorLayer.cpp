@@ -3,7 +3,7 @@
 // actor layer is a dictionary of sublayers ("dctSublayers", keyed by their "sName") and one of actor
 // groups ("dctActorGroups"), with the functions that create and delete a sublayer by name and the
 // hooks run after each part is read. The keys' strings are their getters' (base/reflection/
-// ReflectedAttributes.h names the shared ones); names and layouts are placeholders.
+// ReflectedAttributes.h names the shared ones); inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71002584a0 (CActorLayer::refl_InitClass's body).
 #include "../game_s7/UnkStaticInitS7.h"
 #include "base/reflection.h"

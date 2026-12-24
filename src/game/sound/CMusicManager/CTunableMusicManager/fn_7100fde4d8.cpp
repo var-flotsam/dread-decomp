@@ -1,5 +1,5 @@
 // Resizes an array of 0x60-byte entries (the one fn_7100fddcb4 grows): reserves the new count,
-// then default-constructs each added entry. Names and layouts are placeholders.
+// then default-constructs each added entry. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

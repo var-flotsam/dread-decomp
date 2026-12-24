@@ -1,6 +1,7 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): the step after a slide state ends. From state 2 the
 // machine goes to 1; from 4, or from 3 once the glow has reached its target (or +0x340 is set), a used-up block
-// adds its key and (from 4) darkens its rail, otherwise the machine goes to 5. Names and layouts are placeholders.
+// adds its key and (from 4) darkens its rail, otherwise the machine goes to 5.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CMagnetSlidingBlockComponent.h"

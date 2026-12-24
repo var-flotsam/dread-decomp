@@ -3,7 +3,7 @@
 // stream state at 0xc20 and opens it with the format of the description at 0x38 (fn_7100221698).
 // fn_7100221938 finishes the stream (fn_71002210f0), frees its buffers under the lock, joins the
 // thread, destroys the movie::Buffer arrays at 0xc70 and 0xc98, frees the stream state and
-// finishes in fn_7100225d2c.
+// finishes in fn_7100225d2c. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDefaultAllocator.h"

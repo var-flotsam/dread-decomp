@@ -2,7 +2,7 @@
 // linked object's transform angle y (+1 without one); while +0x189 is set and the angle at +0x168 is under
 // a full turn, it starts from +y turned by the owner's angles instead (mirrored in x for +x). Then turned
 // against an offset along z (+0x16c, opposite in sign for +x) and normalised in the xy plane.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"

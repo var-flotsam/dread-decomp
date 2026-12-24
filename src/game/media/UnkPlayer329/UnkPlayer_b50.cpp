@@ -1,6 +1,6 @@
 // Unit 329 (tools/tu_map.py: 0x71002236ac-0x7100224d44): the media player singleton behind
-// g_unk_716e554378 (UnkPlayer, 0x1278 bytes; created in src/game/UnkRenderManager.cpp). Names and
-// layouts are placeholders.
+// g_unk_716e554378 (UnkPlayer, 0x1278 bytes; created in src/game/UnkRenderManager.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "types.h"

@@ -1,6 +1,6 @@
 // CPowerBombMovement unit (tools/tu_map.py, unit 1612): a hit on the player while in morph ball. Each of the
 // twelve points around the bomb that is within its radius of the hit and not hit yet is marked, and the
-// morph ball is pushed with that point's scale. Names and layouts are placeholders.
+// morph ball is pushed with that point's scale. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

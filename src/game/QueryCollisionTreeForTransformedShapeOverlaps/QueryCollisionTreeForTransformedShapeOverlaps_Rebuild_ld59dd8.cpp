@@ -1,6 +1,6 @@
 // Unit 2510: rebuilds a marked-dirty owner's active collider list and box tree; dead weak handles are
 // erased and each live item is indexed, referenced, updated and has its flags merged.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

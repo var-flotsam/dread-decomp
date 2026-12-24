@@ -2,7 +2,7 @@
 
 // CSmartObjectComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1512,
 // 0x7100a00010-0x7100a05a08). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPlatformSm_A5_b72;

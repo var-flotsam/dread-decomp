@@ -2,7 +2,7 @@
 // (fn_7100a53508). The class vtable, then the registration in a target's +0x198 list (+0xc8, {list, obj,
 // fn}), an array of owned objects (+0x90), the two lazily resolved references' callback lists (+0x50
 // and +0x10, the list vtable g_unk_7101a20950 over g_unk_7101a20998), then the logic-action base
-// destructor (fn_7100a55ab8). Names are placeholders.
+// destructor (fn_7100a55ab8). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"

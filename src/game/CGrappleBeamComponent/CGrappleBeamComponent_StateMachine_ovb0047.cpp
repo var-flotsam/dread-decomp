@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): requests on the beam's state machine at +0x480
-// (the machine of src/game/UnkStateMachineSet_b60.cpp: states 0 to 4, 5 for none). Names and layouts are
-// placeholders.
+// (the machine of src/game/UnkStateMachineSet_b60.cpp: states 0 to 4, 5 for none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkAnimationComponent.h"

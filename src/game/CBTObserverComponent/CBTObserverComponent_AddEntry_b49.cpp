@@ -1,7 +1,8 @@
 // CBTObserverComponent's unit (tools/tu_map.py unit 2216): appends an entry under a u32 key to the
 // keyed array of 0x80-byte entries (entries at +0x0, keys at +0x8, count +0x10, capacity +0x14, step
 // +0x18), growing it by the step when full (fn_7100ca9158), and returns the new entry: three empty
-// arrays (base::global::CRntVector, allocation flags 0xf) and a cleared flag. Names and layouts are placeholders.
+// arrays (base::global::CRntVector, allocation flags 0xf) and a cleared flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkPairArrays.h"

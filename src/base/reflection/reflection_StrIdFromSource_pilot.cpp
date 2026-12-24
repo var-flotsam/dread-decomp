@@ -1,5 +1,5 @@
-// Sets a string id to the one built from the string fn_7100ad3614 gives for `source`. Names are
-// placeholders.
+// Sets a string id to the one built from the string fn_7100ad3614 gives for `source`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdSlot.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

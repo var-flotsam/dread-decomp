@@ -1,7 +1,7 @@
 // Unit 25: the first step of resolving an AssetID through an asset path table
 // (base/core/AssetPathTable.h): the AssetID its type's record gives the file path without a search
 // (the record's path_overrides), or the empty AssetID when the table has no record for the type or
-// the record no entry for the path.
+// the record no entry for the path. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/core/AssetID.h"
 #include "base/core/AssetPathTable.h"

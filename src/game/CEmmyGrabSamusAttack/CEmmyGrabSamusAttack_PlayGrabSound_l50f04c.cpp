@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack's unit: plays the grab sound on the attack's owner from a description kept
-// between calls, with other volume for a CEmmyProtoAIComponent. Names and layouts are placeholders.
+// between calls, with other volume for a CEmmyProtoAIComponent.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

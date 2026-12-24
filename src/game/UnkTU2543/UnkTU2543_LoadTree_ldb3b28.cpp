@@ -1,7 +1,7 @@
 // Unit 2543: loads a behavior tree's file into a new node of the registry of loaded paths: the node is appended
 // to the registry's list, then the file's parameters go to the "Params" section of the node's blackboard, each
 // by the letter its name starts with, and the tree's nodes under the node. Returns the node, or null when the
-// file cannot be opened. Names and layouts are placeholders.
+// file cannot be opened. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"

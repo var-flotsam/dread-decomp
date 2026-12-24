@@ -1,5 +1,6 @@
 // CCentralUnitAIComponent unit (tools/tu_map.py, the name from reflection): maps an id to a kind: 0x11..0x15
-// for the five ids at 0x71726c4110, 0x118, 0x120, 0x130 and 0x140, else -1. Names and layouts are placeholders.
+// for the five ids at 0x71726c4110, 0x118, 0x120, 0x130 and 0x140, else -1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "types.h"

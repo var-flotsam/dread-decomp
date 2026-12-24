@@ -2,7 +2,7 @@
 // +0x7a or +0x2a0 is set; it sends the owner's (+0x30) sub-object at +0x220, if any, the hash of
 // "close" with mode 0x200 and a local block {-1, 3.0f, 1} (as fn_71007defe0 in
 // CQuarentineDoorComponent_Send_b54.cpp sends "opened"), refreshes the owner's collision (+0x2a0,
-// fn_71008615b4), then fn_71007df12c(0). Names and layouts are placeholders.
+// fn_71008615b4), then fn_71007df12c(0). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CCollisionComponent.h"

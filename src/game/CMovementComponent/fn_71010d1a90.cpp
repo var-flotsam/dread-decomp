@@ -1,6 +1,6 @@
 // CMovementComponent unit: after the base update, keeps the previous velocity (+0x11c) and sets the velocity
 // (+0x10c) and speed (+0x118) from the owner's position moved since the last one (+0xa8/+0xb8/+0xc8) over dt.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CComponent.h"

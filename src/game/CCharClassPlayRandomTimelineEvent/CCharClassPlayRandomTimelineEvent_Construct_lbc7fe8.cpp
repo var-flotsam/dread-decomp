@@ -1,6 +1,6 @@
 // CCharClassPlayRandomTimelineEvent's unit (tools/tu_map.py, unit 1828): the event's constructor: the
-// timeline event base (fn_7100067ea4), the vtable, then each string id empty. Names and layouts are
-// placeholders.
+// timeline event base (fn_7100067ea4), the vtable, then each string id empty.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkPlayRandomTimelineEvent.h"

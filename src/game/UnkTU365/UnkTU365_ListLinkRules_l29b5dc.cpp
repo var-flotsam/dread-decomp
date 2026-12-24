@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): gathers the actor definitions of the
 // breakable actors, then registers, per scenario, the ids of the dynamic smart-link rules their AI
-// components name. Names and layouts are placeholders.
+// components name. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

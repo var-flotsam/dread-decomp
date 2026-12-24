@@ -2,7 +2,8 @@
 // the pick of its wait (fn_710038cd5c). The destructor: its vtable
 // (0x7101a26730), the listener at +0xa8 (vtable 0x7101a22d48) unlinked from the watched object behind the
 // weak handle at +0xc0 and the handle released, the string ids at +0x90, +0x88, +0x80, +0x78, +0x70 and +0x68
-// released, then the base's destructor fn_7100393ea0. Same shape as fn_710036be88. Names are placeholders.
+// released, then the base's destructor fn_7100393ea0. Same shape as fn_710036be88.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/behaviortree/CBaseAction.h"

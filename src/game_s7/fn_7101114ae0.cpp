@@ -2,6 +2,7 @@
 // A reflected array of callback sets, three copies (one per array type): Begin and End (an iterator
 // at the first element or one past the last, its cached value re-pointed by the iterator's sync
 // function), Reserve, Truncate, Erase and Insert of a moved element.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCallbackSetVector.h"
 
 // Three copies (one per array type), each with its own sync function. End's braces matter: they

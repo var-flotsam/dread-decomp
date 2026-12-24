@@ -3,7 +3,7 @@
 // A navigation-mesh hit (12 bytes): the cell, the side of the cell and the point. The same record as
 // UnkElem_7100286624 (src/game_lo/fn_7100286624.cpp). Constructed empty by fn_7100287598 or from a packed
 // cell and side and a point by fn_71002875bc, destroyed by fn_710028760c (include/game/UnkTU362.h).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU362.h"
 #include "types.h"

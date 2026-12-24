@@ -1,6 +1,7 @@
 // CBreakableVignetteComponent's unit: restores whether the vignette is broken (+0x39) from the
 // blackboard's scenario section (a flag per entity id), shows or hides its object through the render
-// manager, and runs fn_7100762f64 when nothing was stored. Names and layouts are placeholders.
+// manager, and runs fn_7100762f64 when nothing was stored.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBlackboard.h"

@@ -1,6 +1,6 @@
 // CQuetzoaEnergyWaveAttack (tools/tu_map.py unit 968): whether the energy wave may start: there is a target,
 // an aim from the spawn point that the wave can travel along, no wave still alive and the owner's navigation,
-// if any, is at rest. Names and layouts are placeholders.
+// if any, is at rest. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit: starts a spark. Picks the spark direction and animation action from the
 // direction's state, turns the actor round when it faces away, sends the action to the animation
-// component and re-links the ability to it. Names and layouts are placeholders.
+// component and re-links the ability to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

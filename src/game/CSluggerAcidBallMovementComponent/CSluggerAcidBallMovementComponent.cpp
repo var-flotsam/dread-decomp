@@ -1,6 +1,6 @@
 // Functions in the CSluggerAcidBallMovementComponent unit. fn_71006c79b4 is a copy of fn_71006051ec
-// (CKraidBouncingCreaturesMovementComponent_2.cpp) without the word store. Names and layouts are
-// placeholders.
+// (CKraidBouncingCreaturesMovementComponent_2.cpp) without the word store.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

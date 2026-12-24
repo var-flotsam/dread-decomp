@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit: cuts a robot soldier's horizontal speed so that it does not run into
 // another registered soldier at nearly the same height; returns whether it was cut.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "base/reflection/UnkClassGetters.h"

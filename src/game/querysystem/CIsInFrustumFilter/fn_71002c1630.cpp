@@ -1,7 +1,7 @@
 // Tests whether the point (x, y, z) from the target's position (+0x44, +0x54, +0x64) offset along its
 // matrix's third column by the scale at +0x14 and along the second column by the scale at +0x18 is
 // blocked: calls fn_7100219588 on the global at g_unk_7101d47300 with it and returns whether the
-// answer has bit 0 clear.
+// answer has bit 0 clear. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

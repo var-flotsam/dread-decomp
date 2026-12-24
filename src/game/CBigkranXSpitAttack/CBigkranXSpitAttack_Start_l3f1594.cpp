@@ -1,6 +1,6 @@
 // CBigkranXSpitAttack (unit 599): the attack's start: listens to the owner's animation, turns the navigation
 // to the side the owner faces, picks a pattern entry, resets the timers, target and aim, and aims.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/math/Matrix44.h"

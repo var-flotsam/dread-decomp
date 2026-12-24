@@ -2,7 +2,7 @@
 // two links at +0x12988 and +0x129a0 (each registered in a list of the previous target). Then it
 // takes the weak handle of `target` for that reference, registers the links in the lists at +0x90 and
 // +0x110 of the object the reference points at, and takes the weak handle of `target` again for
-// the reference at +0x11978.
+// the reference at +0x11978. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshPath.h"
 #include "game/navmesh/SNavMeshPath.h"
 

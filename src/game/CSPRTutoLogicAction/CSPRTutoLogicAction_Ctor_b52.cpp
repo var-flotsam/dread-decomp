@@ -2,7 +2,7 @@
 // base (fn_7100a55aa4): the vtable, two callback sets at +0x10 and +0x50 (each built through its base:
 // a vtable, an empty array with allocator flags 0xf, a cleared word; then its own vtable and a cleared
 // owner), an empty array at +0x90, a block of flags and values, then a delegate at +0xc8 bound to the
-// object and fn_7100a54184. Names and layouts are placeholders.
+// object and fn_7100a54184. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

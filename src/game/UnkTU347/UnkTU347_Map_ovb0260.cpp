@@ -1,6 +1,6 @@
 // Unit 347: the destructor of a map of bound objects keyed by string ids: each bound object that is still
 // attached is detached from the map and removed from the game manager, then the nodes are freed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

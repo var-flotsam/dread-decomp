@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A matching device, not a type with a meaning: the tag UnkCopyByPointer picks a second form of

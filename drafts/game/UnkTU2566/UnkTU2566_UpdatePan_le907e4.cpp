@@ -1,5 +1,5 @@
 // UnkTU2566 (CMinimapManager): per-frame update of the minimap's pan, glide and frame colours.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "types.h"

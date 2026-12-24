@@ -1,7 +1,7 @@
 // In unit 437 (CAimComponent's neighbourhood): the aim component's constructor. Builds the state
 // machine at +0x40 with four states (ids 1 to 4, each with its callbacks), the "AIM_INPUT" input
 // listener, two listeners, the string ids and the reference list, then requests state 1.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkCountedArray.h"
 #include "base/UnkNamedRegistry.h"

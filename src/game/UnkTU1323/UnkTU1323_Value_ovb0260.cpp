@@ -1,6 +1,6 @@
 // Unit 1323: the heatable shield value record (0xd0 bytes): its default constructor and destructor
-// (string ids released like CStrId, an id list freed, a record of five ids). Names and layouts are
-// placeholders.
+// (string ids released like CStrId, an id list freed, a record of five ids).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

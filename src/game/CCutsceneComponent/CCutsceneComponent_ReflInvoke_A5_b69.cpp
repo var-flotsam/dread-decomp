@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit (tools/tu_map.py unit 1208): a reflected function's invoker (fn_71007ae4e8) that passes
 // two u32 arguments and a bool with the object at +8 to fn_71007a8724 and answers the empty status {0, 0, 2, 1}.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

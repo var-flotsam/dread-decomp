@@ -1,5 +1,5 @@
 // Unit 365 (navmesh::CNavMeshGenerator): builds one collision object, runs the later passes over it and
-// hands it to the collision manager. Names and layouts are placeholders.
+// hands it to the collision manager. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"

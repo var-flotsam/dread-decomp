@@ -1,6 +1,6 @@
 // CMorphBallMovement's unit (hint only): when the ball is not already falling, starts the fall timer and plays one of the two
 // "mball_fall" sounds, picked at random, through the owner's sound part with a set of sound parameters kept in a function-local static.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

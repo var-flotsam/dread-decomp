@@ -1,6 +1,6 @@
 // CCharClassLockOnMissileMovement unit: one step of a lock-on missile along its path of points,
 // pulled back onto the current segment, weaving sideways and turning towards the next point.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

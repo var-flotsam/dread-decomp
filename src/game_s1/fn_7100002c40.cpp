@@ -1,5 +1,5 @@
 // Packs a float RGBA colour into four bytes (x lowest): each channel is clamped to [0, 1],
-// scaled by 255 and rounded.
+// scaled by 255 and rounded. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkColor4f {

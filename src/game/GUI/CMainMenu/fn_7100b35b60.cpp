@@ -1,7 +1,7 @@
 // CMainMenu (unit 1687): the menu's GUI event handler. A state-index event switches the menu to the index its
 // property bag carries; a confirm opens the selected state when it allows it; two kinds go to virtual handlers;
 // and on the main composition a list selection sets the slot options' mode, switching to state 5 when it is new.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../../game_s7/UnkIter.h"

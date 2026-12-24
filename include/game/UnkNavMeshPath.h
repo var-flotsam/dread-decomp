@@ -5,7 +5,8 @@
 // block of links at +0x12988, whose weak reference at its +0xd8 (+0x12a60) is the target the links
 // are registered with. fn_71002ad688 (src/game/navmesh/SNavMeshPath/fn_71002ad688.cpp) retargets it; the copy
 // assignments (fn_71002ae5f4, fn_71002ae6e8) call it with the target of another path's reference.
-// Only the members those functions touch are spelled out; names and layout are placeholders.
+// Only the members those functions touch are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "game_s2/WeakHandle.h"
 #include "types.h"

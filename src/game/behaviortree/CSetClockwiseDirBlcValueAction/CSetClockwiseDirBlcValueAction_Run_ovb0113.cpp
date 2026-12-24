@@ -2,7 +2,8 @@
 // (+0x18) to its target (fn_7100d7c990) is tested against the polygon (+0x138) of the actor's floor collision
 // (+0x1f0, then +0x128, +0x10, +0x158; a polygon collection is type 16) by fn_71001186d8; results 0 and 2 count
 // as clockwise. When the blackboard property (+0x30) is set (fn_7100394e2c), it is given +0x38 with that sign
-// (fn_71003954fc). Running (5) then, failed (6) otherwise. Names and layouts are placeholders.
+// (fn_71003954fc). Running (5) then, failed (6) otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"

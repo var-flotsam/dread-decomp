@@ -2,7 +2,7 @@
 
 // CGoliathXBurstProjectionBombsAttack: functions and globals of this translation unit that other files use (tools/tu_map.py unit 835,
 // 0x7100583b20-0x7100586720). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCls_710117af10;

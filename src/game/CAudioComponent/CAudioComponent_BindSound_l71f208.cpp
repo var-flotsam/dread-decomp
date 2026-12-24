@@ -1,5 +1,6 @@
 // CAudioComponent unit: binds an audio entry to its playing sound, restarts or continues the preset's
-// fade, and stops the sound once the component is out of the preset's range. Names and layouts are placeholders.
+// fade, and stops the sound once the component is out of the preset's range.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

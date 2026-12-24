@@ -1,6 +1,7 @@
 // The base::curves unit (tools/tu_map.py unit 34; enums EKeysType, ETimeType, EInterpMode are
 // registered by src/game_s1/fn_71000296e0.cpp): dispatches on a curve's 16-bit header through the
-// unit's handler table, indexed by bits 0-2, 3-4 and 5 of the header (rows of 2x2 entries; the middle index can reach 3 as in the original). Names are placeholders.
+// unit's handler table, indexed by bits 0-2, 3-4 and 5 of the header (rows of 2x2 entries; the middle index can reach 3 as in the original).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 #define HIDDEN __attribute__((visibility("hidden")))

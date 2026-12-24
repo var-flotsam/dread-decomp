@@ -2,7 +2,8 @@
 // the base AI component's handler (fn_710036974c), the owner's component at +0x280 is asked for the
 // part with the hash 0x1aaebf634dea2cd1 (fn_7101152b90). When the message's flag at +8 is set, the
 // part's vf_0x58 result is kept at +0x146ee and, when true, the part gets vf_0x40(false); when it
-// is clear and the kept flag is set, the part gets vf_0x40(true). Names and layout are placeholders.
+// is clear and the kept flag is set, the part gets vf_0x40(true).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CFXComponent.h"
 #include "types.h"

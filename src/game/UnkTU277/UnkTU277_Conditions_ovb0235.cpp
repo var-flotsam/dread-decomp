@@ -2,7 +2,7 @@
 // conditions (a key and a kind, base/global/CRntVector.h's layout and the 0x10 and 0x18 members of the list
 // that holds them). fn_71001f9d74 removes the first condition equal to a key, shifting the later ones
 // down; fn_71001fa4e4 copy-constructs the array (flags, step and allocator taken over, the capacity
-// reserved, each condition appended). Names and layouts are placeholders.
+// reserved, each condition appended). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

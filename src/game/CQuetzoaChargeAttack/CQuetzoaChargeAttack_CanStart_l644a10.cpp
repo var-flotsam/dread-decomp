@@ -1,6 +1,6 @@
 // CQuetzoaChargeAttack's unit (tools/tu_map.py): whether the charge may start: the target is in the
 // angle range ahead, the way is clear, no wave of the AI is still out and the navigation is in state 3.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

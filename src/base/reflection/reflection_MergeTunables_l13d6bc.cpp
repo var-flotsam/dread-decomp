@@ -1,6 +1,6 @@
 // Unit 112 (the tunables' registry): merges a table of tunable values into the text of the tunables file: rewrites
 // the values of the lines it has, adds the rest at the end of their sections and the sections that are missing at
-// the end. Returns whether the file could be read. Names and layouts are placeholders.
+// the end. Returns whether the file could be read. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"

@@ -1,8 +1,8 @@
 // From unit 72 of tools/tu_map.py (base::reflection::CClass's unit): the copy constructor of an
 // array of reflected values (base::global::CRntVector of UnkReflValue): the other's settings, room for its
 // capacity (the values moved with fn_71000a179c and destroyed with fn_71000a1c60, as the array's
-// reallocation does), then each value appended with fn_7100095e98 (fn_7100095acc). Names are
-// placeholders.
+// reallocation does), then each value appended with fn_7100095e98 (fn_7100095acc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkReflValueElem_7100095acc.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

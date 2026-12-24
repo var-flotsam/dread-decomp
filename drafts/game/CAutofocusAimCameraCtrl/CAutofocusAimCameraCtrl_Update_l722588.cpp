@@ -1,7 +1,7 @@
 // CAutofocusAimCameraCtrl unit (tools/tu_map.py, unit 1150): the aim camera's update. It places the camera
 // beside the player at the Metroid camera's height and the tunable's distance, slides it along until the
 // player fits the view (at most eight steps), and when something is in front pulls it in by up to 550 along
-// its direction. Names and layouts are placeholders.
+// its direction. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

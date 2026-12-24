@@ -1,5 +1,6 @@
 // CBossRushSurvivalConfiguration's unit (no reliable name): records the finished level's score and ends the
-// run, or asks the run's state machine for the next level. Names and layouts are placeholders.
+// run, or asks the run's state machine for the next level.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2544.h"
 #include "types.h"

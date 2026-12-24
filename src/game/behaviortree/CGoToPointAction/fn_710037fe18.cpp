@@ -1,6 +1,7 @@
 // Constructor: runs the base constructor, sets the vtable, makes the string id at 0x30 the empty
 // string (creating the pool first when there is none), clears the state at 0x39..0x48, builds the
 // sub-object at 0x50 and clears the trailing record at 0x12ad8 (a pair of words and a byte).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/behaviortree/CGoToPointAction.h"

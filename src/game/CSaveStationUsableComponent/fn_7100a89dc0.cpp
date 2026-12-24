@@ -1,6 +1,7 @@
 // CSaveStationUsableComponent's unit (tools/tu_map.py): unless its sound (+0x540) still plays, plays the
 // char class's sound (+0x188) on the entity with a shared set of play parameters, keeps the handle; then
-// adds an id to a user still alive (+0xe8) and clears the word at +0x558. Names and layouts are placeholders.
+// adds an id to a user still alive (+0xe8) and clears the word at +0x558.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

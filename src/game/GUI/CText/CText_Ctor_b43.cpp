@@ -1,7 +1,7 @@
 // GUI::CText unit (tools/tu_map.py): a text object's constructor, on its base (fn_71011cd4b4): three
 // cleared words, the GUI root's default id (fn_71011b8920), a cleared word and a word of 1, a cleared
-// word, two layout texts built empty (fn_7100066af0) and two flags set. Names and layouts are
-// placeholders.
+// word, two layout texts built empty (fn_7100066af0) and two flags set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkGuiRoot.h"

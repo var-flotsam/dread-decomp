@@ -1,6 +1,7 @@
 // GUI::CBossRushReport's list, in GUI::CChangeMenuStateButton's unit (tools/tu_map.py unit 1654): fills the boss
 // practice list with one button for each level reached in the boss rush or dread rush record, each with its number,
-// boss name, best time and picture, then sizes the list's page and scroll bar. Names and layouts are placeholders.
+// boss name, best time and picture, then sizes the list's page and scroll bar.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntSmallDictionary.h"

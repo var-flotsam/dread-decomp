@@ -1,5 +1,5 @@
 // Unit 260: renders the owner's combine pass: binds its eight textures, sets the scene parameters and clears
-// to the owner's own colour or the given one. Names and layouts are placeholders.
+// to the owner's own colour or the given one. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CStrId.h"

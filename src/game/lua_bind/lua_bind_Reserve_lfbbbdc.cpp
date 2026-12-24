@@ -1,6 +1,6 @@
 // Unit 2616 (lua_bind): grows a keyed array of 0xd0-byte registries and their string-id keys to hold
 // at least `capacity`; each registry is move-constructed (fn_71006f8ca0) and destroyed, each key moved
-// and released. Names and layouts are placeholders.
+// and released. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

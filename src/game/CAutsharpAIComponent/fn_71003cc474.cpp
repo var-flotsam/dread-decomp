@@ -1,5 +1,6 @@
 // Destructor of an unidentified class: releases its string ids, file-path ids and a
 // reference-counted object, destroys a member at 0x158, then the subobject at 8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

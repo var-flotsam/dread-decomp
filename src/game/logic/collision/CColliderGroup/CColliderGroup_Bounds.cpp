@@ -1,6 +1,6 @@
 // game::logic::collision::CColliderGroup (unit 2504 of tools/tu_map.py): refreshes the group through its slot
-// 0x88, then returns one of two blocks (+0x6c when the flag at +0x68 is set, else +0xac). Names and layouts are
-// placeholders.
+// 0x88, then returns one of two blocks (+0x6c when the flag at +0x68 is set, else +0xac).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkColliderGroupBlock {

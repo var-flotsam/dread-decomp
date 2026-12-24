@@ -1,7 +1,7 @@
 // CSpittailMagmaBallMovementComponent's unit (tools/tu_map.py, unit 1069): the ball starts a shock wave where
 // it hit. The wave is described from the ball's definition (a random size), the hit's point and the edge hit,
-// spawned from the owner's pool, and its handle is filed with the spawning Vulkran's AI. Names and layouts are
-// placeholders.
+// spawned from the owner's pool, and its handle is filed with the spawning Vulkran's AI.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CItemLifeComponent unit (tools/tu_map.py unit 1379): unless the component is a door's life component, hides
 // the model parts and turns off the colliders whose names contain "_DEBRIS" (shows and turns on the rest);
-// then caches the model's tracked node and notifies the blackboard. Names and layouts are placeholders.
+// then caches the model's tracked node and notifies the blackboard.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // CShakernautPiercingLaserAttack's unit: picks the id of the next action, by the AI component's facing
-// while g_unk_7172705ce8 plays, else from the playing init attack track. Names and layouts are placeholders.
+// while g_unk_7172705ce8 plays, else from the playing init attack track.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

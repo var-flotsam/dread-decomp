@@ -1,5 +1,5 @@
 // Unit 110 (2D geometry): the closest points of two segments, their squared distance and where
-// along each segment they lie. Names and layouts are placeholders.
+// along each segment they lie. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU53.h"

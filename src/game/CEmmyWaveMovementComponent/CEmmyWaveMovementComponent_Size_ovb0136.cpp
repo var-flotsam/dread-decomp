@@ -3,7 +3,7 @@
 // shape resized to the size less 40 (at least 20) when the shape is of kind 2, and the effects "emywave",
 // "wave" and "wavewall" of the owner's FX world (+0x280) get the size over the base size (+0x5e0) as a
 // uniform scale. The parameter types are those of src/game/CEmmyWaveMovementComponent/fn_7100502628.cpp.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkCollisionRecord.h"

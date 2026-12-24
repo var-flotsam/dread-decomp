@@ -1,5 +1,5 @@
-// CSPBGun's unit (tools/tu_map.py unit 1317): whether the gun may fire (fn_710085e6d4). Names and
-// layouts are placeholders.
+// CSPBGun's unit (tools/tu_map.py unit 1317): whether the gun may fire (fn_710085e6d4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

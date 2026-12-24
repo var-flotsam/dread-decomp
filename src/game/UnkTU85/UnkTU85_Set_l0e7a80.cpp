@@ -1,5 +1,6 @@
 // Unit 85: sets a reflected field's value (through its setter, with the value as the single
-// argument, or straight into the object at a byte offset). Names and layouts are placeholders.
+// argument, or straight into the object at a byte offset).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

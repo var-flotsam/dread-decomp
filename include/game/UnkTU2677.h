@@ -2,7 +2,7 @@
 
 // UnkTU2677: functions of this translation unit that other files call (tools/tu_map.py unit 2677,
 // 0x71010bee20-0x71010c0fec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 
 #include "types.h"

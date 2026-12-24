@@ -1,6 +1,6 @@
 // A constructor in the CAnimationBlendSkeletonTransformer unit, emitted twice (complete and base
 // object, byte-identical): the base part (fn_7100005a88), the vtable, two members built by
-// fn_7100014d94, then a block of plain fields. Names and layouts are placeholders.
+// fn_7100014d94, then a block of plain fields. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CAnimationBlendSkeletonTransformer.h"
 #include "game/UnkTU23.h"
 #include "types.h"

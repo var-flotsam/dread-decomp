@@ -1,7 +1,7 @@
 // CGoliathXSlamAttack's unit: the attack's delay, and the name of the attack the owner's AI component is to use next
 // (+0x1780). When this attack was used second to last, or six times in ten, the name is g_unk_71726e5730 and the
-// result 0; otherwise it is the one the attack's definition names and the result 0.3. Names and layouts are
-// placeholders.
+// result 0; otherwise it is the one the attack's definition names and the result 0.3.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

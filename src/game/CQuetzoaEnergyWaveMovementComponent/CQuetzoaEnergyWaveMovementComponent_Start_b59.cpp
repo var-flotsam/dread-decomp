@@ -1,7 +1,8 @@
 // CQuetzoaEnergyWaveMovementComponent's unit (tools/tu_map.py): clears the word at +0x5e4, sets the
 // state at +0x5ec to 2, runs fn_71007d24cc on the owner's (+0x30) object from fn_71003be154 when there
 // is one, then sets the id g_unk_710164a3d8 on the owner's timeline (+0x2e8) to the all-flags mask
-// (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names are placeholders.
+// (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAutomperAutomaticIrradiationAttack.h"
 #include "game/UnkActor.h"

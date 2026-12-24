@@ -1,5 +1,6 @@
 // CAbilityShinespark unit: per-frame update that charges while the owner is slow, fires once the
-// charge passes one, and caches the owner's position. Names and layouts are placeholders.
+// charge passes one, and caches the owner's position.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"
 #include "types.h"

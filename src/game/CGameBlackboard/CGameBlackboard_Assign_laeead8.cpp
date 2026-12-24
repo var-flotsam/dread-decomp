@@ -1,5 +1,5 @@
 // CGameBlackboard's unit (1647): the copy assignment of a dictionary of keyed string-id tables (floats
-// keyed by ids), keyed by string id. Names and layouts are placeholders.
+// keyed by ids), keyed by string id. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkKeyedStrIds.h"

@@ -1,6 +1,6 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): the reflected function AddPrimaryGun, called with its
 // arguments in a file. Reads the gun's names, value and numbers, creates the gun, and gives it the model
-// colour when the entry goes on with one. Names and layouts are placeholders.
+// colour when the entry goes on with one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CRntFile.h"

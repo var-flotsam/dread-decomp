@@ -1,6 +1,6 @@
 // base::reflection unit: the view matrix of an eye looking at a target with an up direction (the
 // rotation onto the side, up and backward axes times the translation by minus the eye).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

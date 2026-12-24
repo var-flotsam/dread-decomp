@@ -1,6 +1,6 @@
 // Unit 2648: reloads the entry of a string-id map for a resource key: an entry the map already has is
 // released and erased, the key's file is read with this unit's parser, and the entry that makes gets the old
-// entry's count added; returns it (or null). Names and layouts are placeholders.
+// entry's count added; returns it (or null). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCache.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkResKey.h"

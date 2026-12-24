@@ -1,8 +1,8 @@
 // CChozoWarriorXWallClimbAttack's unit (tools/tu_map.py unit 719): whether the attack may start. Besides the
 // base check the owner's life must be positive and, for a Chozo Warrior X AI, its actor must not be above the
 // climb height, it must face the target (or, on a wall, no cutscene may run), the wall must be far enough
-// away, and when the wall is nearer than the reach the AI's current attack must be the glaive spin. Names and
-// layouts are placeholders.
+// away, and when the wall is nearer than the reach the AI's current attack must be the glaive spin.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/math/CVectorOps.h"

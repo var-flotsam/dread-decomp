@@ -1,6 +1,7 @@
 // A method of the unit of base::file::nx::CDeviceNX (the lookup fn_710002e0f8 calls): builds the
 // table's full path for `path` (fn_710002df80) and tries to open it as a directory: 0 when it opens
 // (it is closed again), 1 when the path is not found (result 0x202), 4 for any other failure.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

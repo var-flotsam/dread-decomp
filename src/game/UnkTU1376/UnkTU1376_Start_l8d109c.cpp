@@ -1,6 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): starts the door: runs the base
 // step, hands the owner's name to the registry at +0x660, enters state 2, registers with the game manager under
-// g_unk_7172731758 and joins the target's two deferred sets. Names and layouts are placeholders.
+// g_unk_7172731758 and joins the target's two deferred sets.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"

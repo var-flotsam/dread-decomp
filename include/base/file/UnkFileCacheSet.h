@@ -3,7 +3,7 @@
 // A chained hash set of the file devices' units (tools/tu_map.py: unit 62, base::file::CFileCacheDevice,
 // whose constructor is fn_7100085cd8 and its clear fn_71000853b8, see base/UnkHashMap.h's
 // refl_ChainedSetClear; and unit 68, base::file::CThreadSafeDevice): setting up its storage, with
-// nodes of each unit's size. Names and layouts are placeholders inferred from the code.
+// nodes of each unit's size. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"

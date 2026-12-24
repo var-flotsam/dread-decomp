@@ -1,5 +1,6 @@
 // CCharClassLavaPoolComponent's unit (tools/tu_map.py; the name from reflection): passes the flag
-// to fn_71009025d8 and its inverse to fn_710024fa0c; returns 0. Names are placeholders.
+// to fn_71009025d8 and its inverse to fn_710024fa0c; returns 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CActorComponent.h"
 #include "types.h"
 

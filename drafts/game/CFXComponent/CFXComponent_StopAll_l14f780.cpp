@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py): stops everything the component shows: the timed overlay effects,
 // the overlay models attached to the owner's scene, and every named effect not marked to be kept.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CFXComponent.h"
 #include "game/UnkGameManager.h"

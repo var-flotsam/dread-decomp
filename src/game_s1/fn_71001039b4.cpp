@@ -1,7 +1,7 @@
 // Free (slot 0x48) of a sub-allocator held at 8 in a larger object: runs the object's free hook
 // (a callback at 0x60 called with the user pointer at 0x68 and the object), then frees through
 // the sub-allocator (fn_7100081420). fn_71001012f0 is the same for an object that is itself the
-// sub-allocator. Called only through a vtable.
+// sub-allocator. Called only through a vtable. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU58.h"

@@ -1,7 +1,7 @@
 // behaviortree::CStopWatchAction's unit (tools/tu_map.py): the start: after the base start
 // (fn_7100394bd0), when the elapsed time of the record at +0x30 (fn_7100394e2c) is zero within 0.001, the
 // limit (+0x5c) becomes the midpoint of the minimum (+0x3c, blackboard override +0x48) and maximum (+0x40,
-// override +0x50). Names and layouts are placeholders.
+// override +0x50). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 

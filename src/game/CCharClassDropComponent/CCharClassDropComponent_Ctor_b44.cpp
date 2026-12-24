@@ -1,7 +1,7 @@
 // CCharClassDropComponent (tools/tu_map.py; the name from reflection): the constructor. The base
 // constructor fn_71011acd10, the vtable, flags and values (0.1 at +0x74), the string id "ALL" at
 // +0x80, two drop tables at +0x88 and +0x118 (fn_71007c7ddc), -1 at +0x1c, then the vtable's slot
-// at +0x18 on itself. Names and layout are placeholders.
+// at +0x18 on itself. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

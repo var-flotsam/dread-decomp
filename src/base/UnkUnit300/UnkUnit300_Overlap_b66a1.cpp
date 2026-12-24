@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 300 (no class hint): whether two integer boxes (min at 0x20, max at 0x2c)
-// overlap, bounds included. Names and layouts are placeholders.
+// overlap, bounds included. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkIntBox300_b66a1 {

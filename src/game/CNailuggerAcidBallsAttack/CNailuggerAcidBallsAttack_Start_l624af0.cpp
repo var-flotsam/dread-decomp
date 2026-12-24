@@ -1,8 +1,8 @@
 // CNailuggerAcidBallsAttack's unit (tools/tu_map.py): the attack's start. After the base start it sends the
 // owner's animation one of two tracks (and, when a turn track plays, hands the owner's +0x298 a kind-5 parameter
 // block), clears the attack's counters, keeps the owner's AI when it is a CNailongAIComponent and its animation, and
-// hooks the callback fn_7100625b98 (link at +0x30, handle at +0x48) up to the animation. Names and layouts are
-// placeholders.
+// hooks the callback fn_7100625b98 (link at +0x30, handle at +0x48) up to the animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

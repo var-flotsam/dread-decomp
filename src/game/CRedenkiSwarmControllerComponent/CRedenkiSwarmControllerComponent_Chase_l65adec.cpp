@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): the chase step. A point near the target
 // ends it (fn_710073f7bc with 1); otherwise the timers run down, the goal is refreshed when the retarget timer
-// runs out, and a target within the tuned band along the path starts state 1. Names and layouts are placeholders.
+// runs out, and a target within the tuned band along the path starts state 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/SLogicPathNode.h"

@@ -1,5 +1,6 @@
 // nn::time's unit (tools/tu_map.py): the destructor of an object holding a list of string-id nodes and
-// three arrays whose first one points at objects with a back pointer. Names and layouts are placeholders.
+// three arrays whose first one points at objects with a back pointer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/nn/time.h"

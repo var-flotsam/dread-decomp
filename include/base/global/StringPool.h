@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::StringPool, the engine's string pool (0xe8 bytes): what g_string_pool and

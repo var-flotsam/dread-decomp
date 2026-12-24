@@ -1,5 +1,5 @@
 // CChozoCommanderKiStrikeAttack unit (tools/tu_map.py, the name from reflection): moves the phase at
-// +0x58 on, to 4 from 2 and to 3 from any other. Names and layouts are placeholders.
+// +0x58 on, to 4 from 2 and to 3 from any other. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkKiStrikeAttack_b66a2 {

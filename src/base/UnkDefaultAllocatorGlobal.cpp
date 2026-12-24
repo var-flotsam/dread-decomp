@@ -1,5 +1,5 @@
 // The default allocator's instance and the free functions around it (operator new and delete,
-// which follow, allocate through it too).
+// which follow, allocate through it too). Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include <new>

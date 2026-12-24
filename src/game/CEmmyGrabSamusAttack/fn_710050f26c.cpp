@@ -1,6 +1,6 @@
 // Switches two attached effect objects off and, while the owner's EMMY AI component (with its
 // EMMY character class) is in state 1, toggles each one's mode and restarts it with the given
-// colours and timings, then runs a follow-up.
+// colours and timings, then runs a follow-up. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEmmyGrabSamusAttack.h"

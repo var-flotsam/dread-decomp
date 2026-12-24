@@ -2,7 +2,7 @@
 // reflected value described by fn_710010443c: a word at +0x0 and an array of 12-byte entries at
 // +0x8 (data, count, capacity, the allocator's flags at +0x20 and the allocator at +0x28). The
 // array grows to the source's capacity when it is smaller, then the entries are copied bitwise.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

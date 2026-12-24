@@ -1,6 +1,6 @@
 // CAutsharpAIComponent unit: lets go of the wall. Unless `check` asks to stay while the owner's target plays the
 // release animation or something tagged is in reach, it clears the hold (+0x147a9) and switches the collider.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

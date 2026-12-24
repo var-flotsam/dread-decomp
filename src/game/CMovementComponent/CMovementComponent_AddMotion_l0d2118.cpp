@@ -2,7 +2,8 @@
 // direction and the decaying push to two accumulated displacements: as made, and as fn_71010d23c4 lays it along the
 // floor. The two share a file: the caller keeps the move in registers across the call only when it sees the callee.
 // fn_71010d23c4: for an animation track that projects the displacement on the floor, lays the move's x along the
-// floor direction and its y along the floor's normal. Names and layouts are placeholders.
+// floor direction and its y along the floor's normal.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

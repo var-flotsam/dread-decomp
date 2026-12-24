@@ -1,5 +1,5 @@
 // CShotManager::CTunableShotManager's unit (unit 2576): Begin of a reflected array of 0x40-byte
-// slots, as an iterator. Names and layouts are placeholders.
+// slots, as an iterator. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkBoundPair.h"
 #include "types.h"

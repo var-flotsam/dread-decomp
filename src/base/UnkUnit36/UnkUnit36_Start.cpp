@@ -2,7 +2,8 @@
 // g_unk_7101a19948 (see UnkUnit36_State.cpp) and the request block g_unk_7101d4f508; then, when
 // the NFP library is not initialised yet and the machine asks for it, it builds the event, the
 // worker object (fn_710002cbec) and a 0x30-byte buffer, hands the buffer to the object, posts the
-// first request (fn_710002d3e0) and moves the machine to state 1. Names and layouts are placeholders.
+// first request (fn_710002d3e0) and moves the machine to state 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/nfp.h>
 #include <nn/os.h>
 

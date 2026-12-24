@@ -1,7 +1,7 @@
 #pragma once
 
 // The masks of an audio component's groups, none and every one (the low eight bits), each built on first use.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMask.h"
 
 inline const UnkMask& UnkMutedNone_ldd6328() {

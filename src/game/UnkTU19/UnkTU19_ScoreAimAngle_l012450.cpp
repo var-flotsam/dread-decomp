@@ -1,5 +1,6 @@
 // UnkTU19: scores one candidate aim angle (wrapped to +-180 degrees) by how well the posed frame's x axis
-// points at the target on the plane, keeping the best and second best. Names and layouts are placeholders.
+// points at the target on the plane, keeping the best and second best.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

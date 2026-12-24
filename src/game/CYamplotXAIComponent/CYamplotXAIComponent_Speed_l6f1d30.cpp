@@ -1,6 +1,7 @@
 // CYamplotXAIComponent's unit: after the base routine (fn_7101111c24) fills `out`, adjusts its two
 // vectors (+0x60, +0x6c) by the state of the component's current animation track: a boosted, rising
-// start while the usual track plays, else the plain factor. Names and layouts are placeholders.
+// start while the usual track plays, else the plain factor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"

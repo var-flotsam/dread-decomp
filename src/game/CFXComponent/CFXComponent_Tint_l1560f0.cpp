@@ -1,7 +1,7 @@
 // CFXComponent's unit: message handler that tints the effect named by the message's id: the four colour
 // values (the first three scaled by the factor at +0x38, clamped to non-negative) go to the effect's
 // vf_0xe8 with the message's parameter hash, or to vf_0xe0 when the message names no parameter.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

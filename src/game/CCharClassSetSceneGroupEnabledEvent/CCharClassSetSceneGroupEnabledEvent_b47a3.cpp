@@ -1,6 +1,6 @@
 // CCharClassSetSceneGroupEnabledEvent unit (tools/tu_map.py): unless the scene group id at +0x10 is the
 // empty string id, asks the render manager to enable or disable it (fn_7100219c6c with the flag at +0x18
-// and the key at +0x30 of the id's data). Names and layouts are placeholders.
+// and the key at +0x30 of the id's data). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

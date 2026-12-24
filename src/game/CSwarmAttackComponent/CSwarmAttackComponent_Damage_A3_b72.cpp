@@ -4,7 +4,8 @@
 // (vf_0x58) times the members fn_710074b41c counts within the class's radius (vf_0x50) of the request's
 // point (+0x6c), then the value at
 // +0xf8 clamped between the class's vf_0x40 and vf_0x48; the controller gets the point's projection
-// (vf_0x198). Then the base handler (fn_7101136bb4) runs. Names and layouts are placeholders.
+// (vf_0x198). Then the base handler (fn_7101136bb4) runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

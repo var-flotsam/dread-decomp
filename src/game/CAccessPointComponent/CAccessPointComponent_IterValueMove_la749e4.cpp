@@ -1,6 +1,6 @@
 // CAccessPointComponent unit (tools/tu_map.py, unit 1581): the move assignment of the iterator value over a
-// keyed collection of (string id, array of string ids) pairs (game/UnkIdArray_la749e4.h). Names and layouts
-// are placeholders.
+// keyed collection of (string id, array of string ids) pairs (game/UnkIdArray_la749e4.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkIdArray_la749e4.h"
 #include "types.h"

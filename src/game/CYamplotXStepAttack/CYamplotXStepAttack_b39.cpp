@@ -1,7 +1,7 @@
 // CYamplotXStepAttack unit (tools/tu_map.py): hands the owner's target (+0x298 of the actor at +0x8) a
 // kind-5 block (game_s2/UnkParams.h) facing along the third column of the actor's matrix, with 1. The
 // same block as fn_710068cf4c (src/game/behaviortree/CScorpiusRegereratingMaskAction/
-// CScorpiusRegereratingMaskAction_b38.cpp). Names and layouts are placeholders.
+// CScorpiusRegereratingMaskAction_b38.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"

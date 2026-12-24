@@ -1,5 +1,6 @@
 // media::CMovieAudioStreamNx (unit 326): resetting the stream position under the lock at 0xcd8 (the
-// two words at 0xcf8 and 0xd00 back to -1, the one at 0xd08 to 0). Names are placeholders.
+// two words at 0xcf8 and 0xd00 back to -1, the one at 0xd08 to 0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 #include "types.h"
 

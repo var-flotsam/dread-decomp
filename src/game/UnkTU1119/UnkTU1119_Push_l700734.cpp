@@ -1,6 +1,6 @@
 // UnkTU1119 (tools/tu_map.py unit 1119): pushes the owner away from the colliders that overlap its circle
 // shape. Each contact adds to the push at +0x12e20, weighted by how deep it reaches into the circle.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

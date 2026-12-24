@@ -1,6 +1,6 @@
 // CMagmaKraidPistonPlatformComponent unit (tools/tu_map.py, the name from reflection): finds the
 // "MAGNET_SURFACE" child of the object at +0x30 and tells whether its +0x30 field is set.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::reflection::CPointerType: the descriptor of a pointer type. The name comes from the

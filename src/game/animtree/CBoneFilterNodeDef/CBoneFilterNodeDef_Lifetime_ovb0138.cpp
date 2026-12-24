@@ -2,6 +2,7 @@
 // and the copy constructor (fn_71002e3264) and move assignment (fn_71002e3608) its reflected class
 // uses (src/reflection/animtree_CBoneFilterNodeDef.cpp). Layout from the reflected fields: vBones at
 // 0x10, vBoneHierarchies at 0x38; the base class (vtable 0x7101a21718) holds a name at 0x8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

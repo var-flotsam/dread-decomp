@@ -1,7 +1,7 @@
 // CHangableGrappleSurfaceComponent unit (tools/tu_map.py). fn_7100825538 takes a grapple message's
 // point (+0x14) as the hang point (+0x88), then, when the definition (+0x98) names a grapple point
 // (+0x70, not the empty id) and the message comes from it, the point fn_7100825258 works out for
-// the message instead. Names and layouts are placeholders.
+// the message instead. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkHangableGrappleSurface.h"
 #include "types.h"

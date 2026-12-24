@@ -1,5 +1,5 @@
 // Unit 399 of tools/tu_map.py (no reflected class): forwards its arguments to a virtual (slot 0x78) of the
-// object the receiver's +0x38 field points at. Names and layouts are placeholders.
+// object the receiver's +0x38 field points at. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkForwardTarget399_b66a2 {

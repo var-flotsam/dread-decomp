@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkCopyOwner: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkCopyOwner: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCopyEntry.h"
 #include "types.h"
 

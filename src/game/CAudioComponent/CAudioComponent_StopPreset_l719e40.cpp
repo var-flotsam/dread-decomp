@@ -1,6 +1,6 @@
 // CAudioComponent (tools/tu_map.py unit 1148): stops the first live sound link that plays an event's audio preset,
 // fading out its sound or, when that is gone, the sound slots with its name. When no other link uses the preset,
-// the preset's release ramp starts. Names and layouts are placeholders.
+// the preset's release ramp starts. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAssetLink.h"

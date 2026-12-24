@@ -1,6 +1,7 @@
 // CCharacterMovement unit (1445): pushes `pos` out of whatever the shape (or the owner's own) overlaps in the
 // collision tree, in up to `iterations` steps: each moves it by the shortest push along a hit's normal or straight
-// back from the hit. True once nothing overlaps, with the last normal used. Names and layouts are placeholders.
+// back from the hit. True once nothing overlaps, with the last normal used.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

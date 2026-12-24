@@ -1,7 +1,8 @@
 // Unit 2578 (no reflected class): the sound-id manager's reset (the 0x150-byte object at g_unk_7101d47320, whose layout
 // src/game/UnkSoundIdRegistry.cpp describes): the instances playing under its ids are stopped (fn_710021fafc), the
 // registrations removed (fn_7100f004dc) and the two coloured items released to the render manager after the
-// last blend id (the stack at +0x128) is applied to them. Names and layouts are placeholders.
+// last blend id (the stack at +0x128) is applied to them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSoundIdInstance.h"

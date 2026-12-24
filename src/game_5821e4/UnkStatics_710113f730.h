@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkStatics_710113f730: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkStatics_710113f730: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"

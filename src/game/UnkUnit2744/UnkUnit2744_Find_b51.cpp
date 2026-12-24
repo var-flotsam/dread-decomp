@@ -1,6 +1,6 @@
 // From unit 2744 of tools/tu_map.py (the GUI scripts unit): looks an entry up by string id in the
-// chained hash map at +0x140 and returns its value (inline in the node, after the key). Names and
-// layouts are placeholders.
+// chained hash map at +0x140 and returns its value (inline in the node, after the key).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

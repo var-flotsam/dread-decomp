@@ -1,6 +1,7 @@
 // UnkTU437 (the CAimComponent unit): updates the aim laser. Decides whether it shows, casts it from the gun to
 // what it hits, locks on to the target or the grapple point there, sets the laser's place, length and colours,
-// and collects what the sweep since the last frame passes over. Names and layouts are placeholders.
+// and collects what the sweep since the last frame passes over.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/CountedRef.h"

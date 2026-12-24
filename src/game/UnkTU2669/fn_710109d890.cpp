@@ -1,5 +1,6 @@
 // Unit 2669: releases one reference to the script named `name` (ignoring case). When the last goes, its
-// Lua global is cleared, its entry removed and the script deleted. Names and layouts are placeholders.
+// Lua global is cleared, its entry removed and the script deleted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2668.h"

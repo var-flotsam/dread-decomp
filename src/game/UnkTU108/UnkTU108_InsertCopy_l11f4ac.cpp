@@ -1,5 +1,5 @@
 // Unit 108: copies a polygon into a polygon array at an index, shifting the polygons after it up.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

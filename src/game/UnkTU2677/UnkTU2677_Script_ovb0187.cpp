@@ -1,5 +1,6 @@
 // Unit 2677 (the script-call helpers next to src/base/UnkLuaCall.cpp): two variadic forms of fn_71010c02f0,
-// and the test of whether "table.field" names a script function. Names and layouts are placeholders.
+// and the test of whether "table.field" names a script function.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 #include <string.h>
 

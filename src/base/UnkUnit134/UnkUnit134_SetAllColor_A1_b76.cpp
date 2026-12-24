@@ -1,7 +1,7 @@
 // Unit 134 of tools/tu_map.py: applies a colour (converted to a vector by fn_7100030878) to every
 // entry of the list reached through +0x160 then +0x78 (count at +0x24) through fn_7100193410, stopping
 // the calls after the first failure, and answers whether all succeeded (fn_7100146c50 and its
-// identical copy fn_71001471b4). Names and layouts are placeholders.
+// identical copy fn_71001471b4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "game/UnkTU211.h"
 #include "types.h"

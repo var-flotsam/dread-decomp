@@ -1,6 +1,6 @@
 // Unit 1382: binds an animated set of values to its owner and definition, and sets each value's three
 // copies to the definition's starting value, telling the object after each (virtual slots 0x78 to 0xa8),
-// then passes on its two flags. Names and layouts are placeholders.
+// then passes on its two flags. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

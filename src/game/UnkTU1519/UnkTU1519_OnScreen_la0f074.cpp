@@ -1,6 +1,6 @@
 // Unit 1519: whether the near edge of an object's bounds, seen from a target point, is on screen: steps
 // from the object's position towards the target by the radius of its 2D bounds and asks the render
-// manager (IsPositionOnScreen). Names and layouts are placeholders.
+// manager (IsPositionOnScreen). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

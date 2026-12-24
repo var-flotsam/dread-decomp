@@ -3,8 +3,8 @@
 // first use by fn_710119307c into g_unk_71726a0220. Its interface for the resource registry is a
 // second base at +8 (the vtable's offset-to-top there is -8); three chained maps with node pools
 // follow. fn_71011930c8 registers it with the registry for the category, and fn_7101193370 sets a
-// flag on every item of its first map; fn_7101193ee0 looks a CCharClass up in that map. Names and
-// layouts are placeholders inferred from the code.
+// flag on every item of its first map; fn_7101193ee0 looks a CCharClass up in that map.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/BlockFreeList.h"

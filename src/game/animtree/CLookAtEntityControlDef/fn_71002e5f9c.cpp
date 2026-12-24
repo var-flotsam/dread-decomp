@@ -1,6 +1,6 @@
 // Constructor of a three-level object (each level sets its own vtable): copies the default string
 // id into the one at 0x8 and makes the ids at 0x10 and 0x40 the empty string (creating the pool
-// first when there is none).
+// first when there is none). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

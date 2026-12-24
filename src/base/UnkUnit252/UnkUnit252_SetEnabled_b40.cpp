@@ -1,7 +1,7 @@
 // Unit 252 of tools/tu_map.py (0x71001bdeac-0x71001c071c, no reflected class): switches the part at
 // 0xe8 between two modes: enabling sets mode 2 (unless the part's kind is 1), disabling sets 1 or 0x10
 // by its kind; two flag bytes follow the choice. The stores have no type-based alias information
-// (the original reloads the part after each). Names and layouts are placeholders.
+// (the original reloads the part after each). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU252.h"
 #include "types.h"
 

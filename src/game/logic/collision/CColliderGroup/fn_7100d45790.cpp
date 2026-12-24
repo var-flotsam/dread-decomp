@@ -1,6 +1,6 @@
 // game::logic::collision::CColliderGroup (unit 2504 of tools/tu_map.py): returns the group's transform at
 // +0x6c, first recomputing it when it is out of date: the previous transform keeps the old one, and the
-// translation becomes the mean of the children's. Names and layouts are placeholders.
+// translation becomes the mean of the children's. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // A 3x4 transform (rows, translation in the last column) and four more words, the middle two one 8-byte value.

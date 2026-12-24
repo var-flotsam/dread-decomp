@@ -3,7 +3,7 @@
 // gobbler sources (+0x20 of its +0x60 is one of the ids at g_unk_71726e5120) while the animation
 // (+0x220 of the owner at +0x30) plays a CGobbler* state (fn_7100c20848); else the answer is 2. A
 // counted hit with flag 0x40 from such a source applies the owner's life factor (+0x54 of +0x1b8;
-// fn_71008c1538). Names and layouts are placeholders.
+// fn_71008c1538). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGobblerAIComponent.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,5 +1,6 @@
 // Unit 2729: creates an entity from a character class (or takes one from the sub-area cache), runs the
-// character class components' on-create functions and the spawn flags' steps. Names and layouts are placeholders.
+// character class components' on-create functions and the spawn flags' steps.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"

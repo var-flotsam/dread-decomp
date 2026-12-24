@@ -2,7 +2,7 @@
 // object a handle points to (at +0x10). Nodes chain at +0x10 with the object first; an object
 // hashes by its 64-bit id at +0x30 (the two halves xored), modulo the divisor at +0x64, and a
 // bucket past the count at +0x60 is empty. The shape of fn_710119daa0
-// (src/game_hi/fn_710119daa0.cpp). Names and layouts are placeholders.
+// (src/game_hi/fn_710119daa0.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHashedObject {

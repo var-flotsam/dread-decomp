@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's update. It plays a due cue, runs the scenario's auto-open script
-// once the door becomes openable, steps the state machine and blinks the door's colours. Names and layouts are
-// placeholders.
+// once the door becomes openable, steps the state machine and blinks the door's colours.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"

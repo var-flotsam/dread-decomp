@@ -2,7 +2,7 @@
 // fn_71010c4148, the class vtable and a second vtable at +0x40, a cleared flag, an embedded object
 // at +0x50 (its own vtable and three cleared words), the string-id list at +0x70 (fn_7100a44d38),
 // a pair of cleared words, three small defaults, an allocator-backed buffer at +0xc8, then the
-// object's own vf_0x18. Names and layouts are placeholders.
+// object's own vf_0x18. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharClassTunnelTrapMorphballComponent.h"
 #include "game/CComponent.h"

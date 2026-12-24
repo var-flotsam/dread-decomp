@@ -1,6 +1,6 @@
 // UnkTU1102 unit: constructor of the parasite AI component. Runs the behaviour-tree base constructor,
 // sets the vtable and the members from +0x146d0, then calls vtable slot 3 on itself.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

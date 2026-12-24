@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // An entry of the mission log as the game tells of it (GUI::MissionLogEntry, an inferred name; no reflection type, RTTI

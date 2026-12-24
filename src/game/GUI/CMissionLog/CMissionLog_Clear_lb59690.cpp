@@ -1,6 +1,6 @@
 // GUI::CMissionLog's unit (tools/tu_map.py): stores the log's two record arrays ("EventsList" and "TutosList")
 // in the game manager's two blackboards (each unless it is locked; the second is skipped altogether while
-// locked). Names and layouts are placeholders.
+// locked). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

@@ -5,7 +5,7 @@
 // nodes of {value, next} from an allocator at +0x20 with flags at +0x28). Every field is a union
 // member: the original reloads the tail, the allocator and the flags after storing node links.
 // It is 16-byte aligned: fn_7100600c98 puts it at sp+0x10 with a spill slot below.
-// Names and layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

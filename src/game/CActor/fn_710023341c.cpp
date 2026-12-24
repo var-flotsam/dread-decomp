@@ -1,6 +1,7 @@
 // Two copies of a lookup in the CActor unit (unit 341 of tools/tu_map.py): the reflected object a
 // name maps to in the actor's map of parallel arrays at +0xa0 (base/UnkParallelFind.h), or null.
 // The generated statics call them (src/reflection_statics/).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 #include "base/reflection/UnkReflStatics.h"
 

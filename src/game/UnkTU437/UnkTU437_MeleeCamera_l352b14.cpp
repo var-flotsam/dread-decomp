@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): takes the melee target from `owner` and, when asked, points the melee camera
 // at it: in the melee's second state through the camera effects (the preset the owner's override
-// track names), otherwise by setting up and starting the CMeleeCameraCtrl. Names and layouts are placeholders.
+// track names), otherwise by setting up and starting the CMeleeCameraCtrl.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // Unit 2566 (minimap): creates the minimap data or map definition object named by a type id: the class must be a kind of
-// base::core::CAsset with a constructor; a block of its size is allocated and constructed. Names and layouts are placeholders.
+// base::core::CAsset with a constructor; a block of its size is allocated and constructed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

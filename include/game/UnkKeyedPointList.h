@@ -1,7 +1,8 @@
 #pragma once
 
 // A list of 2D points keyed by a string id, with listeners told when the last point moves (unit 45, hint
-// nn::time: fn_710006c434 empties it, fn_710006c76c removes one point). Names and layouts are placeholders.
+// nn::time: fn_710006c434 empties it, fn_710006c76c removes one point).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkVtableList.h"

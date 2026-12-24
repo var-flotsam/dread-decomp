@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): a hit landed on the actor's target: plays the target's melee hit effect
 // (kind 5) at the hit position, turned to the hit direction, and shows the owner's hit effect at that
-// position in the owner's frame. Names and layouts are placeholders.
+// position in the owner's frame. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/Matrix44.h"
 #include "base/UnkMatrix44Words.h"

@@ -1,5 +1,5 @@
 // The static initialiser of engine::scene::CSceneManager's TU (helpers in game/UnkTUInit.h): the header, one
-// type registered before the class, and the class.
+// type registered before the class, and the class. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

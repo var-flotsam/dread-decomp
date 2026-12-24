@@ -1,5 +1,5 @@
 // Unit 32: refreshes a transform node's record (from its parent, or for a root from its owner with
-// the scale reset) and then its children's. Names and layouts are placeholders.
+// the scale reset) and then its children's. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU32.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -2,7 +2,7 @@
 // position touches and records it in the result; fn_7100ebfa7c finds the nearest navigation
 // point for a position on its current mesh (queries the start cell, then probes the cell's crossable
 // edges that the position lies on and keeps the closer of the two results); fn_7100ebf278 is the
-// manager's constructor.
+// manager's constructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"

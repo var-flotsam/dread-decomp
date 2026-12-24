@@ -1,6 +1,6 @@
 // game::logic::collision::CTrigger's unit (tools/tu_map.py unit 2519): two destructors (complete and deleting)
 // of a trigger-side object that holds a counted reference (+0x18) and an array of counted references
-// (+0x28, count at +0x24). Names and layouts are placeholders.
+// (+0x28, count at +0x24). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CGameObject.h"
 #include "types.h"
 

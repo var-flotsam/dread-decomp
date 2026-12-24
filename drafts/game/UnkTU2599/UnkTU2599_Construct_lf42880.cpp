@@ -1,6 +1,6 @@
 // Unit 2599 (hint CEnvironmentData::SFogTransition): the constructor of the 0x3a8-byte environment data
 // block: twelve sections of settings, each followed by its transitions array (flags 0x53), and an empty
-// string id. Names and layouts are placeholders.
+// string id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

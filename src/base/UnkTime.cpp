@@ -1,4 +1,4 @@
-// Time helpers.
+// Time helpers. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkHms.h"
 #include "types.h"
 

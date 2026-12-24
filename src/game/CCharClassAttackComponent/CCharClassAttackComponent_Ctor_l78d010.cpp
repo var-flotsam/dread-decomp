@@ -1,6 +1,6 @@
 // CCharClassAttackComponent (unit 1185): the constructor. The base constructor fn_71011acd10, the vtable,
 // string ids (the empty one, one from a string, and several from the empty text), cleared counters and
-// two arrays on the default allocator. Names and layout are placeholders.
+// two arrays on the default allocator. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

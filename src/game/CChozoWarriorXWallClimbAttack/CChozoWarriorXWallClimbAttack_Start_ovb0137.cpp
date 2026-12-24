@@ -1,5 +1,5 @@
 // CChozoWarriorXWallClimbAttack's unit (tools/tu_map.py): the attack's start, with a new trail effect (as src/game/CChozoWarriorXSpitMovementComponent/CChozoWarriorXSpitMovementComponent_Launch_ovb0127.cpp creates one).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

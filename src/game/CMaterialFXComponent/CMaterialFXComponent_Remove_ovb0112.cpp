@@ -1,8 +1,8 @@
 // CMaterialFXComponent's unit (tools/tu_map.py): removes the entry at `index` of the fixed table of 50
 // (+0x48 count, +0x50 entries): when its key is still live (fn_710080fb08) the second value at +0x1c goes
 // back to the key's slot (kind 0: +0x240 and its target +0x2e0; kind 1: +0x14c and +0x1f0), then the entry
-// swaps places with the last one and the count drops. The entry layout is fn_7100926874.cpp's. Names and
-// layouts are placeholders.
+// swaps places with the last one and the count drops. The entry layout is fn_7100926874.cpp's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU1273.h"

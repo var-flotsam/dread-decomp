@@ -1,6 +1,6 @@
 // CCooldownXBossLavaDropsMovementDef's unit (tools/tu_map.py): the copy assignment of a
 // base::global::CRntVector of 0x18-byte polymorphic elements (vtable unk_7101a3e068 and three words).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"
 #include "game/UnkLavaDropsData_l4b0dd8.h"

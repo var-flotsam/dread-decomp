@@ -1,5 +1,6 @@
 // Reflected setters that select an object's source by id: the current one if it already has the
 // id, else the first listed source with it (none for id -1 or when no source has it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"

@@ -2,7 +2,7 @@
 // +0x940 and +0x960, state at +0x2c): growing the capacity of a vector of refcounted pointers
 // (the elements are copied, then released) and the shutdown that runs from the finished states 10
 // and 13: it tells the listeners, releases the tracks and the file table, finalizes the event and
-// settles in state 1. Names and layouts are placeholders.
+// settles in state 1. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

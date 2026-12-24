@@ -2,7 +2,7 @@
 // (g_unk_717274d6c8) in the current scenario's blackboard section (fn_7100de9c30), while the component
 // is enabled (+0x278) and the blackboard is neither locked nor busy (fn_7100ded930); the property's
 // name is looked up in the key list at +0x298 (count +0x2a0, values +0x290) as in
-// CCharClassActivatableComponent_b48.cpp. Names and layouts are placeholders.
+// CCharClassActivatableComponent_b48.cpp. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

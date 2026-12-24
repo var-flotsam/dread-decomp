@@ -1,7 +1,7 @@
 // Four setters taking a reflected value (no value without a type): mark the owner dirty
 // (+0x5f), then assign a string id (at +0x8 or +0x10) or a vector (at +0x30 or +0x40; the
 // reflected parameter type is base::math::CVector4D, src/reflection/function_inits_02.cpp). They
-// return a status record {0, 0, 2, 1}.
+// return a status record {0, 0, 2, 1}. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

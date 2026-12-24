@@ -1,8 +1,8 @@
 #pragma once
 
 // The base of the music states the tunable music manager's state machines hold (0x30 bytes: a vtable, the
-// machine that owns it, its id), and the registration function of the holder derived from it. Names and layouts
-// are placeholders.
+// machine that owns it, its id), and the registration function of the holder derived from it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMusicMachine_lfd4db8;

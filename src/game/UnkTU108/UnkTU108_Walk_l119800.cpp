@@ -1,6 +1,6 @@
 // Unit 108: walks a distance along a 2D polygon's edges from a point, forward or backward, counting only from
 // the edge that holds a given point; false when an edge's normal is not the wanted one (if one is given).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): extends the swarm's path from its last
 // point along `dir`, sweeping a sphere (fn_71006580e0) and sliding along what it hits, until the distance is
-// used up, the path is full, the sweep is stuck or the hit faces back. Names and layouts are placeholders.
+// used up, the path is full, the sweep is stuck or the hit faces back.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/SLogicPathNode.h"

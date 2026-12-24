@@ -1,7 +1,7 @@
 // CCharClassSclawkLifeComponent's unit (tools/tu_map.py unit 1004): fn_710067be80 picks the death animation
 // id: "death", or, while the owner's animation (+0x220) plays 0x1cdf12aa84de383c, "death_init" when the
 // track 0xf4061ff25a2163d6 is at most 5 and "death_end" past 18. The ids are function-local statics.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

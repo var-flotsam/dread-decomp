@@ -1,6 +1,6 @@
 // Returns whether any listed object's class name contains the given class's name (optionally skipping
 // objects that report busy); the name id of a track by its name hash (fn_7101177ae8) and whether that
-// track reports busy (fn_71011782ec).
+// track reports busy (fn_71011782ec). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

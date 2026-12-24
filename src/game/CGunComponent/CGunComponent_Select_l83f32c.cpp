@@ -2,7 +2,7 @@
 // `primary`, the first group whose front weapon answers to the id becomes the alternative weapon (the
 // old one is remembered when `remember` is set); otherwise the first weapon of the main groups that
 // answers to it (or has exactly that id, with `exact`) becomes the main weapon. Returns whether the
-// weapon changed. Names and layouts are placeholders.
+// weapon changed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

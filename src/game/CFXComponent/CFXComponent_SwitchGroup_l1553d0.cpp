@@ -1,7 +1,7 @@
 // CFXComponent's unit: switches the effects of a named group that are bound to the owner's current
 // material on (attaching scene-bound ones to the owner's scene) or off (also those of the material it
 // left), restarting them when asked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/UnkTU132.h"

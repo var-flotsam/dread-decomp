@@ -1,6 +1,6 @@
 // CBreakableVignetteComponent unit (tools/tu_map.py unit 1168): asks the render manager to show or
 // hide the vignette's object (fn_7100219c6c) until it no longer answers 2, as fn_7100763318 in
-// CBreakableVignetteComponent_b40.cpp does first. Names and layouts are placeholders.
+// CBreakableVignetteComponent_b40.cpp does first. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
 #include "types.h"

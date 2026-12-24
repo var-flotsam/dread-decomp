@@ -1,7 +1,7 @@
 // CFootstepPlatformComponent's unit (tools/tu_map.py unit 1255): two event handlers of the same
 // shape (fn_71007e88c4 the original). When the event's sender (+0x18, its object at +0x10, that
 // object's id at +0x18) is the id (+0x30) of one of two unit statics, clears a flag and a counter;
-// then sets the flag in front of them. Returns 0. Names and layouts are placeholders.
+// then sets the flag in front of them. Returns 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFootstepPlatformComponent.h"
 #include "game/UnkFootstepStatic_b45a2.h"
 #include "types.h"

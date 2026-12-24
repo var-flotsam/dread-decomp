@@ -1,6 +1,6 @@
 // CShelmitPlasmaRayAttack's unit: starts the ray. Places the ray's collider, sets the ray's timeline on the owner
 // and spawns the ray's three effects at the middle of the collider's bottom, turned as the owner is.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

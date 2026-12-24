@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the EAnimationTag, TAnimationTagFlagSet enums.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkStaticInit.h"
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"

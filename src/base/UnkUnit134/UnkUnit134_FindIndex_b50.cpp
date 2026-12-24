@@ -1,6 +1,7 @@
 // Unit 134 of tools/tu_map.py: finds the index of the entry whose object (entry->+0x10->+0x30) is `key`
 // in the list reached through +0x160 then +0x78 (entries at +0x40, count at +0x24); the index (or -1)
-// goes to `out` (fn_7100146d0c and its identical copy fn_71001472b0). Names and layouts are placeholders.
+// goes to `out` (fn_7100146d0c and its identical copy fn_71001472b0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkEntryInner134 {

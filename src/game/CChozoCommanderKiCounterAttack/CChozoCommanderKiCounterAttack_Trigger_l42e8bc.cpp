@@ -1,6 +1,6 @@
 // CChozoCommanderKiCounterAttack's unit: when the tunable flag is on, the cooldown has run out and the player
 // is within range of a commander owner, restarts the cooldown, shakes the boss camera and sends the counter
-// action. Names and layouts are placeholders.
+// action. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

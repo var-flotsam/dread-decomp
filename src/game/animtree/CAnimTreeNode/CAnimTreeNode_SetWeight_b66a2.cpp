@@ -1,5 +1,6 @@
 // animtree::CAnimTreeNode unit (tools/tu_map.py, the name from reflection): stores a value at +0x60 of
-// the child at `index`, then refreshes it (fn_71002df91c) when asked. Names and layouts are placeholders.
+// the child at `index`, then refreshes it (fn_71002df91c) when asked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/animtree/CAnimTreeNode.h"
 #include "types.h"
 

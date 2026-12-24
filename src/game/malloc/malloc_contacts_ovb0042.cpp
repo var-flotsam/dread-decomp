@@ -2,8 +2,9 @@
 // run the test for the pair the other way round and then swap the two per-shape vectors of every
 // contact point found, so they belong to the shapes in the caller's order; the swept ones do the
 // same for a single point found with the step reversed and move it along the step by the time of
-// impact; the capsule tests try the capsule's two end circles and its straight body in turn. Names
-// and layouts are placeholders (the types are declared as src/game/UnkCollisionContacts.cpp does).
+// impact; the capsule tests try the capsule's two end circles and its straight body in turn.
+// Inferred names, layouts and comments are unchecked unless marked
+// (the types are declared as src/game/UnkCollisionContacts.cpp does).
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkVec3_b42.h"

@@ -1,6 +1,6 @@
 // CCharClassSetMaterialPropertyEvent's default constructor (the name from reflection): on the event
 // base (fn_7100067ea4), an empty string id at +0x10, then words 0 and 1 and two cleared words.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

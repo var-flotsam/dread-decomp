@@ -1,6 +1,6 @@
 // CChozoCommanderAuraScratchAttack's unit (tools/tu_map.py unit 645): after the ground attack's step, spawns the
-// unit's object, gives its part of kind 4 the commander AI's area raised by 150 and starts both. Names and layouts
-// are placeholders.
+// unit's object, gives its part of kind 4 the commander AI's area raised by 150 and starts both.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

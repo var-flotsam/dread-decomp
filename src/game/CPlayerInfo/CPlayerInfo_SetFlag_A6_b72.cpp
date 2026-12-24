@@ -1,6 +1,6 @@
 // CPlayerInfo unit (tools/tu_map.py): sets the flag of the entry whose object's word at +0x10 is the key in a
 // packed list (u32 count at +0x90, 0x10-byte entries from +0x94), then recomputes the summary flag at +0x8c as
-// whether any entry's flag is set. Names and layouts are placeholders.
+// whether any entry's flag is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkKeyedObj_A6_b72 {

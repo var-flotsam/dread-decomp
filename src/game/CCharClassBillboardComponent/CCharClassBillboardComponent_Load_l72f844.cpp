@@ -1,6 +1,6 @@
 // CCharClassBillboardComponent's unit (tools/tu_map.py unit 1154): a load step. After the base step, reserves
 // both resource arrays for the billboard count and, for each billboard, resolves the first path (and the
-// second, when it is set) into the first array. Names and layouts are placeholders.
+// second, when it is set) into the first array. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

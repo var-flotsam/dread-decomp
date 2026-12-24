@@ -1,5 +1,5 @@
 // CNavMeshItemStage's unit: whether the navmesh cell of an index links to one of the objects the stage holds.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "types.h"

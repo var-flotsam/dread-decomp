@@ -2,6 +2,7 @@
 // 2 must equal the current value). The value comes from the global manager while it is in a
 // given state (fn_7100df5c38), else from the actor's component found by fn_7100bc7938, else
 // from the object at 0x240 through vf_0x300 (when vf_0x2f8 allows it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

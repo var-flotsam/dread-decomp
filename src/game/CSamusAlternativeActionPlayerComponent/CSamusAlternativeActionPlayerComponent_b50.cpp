@@ -1,7 +1,7 @@
 // CSamusAlternativeActionPlayerComponent unit (tools/tu_map.py). fn_7100712fe4 tells whether an
 // action (its id at +0x30 of the request's +0x0) is allowed: one id needs the power bomb item
 // (ITEM_WEAPON_POWER_BOMB) in the owner's inventory (+0x270 of +0x30), another needs it absent;
-// anything else, or no inventory, is allowed. Names and layouts are placeholders.
+// anything else, or no inventory, is allowed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

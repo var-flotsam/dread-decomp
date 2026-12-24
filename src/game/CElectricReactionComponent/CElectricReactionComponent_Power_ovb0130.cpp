@@ -1,4 +1,5 @@
-// CElectricReactionComponent's unit (tools/tu_map.py, unit 1233). Names and layouts are placeholders.
+// CElectricReactionComponent's unit (tools/tu_map.py, unit 1233).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBossAIComponent.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/UnkTU367.h"

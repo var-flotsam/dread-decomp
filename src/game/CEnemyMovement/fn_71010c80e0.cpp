@@ -1,5 +1,5 @@
 // CEnemyMovement unit: runs the base movement init, then resets the movement state fields.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMovementComponent.h"
 #include "types.h"
 

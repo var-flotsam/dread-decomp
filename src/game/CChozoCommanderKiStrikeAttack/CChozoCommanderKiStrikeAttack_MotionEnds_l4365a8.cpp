@@ -1,6 +1,6 @@
 // CChozoCommanderKiStrikeAttack's unit: reads the motion's end (+0x2c) of the owner's timeline named by
 // the attack's own (vf 0xb0) into +0x64, and the absolute end of timeline 0xf8d5c0f49322e887 into +0x68.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

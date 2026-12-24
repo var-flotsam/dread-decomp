@@ -1,5 +1,6 @@
 // Sets an entry's 4-bit state field to a new value when the owner's list knows that value and
 // the state differs, then, for enabled entries, forwards the type-specific sub-object to the list.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU280.h"
 #include "game/UnkTU311.h"

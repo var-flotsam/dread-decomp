@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent's unit (tools/tu_map.py unit 1251): whether the scenario's shape (+0xf8)
 // touches the player's shape, when the scenario is armed and not blocked. The boxes are compared first, then
-// the shapes are tested with the shape tester (created on first use). Names and layouts are placeholders.
+// the shapes are tested with the shape tester (created on first use).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"

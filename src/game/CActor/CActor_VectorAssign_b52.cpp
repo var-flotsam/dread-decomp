@@ -1,8 +1,8 @@
 // Copy of fn_7101131d60 (src/game/CSpawnPointComponent/CSpawnPointComponent_b42.cpp) in the CActor
 // unit: the copy assignment of a base::global::CRntVector of 0x40-byte entries beside fn_7100246a94
 // (CActor_VectorCopy_b41.cpp): destroy the entries, reserve the other's capacity (entries moved with
-// fn_71002458a4), then append a copy of each entry (fn_7100246ba8). Names and layouts are
-// placeholders.
+// fn_71002458a4), then append a copy of each entry (fn_7100246ba8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkEntry_b41a1.h"
 #include "game/UnkTU341.h"

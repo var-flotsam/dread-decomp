@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The 0x60-byte record UnkFreedVectorPair (two vectors that free their storage when destroyed,

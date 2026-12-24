@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system): makes a shader program the current one: binds it, looks up its uniforms'
 // locations and sets the ones that hold for the whole pass. Without a usable program, forgets the current one.
-// True when a program was bound anew. Names and layouts are placeholders.
+// True when a program was bound anew. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/tunable/CTunable.h"
 #include "engine/UnkGfxResolutionScale.h"

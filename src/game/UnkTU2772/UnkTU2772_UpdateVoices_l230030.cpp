@@ -1,5 +1,5 @@
 // nn::atk unit 2772: updates every voice of a voice list and brings its audio voice's play state in line with the
-// requested one. Names and layouts are placeholders.
+// requested one. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/audio.h>
 
 #include "types.h"

@@ -1,6 +1,6 @@
 // behaviortree::CGoToPointAction's unit: reads the action's target point and, unless the owner is there or already on
 // its way, plans a path to it from where the owner stands and asks the navigation to follow it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"

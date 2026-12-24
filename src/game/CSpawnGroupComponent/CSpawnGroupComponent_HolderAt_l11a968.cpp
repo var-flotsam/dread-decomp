@@ -1,5 +1,6 @@
 // CSpawnGroupComponent's unit: the holder (a callback set, vtable g_unk_7101cb2880) at an index of an array
-// of them, growing the array up to it when the index is past the end. Names and layouts are placeholders.
+// of them, growing the array up to it when the index is past the end.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkCallbackSetGrow.h"
 #include "game/UnkSpawnHolder.h"

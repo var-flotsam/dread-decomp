@@ -1,6 +1,6 @@
 // The grapple beam's swing unit: starts a swing. Gives the grapple state its parameters from the tunable, picks the
 // short or the long rope by where the grapple point is, faces Samus to it and starts the state.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

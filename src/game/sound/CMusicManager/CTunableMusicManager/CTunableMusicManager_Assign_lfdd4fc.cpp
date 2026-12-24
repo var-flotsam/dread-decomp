@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: copy-assignment of the music entries' file-path list
 // (game/sound/UnkMusicPathVec.h): destroys its records, then reserves the other's capacity and appends a
-// copy of each. Names and layouts are placeholders.
+// copy of each. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/sound/UnkMusicPathVec.h"
 #include "types.h"
 

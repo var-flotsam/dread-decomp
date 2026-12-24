@@ -3,7 +3,8 @@
 // fn_710117ae38 says no for "open"/"opened" (or "close"/"closed"), send it "open" (or "close") with
 // mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), with second descriptor g_anim_time_ref_to_end_fraction instead
 // when fn_710117ae38 says yes for the other one; then give the owner's weak target (fn_71002b3b84) a
-// hash (fn_71009c0f1c), clear +0x1ec and set +0x1e9. Names are placeholders.
+// hash (fn_71009c0f1c), clear +0x1ec and set +0x1e9.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CNavMeshItemComponent.h"

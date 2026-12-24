@@ -1,7 +1,7 @@
 // UnkTU257 (tools/tu_map.py unit 257): sets a label node's text (the layout text at +0xb0) and counts
 // its visible characters: a control character 1 to 9 (not the one right after another) and colour
 // tags "{c<digit>}" are not counted.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU257.h"
 #include "types.h"

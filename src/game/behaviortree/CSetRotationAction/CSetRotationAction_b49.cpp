@@ -1,7 +1,7 @@
 // behaviortree::CSetRotationAction (tools/tu_map.py): the node's update. Takes the owner's (+0x18)
 // angles (its transform at +0x38, game/UnkXformNode.h), replaces each component whose flag is set
 // (+0x2c..+0x2e) by the node's value (+0x30..+0x38), stores them back, marks the owner's +0x3c0 and
-// returns 5 (done). Names and layouts are placeholders.
+// returns 5 (done). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

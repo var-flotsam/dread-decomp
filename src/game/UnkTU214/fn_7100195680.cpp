@@ -1,6 +1,6 @@
 // UnkTU214 (tools/tu_map.py unit 214): the constructor of a 0x140-byte child object: its base
 // (fn_710019e76c), then its own vtable, a few scale and colour settings and an identity matrix.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU226.h"
 #include "types.h"
 

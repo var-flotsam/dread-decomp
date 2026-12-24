@@ -1,6 +1,6 @@
 // Unit 110 (2D geometry): a moving point against an axis-aligned box (slab clipping). On a hit it
 // fills the contact: the entry point, the travel direction, the box face's normal and the
-// fraction of the path. Names and layouts are placeholders.
+// fraction of the path. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,7 +1,7 @@
 // Three setters that store `true` under a property of the "USER_DATA" section of the
 // singleton's data (unless that data is locked at 0xe8), then tell the singleton (created on
 // first use) through fn_7101203854. Three getters read the same properties (false when the
-// section is missing).
+// section is missing). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

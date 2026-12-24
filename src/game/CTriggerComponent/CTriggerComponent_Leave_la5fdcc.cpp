@@ -1,6 +1,6 @@
 // CTriggerComponent's unit (tools/tu_map.py unit 1578): an actor leaves the trigger. Its record is
-// removed, the actor's list of triggers and, for the player, the game manager are updated. Names and
-// layouts are placeholders.
+// removed, the actor's list of triggers and, for the player, the game manager are updated.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/global/CStrId.h"
 #include "game/CPlayerInfo.h"

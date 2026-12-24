@@ -1,6 +1,6 @@
 // From unit 2547 of tools/tu_map.py (0x7100ddb4f0-0x7100ddbcec, no reflected class): helpers that walk the
 // central-unit list fn_7100772c98 returns (as the darkness events do) and act on each entry's object
-// (+0x10), skipping empty entries. Names and layouts are placeholders.
+// (+0x10), skipping empty entries. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAudioComponent.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkTU1176.h"

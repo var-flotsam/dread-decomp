@@ -1,6 +1,6 @@
 // CInfesterBallAIComponent's unit: the rolling ball's collision handler. On a polygon edge it picks a
 // bounce, a turn or a climb by the edge normal, remembering where each last happened; on a kind-4
-// shape it hands over to the death or the end step. Names and layouts are placeholders.
+// shape it hands over to the death or the end step. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

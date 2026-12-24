@@ -1,6 +1,6 @@
 // GUI::CContinueGameButton (unit 1657): continues the game from the main menu's save slot for the
 // current profile, or starts a new game; either way the profile gets a new id (a UUID kept in the
-// profile blackboard). Names and layouts are placeholders.
+// profile blackboard). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

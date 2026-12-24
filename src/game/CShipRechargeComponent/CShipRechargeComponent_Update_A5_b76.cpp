@@ -7,7 +7,7 @@
 // come first, in the order the functions appear here, and the 0x70-byte sound descriptions after them.
 // A function built apart would find its description right after its own guards.
 //
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

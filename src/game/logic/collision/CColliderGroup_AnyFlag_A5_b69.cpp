@@ -1,7 +1,7 @@
 // game::logic::collision::CColliderGroup: its flag at +0x6b becomes whether any child collider in the
 // inline list at +0x124 (a u32 count followed directly by the pointers, at +0x128) has the same flag
-// set. The group is a collider itself, so the flag is re-stored after every child. Names and layouts
-// are placeholders.
+// set. The group is a collider itself, so the flag is re-stored after every child.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkColliderBase_A5_b69 {

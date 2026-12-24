@@ -1,8 +1,8 @@
 // The in-place constructor (fn_0x28 of the reflected class in src/reflection/class_descriptors_00.cpp, tag
 // 71003ecb04) of the 0x30-byte record whose move assignment is src/game_s2/fn_71003eeca8.cpp, value-initialised (the
 // whole record is cleared first): an array (CRntVector, flags 0xf) and a default string id at +0x28 (the pool is
-// created first if there is none). Defined under the `void()` symbol the descriptor declares. Names and layouts
-// are placeholders.
+// created first if there is none). Defined under the `void()` symbol the descriptor declares.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

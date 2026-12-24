@@ -1,6 +1,6 @@
 // CMinimapData's unit (2563): erases one element of an array of string-id vectors with a string id per
 // element alongside: the element is freed and the last one moved into its place. Returns the element's
-// slot. Names and layouts are placeholders.
+// slot. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

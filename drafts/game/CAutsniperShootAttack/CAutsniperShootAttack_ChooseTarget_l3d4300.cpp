@@ -1,7 +1,7 @@
 // CAutsniperShootAttack unit: the position an autsniper moves to for its shot. The two outlines around its target
 // are met with its own path and the meeting point nearer the target is taken, pushed out along the path's normal;
 // a place that jumps from the last one while a meeting point is still near that keeps the last one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

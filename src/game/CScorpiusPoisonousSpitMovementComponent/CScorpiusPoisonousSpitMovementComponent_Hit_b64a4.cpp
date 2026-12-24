@@ -1,6 +1,7 @@
 // CScorpiusPoisonousSpitMovementComponent unit (tools/tu_map.py, the name from reflection): rejects
 // hits once done (+0x5d8) and on the object held at +0x230 (+0x10); otherwise forwards to
-// fn_7100ac4ec0 and then notes the hit (fn_71006993e0). Names and layouts are placeholders.
+// fn_7100ac4ec0 and then notes the hit (fn_71006993e0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CProjectileMovement.h"
 #include "game/CScorpiusPoisonousSpitMovementComponent.h"
 #include "types.h"

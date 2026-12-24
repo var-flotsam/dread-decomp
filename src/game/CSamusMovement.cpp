@@ -1,6 +1,6 @@
 // CSamusMovement's unit (tools/tu_map.py unit 1501: 0x71009dc3bc-0x71009f16a8).
-// Holds fn_71009e0160: the per-frame update of the legs' override state. Names and layouts are
-// placeholders.
+// Holds fn_71009e0160: the per-frame update of the legs' override state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"

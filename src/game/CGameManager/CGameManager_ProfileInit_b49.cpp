@@ -2,7 +2,8 @@
 // profile file's name parts ("game", ".bmssv" at +0xc78 and +0xca8; the two names held in
 // g_unk_7101aa99b0 and g_unk_7101aa99b8 at +0x8a0 and +0x8d0), then tells the user data's owner
 // (created on first use; fn_7101203768), finishes the pending profile operation (fn_7100dee46c) and
-// hands the owner a callback (fn_7100df81fc through fn_71012037bc). Names and layouts are placeholders.
+// hands the owner a callback (fn_7100df81fc through fn_71012037bc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"

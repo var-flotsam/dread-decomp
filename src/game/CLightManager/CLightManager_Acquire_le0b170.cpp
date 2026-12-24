@@ -1,6 +1,6 @@
 // CLightManager's unit (2556): looks up the entry a device path names in the manager's map of path-keyed
 // entries and returns a handle to its resource, counting one more user; an empty handle when the path is
-// empty or not in the map. Names and layouts are placeholders.
+// empty or not in the map. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdPathPair.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/file/UnkPathId_ovb0109.h"

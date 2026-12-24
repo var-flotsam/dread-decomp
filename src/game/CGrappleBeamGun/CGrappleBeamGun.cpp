@@ -3,7 +3,7 @@
 // registered with the game manager's points (fn_71011a2770); the hooked object at +0x1888 is released
 // (fn_71008189a4) and its damage request at +0x348 set to the gun's value (virtual slot 48); then the
 // release sound plays at the hooked object's position when the owner has its component at +0x1e0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CAbilityEnergyWave.h"

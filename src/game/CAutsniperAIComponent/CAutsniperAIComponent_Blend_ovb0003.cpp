@@ -4,7 +4,7 @@
 //   down to 0 (fn_71003db3cc), state 1 up to 1 (fn_71003db2c4); then fn_71003dace0.
 // - fn_71003dace0: sets the mover's velocity along the owner's x axis.
 // - fn_71003db6e0: on a state change from 2 to 1, raises a flag of the owner's object at +0x240.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

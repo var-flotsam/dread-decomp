@@ -1,5 +1,5 @@
 // CBreakableTileGroupComponent's unit (tools/tu_map.py): puts a moved or a copied 16-byte entry into an array
-// at an index, shifting the later entries up. Names and layouts are placeholders.
+// at an index, shifting the later entries up. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorInsertValue.h"
 #include "types.h"

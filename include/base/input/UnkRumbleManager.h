@@ -5,8 +5,8 @@
 // CRumbleManager is the hint, the exact type of this object is unverified). It owns the
 // vibration graph of the controllers (nn::hid mixers, targets and node connections, declared in
 // base/input/UnkHidVibration.h) and
-// two hash maps. Only what the constructor fn_71000733e4 initialises is spelled out; names and
-// layout are placeholders.
+// two hash maps. Only what the constructor fn_71000733e4 initialises is spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"

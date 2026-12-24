@@ -1,6 +1,7 @@
 // Unit 2737 (a scheduler of timed objects, no reliable name): three singly linked lists of objects
 // (all of them, those waiting to join, those that have finished): the move to the finished list, the
-// queueing of a new object, the destruction of the finished objects and the destructor. Names and layouts are placeholders.
+// queueing of a new object, the destruction of the finished objects and the destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2662.h"

@@ -1,7 +1,7 @@
 // CChozoCommanderAttack unit (tools/tu_map.py unit 644): after the base reset (fn_71003609b8), when the owner's
 // AI component is a CChozoCommanderAIComponent, reads the owner's current animation id (kind
-// 0x71b15e29dc542a11) and sends one of two requests (fn_7100426b54, mode 1) by it. Names and layouts are
-// placeholders.
+// 0x71b15e29dc542a11) and sends one of two requests (fn_7100426b54, mode 1) by it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

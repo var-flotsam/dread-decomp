@@ -1,6 +1,6 @@
 // Unit 2666 Lua bindings: entity lookups by name (the name's string-id hash and the kind
 // g_unk_71727bebb8), a component type check, a spawn placement, entity sound pitch/volume and the
-// in-game time preset. Names and layouts are placeholders.
+// in-game time preset. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/file/UnkFileDevice.h"

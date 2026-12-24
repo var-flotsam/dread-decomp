@@ -1,6 +1,6 @@
 // CPowerBeamGun's unit: after the base step, releases the power beam's effects from the effect cache
-// of the lazily created model manager, once registered (flag at +0x1870). Names and layouts are
-// placeholders.
+// of the lazily created model manager, once registered (flag at +0x1870).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CGun.h"

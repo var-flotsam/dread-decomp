@@ -1,6 +1,7 @@
 // UnkTU2730 (tools/tu_map.py unit 2730): marks `name` as seen: stores 1 under its sub-id of the cutscene
 // definition in the section the id at +0xb18 names, in the game manager's blackboards at +0xab0 and
-// +0x968, then resets that id and appends `name` to the list at +0xae8. Names and layouts are placeholders.
+// +0x968, then resets that id and appends `name` to the list at +0xae8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,5 +1,6 @@
 // Adds or updates an entry (key, two ids, two 4-float values, a weight) in a fixed table of 50,
 // reusing the last entry with the same key and ids, then pushes the first value to the target slot.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1273.h"
 #include "types.h"
 #include "base/global/CStrId.h"

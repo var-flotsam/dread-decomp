@@ -1,5 +1,6 @@
 // Assignments of a pair of values held either in place or by reference (state 2), from another
 // such pair: read and written through the state-dependent accessors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkAssignedString.h"
 

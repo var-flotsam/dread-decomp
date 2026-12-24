@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A 0x50-byte element (a vtable, a sub-object copied by fn_71003c00b0, a flag byte and cleared

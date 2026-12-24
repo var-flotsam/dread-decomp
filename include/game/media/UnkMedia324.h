@@ -3,7 +3,8 @@
 // The media instance of units 324 and 330 (tools/tu_map.py; what src/base/spatial/UnkModelInstanceSet.cpp
 // calls UnkMediaInstance): a state at +0x2c with the one it left at +0x30, an array of tracks, listeners
 // told of each state change under the inner lock (+0x940), the outer lock (+0x960), a ring of queued
-// commands and the player at +0xad8. Names are placeholders; the offsets are the ones the functions of
+// commands and the player at +0xad8. Inferred names, layouts and comments are unchecked unless marked;
+// the offsets are the ones the functions of
 // both units read.
 #include <nn/os.h>
 

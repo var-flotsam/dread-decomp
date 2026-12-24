@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): the confirm event of a map page. Toggles the selected record's id
-// in the page's list of shown ids, or clears the list, then closes the page. Names and layouts are placeholders.
+// in the page's list of shown ids, or clears the list, then closes the page.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

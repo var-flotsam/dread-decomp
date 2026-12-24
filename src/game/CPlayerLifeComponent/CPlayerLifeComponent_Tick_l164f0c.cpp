@@ -1,5 +1,6 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): counts down the hit flash and the grace
-// period, and switches the low-life timeline ids on the model updater. Names and layouts are placeholders.
+// period, and switches the low-life timeline ids on the model updater.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

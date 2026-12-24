@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A read-only three-float vector in .rodata, (1, 1, 1), right after the zero vector g_unk_710164779c

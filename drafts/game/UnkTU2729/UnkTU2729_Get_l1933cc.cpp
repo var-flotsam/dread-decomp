@@ -1,6 +1,6 @@
 // From unit 2729: looks up the counted object cached for an entry's key (a chained hash map hashed by the
 // two halves of the key's 64-bit id), building and caching it on a miss, and returns a reference to it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/CActorDef.h"

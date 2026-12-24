@@ -2,7 +2,7 @@
 // (when +0x180 says it did): vf_0x40, the GUI root is told the object lost the focus when it has it,
 // the object at +0x128 and each condition (+0x100 many, from +0x104, an unaligned array of pointers,
 // as in CDisplayObject.cpp) are deleted through their vtables, the count and the flag are cleared, then
-// vf_0x48. Names and layouts are placeholders.
+// vf_0x48. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"

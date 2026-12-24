@@ -1,6 +1,6 @@
 // CRodotukSuckAttack: starts the attack when the owner's AI component is a CRodotukAIComponent,
 // with two values read from the component (chosen by the flag at +0x68) and a third one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

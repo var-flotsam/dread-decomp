@@ -1,6 +1,6 @@
 // The CScenario unit: looks `*key` up in the three arrays of 0x60-byte groups of the object behind the
 // game manager's +0x608 (game/UnkGameManager.h), each group searched by fn_71002636b0; null when no
-// group has it. Names and layouts are placeholders.
+// group has it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 
 struct UnkScenarioGroup_011a3d74 {

@@ -1,6 +1,6 @@
 // COmniLightComponent (unit 1390): after the base update, follows the owner's position (the
 // translation column of its transform) and reports each change through vtable slot 0x168.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CComponent.h"
 #include "types.h"

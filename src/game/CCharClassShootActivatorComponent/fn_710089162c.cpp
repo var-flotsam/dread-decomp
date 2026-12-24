@@ -1,4 +1,5 @@
 // Return copies of a pair of static ids: a string id and a file path id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

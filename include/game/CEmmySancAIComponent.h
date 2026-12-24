@@ -2,7 +2,7 @@
 
 // CEmmySancAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 793,
 // 0x71004fe8e8-0x71005005f8). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 extern void* g_unk_7101a46180[];

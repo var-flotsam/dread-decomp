@@ -1,6 +1,6 @@
 // Unit 2702 (a CAIComponent): picks the attack named by the current entry (+0x1610's id at +0x4e8; the
 // first attack when it has none), checks it on a query built from the AI's attack parameters and resets
-// (slot 0x720) when there is none or it fails. Names and layouts are placeholders.
+// (slot 0x720) when there is none or it fails. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

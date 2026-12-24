@@ -1,5 +1,6 @@
 // GUI::CDisplayObjectDef's unit: reads a keyed collection from the reader: the element count, then for
-// each element its key (a map's own, else its index) and its object. Names and layouts are placeholders.
+// each element its key (a map's own, else its index) and its object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

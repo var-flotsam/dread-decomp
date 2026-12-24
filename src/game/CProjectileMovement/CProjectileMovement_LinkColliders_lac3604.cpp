@@ -1,6 +1,6 @@
 // CProjectileMovement (unit 1623): looks up the owner's two collision objects named by the
 // definition's ids at +0x108 and +0x110 and keeps weak references to them at +0x4a8 and +0x4b0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"

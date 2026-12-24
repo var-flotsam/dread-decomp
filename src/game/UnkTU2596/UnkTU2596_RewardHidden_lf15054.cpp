@@ -1,6 +1,6 @@
 // Unit 2596: whether an ending reward ("0_OK" to "1_EXCELLENT") is still hidden: reads the hidden
-// flags from the profile blackboard and picks the reward's (hidden when it has none). Names and
-// layouts are placeholders.
+// flags from the profile blackboard and picks the reward's (hidden when it has none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

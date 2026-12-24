@@ -1,5 +1,5 @@
 // game::logic::collision::CCapsuleShape2D's unit: moves the capsule's centre (+0xa8) by `delta`, then
-// lets it update (vf_0x80). Names and layouts are placeholders.
+// lets it update (vf_0x80). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShapeDelta2D {

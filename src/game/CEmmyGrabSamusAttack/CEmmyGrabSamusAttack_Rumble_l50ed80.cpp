@@ -1,5 +1,5 @@
 // CEmmyGrabSamusAttack's unit: plays the "grab hand two" vibration on the attack's owner.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkHandle.h"

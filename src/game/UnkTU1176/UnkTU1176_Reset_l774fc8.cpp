@@ -1,7 +1,7 @@
 // Unit 1176 (near CCentralUnitComponent): after the base step clears the counter at +0x788, turns the first
 // target's part on, takes the second target's weak handle into +0x700, hands the third target's door lock to the
 // owner's component when that is a CEmmyAIComponent, refreshes the owner's state and the map, and asks the state
-// machine for state 5 when the mode is 1. Names and layouts are placeholders.
+// machine for state 5 when the mode is 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

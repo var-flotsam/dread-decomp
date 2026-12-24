@@ -1,5 +1,5 @@
 // CQuetzoaChargeAttack: computes a direction towards the target actor's position, mirrored by the sign of an input,
-// if its elevation is within limits. Names and layouts are placeholders.
+// if its elevation is within limits. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkActor.h"

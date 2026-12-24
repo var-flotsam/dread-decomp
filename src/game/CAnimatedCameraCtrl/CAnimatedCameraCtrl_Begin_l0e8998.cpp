@@ -1,7 +1,6 @@
 // CAnimatedCameraCtrl unit (tools/tu_map.py unit 2692): starts the camera: clears the flags, takes the
 // sub-area manager's current name and enables it, then, with an animation, starts its blend and runs the start
-// script and callback, else runs the end step. Names and layouts
-// are placeholders.
+// script and callback, else runs the end step. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

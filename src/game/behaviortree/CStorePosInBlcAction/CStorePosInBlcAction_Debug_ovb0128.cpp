@@ -1,7 +1,7 @@
 // behaviortree::CStorePosInBlcAction's unit (tools/tu_map.py, unit 463): the node's debug text: the source
 // ("Owner" without a property id at +0x38, else the blackboard value it names through fn_7100395044, or
 // "Unknown" when that fails), " Position -> ", then the name of the target at +0x30 (its pooled data's text,
-// counting the read). Names and layouts are placeholders.
+// counting the read). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

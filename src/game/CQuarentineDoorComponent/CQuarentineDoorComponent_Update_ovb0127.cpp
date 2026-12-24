@@ -2,7 +2,8 @@
 // and the owner's animation reaches the event 0xf4061ff25a2163d6 (fn_71011782ec), runs fn_71007df12c(1)
 // and clears the flag. Then, when the player's shape is outside the box at +0x7c and inside the one
 // at +0x8c (fn_710012b330, as the sensor door of src/game/UnkStateMachineSetA5_b61.cpp tests it), asks the
-// state machine (+0xa0) for state 2 and clears the flag at +0x2a0. Names and layouts are placeholders.
+// state machine (+0xa0) for state 2 and clears the flag at +0x2a0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"

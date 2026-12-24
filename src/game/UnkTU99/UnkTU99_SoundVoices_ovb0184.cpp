@@ -1,6 +1,7 @@
 // Unit 99 (the sound system's, reflected as base::snd::CSoundSystemATK::CTunableSoundSystemATK): the
 // effect-slot setters (fn_7100100628, fn_7100100734, fn_71000fb9f4), a value fading towards a target
-// (fn_71000f5260) and the frame-time accumulator (fn_71000f6770). Names and layouts are placeholders.
+// (fn_71000f5260) and the frame-time accumulator (fn_71000f6770).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include <nn/util.h>
 

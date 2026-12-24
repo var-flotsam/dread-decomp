@@ -1,6 +1,7 @@
 // CWeightActivablePropComponent's unit: the destructor. Stores the vtable, resets the string-id table at
 // +0x210 and the string id at +0x208, detaches the listener at +0x1e0, clears the state members and two
-// reflected values, then runs the component destructor. Names and layouts are placeholders.
+// reflected values, then runs the component destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

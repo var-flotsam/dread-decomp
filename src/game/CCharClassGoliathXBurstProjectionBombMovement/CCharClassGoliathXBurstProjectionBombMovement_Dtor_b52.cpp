@@ -2,7 +2,7 @@
 // CCharClassGrappleBeamComponent_Dtor_b49a3.cpp) in CCharClassGoliathXBurstProjectionBombMovement's
 // unit: two identical deleting destructors of the object fn_7100589b94 destroys (the string id at
 // +0xd8 released, the strings at +0x98 and +0x68 destroyed, the base destructor fn_710097b294, then
-// operator delete). Names and layouts are placeholders.
+// operator delete). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassGoliathXBurstProjectionBombMovement.h"

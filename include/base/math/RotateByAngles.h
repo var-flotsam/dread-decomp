@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A vector turned by three angles (radians): about z, then x, then y, the z and x turns skipped when their

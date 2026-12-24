@@ -1,5 +1,6 @@
 // CTrainWithPortalUsableComponent unit (tools/tu_map.py): resolves the handle at +0x5a8 (source +0x578,
-// state +0x5a0) and gives the actor it names one of two timeline keys. Names and layouts are placeholders.
+// state +0x5a0) and gives the actor it names one of two timeline keys.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"

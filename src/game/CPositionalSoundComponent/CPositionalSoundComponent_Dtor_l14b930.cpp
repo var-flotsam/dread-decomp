@@ -1,6 +1,6 @@
 // CPositionalSoundComponent unit (tools/tu_map.py, the name from reflection): the destructor. Both
 // sound handles are stopped, the shared object at +0xc8 is released, then the ids, then the base.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"

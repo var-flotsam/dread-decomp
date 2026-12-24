@@ -1,5 +1,5 @@
 // Unit 376: whether a two-ended navmesh link can be used under the caller's flags, blocked sides,
-// allowed vertices and width. Names and layouts are placeholders.
+// allowed vertices and width. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU367.h"

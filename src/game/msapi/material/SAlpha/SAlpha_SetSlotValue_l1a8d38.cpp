@@ -1,5 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): finds the entry with an index in the
-// group of a kind, clears its resource and path, and sets its value. Names and layouts are placeholders.
+// group of a kind, clears its resource and path, and sets its value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"

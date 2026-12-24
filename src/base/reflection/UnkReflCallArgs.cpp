@@ -1,7 +1,7 @@
 // From unit 94 of tools/tu_map.py (0x71000efdb0-0x71000f3410, no class hint): binding the arguments
 // of a reflected call. A callee's parameters are listed by name and type (fn_710009b050, the same
 // list an enum's values give); the first may be the index or key ("uIdx" or "sKey", by the caller's
-// mode) and the next the object's type ("oType"). Names and layouts are placeholders.
+// mode) and the next the object's type ("oType"). Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_71000f01d0.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

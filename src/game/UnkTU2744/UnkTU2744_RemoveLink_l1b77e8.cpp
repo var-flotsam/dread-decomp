@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): removes the entry for an object from a list of counted weak references
-// (the first one that points at the same object as the given one; the ends are tried first). Names and layouts are
-// placeholders.
+// (the first one that points at the same object as the given one; the ends are tried first).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2744.h"
 #include "game_s2/WeakHandle.h"

@@ -1,6 +1,6 @@
 // Unit 2506: adds `member`'s weak handle to the group kept for `owner`'s weak handle, making the
 // group first when there is none, unless the group holds it already or is full.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"

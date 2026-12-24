@@ -1,5 +1,6 @@
 // Static initialiser: constructs two string-id globals in place (registering their destructors
 // with atexit), then registers 1 class: "EExecutionReturnValue".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

@@ -2,7 +2,7 @@
 
 // UnkTU437: functions and globals of this translation unit that other files use (tools/tu_map.py unit 437,
 // 0x710033fe10-0x710035962c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // The static initialiser of base::animation::CBlendSpaceResource's unit (helpers in game/UnkTUInit.h): the header
 // ids in the other order with the function records, the class and its blend targets' vector, and the resource
 // type (two source extensions) added to its registry (as in fn_7100005700.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResType.h"

@@ -1,5 +1,6 @@
 // CGrabComponent unit (tools/tu_map.py unit 2709): per-frame update of a grab; advances both actors'
-// animations and drops the grab when a side leaves its grab track. Names and layouts are placeholders.
+// animations and drops the grab when a side leaves its grab track.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"

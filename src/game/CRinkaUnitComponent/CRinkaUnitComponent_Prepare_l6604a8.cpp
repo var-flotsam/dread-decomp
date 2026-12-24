@@ -1,6 +1,6 @@
 // CRinkaUnitComponent (tools/tu_map.py unit 981): advances the preparation timer, tints the model from white
 // towards a bright colour as it goes, and once the tunable's fPreparationTime has passed asks the state
-// machine for state 3. Names and layouts are placeholders.
+// machine for state 3. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/CRinkaUnitComponent.h"

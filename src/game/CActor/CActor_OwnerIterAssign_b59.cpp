@@ -1,8 +1,8 @@
 // CActor's unit (tools/tu_map.py unit 341): the move assignment (reflection slot 0x50 of
 // class_descriptors_00.cpp) of a cached iterator value (base::UnkIterValue, base/UnkCollectionIter.h)
 // over an array of owning pointers (CActor_OwnerArrayIter_b49.cpp's element): the index is copied and
-// the owned object taken over; the object replaced is told first (vf_0x90) and then deleted. Names
-// are placeholders.
+// the owned object taken over; the object replaced is told first (vf_0x90) and then deleted.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "types.h"
 

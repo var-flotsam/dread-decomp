@@ -1,6 +1,7 @@
 // Chozo warrior X ultimate grab: after fn_7100489f3c, with the flag at 0x132 set the owner's
 // Chozo warrior X AI component (when the object at 0x240 is one) goes to fn_710048fc80;
 // otherwise the object at 0x1d0 (when there is one) gets the tunable duration at 0x2c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"

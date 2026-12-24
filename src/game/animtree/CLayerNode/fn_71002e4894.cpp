@@ -1,6 +1,6 @@
 // Constructor of an object derived from fn_71002dba08's: sets its vtable, clears 0x28..0x37, builds
 // a growable array at +0x38 (flags 0x40) with room for two elements, clears +0x60 and +0x68, sets
-// its final vtable and finishes in fn_7100023854.
+// its final vtable and finishes in fn_7100023854. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

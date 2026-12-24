@@ -1,5 +1,6 @@
 // CEnemyMovement's unit. fn_71010ca5d8: whether the owner has to turn round: its facing is compared with the
-// movement's direction, taken from the turn track's motion when it can reverse. Names and layouts are placeholders.
+// movement's direction, taken from the turn track's motion when it can reverse.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"

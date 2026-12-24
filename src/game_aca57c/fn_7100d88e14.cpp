@@ -1,6 +1,7 @@
 // A copy of fn_71002475b0 (src/game_71001e2acc/fn_71002475b0.cpp) with its own sync function and set
 // class: Begin of a reflected array of callback sets without the value after each set, whose sets are
-// UnkCallbackSet_7101a33fa0 (game/UnkCallbackSet_7101a33fa0.h; fn_7100d88e14). Names are placeholders.
+// UnkCallbackSet_7101a33fa0 (game/UnkCallbackSet_7101a33fa0.h; fn_7100d88e14).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackBase.h"

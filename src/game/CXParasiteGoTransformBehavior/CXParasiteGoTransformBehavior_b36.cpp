@@ -1,7 +1,7 @@
 // Two identical copy assignments in the CXParasiteGoTransformBehavior unit (as those of
 // CXParasiteGoSpawnBehavior.cpp): the three words at +0x8 are copied as a block, then the handle at
-// +0x58, the word at +0x50, the array at +0x28 and the member at +0x60 are assigned. Names and
-// layouts are placeholders.
+// +0x58, the word at +0x50, the array at +0x28 and the member at +0x60 are assigned.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "game/UnkTU341.h"

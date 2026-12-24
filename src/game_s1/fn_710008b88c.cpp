@@ -1,5 +1,6 @@
 // Constructor of a 0xb0-byte state object: three allocator handles, counters and flags set to
 // their defaults, and an embedded sub-object at +0x58.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/file/UnkFileDevice.h"
 #include "game/UnkState_0xb0.h"

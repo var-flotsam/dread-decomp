@@ -1,5 +1,5 @@
 // CAbilityGhostAura unit: how far into an animation (by its key) the motion stays at or above a sideways
-// threshold, capped for two animations. Names and layouts are placeholders.
+// threshold, capped for two animations. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CAnimationComponent.h"

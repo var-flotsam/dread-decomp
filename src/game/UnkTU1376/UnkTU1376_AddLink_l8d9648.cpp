@@ -1,6 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): adds a navigation link to the door between the ends of two
 // paths. Each end is the cell side at one end of its path, snapped round the corner towards the other
-// end; the link is named after the door's entity and a label. Names and layouts are placeholders.
+// end; the link is named after the door's entity and a label.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <cstdio>
 
 #include "base/UnkCountedArray.h"

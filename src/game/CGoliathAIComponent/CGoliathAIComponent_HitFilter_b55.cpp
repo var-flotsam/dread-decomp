@@ -2,7 +2,7 @@
 // info's flag (bit 6 of +0xb5) is set and the owner's collision container (+0x2a0) maps the hit
 // target's +0x10 to a non-empty id whose text contains the text of the id at 0x71726e6740, it
 // clears *out and returns 1; otherwise it defers to fn_71011061ac. Both ids' counts at +0x44 are
-// raised and never lowered, as in the original. Names and layouts are placeholders.
+// raised and never lowered, as in the original. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"

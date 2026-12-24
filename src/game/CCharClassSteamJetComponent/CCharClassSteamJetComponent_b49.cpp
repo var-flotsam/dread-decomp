@@ -2,7 +2,8 @@
 // lists of parts (+0x90, count +0x98: vtable slot 0x168; +0xb8, count +0xc0: slot 0x170 with 1 - progress)
 // and, once it reaches 1, stores true under the property g_unk_717272c420 in the current scenario's
 // blackboard section (keys at +0x1d0, count +0x1d8, values at +0x1c8; lookup and setter as in
-// src/game/CActionSwitcherComponent/CActionSwitcherComponent_b48.cpp). Names and layouts are placeholders.
+// src/game/CActionSwitcherComponent/CActionSwitcherComponent_b48.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

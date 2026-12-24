@@ -1,6 +1,6 @@
 // CGoliathXBurstProjectionBombsAttack unit: picks the side of the attack. When the owner has a
 // CGoliathXAIComponent, the target in front of the owner (or, by a 30% chance, behind it the first time)
-// selects one id; otherwise the other. Names and layouts are placeholders.
+// selects one id; otherwise the other. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVectorOps.h"

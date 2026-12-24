@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py, unit 977): steers one swarm member towards its
 // place in the group: turns its heading (in 1/255 turns at +0x168) towards the place, at most the
-// controller's turn rate, eases its speed (+0x160) and moves it. Names and layouts are placeholders.
+// controller's turn rate, eases its speed (+0x160) and moves it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/StartColorFadeFromToOverTime.h"

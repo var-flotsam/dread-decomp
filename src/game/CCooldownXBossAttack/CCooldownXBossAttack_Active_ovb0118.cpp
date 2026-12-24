@@ -1,7 +1,7 @@
 // CCooldownXBossAttack's unit (tools/tu_map.py): fn_71004c1f18 and fn_71004c1e08 set and clear the
 // flag at +0x60 and, when it changes, set the timeline id of the attack's two tracks (the hashes at
 // +0x30 of the +0xf0 and +0xf8 entries of the attack's definition at +0x28) on the owner's timeline
-// (+0x2e8) to the all-flags mask. Names and layouts are placeholders.
+// (+0x2e8) to the all-flags mask. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkTimelineCalls.h"

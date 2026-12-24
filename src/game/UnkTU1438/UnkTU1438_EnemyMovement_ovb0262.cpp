@@ -1,7 +1,7 @@
 // Unit 1438 (CCharClassEnemyMovement): the movement's constructor and destructor. The walking animation
 // ids (a CEnemyMovementWalkingAnims at +0x80, as src/game/CEnemyMovementWalkingAnims/
 // CEnemyMovementWalkingAnims_Ctor_A5_b68.cpp builds it) and the id record at +0xc0 sit between the base
-// part and the movement's own settings and ids. Names and layouts are placeholders.
+// part and the movement's own settings and ids. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

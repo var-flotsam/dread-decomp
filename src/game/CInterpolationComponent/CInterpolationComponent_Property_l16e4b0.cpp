@@ -1,6 +1,7 @@
 // CInterpolationComponent's unit (tools/tu_map.py unit 2718): the property handler for the position
 // (+0x40) and angles (+0x4c) ("o" vectors): writes the value out or reads it in; any other property
-// goes to the base component's handler (fn_71010c4250). Names and layouts are placeholders.
+// goes to the base component's handler (fn_71010c4250).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkComponent.h"

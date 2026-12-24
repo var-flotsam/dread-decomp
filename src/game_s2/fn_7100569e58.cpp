@@ -1,5 +1,6 @@
 // Constructor of a record that starts with a 4x4 identity matrix (floats 0, 5, 10 and 15 are one)
 // followed by a string id left as the empty string. The zero floats are written as 8-byte words.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

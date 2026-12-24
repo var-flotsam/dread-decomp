@@ -1,6 +1,6 @@
 // CAutclastChargeAttack unit: whether the wall the autclast stands on runs straight far enough both ways. The
 // wall is followed back, then forward, round its corners; it fails where a wall turns away from the way the
-// autclast faces. Names and layouts are placeholders.
+// autclast faces. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

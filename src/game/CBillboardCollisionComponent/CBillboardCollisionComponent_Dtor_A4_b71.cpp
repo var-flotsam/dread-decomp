@@ -1,7 +1,7 @@
 // CBillboardCollisionComponent's unit (tools/tu_map.py unit 1151): a destructor of a class with a second
 // base at +0x40 (vtable 0x7101a6d048, second table at +0x1b8): a callback link at +0x1b8, plain arrays at
 // +0x190 and +0x168, a keyed table at +0x140, refcounted pointers at +0x138 and +0x130, then the base's
-// destructor fn_7100860364. Names are placeholders.
+// destructor fn_7100860364. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU883.h"

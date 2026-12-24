@@ -1,6 +1,6 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Stops the player given, if the
 // table holds a non-null player under it, marks it (+0x9e), and removes its entry by moving the last
-// entry into its place. Names and layouts are placeholders.
+// entry into its place. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRumblePlayer_l06f914 {

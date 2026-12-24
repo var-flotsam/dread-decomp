@@ -1,5 +1,6 @@
 // CMorphBallMovement's unit (tools/tu_map.py): with the flag at +0xf9 set, clears it and calls the
-// virtual at slot 0x260; then resets a set of state fields. Names and layout are placeholders.
+// virtual at slot 0x260; then resets a set of state fields.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkVec2_b45a2.h"
 #include "types.h"
 

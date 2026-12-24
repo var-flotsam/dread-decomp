@@ -1,6 +1,6 @@
 // UnkTU2702 (CAIComponent's unit): whether the owner and the actor it acts against face away from each
 // other: true while the target plays a CCharClassMelee360ActionTrack, else by their facing signs.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"

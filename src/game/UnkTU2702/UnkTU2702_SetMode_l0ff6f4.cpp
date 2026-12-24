@@ -1,6 +1,6 @@
 // UnkTU2702 (CAIComponent-like unit): sets the AI's mode, keeping the previous one, then on the owner's
 // controller clears the animation of the previous mode (0x11/0x12/0x13) and plays the new one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkAIJ_b0144.h"
 #include "game/UnkShakernautId.h"

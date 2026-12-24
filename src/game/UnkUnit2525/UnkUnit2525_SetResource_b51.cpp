@@ -3,7 +3,8 @@
 // of resource. Each looks the id `key` up in its table (fn_7100f9c250 on +0x0, fn_7100f94a74 on +0x8,
 // fn_7100f89818 on +0x10) unless it is already the current one and `force` is clear (the second and
 // third also need a resource loaded); the result is kept pending while the kind's flag (+0x4a4..+0x4a6)
-// is set, else applied (fn_7100d8e398, fn_7100d8db30, fn_7100d8d854). Names and layouts are placeholders.
+// is set, else applied (fn_7100d8e398, fn_7100d8db30, fn_7100d8d854).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "types.h"

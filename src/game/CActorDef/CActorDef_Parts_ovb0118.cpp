@@ -3,8 +3,8 @@
 // fn_710002545c). fn_7100255158: drops the resources the names hold in the actordef factory, has each
 // part run its slot 0x30 and, unless +0x50 is set, deletes them. fn_7100256268: reads the flags and
 // the names from a file. fn_7100254fdc: the load step: takes the context's name, asks the parts
-// (slot 0x20) and releases the resources the names load that nothing else holds. Names and layouts
-// are placeholders.
+// (slot 0x20) and releases the resources the names load that nothing else holds.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneRecords.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"

@@ -1,6 +1,6 @@
 // The clear of a container of two parallel arrays (inner arrays and string ids) in CFXComponent's
 // unit, as fn_7100eb1824 (src/game_aca57c/fn_7100eb1824.cpp): destroys the ids, then frees each
-// inner array.
+// inner array. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

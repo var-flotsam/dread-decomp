@@ -1,5 +1,6 @@
 // The minimap manager's unit (CMinimapManager, CTunableMinimapManager): the owner's destructor, the
-// constructor (fn_7100e8c114) undone member by member in reverse. Names and layouts are placeholders.
+// constructor (fn_7100e8c114) undone member by member in reverse.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"

@@ -1,6 +1,6 @@
 // Unit 2640: the move assignment of an iterator value over id maps keyed by string ids. The key is taken
-// over; the map receives the other's nodes (fn_7101005fcc) and keeps its own id. Names and layouts are
-// placeholders.
+// over; the map receives the other's nodes (fn_7101005fcc) and keeps its own id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

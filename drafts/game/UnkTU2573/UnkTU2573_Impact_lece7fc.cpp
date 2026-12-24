@@ -1,5 +1,6 @@
 // Unit 2573 of tools/tu_map.py: a shot's impact on a surface. Records where and along which normal it hit,
-// scatters one shard, starts the explosion effect and tells the owner. Names and layouts are placeholders.
+// scatters one shard, starts the explosion effect and tells the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 

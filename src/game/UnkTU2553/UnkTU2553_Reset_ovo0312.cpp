@@ -1,5 +1,5 @@
 // Unit 2553 of tools/tu_map.py (no reliable name; hint CGameManager::CTunableGameManager): resetting a
-// string-id keyed map and its block pool. Names and layouts are placeholders.
+// string-id keyed map and its block pool. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

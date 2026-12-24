@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells an array of names kept as their hashes as a member (CScriptComponent's missing_functions): the array and

@@ -1,7 +1,7 @@
 // The system notification loop (unit 110 of tools/tu_map.py): drains nn::oe's notification messages,
 // refreshing the operation mode (message 30, operation mode changed) and raising the exit flag
 // (message 4, exit requested); fn_71001327c0 runs a per-frame callback until exit is requested.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/oe.h>
 
 #include "game/malloc.h"

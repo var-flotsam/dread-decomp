@@ -1,6 +1,6 @@
 // Unit 2563 (CMinimapData hint): looks an entry up in a two-level flat map: the outer map (at +0x6000)
 // by the first key, the inner map of that entry by the second; null when either is missing.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkInnerEntry_e45a14 {

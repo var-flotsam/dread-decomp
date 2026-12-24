@@ -1,6 +1,6 @@
 // CEmmyAIComponent unit (UnkTU811): reads the E.M.M.I.'s state id from the blackboard, maps it to a
 // state number and, when that changed, restarts the state timer and tells the component.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManagerIdTable.h"

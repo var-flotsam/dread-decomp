@@ -1,7 +1,7 @@
 // GUI::CDisplayObject: a point taken into the object's local space, after stale derived state is
 // brought up to date (fn_71011cee40): divided by the object's scale (+0x54, +0x58), and in
 // fn_71011cf12c first moved by minus its position (+0x40) then turned by minus its
-// angle (+0x48), a result the original drops. Names and layouts are placeholders.
+// angle (+0x48), a result the original drops. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"

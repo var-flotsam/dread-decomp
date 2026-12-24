@@ -1,5 +1,5 @@
 // Unit 2625 (sound::SGUISoundEventsSelector): drops every entry of the GUI's sound map whose sound is gone,
-// gathering the keys first in a static list. Names and layouts are placeholders.
+// gathering the keys first in a static list. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

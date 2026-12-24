@@ -1,6 +1,7 @@
 // Constructor of a component in the CCharClassActivatableComponent unit: the component base
 // constructor fn_71010c4148, the vtable, the string-id list at +0x40 (fn_71007b1528), a cleared flag
-// and word, then the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// and word, then the post-construction virtual call (slot 3).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CComponent.h"
 #include "game/CDemolitionBlockComponent.h"

@@ -1,6 +1,6 @@
 // Unit 1223 (CDropComponent): whether the drop is allowed: never while either of two tunable flags is set,
 // otherwise it needs the source's flag, then a blackboard flag or a tunable one, then the owner's state.
-// Names and layouts are placeholders, except the tunable's.
+// Inferred names, layouts and comments are unchecked unless marked, except the tunable's.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CDropComponent.h"

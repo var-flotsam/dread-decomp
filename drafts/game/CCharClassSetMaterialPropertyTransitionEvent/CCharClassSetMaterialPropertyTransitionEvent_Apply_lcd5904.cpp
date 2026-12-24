@@ -1,6 +1,6 @@
 // CCharClassSetMaterialPropertyTransitionEvent's unit: applies the event's colour (scaled by its intensity and
 // clamped to be non-negative) to one named material or to every material of the actor's model, through the
-// actor's material table. Names and layouts are placeholders.
+// actor's material table. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

@@ -1,6 +1,6 @@
 // base::animation::CAnimationBlendSkeletonTransformer's unit: the destructor of a blend state that clears
 // itself first (three growable arrays emptied, the rest zeroed), then its arrays release their storage.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "game/UnkTU9.h"

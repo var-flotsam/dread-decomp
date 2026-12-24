@@ -1,6 +1,7 @@
 // The player's movement (unit 2689, CPlayerMovement by its neighbours): whether a contact's corner lies on a side of
 // the box around the player, looked for among the move's other contacts first and then on the polygon edge that
-// follows the contact's own in the move's direction. Names and layouts are placeholders.
+// follows the contact's own in the move's direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

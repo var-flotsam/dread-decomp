@@ -1,7 +1,8 @@
 // CCooldownXBossFireBallMovementComponent's unit (tools/tu_map.py): with the movement component as second
 // argument, sets its state (+0xc8) to 0, gives its damage request the tunable's value (+0x194 of
 // g_tunable_char_class_attack_component, fn_71008c1538), copies the unit's static string id into +0xb8 and sets bit 26 of the
-// flags at +0xb4 (as CSentenceSphereMovement_Launch_A2_b70.cpp). Names and layouts are placeholders.
+// flags at +0xb4 (as CSentenceSphereMovement_Launch_A2_b70.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: one step of a walk along navigation-mesh cell sides, toward one end of a side and
 // no further than the distance left; records the point and the side's normal, and tells whether any distance
-// is left. Names and layouts are placeholders.
+// is left. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

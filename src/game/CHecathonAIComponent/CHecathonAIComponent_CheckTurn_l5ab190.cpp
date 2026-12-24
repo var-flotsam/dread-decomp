@@ -1,6 +1,6 @@
 // CHecathonAIComponent (unit 865): decides whether the actor may keep its current turn, from where
 // the path's last two nodes project relative to the actor and which way the actor faces.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

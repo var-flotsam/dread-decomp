@@ -1,6 +1,6 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): requests the files of the sub-area named `id` that are
-// not loaded yet and, when there were any, queues the manager's path handler on the file device. Names and
-// layouts are placeholders.
+// not loaded yet and, when there were any, queues the manager's path handler on the file device.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_s7/UnkIter.h"

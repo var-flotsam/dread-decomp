@@ -1,7 +1,7 @@
 // CNavMeshItemStage's unit: the collision object registered under the string id at `index` of a stage's
 // id table (0x10-byte entries at +0x50, count at +0x4c), looked up in the collision container of the
 // owner's actor (+8, +0x30, +0x2a0). Null when the index is out of range or any link is missing. Two
-// identical copies. Names are placeholders.
+// identical copies. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCollisionRecord.h"
 
 namespace {

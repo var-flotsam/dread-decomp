@@ -1,6 +1,6 @@
 // Unit 1442 of tools/tu_map.py: updates the movement state. It steps the body's transform, copies its
 // translation and angles to the movement, follows the position and turn track and tells the owner's
-// AI of the new position. Names and layouts are placeholders.
+// AI of the new position. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

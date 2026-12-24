@@ -1,6 +1,7 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): an entry leaves the trigger. The
 // trigger is told through its virtual 0x1a0 (the kept player name is cleared for the player) and the
-// last entry of the list (+0xa8) is moved into the entry's place. Names and layouts are placeholders.
+// last entry of the list (+0xa8) is moved into the entry's place.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

@@ -667,7 +667,7 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
 // covers), the links between items and last, for every side of every cell, the sides the walks
 // round its two corners end on (fn_7100279fac). The containers are base::global::CRntVector arrays and maps
 // of two parallel arrays (values, then string-id keys; src/base/tunable/CTunable/fn_71001358e0.cpp reserves most
-// of them). Layouts and names are placeholders inferred from the code.
+// of them). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkIdKindKey.h"

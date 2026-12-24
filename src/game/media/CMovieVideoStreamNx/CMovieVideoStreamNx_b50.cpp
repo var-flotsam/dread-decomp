@@ -1,5 +1,6 @@
 // The media::CMovieVideoStreamNx unit (tools/tu_map.py: 0x71002264d0-0x7100226fb0). The stream holds
-// a movie::Decoder at +0x50 (as media::CMovieStreamNx does). Names and layouts are placeholders.
+// a movie::Decoder at +0x50 (as media::CMovieStreamNx does).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/MediaData.h"
 #include "game/UnkGlobal_710b372a98.h"

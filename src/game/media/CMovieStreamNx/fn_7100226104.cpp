@@ -1,6 +1,6 @@
 // media::CMovieStreamNx: takes decoder input buffer `index`, fills it from the source object and sends it
-// back for decoding; answers 1 on success and 5 when no buffer was available. Names and layouts are
-// placeholders.
+// back for decoding; answers 1 on success and 5 when no buffer was available.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/media/MovieBuffer.h"
 

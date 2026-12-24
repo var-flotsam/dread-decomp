@@ -1,7 +1,7 @@
 // A reflected keyed array of 0xb0-byte records by 8-byte key (values at +0, keys at +8, count at
 // +0x10, allocator at +0x20): its clear (CCollectionType +0x110), destructor (+0x40), remove by key
 // (+0x128), Begin (+0x160) and End (+0x168). The records are destroyed by fn_71000e70c4 and
-// move-constructed by fn_7100097d18. Names and layouts are placeholders.
+// move-constructed by fn_7100097d18. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkTempIterValue_b44.h"

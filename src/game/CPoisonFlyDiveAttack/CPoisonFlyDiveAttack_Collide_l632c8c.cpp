@@ -1,6 +1,6 @@
 // The CPoisonFlyDiveAttack unit. fn_7100632c8c: in state 4, a hit whose normal does not face along the dive
 // direction (+0x48) and that is not a CCollisionComponent fn_710063337c accepts sends the owner's
-// sub-object a fixed hash and moves to state 5. Names and layouts are placeholders.
+// sub-object a fixed hash and moves to state 5. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -2,7 +2,7 @@
 
 // CCharClassEventScenarioComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1251,
 // 0x71007dff10-0x71007e5b64). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

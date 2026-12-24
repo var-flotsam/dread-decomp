@@ -1,5 +1,6 @@
 // Unit 2618 ("lua_lib"): the reflected type of the Lua value at a stack index (void for nil, bool,
-// float, string, or CVector3D for a userdata of that name; null otherwise). Names and layouts are placeholders.
+// float, string, or CVector3D for a userdata of that name; null otherwise).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/reflection/CType.h"
 #include "game/UnkTU2676.h"

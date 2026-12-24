@@ -1,5 +1,6 @@
 // Unit 2640: the copy constructor of an id map whose values are id maps: the empty id and an 11-bucket map,
-// then the other's id and a copy of each of its entries. Names and layouts are placeholders.
+// then the other's id and a copy of each of its entries.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

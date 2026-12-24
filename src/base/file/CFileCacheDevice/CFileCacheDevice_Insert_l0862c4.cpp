@@ -1,5 +1,5 @@
 // base::file::CFileCacheDevice unit: creates a cache entry for a key and enters it at the head of its bucket
-// in the chained hash set; returns the entry. Names and layouts are placeholders.
+// in the chained hash set; returns the entry. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/file/CFileCacheDevice.h"
 #include "base/global/CRntVector.h"
 #include "base/global/ChainedHashSet.h"

@@ -1,6 +1,6 @@
 // Unit 259: the depth range a light's cone covers, seen along a direction from a point: the cone's
 // apex, its far rim and the point behind it are projected and the nearest and farthest kept,
-// mapped to [0, 1]. Names and layouts are placeholders.
+// mapped to [0, 1]. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVector4D.h"
 #include "types.h"

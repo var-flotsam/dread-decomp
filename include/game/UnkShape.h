@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_7100976588 returns it to both; views of 0x68 and 0x160 bytes whose shared offsets agree). Names and layouts are placeholders.
+// One object that 2 files viewed in part (fn_7100976588 returns it to both; views of 0x68 and 0x160 bytes whose shared offsets agree).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShapeInner_o0309;

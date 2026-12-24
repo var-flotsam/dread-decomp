@@ -5,6 +5,7 @@
 // worked out when it has none, fn_71003f18f8 gets a flag telling whether the entry's floats are
 // both close to zero, a virtual call (slot 0xe8) hands over the attack's values, and the timer
 // is reloaded from the entry's word before stepping to the next entry (wrapping at the count).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CShotComponent.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkSpitAttack.h"

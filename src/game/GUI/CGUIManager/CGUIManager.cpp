@@ -1,5 +1,5 @@
 // More of the GUI manager's unit (src/game/GUI/CGUIManager/fn_71011b7f48.cpp has the frame helpers).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkGuiFrames.h"

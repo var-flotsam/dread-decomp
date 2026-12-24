@@ -1,5 +1,6 @@
 // Unit 101: how loud a playing sound is at the listener's position: 1 when the sound doesn't fall off, otherwise a
-// linear or an exponential fade between its two radii. Names and layouts are placeholders.
+// linear or an exponential fade between its two radii.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Known from the later tries (which score lower only because everything is shifted): the first test matches as a
 // helper HasFade(outer, inner) returning !(outer <= 0 || outer < inner); the near test and the two subtractions match
 // as a helper Fraction(v, from, to) with a division of its own on each path: return v / to where to + 0.001 >= from

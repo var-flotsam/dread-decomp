@@ -1,5 +1,5 @@
 // CCharClassLiquidPoolComponent unit: equality of a small dictionary of string ids to 4-float vectors
-// (same keys, vectors within 1e-5 per component). Names and layouts are placeholders.
+// (same keys, vectors within 1e-5 per component). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"

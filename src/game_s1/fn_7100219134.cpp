@@ -6,6 +6,7 @@
 // - fn_7100103cb8 (unk_7101a1bcf0): nodes run fn_710007ed40 and then the string destructor,
 //   linked through 0x148.
 // Also the clear of such a list with plain nodes (fn_710023fe88). fn_71011aaf80 is a relative.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkVtableList.h"

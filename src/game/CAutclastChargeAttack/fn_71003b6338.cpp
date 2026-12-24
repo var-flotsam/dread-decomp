@@ -4,7 +4,7 @@
 // wait (+0x68) runs down; when it is over and the owner is not frozen, a clear path from the owner along
 // its up axis (fn_71003b514c) with the AI's flag (+0x121e) set ends the charge (the flag at +0x179e
 // cleared, the owner's +0x220 sent its end request, state 0); otherwise the attack moves to state 3.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassAutclastAIComponent.h"

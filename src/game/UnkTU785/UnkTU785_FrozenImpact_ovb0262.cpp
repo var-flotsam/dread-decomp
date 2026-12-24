@@ -2,7 +2,7 @@
 // of src/game/UnkTU2666/UnkTU2666_lua_ovb0163.cpp's impact requests): unless the player is already
 // frozen, a request with a static id, the effect id "frozen_impact" (a function-local static) and
 // a direction (the sign of the offset from the owner's marker, then 1) is sent to the player's component
-// at +0x1b8 (virtual 0x188). Names and layouts are placeholders.
+// at +0x1b8 (virtual 0x188). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

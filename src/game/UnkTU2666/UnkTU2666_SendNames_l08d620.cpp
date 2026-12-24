@@ -1,5 +1,6 @@
 // Unit 2666 (lua_bind): a script binding that turns its list of names into string ids and hands them, with
-// two times, a flag and a text, to the names manager; returns its answer. Names and layouts are placeholders.
+// two times, a flag and a text, to the names manager; returns its answer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"

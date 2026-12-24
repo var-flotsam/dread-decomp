@@ -2,8 +2,8 @@
 // class's vtable (g_unk_7101a7e628); the listener at +0xc28 (vtable g_unk_7101a22d48) detaches itself
 // from the owner of its counted link and drops the link's reference (as in
 // src/game/CAbilityGhostAura/UnkListenerDtors_b40.cpp); the handle at +0xc10 is released
-// (fn_7100565ef0) and the slot cleared; then the base destructor fn_71008ceda0. Names and layouts are
-// placeholders.
+// (fn_7100565ef0) and the slot cleared; then the base destructor fn_71008ceda0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"

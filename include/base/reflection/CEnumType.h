@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::reflection::CEnumType: the descriptor of an enum. The name comes from the kind string

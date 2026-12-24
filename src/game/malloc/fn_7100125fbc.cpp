@@ -1,4 +1,5 @@
 // A 2D segment's length, computed on first use and cached in field_0x10 (negative until then).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/UnkSegment2D.h"

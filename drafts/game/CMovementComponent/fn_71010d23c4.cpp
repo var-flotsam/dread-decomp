@@ -1,5 +1,5 @@
 // CMovementComponent unit: turns a displacement into a move, for an animation track that projects the
-// displacement on the floor (per axis flags). Names and layouts are placeholders.
+// displacement on the floor (per axis flags). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"

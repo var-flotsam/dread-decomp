@@ -1,6 +1,7 @@
 // Unit 24 (base::core::CAsset): the reserve of an AssetPathTable's dictionary (base/core/AssetPathTable.h),
 // string ids to base::core::AssetTypePaths records. Both arrays grow to `capacity` entries: the records are
 // moved over and destroyed (fn_7100017ce8), the keys taken and released, and the old arrays freed.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

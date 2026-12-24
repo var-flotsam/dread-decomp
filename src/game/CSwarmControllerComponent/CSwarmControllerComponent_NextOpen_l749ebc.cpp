@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit (1163): whether a swarm member and the next member of its group stand
 // in navigation-mesh cells that are both open (neither cell's +0x68 timer says otherwise).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"

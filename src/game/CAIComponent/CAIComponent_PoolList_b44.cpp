@@ -1,6 +1,7 @@
 // CAIComponent's unit (tools/tu_map.py): a pool-backed list's destructor and its deleting destructor
 // (shaped like fn_71003f9ee8 and fn_71003fab14 in src/clones/, but with a word at 0x20 before the
-// allocator, nodes linked at +0x18, and their own vtables). Names and layouts are placeholders.
+// allocator, nodes linked at +0x18, and their own vtables).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

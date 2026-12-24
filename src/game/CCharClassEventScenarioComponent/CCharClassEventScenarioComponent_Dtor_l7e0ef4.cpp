@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent unit: the destructor of the event scenario component. The collider goes
 // back to the collision manager, the arrays and ids are released last first, the four callback
-// registrations leave their sets, then the base component's destructor runs. Names and layouts are placeholders.
+// registrations leave their sets, then the base component's destructor runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

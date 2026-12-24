@@ -1,6 +1,6 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): whether the shape of the owner's area leaves out a point
 // ahead of the owner, or one beside it along the world's x axis on the side it faces, both 100 past the
-// movement's reach. Names and layouts are placeholders.
+// movement's reach. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

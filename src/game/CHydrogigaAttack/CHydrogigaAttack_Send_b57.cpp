@@ -2,7 +2,8 @@
 // the owner at +0x8) is a CHydrogigaAIComponent (fn_71005ba098), the owner's animation (+0x220) is
 // there and the AI is in state 2 (fn_71005c0f2c) or its timer at +0x149bc has run out, sends the
 // sources id of the track record that a fn_7100c22518 query finds (with mode 1, descriptors as
-// UnkSpitSend, src/game_s2/UnkSpitSend.h) and sets the flag at +0x50. Names are placeholders.
+// UnkSpitSend, src/game_s2/UnkSpitSend.h) and sets the flag at +0x50.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,7 @@
 // CUsableComponent unit (tools/tu_map.py, unit 1607): picks the side id for the player's position (front or
 // back, by the facing of the player's transform, and near, middle or far by the distance to the owner), then
 // builds "<prefix>_<side>" and, when the player's animation has that name, makes it the animation id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../game_aca57c/UnkBufferString.h"

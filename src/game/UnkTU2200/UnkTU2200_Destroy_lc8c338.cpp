@@ -1,6 +1,6 @@
 // Unit 2200 (hint CCutSceneDef): the destructor of the record fn_7100c8c7b4 assigns: frees its four
 // arrays (path entries, path ids, shots, takes), last first, then releases its string and path ids.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

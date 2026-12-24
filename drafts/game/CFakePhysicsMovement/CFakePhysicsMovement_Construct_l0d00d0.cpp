@@ -1,6 +1,6 @@
 // CFakePhysicsMovement unit: constructor of a movement over the character movement base: sets its
 // vtable, builds the node list at 0x238, fills the tuning fields (one random angle), then calls its
-// virtual reset. Names and layouts are placeholders.
+// virtual reset. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/UnkVtableList.h"

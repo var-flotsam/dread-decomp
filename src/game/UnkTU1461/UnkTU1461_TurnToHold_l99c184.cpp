@@ -1,6 +1,6 @@
 // Unit 1461 (CSamusGrappleMovementState's tunable): while the grapple movement still has time left to turn, turns
 // the state's matrix by this step's part of the turn and by how much the direction to the hold has tilted since
-// the last step. Returns whether it turned. Names and layouts are placeholders.
+// the last step. Returns whether it turned. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

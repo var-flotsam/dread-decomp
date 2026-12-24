@@ -1,5 +1,5 @@
 // Unit 2564 (CMinimapDef hint): walks the keyed array of 0xc8-byte records at +0xa8 and assigns each key to
-// the string id at the start of its record. Names and layouts are placeholders.
+// the string id at the start of its record. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"

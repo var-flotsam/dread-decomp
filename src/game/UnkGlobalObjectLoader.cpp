@@ -2,7 +2,7 @@
 // reflected global object from a file when the path registry knows the path (fn_7100f9bf8c), as
 // fn_7100f947b0 in src/game/UnkObjectFileLoader.cpp does with another parser table
 // (g_unk_71729ec650). The file reader's types repeat that file's (the same names and layouts);
-// names and layouts are placeholders.
+// inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

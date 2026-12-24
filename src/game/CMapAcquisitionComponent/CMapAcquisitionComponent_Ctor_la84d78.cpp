@@ -1,6 +1,7 @@
 // CMapAcquisitionComponent unit (tools/tu_map.py): the component's constructor. After the usable component's
 // constructor it clears the acquired flag, sets an empty string id, builds the state machine with its four
-// states, the registry map, two tunables and the timeline listener. Names and layouts are placeholders.
+// states, the registry map, two tunables and the timeline listener.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CMapAcquisitionComponent.h"

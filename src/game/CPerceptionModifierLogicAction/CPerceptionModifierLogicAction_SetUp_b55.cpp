@@ -2,8 +2,8 @@
 // After the base set-up (fn_7100a55ac8) it resolves its lazy reference (source +0x20 through
 // fn_710023b580, state +0x48, handle +0x50) and hands the target actor's name (+0x30) and the value at
 // +0x58 to the AI manager g_unk_71726af468 (created on first use): in mode 1 (+0x10) to fn_7100daa92c,
-// in mode 0 to fn_7100daa638 with the actor's position (+0x44, +0x54, +0x64). Names and layouts are
-// placeholders.
+// in mode 0 to fn_7100daa638 with the actor's position (+0x44, +0x54, +0x64).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

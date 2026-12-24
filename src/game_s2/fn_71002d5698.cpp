@@ -1,4 +1,5 @@
 // Runs fn_71002df9f4, clears +0x100, then calls virtual slot 0x50 on each child object of the array at +0xa0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkChild.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // querysystem::CMaxDistanceFilter and querysystem::CMinDistanceFilter (tools/tu_map.py units 387 and 389,
 // the names from reflection): whether the second actor passes the radius at +0x14 around the first
-// (positions at +0x44, +0x54, +0x64); a radius that is not positive passes everything. Names are placeholders.
+// (positions at +0x44, +0x54, +0x64); a radius that is not positive passes everything.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

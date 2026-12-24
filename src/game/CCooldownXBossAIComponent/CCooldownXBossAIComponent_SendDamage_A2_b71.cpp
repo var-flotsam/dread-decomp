@@ -1,7 +1,7 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py unit 754): when the owner (+0x30) has the component at
 // +0x1b8, builds a damage request (fn_71008c0c74) of value 500 (fn_71008c1538) with the unit's static string
-// id at +0xb8 and hands it to that component (virtual 0x188); always returns true. Names and layouts are
-// placeholders.
+// id at +0xb8 and hands it to that component (virtual 0x188); always returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

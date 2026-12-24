@@ -1,7 +1,7 @@
 // Unit 1134 of tools/tu_map.py (no name hint). Its destructors: the vtable, the member at +0xb0
 // (fn_710002f67c), the string id at +0x30 reset to the pool's empty id (released when its count drops
-// to zero), then the counted reference at +0x28 dropped; fn_710070d434 also frees the object. Names and
-// layouts are placeholders.
+// to zero), then the counted reference at +0x28 dropped; fn_710070d434 also frees the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU39.h"

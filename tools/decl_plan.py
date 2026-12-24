@@ -318,7 +318,7 @@ def header_text(header: str, mine: list[Planned]) -> str:
     lines = ["#pragma once", "",
              f"// {name}: {what} {UNIT_HEADER}{unit['index']},",
              f"// {unit['start']}-{unit['end']}). One declaration per symbol: include this instead of declaring one.",
-             "// Names and layouts are placeholders.",
+             "// Inferred names, layouts and comments are unchecked unless marked.",
              *[f'#include "{h}"' for h in sorted({h for p in mine for h in p.includes})], '#include "types.h"', ""]
     return "\n".join(lines + [f"{k} {t};" for t, k in sorted(types.items())]) + "\n"
 

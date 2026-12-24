@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // fn_71002874dc is an empty function that several element types call as their out-of-line

@@ -1,6 +1,6 @@
 // CCharClassLavaPoolComponent unit. fn_71008fbe7c: the start; after the liquid pool's start it links the
 // pool's platform: sets its level from the pool's position (vf_0x178) and keeps its weak handle at
-// +0xc88, as the water pool does. Names and layouts are placeholders.
+// +0xc88, as the water pool does. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"

@@ -2,7 +2,7 @@
 // calls the owner's "OnOpen" script function, sets the entity's state, moves it to the owner's position
 // (vf_0xd0), registers it with the game manager's points, drops the link, plays "onimpact" on the owner's
 // timeline (or schedules fn_7100d7b054 when there is none) and switches the owner's collision (+0x2a0) off.
-// Returns 0. Names and layouts are placeholders.
+// Returns 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

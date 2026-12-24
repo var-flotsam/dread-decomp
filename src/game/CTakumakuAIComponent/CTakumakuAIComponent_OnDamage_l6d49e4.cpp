@@ -1,6 +1,6 @@
 // CTakumakuAIComponent's unit: the damage handler. During the dash attack without spikes, the attack component gives
 // the damage's source, amount and kind; then a hit that pushes the target back does nothing unless the owner is
-// frozen. Names and layouts are placeholders.
+// frozen. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

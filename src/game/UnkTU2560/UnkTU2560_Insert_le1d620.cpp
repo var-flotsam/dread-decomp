@@ -1,6 +1,6 @@
 // Unit 2560 (the billboard manager): inserts a node into the chained, linked hash map of drop-request lists
 // keyed by string id: the key id is copied (its count raised) and the list of up to 16 requests copied with
-// it. Names and layouts are placeholders.
+// it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkDropList_le1d620.h"
 #include "types.h"
 

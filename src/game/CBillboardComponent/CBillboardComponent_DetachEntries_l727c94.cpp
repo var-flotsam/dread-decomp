@@ -1,7 +1,7 @@
 // CBillboardComponent's unit (tools/tu_map.py): takes the owner out of the scene's list of
 // billboard owners, then detaches both of the billboard's entries (ids at +0x48 and +0x4c) in the
-// billboard manager g_unk_71726da048, freeing the entry array at +0x50. Names and layouts are
-// placeholders.
+// billboard manager g_unk_71726da048, freeing the entry array at +0x50.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

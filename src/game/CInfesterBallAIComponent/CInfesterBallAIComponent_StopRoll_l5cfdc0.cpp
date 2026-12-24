@@ -1,5 +1,5 @@
 // CInfesterBallAIComponent's unit: stops the roll, optionally turning round, then hands the mover and the
-// owner's animation the new facing. Names and layouts are placeholders.
+// owner's animation the new facing. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"

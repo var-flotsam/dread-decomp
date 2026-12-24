@@ -1,6 +1,7 @@
 // Whether the second object is outside the first's radius (at 0x14): true unless the radius is
 // positive and the first has a position object whose squared distance to the second's position
 // (values at 0x44, 0x54, 0x64) is not below the squared radius.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkRadius.h"
 #include "types.h"

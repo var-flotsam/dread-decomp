@@ -3,7 +3,7 @@
 // fn_7100079b18's cached angles): the basis columns are normalised when none is degenerate, then
 // the angles come from the third row (with the gimbal-lock cases at +-90 degrees). fn_7100076acc
 // gives one solution, fn_7100077038 both (the second with y mirrored about 180 degrees; in gimbal
-// lock both take the given z).
+// lock both take the given z). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 
 extern "C" f32 sqrtf(f32);

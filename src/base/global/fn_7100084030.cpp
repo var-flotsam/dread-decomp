@@ -1,5 +1,6 @@
 // The string heap's allocate: takes a free block from the first size class whose blocks are
 // larger than the request, and warns when fewer than 10 are left.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/global/UnkStringHeap.h"

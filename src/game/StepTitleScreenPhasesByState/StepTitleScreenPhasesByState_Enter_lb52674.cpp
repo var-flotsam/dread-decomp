@@ -1,6 +1,6 @@
 // Unit 1703 (title screen): on entering, resets the screen's fade values, fades out its sound, notes the
-// "GammaScreenShown" flag in the user data, shows its root and hides the "VersionLabel". Names and layouts
-// are placeholders.
+// "GammaScreenShown" flag in the user data, shows its root and hides the "VersionLabel".
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,7 +1,7 @@
 // CAutsniperAIComponent's unit: a message handler. Runs the behavior-tree base's (fn_710036974c), then sends
 // the owner's character class (+0x220) one of two tracks with mode 0 by the message's flag (+0x8) and, when
-// set, calls slot 0x178 of the owner's +0x278 object. Returns the base's answer. Names and layouts are
-// placeholders.
+// set, calls slot 0x178 of the owner's +0x278 object. Returns the base's answer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "types.h"

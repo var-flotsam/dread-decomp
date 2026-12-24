@@ -1,7 +1,7 @@
 // GUI::CHUD unit (tools/tu_map.py, the name from reflection): a reflected function that takes an
 // object (a pointer argument, null when it has no type) and looks its id (+0x30) up in the game
 // manager (fn_7100debbc8, with the kind g_unk_71727bebb8); the result is unused. Returns an empty
-// value. Names and layouts are placeholders.
+// value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

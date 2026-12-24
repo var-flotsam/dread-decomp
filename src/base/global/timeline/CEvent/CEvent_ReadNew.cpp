@@ -1,7 +1,7 @@
 // From unit 41 of tools/tu_map.py (base::global::timeline::CEvent): reads one timeline event from a
 // file: its class's 64-bit id, the class looked up in the registry of reflected types and, when it is
 // a CEvent with an in-place constructor, the object created (0x58 allocation flags), constructed and
-// read by fn_710006790c. Names and layouts are placeholders.
+// read by fn_710006790c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"

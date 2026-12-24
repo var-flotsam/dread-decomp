@@ -1,6 +1,7 @@
 // CXParasiteGoTransformBehavior unit (tools/tu_map.py unit 1228). fn_71007cd87c: a destructor: the
 // vtable, the array of 0x40-byte polymorphic entries at +0x60 (each destroyed through its vtable, then
-// the array freed), then the member at +0x20 (fn_710023ae38). Names and layouts are placeholders.
+// the array freed), then the member at +0x20 (fn_710023ae38).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CXParasiteGoTransformBehavior.h"
 #include "game/UnkTU341.h"

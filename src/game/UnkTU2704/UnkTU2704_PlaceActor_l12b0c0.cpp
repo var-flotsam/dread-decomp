@@ -1,6 +1,7 @@
 // Unit 2704 (tools/tu_map.py, the spawn point component): puts a spawned actor in its place: at the spawn point's
 // position and angles, dropped to the ground below when the component asks for it, and lined up with the slope of
-// what a probe down (or in four directions, for some AI classes) hits. Names and layouts are placeholders.
+// what a probe down (or in four directions, for some AI classes) hits.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

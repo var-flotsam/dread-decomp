@@ -1,6 +1,6 @@
 // CChozoCommanderZeroLaserGroundedAttack's unit (661): when one of the attack's actions ends, moves the attack to its
 // next state (+0x58) and plays that state's action, turning the owner toward its target first when it faces away.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

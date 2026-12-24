@@ -1,8 +1,8 @@
 // CTimelineComponent unit (tools/tu_map.py): a message handler that tells the component's listeners
 // (+0xf8) about event kind 1 with the message's value and its timeline's name, removes the entry under
 // that name's key (fn_7100a2b7b8), then by the component's mode (+0x48) adds the timeline's id, plays a
-// random event (fn_7100a2b9a8) or draws a random time between +0x5c and +0x60. Names and layouts are
-// placeholders.
+// random event (fn_7100a2b9a8) or draws a random time between +0x5c and +0x60.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CStrId.h"

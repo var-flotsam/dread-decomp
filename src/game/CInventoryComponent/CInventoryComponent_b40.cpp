@@ -1,6 +1,7 @@
 // CInventoryComponent unit (tools/tu_map.py, the name from reflection): a reflected getter of the
 // amount the inventory's map holds under the id given as argument (through a string-id handle,
-// fn_7100ae986c), 0 when there is none, as a reflected float. Names and layouts are placeholders.
+// fn_7100ae986c), 0 when there is none, as a reflected float.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

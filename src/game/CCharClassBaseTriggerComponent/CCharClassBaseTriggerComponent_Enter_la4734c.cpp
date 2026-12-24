@@ -1,7 +1,7 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): an actor enters the trigger. When it
 // is the player its name id is kept (+0x9b0); the actor's weak handle and the entry info are appended to
-// the list of entries (+0xa8) and the trigger is told through its virtual 0x190. Names and layouts are
-// placeholders.
+// the list of entries (+0xa8) and the trigger is told through its virtual 0x190.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"

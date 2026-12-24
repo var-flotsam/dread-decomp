@@ -1,5 +1,5 @@
 // Sorts a list of render entries into five pointer lists by entry type (the lists are emptied
-// first; null entries are skipped).
+// first; null entries are skipped). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

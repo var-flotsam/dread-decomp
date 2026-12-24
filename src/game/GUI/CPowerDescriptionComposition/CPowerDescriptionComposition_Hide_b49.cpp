@@ -3,7 +3,7 @@
 // created on first use, told through fn_7100f011c4 when it changes), "OnHide" is sent, the state key
 // g_unk_71729f0180 is reported (fn_7100fc9d78), and when the "PopUpComposition.ModalPanel" is a
 // GUI::CDisplayObjectContainer the watch at +0x310 is dropped and the one at +0x2f8 moved to the set
-// at +0x18 of what the panel's vf_0x1f8 returns. Names and layouts are placeholders.
+// at +0x18 of what the panel's vf_0x1f8 returns. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"

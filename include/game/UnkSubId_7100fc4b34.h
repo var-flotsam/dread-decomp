@@ -1,7 +1,7 @@
 #pragma once
 
 // A sub-id of a qualified name (fn_71003327a4's result): the id and a word after it. Its users read a
-// blackboard entry under it. Names and layout are placeholders.
+// blackboard entry under it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameBlackboard.h"
 #include "types.h"

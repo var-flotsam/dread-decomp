@@ -1,6 +1,6 @@
 // CAutsharpAIComponent's unit (572): the Autsharp's explosion. A shock wave description is filled from the
 // actor's position and the component's tunable and spawned for the actor, which is then switched off.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassAttackComponent.h"

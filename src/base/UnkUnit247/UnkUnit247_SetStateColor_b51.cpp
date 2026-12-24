@@ -1,7 +1,7 @@
 // Unit 247: sets colour `index` of one of two sets (kind 0: colours at +0x240, targets at +0x2e0;
 // kind 1: +0x14c and +0x1f0) in the shared state (+0x88) from a CColor4F, and the bound
-// target's vector (its +0x30) when there is one, as fn_71001bfea4 does. Names and layouts are
-// placeholders.
+// target's vector (its +0x30) when there is one, as fn_71001bfea4 does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

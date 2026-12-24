@@ -1,6 +1,6 @@
 // From unit 2755 of tools/tu_map.py (0x71011f6044-0x71011f688c), as src/game/UnkGuiAnchor.cpp: the four
-// corners of a GUI item. Its types are repeated here as they are defined there. Names and layouts are
-// placeholders.
+// corners of a GUI item. Its types are repeated here as they are defined there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkGuiAnchor.h"

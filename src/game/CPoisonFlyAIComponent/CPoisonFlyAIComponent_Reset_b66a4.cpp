@@ -2,7 +2,7 @@
 // every node of the list at +0x40 (each node's reference dropped first) through the allocator at
 // +0x50 and clears the list and its count (+0x38), drops the reference at +0xa0, and takes the
 // tunable's word at +0x4c (CTunableCharClassPoisonFlyAIComponent, g_tunable_char_class_poison_fly_ai_component) into +0xb4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

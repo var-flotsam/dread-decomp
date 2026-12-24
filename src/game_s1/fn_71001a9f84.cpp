@@ -1,6 +1,6 @@
 // Constructor of a class with two vtables (unk_7101a1e508 at 0 and its second table at 0x20)
 // above the base built by fn_710019e76c: clears the fields after the base. Called by
-// fn_7100169e28.
+// fn_7100169e28. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkTU226.h"
 #include "types.h"

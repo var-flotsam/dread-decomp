@@ -1,5 +1,6 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): in states 2 and 3, sets off every bomb within the
-// actor's radius in the plane and marks the component as hit. Names and layouts are placeholders.
+// actor's radius in the plane and marks the component as hit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"

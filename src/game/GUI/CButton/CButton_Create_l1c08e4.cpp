@@ -1,5 +1,5 @@
 // GUI::CButton: creates the next "Button<n>" of a list in one of three styles (plain, lined, subclass),
-// adds it to the list and sets its label's text. Names and layouts are placeholders.
+// adds it to the list and sets its label's text. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

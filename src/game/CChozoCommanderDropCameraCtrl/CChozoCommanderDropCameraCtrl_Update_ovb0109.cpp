@@ -3,7 +3,7 @@
 // after, the same steps as CAnimatedCameraCtrl's (fn_71010ea3e4,
 // src/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Lifecycle_ovb0101.cpp) without the target check:
 // the placement copied on a reset, the boundaries applied (fn_7100764a50) when enabled, and the
-// position kept at +0x270. Names and layouts are placeholders.
+// position kept at +0x270. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkCamVec3_b0101.h"
 #include "types.h"

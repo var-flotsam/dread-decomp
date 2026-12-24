@@ -1,7 +1,7 @@
 // Runs the base's part (fn_7100499a88) and, when that has nothing to report, checks whether the
 // sub-object at +0x220 of the owner (+0x30) has the kind of thing the object from fn_710049b3cc
 // describes: if so the request's value is cleared, its flag at +0x20 is set and fn_7100499a60 is
-// told. Returns what the base returned.
+// told. Returns what the base returned. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1370.h"

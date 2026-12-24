@@ -1,6 +1,6 @@
 // Unit 2573 (no reliable name): sweeps an attack from one point to another, collects what it touches (or the
 // player's shield when one is up), nearest first, and hands each hit to the attack's hit handlers until one stops
-// it. Names and layouts are placeholders.
+// it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <new>
 

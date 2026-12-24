@@ -1,5 +1,6 @@
 // GUI::CSpriteGrid's unit: the size of one cell, the sprite sheet's texture size scaled by the model and
-// then by the object's frame, or (-1, -1) when there is none. Names and layouts are placeholders.
+// then by the object's frame, or (-1, -1) when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"

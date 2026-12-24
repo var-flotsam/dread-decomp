@@ -1,5 +1,5 @@
 // CBossCameraCtrl's unit (1164): moves and zooms the boss camera to frame its targets while keeping the
-// player on screen. Names and layouts are placeholders.
+// player on screen. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,6 +1,6 @@
 // CProjectileMovement's unit: how fast the shooter moved since the last call (its position kept at +0x4c4); the
 // speed along the axis the movement points down is kept at +0x238 or +0x23c when it is the largest so far.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

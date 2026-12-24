@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The copy of an AnimationListener: the members one by one, the component's handle counted when there is one

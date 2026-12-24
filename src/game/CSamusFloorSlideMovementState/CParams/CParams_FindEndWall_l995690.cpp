@@ -1,6 +1,6 @@
 // The CSamusFloorSlideMovementState::CParams unit: whether the floor slide runs into a wall ahead (2, with the
 // distance to it stored, or 0). Sweeps the slide's capsule ahead, unless the movement has no target or the owner is
-// turning. Names and layouts are placeholders.
+// turning. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

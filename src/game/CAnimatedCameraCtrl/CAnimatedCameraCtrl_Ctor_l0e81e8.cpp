@@ -1,6 +1,6 @@
 // CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): the constructor. It builds the empty ids, the two
 // script strings (assigned ""), the end callback, the timer and the state, then resets the blend values.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

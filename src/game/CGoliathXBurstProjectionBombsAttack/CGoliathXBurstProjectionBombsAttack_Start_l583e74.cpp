@@ -1,6 +1,6 @@
 // CGoliathXBurstProjectionBombsAttack's unit: the attack's start. Drops the handles it holds, then walks the owner
 // to a point beside it or sends an animation action, by how far it stands from the middle of the AI's range, and
-// listens to the owner's animation. Names and layouts are placeholders.
+// listens to the owner's animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

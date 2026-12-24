@@ -1,6 +1,6 @@
 // CEmmyChaseAction's unit: one chase step: decides whether the E.M.M.I. may chase, runs the
 // chase update, counts the time in its grab mode and, when the target's shape overlaps the box ahead of the
-// E.M.M.I., starts the contact attack. Names and layouts are placeholders.
+// E.M.M.I., starts the contact attack. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"

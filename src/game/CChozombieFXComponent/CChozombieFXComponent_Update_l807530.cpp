@@ -1,6 +1,6 @@
 // CChozombieFXComponent's unit (tools/tu_map.py unit 1270): the update. Counts down each of the ten
 // trails that is running and, when one runs out, stops its model, marks it idle and resets its delay and
-// direction, then hands over to fn_7100807998. Names and layouts are placeholders.
+// direction, then hands over to fn_7100807998. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

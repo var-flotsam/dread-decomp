@@ -1,5 +1,6 @@
 // Unit 260 (render passes): draws one object at the resolution scale into the owner's viewport, with the target's
-// mode word replaced by the caller's while it draws. Names and layouts are placeholders.
+// mode word replaced by the caller's while it draws.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU259.h"

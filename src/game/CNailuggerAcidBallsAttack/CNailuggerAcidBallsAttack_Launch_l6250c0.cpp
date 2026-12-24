@@ -1,6 +1,7 @@
 // CNailuggerAcidBallsAttack's unit: launches one acid ball. Spawns the ball actor, and when its movement
 // component has the acid ball's class, names it, places it at the mouth turned by the shot's angle and
-// starts it; otherwise the spawned actor is dropped. Names and layouts are placeholders.
+// starts it; otherwise the spawned actor is dropped.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

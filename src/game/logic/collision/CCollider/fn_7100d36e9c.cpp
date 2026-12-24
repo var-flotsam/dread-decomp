@@ -1,6 +1,6 @@
 // CCollider's unit (2503): sets a node's matrix when it differs from the current one, keeping the old one
 // as the previous matrix (the new one on the first set), marks the children dirty and updates each of them,
-// then updates the node itself (virtual slot 0x38). Names and layouts are placeholders.
+// then updates the node itself (virtual slot 0x38). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/math/Matrix44.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The tree's pair of a string id at 0 and a file-path id at 8 (0x10 bytes), released by its destructor:

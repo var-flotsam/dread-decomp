@@ -1,6 +1,6 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): brings the entries of the entities inside the
 // trigger up to date with the ones found there now: the ones still inside are updated, the new ones enter and the
-// ones gone leave. Names and layouts are placeholders.
+// ones gone leave. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game_s2/WeakHandle.h"

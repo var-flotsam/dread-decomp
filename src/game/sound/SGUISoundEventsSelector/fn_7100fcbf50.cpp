@@ -1,6 +1,6 @@
 // Static initialiser of the unit of OnOpened, OnClosed, OnSelected and others: the header ids,
-// then the unit's own statics and registrations (helpers in UnkStaticInitS7.h). Layouts are
-// placeholders.
+// then the unit's own statics and registrations (helpers in UnkStaticInitS7.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/sound/SGUISoundEventsSelector.h"

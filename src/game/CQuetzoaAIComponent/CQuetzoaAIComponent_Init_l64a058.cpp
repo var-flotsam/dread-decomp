@@ -1,6 +1,6 @@
 // CQuetzoaAIComponent's unit (tools/tu_map.py, unit 973): runs the base's step (fn_71003ac9ec), then reads
 // the motion's end (+0x2c) of two of the owner's (+0x30) timelines into +0x14aec and +0x14af0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkMotionRule.h"

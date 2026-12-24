@@ -1,6 +1,6 @@
 // Unit 442: prepends a segment to an open path: its start point (and its end too when the path is
 // empty), its length and its element, all at the front. A segment that does not end where the first
-// leg starts is dropped. Names and layouts are placeholders.
+// leg starts is dropped. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkElem.h"

@@ -1,7 +1,8 @@
 // CAccessPointComponent's unit (tools/tu_map.py unit 1581): the access point's start step with its user.
 // Places the user at the owner's anchor (as the teleporter does), keeps a weak handle to it (+0xe8), asks
 // the user's movement for the access-point movement state, starts the use (fn_7100aa0b04) and requests
-// state 6 from the state machine at +0x100 ("none" 8). Names and layouts are placeholders.
+// state 6 from the state machine at +0x100 ("none" 8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/CAbilityGhostAura.h"

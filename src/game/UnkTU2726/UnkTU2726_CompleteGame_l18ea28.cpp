@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the game was completed. It marks the save and stores it, notes in
 // the user data which mode was finished, unlocks what that opens with its pop-up, counts the completions, saves
-// the user data and starts the credits. Names and layouts are placeholders.
+// the user data and starts the credits. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

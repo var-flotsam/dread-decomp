@@ -1,7 +1,7 @@
 // CAISmartObjectComponent's unit (tools/tu_map.py): the rotation angles (fn_7100076acc) of the frame
 // fn_7100079c60 builds from the owner's up axis (column 1 of its matrix, fn_710002614c on +0x38) and its
-// side axis (column 0) scaled by the negated side (+0x54), orthonormalised by fn_7100077bbc. Names and
-// layouts are placeholders.
+// side axis (column 0) scaled by the negated side (+0x54), orthonormalised by fn_7100077bbc.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU54.h"

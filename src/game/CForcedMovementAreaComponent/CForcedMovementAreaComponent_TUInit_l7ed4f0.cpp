@@ -1,6 +1,6 @@
 // CForcedMovementAreaComponent's static initialiser (unit 1256): the unit header, the area's event
 // names, the component's id, the EForcedDirection enum, the component's registration and three
-// message names. Names and layouts are placeholders.
+// message names. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"

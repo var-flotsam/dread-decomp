@@ -1,5 +1,6 @@
 // game::logic::collision::CPolygonCollectionShape: the moving circle's tree walk leaf visitor. Tests
-// the leaf's edge and reports a real contact to the query's sink. Names and layouts are placeholders.
+// the leaf's edge and reports a real contact to the query's sink.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/spatial/CPolygonCollection2D.h"
 #include "game/UnkTU109.h"

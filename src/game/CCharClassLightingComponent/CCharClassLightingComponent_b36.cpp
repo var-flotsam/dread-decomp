@@ -1,6 +1,6 @@
 // In the CCharClassLightingComponent unit: more per-light functions over the array at +0x60 (as in
-// CCharClassLightingComponent.cpp), the destructor body and the link-time cast. Names and layouts
-// are placeholders.
+// CCharClassLightingComponent.cpp), the destructor body and the link-time cast.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdPathPair.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

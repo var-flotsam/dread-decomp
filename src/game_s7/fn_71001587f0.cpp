@@ -1,6 +1,7 @@
 // Graphics start-up: opens the default display and a layer, loads the NVN entry points through
 // the bootstrap loader, creates the device and queue, carves the command memory pools, sets up
 // the window's two render targets and their sync object, then the performance mode.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/oe.h>
 #include <nn/vi.h>
 #include "base/tunable/CTunable.h"

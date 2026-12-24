@@ -1,7 +1,7 @@
 // CWaterTriggerChangeComponent's unit (tools/tu_map.py unit 1579): the update of the component's two
 // water parts: each part's linked water pool updates and gives its level, which switches the linked
 // object's component on or off, moves the part's polygon's surface and resizes the pool and the part's model.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

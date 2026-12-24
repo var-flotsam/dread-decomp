@@ -1,7 +1,7 @@
 // CAutomperAutomaticIrradiationAttack (name from reflection,
 // src/reflection/CAutomperAutomaticIrradiationAttack.cpp): the two copy assignments its descriptor
 // points at (0x40 bytes, polymorphic: everything after the vtable is copied, level by level of the
-// class chain). Member layouts are placeholders.
+// class chain). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkLevel0.h"
 #include "game/UnkPolyBase.h"
 #include "types.h"

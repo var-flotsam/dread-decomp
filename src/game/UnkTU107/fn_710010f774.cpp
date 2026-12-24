@@ -1,5 +1,5 @@
 // Unit 107: whether a point lies inside a capsule standing on the y axis (its straight part, or either end
-// circle). Names and layouts are placeholders.
+// circle). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "engine/UnkCapsule2D.h"

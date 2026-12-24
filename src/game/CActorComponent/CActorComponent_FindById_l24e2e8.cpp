@@ -1,5 +1,5 @@
 // CActorComponent's unit: the object of the first counted handle in the list whose object's name has the
-// hash `key` points to, or null. Names and layouts are placeholders.
+// hash `key` points to, or null. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "game/CActorComponent.h"
 #include "game/UnkGameManager.h"

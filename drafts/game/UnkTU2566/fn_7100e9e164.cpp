@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): draws one layer of the scenario's markers (central units, bosses, usables, items,
 // props): reads each marker's state from the blackboard section, places its icon and the two around it, and
-// records the ones seen in the visit history. Names and layouts are placeholders.
+// records the ones seen in the visit history. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

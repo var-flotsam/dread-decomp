@@ -1,6 +1,6 @@
 // CArenaManager::CTunableArenaManager's unit (tools/tu_map.py, unit 2558): finds the object named "TG"
 // followed by a name without its first two characters, through the game manager's id lookup.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CRntString.h"

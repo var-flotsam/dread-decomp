@@ -1,7 +1,7 @@
 // CTimelineComponent (unit from tools/tu_map.py): in states 1 and 2 (+0x48), unless one of the
 // table's entries (their objects' class ids: the word at +0x30 of what fn_710070d7f8 returns) is
-// known (fn_7100a2be94), sets the id at +0x50 to the all-flags mask. Names and layouts are
-// placeholders.
+// known (fn_7100a2be94), sets the id at +0x50 to the all-flags mask.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTimelineComponent.h"

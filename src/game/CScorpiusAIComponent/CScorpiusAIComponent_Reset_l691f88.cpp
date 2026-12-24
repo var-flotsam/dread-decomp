@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: resets the component: the boss base's reset, both phase histories emptied and
 // started again at phase 1, the blend for the phase, and the range link moved to the list at +0x1828.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/navmesh/SNavMeshPath.h"

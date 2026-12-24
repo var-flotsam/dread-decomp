@@ -2,7 +2,7 @@
 
 // CCharClassLiquidPoolComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1394,
 // 0x71008fdfb8-0x71009058b0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

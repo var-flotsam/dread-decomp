@@ -1,6 +1,6 @@
 // CMagmaKraidPistonPlatformComponent's unit (tools/tu_map.py 1404): on message 1, the piston leaves state 4 for
 // state 1 and wakes Kraid's AI (fn_71005fe634), or else goes to state 2; then it drops the weak handle at +0x2d0
-// and unlinks its listener at +0x2b8. Names and layouts are placeholders.
+// and unlinks its listener at +0x2b8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

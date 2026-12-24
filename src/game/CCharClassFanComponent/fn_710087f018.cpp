@@ -1,5 +1,5 @@
 // CCharClassFanComponent: reads the node's z angle, rotates a reference vector by it and passes the
-// scaled half-vector's projection on. Names and layouts are placeholders.
+// scaled half-vector's projection on. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassBaseTriggerComponent.h"

@@ -1,7 +1,8 @@
 // Unit 1387 (tools/tu_map.py, no name hint): points the light reached through the owner's +0x138 and +0x78
 // (as fn_71008e966c in src/game/UnkTU1386/UnkTU1386_Light_ovb0187.cpp) from one position to another: the unit
 // direction from `from` to `to` (unchanged when it has no length) into its vector at +0x30, dirty flag
-// (+0x1b8), then updates the +0x138 object (fn_71001bdc3c). Names and layouts are placeholders.
+// (+0x1b8), then updates the +0x138 object (fn_71001bdc3c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/UnkTU251.h"

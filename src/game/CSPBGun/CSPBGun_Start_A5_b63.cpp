@@ -2,7 +2,8 @@
 // +0x18e8, sets a fixed id on the owner's timeline (+0x18, +0x2e8) to the all-flags mask, keeps whether
 // fn_710085e7e8 said no at +0x18e8, and, unless the sound handle at +0x1890 is still live, plays the sound
 // +0x1874 at the owner's position (fn_7100ed6910, as src/game/CGrappleBeamGun/CGrappleBeamGun.cpp declares
-// it) and keeps the new handle. Returns whether it started. Names are placeholders.
+// it) and keeps the new handle. Returns whether it started.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

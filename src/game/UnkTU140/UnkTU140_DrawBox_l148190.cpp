@@ -1,6 +1,6 @@
 // Unit 140: builds the eight corners of a box centred on the origin and hands them, with a colour and
 // a triangle or line index table, to the object's renderer.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSceneObject.h"
 #include "game/UnkTrailColor_ovb0137.h"
 #include "game/UnkTU140.h"

@@ -3,7 +3,7 @@
 // over 8 bytes or kind 1) to fn_71010e655c on the first parameter and returns the int 0 as a reflected
 // value; and a getter of the entry stored under the id given (parallel arrays of values at +0x80 and
 // keys at +0x88, count at +0x90 of the component at 8), null when there is none, described by
-// fn_71010df6c0. Names are placeholders.
+// fn_71010df6c0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCameraComponent.h"

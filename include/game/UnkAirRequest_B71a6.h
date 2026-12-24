@@ -1,6 +1,6 @@
 #pragma once
 // The request CSamusAirMovementState builds (fn_71009a609c) and hands on (fn_710098ae04), and the three
-// words its movement checks are asked with. Names and layouts are placeholders.
+// words its movement checks are asked with. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "types.h"

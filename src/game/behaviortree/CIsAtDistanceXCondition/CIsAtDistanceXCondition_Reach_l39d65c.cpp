@@ -3,7 +3,7 @@
 // is within reach of the first: no when both coincide with the global position (within 0.001 on
 // every axis), else the horizontal distance must be within +0x64 and, unless the vertical
 // tolerance (+0x68) is zero, the second position's y must lie within that tolerance of the first's.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"

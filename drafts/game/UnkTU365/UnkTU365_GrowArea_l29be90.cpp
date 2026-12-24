@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"; no reliable name): grows an area from a cell over the neighbours that
 // belong to no area yet, pass the same cell test and lie in the same group, and connects it with the areas it
-// meets. Names and layouts are placeholders.
+// meets. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"

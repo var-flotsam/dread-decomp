@@ -1,6 +1,6 @@
 // Unit 430 (0x7100306910-0x71003162a8), whose reflected class is CAbilityGhostAura (the Flash
 // Shift ability). Holds fn_710030c5fc, the lookup of the grapple beam gun among an owner's guns by
-// its id. Names and layouts are placeholders inferred from the code.
+// its id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

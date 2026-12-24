@@ -3,8 +3,8 @@
 // Adding an entry to a cache keyed by a pair of string ids (a CStrId, then a CFilePathStrId):
 // empty ids are rejected; the object made by the owner's slot 0x40 is loaded through
 // fn_71000171a0 with a request object (freed through fn_7100019fc0 on failure), and a node
-// (the path id, the object) is linked into the bucket chosen by the path id's hash. Layout and
-// names are placeholders (fn_7100020b48 and its copies).
+// (the path id, the object) is linked into the bucket chosen by the path id's hash.
+// Inferred names, layouts and comments are unchecked unless marked (fn_7100020b48 and its copies).
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

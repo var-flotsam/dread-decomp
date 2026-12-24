@@ -1,6 +1,7 @@
 // Unit 274 (tools/tu_map.py, no reliable name): sets a transform node's scale when it changed by more
 // than 0.001, passes the new matrix to the target's copy (+0x78, matrix at +0x28) and rescales the
-// node's sphere (+0x80) by the ratio of the new largest scale to the old. Names and layouts are placeholders.
+// node's sphere (+0x80) by the ratio of the new largest scale to the old.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

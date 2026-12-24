@@ -1,6 +1,6 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): when the owner's (+0x30) sub-object at +0x220 exists,
 // passes the float at +0x1499c to vtable slot 0x838 and sends the sub-object a one (refl_EmitU32); then
-// runs fn_7100369d80. Names are placeholders.
+// runs fn_7100369d80. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CBehaviorTreeAIComponent.h"

@@ -3,7 +3,7 @@
 // creates its bone filter (0x178 bytes, fn_710070d188; the old one is deleted), gives it the
 // skeleton, a value from vtable slot 0x90 and the field at +0x68, points it at the owner's pose,
 // copies the definition's two flags and adds every filtered bone and bone hierarchy (by name hash) to
-// the mask at +0x28 (slots 0xc0 and 0xc8). Names and layouts are placeholders.
+// the mask at +0x28 (slots 0xc0 and 0xc8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"

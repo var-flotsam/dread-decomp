@@ -1,6 +1,6 @@
 // CFloatingPropActingComponent's unit: writes 0 under the unit's id into the property bag of the
 // object the weak handle at +0x40 names (as fn_71007e664c in CFloatingPropActingComponent_b50.cpp).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFloatingPropActingComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

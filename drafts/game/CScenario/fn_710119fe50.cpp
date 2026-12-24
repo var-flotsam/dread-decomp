@@ -1,7 +1,7 @@
 // CScenario unit (unit 2735 of tools/tu_map.py): the scenario's constructor. It builds the
 // members, files the "entities", "sounds" and "lights" categories, and fills the two area-name
 // tables (sprite images and label texts by scenario) the first time one is built.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"

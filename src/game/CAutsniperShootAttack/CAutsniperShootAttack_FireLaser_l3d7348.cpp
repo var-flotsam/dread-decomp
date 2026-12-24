@@ -1,6 +1,6 @@
 // CAutsniperShootAttack unit (tools/tu_map.py unit 576): fires the laser. Traces the shot, damages the target it
 // reaches unless the target is speed boosting or shinesparking, plays the muzzle and beam effects along the shot
-// and sends the shoot action. Names and layouts are placeholders.
+// and sends the shoot action. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

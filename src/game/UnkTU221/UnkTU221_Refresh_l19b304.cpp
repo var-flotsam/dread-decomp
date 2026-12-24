@@ -1,5 +1,5 @@
 // Unit 221 (the billboard's drawable): copies every entry's source matrices into its 3x4 slots, moved by
-// the drawable's offset when flag bit 2 is set. Names and layouts are placeholders.
+// the drawable's offset when flag bit 2 is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkBillboardDrawable.h"
 #include "game/UnkTU221.h"

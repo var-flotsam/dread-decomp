@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // GUI::DisplayState: where a display object sits and how it looks (0x40 bytes). GUI::CDisplayObject holds

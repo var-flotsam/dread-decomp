@@ -2,7 +2,8 @@
 // src/game/UnkUnit1728Record_b43.cpp's: cleared words with a few defaults (1, 1, 0.12, -1), an empty
 // string id, two -1 words, a base::global::CRntVector (allocator flags 0x58), a second array without the
 // vector's flag (also 0x58), the two members built out of line (fn_7100068eb4 at +0xa8,
-// fn_710006b6a4 at +0x170) and a base::global::CRntVector with flags 0xf. Names and layouts are placeholders.
+// fn_710006b6a4 at +0x170) and a base::global::CRntVector with flags 0xf.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

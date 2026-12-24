@@ -1,5 +1,5 @@
 // Unit 253: starts or restarts the timed colour blend of the slot registered under `key` (kind, mode),
-// from one given colour to another over a duration. Names and layouts are placeholders.
+// from one given colour to another over a duration. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU218.h"

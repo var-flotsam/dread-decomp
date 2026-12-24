@@ -1,6 +1,6 @@
 // In the CMorphBallMovement unit: sets the flag at +0x2644 and, when it changes, stores `value` at
-// +0x2648; clearing the flag also clears +0x2530 and stores -1 at +0x2648. Names and layouts are
-// placeholders.
+// +0x2648; clearing the flag also clears +0x2530 and stores -1 at +0x2648.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMorphBallMovement {

@@ -1,7 +1,7 @@
 // CAttackComponent's unit (tools/tu_map.py unit 2706): plays the action `id` names on the owner's (+0x30)
 // animation component (+0x220) through fn_7101176690, with the attack's speed and duration, once the
 // component's vf_0x170 accepts it; while it is sent the flag at +0x4a holds `hold`. A played action sets
-// +0x48 and runs vf_0x1c0. Names and layouts are placeholders.
+// +0x48 and runs vf_0x1c0. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

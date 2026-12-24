@@ -1,7 +1,7 @@
 // The Shakernaut AI component's constructor (tools/tu_map.py: the CShakernautAIComponent unit): base
 // constructor, vtable, two members constructed out of line, then its state block at +0x14800 (two
 // timers at -1, two allocator-backed lists, a cleared range and an id of -1), then a virtual call.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CShakernautAIComponent.h"
 #include "types.h"

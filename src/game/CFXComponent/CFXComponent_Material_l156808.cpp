@@ -1,6 +1,6 @@
 // CFXComponent's unit: switches the effects tied to material ids, turning off those of the material the
 // owner leaves and on those of the material it enters.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU1428.h"

@@ -4,6 +4,7 @@
 // callback (fn_7100132f40 stores it for the notification loop fn_71001327c0) and shuts down with
 // fn_7100000cf0 (fn_7100132e90 calls it, then the shutdown fn_7100132730). The three callbacks
 // are loaded through the GOT, as any function whose address the code takes.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

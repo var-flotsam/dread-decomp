@@ -1,6 +1,6 @@
 // CAnimationComponent's unit: with a char class, fills the component's list of entries with those of the class
 // whose required flags the component allows, and builds the animation tree when the animation class names a
-// resource for it. Names and layouts are placeholders.
+// resource for it. Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "base/core/CAsset.h"

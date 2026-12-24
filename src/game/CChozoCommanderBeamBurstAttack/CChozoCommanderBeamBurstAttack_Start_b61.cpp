@@ -1,6 +1,7 @@
 // CChozoCommanderBeamBurstAttack's unit (tools/tu_map.py): sets "onbeamburststart" on the owner's (+0x8) timeline
 // (+0x2e8) to the all-flags mask, then finds (once, cached at +0x60) the component with hash 0x801aa095101c1236 of
-// the owner's object at +0x280 and, unless it is already on, switches it on. Names are placeholders.
+// the owner's object at +0x280 and, unless it is already on, switches it on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CFXComponent.h"

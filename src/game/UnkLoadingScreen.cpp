@@ -1,6 +1,6 @@
 // From unit 2557 of tools/tu_map.py (0x7100e0f028-0x7100e140c0, no reflected class; it reflects the
 // ELoadingScreen enum and names "LoadingScreen", "LoadinScreenTip%d" and the loading animations):
-// the loading screen. Names and layouts are placeholders.
+// the loading screen. Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100e10aac (closes the loading screen) and fn_7100e0fc00 (the tips' labels).
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"

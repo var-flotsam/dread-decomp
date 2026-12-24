@@ -1,5 +1,6 @@
 // GUI::CDisplayObject unit: writes a set of floats into the parameter block the display object hands out,
-// marks it dirty when the second float turns positive, and tells the object. Names and layouts are placeholders.
+// marks it dirty when the second float turns positive, and tells the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 

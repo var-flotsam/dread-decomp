@@ -1,8 +1,8 @@
 // CEmmyAIComponent unit (tools/tu_map.py, the name from reflection): four reflected setters of a 32-bit
 // word. The word picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
 // kind 1) goes to the tunables the provider at +0x29ee0 returns from vf_0xd8, at TunableOffset, and then
-// to the component itself at SelfOffset. Each returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// to the component itself at SelfOffset. Each returns an empty result of kind 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 

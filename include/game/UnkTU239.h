@@ -2,7 +2,7 @@
 
 // UnkTU239: functions of this translation unit that other files call (tools/tu_map.py unit 239,
 // 0x71001b3468-0x71001b3db4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCountedObject259;

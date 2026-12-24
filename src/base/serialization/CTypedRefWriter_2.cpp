@@ -2,8 +2,8 @@
 // contexts are laid out in src/base/serialization/CTypedRefWriter.cpp, which keeps its types to
 // itself, so this file reads them through its own views): two identical steps of the writer (two
 // overrides, one per context kind) that resolve the innermost context's value (fn_71000f0648) when
-// it has none yet and its reader is at the context's position; both report success. Names are
-// placeholders.
+// it has none yet and its reader is at the context's position; both report success.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU94.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): unless +0x14999 is set (then fn_7101108b98 runs), switches
 // the game's camera to the melee camera: aimed along the owner's facing, with the FX preset an
-// override track names (or "MELEE_COUNTER") and the "diss" effect. Names and layouts are placeholders.
+// override track names (or "MELEE_COUNTER") and the "diss" effect.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

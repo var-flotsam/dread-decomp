@@ -2,8 +2,8 @@
 // reflection): resolves the lazily resolved handle at +0x5c8 (a 0x28-byte source, a state that is
 // 1 until the handle takes its value from the source and 2 after, and the handle; the layout of
 // src/game/CKraidAIComponent/CKraidAIComponent_b40.cpp), then, when the handle names an object,
-// passes that object's component (fn_7100897b0c) to fn_71008a1598 with true. Names and layout are
-// placeholders.
+// passes that object's component (fn_7100897b0c) to fn_71008a1598 with true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "base/UnkDestructors.h"

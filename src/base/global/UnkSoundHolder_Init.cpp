@@ -2,7 +2,7 @@
 // singleton g_unk_7101d47340 (src/base/global/UnkSoundHolder.cpp has its constructor): its first
 // word, a sound group (0x998 bytes, allocated with flags 0x51 and cleared), is built over the base
 // fn_710006daf0 with the vtable g_unk_7101a1a180 and then initialised through its vtable slot 2.
-// The layout is a placeholder.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

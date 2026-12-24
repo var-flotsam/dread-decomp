@@ -1,5 +1,6 @@
 // CUsableComponent unit: the per-frame update. Eases the player onto the owner's position, then asks the state
-// machine at +0x100 for state 1 unless the user is playing a usable animation. Names and layouts are placeholders.
+// machine at +0x100 for state 1 unless the user is playing a usable animation.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

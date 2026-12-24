@@ -1,6 +1,6 @@
 // CFulmiteBellyMineAIComponent unit (tools/tu_map.py unit 826): whether the owner's position lies in the
-// shape of the central unit's tracked component (UnkCentralShapeTest_A3_b70.h). Names and layouts are
-// placeholders.
+// shape of the central unit's tracked component (UnkCentralShapeTest_A3_b70.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkCentralShapeTest_A3_b70.h"
 
 struct UnkMineAI_A3_b70 {

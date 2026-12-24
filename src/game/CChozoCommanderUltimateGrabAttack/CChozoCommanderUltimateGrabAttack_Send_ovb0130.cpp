@@ -1,6 +1,6 @@
 // CChozoCommanderUltimateGrabAttack's unit (tools/tu_map.py, unit 658): the attack's requests by kind to
 // the owner's and the player's character classes, and its message handler (the state-machine template of
-// src/game/UnkStateMachineSet_b61.cpp). Names and layouts are placeholders.
+// src/game/UnkStateMachineSet_b61.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"

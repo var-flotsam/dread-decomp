@@ -1,7 +1,7 @@
 // Unit 1055 (tools/tu_map.py; no class hint): tracks `actor` by a weak handle in the list at +0x10 (once),
 // and makes it the current one (+0x8) when there is none and no other tracked actor is closer to the
-// actor's target (fn_7100d7c990). Returns whether the actor is the current one. Names and layouts are
-// placeholders.
+// actor's target (fn_7100d7c990). Returns whether the actor is the current one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

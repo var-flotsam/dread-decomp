@@ -1,7 +1,7 @@
 // Formats "<prefix>.<name>" (the prefix at +0x98 may be null) and looks it up in a global
 // context. Names already recorded as missing return false; a name the lookup rejects is recorded
 // by its 64-bit hash. Otherwise the variadic arguments are passed on with `fmt`, and the result
-// is whether the final call returns 1.
+// is whether the final call returns 1. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 #include <stdio.h>
 

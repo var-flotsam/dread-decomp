@@ -1,6 +1,7 @@
 // CGooplotUndoJumpAttack unit (tools/tu_map.py): whether the undo jump can start. The jump attack's check
 // (fn_71005944e8) must pass; when the owner's AI component (+0x240) is a CGooplotAIComponent, it also needs
-// the word at +0x14808 set and jumps left (+0x147f8). Names and layouts are placeholders.
+// the word at +0x14808 set and jumps left (+0x147f8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

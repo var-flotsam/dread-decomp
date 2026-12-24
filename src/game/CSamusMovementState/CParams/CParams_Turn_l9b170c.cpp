@@ -1,6 +1,6 @@
 // CSamusMovementState::CParams unit: checks the actor's turn: outside a turn track, a facing near the
 // vertical against the movement asks for the default action; inside one, a turn against the motion
-// plays the tweak-turn action request. Names and layouts are placeholders.
+// plays the tweak-turn action request. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

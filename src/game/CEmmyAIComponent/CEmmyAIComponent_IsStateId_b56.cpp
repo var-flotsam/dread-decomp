@@ -1,8 +1,8 @@
 // Three tests in the CEmmyAIComponent unit, one code with a different id: whether the string id
 // the blackboard at +0x1260 holds under the property g_unk_71726e20a8 (in the section the id table
 // names at +0x1b58) equals a fixed id (fn_710051d464 reads it; an empty id when the section or the
-// property is missing). The read follows src/game/CScenario.cpp's fn_71011a2500. Names and layouts
-// are placeholders.
+// property is missing). The read follows src/game/CScenario.cpp's fn_71011a2500.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManagerIdTable.h"

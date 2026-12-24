@@ -1,6 +1,7 @@
 // GUI::CMissionLog (unit 1706): the log's input event handler. The confirm event opens the selected event's next
 // page in the dialog, two more switch between the events and the tutorials, and the list events go to the list
-// shown and bring the page bar and the scroll arrows up to date. Names and layouts are placeholders.
+// shown and bring the page bar and the scroll arrows up to date.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"

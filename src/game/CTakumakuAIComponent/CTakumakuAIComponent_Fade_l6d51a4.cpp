@@ -1,6 +1,6 @@
 // CTakumakuAIComponent: per-frame update of an eased blend value: a countdown starts a new blend toward zero
 // (its speed picked by the playing animation), the value is eased with sines and pushed out.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"

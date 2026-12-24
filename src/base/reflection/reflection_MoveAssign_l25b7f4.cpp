@@ -1,6 +1,6 @@
 // base::reflection's unit: the assignment of the 0xc8-byte value of the reflected fixed arrays. Every record
 // of the other's id map is moved into this one's, then every node of the other's node map is moved into this
-// one's. Names and layouts are placeholders.
+// one's. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

@@ -5,7 +5,7 @@
 // - the sorted insert of a point into three parallel lists (fn_71002a8f58);
 // - the generator pass naming and handing out the regions (fn_7100297250);
 // - the copy constructor of an object holding three linked lists (fn_71002a9710).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <stdio.h>
 #include "base/UnkVtableList.h"
@@ -25,7 +25,7 @@
 
 // the copy constructor of an array of 0x108-byte
 // records (a word, then a UnkObject_0x100): the other's step, flags and allocator, its capacity reserved,
-// then each record appended. Names are placeholders.
+// then each record appended. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkObjectRecord_ovb0229 {
     u32 field_0x0;
     UnkObject_0x100 object;  // 0x8
@@ -54,7 +54,7 @@ void fn_71002aa29c(UnkObjectRecords_ovb0229* self, const UnkObjectRecords_ovb022
 // erases the 0x60-byte record at an index from an
 // array: destroys it and moves the later ones down by one (CRntVector::EraseAt, inlined; the moved-from record
 // is destroyed again, its storage reloaded through the array). A record is a string id, a few small fields and
-// two growable arrays. Names and layouts are placeholders.
+// two growable arrays. Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 // base::global::CRntVector's layout with plain members.
@@ -174,7 +174,8 @@ void fn_71002a8f58(UnkProjection_ovb0229* self, const UnkPoint_ovb0229* point, s
 
 // after fn_7100295d28, walks the generator's
 // array of regions four times: names each "Isolated<index>" (string id) and hands it to fn_71002916e8,
-// then runs the three later passes over each region's parts. Names and layouts are placeholders.
+// then runs the three later passes over each region's parts.
+// Inferred names, layouts and comments are unchecked unless marked.
 using base::global::CStrId;
 
 struct UnkNavGenerator_ovb0229;
@@ -217,7 +218,8 @@ u32 fn_7100297250(UnkNavGenerator_ovb0229* self, void* arg, UnkNavRegions_ovb022
 
 // the copy constructor of an object made of two
 // copied sub-objects (fn_7100123f58) at +0 and +0xa8, a third at +0x118, and three reflected linked lists
-// (+0x48, +0x78, +0xe8) whose nodes are copied one by one. Names and layouts are placeholders.
+// (+0x48, +0x78, +0xe8) whose nodes are copied one by one.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 // A doubly linked node of 0x28 bytes.
 struct UnkNode28_ovb0229 {

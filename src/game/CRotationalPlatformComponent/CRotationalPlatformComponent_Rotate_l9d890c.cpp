@@ -1,7 +1,7 @@
 // CRotationalPlatformComponent's unit (tools/tu_map.py unit 1498): the rotation's step. While rotating, the
 // elapsed time eases the owner's z angle from 0 to the target angle over 0.3 s (a quarter sine); once the
-// angle reaches the target the owner's timeline gets an id set, once. Past 2 s the rotation stops. Names and
-// layouts are placeholders.
+// angle reaches the target the owner's timeline gets an id set, once. Past 2 s the rotation stops.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../../game_s2/UnkSpitSend.h"

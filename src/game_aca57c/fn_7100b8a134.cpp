@@ -1,7 +1,7 @@
 // Reserve of a container of two parallel arrays (0x120-byte records and pointer-sized ids)
 // sharing a count and capacity: when the capacity is below `n`, both are reallocated to `n`,
 // the records moved over (each source destroyed by fn_7100b8b7e8), the ids copied and the old
-// arrays freed.
+// arrays freed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

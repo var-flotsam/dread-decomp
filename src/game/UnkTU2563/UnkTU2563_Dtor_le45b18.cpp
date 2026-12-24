@@ -1,6 +1,6 @@
 // CMinimapData's unit (2563): CMinimapData's destructor. It empties and frees its arrays and tables (from
 // +0x5fd8 to the end), then runs the named secondary base's and the asset base's destructors.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFreedVectorPair.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"

@@ -1,5 +1,5 @@
 // Unit 227 of tools/tu_map.py (a sphere-shaped source, see src/game/UnkSphereOwner.cpp): the
-// source's centre and radius. Names and layouts are placeholders.
+// source's centre and radius. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

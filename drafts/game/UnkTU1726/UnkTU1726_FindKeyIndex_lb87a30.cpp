@@ -1,5 +1,5 @@
 // UnkTU1726: returns which of three global keys the object's id (+0x20) equals, or 0x7fffffff.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkKey {

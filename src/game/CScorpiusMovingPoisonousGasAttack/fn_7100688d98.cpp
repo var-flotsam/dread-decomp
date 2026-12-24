@@ -1,7 +1,7 @@
 // CScorpiusMovingPoisonousGasAttack's destructor (fn_7100688d98) and deleting destructor
 // (fn_7100688e5c): its listener (+0x78), then CScorpiusPoisonousGasAttack's part (vtable store,
 // the ref-counted pointer at +0x38), then CAttack's. CScorpiusAttack's destructor stores no
-// vtable.
+// vtable. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CScorpiusMovingPoisonousGasAttack.h"
 

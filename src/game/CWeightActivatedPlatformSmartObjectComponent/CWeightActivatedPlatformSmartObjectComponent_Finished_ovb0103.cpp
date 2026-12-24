@@ -2,8 +2,8 @@
 // finished, as the "Finished" property (g_unk_71727434e0) stored in the current scenario's blackboard section
 // says (then fn_7100a0a08c runs), and the event handler that tells the linked smart object's user (its slot
 // 0x178) the event's name and requests state 3 from the state machine at +0x180 (the template of
-// src/game/UnkStateMachineSetA6_b62.cpp, copied here; last state 7, "none" 6). Names and layouts are
-// placeholders.
+// src/game/UnkStateMachineSetA6_b62.cpp, copied here; last state 7, "none" 6).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

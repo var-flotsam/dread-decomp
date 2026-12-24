@@ -1,6 +1,6 @@
 // CMultiLockOnBlockComponent's unit (tools/tu_map.py unit 1339): numbers each linked actor and files its
 // "try_to_activate_point_<n>" and "relax_point_<n>" keys, not locked and not ready, in the component's map of
-// points by actor. Names and layouts are placeholders.
+// points by actor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

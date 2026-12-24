@@ -1,6 +1,6 @@
 // Unit 2689 (CPlayerMovement hint): true when the object is not blocked by its virtual at +0x350 with a
 // nonzero value at +0x1dc, and none of the game manager's checks fn_7100df5874 or fn_7100df5a4c hold and
-// fn_7100df5630 is false. Names and layouts are placeholders.
+// fn_7100df5630 is false. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

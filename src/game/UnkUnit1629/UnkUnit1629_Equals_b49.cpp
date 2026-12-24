@@ -1,6 +1,6 @@
 // Unit 1629 (tools/tu_map.py; no reflected class): fn_7100ad1e5c compares two arrays (data, count) of
 // 0x80-byte entries by the word at +0x8 of each: equal when the counts match and every pair does.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkKeyedEntry_b49 {

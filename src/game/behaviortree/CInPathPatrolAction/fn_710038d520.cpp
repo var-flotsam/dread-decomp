@@ -1,7 +1,7 @@
 // A message handler: for a message that carries a non-empty string id (the one in the message's
 // payload, or the default id), runs fn_710038cd5c when a kind-1 message's id is the one stored at
 // +0x70, or when a kind-2 message arrives while the owner's attack at +0x220 is a graze track.
-// Always returns 1.
+// Always returns 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

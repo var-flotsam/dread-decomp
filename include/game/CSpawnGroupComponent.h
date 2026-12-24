@@ -2,7 +2,7 @@
 
 // CSpawnGroupComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2703,
 // 0x71011173fc-0x7101120afc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 

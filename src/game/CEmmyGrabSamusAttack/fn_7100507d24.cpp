@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack's unit: releases the grab. Moves the state machine to its first state, takes the
 // "EmmyGrab" key off the E.M.M.I. registry, resets both characters' track 0xe, restores the player,
-// fades back in and refreshes every music track. Names and layouts are placeholders.
+// fades back in and refreshes every music track. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAIManager/CTunableAIManager.h"

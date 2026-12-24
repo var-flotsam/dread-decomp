@@ -1,7 +1,7 @@
 #pragma once
 
-// The list of strings that CDeviceNX's directory listing fills (unit 38 of tools/tu_map.py). Names and layouts are
-// placeholders.
+// The list of strings that CDeviceNX's directory listing fills (unit 38 of tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkVtableList.h"

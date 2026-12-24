@@ -1,8 +1,8 @@
 // behaviortree::CIf's unit (tools/tu_map.py, the name from reflection): the node's update, its abort and
 // a child's status report. The condition (+0x58) runs first; its result (+0x70: 5 the branch at +0x60,
 // 6 the one at +0x68) picks the branch to run. The tree (+0x10) starts a child (fn_71003aab64), drops a
-// pending one (fn_71003aad48) and is told when the node changes state (fn_71003aac0c). Names and layouts
-// are placeholders.
+// pending one (fn_71003aad48) and is told when the node changes state (fn_71003aac0c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/behaviortree/CBehaviorTree.h"
 #include "types.h"
 

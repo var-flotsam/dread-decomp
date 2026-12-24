@@ -2,7 +2,7 @@
 // argument's object (+0x8) has its part at +0x10, sets a flag (+0x1470e) and the id
 // g_unk_710164a120 on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask (as
 // src/game/CRinkaAIComponent/CRinkaAIComponent_Update_b59.cpp); otherwise hands over to
-// fn_71005cfa94. Names are placeholders.
+// fn_71005cfa94. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CInfesterBallAIComponent.h"
 #include "game/UnkActor.h"

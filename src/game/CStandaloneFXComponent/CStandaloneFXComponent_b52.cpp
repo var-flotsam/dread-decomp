@@ -1,4 +1,5 @@
-// CStandaloneFXComponent (unit 1274): setting the effect's path. Names and layouts are placeholders.
+// CStandaloneFXComponent (unit 1274): setting the effect's path.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"

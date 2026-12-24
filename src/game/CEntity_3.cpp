@@ -1,7 +1,8 @@
 // CEntity: starting a rumble effect through the entity's rumble component (+0x2c0), shaped as
 // fn_7100d7c68c (src/game/CEntity_2.cpp) with another CRumbleComponent entry point; the null handle
 // when the entity has none. The signature is the one src/game/CHyperBeamGun.cpp calls it with.
-// The three flags are bools (only bit 0 is passed on). Names and layouts are placeholders.
+// The three flags are bools (only bit 0 is passed on).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CRumbleComponent.h"
 #include "game/UnkHandle.h"

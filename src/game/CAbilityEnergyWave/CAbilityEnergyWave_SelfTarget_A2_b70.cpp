@@ -1,8 +1,8 @@
 // CAbilityEnergyWave (tools/tu_map.py): a start that passes the owner (+0x30) and the record at +0xe8 to
 // fn_71002fd814, gives every child (+0x40, count +0x48) slot 0x40, then retargets the wave to itself as
 // fn_71002fe160 does (src/game/CAbilityEnergyWave/CAbilityEnergyWave_Target_b49.cpp): the old target
-// (+0xc0) drops the link (+0x78), the wave's own component takes it. Returns true. Names and layouts are
-// placeholders.
+// (+0xc0) drops the link (+0x78), the wave's own component takes it. Returns true.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CInputComponent.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"

@@ -1,6 +1,6 @@
 // Unit 2528's record (tools/tu_map.py; no class hint): two words, two string ids, six words, two
 // vectors, three words and three flags. Its default constructor (the ids built empty, the
-// vectors cleared) and its move assignment. Names and layouts are placeholders.
+// vectors cleared) and its move assignment. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

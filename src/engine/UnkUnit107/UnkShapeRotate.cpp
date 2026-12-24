@@ -1,7 +1,7 @@
 // From unit 107 of tools/tu_map.py (0x710010d604-0x7100110c54, no reflected class; the 2D shapes of
 // src/engine/SystemStartup.cpp): rotates a vector by a shape's angle, the sum of its two angles at
 // +0x20 and +0x24. The vector type has a user-provided copy, so it is returned in memory (x8).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern "C" f32 cosf(f32 x);

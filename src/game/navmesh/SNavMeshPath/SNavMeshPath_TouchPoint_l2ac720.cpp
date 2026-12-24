@@ -1,5 +1,6 @@
 // SNavMeshPath unit: grows the point table so that `index` exists (new points get the default values),
-// then takes a temporary copy of that point and flags the copy. Names and layouts are placeholders.
+// then takes a temporary copy of that point and flags the copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkNavMeshPath.h"

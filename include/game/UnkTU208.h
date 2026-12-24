@@ -2,7 +2,7 @@
 
 // UnkTU208: functions and globals of this translation unit that other files use (tools/tu_map.py unit 208,
 // 0x710016b51c-0x710016e03c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTimed_ovb0167;

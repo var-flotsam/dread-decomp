@@ -1,6 +1,6 @@
 // CYamplotXAIComponent's unit: fn_71006f23c0 is the base check (fn_71011074b8) narrowed by a probe: when a
 // segment from the target down 1500 units hits something, the owner's enemy movement must be in state 1 and
-// a side search from it toward the hit must hold. Names and layouts are placeholders.
+// a side search from it toward the hit must hold. Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/Matrix44.h"

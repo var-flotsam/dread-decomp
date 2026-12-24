@@ -1,6 +1,6 @@
 // Unit 2514 (tools/tu_map.py, no name hint): passes `arg` to the virtual at slot 7 of every entry of the
-// inline array at +0xac (count +0xa8, re-read every step; the array is only 4-byte aligned). Names
-// and layout are placeholders.
+// inline array at +0xac (count +0xa8, re-read every step; the array is only 4-byte aligned).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 class UnkFanoutTarget_b48a3 {

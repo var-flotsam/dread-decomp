@@ -1,7 +1,7 @@
 // The CCharClassSclawkAIComponent unit. fn_710067b8b8: with no animation component (+0x220) the answer is 4;
 // otherwise the id held under the usual track kind (fn_7101177ae8) is copied, and when its hash is
 // 0x1cdf12aa84de383c the answer is 4 if bit 2 of the byte at +0xb6 of the fourth argument is clear and 5 if
-// it is set; any other hash gives 0. Names and layouts are placeholders.
+// it is set; any other hash gives 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"

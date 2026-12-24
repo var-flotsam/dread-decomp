@@ -1,6 +1,7 @@
 // Unit 2559: how much danger the player is in, as a level from 0 to 3: an active E.M.M.I. (1 for a
 // proto or a flagged one, else 2), central unit energy in the inventory (1 once it decays, else 2), a
-// boss fight (3), or an active central unit (1 or 3). Names and layouts are placeholders.
+// boss fight (3), or an active central unit (1 or 3).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

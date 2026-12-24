@@ -2,7 +2,8 @@
 // while sliding (a handle at +0x4e0, stopped with fn_7100072328 as in src/game/CPlayerInfo/
 // CPlayerInfo_Pending_ovb0071.cpp), the progress (+0x348) rescaled between the two travel times (+0x334,
 // +0x338) by the current speed (between +0x408 and +0x40c by how much of +0x410 is left), the colliders
-// switched on or off and the glow material faded with the speed. Names and layouts are placeholders.
+// switched on or off and the glow material faded with the speed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"

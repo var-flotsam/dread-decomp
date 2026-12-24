@@ -1,7 +1,7 @@
 // Unit 36 of tools/tu_map.py (the NFP worker): the state handler that waits for the worker's scan.
 // On an error it releases the request's tag events and moves the machine to 0x17 (or 2); otherwise it
 // builds one pair of events per tag, attaches them through the worker and moves to state 4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

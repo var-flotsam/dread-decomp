@@ -4,7 +4,7 @@
 // allocator with a vtable, N bytes, a word and a count. It is built empty on that storage
 // (fn_710007e6e4), then assigned a C string (fn_710007e77c) or another string (fn_710007eaa0),
 // and destroyed in two steps (fn_710007ed40, fn_710007ecd4); base/global/CRntString.h declares
-// those. Names and roles are placeholders.
+// those. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntString.h"
 #include "types.h"

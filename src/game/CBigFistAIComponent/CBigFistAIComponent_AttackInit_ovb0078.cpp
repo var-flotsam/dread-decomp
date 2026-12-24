@@ -3,7 +3,7 @@
 // marks the AI (+0x14a28) when the owner's current entry (+0x278, its +0x1a0) is not a CBigFistAttack;
 // otherwise clears the mark and, while the animation (+0x220) runs "attack_init" (a guarded static id)
 // and track 0xf4061ff25a2163d6 is under 30, flags the attack (+0x58) and sets that track to 30.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

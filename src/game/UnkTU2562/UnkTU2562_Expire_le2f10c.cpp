@@ -1,6 +1,6 @@
 // Unit 2562 (CLogicDroppedItemManager): walks the dropped-item slots and, for each active one
 // inside the given area, refreshes its timer or expires it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/CPickable.h"
 #include "types.h"

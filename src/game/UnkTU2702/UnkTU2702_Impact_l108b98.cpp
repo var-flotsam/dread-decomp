@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): a melee attack was blocked with an impact: starts the slow-motion
 // effect with its default settings and sends the game manager the event "MELEE_BLOCKED_WITH_IMPACT" with
-// a direction taken from the owner's transform. Names and layouts are placeholders.
+// a direction taken from the owner's transform. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

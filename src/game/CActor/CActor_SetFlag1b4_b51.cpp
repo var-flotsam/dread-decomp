@@ -1,7 +1,7 @@
 // A setter in the CActor unit (unit 341 of tools/tu_map.py): stores the flag at +0x1b4, notifies
 // through one of two virtuals (0x138 when set, 0x140 when cleared) unless the flag at +0x1b0 is set
 // without the pointer at +0x1a8, then passes the flag to the virtual at 0x110.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 class UnkActor_7100233910 {

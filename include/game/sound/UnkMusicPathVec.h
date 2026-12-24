@@ -3,7 +3,8 @@
 // The music manager's file-path list (each music entry holds one at +0x28): 0x18-byte records of a file path id
 // and a point, in a base/UnkCopyVec_b56.h array whose out-of-line reserve is fn_7100456980 (in
 // CChozoCommanderAIComponent's unit). A music entry holds it as a UnkMusicPathList, which adds the out-of-line
-// copy constructor fn_7100fddf18 and frees the records on destruction. Names and layouts are placeholders.
+// copy constructor fn_7100fddf18 and frees the records on destruction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCopyVec_b56.h"
 #include "base/global/UnkPooledId.h"
 #include "game/CChozoCommanderAIComponent.h"

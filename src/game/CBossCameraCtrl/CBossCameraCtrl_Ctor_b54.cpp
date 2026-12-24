@@ -1,7 +1,7 @@
 // CBossCameraCtrl's unit (tools/tu_map.py): the twin of fn_7100750b80
 // (src/game/CBossCameraCtrl_Ctor_b53.cpp) without the post-construction virtual call. The vtable
 // is stored by the base's constructor and the list is a real base::global::CRntVector (allocation flags
-// 0xf), which gives the address-based bool store. Names are placeholders.
+// 0xf), which gives the address-based bool store. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

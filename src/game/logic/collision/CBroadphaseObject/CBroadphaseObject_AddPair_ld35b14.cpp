@@ -1,5 +1,6 @@
 // game::logic::collision::CBroadphaseObject: appends a (filter, mask) pair to the object's list
-// unless the object is locked or the pair is already listed. Names and layouts are placeholders.
+// unless the object is locked or the pair is already listed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "types.h"
 

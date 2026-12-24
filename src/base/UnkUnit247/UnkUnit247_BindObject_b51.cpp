@@ -1,7 +1,7 @@
 // Unit 247: binds an object (the argument's +0x78) to the list at +0x80 (unit 207): with
 // `by_name`, once for each of the names at +0xd8 that the object has (fn_7100199558 on the
-// name's hash, fn_710016ac04), else as a whole (fn_710016aa9c). Names and layouts are
-// placeholders inferred from the code.
+// name's hash, fn_710016ac04), else as a whole (fn_710016aa9c).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

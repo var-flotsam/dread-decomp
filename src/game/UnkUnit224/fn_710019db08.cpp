@@ -1,7 +1,7 @@
 // From unit 224 of tools/tu_map.py (0x710019c69c-0x710019dcac, no reflected class): sets a layer's
 // colour (+0x150) and keeps it as bytes too (+0x1b0, red to alpha), as unit 223's fade layer does
-// (src/game/UnkUnit223/fn_710019c4fc.cpp); and its blend mode (fn_710019dbf4). Names and layouts are
-// placeholders.
+// (src/game/UnkUnit223/fn_710019c4fc.cpp); and its blend mode (fn_710019dbf4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "game/UnkTU223.h"
 

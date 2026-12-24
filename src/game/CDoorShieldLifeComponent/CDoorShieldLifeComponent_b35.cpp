@@ -1,7 +1,7 @@
 // A property setter in the CDoorShieldLifeComponent unit, as fn_71002d92b4: the float picked from the
 // argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) is stored at 0x410
-// of the object at 8 when it is not negative. Returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// of the object at 8 when it is not negative. Returns an empty result of kind 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFloatSet_b35a2 {

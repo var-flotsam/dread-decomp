@@ -2,7 +2,7 @@
 // the vtable, the string id at +0x88 reset to the pool's empty id (released when its count drops to
 // zero), then the list member at +0x58 (its vtable, then each node of the list at +0x68 destroyed by
 // fn_7100431cec and freed through the allocator at +0x78; the count at +0x60 and both ends cleared)
-// and the base destructor fn_71011acd74. Names and layouts are placeholders.
+// and the base destructor fn_71011acd74. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"

@@ -1,7 +1,7 @@
 // Unit 284 (tools/tu_map.py): two members of the updater whose part sits at +0x108
 // (src/game_71001e2acc/fn_710020c780.cpp): fn_7100207628 sets the alpha of every slot of the part to a
 // value (kept at +0x114), fn_71002076d4 hands the part its render resource, copies its settings and reads
-// three floats from it by name hash. Names and layouts are placeholders.
+// three floats from it by name hash. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkSlots.h"

@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkState_0xb0: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkState_0xb0: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A 0x28-byte table of string ids kept in two arrays that share a count: keys (at 0) and ids (at

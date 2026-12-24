@@ -1,6 +1,6 @@
 // UnkTU1383: places a node at a light's position and rotation, taken from its target's transform (or
 // from the target's named attachment when it has one), plus an offset turned by that rotation.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"

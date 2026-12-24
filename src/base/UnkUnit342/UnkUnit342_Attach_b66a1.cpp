@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 342 (CActorComponent's): attaches the component's definition once, takes whether it
 // wants to be enabled from a virtual (slot 0x120) and starts its update period from the definition's.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CActorComponentDef.h"
 #include "reflected/CActorComponent.h"
 #include "types.h"

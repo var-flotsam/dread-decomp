@@ -1,6 +1,6 @@
 // msapi::res::CRenderRes's unit: its static initialiser. The header ids, the factory's class link, the
 // texture search paths, and the render resource types (models, fx, textures, programs, ...).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "UnkClone.h"

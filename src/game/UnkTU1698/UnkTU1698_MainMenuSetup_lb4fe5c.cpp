@@ -1,8 +1,8 @@
 // Unit 1698 (tools/tu_map.py, no name hint): a menu screen's set-up. Looks the "MainMenuComposition"
 // composition up through the GUI registry and keeps it at +0x8 (false when there is none), hides and
 // unfocuses it and gives it its values, finds its three right-hand header parts by id, and hands it to the
-// main menu (when the game manager's current menu is a GUI::CMainMenu, else to nothing). Names and layouts
-// are placeholders.
+// main menu (when the game manager's current menu is a GUI::CMainMenu, else to nothing).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

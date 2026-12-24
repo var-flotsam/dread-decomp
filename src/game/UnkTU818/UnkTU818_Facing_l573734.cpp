@@ -1,5 +1,6 @@
 // Unit 818: fn_7100573734 tells whether the owner actor faces along the component's 2D direction far
-// enough, unless its timer runs or its vision-cone track says otherwise. Names and layouts are placeholders.
+// enough, unless its timer runs or its vision-cone track says otherwise.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"

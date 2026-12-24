@@ -1,7 +1,7 @@
 // CFactionComponent unit (tools/tu_map.py): sets the faction from its name once. While the kind at
 // +0x70 is still 0 and the name is not empty, "Players", "Neutral" and "Enemies" give the kinds 1, 2
-// and 4 and the name is copied to +0x40 (fn_710007eaa0); returns whether it was taken. Names and
-// layouts are placeholders.
+// and 4 and the name is copied to +0x40 (fn_710007eaa0); returns whether it was taken.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

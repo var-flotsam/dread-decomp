@@ -1,6 +1,6 @@
 // Unit 1120 (tools/tu_map.py, no reflected class): steps the object's frame along a source's frame list
 // (once, back and forth, or looping), copies the new frame's three words and updates the path query at
-// +0x150. Names and layouts are placeholders.
+// +0x150. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1130.h"
 #include "types.h"
 

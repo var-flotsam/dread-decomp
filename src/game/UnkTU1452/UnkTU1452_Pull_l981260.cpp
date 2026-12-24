@@ -1,6 +1,6 @@
 // Unit 1452 (tools/tu_map.py): a grapple pull step. Reads the grapple track's state, tells the pullable
 // grapple point when it changes, then turns the point towards the owner by a factor taken from the pull
-// direction. Names and layouts are placeholders.
+// direction. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"

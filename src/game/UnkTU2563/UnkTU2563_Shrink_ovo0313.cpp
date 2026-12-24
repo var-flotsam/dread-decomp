@@ -1,6 +1,7 @@
 // Unit 2563 (tools/tu_map.py; hint CMinimapData): the shrink-to-count of two keyed containers, parallel
 // arrays of items and string ids: one of 0x28-byte records (fn_7100e5bdf0) and one of arrays
-// (fn_7100e5dd0c, declared in UnkTU2563_Records_ovb0223.cpp). Names and layouts are placeholders.
+// (fn_7100e5dd0c, declared in UnkTU2563_Records_ovb0223.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

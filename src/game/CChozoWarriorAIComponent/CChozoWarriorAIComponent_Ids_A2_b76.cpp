@@ -1,6 +1,6 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): sends ids 0x10 and 0x20 to the owner's (+0x30) controller
 // (+0x220) through fn_71011785a8 / fn_7101178564, choosing which goes through which by the flag at +0x14999 and a
-// query on the owner's +0x228 object. Names and layouts are placeholders.
+// query on the owner's +0x228 object. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CModelUpdaterComponent.h"

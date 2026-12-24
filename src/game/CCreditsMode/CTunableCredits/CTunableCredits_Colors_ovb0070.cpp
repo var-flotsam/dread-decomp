@@ -1,5 +1,5 @@
-// CCreditsMode::CTunableCredits's unit (tools/tu_map.py unit 2724). Names and layouts are
-// placeholders.
+// CCreditsMode::CTunableCredits's unit (tools/tu_map.py unit 2724).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkCreditsNode_ovb0070.h"

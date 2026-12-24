@@ -3,7 +3,7 @@
 // The graphics state that the start-up function fn_71001587f0 (game_s7) sets up and the display
 // settings functions change: flags and values at 0x7101a1d7xx, objects, callbacks and the slot
 // table in .bss (0x716e29xxxx, 0x716e2a9730). All reached through the GOT. Only what the
-// hand-written sources share is declared here; the names are placeholders.
+// hand-written sources share is declared here; inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

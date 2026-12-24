@@ -1,7 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene by reflection): builds a cutscene actor's holder. It loads the
 // actor's lights definition (cutscenes/<cutscene>/actors/<actor>/lights.bldef) into the lighting component
-// of the actor's character class, then creates the actor's entity from that class. Names and layouts are
-// placeholders.
+// of the actor's character class, then creates the actor's entity from that class.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistry.h"
 #include "base/UnkTunableLine.h"
 #include "base/animation/CAnimationResource.h"

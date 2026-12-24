@@ -1,7 +1,7 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the component's update. Counts down its
 // lifetime, drops the cameras at the front of its queue that have finished (applying their final
 // view), blends the field of view towards the current camera's, updates it and its modifiers and
-// hands the resulting view to the scene object. Names and layouts are placeholders.
+// hands the resulting view to the scene object. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

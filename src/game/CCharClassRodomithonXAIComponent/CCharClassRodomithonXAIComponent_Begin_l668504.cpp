@@ -1,5 +1,5 @@
 // CCharClassRodomithonXAIComponent's unit: Begin of a reflected array of 16-byte plain records, an
-// iterator at index 0. Names and layouts are placeholders.
+// iterator at index 0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

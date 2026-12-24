@@ -1,6 +1,7 @@
 // CChozoZombieXSpawnPointComponent (unit 1528): the reset after the base step. Its three render items
 // go back to the render manager, and the values it changed in the linked table (+0x3b8) are put back
-// from the saved (index, value) pairs, unless the table is idle. Names and layouts are placeholders.
+// from the saved (index, value) pairs, unless the table is idle.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "types.h"
 

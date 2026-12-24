@@ -1,6 +1,6 @@
 // Unit 2535 of tools/tu_map.py (no name hint): reflected invokers over an array of type-erased values built from
 // the object at +8 of the call's object (fn_7100ad2fac): one returns it as a value of the list type of the class
-// attribute, the other joins it into a string id. Names and layouts are placeholders.
+// attribute, the other joins it into a string id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

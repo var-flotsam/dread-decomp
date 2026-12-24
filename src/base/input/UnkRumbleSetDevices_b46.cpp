@@ -1,5 +1,6 @@
 // Unit 47 of tools/tu_map.py (no class hint): points the rumble manager's two vibration targets at
-// the target pad's two vibration devices (left, then right). Names are placeholders.
+// the target pad's two vibration devices (left, then right).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/hid.h>
 
 #include "base/input/UnkRumbleManager.h"

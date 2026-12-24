@@ -1,6 +1,7 @@
 // CSPBGun's unit (1317): fires one shot: takes one from the gun, gives it its place, direction and strength and the
 // part of the owner's velocity that goes the shot's way, and starts it in the sub-area it is in (else in the
-// camera's). False when the gun has no shot to give. Names and layouts are placeholders.
+// camera's). False when the gun has no shot to give.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CGrabComponent.h"

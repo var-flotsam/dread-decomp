@@ -1,8 +1,8 @@
 // CSmartObjectComponent unit (tools/tu_map.py): fn_7100a04ae0 calls the script function the id at +0x48
 // names, when there is a player (fn_7100dec788) and the id is set, with three arguments: the object at
 // +0x30, the player and the entity of the link at +0xb0 (null without one). The id's use count (+0x44
-// of its string) goes up as its string is read (the shape of CTutoEnterLogicAction_b48.cpp). Names and
-// layouts are placeholders.
+// of its string) goes up as its string is read (the shape of CTutoEnterLogicAction_b48.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

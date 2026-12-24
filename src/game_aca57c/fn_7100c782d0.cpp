@@ -1,5 +1,5 @@
 // Passes the weak handle of `target` (created on first use) to a handler as a reference held for
-// the call.
+// the call. Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 
 void fn_7100c77fec(void* self, WeakHandle** ref);

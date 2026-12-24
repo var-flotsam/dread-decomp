@@ -1,7 +1,7 @@
 // Unit 110 (2D geometry): a segment against a circle. The segment's line meets the circle where the
 // quadratic along it has roots in [0, 1]; a touching line gives one contact, a crossing one up to two.
 // With no contact and `flag` set, a segment start inside the circle gives a contact at its middle.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

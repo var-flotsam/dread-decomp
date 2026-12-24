@@ -1,6 +1,6 @@
 // From unit 2703 of tools/tu_map.py (CSpawnGroupComponent): fills a temporary list (vtable
 // g_unk_7101a32680, nodes from the default allocator with flags 0x13) through fn_710111b230 and
-// frees it again. Names and layouts are placeholders.
+// frees it again. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkList_71011199cc.h"
 #include "game/UnkList_71011199ccNode.h"

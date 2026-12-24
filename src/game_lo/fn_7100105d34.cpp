@@ -1,7 +1,7 @@
 // Sets a float that can be interpolated: with a positive time it starts a transition from the
 // current value to the target (optionally scaled by the previous value), otherwise it jumps
 // there. Unless muted, a listener is then told the value now at +0xec (the transition's start,
-// or the new value).
+// or the new value). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU101.h"
 #include "types.h"
 

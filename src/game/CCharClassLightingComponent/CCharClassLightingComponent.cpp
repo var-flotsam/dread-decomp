@@ -1,6 +1,6 @@
 // In the CCharClassLightingComponent unit: for each light in the array at +0x60 whose description
 // (+0x8, then its +0x8) carries `id` at +0x30, applies `arg` and `value` through fn_71008e60fc.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkLightingDesc {

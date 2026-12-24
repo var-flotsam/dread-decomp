@@ -3,7 +3,7 @@
 // nodes are listed from +0x70, a fallback group at +0x78) and adding sections to them, flagging
 // every section, a property's type letter, the lower-case file names, clearing the blackboard and
 // writing it (or one group of it) to a file.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

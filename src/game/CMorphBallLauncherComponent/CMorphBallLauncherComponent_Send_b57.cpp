@@ -5,7 +5,8 @@
 // fn_7100c4041c's class (fn_710117b348), sets the flag at +0x104 of the actor's object at +0x210,
 // removes the link at +0x348 from that sub-object (fn_710117b3f0) and sends it the id at +0x30 of
 // the id table's entry at +0x1d78 (fn_7100031894; as CDoorCentralUnitLifeComponent_Send_b56.cpp)
-// with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCollisionComponent.h"

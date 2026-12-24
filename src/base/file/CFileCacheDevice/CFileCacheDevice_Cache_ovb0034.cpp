@@ -2,7 +2,8 @@
 // file cache. fn_71000861bc erases a key from the cache's chained hash set (buckets through
 // fn_7100086810, the erase at an iterator is fn_71000866dc); fn_7100087124 opens a file through the
 // wrapped device (+0x10, its slot 0x40) and records it in the size cache at +0x18 (fn_7100085688),
-// reporting a failed open to the registry g_unk_7101d4b5a0. Names and layouts are placeholders.
+// reporting a failed open to the registry g_unk_7101d4b5a0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkRegistry.h"

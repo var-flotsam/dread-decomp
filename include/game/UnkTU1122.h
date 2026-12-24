@@ -2,7 +2,7 @@
 
 // UnkTU1122: functions of this translation unit that other files call (tools/tu_map.py unit 1122,
 // 0x7100702e38-0x71007032cc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "types.h"

@@ -5,7 +5,7 @@
 // told again (vf_0x20). The pending state is cleared either way.
 // Only fn_7100dd8f54 is defined here. fn_7100acb14c (the file's name), fn_7100b2bb00, fn_7100b486dc and
 // fn_7100dd1250 match as instances of the same switch in src/game/UnkStateMachineUpdate_b59.cpp and
-// src/game/UnkStateMachineUpdate_2_b59.cpp.
+// src/game/UnkStateMachineUpdate_2_b59.cpp. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkState_acb14c {

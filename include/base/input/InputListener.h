@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::input::InputListener (inferred name; no reflection type, RTTI or string names it): what an object that reads the

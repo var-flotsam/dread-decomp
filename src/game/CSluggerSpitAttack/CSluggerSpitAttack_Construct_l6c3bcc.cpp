@@ -1,5 +1,5 @@
 // CSluggerSpitAttack unit: a second default constructor (CAttack base, vtable, listener, zeroed members).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CSluggerSpitAttack.h"

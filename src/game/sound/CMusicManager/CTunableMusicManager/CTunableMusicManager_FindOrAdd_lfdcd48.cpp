@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: the entry kept under a string id in the manager's
 // dictionary, added when there is none: a new entry is built, moved in and named after the id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

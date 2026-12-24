@@ -4,8 +4,7 @@
 // {value, next} from an allocator at +0x20 with flags at +0x28): inserting before a node
 // (fn_7100240a00 and its identical copies) inlines insert-after, push-front and push-back.
 // The body from +8 is base::UnkLinkedList (base/UnkLinkedList.h), whose count is a union member:
-// the original reloads it after storing node links. Names and layout are placeholders inferred
-// from the code.
+// the original reloads it after storing node links. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"

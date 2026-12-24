@@ -1,6 +1,7 @@
 // Unit 232 (data/tu_map.csv, no reliable name): the link of a resource block, the inverse of its
 // release (UnkTU232_Reloc_ovb0252.cpp): the header's offsets turn into pointers, then the texture and
-// the second resource its two paths name are loaded and kept. Names and layouts are placeholders.
+// the second resource its two paths name are loaded and kept.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAssetResRef.h"
 #include "base/UnkResKey.h"
 #include "base/UnkStrIdPathPair.h"

@@ -1,6 +1,7 @@
 // Unit 1501 (CSamusMovement): the movement's per-frame update. It runs the base update, counts its
 // timers, follows the ignore-jump track, eases a value towards its target, moves the body (slowed
-// with the game's slow motion for the player) and copies its transform out. Names and layouts are placeholders.
+// with the game's slow motion for the player) and copies its transform out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"
 #include "game/CCharacterMovement.h"

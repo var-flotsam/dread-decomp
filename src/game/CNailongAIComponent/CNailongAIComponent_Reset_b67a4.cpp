@@ -2,7 +2,7 @@
 // behaviour-tree step fn_71003695b8 it drops the reference at +0x14830, then reads the owner's
 // velocity (+0x30 -> +0x1f0, its vf_0x210) and, when its x is clearly negative or positive, sends id 4
 // or 8 to the owner's +0x220 controller (fn_7101178564, as CShakernautAIComponent_Flip_b53.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"

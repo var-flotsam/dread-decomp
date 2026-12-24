@@ -2,7 +2,7 @@
 // Each function builds one from the pointer held by its first argument and assigns it to the
 // second: the value and the pointer are copied and the target's pair is rebound to the target's
 // own members (or reset). The in-place second value is destroyed out of line. Three record
-// sizes.
+// sizes. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBoundPair.h"
 #include "game/UnkBoundRef.h"
 #include "game/UnkTU1629.h"

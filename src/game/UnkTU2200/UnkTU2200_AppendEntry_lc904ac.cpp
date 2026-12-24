@@ -1,5 +1,5 @@
 // Unit 2200 (CCutSceneDef hint): appends a record (two string ids and a word) under a string id key
-// to a keyed array, growing it when full. Names are placeholders.
+// to a keyed array, growing it when full. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

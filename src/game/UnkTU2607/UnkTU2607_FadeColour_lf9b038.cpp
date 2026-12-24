@@ -1,6 +1,6 @@
 // Unit 2607 (tools/tu_map.py): the per-frame update of the environment fade's channel 26 (a vector of four): it
 // advances the channel by the frame time, blends the value from its start to its end and flags it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/UnkFadeChannel.h"
 #include "types.h"

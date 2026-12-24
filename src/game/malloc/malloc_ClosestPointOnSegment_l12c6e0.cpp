@@ -1,5 +1,5 @@
 // malloc unit: the point on a segment closest to a point, clamped to the segment's ends (the start for a
-// degenerate segment). Names and layouts are placeholders.
+// degenerate segment). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 
 UnkVec2Result fn_710012c6e0(const base::math::CVector2D* point, const UnkSegment2D* seg) {

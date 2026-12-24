@@ -1,5 +1,5 @@
 // Unit 281 (base::reflection): removes the first 0x28-byte entry whose key matches from a list,
-// shifting the later entries down. Names and layouts are placeholders.
+// shifting the later entries down. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "types.h"
 

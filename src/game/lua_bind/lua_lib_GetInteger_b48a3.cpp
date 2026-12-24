@@ -1,6 +1,6 @@
 // Unit 2618 (tools/tu_map.py, "lua_lib"): two argument readers for 64-bit integer types, near copies of
 // the number reader fn_7100fbf914: when the argument at the reader's index is a number, it is read as
-// an int (luaL_checkint) and stored widened. Names and layout are placeholders.
+// an int (luaL_checkint) and stored widened. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "types.h"

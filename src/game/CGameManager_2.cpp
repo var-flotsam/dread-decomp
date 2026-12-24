@@ -1,5 +1,6 @@
 // Whether the game manager's current start point (fn_7100e01680) has a smart-object component
 // (fn_71006eb114, the typed lookup of "SMARTOBJECT").
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

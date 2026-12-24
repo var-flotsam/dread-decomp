@@ -1,6 +1,6 @@
 // UnkTU2566 (the minimap's unit): shows a scenario's map: empties the records, takes the scenario's map asset
 // (from the maps loaded before, else loaded now, else, for the current scenario, a new empty one) and rebuilds
-// everything drawn from it. Names and layouts are placeholders.
+// everything drawn from it. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

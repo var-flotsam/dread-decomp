@@ -1,7 +1,7 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): the swarm's per-frame update. Hands
 // over (fn_710073f7bc) when the target is reachable, re-plans (vf_0x2c0) on a timer, and attacks
 // (vf_0x2e8 with 2) when the target closes in on the swarm.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CFlockingSwarmControllerComponent.h"

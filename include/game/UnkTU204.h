@@ -2,7 +2,7 @@
 
 // UnkTU204: functions and globals of this translation unit that other files use (tools/tu_map.py unit 204,
 // 0x710016998c-0x710016a37c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRegistry_710014c790;

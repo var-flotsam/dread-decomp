@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkWordRecord_0x40: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkWordRecord_0x40: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "types.h"
 

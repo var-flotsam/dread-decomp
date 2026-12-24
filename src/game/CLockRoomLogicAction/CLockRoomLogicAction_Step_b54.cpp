@@ -5,7 +5,7 @@
 // elements) and, for each one that resolves to an actor with a door lock (fn_71002af860), calls
 // fn_71008d498c(lock, 1, 1, 1); then it copies its string id (+0x50) to the component's +0x580 and
 // hands it the array at +0x58 (fn_7100a6e01c). Finally it passes the target's +0x30 to
-// fn_710013ffbc with that array. Names and layouts are placeholders.
+// fn_710013ffbc with that array. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

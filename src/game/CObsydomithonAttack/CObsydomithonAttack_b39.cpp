@@ -1,5 +1,6 @@
 // CObsydomithonAttack unit (tools/tu_map.py): whether the value from fn_7100629368 lies strictly
-// between -0.001 and the limit at +0xec of the object at +0x28. Names and layouts are placeholders.
+// between -0.001 and the limit at +0xec of the object at +0x28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CObsydomithonAttack.h"
 #include "types.h"
 

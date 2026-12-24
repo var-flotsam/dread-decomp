@@ -1,6 +1,7 @@
 // CBaseBigFistAIComponent's unit (tools/tu_map.py, unit 591): picks the big fist's close attack: when
 // the target is within reach (fn_71010fc778's value under 250) and within 170 units, the request gets
-// the attack id; with no id picked it falls back to the base melee choice. Names and layouts are placeholders.
+// the attack id; with no id picked it falls back to the base melee choice.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

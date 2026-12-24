@@ -1,7 +1,8 @@
 // CRinkaUnitComponent unit (tools/tu_map.py unit 981): a reset. Clears +0x258; when the actor (+0x30) has
 // the object at +0x280, hands it the two entries of the table g_unk_71726fd110 (fn_710114ffb8) and
 // releases the handles at +0x268 and +0x270 (fn_710115596c); then sets slot 0 of the actor's target
-// (+0x228, +0x50) to the value g_unk_7101647634 (fn_71001c2764). Names and layouts are placeholders.
+// (+0x228, +0x50) to the value g_unk_7101647634 (fn_71001c2764).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"
 #include "game/CRinkaUnitComponent.h"

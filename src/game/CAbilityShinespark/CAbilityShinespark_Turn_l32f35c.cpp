@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit: turns the spark's angle toward the one for the current direction
 // over the tunable's turn time and writes it, in degrees, to the owner's property bag.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

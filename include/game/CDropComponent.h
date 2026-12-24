@@ -2,7 +2,7 @@
 
 // CDropComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1223,
 // 0x71007c0710-0x71007c5e88). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUProperty.h"
 #include "reflected/CDropComponent/CTunableDropComponent.h"
 #include "base/math/CVector.h"

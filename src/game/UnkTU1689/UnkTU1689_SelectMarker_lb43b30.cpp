@@ -1,6 +1,7 @@
 // The map menu's unit (tools/tu_map.py unit 1689, hint GUI::CMapMenuController): changes the marker under the cursor:
 // takes the old one's highlight off, highlights the new one and writes its description, or that of the icon kind
-// shown when there is none, then refreshes the menu's buttons. Names and layouts are placeholders.
+// shown when there is none, then refreshes the menu's buttons.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

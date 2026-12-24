@@ -1,7 +1,7 @@
 // Unit 1141: resets a motion (a Transform, game/UnkXformNode.h, then a mode word and a vector) for a
 // set of motion parts (bits 1, 2 and 4; fn_71007142e8's motions): all parts reset it to the identity
 // with the default vector; the angle part only clears the angles, the scale part only the scale.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

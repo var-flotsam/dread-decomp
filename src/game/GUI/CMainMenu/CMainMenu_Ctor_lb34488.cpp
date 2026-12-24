@@ -1,6 +1,6 @@
 // GUI::CMainMenu's unit (tools/tu_map.py unit 1687): fn_7100b34488 is the menu's constructor: the display
 // object base (fn_71011d8d24), then the members its destructor (fn_7100b34700) tears down, in order.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

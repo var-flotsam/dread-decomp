@@ -1,6 +1,6 @@
 // CDoorCentralUnitLifeComponent's unit: the start. Links the handle at +0xc10 to the part, requests state 1 or
 // passes the closed flag on, sends the open request and enters state 2 when the registry says so, then plays a
-// key for every other central unit. Names and layouts are placeholders.
+// key for every other central unit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityEnergyWave.h"

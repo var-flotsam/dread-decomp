@@ -2,7 +2,7 @@
 // the timer at +0x140; unless the attack was already used (+0x13b) or the owner's attack is a melee damage
 // track, a chozo commander AI component on the owner hits the player's life component with a damage request;
 // then, while the player's attack is a fade-to-black death track and the life (+0x54) is not positive, starts
-// or runs down the +0x144 countdown. Names and layouts are placeholders.
+// or runs down the +0x144 countdown. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"

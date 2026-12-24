@@ -1,6 +1,6 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): fills `out` with the ids the manager keeps under the
 // object's id (dropping the empty ones), then hands each live actor of the object's entries in the scenario's
-// first layer to fn_7100360044. Names and layouts are placeholders.
+// first layer to fn_7100360044. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/CountedRef.h"

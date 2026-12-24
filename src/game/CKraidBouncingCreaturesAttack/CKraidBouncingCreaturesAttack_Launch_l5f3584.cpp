@@ -1,6 +1,6 @@
 // The CKraidBouncingCreaturesAttack unit: on an event of kind 1, sends the owner's animation the next launch of
 // the current pattern list, or the set's end request once the list is done or the Kraid AI stops it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

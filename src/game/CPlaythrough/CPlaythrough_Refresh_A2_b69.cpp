@@ -1,7 +1,7 @@
 // CPlaythrough's unit (the name from reflection): refreshes the flag at +0xa0 of the object the argument holds
 // at +0x8: set when its two string ids (+0x58, +0x60) and its file path (+0x68) are all non-empty, then replaced
-// by fn_71002ebe84's answer. The result is a fixed 0x18-byte record {0, 0, 2, 1}. Names and layouts are
-// placeholders.
+// by fn_71002ebe84's answer. The result is a fixed 0x18-byte record {0, 0, 2, 1}.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

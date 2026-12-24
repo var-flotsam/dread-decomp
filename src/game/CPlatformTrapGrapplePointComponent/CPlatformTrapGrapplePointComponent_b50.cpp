@@ -2,7 +2,8 @@
 // fn_71008261e0 (CActionSwitcherOnPullGrapplePointComponent_b50.cpp): after the base test
 // (fn_710082cb24) passes and the owner's (+0x30) state (fn_710082bd74) isn't set (fn_7100aca464),
 // a pull counts when it comes from the grapple point the definition (+0x90) names (+0x78) and is
-// at least 0.9 strong (+0x20 of the message, by size). Names and layouts are placeholders.
+// at least 0.9 strong (+0x20 of the message, by size).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/CPlatformTrapGrapplePointComponent.h"
 #include "types.h"

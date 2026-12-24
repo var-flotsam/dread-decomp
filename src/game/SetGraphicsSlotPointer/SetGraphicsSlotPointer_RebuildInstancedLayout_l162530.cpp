@@ -1,6 +1,6 @@
 // Unit 182 (the device layer): rebuilds a vertex layout's NVN states from its own elements (per vertex) and a second
-// layout's elements (per instance, divisor 1); without a second layout it rebuilds as fn_7100161fd0 does. Names and
-// layouts are placeholders.
+// layout's elements (per instance, divisor 1); without a second layout it rebuilds as fn_7100161fd0 does.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU181.h"
 #include "game/UnkVertexLayout_l161fd0.h"
 #include "types.h"

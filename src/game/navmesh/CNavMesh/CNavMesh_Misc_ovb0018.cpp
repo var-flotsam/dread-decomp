@@ -1,7 +1,8 @@
 // navmesh::CNavMesh (tools/tu_map.py unit 355): the constructor, the cell/item/edge array helpers
 // (reserve, grow, copy constructors), the per-cell link lists at +0x3b0, the box and corner-walk
 // queries, and the tables' clears. Each function sees the mesh through a placeholder layout of its
-// own (see src/game/navmesh/CNavMesh.cpp for the shared picture). Names and layouts are placeholders.
+// own (see src/game/navmesh/CNavMesh.cpp for the shared picture).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "UnkClone.h"
 #include "base/UnkEmptyDtorElem.h"

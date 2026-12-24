@@ -1,6 +1,7 @@
 // Unit 1454 (tools/tu_map.py): one step of the pull towards the grapple point. It turns the target to face the point
 // while it is far to the side, asks the state machine at +0x30 for state 3 once the target is within reach, and
-// otherwise hands the movement the parameters of the current state. Names and layouts are placeholders.
+// otherwise hands the movement the parameters of the current state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkUpdatedStateMachine.h"

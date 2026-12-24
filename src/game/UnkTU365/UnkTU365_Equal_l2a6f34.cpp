@@ -1,6 +1,6 @@
 // Unit 365 ("navmesh::CNavMeshGenerator"): whether two link records are equal: the same keys and
-// owner, and positions and vectors equal within 0.001 per component. Names and layouts are
-// placeholders.
+// owner, and positions and vectors equal within 0.001 per component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

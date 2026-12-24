@@ -1,6 +1,7 @@
 // Constructor of an object derived from fn_7100393e68's: sets its vtable, clears its members, names
 // six string ids with the empty string, sets some flags, gives a second vtable-bearing sub-object
 // at +0xa8 and finishes in vtable slot 0x18 of the object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

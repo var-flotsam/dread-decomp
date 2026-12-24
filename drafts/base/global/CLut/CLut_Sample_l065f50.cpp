@@ -1,5 +1,6 @@
 // base::global::CLut: samples a table of floats at a position from 0 to 1, optionally interpolating between two
-// entries; 0 for an empty table or a position outside the range. Names and layouts are placeholders.
+// entries; 0 for an empty table or a position outside the range.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFloatTable {

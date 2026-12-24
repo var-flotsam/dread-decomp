@@ -1,7 +1,7 @@
 #pragma once
 
 // CStandaloneFXComponent's effect instances (SFXInstanceData, 0x40 bytes each) and the engine array that holds
-// them, as the unit's sources read them. Names and layouts are placeholders.
+// them, as the unit's sources read them. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

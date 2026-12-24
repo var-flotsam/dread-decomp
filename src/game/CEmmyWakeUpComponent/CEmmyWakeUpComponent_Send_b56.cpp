@@ -3,7 +3,8 @@
 // UnkSpitSend, src/game_s2/UnkSpitSend.h), moves the link at +0xc0 over to that sub-object: unhooks
 // it from the target of the weak handle at +0xd8 and drops the handle, takes the sub-object's handle
 // (fn_7100316018) and hooks the link to its target (fn_710117b3e8), as the attack track links in
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp do. Names are placeholders.
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp do.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,6 +1,7 @@
 // CMeleeComponent's unit (unit 1421): a melee hit reaches an actor. Works out how the actor takes it (the actor's own
 // components are asked in turn), damages it, starts the hit effect and the attacker's follow-up animation, turns the
-// attacker, and sets up the melee camera or the counter. Returns the reaction. Names and layouts are placeholders.
+// attacker, and sets up the melee camera or the counter. Returns the reaction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 #include <stdio.h>

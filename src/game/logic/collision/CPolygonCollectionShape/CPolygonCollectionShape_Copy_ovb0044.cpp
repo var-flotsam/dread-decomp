@@ -1,5 +1,5 @@
-// game::logic::collision::CPolygonCollectionShape's unit (tools/tu_map.py unit 2515). Names and layouts
-// are placeholders.
+// game::logic::collision::CPolygonCollectionShape's unit (tools/tu_map.py unit 2515).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

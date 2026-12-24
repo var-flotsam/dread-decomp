@@ -1,6 +1,6 @@
 // Unit 2702: the swap of two std::function objects (an out-of-line instance of std::function::swap): objects
-// held in the local buffer are cloned across, others only exchange their pointers. Names and layouts are
-// placeholders.
+// held in the local buffer are cloned across, others only exchange their pointers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // std::function's callable holder: slot 0x18 clones it into the given buffer, slot 0x20 destroys it in place.

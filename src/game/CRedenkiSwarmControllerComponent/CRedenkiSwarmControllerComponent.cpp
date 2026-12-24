@@ -1,7 +1,7 @@
 // In the CRedenkiSwarmControllerComponent unit: fn_710064f3b4 resets the controller. It runs
 // fn_7100747f74, clears the word at +0x530, calls fn_710073f7bc with 0, clears the word at +0x538,
 // then runs vf_0x8 on each 0x20-byte entry of the array at +0x2d0 (count at +0x2d8) and empties it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"
 

@@ -1,5 +1,5 @@
 // Unit 2666 Lua bindings (fourth batch): arguments read from the script stack, forwarded to the game, sound,
-// render, GUI or script managers. Names and layouts are placeholders.
+// render, GUI or script managers. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "../../../lib/lua/lua.h"

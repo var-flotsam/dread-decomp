@@ -1,5 +1,5 @@
 // Unit 236: moves the pointers a typed node holds into a buffer from one base address to another.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRelocLink {

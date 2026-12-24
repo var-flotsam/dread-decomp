@@ -1,7 +1,7 @@
 // CWeaponMovement unit (tools/tu_map.py unit 1624): the value a hit object's name gives. The collision
 // container names the object's kind; for a "HUSK" the number after "husk" in the object's name is
-// returned negated, for a "HIT" the number after "hit" (1 when there is none). Names and layouts are
-// placeholders.
+// returned negated, for a "HIT" the number after "hit" (1 when there is none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "../../game_aca57c/UnkBufferString.h"

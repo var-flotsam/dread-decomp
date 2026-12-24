@@ -1,5 +1,6 @@
 // CSamusStandMovementState::CParams unit: entering the stand state. Stops the speed boost, keeps where the
-// owner stands and, from the stand-reposition tracks, sets the turn rate. Names and layouts are placeholders.
+// owner stands and, from the stand-reposition tracks, sets the turn rate.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

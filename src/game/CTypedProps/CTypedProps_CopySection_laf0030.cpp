@@ -1,6 +1,6 @@
 // Unit 1648 (CBlackboard's sections): copies a section's data, a fresh set of property arrays
 // sized like the other's, then every (id, value) property of the other appended in turn.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

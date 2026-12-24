@@ -1,6 +1,6 @@
 // GUI::IDisplayObjectTrack unit: samples a flag track at a time: binary search for the last key not after the time,
 // then the key's flag (or the default flag when the time is before the first key).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkFlagKey_ovb0020;

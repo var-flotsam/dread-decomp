@@ -1,6 +1,6 @@
 // Destructor body of the object whose state machine fn_7100a9ea64 sets up: detaches its
 // listener, releases its members, destroys the seven states and the state machine, and runs
-// the base destructor.
+// the base destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

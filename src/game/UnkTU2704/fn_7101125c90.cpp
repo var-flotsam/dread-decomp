@@ -1,6 +1,6 @@
 // UnkTU2704 (CSpawnPointComponent's unit): the spawn point component's destructor. It drops the two
 // colliders and what their shapes are tracked as, then destroys the members last first and ends with the
-// base component's destructor.
+// base component's destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkComponent.h"

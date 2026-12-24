@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 227 (no class hint): a constructor over the base built by fn_710019e76c
 // (fn_710019fa64): sets the vtable unk_7101a1e2f8, clears a 0xc4-byte block (one unit float in it), then a run of
 // scales and limits (4, 1e-6, 500000, 10, two 0x800 counts), two identity 4x4 matrices (+0x138, +0x178; zeroed,
-// then the diagonal set from the last element) and a few flags. Names and layouts are placeholders.
+// then the diagonal set from the last element) and a few flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkTU226.h"

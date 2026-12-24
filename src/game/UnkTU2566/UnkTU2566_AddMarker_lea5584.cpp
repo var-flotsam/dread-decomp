@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): adds a marker record to the owner's keyed table under the
 // next free key, fills it from a position (its bounds are a box around it) and refreshes. Returns the key.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2566.h"
 #include "types.h"

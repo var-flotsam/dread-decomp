@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CNavMeshItemComponent tells and hears with (the names are inferred: no RTTI, reflected type or string names

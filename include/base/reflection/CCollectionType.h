@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The descriptor of a collection type (CollectionTypeMapper<C>: CRntVector<T> and other

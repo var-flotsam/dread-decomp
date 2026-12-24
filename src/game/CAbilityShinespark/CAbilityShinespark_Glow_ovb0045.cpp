@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): the shinespark glow (fn_7100328e68), the
 // nearest-target visitor (fn_710033265c) and the "ExecutedCoolShinesparks" blackboard counter
-// (fn_7100331544). Names and layouts are placeholders.
+// (fn_7100331544). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CStrId.h"

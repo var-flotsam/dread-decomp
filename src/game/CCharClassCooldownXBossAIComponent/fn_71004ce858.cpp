@@ -1,7 +1,7 @@
 // Constructor of an object derived from fn_710041a198's: sets its vtable, constructs the sub-objects
 // at +0x528, +0x658, +0x7e8, +0x8e8, +0x9f0 and +0xb38, a growable array at +0xc40 (flags 0xf) and
 // another sub-object at +0xc78, sets a few flags and finishes in vtable slot 0x18. The members are
-// addressed by offset; their types are unknown.
+// addressed by offset; their types are unknown. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

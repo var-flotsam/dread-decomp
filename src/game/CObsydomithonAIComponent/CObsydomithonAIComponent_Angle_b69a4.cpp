@@ -1,7 +1,7 @@
 // CObsydomithonAIComponent unit (tools/tu_map.py, the name from reflection): fn_710062f7d4 writes the angle in
 // degrees, wrapped into [0, 360), from the actor to its target (fn_7100d7c990) moved by the given offset,
 // with angles within 0.001 of zero kept at 0.001; false when there is no target. fn_710062f6e4 is the same
-// with the component's own offset at +0x1479c. Names are placeholders.
+// with the component's own offset at +0x1479c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "types.h"
 

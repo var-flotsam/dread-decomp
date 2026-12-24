@@ -1,7 +1,7 @@
 // Unit 441: the render pool's creator for fade quads: a 0x180-byte model instance named `name` whose node is
 // prepared and, for a non-empty path, loaded from it (one that fails is destroyed and freed); the rest are
 // added to the pool's chained hash set and returned, also through `out` when given.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

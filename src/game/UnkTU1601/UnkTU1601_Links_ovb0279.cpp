@@ -1,6 +1,7 @@
 // CThermalDeviceComponent's unit (tools/tu_map.py unit 1601): the walks over the component's links
 // (+0x548, 0x48 bytes each) that resolve each link's door lock and set it to a state, then call the
-// script function named at +0x578 or +0x580 with the owner. Names and layouts are placeholders.
+// script function named at +0x578 or +0x580 with the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

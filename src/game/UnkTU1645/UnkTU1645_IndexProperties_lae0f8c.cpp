@@ -1,6 +1,6 @@
 // Unit 1645: indexes every property on the global list by its group (a table per group, created when
 // first seen, of the group's properties by id) and folds the properties' hashes into a checksum.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

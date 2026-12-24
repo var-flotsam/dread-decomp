@@ -1,8 +1,8 @@
 // CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py unit 751): ending the attack. After the base steps the game
 // manager's value (+0x38) is cleared, the AI component (+0x240) is told off (fn_71004d432c) and the collider
 // g_unk_71726d8108 of the owner's container is switched off; the timeline id is reset (fn_71004cbc28) and the
-// component is told to finish (fn_71004d1fb0); finally the entity named by g_unk_71726d8110 is sent a request. Names
-// are placeholders.
+// component is told to finish (fn_71004d1fb0); finally the entity named by g_unk_71726d8110 is sent a request.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

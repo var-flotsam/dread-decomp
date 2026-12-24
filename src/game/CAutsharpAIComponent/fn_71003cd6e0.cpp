@@ -3,7 +3,7 @@
 // lies further along the comparator's axis comes later, and entries within 1e-5 of each other
 // come nearest first. The comparator is out of line (fn_71003cd4fc). The swaps are inlined in the
 // game's copy despite their size, so the entry has its own always-inline swap with std::swap's
-// steps. Names and layouts are placeholders.
+// steps. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <cmath>
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,6 @@
 // CAbilityGhostAura's unit (unit 430): picks which side (0 none, 1 or 2) the aura leans to from the owner's
 // movement vector, and writes the matching sign of the ability's direction as a vector.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"

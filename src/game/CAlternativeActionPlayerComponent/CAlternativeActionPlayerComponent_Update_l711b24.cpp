@@ -1,7 +1,7 @@
 // CAlternativeActionPlayerComponent unit (tools/tu_map.py unit 1138): the update. While the owner's animation
 // has a CCharClassAllowAlternativeActionsTrack, the entries' cooldowns run down; every half second (at once
 // when the owner's state flags say so) the entries keep their current values and the abort request plays.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CComponent.h"
 #include "game/UnkAnimationComponent.h"

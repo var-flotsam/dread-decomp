@@ -3,7 +3,8 @@
 // The behaviour-tree observer (CBTObserverComponent's unit, tools/tu_map.py unit 2216) as its first callback
 // (fn_7100caacd0) reads it: the map at +0x128 of deferred callback sets keyed by numeric ids, kept as two
 // parallel arrays (base/UnkParallelFind.h). The constructor in src/game/CBTObserverComponent.cpp lays the same
-// object out as UnkBTObserver, with an untyped pair of arrays at +0x128. Names and layouts are placeholders.
+// object out as UnkBTObserver, with an untyped pair of arrays at +0x128.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "types.h"
 

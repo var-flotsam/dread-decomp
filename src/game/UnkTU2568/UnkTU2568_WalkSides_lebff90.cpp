@@ -1,6 +1,6 @@
 // UnkTU2568 (unit 2568, the navigation mesh's queries): walks along the mesh's sides from one of them, corner by
 // corner, for a length or until something stops it, and answers what did; the point, cell and side reached go
-// where the search asks. Names and layouts are placeholders.
+// where the search asks. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <new>

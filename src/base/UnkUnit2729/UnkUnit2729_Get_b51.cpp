@@ -1,7 +1,7 @@
 // From unit 2729 of tools/tu_map.py: a cache of counted resources keyed by a resource pointer, in a
 // chained hash map hashed by the two halves of the 64-bit id at +0x30 of the key (see
 // UnkUnit2729_Find_b50.cpp for a sibling). A miss falls back to fn_71011939dc, which builds and adds.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CActorDef.h"

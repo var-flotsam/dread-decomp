@@ -1,5 +1,5 @@
 // CSwarmControllerComponent's unit: small forwarders (virtual tail calls and a bound call of
-// fn_710074d200). Names and layouts are placeholders.
+// fn_710074d200). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSwarmVirtual_A5_b65 {

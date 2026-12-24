@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What CAttack's unit and its subclasses share beyond the class itself, which is generated

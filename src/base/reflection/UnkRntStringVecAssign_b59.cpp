@@ -1,7 +1,8 @@
 // Unit 83 of tools/tu_map.py (base::reflection): the copy assignment (reflection slot 0x48 of
 // class_descriptors_00.cpp) of a reflected array of strings (base::global::CRntVector's layout, 0x30-byte
 // base::global::CRntString elements destroyed by fn_710007ecd4): copy and swap, through the
-// array's out-of-line copy constructor fn_71000e0320. Names are placeholders.
+// array's out-of-line copy constructor fn_71000e0320.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <utility>
 
 #include "base/global/CRntVector.h"

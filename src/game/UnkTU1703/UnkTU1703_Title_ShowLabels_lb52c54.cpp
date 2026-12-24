@@ -1,6 +1,6 @@
 // Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): when the screen starts, a
 // fade-in effect and the music volume are set up (when the scene-state singleton allows it), the delay is set
-// to 0.4 and the three labels are told 0x8c. Names and layouts are placeholders.
+// to 0.4 and the three labels are told 0x8c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

@@ -2,7 +2,7 @@
 
 // UnkTU2527: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2527,
 // 0x7100d92158-0x7100d975d8). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

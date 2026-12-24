@@ -1,5 +1,6 @@
 // Static initialiser of the breakable tile unit: the header ids, EBreakableTileType, the tiles'
-// model, effect and sound preset paths, and three empty vectors. Names and layouts are placeholders.
+// model, effect and sound preset paths, and three empty vectors.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"

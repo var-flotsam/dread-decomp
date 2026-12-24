@@ -1,5 +1,6 @@
 // Unit 231 (msapi::res::CCameraAnimationResource): moves the pointers of one list entry's data, and
-// of the blocks it refers to, from one base address to another. Names and layouts are placeholders.
+// of the blocks it refers to, from one base address to another.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU231.h"
 #include "types.h"
 

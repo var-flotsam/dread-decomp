@@ -1,5 +1,5 @@
 // CCharClassPlayerMovement's unit (tools/tu_map.py unit 1197): a constructor over the base (fn_710078e668):
-// its own vtable, then five empty string ids. Names and layouts are placeholders.
+// its own vtable, then five empty string ids. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCharClassCharacterMovement.h"
 #include "types.h"

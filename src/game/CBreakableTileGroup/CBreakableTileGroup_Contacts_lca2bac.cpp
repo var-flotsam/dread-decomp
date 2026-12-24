@@ -1,6 +1,6 @@
 // CBreakableTileGroup unit: tests every tile that is not broken against a box and writes a hit for
 // each contact point found, up to a limit; true when any hit was written.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBox2D.h"
 #include "game/UnkBreakableTileHits.h"
 #include "game/malloc.h"

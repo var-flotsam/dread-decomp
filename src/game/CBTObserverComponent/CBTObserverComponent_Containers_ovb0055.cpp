@@ -11,7 +11,7 @@
 // - The observers by id at +0x90: adding one (fn_7100ca6f00), updating them (fn_7100ca6e64),
 //   notifying one (fn_7100ca7388) and dropping them all (fn_7100ca6dd0).
 // - The destructor (fn_7100ca6964) and the set-up of the block models and callbacks (fn_7100ca6ba0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

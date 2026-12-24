@@ -1,5 +1,5 @@
 // Unit 2661 (CCutscene::CTunableCutscene): the reflected End of an engine array of 0x30-byte holders.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2661.h"

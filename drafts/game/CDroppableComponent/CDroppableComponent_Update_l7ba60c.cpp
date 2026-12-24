@@ -1,7 +1,7 @@
 // CDroppableComponent unit (tools/tu_map.py unit 1216): its update. Ages the drop, destroys it when it has
 // been resting too long, and while the player is around either collects it (close enough) or pulls it
 // toward the player with a speed that grows as it gets closer, or lets it drift and slow down; the drop's
-// loop sound follows its speed. Names and layouts are placeholders.
+// loop sound follows its speed. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/snd/CSoundSystem.h"

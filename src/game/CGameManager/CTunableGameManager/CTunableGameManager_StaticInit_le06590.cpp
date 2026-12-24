@@ -1,7 +1,7 @@
 // Static initialiser of CGameManager::CTunableGameManager's unit (tools/tu_map.py): the header ids, the four
 // game-manager tunables, the SLoadScenarioRequest::EMode and EDifficultyMode enums, then the unit's string
-// ids, file paths and strings (Samus' character classes and packs, the save-data keys). Names and layouts
-// are placeholders.
+// ids, file paths and strings (Samus' character classes and packs, the save-data keys).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_5821e4/UnkStaticInit.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

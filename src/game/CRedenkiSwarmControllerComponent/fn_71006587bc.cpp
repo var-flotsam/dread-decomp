@@ -1,6 +1,6 @@
 // CRedenkiSwarmControllerComponent's unit: (re)starts a swarm member if it is flagged and accepted, picks
 // its speed in the controller's range, and points it from its orbit position towards a random point within
-// reach (at most 15) around it. Names and layouts are placeholders.
+// reach (at most 15) around it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "game/CRedenkiSwarmControllerComponent.h"

@@ -1,5 +1,6 @@
 // Unit 2567 (the minimap's items): appends an icon cut in nine to the minimap's draw lists. Its corners keep
-// their size while its edges and its middle stretch to the box. Names and layouts are placeholders.
+// their size while its edges and its middle stretch to the box.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkDashMesh.h"
 #include "game/UnkMinimapDraw.h"

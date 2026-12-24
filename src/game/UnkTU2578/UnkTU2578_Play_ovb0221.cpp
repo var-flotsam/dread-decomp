@@ -1,7 +1,7 @@
 // Unit 2578 (no reflected class): the sound-id manager's (the 0x150-byte object at g_unk_7101d47320, whose
 // layout src/game/UnkSoundIdRegistry.cpp describes) two calls on the instance playing under an id (the list at
 // +0x80): fn_710021f950 and fn_710021fa20 of the media object (src/game/media/UnkMovieUnit324/), made while the
-// instance is held. Names and layouts are placeholders.
+// instance is held. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSoundIdInstance.h"
 #include "game/UnkSoundIdListNode.h"
 #include "game/UnkSoundIdRef.h"

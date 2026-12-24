@@ -1,6 +1,6 @@
 // Unit 108 of tools/tu_map.py: the direct form of the reflected setter in UnkUnit108_SetEnabled.cpp:
 // stores the flag at +0x2c and, when set, moves state 1 to 3 and 2 to 4, then runs fn_7100119c1c.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU108.h"
 #include "types.h"
 

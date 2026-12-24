@@ -1,5 +1,6 @@
 // From unit 51 of tools/tu_map.py (base::input::CRumbleManager's unit): whether an address lies in
-// the block that starts at +0x30 and is +0x10 bytes long (fn_7100075730). Names are placeholders.
+// the block that starts at +0x30 and is +0x10 bytes long (fn_7100075730).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMemoryBlock_7100075730 {

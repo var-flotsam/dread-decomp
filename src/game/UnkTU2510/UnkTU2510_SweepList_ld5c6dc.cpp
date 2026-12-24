@@ -1,5 +1,6 @@
 // Unit 2510 (collision world): a plain list of colliders, each on the mask's layers and overlapping the
-// bounds is tested against a box, adding the results. Names and layouts are placeholders.
+// bounds is tested against a box, adding the results.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"

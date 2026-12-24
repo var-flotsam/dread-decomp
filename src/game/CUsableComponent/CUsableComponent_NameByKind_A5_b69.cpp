@@ -1,6 +1,6 @@
 // CUsableComponent's unit: the id (a string id) that one of the component's virtual getters gives for
 // a kind (1: slot 0x218, 3: 0x1f0, 4: 0x1f8, 5: 0x208, 6: 0x200, 7: 0x210), or the global empty id.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
 

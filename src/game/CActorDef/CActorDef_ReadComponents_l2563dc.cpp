@@ -1,7 +1,7 @@
 // CActorDef's unit (tools/tu_map.py unit 345): reads the definition's component list from a file: a count,
 // then for each component its name and type. A fresh definition creates each component (fn_7100253988) and
 // appends it; one already loaded looks it up by name. Each reads its own data (fn_7100253af0); the list is
-// then sorted (fn_7100256810). Names and layouts are placeholders.
+// then sorted (fn_7100256810). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"

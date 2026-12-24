@@ -1,7 +1,7 @@
 // behaviortree::CPoisonFlyRequestAttackOffset's unit (tools/tu_map.py): asks the registry at +0x80 of
 // the manager g_unk_71726af468 (created on first use) for an attack offset for the owner (+0x18),
 // with a zeroed position and a 0x12a88-byte scratch object (fn_71002acfe4 / fn_71002ad0dc); returns
-// 5 when it found one, else 6. Names and layouts are placeholders.
+// 5 when it found one, else 6. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkOffsetScratch_b65a4.h"

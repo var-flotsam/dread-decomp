@@ -1,6 +1,7 @@
 // Begin over arrays of bare string ids in other units: the same as fn_71000d0f1c (CFilePathStrId's
 // pool) and fn_71000ce8b8 (the default pool) in src/base/reflection/CEnumType/fn_7100099468.cpp,
 // each with its own unit's out-of-line iterator sync; the temporary's id is released after it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntVector.h"

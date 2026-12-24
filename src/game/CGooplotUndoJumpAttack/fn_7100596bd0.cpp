@@ -1,7 +1,7 @@
 // CGooplotUndoJumpAttack unit (tools/tu_map.py): the undo jump's leap. Lets the AI component know
 // (fn_710059ae78), hands the enemy movement a jump along the attack's direction, turns the owner to face
 // it, and moves the owner 120 units along it unless the navigation mesh has a hit on the way
-// (fn_7100ebfa7c). Names and layouts are placeholders.
+// (fn_7100ebfa7c). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

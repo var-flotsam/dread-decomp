@@ -1,6 +1,6 @@
 // Unit 32 (tools/tu_map.py): updates a transform-hierarchy node from its parent's matrix when its
-// listener accepts, resets its angles (flag at +0xce) and tells the listener. Names and layouts are
-// placeholders.
+// listener accepts, resets its angles (flag at +0xce) and tells the listener.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkXformNode.h"

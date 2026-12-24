@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): draws the breakable tiles of the scenario's regions: hides those of a region out of
 // view, places and draws the icon of every other one and, for a kind the map points out, hands the icons to the
-// second pass with a marker over the whole group. Names and layouts are placeholders.
+// second pass with a marker over the whole group. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkMinimapIconKinds.h"
 #include "game/UnkMinimapManagerView.h"

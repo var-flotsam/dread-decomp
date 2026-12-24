@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): builds a request from a hit (its collider, the other object and nine of its
 // settings, with no kind and the flags 0x38) and answers it with the hit's source (fn_7101100e04).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CTakumakuAIComponent.h"
 #include "game_s2/WeakHandle.h"

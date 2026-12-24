@@ -1,6 +1,6 @@
 // Unit 1717 (GUI area): two searches over a pointer vector (data at +0x8, count at +0x10) that return
 // the first non-null result of a lookup on each element (fn_7100b06c00 and fn_7100b0694c), or null.
-// The vector is re-read after every lookup. Names and layouts are placeholders.
+// The vector is re-read after every lookup. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/GUI/CDisplayObjectDef.h"
 #include "types.h"

@@ -3,7 +3,7 @@
 // CBillboardComponent_b39.cpp). fn_71007274f4: after the base (fn_71010c4230), both entries' toggles (+0x18 of
 // their data) are switched off, +0xa8 is reset and a live effect handle (+0x98) is stopped through the
 // owner's (+0x30) effect player (+0x2b8, fn_7100719894) and cleared to the empty handle g_unk_7108b6c460.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAudioComponent.h"
 #include "game/CComponent.h"

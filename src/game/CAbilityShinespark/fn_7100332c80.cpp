@@ -1,6 +1,7 @@
 // Sets the reflected value stored under a key: when the key is present and its current value
 // accepts the new one in place, nothing else happens; otherwise the value is stored through the
 // map's insert, the owner is marked dirty and its listener is notified.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection.h"
 #include "base/reflection/CType.h"

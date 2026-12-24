@@ -2,6 +2,7 @@
 // callees and data: fn_7100f78e68.
 // Assignment from an in-place (state 1) or by-reference (state 2) pair of an id and a record: the
 // id is moved (released, taken, the other's left empty) and the record assigned out of line.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkValuePairRef.h"

@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkClassEntryContext: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkClassEntryContext: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkClassEntry.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/CClass.h"

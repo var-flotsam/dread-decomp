@@ -2,7 +2,7 @@
 // spawned: appends the actor's weak handle to the targets (+0x90) and counts it (+0x198, +0x194); a
 // group that spawns on its own restarts its timer and calls the owner's script functions for a full
 // group and for the last spawn; then the script function for each spawn is called with the event's
-// name and the actor's id. Names and layouts are placeholders.
+// name and the actor's id. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // Unit 1125: the constructor of an object built on the unit 1124 object (fn_7100703814, which takes the id),
-// with an embedded kind-8 block (its own vtable) at +0xb0. Names and layouts are placeholders.
+// with an embedded kind-8 block (its own vtable) at +0xb0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1124.h"
 #include "types.h"
 

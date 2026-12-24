@@ -1,6 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): loads the door's settings from a
 // file after the base component's, and sets each on the door's reflected fields by name: bStayOpen,
-// fMinTimeOpened, fMaxDistanceOpened, iAreaLeft, iAreaRight and sShieldEntity. Names and layouts are placeholders.
+// fMinTimeOpened, fMaxDistanceOpened, iAreaLeft, iAreaRight and sShieldEntity.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

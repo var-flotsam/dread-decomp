@@ -1,5 +1,6 @@
 // Finds the component named `id` in the array at +0x40 (compared with the name in the definition at
 // +0xc8 of each) and returns it when it is an instance of the class fn_7100303134 describes, else null.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

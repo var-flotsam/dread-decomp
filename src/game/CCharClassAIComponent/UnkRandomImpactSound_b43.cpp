@@ -1,7 +1,7 @@
 // Random impact sounds next to CCharClassAIComponent's unit (tools/tu_map.py unit 616 and its
 // neighbour): each getter builds three file-path ids once and returns one of them at random
-// (fn_71012395a0 % 3), or the global empty path id when the draw falls outside. Names are
-// placeholders.
+// (fn_71012395a0 % 3), or the global empty path id when the draw falls outside.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU2772.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): the action's message handler,
 // which reacts to a sender's id (its listener ids, the AI's search requests) and hands the search result
-// to the AI. Names and layouts are placeholders.
+// to the AI. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkEmmySearchCallback_b0068.h"

@@ -1,7 +1,7 @@
 // gui/scripts/guimanager.lua unit: the object registered under `id` in the hash map behind +0x1b0
 // (buckets at +0x10, count and capacity after them; a node's key object holds the id at +0x30), or
-// null. The same lookup as the game manager's (src/game/CGameManager.cpp). Names and layouts are
-// placeholders.
+// null. The same lookup as the game manager's (src/game/CGameManager.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGuiMapKey {

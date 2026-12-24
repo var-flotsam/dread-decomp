@@ -1,6 +1,7 @@
 // Unit 235 (msapi::res::CModelResource): moves a node's pointers from one block to another. The node's own
 // two pointers go from `from` to `to`; the groups it holds (by its kind) are read where the block is now, and
-// they, their leaves and the leaves' data are then moved to `to`. Names and layouts are placeholders.
+// they, their leaves and the leaves' data are then moved to `to`.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBlockRelocation.h"
 #include "types.h"
 

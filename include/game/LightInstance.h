@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // LightInstance (inferred name; no RTTI, reflected type or string names it): one light CLightingComponent made from its

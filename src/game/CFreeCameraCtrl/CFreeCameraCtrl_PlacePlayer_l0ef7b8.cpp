@@ -1,7 +1,7 @@
 // CFreeCameraCtrl unit (tools/tu_map.py unit 2694): places the player where the free camera looks. Tells the
 // render manager and, when the flag at +0x200 is set, the sub-area manager; then moves the player to the
 // camera's x and y, stopped and in its default action when it has a movement component, else turned to the
-// side. Names and layouts are placeholders.
+// side. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"

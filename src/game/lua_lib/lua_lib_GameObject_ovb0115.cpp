@@ -2,7 +2,8 @@
 // "__GameObjectType" metatable holding the object's weak handle (game_s2/WeakHandle.h). fn_7100fbc4e0
 // pushes one, fn_7100fbcbf0 is its __eq and fn_7100fbc640 a method closure that calls the reflected
 // member named by its upvalue (fn_7100fbe7b0). fn_71010a4740 is the userdata test, as
-// src/game/lua_lib/lua_lib_typed_ovb0016.cpp declares it. Names and layouts are placeholders.
+// src/game/lua_lib/lua_lib_typed_ovb0016.cpp declares it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"

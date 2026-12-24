@@ -1,6 +1,6 @@
 // Unit 356 (navigation-mesh query state): whether the search may step from a node to a side of a cell, over a link
 // when there is one; otherwise says why not in *result. A link that touches a side of the goal ends the search
-// there. Names and layouts are placeholders.
+// there. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkNavMeshCell.h"

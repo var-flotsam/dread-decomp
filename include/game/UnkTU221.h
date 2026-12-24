@@ -2,7 +2,7 @@
 
 // UnkTU221: functions of this translation unit that other files call (tools/tu_map.py unit 221,
 // 0x710019a4e8-0x710019b5ec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 namespace base::math { struct Matrix44; }

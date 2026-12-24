@@ -1,5 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py): whether a string id is a key of the keyed
-// array of 0x28-byte values at 0x2450 (shaped like fn_7100e57fd0 in src/clones/). Names and layouts are placeholders.
+// array of 0x28-byte values at 0x2450 (shaped like fn_7100e57fd0 in src/clones/).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // The collision container's record of an object (game/UnkCollisionRecord.h): the first record
 // holding `object`, refreshed first through the container's vf_0x170 when its flag (the low byte
 // of +0x18) is set, or null; beside fn_71008640a4's lookups.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCollisionRecord.h"
 
 typedef void (*UnkCollisionRefresh)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 a);

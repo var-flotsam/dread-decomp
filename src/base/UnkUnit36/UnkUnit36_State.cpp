@@ -1,8 +1,8 @@
 // Unit 36 of tools/tu_map.py (see src/base/UnkUnit36.cpp): one step of a state machine whose state
 // lives in g_unk_7101a19948. It counts the step, runs the current state's handler from the table
 // g_unk_7101a19c50 with the argument, and when the handler moved to another state, notes the step
-// it happened on; then it records the state it ran and clears the word at +0x21c. Names and
-// layouts are placeholders.
+// it happened on; then it records the state it ran and clears the word at +0x21c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStateMachine_710002c1b0.h"
 #include "game/UnkTU36.h"
 #include "types.h"

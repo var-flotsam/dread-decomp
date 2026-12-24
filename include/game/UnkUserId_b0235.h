@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The 16-byte user id fn_71001329f0 returns (unit 110), as the save code and the play report use it.

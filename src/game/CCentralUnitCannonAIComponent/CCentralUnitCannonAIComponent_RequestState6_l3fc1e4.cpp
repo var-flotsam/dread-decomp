@@ -1,5 +1,6 @@
 // CCentralUnitCannonAIComponent's unit: if the state machine is in one of states 2 to 5, requests state 6; returns
-// whether it is on its way there or was in state 1 or 6 already. Names and layouts are placeholders.
+// whether it is on its way there or was in state 1 or 6 already.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

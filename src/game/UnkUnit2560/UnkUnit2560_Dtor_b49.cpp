@@ -1,6 +1,6 @@
 // Unit 2560 (tools/tu_map.py, no name hint): a destructor: four arrays (base::global::CRntVector's layout, at
 // +0x10, +0x38, +0x60, +0x88) freed in reverse order, then the string id at +0x0 released in two steps.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

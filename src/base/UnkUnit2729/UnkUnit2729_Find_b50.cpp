@@ -1,7 +1,7 @@
 // From unit 2729 of tools/tu_map.py (0x7101192c5c-0x7101196284): a cache of counted objects keyed by
 // a resource pointer, in a chained hash map (buckets through fn_71011955d4) hashed by the two halves
 // of the 64-bit id at +0x30 of the key. A miss builds the object (fn_7100255ce8) and adds it
-// (fn_7101193cb4). Names and layouts are placeholders.
+// (fn_7101193cb4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CActorDef.h"
 #include "game/UnkTU2729.h"

@@ -1,6 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): after the base contact handling, walks the contacts for breakable tiles that Samus
 // stands on and, unless she is at rest beside it, starts breaking each one and lands her: caps the fall speed, sets the
-// ground timers and the grounded flag. Names and layouts are placeholders.
+// ground timers and the grounded flag. Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 
 #include "base/reflection/CClass.h"

@@ -2,7 +2,7 @@
 
 // The sound system of unit 2772 (nn::atk by its library hint): a function-local singleton
 // (src/game_lo/fn_71001039f8.cpp) built by fn_7101213858 and shut down by fn_7101214c94. One layout for
-// every source that reads or writes it. Names and layouts are placeholders.
+// every source that reads or writes it. Inferred names, layouts and comments are unchecked unless marked.
 //
 // Its constructor builds the sub-objects in member order, as the original does: the running flag, the
 // renderer event's state and the settings first, then the counter at +0x530 (fn_710122fde4), the part at

@@ -2,6 +2,7 @@
 // ids: the clear destroys every node on the map's node list (the value at +8 with its own
 // destructor, then the key), frees it through the allocator, then empties the buckets and
 // resets the count and the list; the destructors clear the map and destroy its storage.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/sound/UnkMusicMapValue.h"

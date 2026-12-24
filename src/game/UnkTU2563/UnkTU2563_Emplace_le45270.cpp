@@ -1,5 +1,5 @@
 // The CMinimapData unit (unit 2563): appends a default bounds item under a string-id key to a keyed array
-// and returns the new item. Names and layouts are placeholders.
+// and returns the new item. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2563.h"
 #include "types.h"

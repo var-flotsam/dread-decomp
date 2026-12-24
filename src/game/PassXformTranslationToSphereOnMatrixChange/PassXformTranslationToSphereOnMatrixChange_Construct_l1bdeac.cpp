@@ -1,6 +1,6 @@
 // Unit 252 (hint PassXformTranslationToSphereOnMatrixChange): the constructor of a 0x1c0-byte object with
 // a bounding sphere, an identity matrix, an owner list and the "mp_vcolor" resource.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

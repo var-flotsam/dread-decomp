@@ -1,6 +1,6 @@
 // CCharClassFXControlTrack's unit (tools/tu_map.py): fn_7100cfc7f8 is the destructor (vtable g_unk_7101aa6f40, base fn_710006b5dc):
 // it releases two id arrays (+0x50, +0x20) and two ids (+0x48, +0x18); fn_7100cfce30 is the copy constructor, which copies the
-// two ids and two id arrays (base::UnkStrIdVec). Names and layouts are placeholders.
+// two ids and two id arrays (base::UnkStrIdVec). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

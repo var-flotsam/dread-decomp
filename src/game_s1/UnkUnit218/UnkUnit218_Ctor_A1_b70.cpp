@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 218 (no class hint): a constructor over the base built by fn_710019e76c
 // (fn_7100198aac, created by fn_71001b5b7c-style pooled creation at 0x29d0 bytes): sets the vtable
 // g_unk_7101a1e0a8, an empty array (flags 0xf), an identity 4x4 matrix at +0x88, three pointer-array holders
-// (0xd8, 0x120, 0x168) and a cleared 0x2801-byte block. Names and layouts are placeholders.
+// (0xd8, 0x120, 0x168) and a cleared 0x2801-byte block.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "../UnkUnit211/UnkPtrArrayHolder_b70.h"

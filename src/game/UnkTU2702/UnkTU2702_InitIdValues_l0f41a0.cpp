@@ -1,5 +1,6 @@
 // UnkTU2702 (CAIComponent unit): builds a table of ten (string id, value) pairs, all ids empty, then copies
-// the given pairs into it in order (a longer list is ignored). Names and layouts are placeholders.
+// the given pairs into it in order (a longer list is ignored).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

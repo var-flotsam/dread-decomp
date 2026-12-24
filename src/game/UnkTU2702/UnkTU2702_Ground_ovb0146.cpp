@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): an AI component probes the ground below its owner. When the probe finds
 // nothing the hit is filled in by hand (the owner's own shape, a point one extent below it along its
-// up axis) before it is handed to the movement. Names and layouts are placeholders.
+// up axis) before it is handed to the movement. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkWeakRefAt.h"

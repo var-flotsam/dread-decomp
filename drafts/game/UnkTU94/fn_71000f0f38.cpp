@@ -1,6 +1,7 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): pushes a context for a value of the given
 // type onto the stack (an object context for a class, a collection context for a collection, a
-// base context otherwise) and returns the new innermost context. Names and layouts are placeholders.
+// base context otherwise) and returns the new innermost context.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 #include <new>
 

@@ -1,7 +1,8 @@
 // media::CMovieStreamNx (unit 332): the destructor (fn_710022594c) and the deleting destructor
 // (fn_7100225aac). The layout is the one of src/game/media/CMovieStreamNx.cpp: a movie::Decoder at
 // +0x50 and two fixed rings of 64 entries (4-byte words at +0x2c0, 24-byte records at +0x408), each
-// with a vtable of its own; a ring's destructor walks its entries and empties it. Names are placeholders.
+// with a vtable of its own; a ring's destructor walks its entries and empties it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/media/CMovieStreamNx.h"
 #include "game/media/MovieDecoder.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit: ends the grab. Resets the attack, moves its state machine to its first
 // state, drops the weak handle it listens on and the object at +0x7a8, tells the game, the scenario script
-// (CurrentScenario.OnEmmyGrabEnd) and the central-unit registry. Names and layouts are placeholders.
+// (CurrentScenario.OnEmmyGrabEnd) and the central-unit registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"

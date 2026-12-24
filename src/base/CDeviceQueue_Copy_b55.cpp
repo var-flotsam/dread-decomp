@@ -1,5 +1,6 @@
 // base::file::CDeviceQueue's copy constructors (reflection slots 0x30 and 0x38): the name's
 // string is shared, and the device list is rebuilt node by node from the same allocator.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CDeviceQueue.h"
 
 using base::file::CDeviceQueue;

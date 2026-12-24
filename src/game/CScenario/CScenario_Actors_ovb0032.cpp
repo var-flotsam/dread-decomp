@@ -2,7 +2,7 @@
 // at +0x2a0, +0x310 and +0x380: adding an actor (fn_71011a2770) and taking one off all of them
 // (fn_71011a2a24), the nearest actor to a point (fn_71011a2e54), the lookup of a key in one of the
 // scenario's 0xc8-byte layers (fn_71011a3234) and a script call with the empty id's text
-// (fn_71011a49ec). Names and layouts are placeholders inferred from the code.
+// (fn_71011a49ec). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

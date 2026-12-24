@@ -2,7 +2,7 @@
 
 // CModelUpdaterComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2719,
 // 0x710116ed2c-0x7101174bd0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

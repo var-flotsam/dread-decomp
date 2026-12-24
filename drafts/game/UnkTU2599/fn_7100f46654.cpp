@@ -1,6 +1,7 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): CEnvironmentData's copy assignment: the id,
 // the settings blocks member-wise, then the twelve transition vectors element by element.
-// Names and layouts are placeholders (the field list as src/game/CEnvironmentData/CEnvironmentData_Move.cpp).
+// Inferred names, layouts and comments are unchecked unless marked
+// (the field list as src/game/CEnvironmentData/CEnvironmentData_Move.cpp).
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkStrIdValueVec.h"
 #include "base/global/CRntVector.h"

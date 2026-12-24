@@ -1,5 +1,6 @@
 // Unit 110 (2D geometry): an oriented box against an upright capsule: every side of the box against it,
-// and with `inside` a single point when one of the two holds the other's centre. Names and layouts are placeholders.
+// and with `inside` a single point when one of the two holds the other's centre.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"

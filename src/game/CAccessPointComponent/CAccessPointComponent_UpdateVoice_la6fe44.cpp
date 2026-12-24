@@ -1,6 +1,6 @@
 // Unit 1581 (CAccessPointComponent): samples the component's lut (20 samples a second) at the dialogue voice's time,
 // raises the dialogue manager's fade value while it plays, and sets the voice's and the loop's volumes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CAccessPointComponent.h"

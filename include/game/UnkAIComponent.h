@@ -4,7 +4,7 @@
 // test against the *AIComponent getters; tools/tu_map.py puts fn_71010fccf8 in the unit it names
 // after CAIComponent) as the hand-written callers see it: a component with its owner actor at
 // +0x30, like the other components of game_s2. Only the members the callers share are spelled
-// out; the names and the layout are placeholders.
+// out; inferred names, layouts and comments are unchecked unless marked.
 
 #include "game/UnkActor.h"
 #include "game/UnkCopy.h"

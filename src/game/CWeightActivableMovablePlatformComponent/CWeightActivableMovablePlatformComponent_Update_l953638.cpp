@@ -1,7 +1,7 @@
 // CWeightActivableMovablePlatformComponent unit (unit 1432): the update. After the base update, until the
 // platform is on (+0x278): when the player's collision component stands on this platform's owner, it sends
 // the owner's animation the definition's request, turns the platform on, records it in the blackboard and
-// calls the script function named at +0x270. Names and layouts are placeholders.
+// calls the script function named at +0x270. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

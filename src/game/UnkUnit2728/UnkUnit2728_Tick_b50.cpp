@@ -1,7 +1,7 @@
 // From unit 2728 of tools/tu_map.py (0x7101192628-0x7101192c5c): a timer that, once its period runs
 // out while its target handle is gone, fades the music (fn_7100fd7af8 on the music manager singleton),
-// notifies the game manager's object at +0x2278 and fires its stored callback once. Names and
-// layouts are placeholders.
+// notifies the game manager's object at +0x2278 and fires its stored callback once.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CSubtitleComposition.h"

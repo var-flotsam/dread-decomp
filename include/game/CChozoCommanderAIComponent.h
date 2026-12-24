@@ -2,7 +2,7 @@
 
 // CChozoCommanderAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 665,
 // 0x710044e704-0x71004578ec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkCommanderAI_l450950;

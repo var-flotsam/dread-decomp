@@ -1,5 +1,6 @@
 // The render manager's unit (tools/tu_map.py: unit 315; include/game/UnkRenderManager.h): handing
-// the object at +0x258 a factor kept within [0.15, 1] (fn_71001d0acc). Names are placeholders.
+// the object at +0x258 a factor kept within [0.15, 1] (fn_71001d0acc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU259.h"
 #include "types.h"

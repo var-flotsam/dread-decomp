@@ -1,6 +1,7 @@
 // From unit 343 (CActorComponentDef): a constructor over the base fn_7100023838 builds (vtable
 // g_unk_7101a20ba8 + 0x10): two string ids copied from the empty id base::global::CStrId::Empty(), a cleared word
-// at 0x18, the bytes 0x20 and 0x21 set and a cleared pointer at 0x28. Names are placeholders.
+// at 0x18, the bytes 0x20 and 0x21 set and a cleared pointer at 0x28.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponentDef.h"

@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack unit: finds the navmesh point at most 1000 units along the climbable sides from the point
 // `t` of the way along side `*side` of cell `*cell`, walking forwards or backwards round the cells while each side
-// passes fn_71005091d4. Names and layouts are placeholders.
+// passes fn_71005091d4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU363.h"

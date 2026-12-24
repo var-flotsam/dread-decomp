@@ -2,7 +2,7 @@
 // 0x48 bytes are cleared first; then the base vtable g_unk_7101a20998, two cleared words, three small
 // defaults and the allocator from fn_7100083990, then its own vtable g_unk_7101a33fa0, a cleared word
 // and a cleared pointer. The same object is built inline at +0x80 of CEmmyWakeUpComponent
-// (fn_71007d7724). Names and layouts are placeholders.
+// (fn_71007d7724). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"

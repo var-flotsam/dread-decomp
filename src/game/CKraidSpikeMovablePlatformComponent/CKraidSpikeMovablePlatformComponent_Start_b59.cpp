@@ -1,7 +1,7 @@
 // CKraidSpikeMovablePlatformComponent: starts the platform once. Unless the flag at +0x260 is set, sets it,
 // clears the timer at +0x264 and, when the owner's (+0x30) timeline (+0x2e8) knows the id
 // g_unk_710164a2c8, sets that id to the all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

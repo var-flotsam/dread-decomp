@@ -1,5 +1,6 @@
 // Unit 2568: appends a node to the manager's list of smart-link resources and resolves into it the
-// resource the name's path refers to (category g_unk_71727b9930). Names and layouts are placeholders.
+// resource the name's path refers to (category g_unk_71727b9930).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAssetResRef.h"

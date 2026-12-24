@@ -1,5 +1,6 @@
 // CDoorShieldLifeComponent's static initialiser: the unit header, the EColor and EDoorsShieldType
 // enums with their converters to and from int, the class's registration and two collider names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"

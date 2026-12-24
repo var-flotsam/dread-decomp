@@ -3,8 +3,8 @@
 // comes from the allocator g_unk_716e275190 (a dlmalloc mspace), aligned to a page, and the pool
 // is built with the NVN memory-pool builder entry points (set defaults, device, flags, storage,
 // then initialise); a counter keeps the number of pools made and its peak. fn_7100153350 makes
-// the five fixed heaps, each also a dlmalloc mspace over its pool's storage. Names and layouts
-// are placeholders.
+// the five fixed heaps, each also a dlmalloc mspace over its pool's storage.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/UnkDefaultAllocator.h"

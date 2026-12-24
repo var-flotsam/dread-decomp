@@ -1,6 +1,6 @@
 // libc++ std::sort helpers instantiated for a container of object pointers (through its own
 // iterator class), sorted by the float at +0x38 in descending order. The comparator is internal,
-// so the helpers take no comparator argument. Names and layouts are placeholders.
+// so the helpers take no comparator argument. Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "types.h"
 #include "UnkIter.h"

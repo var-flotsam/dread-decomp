@@ -1,7 +1,7 @@
 // CPoisonFlyDiveAttack: two identical constructors (fn_71006311e8, fn_71006335bc). The attack base constructor fn_710036069c,
 // the vtable, a cleared word at +0x28, three vectors at +0x30, +0x3c and +0x48 set to the zero vector
 // g_unk_7101647790, cleared fields up to +0x6c and a member at +0x70 (vtable g_unk_7101a2aef8) with
-// its fields cleared. Names and layouts are placeholders.
+// its fields cleared. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CAttack.h"

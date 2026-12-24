@@ -2,7 +2,7 @@
 // the counterpart of the destructor in CEmmySancAIComponent_Dtor_A3_b69.cpp: the base constructor
 // fn_710053e5c0, a cleared word, an empty array of 0x40-byte elements (flags 0xf), a byte, two empty callback
 // lists (base vtable 0x7101a20998, then 0x7101a20950), then the material path at +0x147f0 set from a literal.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/StrIdInline.h"

@@ -1,7 +1,7 @@
 // CTimerComponent's unit (tools/tu_map.py unit 2723): the update (fn_7101182668). After the base update,
 // a running timer with a period above FLT_EPSILON adds `dt` and, each time the elapsed time passes the
 // period, sends its name (+0x50) to the owner's +0x1e0 object (fn_71009cde54), then stops (one-shot timers)
-// or takes a period off. Names and layouts are placeholders.
+// or takes a period off. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CComponent.h"
 #include "game/CPickableComponent.h"

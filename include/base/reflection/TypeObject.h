@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The type object a static initialiser builds for T (an enum's CEnumType, a flag set's CFlagsetType), named by

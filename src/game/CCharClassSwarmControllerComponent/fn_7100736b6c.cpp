@@ -1,6 +1,6 @@
 // CCharClassSwarmControllerComponent's unit: the component's constructor. Runs the base constructor,
 // sets the defaults, and constructs its id, damage factors, strings, path ids and id lists.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

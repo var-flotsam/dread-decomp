@@ -2,7 +2,7 @@
 // (+0x128 against the game time): through the first phase (+0x124), then the second (+0x120), then
 // the rest, stepping itself (fn_71007b583c) and the owner's two effect objects; then refreshes the
 // effect (fn_71007b5f58) and, when the key list at +0x70 is empty, the owner's timeline key.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

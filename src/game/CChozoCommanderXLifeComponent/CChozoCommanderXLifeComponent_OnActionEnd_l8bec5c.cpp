@@ -1,8 +1,8 @@
 // CChozoCommanderXLifeComponent unit: handles the end of an action on the main track. After the action that
 // restores the player (0x8798...) it hands control back; after the defeat (0x5656...) it stores "Dead" in the
 // scenario's blackboard, sends "#MLOG_DEFEAT_BOSS_COMMANDER_X", plays the linked cutscene, hides the owner and reports
-// the defeat; after the last one (0x6596...) it kills the player. Returns false for the last two. Names and layouts are
-// placeholders.
+// the defeat; after the last one (0x6596...) it kills the player. Returns false for the last two.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/CountedRef.h"

@@ -2,7 +2,7 @@
 // actor has a timeline component (+0x2e8) and the event's mode condition holds (fn_7100bc77ec),
 // picks one of up to seven timeline ids (+0x28...) at random (count at +0xc, the first when there
 // is only one, the empty id past the seventh) and sets it to the all-flags mask after a random
-// delay between the floats at +0x10 and +0x14. Names and layouts are placeholders.
+// delay between the floats at +0x10 and +0x14. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"

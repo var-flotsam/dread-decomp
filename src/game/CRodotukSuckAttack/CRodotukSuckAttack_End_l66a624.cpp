@@ -1,8 +1,8 @@
 // CRodotukSuckAttack's unit (tools/tu_map.py unit 990): the attack's end. After the shared attack
 // reset (fn_71003609b8), a pending player-info effect (+0x68) is stopped, the attack's own reset runs
 // (fn_710066a760), the owner's timeline (+0x2e8) gets an id with the all-flags mask, and the AI
-// component's reset (fn_71010fa790) and the outlines at +0x70 follow. Names and layouts are
-// placeholders.
+// component's reset (fn_71010fa790) and the outlines at +0x70 follow.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CPlayerInfo.h"
 #include "game/CRodotukSuckAttack.h"

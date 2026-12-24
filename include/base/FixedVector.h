@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A vector with a fixed capacity N, its count first and its elements stored in place after it.

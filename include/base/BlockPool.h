@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A block pool: an allocator handing out fixed-size blocks of one buffer taken from `parent`, through

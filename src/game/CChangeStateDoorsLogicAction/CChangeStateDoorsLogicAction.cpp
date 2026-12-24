@@ -1,7 +1,7 @@
 // In the CChangeStateDoorsLogicAction unit: fn_7100a3a808 constructs the allocator-backed list of
 // fn_7100a94384 (CThermalDeviceComponent_Ctor.cpp): all 0x48 bytes cleared, the base vtable
 // g_unk_7101a20998, three small defaults and the allocator from fn_7100083990, then its own vtable
-// g_unk_7101a33fa0. Names and layouts are placeholders.
+// g_unk_7101a33fa0. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"

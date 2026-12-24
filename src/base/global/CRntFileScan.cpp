@@ -5,7 +5,7 @@
 // string of up to 4096 two-byte chars (stored as 4-byte ones); other characters are skipped. The
 // file is read from its start. Its read (fn_710007c714) and position change (fn_710007c00c) are in
 // src/base/global/CRntFile.cpp; the original inlines them here (bar the 8-byte read), so this file
-// has inline copies.
+// has inline copies. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdarg.h>
 #include <string.h>
 

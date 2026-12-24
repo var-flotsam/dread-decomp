@@ -4,7 +4,8 @@
 // handler (0x40 bytes, fn_710109e8dc) from the Lua state and the second argument, wraps it in a
 // handle (0x10 bytes, fn_7100b33f90), and adds the handle to the object's handler lists at +0xb8
 // under the event kind named by the first argument (fn_7101202300, src/game/GUI/UnkGuiEvent.cpp;
-// fn_7100b1e34c, src/game/UnkUnit1674/UnkUnit1674_Push.cpp). Names and layouts are placeholders.
+// fn_7100b1e34c, src/game/UnkUnit1674/UnkUnit1674_Push.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkReflValue.h"

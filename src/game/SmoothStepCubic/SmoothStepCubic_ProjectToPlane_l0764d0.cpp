@@ -1,5 +1,6 @@
 // Unit 53 (SmoothStepCubic): projects a point onto a plane through a second point, along a direction
-// (given, or from a third point towards it); returns the squared miss. Names and layouts are placeholders.
+// (given, or from a third point towards it); returns the squared miss.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU53.h"

@@ -1,6 +1,6 @@
 // CGrappleBeamComponent unit (1277): appends a record to the fixed-capacity list (u32 count at +0x8, up to 16
 // records of 0x48 bytes from +0xc) and returns a status through a result struct: 2 when full, else 3 when the
-// list is now full and 1 when not. Names and layouts are placeholders.
+// list is now full and 1 when not. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityShinespark.h"
 #include "types.h"
 

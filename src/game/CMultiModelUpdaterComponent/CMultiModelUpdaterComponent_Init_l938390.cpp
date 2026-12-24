@@ -1,6 +1,7 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): after the base initialisation, when
 // the character class (+0x10) is a CCharClassMultiModelUpdaterComponent, adds each model of its
-// name -> path dictionary (+0x80) through fn_710093852c. Names and layouts are placeholders.
+// name -> path dictionary (+0x80) through fn_710093852c.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntSmallDictionary.h"

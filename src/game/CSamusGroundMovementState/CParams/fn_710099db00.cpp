@@ -1,7 +1,7 @@
 // CSamusGroundMovementState::CParams' unit (tools/tu_map.py unit 1462): unless told to skip or a state change
 // is already pending, sends the state machine a ground request that the tweak-fall track fills in; while one of
 // three animations plays it also gets a facing speed (boosted, fixed or from the params) and mode 1.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

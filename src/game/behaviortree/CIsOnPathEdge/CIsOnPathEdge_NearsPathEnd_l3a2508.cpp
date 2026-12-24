@@ -1,6 +1,6 @@
 // behaviortree::CIsOnPathEdge's unit: whether the owner, moving along its path, is within the condition's
 // distance of the path's last point (going forwards) or of its first (going backwards).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

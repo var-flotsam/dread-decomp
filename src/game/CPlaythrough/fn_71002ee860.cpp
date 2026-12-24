@@ -1,5 +1,6 @@
 // Equality of cached iterator values with 64-bit keys and 8-byte elements (as in fn_71000da828,
 // src/game_s1/fn_71000d4d50.cpp): fn_71002ee860, fn_71002eeca8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "game/UnkKey64.h"
 #include "types.h"

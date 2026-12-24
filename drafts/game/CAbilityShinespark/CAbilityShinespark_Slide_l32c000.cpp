@@ -1,6 +1,7 @@
 // CAbilityShinespark unit: after hitting a surface, finds where the shinespark can go on along it. Probes
 // the surface around the shape, sweeps the shape along the part that is found and gives the new position;
-// at a wall it also gives the id of the action to take. Names and layouts are placeholders.
+// at a wall it also gives the id of the action to take.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

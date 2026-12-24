@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py, unit 977): one step of a group of swarm members. Each
 // member in use moves by the rule of the controller's mode; then the group moves to the middle of its members and
-// takes the farthest one's distance from it as its radius. Names and layouts are placeholders.
+// takes the farthest one's distance from it as its radius.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

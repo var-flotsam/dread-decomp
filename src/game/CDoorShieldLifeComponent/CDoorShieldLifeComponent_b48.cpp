@@ -1,8 +1,8 @@
 // CDoorShieldLifeComponent unit (tools/tu_map.py): fn_71008de9d4 stores true under the shield's "Dead"
 // property (g_unk_7172732320, CItemLifeComponent.cpp) in the blackboard section of the current scenario
 // unless the blackboard is locked: the name looked up in the key list at +0x270 (count +0x278, values at
-// +0x268) as in CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp. Names and layouts
-// are placeholders.
+// +0x268) as in CEventScenarioComponent_b46.cpp, the setter as in CDoorLifeComponent.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

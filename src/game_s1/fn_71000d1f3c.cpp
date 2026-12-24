@@ -3,7 +3,7 @@
 // fn_71000cc60c, fn_71001205d0), Insert of
 // a 2-byte element (as in fn_7100b844f8: fn_71000d19c4, fn_71000d1b74), and by-value equality of
 // cached iterator values with 64-bit indices (as in fn_7101070418: fn_71001f1c04, fn_71001f1ef4), and a
-// byte array copy constructor (fn_71000e1848).
+// byte array copy constructor (fn_71000e1848). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkElem_0xc.h"

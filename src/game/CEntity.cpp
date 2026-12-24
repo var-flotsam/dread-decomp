@@ -1,5 +1,6 @@
 // CEntity (tools/tu_map.py unit 2523, fn_7100d70c1c to fn_7100d8b794): the entity's factor and the
 // position of its +0x1f0 object. The point on the ground below an entity (fn_7100d7b540) is a draft.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // The object at the entity's +0x240; its vf_0x188 gives a factor (negative when it has none).

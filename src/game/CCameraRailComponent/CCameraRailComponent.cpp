@@ -1,7 +1,7 @@
 // Per-TU static initialisers of components whose id lives in an inline function (shape of
 // fn_7100acd5d0 in src/base/reflection/fn_7100adcf10.cpp, with the class registered first):
 // CCameraRailComponent, CLandmarkComponent, CLogicCameraComponent, CLogicPathComponent and
-// CSonarTargetComponent.
+// CSonarTargetComponent. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdRegistry.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"

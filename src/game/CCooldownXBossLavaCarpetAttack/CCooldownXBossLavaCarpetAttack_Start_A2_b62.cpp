@@ -5,7 +5,8 @@
 // unless it is -1; else 0 or 3 at random while the AI's +0x1581c is positive, or a random one of the +0x108 count of
 // the definition at +0x68), resets the pattern state, sets +0x80 of g_tunable_char_class_tweak_play_rate_track to 1, switches on the entity
 // the AI's +0x156d0 handle (fn_71003b0c4c) leads to and sets the id 0xe582b5412ec250e3 on its timeline when the
-// timeline has a resource entry for it; always clears +0x785 and +0x780. Names are placeholders.
+// timeline has a resource entry for it; always clears +0x785 and +0x780.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,8 @@
 // CEmmyLabAIComponent's unit (tools/tu_map.py): the E.M.M.I.'s movement speed. When the lab mode flag is
 // clear it is the base component's; otherwise the speed picked from the tunable for the current state
 // (patrol, two search states, chase), scaled by a global factor and slowed further when the value at
-// +0x29ef8 is below the parameters' limit. Names and layouts are placeholders, the tunable's are its own.
+// +0x29ef8 is below the parameters' limit. Inferred names, layouts and comments are unchecked unless marked,
+// the tunable's are its own.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

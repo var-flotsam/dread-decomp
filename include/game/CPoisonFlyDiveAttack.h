@@ -2,7 +2,7 @@
 
 // CPoisonFlyDiveAttack: functions of this translation unit that other files call (tools/tu_map.py unit 950,
 // 0x7100630f68-0x7100633be4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkThermalComponent_ovb0097;

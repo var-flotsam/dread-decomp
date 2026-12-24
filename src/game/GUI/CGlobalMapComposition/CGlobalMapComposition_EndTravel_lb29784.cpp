@@ -1,6 +1,6 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): the end of a travel: fades out the three sounds,
 // leaves the two deferred sets, drops the travel line and restarts the markers it joined, resets the travel's
-// ids and calls the target back. Names and layouts are placeholders.
+// ids and calls the target back. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

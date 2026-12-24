@@ -1,5 +1,6 @@
 // Unit 2523 (entity script commands): reads a file-path string and a float from the argument stream and
-// applies them to the entity (or the player it defers to). Names and layouts are placeholders.
+// applies them to the entity (or the player it defers to).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 

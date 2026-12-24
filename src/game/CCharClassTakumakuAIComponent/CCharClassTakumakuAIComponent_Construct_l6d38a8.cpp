@@ -1,6 +1,6 @@
 // A constructor in the CCharClassTakumakuAIComponent unit: the base constructor, the vtable, the member
 // at +0x510, a block of floats set to -1, then the post-construction virtual call (slot 3).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "types.h"
 

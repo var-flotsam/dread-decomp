@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells the reflected links to an actor or an entity as members: CGameLink<CActor> and CGameLink<CEntity>

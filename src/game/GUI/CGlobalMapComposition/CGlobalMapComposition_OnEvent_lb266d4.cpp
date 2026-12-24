@@ -1,6 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): the composition's event handler. When the map is
 // shown (event kind 2) the Samus ship marker shows or hides by the profile's "ShowSamusShip" flag, the map is
-// refreshed and the composition enters the state of its pending mode. Names and layouts are placeholders.
+// refreshed and the composition enters the state of its pending mode.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

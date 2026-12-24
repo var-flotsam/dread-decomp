@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit: on a contact steep enough against the ability's direction, finds where the
 // move crosses the contact polygon's edge and stops the movement when that point is off by more than the
-// tolerance. Names and layouts are placeholders.
+// tolerance. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -2,7 +2,7 @@
 
 // CParams: functions of this translation unit that other files call (tools/tu_map.py unit 1462,
 // 0x710099d0f0-0x710099f3d8). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStandState_A6_b70;

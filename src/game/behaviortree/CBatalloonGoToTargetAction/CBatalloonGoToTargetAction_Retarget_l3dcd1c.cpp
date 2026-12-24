@@ -1,6 +1,6 @@
 // behaviortree::CBatalloonGoToTargetAction unit: counts down a retarget delay while the target is
 // ahead of the owner's facing, then asks for a new path and restarts the delay at random.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 #include "game/UnkTU2702.h"

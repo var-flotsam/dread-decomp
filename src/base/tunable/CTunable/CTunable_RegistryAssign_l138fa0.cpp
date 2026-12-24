@@ -1,7 +1,7 @@
 // base::tunable::CTunable's unit: copy-assignment of a registry of named objects (base/UnkNamedRegistry.h)
 // and the two words and the pointer after it: the old keys are destroyed, the storage is resized to
 // the other's capacity when it differs, then the object pointers and keys are copied.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/UnkNamedRegistry.h"

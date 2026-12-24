@@ -1,6 +1,6 @@
 // CBigkranXSpitAttack's unit (tools/tu_map.py unit 599): the aim query. Places the spit's start at the owner's
 // mouth, asks the owner's shot component to launch towards the target and hands back what the launch decided.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): erase the 0x30-byte element an index iterator names from a vector: destroy it,
-// move each later element down one and destroy the moved-from one. Names and layouts are placeholders.
+// move each later element down one and destroy the moved-from one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // CDredhedDiveAttack's unit (tools/tu_map.py): sends the owner's (+0x8) sub-object at +0x220 a u32 under
-// the hash passed in (refl_EmitU32, base/reflection/UnkReflStatics.h). Names are placeholders.
+// the hash passed in (refl_EmitU32, base/reflection/UnkReflStatics.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 

@@ -1,4 +1,5 @@
 // The handle's out-of-line destructor and target forwarding.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHandle.h"
 
 using base::UnkHandle;

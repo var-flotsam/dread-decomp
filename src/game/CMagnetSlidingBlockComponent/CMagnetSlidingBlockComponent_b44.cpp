@@ -1,7 +1,7 @@
 // CMagnetSlidingBlockComponent (tools/tu_map.py; the name from reflection): adds a key to the key
 // list at +0x358 (fn_710002fd10) or removes it (fn_710002ffb4); when the list's state
-// (fn_710002fb70) changed, fn_7100920f40 is told the negated new state. Names and layout are
-// placeholders.
+// (fn_710002fb70) changed, fn_7100920f40 is told the negated new state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"

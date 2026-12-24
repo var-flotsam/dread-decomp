@@ -1,5 +1,6 @@
 // Unit 1118: picks the nearest item of the list on the side the owner faces (ahead of or behind it
-// along x, by the facing angle's y), falling back to the other side. Names and layouts are placeholders.
+// along x, by the facing angle's y), falling back to the other side.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"

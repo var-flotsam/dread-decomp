@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkIdPolyRecord: one definition for the 4 sources that each wrote it out. Name and layout are placeholders.
+// UnkIdPolyRecord: one definition for the 4 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHandleCallbackSet.h"
 #include "game/UnkTU2563.h"
 #include "types.h"

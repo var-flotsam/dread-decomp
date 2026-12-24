@@ -1,7 +1,7 @@
 // Fifteen functions with one body: sample a float from every entry of the owner's table into a
 // local list, gather it with spans from the owner and the caller's pair into a parameter
 // block, and hand that to a handler (one per function) unless the manager declines; five pass it to a
-// second handler then.
+// second handler then. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

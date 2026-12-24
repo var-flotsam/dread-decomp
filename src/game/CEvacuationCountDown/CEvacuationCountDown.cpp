@@ -1,6 +1,6 @@
 // CEvacuationCountDown: fn_71007da578 runs fn_71007dc10c, then, unless the flag at +0x79 is set
 // and the one at +0x7a is clear, sends "OnHide" to the GUI object at +0x10 of +0x80 (its
-// vf_0x1e8); otherwise it runs its own vf_0x168. Names and layouts are placeholders.
+// vf_0x1e8); otherwise it runs its own vf_0x168. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassEventPropComponent.h"
 #include "types.h"
 

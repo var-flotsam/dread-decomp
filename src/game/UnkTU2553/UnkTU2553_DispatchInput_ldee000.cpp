@@ -1,5 +1,5 @@
 // Unit 2553 (game manager): folds the queued events of the frame into button flags and two axis values,
-// then forwards them to the handler object. Names and layouts are placeholders.
+// then forwards them to the handler object. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkSoundHolder.h"
 #include "game/UnkTU0.h"

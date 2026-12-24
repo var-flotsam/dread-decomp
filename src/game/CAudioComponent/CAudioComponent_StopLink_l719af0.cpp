@@ -1,6 +1,6 @@
 // CAudioComponent (tools/tu_map.py unit 1148): stops the link of a sound handle and, when no other link uses
 // its audio preset, starts the preset's release ramp in the component's preset table.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAssetLink.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

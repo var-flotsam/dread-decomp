@@ -1,5 +1,5 @@
 // UnkTU2702 (CAIComponent unit): the destructor of a table of ten (string id, value) pairs, which releases
-// the ids from the last to the first. Names and layouts are placeholders.
+// the ids from the last to the first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

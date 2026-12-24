@@ -1,7 +1,7 @@
 // Begin iterators of the fixed string-id arrays whose end iterators are in CShotManager_CTunableShotManager.cpp
 // (8 file-path ids in CShotManager::CTunableShotManager's unit, 9 plain ids in unit 2612): a temporary iterator at
 // (0, the first element), set to refer to it only when the element is non-null, assigned to the result (re-pointed out
-// of line), then destroyed. Names and layouts are placeholders.
+// of line), then destroyed. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkTU2612.h"

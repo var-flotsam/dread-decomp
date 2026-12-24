@@ -1,5 +1,5 @@
 // Queries up to 64 objects around a point and switches each one (by its kind) to state 2 or 1.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

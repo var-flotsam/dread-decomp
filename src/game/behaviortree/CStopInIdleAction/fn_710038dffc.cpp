@@ -2,8 +2,8 @@
 // or turning it runs (2) until that is over; a hit that left it standing restarts the navigation (a kind-5
 // parameter block with its four flags set) and plays the idle animation, the name at +0x48 overridden by the
 // blackboard value the id at +0x50 names. Otherwise it runs while the idle animation is not yet playing, or
-// for the time at +0x3c when no animation was asked for. Returns 2 while running, 5 when done. Names and
-// layouts are placeholders.
+// for the time at +0x3c when no animation was asked for. Returns 2 while running, 5 when done.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"

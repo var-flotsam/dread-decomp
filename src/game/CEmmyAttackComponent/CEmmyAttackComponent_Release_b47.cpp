@@ -1,6 +1,6 @@
 // CEmmyAttackComponent unit (tools/tu_map.py unit 812): two calls of fn_71008659c4 on the owner's collision
-// object (+0x2a0) with the component's filter at +0x40, then the base step (fn_71011362e4). Names are
-// placeholders.
+// object (+0x2a0) with the component's filter at +0x40, then the base step (fn_71011362e4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCollisionComponent.h"
 #include "types.h"
 

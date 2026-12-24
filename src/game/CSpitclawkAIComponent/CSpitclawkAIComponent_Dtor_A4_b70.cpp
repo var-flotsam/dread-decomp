@@ -1,7 +1,8 @@
 // CSpitclawkAIComponent's unit (tools/tu_map.py unit 1067): the destructor of a class with vtable
 // 0x7101a664a0 and no base destructor: path ids (CFilePathStrId's pool) at +0x1d8, +0x150 and +0x148,
 // string ids at +0x1b0 and +0x138, a refcounted pointer at +0x188, a runtime string at +0x158
-// (fn_710007ecd4), then the member at +8 (fn_71008c1558). Names are placeholders.
+// (fn_710007ecd4), then the member at +8 (fn_71008c1558).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "game/CSpitclawkAIComponent.h"

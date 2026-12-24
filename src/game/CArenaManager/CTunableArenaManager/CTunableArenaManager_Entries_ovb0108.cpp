@@ -5,7 +5,7 @@
 // (fn_7100e14d74: the flag at +0x40 is set, stored in the scenario's blackboard section under the
 // property's value id, and the timer at +0x38 stopped and released), and the lookups of an entry by
 // name in the manager's entries (std::find_if over UnkIter, the key captured by value) that hand it
-// on. Names and layouts are placeholders.
+// on. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"

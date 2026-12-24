@@ -1,7 +1,8 @@
 // From unit 2607 of tools/tu_map.py, beside src/game/UnkEnvironmentFade.cpp: the per-frame update of channel 8
 // of the environment's fading render settings, three colours. It advances the channel, blends each colour from
 // its start to its end (each component at least zero) and, when the environment manager (created on first use)
-// has a light object, hands the three colours to it. Names and layouts are placeholders.
+// has a light object, hands the three colours to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"

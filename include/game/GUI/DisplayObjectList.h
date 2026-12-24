@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells the reflected collection base::global::CPooledList<GUI::CDisplayObject*> as a member

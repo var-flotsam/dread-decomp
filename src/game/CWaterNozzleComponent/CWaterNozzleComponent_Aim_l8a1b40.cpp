@@ -2,7 +2,7 @@
 // owner's height plus the nozzle offset with the water surface; below it, the owner's bone control (found in
 // its +0x220 character class) is blended in and aimed at the owner's position with the surface height; at the
 // surface the owner gets a timeline key instead. A level of 1 asks the state machine at +0x40 for state 4.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

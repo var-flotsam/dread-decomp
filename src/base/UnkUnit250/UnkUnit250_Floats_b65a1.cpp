@@ -1,5 +1,6 @@
 // Unit 250 of tools/tu_map.py (no reflected class): three 16-bit fields of the object returned as
-// floats (one unsigned at +0x9c, two signed at +0xa0 and +0xa2). Names are placeholders.
+// floats (one unsigned at +0x9c, two signed at +0xa0 and +0xa2).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit250Shorts_b65a1 {

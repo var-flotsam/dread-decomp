@@ -4,7 +4,7 @@
 // queue (fn_71000fbaf8, command 0); fn_7100101fb0 and fn_7100102310 take an id out again (the first also
 // drops its sound's use of a key, the second frees the sound from the engine heap); fn_71001030d8 sets
 // a sound's volume from a level (as fn_7100102918, src/base/snd/CSoundSystemATK/UnkSoundVolumeById_b52.cpp,
-// does for the first map). Names and layouts are placeholders.
+// does for the first map). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <string.h>
 

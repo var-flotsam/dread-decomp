@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A message to one of an entity's components, or to all of them: it names a component and a function or

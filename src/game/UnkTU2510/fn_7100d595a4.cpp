@@ -1,6 +1,6 @@
 // Unit 2510 (collision world): one collider against a shape swept by a 2D offset. Nothing when the
 // collider's bounds miss the sweep's or the offset is zero; otherwise the shape tester runs the sweep,
-// through the caller's filter when one is given. Names and layouts are placeholders.
+// through the caller's filter when one is given. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCollider.h"

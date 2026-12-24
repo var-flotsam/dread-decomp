@@ -1,5 +1,5 @@
 // UnkTU2772 (nn::atk): maps a sound record's type id 0x2201..0x2203 to a sound kind (1, 2, 3; 0 for any
-// other type). Names and layouts are placeholders.
+// other type). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkNamedRecord2 {

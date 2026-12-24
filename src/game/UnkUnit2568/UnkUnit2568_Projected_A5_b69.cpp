@@ -1,5 +1,5 @@
 // Unit 2568 (no reflection hint): projects two 3D points onto their x/y plane and forwards them,
-// with two flags, to fn_7100ec154c. Names are placeholders.
+// with two flags, to fn_7100ec154c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 
 using base::math::CVector2D;

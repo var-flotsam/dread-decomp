@@ -1,5 +1,6 @@
 // CBreakableTileGroupComponent's unit (unit 1167): erases the 16-byte minimap tile state an index iterator names
-// from its reflected vector, moving the later ones down one. Names and layouts are placeholders.
+// from its reflected vector, moving the later ones down one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflVectorErase.h"
 #include "types.h"
 

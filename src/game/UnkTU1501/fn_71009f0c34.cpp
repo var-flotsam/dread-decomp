@@ -1,6 +1,6 @@
 // Unit 1501 (CSamusMovement): fn_71009f0c34 is the assignment of a fixed-capacity array of 0x48-byte
 // targets (game/UnkTargetArray_l9f0c34.h): the common entries are assigned, the rest copied in, and the
-// count taken over. Names and layouts are placeholders.
+// count taken over. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTargetArray_l9f0c34.h"
 #include "types.h"
 

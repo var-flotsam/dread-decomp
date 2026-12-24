@@ -1,6 +1,6 @@
 // CBarelyFrozenIceInfo's unit (tools/tu_map.py): its destructor (the owned objects at +0xc8, the
-// string ids at +0xb8 and +0xb0, then the base destructor fn_71007ee5bc). Names and layout are
-// placeholders.
+// string ids at +0xb8 and +0xb0, then the base destructor fn_71007ee5bc).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBarelyFrozenIceInfo.h"
 #include "game/CCharClassFrozenComponent.h"

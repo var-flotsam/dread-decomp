@@ -1,7 +1,7 @@
 // CGrappleBeamComponent unit (tools/tu_map.py unit 1277): casts the beam along a segment. It goes through the hits
 // in order, takes the first that is not passed through (a grapple point, or what the hit handler answers for) and
 // stores the distance to it; with nothing struck at full reach it notes whether the beam should give up.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/FixedVector.h"
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"

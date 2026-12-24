@@ -2,7 +2,7 @@
 
 // CSoundSystem: functions and globals of this translation unit that other files use (tools/tu_map.py unit 103,
 // 0x7100106b64-0x7100108ea4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Unit 20: the matrix of a transform animated by nine channels (translation, angles, scale): each channel
 // is evaluated at time t by one of two functions picked by its bit of the flags (+0x8), given the
-// channel set at +0xc and the channel's index. Names and layouts are placeholders.
+// channel set at +0xc and the channel's index. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkTU54.h"

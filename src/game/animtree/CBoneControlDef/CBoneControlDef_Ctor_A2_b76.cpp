@@ -3,7 +3,8 @@
 // (vtable g_unk_7101a21718, the empty string id copied to +0x8, as
 // src/game/animtree/CSamusLegsBoneControlDef/CSamusLegsBoneControlDef_Ctor_b67a2.cpp), then this class's vtable
 // and a second, default string id at +0x10 (the pool is created first if there is none). Defined under the
-// `void()` symbol src/reflection/animtree_CBoneControlDef.cpp declares. Names and layouts are placeholders.
+// `void()` symbol src/reflection/animtree_CBoneControlDef.cpp declares.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

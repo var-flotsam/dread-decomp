@@ -1,6 +1,6 @@
 // Unit 180's device layer: builds a shader record from one stage of a compiled shader binary (its code
 // buffer, its uniform blocks and uniforms and, for the vertex stage, its attributes).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 #include <string.h>
 

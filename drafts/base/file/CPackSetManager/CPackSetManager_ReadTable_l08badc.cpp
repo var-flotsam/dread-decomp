@@ -1,7 +1,7 @@
 // CPackSetManager unit: reads the pack set table from an opened file: for each set, its name and the paths it
 // lists. Each set becomes a node of the owner's chained hash map, holding the indices of its paths in
-// the owner's path array (a path is added there the first time it is seen). Names and layouts are
-// placeholders.
+// the owner's path array (a path is added there the first time it is seen).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResPathVec.h"

@@ -1,7 +1,7 @@
 // The deleting destructor of a class whose vtable is g_unk_7101aa50e0 and which owns a std::shared_ptr
 // at 0xc0: it stores the vtable, releases the shared pointer and frees the object (fn_7100083c00).
 // The same body is emitted in several units (CAIAction's, CActionInstance's and their neighbours);
-// each copy is instantiated here with its own tag. Names and layouts are placeholders.
+// each copy is instantiated here with its own tag. Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "base/global/CRntVector.h"

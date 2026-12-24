@@ -2,7 +2,7 @@
 
 // CGameBlackboard: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1647,
 // 0x7100ae963c-0x7100aefd04). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/TypeConverter.h"
 #include "types.h"

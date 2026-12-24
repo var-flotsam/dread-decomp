@@ -1,5 +1,5 @@
 // nn::atk unit 2772: carves a caller-supplied memory block into a header area, two pools and an element area on
-// first use and records the creation parameter. Names and layouts are placeholders.
+// first use and records the creation parameter. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "game/UnkTU2772.h"
 

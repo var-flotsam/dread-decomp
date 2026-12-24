@@ -2,8 +2,8 @@
 // (fn_7100649b44), vtable, the member at 0x14b28 (fn_710063d620), the container at 0x14b88 (base vtable,
 // empty array with step 10 and flags 0xf, final vtable, allocator), two cleared runs and the object with
 // vtable g_unk_7101a22d48 at 0x14c08, then the post-construction virtual call (slot 3). The same container
-// as fn_7100a1482c (src/game/CAutsharpSpawnPointComponent/CAutsharpSpawnPointComponent.cpp). Names and
-// layouts are placeholders.
+// as fn_7100a1482c (src/game/CAutsharpSpawnPointComponent/CAutsharpSpawnPointComponent.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CQuetzoaAIComponent.h"

@@ -1,6 +1,6 @@
 // Unit 2640 (tools/tu_map.py, low confidence; no reflected class): builds a record from `other`, taking
 // over its array (pointer +0x8, size and capacity +0x10/+0x14, left empty in `other`) and copying the
-// rest. Names and layouts are placeholders.
+// rest. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit2640Record_b51 {

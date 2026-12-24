@@ -1,5 +1,6 @@
 // Unit 392 (query system): the first non-null entry of the owner's list that the filter check
 // fn_71002bee84 passes (result 1) for the context at +0x10, or null. The list is re-read after each check.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 

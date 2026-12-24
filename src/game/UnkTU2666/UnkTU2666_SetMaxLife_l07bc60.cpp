@@ -1,5 +1,5 @@
 // Unit 2666 (lua_bind): with a positive value from the script and a player present, sets the
-// inventory section's maximum life to it. Names and layouts are placeholders.
+// inventory section's maximum life to it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

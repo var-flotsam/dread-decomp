@@ -1,5 +1,6 @@
 // Unit 55 (0x710007b430-0x710007bb30, no class hint): the dot product of two 4D vectors
 // (base/math/CVector4D.h; called through Dot in base/math/CVectorOps.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "types.h"
 

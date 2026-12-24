@@ -1,6 +1,6 @@
 // CMaterialFXComponent unit (tools/tu_map.py): the constructor: the base constructor (fn_71009f1910), the
 // vtable (g_unk_7101a833b0), an empty list, then 50 default effect records (each holding a copy of the
-// empty id) and the list's pointers to them. Names and layouts are placeholders.
+// empty id) and the list's pointers to them. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

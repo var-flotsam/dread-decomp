@@ -2,7 +2,7 @@
 
 // CShakernautDoubleGroundShockAttack: functions and globals of this translation unit that other files use
 // (tools/tu_map.py unit 1041, 0x71006a3520-0x71006a632c). One declaration per symbol: include this instead
-// of declaring one. Names are placeholders.
+// of declaring one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

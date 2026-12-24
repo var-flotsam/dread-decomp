@@ -1028,7 +1028,8 @@ extern char g_unk_7102b69000[];
 void fn_7100081500(base::UnkSubAllocator* self);  // shuts the sub-allocator down
 
 // The nn::atk objects this sets up (static, in the library's data) and the library functions
-// used, all of them the statically linked library's (status L); names are placeholders.
+// used, all of them the statically linked library's (status L);
+// inferred names, layouts and comments are unchecked unless marked.
 extern u8 g_unk_7108b6acf8[] __attribute__((visibility("hidden")));  // the listeners and effects
 extern u8 g_unk_7108b6ad30[] __attribute__((visibility("hidden")));  // the sound category's registry record
 extern u8 g_unk_7108b6b1c8[] __attribute__((visibility("hidden")));  // the async thread
@@ -1486,7 +1487,8 @@ static_assert(__builtin_offsetof(UnkSoundStart, enabled) == 0x16c, "UnkSoundStar
 
 // nn::atk's start info (0x168 bytes), as the start's inlined constructor sets it: only the fields
 // below are written (the rest stay as the stack had them). The lib/nnsdk headers have no audio
-// toolkit, so the layout is read off the original's stores; names are placeholders.
+// toolkit, so the layout is read off the original's stores;
+// inferred names, layouts and comments are unchecked unless marked.
 
 // One track of a streamed sound.
 struct UnkAtkTrack {

@@ -5,7 +5,7 @@
 // (+0x1c), a scale (+0x28) and the effect the model manager made for it (+0x38). Here: creating the effect
 // for an instance (fn_7100811f28), the loops over all instances (create, release, preload, enable, set
 // visibility, release the cached files), adding an instance (fn_7100813278), the reflected array's set and
-// iterator move, and the scale setter. Names and layouts are placeholders.
+// iterator move, and the scale setter. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkOneVector3.h"

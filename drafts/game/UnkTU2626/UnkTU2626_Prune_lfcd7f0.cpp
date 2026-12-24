@@ -1,5 +1,5 @@
 // Unit 2626: drops every entry of a keyed sound-handle table whose sound is gone, gathering the
-// keys first in a static list. Names and layouts are placeholders.
+// keys first in a static list. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

@@ -1,5 +1,5 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): the wave controller's constructor, destructor and shutdown.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent unit: asks the navigation manager for a path from an actor's
 // position to a side of the nav mesh, filtered through the owner's AI component callbacks.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkNavCallback.h"

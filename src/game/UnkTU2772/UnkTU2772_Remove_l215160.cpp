@@ -1,5 +1,5 @@
 // nn::atk unit 2772: removes an item from the mixer's list (head at +0x890) while holding the lock at
-// +0x8a0 of the object fn_71001039f8 returns. Names and layouts are placeholders.
+// +0x8a0 of the object fn_71001039f8 returns. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include "game/UnkTU99.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CCharClassTweakPlayRateTrack's unit (tools/tu_map.py unit 2163): a float field of the track read by
-// name through reflection (the field of its class whose name hash matches). Names and layouts are
-// placeholders.
+// name through reflection (the field of its class whose name hash matches).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU85.h"

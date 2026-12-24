@@ -1,6 +1,6 @@
 // CBigkranXSpitAttack: picks the id of the attack animation from the state its owner is in: one of
 // the two ids set up in the unit initialiser (fn_71003f4220), or the global one when the owner
-// isn't ready.
+// isn't ready. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBigkranXSpitAttack.h"
 

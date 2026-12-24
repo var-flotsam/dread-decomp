@@ -1,5 +1,6 @@
 // Unit 108: move assignment of a reflected iterator value (index and a 0x48-byte element) whose
-// element moves its buffer pair when it is a different object. Names and layouts are placeholders.
+// element moves its buffer pair when it is a different object.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "types.h"
 

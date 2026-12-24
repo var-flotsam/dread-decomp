@@ -2,7 +2,7 @@
 
 // UnkTU143: functions of this translation unit that other files call (tools/tu_map.py unit 143,
 // 0x710014a7ac-0x710014aaec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // The bone filter animtree::CBoneFilterNode hands its bone names to; its layout is in

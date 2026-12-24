@@ -1,7 +1,8 @@
 // CCharClassLavaPoolComponent's unit: an actor leaves the lava pool. When the game manager accepts the actor
 // (fn_7100df5c38) and the pool's slot 0x1e8 says so, its player info (+0x38) is told the id made of the pool
 // owner's resource name and the actor's, then given the owner's char class (its +0x98) and both resources;
-// then the liquid pool's handler (fn_71009016a0) runs. Names and layouts are placeholders.
+// then the liquid pool's handler (fn_71009016a0) runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

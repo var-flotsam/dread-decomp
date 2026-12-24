@@ -1,5 +1,5 @@
 // CPlayerLifeComponent unit (2716 in tools/tu_map.py): which band the value at +0x54 falls in:
-// 2 up to 25, 1 up to 50, 0 above. Names are placeholders.
+// 2 up to 25, 1 up to 50, 0 above. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPlayerLifeBand {

@@ -2,7 +2,8 @@
 
 // The graphics system: the 0x3183718-byte object behind g_unk_710b372a98 (layout and functions in
 // src/engine/UnkGraphicsSystem.cpp, tools/tu_map.py unit 259), created by fn_7100150b70 and reached
-// through the one-line wrappers of src/engine/UnkGraphicsApi.cpp (unit 167). Names are placeholders.
+// through the one-line wrappers of src/engine/UnkGraphicsApi.cpp (unit 167).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

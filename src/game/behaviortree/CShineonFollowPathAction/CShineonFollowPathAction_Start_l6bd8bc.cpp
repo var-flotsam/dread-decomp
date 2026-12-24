@@ -1,6 +1,6 @@
 // behaviortree::CShineonFollowPathAction (unit 1056), the start: after the base start, hands the actor's
 // navigation a kind-4 follow-path block built from the Shineon AI's path actor and its char class.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

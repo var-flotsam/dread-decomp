@@ -1,7 +1,7 @@
 // From unit 54 of tools/tu_map.py (the matrix helpers of src/game_s1/fn_7100078c9c.cpp): the
 // rotation about y by `angle` (radians), the 4x4 identity with cos and sin in the x-z block
 // (fn_7100078d1c); also an axis-angle quaternion (fn_7100079e70) and an angle unwrap
-// (fn_710007a170).
+// (fn_710007a170). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/UnkAim.h"
 

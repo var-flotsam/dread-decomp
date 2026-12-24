@@ -1,6 +1,7 @@
 // CAbility's unit (tools/tu_map.py): in state 6 (state 7 defers to the ability at +0x20), on the player's
 // timeline (+0x2e8) removes the id vf_0xd0 returns when it is there, then sets the id vf_0xe0 (`on`) or vf_0xe8
-// returns to the all-flags mask; in every case ends with fn_71002f9460(self, 0). Names are placeholders.
+// returns to the all-flags mask; in every case ends with fn_71002f9460(self, 0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbility.h"
 #include "game/UnkActor.h"

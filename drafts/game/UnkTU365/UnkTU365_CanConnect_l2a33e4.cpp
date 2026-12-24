@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): whether two outline corners may be joined by a portal: they are not
 // neighbours, the line between them leaves both corners cleanly, repeats or crosses no portal of the list, and
-// stays clear of the shape and of the outline. Names and layouts are placeholders.
+// stays clear of the shape and of the outline. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

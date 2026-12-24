@@ -1,7 +1,7 @@
 // In the unit of COffset: the move constructors of two reflected keyed holders
 // (src/game_5821e4/UnkKeyedHolder.h; fn_710061bc74 and fn_710061c188, slot 0x38 of their
 // descriptors) whose record is an id/value element: the base vtable g_unk_7101a56178, a counted
-// string id and 0x10 bytes. Names and layouts are placeholders.
+// string id and 0x10 bytes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "../../game_5821e4/UnkKeyedHolder.h"
 #include "game/UnkTU936.h"

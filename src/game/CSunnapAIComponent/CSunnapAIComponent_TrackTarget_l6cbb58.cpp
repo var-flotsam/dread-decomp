@@ -1,7 +1,7 @@
 // CSunnapAIComponent unit: after the base update, leans the owner toward the target. A circle cast from the owner finds
 // the target; when the hit is within a quarter turn of the owner's up axis its signed angle becomes the lean weight.
 // While the attack is not playing, a second, narrower circle has to hit as well, and that starts the attack.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

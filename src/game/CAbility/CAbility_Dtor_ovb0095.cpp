@@ -1,7 +1,7 @@
 // CAbility's unit (tools/tu_map.py unit 427): whether the owner's life energy covers the ability's amount
 // (as fn_71002f93a8 with the energy from fn_7100a1ff18 of the owner's +0xe8 part, its +0x10) and CAbility's
 // destructors (its six value holders at +0xe8, the member at +0x10, then fn_7101043934; inlined in
-// CAbilityOpticCamouflage's deleting destructor). Names and layouts are placeholders.
+// CAbilityOpticCamouflage's deleting destructor). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
 #include "game/CGameObject.h"

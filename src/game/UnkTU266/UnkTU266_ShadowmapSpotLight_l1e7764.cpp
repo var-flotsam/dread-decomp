@@ -1,5 +1,5 @@
 // Unit 266: sets up and renders the shadowmap spot light pass of a light owner.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU259.h"

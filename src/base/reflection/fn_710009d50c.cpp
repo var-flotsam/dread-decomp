@@ -1,5 +1,6 @@
 // The is-kind-of test of reflected types (declared in base/reflection/UnkReflCast.h): whether
 // `type` is `base` or derives from it, walking the parent chain (CType::m_parent).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/UnkCloneCalls.h"

@@ -1,4 +1,5 @@
 // Move constructor of a keyed holder (UnkKeyedHolder.h) whose record is twelve plain words.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkKeyedHolder.h"
 #include "game/UnkRecord_7100670a50.h"
 

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The minimap's icon kinds: string ids that the static initialiser of the minimap definitions'

@@ -1,6 +1,6 @@
 // CLogicCamera's unit (tools/tu_map.py unit 2655): a copy of fn_710023df08
 // (src/game/CActor/CActor_WeakVariantSet_b62a1.cpp): points a two-state value at the weak handle of
-// `target` (state 2) or clears it (state 0). Names and layouts are placeholders.
+// `target` (state 2) or clears it (state 0). Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

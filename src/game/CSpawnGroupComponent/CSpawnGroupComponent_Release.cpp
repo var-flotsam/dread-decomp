@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit: destroys the 0x40-byte polymorphic elements at +0x68 (vtable slot 0),
 // unregisters the component from the game manager under one key (only while the flag at +0x140 is
-// set, which it then clears) and another (fn_7100de9730), then runs fn_71010c4230. Names and
-// layouts are placeholders.
+// set, which it then clears) and another (fn_7100de9730), then runs fn_71010c4230.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkGameManager.h"

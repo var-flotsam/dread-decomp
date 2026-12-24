@@ -2,7 +2,7 @@
 // when it is in range, else a random one) and remembers its index and the value at +0x30 of it
 // (0 when there is none). Then asks the owner's object at +0x240 whether it is of the component's
 // class and, if so, readies it (fn_71004d1fe8, flag at 0x15834) and copies the global's value at
-// +0x28 to the second global.
+// +0x28 to the second global. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassTweakPlayRateTrack.h"

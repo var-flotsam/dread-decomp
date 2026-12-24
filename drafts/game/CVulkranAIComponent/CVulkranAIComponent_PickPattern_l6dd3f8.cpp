@@ -1,5 +1,6 @@
 // CVulkranAIComponent's unit: picks the attack pattern for the current distance: the first pattern whose
-// either range holds it, else the one whose range ends lie nearest. Names and layouts are placeholders.
+// either range holds it, else the one whose range ends lie nearest.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

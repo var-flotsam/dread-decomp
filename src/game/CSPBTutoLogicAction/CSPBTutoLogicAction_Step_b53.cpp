@@ -4,7 +4,7 @@
 // the second reference (+0x60) names a central unit whose linked entity (+0x6d8, its +0x10) gives the
 // value at +0x1b0 and the component instead. Then both references are copied into the embedded
 // CSPRTutoLogicAction-like object at +0xa0 (its references at +0x10 and +0x50), which runs its own step
-// (fn_7100a53778). Names and layouts are placeholders.
+// (fn_7100a53778). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"

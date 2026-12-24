@@ -1,5 +1,5 @@
 // nn::atk unit: moves an item's list node into a priority-ordered intrusive list (scanned from the back).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAtkLink {

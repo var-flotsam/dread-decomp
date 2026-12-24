@@ -1,5 +1,5 @@
 // CCharClassFrozenAsPlatformComponent unit: refills a pooled list of strings with the pieces of `text` split at
-// `delimiter`. Names and layouts are placeholders.
+// `delimiter`. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkStrIdSplit.h"
 #include "game/UnkTextPieceList.h"

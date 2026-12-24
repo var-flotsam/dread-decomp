@@ -2,7 +2,8 @@
 // the base update (fn_71010c4234), unless paused (+0xcb1) and while changing (+0xcb0): once the time
 // (+0xcb8) is past the duration (+0xcbc) and the level (+0xcb4) is within 0.001 of 1 or of 0, the
 // change ends (vtable slot 0x238, flag cleared); otherwise vtable slot 0x230 is told whether the
-// target (+0xcc0) is not above zero and the time runs on. Names and layouts are placeholders.
+// target (+0xcc0) is not above zero and the time runs on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CComponent.h"
 #include "types.h"
 

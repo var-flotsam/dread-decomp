@@ -1,4 +1,4 @@
-// CMagnetMovablePlatformComponent (unit 1407).
+// CMagnetMovablePlatformComponent (unit 1407). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
 

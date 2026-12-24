@@ -1,6 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): the E.M.M.I. AI component's constructor. The base AI component,
 // then its members in order (its two searches with their cone effects, the points it goes to, callbacks, sounds and
-// lists), then the diamond marker it shows and the searches' start. Names and layouts are placeholders.
+// lists), then the diamond marker it shows and the searches' start.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

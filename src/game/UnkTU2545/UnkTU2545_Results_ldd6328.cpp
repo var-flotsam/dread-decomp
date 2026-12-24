@@ -1,5 +1,6 @@
 // Unit 2545: a results panel opens: it starts the effect player, mutes sound groups, fades the music and
-// rumble, and shows the total time and a count in its labels. Names and layouts are placeholders.
+// rumble, and shows the total time and a count in its labels.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/global/timeline/CEvent.h"

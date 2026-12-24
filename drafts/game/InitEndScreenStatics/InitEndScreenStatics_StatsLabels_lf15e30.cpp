@@ -1,5 +1,5 @@
 // Unit 2596: creates the stats screen's 25 labels from a table of positions, fonts, texts, anchors and
-// colours; the third one shows the game mode. Names and layouts are placeholders.
+// colours; the third one shows the game mode. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

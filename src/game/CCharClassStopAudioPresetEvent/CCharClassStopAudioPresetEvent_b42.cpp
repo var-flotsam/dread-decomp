@@ -1,7 +1,7 @@
 // CCharClassStopAudioPresetEvent's unit (tools/tu_map.py): its constructor, on the event base
 // (fn_7100067ea4): the vtable, two copies of the empty string id (base::global::CStrId::Empty()), a copy of the
-// empty file path (g_empty_file_path_id), a cleared word, a float of -1 and a cleared word. Names and
-// the layout are placeholders.
+// empty file path (g_empty_file_path_id), a cleared word, a float of -1 and a cleared word.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

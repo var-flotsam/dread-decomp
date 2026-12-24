@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit (tools/tu_map.py unit 1163): ages the swarm's members by `dt`, dropping
 // the ones whose time ran out; a member early in its time that is still near the line between its two path
-// points speeds up and moves along its direction. Names and layouts are placeholders.
+// points speeds up and moves along its direction. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,4 +1,5 @@
-// Unit 1696: the list screen's start step (fn_7100b4f930) stores the root in the owner, looks the list composition up by path and sets its flags. Names and layouts are placeholders.
+// Unit 1696: the list screen's start step (fn_7100b4f930) stores the root in the owner, looks the list composition up by path and sets its flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

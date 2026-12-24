@@ -1,7 +1,7 @@
 // Unit 1428 (CMorphBallMovement hint): updates the rolling sound of the mode in use: on the first call
 // with no sound playing, stops and forgets all four mode sounds; while the sound plays, fades its
-// volume and pitch down over time (or sets them back) and moves it to the owner. Names and layouts are
-// placeholders.
+// volume and pitch down over time (or sets them back) and moves it to the owner.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1428.h"

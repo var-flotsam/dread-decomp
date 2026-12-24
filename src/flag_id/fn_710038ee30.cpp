@@ -1,4 +1,5 @@
 // Countdown timer tick. Returns 6 when disabled, else 5 or 2 depending on a flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTimer {

@@ -2,7 +2,8 @@
 
 // A 0x48-byte holder found in the fn_710019e76c-family constructors (fn_7100192994, fn_7100198aac):
 // an allocator and its flags, then an array of pointers (base::global::CRntVector<void*>'s layout, same
-// flags) resized to 11 zeroed elements, then two cleared words. Names and layouts are placeholders.
+// flags) resized to 11 zeroed elements, then two cleared words.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

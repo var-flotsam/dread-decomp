@@ -4,7 +4,7 @@
 // (+0x31c, clamped to [0, 1], with +0x318 reset to -1), the continue arrow (shown, looping) and the text.
 // The page close sends the current page's (+0x260) event, reports the state key g_unk_71729f0180
 // (fn_7100fc9d78) unless the page is "OnPageClose", and moves the watch at +0x248 to the set at +0x18 of
-// the owner (+0x30). Names and layouts are placeholders.
+// the owner (+0x30). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

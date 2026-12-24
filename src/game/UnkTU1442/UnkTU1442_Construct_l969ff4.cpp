@@ -1,5 +1,5 @@
 // UnkTU1442: constructor of an object built on the unit-1440 base; it clears its state, builds its
-// payload and its two listener members. Names and layouts are placeholders.
+// payload and its two listener members. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkTU1442.h"

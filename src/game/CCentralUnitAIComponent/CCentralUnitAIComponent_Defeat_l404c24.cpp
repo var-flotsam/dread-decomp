@@ -1,6 +1,7 @@
 // CCentralUnitAIComponent unit: what the component does when the Central Unit is defeated. It runs the base
 // handler, marks "<scenario>#<owner>" in the counters singleton, plays the death action, wakes the door and,
-// unless already reported, sends the game report records for the boss. Names and layouts are placeholders.
+// unless already reported, sends the game report records for the boss.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

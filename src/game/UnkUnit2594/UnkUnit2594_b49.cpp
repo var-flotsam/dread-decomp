@@ -1,6 +1,6 @@
 // Unit 2594 (tools/tu_map.py; no class name known): resets a record: when it holds an object (+0x8), clears
 // the word at +0x10, hands the object to the owner at +0x28 (vtable slot 0x48) and clears the word at
-// +0x14; then releases the string id at +0x0. Names and layout are placeholders.
+// +0x14; then releases the string id at +0x0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

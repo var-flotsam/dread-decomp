@@ -1,7 +1,7 @@
 // CEnemyPreset's unit (tools/tu_map.py unit 819): a constructor (fn_7100578b90). The base
 // constructor (fn_7101043904), the vtable 0x7101a49360, three empty ids copied from the global
 // empty id around a -1.0f, a cleared flag, then the object's own vtable slot 3 as a tail call.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

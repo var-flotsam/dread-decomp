@@ -3,7 +3,7 @@
 // (src/game/logic/collision/UnkShape2DClone_b46.cpp): a new 0xd8-byte shape built by the shape base
 // constructor from the source's transform (fn_7100d6c034, from +0x8), the class's vtable, a cleared
 // flag (+0xd0) and the source's oriented box (+0xa8) copied word by word, its angle before its
-// offset. Names and layouts are placeholders.
+// offset. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "game/logic/collision/CShape.h"
 #include "types.h"

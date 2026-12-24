@@ -1,6 +1,6 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): begins the object a pointer value points to: opens a context
 // for it and points that context at the object, following the pointers in between and making the objects they lack.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

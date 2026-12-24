@@ -1,5 +1,5 @@
 // CBlackboard's unit: adds a section to a named group, first adding the key to the group's names when
-// the group does not have it. Names and layouts are placeholders.
+// the group does not have it. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

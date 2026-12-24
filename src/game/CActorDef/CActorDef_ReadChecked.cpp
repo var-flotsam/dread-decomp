@@ -1,6 +1,6 @@
 // From unit 345 (CActorDef): a read step that first takes a string from the stream
 // (fn_710007cee4, the string unused), then asks the object's slot 0x38 whether to go on and, if
-// so, returns its slot 0x40. Names are placeholders.
+// so, returns its slot 0x40. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU56.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // A function in the CProjectileMovement unit: fn_7100ac437c turns the direction at +0x4b8 (x, y; z 0,
-// x nudged to 1e-5 when zero) into rotation angles (fn_710007a7f0). Names and layouts are placeholders.
+// x nudged to 1e-5 when zero) into rotation angles (fn_710007a7f0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -4,7 +4,7 @@
 // array or a string-id array alongside (copy construction and assignment, shrinking, swap-erase, inserts), maps
 // of string ids to vectors of string ids, keyed arrays of 0x28- and 0x60-byte items with string-id keys (grow,
 // swap-erase), the object file loader and the components that move, flatten and bound every point record of a
-// class of reflected objects. Names and layouts are placeholders inferred from the code.
+// class of reflected objects. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkCloneRecords.h"
 #include "base/UnkFreedVectorPair.h"
@@ -42,8 +42,8 @@
 #include "base/UnkFileReader.h"
 // The CMinimapData unit (unit 2563): arrays of 0x138-byte records (copy construction, copy assignment and
 // inserts, with the record's special members out of line) and the room components that rebuild a point record
-// (a moved, flattened and bounded point array) for every reflected object of one class. Names and layouts are
-// placeholders inferred from the code.
+// (a moved, flattened and bounded point array) for every reflected object of one class.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 
 

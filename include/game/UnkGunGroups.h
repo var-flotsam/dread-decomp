@@ -1,7 +1,7 @@
 #pragma once
 
 // The two grouped gun lists of a gun component, and the search for a gun of one class by its id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // GUI::SceneProp (inferred name; no reflection type, RTTI or string names it): an entity a GUI::CScene3D shows beside its

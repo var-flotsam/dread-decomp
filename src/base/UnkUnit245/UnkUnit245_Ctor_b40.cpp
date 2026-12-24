@@ -1,6 +1,7 @@
 // Unit 245 of tools/tu_map.py (0x71001bb60c-0x71001bb7cc, no reflected class): the constructor of its
 // object, the header words of unit 248's (src/base/UnkUnit248/UnkUnit248.cpp) with a sphere (+0x20,
-// fn_710021685c), two scales of 1 and zeroed pointers after it. Names and layouts are placeholders;
+// fn_710021685c), two scales of 1 and zeroed pointers after it.
+// Inferred names, layouts and comments are unchecked unless marked;
 // fields are written by offset in the order the original stores them.
 #include "game/UnkTU308.h"
 #include "types.h"

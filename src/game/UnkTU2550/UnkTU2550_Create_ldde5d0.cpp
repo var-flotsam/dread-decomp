@@ -1,6 +1,7 @@
 // Unit 2550: the pool's creator for tagged widget objects: a 0x130-byte object whose node is prepared and, for a
 // non-empty path, loaded from it (one that fails is destroyed and freed); the rest are added to the pool's
-// chained hash set and returned, also through `out` when given. Names and layouts are placeholders.
+// chained hash set and returned, also through `out` when given.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

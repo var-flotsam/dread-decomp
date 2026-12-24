@@ -1,7 +1,8 @@
 // CNavMeshItemComponent unit (tools/tu_map.py): fn_71009c0fc8 stores a string id under the owner's
 // name (+0x30 of +0x18) within a named definition (built on first use, as
 // src/game/CMinimapManager/CMinimapManager_ReadFlag_b43.cpp's SubId) in the blackboard section of the
-// current scenario, unless the blackboard is locked. Names and layouts are placeholders.
+// current scenario, unless the blackboard is locked.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

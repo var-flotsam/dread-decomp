@@ -2,7 +2,7 @@
 // key to the GUI root's key list (+0xca8), builds its root display object when it has none (vf_0x10),
 // hands the root to the owner (+0x268, with -1 at +0x27c), and gives the "CompanyName" child, when it is
 // a GUI::CDisplayObject, four values of 1 (fn_71011ceb54, fn_71011cebb0, fn_71011cec0c, fn_71011cec68)
-// and 0.8 (fn_71011ce208). Names and layouts are placeholders.
+// and 0.8 (fn_71011ce208). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

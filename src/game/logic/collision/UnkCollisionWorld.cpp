@@ -6,7 +6,8 @@
 // layer mask matches, and merges the results) and the tree query fn_7100d5b720 (a shape swept by an
 // offset; its siblings are src/game_hi/fn_7100d5b484.cpp and the files next to it). A group's
 // result is declared in the else branch so that it is built in the return slot (the original
-// accumulates into it and reloads it after each call). Names and layouts are placeholders.
+// accumulates into it and reloads it after each call).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

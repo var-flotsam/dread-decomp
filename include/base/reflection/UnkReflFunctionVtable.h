@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The virtual table of a reflected function (CFunction, 0xb8 bytes), which its constructors and

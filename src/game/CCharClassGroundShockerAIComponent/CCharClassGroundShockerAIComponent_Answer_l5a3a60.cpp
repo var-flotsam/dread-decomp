@@ -1,6 +1,6 @@
 // CCharClassGroundShockerAIComponent unit: answers 7 unless the owner's AI component is a GroundShocker AI that is
-// busy and the string id taken from the argument differs from the id table's id at +0xec8. Names and layouts
-// are placeholders.
+// busy and the string id taken from the argument differs from the id table's id at +0xec8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

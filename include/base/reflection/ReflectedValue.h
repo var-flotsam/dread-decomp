@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The value operations a class template's instances declare when reflection describes them (CType+0x28..+0x68)

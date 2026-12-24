@@ -1,5 +1,6 @@
 // CActorDef's unit (tools/tu_map.py unit 345): one of two flags of the definition, +0x6a when the
-// game manager's check fn_7100deabe4 holds, else +0x69. Names are placeholders.
+// game manager's check fn_7100deabe4 holds, else +0x69.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

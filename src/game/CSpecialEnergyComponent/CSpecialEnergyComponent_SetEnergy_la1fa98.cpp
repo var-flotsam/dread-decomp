@@ -1,6 +1,7 @@
 // CSpecialEnergyComponent unit (tools/tu_map.py): fn_7100a1fa98 sets the special energy (clamped to the
 // maximum, nothing under 0.5), refilling from the game manager's reserve when it runs out, writes it to the
-// inventory, tells the listeners and plays the "full" timeline entry when it fills up. Names and layouts are placeholders.
+// inventory, tells the listeners and plays the "full" timeline entry when it fills up.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/DeferredSet.h"
 #include "base/UnkCloneHelpers.h"

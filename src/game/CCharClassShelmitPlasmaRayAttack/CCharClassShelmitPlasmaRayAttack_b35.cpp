@@ -1,6 +1,6 @@
 // Two identical constructors in the CCharClassShelmitPlasmaRayAttack unit: the attack base constructor
-// fn_71003641fc, the vtable, six floats of -1 at +0xec, the flag at +0x54 set. Names and layouts are
-// placeholders.
+// fn_71003641fc, the vtable, six floats of -1 at +0xec, the flag at +0x54 set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassAttack.h"
 #include "types.h"
 

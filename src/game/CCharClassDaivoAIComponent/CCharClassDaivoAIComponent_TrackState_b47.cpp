@@ -1,6 +1,7 @@
 // CCharClassDaivoAIComponent unit (tools/tu_map.py unit 765): which of two tracks the actor's
 // character class (its +0x220) plays: 2 for CCharClassAllowCrazyTrack, 7 for
-// CCharClassRevertMeleeDamageTrack, else 1. The first parameter is unused. Names are placeholders.
+// CCharClassRevertMeleeDamageTrack, else 1. The first parameter is unused.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

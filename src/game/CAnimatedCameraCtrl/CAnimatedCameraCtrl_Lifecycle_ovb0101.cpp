@@ -2,8 +2,8 @@
 // update that keeps the placement inside the boundaries unless the target's track ignores them
 // (CCharClassIgnoreCameraUseBoundariesTrack), the start (from the argument's node and definition and
 // the player's position), the end and reset steps (the camera manager's release of the id at +0x5a0,
-// the script function at +0x3b8, the one-shot callback at +0x480) and the destructor. Names and
-// layouts are placeholders.
+// the script function at +0x3b8, the one-shot callback at +0x480) and the destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

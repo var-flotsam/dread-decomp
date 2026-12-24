@@ -1,6 +1,7 @@
 // behaviortree::CBatalloonGoToTargetAction's unit: asks for a new path when it is time to (fn_71003dcd1c) and, when
 // there is one to follow, hands it to the owner's navigation: as a kind-4 request with the enemy movement's own
-// limits, or as a kind-2 one. Returns whether a path is being followed. Names and layouts are placeholders.
+// limits, or as a kind-2 one. Returns whether a path is being followed.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

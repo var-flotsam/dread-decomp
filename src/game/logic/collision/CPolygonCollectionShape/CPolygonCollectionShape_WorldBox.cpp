@@ -2,7 +2,7 @@
 // reflection): the shape's box in the world. When the polygons' bounds are stale (+0xe0) they are
 // recomputed first (fn_71001243d4 on the polygon collection at +0xa8); then the 2D bounds
 // (+0xd0 min, +0xd8 max) are moved by the transform's translation, with its z for both depths.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU109.h"
 #include "types.h"

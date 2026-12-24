@@ -1,6 +1,7 @@
 // CModelUpdaterComponent unit (tools/tu_map.py, the name from reflection): reflected functions that
 // read three floats from the argument's stream into a vector of the object at 8 (at +0x100 or
-// +0x10c), run the virtual at 0xa8, and return the int 1 as a reflected value. Names are placeholders.
+// +0x10c), run the virtual at 0xa8, and return the int 1 as a reflected value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/math/CVector.h"

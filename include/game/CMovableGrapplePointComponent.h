@@ -2,7 +2,7 @@
 
 // CMovableGrapplePointComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1292,
 // 0x710082a000-0x710082b2bc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMovableGrapplePoint_A5_b70;

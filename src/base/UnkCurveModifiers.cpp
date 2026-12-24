@@ -2,7 +2,8 @@
 // curve parameter by a string of modifier letters, which the unit's other functions and dozens of
 // callers apply to a 0..1 value. Each letter reshapes the value in turn ('2' squares it, 'i'
 // inverts it, 'q' takes its root, 'R' and 'r' scale it by a random factor ...); some use the
-// parameter itself as well. Letters without a meaning are skipped. Names are placeholders.
+// parameter itself as well. Letters without a meaning are skipped.
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_7100076020 and fn_71000763c0 (a timed curve's step).
 #include <math.h>
 #include <stdlib.h>

@@ -1,5 +1,6 @@
 // Unit 270: rebuilds the pool's tree of boxes from a list of entries: one leaf node per entry's box, the tree
-// built over them, then the tree's array shrunk to its size. Names and layouts are placeholders.
+// built over them, then the tree's array shrunk to its size.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,7 @@
 // CAbilityEnergyWave unit: starts the wave. Releases the multi-lockon ability unless it is busy, stops the
 // wave unless the local gun is already busy, runs the script event (unless `reason` is 2), takes the local
 // gun's id (or the multi-lockon's while it is active) and selects the central unit beams by the energy the
-// inventory holds; then resets the timer at +0x3c8. Names and layouts are placeholders.
+// inventory holds; then resets the timer at +0x3c8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"

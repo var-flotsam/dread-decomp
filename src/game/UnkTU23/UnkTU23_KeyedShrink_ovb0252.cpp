@@ -1,5 +1,5 @@
 // Unit 23 (data/tu_map.csv, no reliable name): shrinks a keyed vector (0x40-byte values, 8-byte keys) to
-// exactly its count, reallocating both arrays. Names and layouts are placeholders.
+// exactly its count, reallocating both arrays. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

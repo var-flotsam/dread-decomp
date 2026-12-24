@@ -1,7 +1,7 @@
 // A lookup in the CAnimationComponent unit (unit 2720 of tools/tu_map.py): through the handle's object
 // at +0x40, the entry the hash `key` names in its map of parallel arrays at +0xc8
-// (base/UnkParallelFind.h), and that entry's track at +0x70; null when there is none. Names and
-// layouts are placeholders.
+// (base/UnkParallelFind.h), and that entry's track at +0x70; null when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU1134.h"

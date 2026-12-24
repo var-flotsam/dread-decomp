@@ -2,7 +2,7 @@
 // class), ordered by the s32 at +0x18, largest first. The comparator has internal linkage, so
 // std::__sort inlines __insertion_sort_3 as the game's copy does; __sort3 and __sort5 are inlined
 // too. The field is a union member, so it is read again after an element store as in the game.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "types.h"

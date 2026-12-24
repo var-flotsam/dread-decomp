@@ -1,5 +1,6 @@
 // Two more copies of fn_71002dacc0 (src/game_s2/): the constructor of a pair of string ids, both
 // the empty string (creating the pool first when there is none).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkIdPair_7100a8e07c.h"
 #include "game/UnkTU1600.h"

@@ -1,6 +1,7 @@
 // CVideoManagerComponent's unit: sets a video from a file path. An empty path clears the video's
 // string id (+0x48) and path (+0x58); otherwise the path, prefixed with "rom:" unless it has it,
-// becomes the id, and the id's text becomes the path. Names and layouts are placeholders.
+// becomes the id, and the id's text becomes the path.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

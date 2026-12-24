@@ -3,7 +3,7 @@
 // in src/game/CCameraFX_Shake/CCameraFX_Shake_Falloff_ovb0108.cpp), 1 without a curve; the offset
 // (field_0x68, field_0x74) is three random values in [-fDistance, fDistance] and one between fTwist and
 // its negation, each times the strength. fn_71010f27c0 resets and rolls it after the base reset
-// (fn_71010f3e94).
+// (fn_71010f3e94). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCameraFX_Shake.h"
 #include "game/UnkTU53.h"

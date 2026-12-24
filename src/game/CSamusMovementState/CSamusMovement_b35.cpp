@@ -1,4 +1,4 @@
-// Functions in the CSamusMovement unit. Names and layouts are placeholders.
+// Functions in the CSamusMovement unit. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSamusMovementState {

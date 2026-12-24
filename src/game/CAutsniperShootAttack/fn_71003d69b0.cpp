@@ -2,6 +2,7 @@
 // it is cleared and, unless the state at 0x50 is already 5, the autsniper switches to state 5:
 // its AI component (when it is one) gets the flag at 0x27248, the component's byte at 0x179d is
 // cleared, the counter at 0x9c is reset and the three follow-up steps run.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

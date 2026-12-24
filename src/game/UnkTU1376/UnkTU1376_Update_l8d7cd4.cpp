@@ -1,5 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's per-frame update. It resets the shield colours once, runs
-// the flash countdown and, once the player leaves the door, hands control back. Names and layouts are placeholders.
+// the flash countdown and, once the player leaves the door, hands control back.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

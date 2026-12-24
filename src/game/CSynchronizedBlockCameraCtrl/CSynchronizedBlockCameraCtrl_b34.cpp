@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraBoundaryCtrl.h"
 #include "types.h"
 

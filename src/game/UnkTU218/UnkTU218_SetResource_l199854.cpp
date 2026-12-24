@@ -1,6 +1,6 @@
 // Unit 218 of tools/tu_map.py: puts the decal resource loaded from a path into a slot, swapping it into the
 // records that held the slot's old one, and keys the slot under the path's name in a dictionary.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

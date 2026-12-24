@@ -1,6 +1,6 @@
 // From unit 46 of tools/tu_map.py (0x710006d2a0-0x710006f390, no class hint): the controllers'
-// part of the input system (each pad's Npad id, style and vibration devices). Names and layouts are
-// placeholders.
+// part of the input system (each pad's Npad id, style and vibration devices).
+// Inferred names, layouts and comments are unchecked unless marked.
 // Holds fn_710006ddc8 (sets up the vibration devices) and fn_710006deac (the per-frame update).
 #include <nn/hid.h>
 

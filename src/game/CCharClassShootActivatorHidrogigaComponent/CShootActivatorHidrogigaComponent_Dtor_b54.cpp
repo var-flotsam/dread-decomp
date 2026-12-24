@@ -3,8 +3,8 @@
 // the class vtable, two adjacent callback lists (+0x5c0 and +0x580, or +0x80 and +0x40; vtables
 // g_unk_7101a33fa0 over g_unk_7101a20998) in reverse order, then the base destructor. fn_7100897040 is in the
 // CCharClassShootActivatorHidrogigaComponent unit (base fn_7100890010); fn_7100917758 in the
-// CMagmaKraidScenarioControllerComponent unit (the component base, fn_71010c4194). Names are
-// placeholders.
+// CMagmaKraidScenarioControllerComponent unit (the component base, fn_71010c4194).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CCentralUnitAIComponent.h"

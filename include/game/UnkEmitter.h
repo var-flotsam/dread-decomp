@@ -1,6 +1,7 @@
 #pragma once
 
-// A particle-style emitter (tools/tu_map.py unit 209, no reliable name). Names and layouts are placeholders.
+// A particle-style emitter (tools/tu_map.py unit 209, no reliable name).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

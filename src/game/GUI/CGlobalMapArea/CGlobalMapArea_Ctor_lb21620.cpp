@@ -1,6 +1,6 @@
 // GUI::CGlobalMapArea's unit (tools/tu_map.py unit 1679): the area's constructor: the display object
-// container's, then its vtable, six cleared words, ten empty ids and a cleared flag. Names and layouts are
-// placeholders.
+// container's, then its vtable, six cleared words, ten empty ids and a cleared flag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

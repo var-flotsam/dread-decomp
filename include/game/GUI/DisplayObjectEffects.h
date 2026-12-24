@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells base::FixedVector<GUI::DisplayObjectEffect*, 3> as a member (GUI::CDisplayObject's effects, at

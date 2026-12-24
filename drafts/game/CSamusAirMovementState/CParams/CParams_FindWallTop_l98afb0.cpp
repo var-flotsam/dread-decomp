@@ -1,7 +1,7 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): looks for the top of a wall ahead of the
 // falling player, 40 units on along the speed, and checks that nothing keeps the player from hanging there: the
 // tiles, the gun, what the wall is part of, and the floor below. Fills `result` with the place when it is free.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

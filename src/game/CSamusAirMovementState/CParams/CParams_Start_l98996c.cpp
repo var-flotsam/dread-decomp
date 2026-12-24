@@ -1,6 +1,7 @@
 // CSamusAirMovementState::CParams unit (tools/tu_map.py, unit 1455): builds the hang state's default params and, when
 // the air state may start its move from the update's position (fn_710098aa68), hands them on to the machine
-// (fn_710098ae04), unless the magnet glove takes the move over (fn_710098abc0). Names and layouts are placeholders.
+// (fn_710098ae04), unless the magnet glove takes the move over (fn_710098abc0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"

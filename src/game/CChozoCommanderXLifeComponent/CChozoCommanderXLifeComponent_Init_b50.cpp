@@ -1,6 +1,7 @@
 // CChozoCommanderXLifeComponent unit (tools/tu_map.py, the name from reflection): after the base step
 // (fn_710115fc5c), clears the state at +0x269..+0x270 and builds the table at +0x278 named after a copy
-// of the id at +0x30 of the object at +0x18 (refl_InitPropertyBlackboardIds). Names are placeholders.
+// of the id at +0x30 of the object at +0x18 (refl_InitPropertyBlackboardIds).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CLifeComponent.h"
 #include "types.h"

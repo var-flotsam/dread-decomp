@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityShinespark.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"

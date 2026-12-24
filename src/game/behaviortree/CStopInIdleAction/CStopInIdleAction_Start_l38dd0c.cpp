@@ -2,7 +2,7 @@
 // it notes whether its value (+0x3c) is about -1, takes the owner's navigation (+0x298) and, unless the owner
 // is being hit (movement mode 4, or the AI's flags) or turning, stops the navigation (a kind-5 parameter
 // block) and plays the idle animation: the name at +0x48, overridden by the blackboard value the id at +0x50
-// names. Names and layouts are placeholders.
+// names. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"

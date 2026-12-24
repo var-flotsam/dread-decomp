@@ -1,5 +1,5 @@
 // Unit 2602 of tools/tu_map.py: the constructor of an object holding an empty string id and the
-// slots layout of game/UnkRenderPassSlots.h. Names and layouts are placeholders.
+// slots layout of game/UnkRenderPassSlots.h. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

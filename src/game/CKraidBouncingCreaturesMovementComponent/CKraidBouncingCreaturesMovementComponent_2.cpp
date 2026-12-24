@@ -1,8 +1,8 @@
 // CKraidBouncingCreaturesMovementComponent: fn_71006051ec runs the base step (fn_7100ac3108), keeps
 // the object at +0x10 cast to its CCharClassKraidBouncingCreaturesMovementComponent class at +0x5d0,
 // sets up the request at +0x248 with the damage tunable's value at +0x27c of g_tunable_char_class_attack_component
-// (fn_71008c1538), sets the word at +0x2fc and returns the base step's answer. Names and layouts
-// are placeholders.
+// (fn_71008c1538), sets the word at +0x2fc and returns the base step's answer.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

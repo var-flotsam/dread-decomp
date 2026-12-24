@@ -1,6 +1,6 @@
 // Constructor and destructor of five groups of three arrays: each group first unlinks the objects of its first
 // array (clearing their back-pointers) and empties all three, then frees them. fn_7100a9dbac and
-// fn_7100a9dd78 are identical copies.
+// fn_7100a9dd78 are identical copies. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkArray.h"
 #include "game/UnkLinkGroup.h"

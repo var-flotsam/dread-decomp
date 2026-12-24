@@ -1,6 +1,6 @@
 // CCharClassSetCurrentCubemapIntensityEvent's unit: applies the event's cubemap intensity either to the
 // cubemap lights of the one sub-area that holds the actor (enabled) or to the actor's own cubemap component.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // The Hydrogiga component as UnkTU883's functions see it: its two parts (+0x149a8), each with an object at
-// +0x10 holding an id and the two values fn_71005c0f2c compares. Names and layouts are placeholders.
+// +0x10 holding an id and the two values fn_71005c0f2c compares.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkHydrogigaObject_b0166 {

@@ -2,7 +2,7 @@
 
 // CSclawkAIComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1005,
 // 0x710067c150-0x710067d7d0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSclawkAIComponent;

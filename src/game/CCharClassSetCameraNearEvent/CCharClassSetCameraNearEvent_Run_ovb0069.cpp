@@ -2,7 +2,7 @@
 // camera (fn_7100defcec), unless the actor's facing (its matrix's +0x8, fn_710002614c on its transform
 // at +0x38) rules it out for the event's side (+0x18: 1 only when facing left, 2 only when facing
 // right), the camera gets the event's near settings (+0x10) and blend time (+0xc) (fn_71010e4a78).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

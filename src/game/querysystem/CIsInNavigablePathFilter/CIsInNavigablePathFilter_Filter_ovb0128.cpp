@@ -1,7 +1,7 @@
 // querysystem::CIsInNavigablePathFilter's unit (tools/tu_map.py, unit 385): whether a candidate passes the
 // filter: always when the actor has no AI component (+0x240) or its path (+0x68) is not in use; otherwise
 // when the candidate's position, projected to 2D, is more than 0.1 away from the path (fn_7100117ba0, the
-// squared distance to the nearest edge). Names and layouts are placeholders.
+// squared distance to the nearest edge). Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"

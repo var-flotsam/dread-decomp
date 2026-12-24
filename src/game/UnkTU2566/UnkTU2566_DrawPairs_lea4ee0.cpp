@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): for every id with a pair of icons of which one faces the other way, draws a box to
-// one side of the pair and marks the same box, moved further out, on the map's grid. Names and layouts are
-// placeholders.
+// one side of the pair and marks the same box, moved further out, on the map's grid.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkMinimapDraw.h"
 #include "game/UnkMinimapManagerView.h"

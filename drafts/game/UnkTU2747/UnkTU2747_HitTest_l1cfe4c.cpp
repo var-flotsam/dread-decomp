@@ -1,6 +1,7 @@
 // GUI::CDisplayObject (unit 2747): whether a point lies on the object, after stale derived state is
 // brought up to date: tested against its shape (+0x148) when it has one, else against its scaled
-// rectangle. As in the local-point helpers, the turned point is dropped. Names and layouts are placeholders.
+// rectangle. As in the local-point helpers, the turned point is dropped.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkGuiAnchor.h"
 #include "game/UnkGuiDisplayObject.h"

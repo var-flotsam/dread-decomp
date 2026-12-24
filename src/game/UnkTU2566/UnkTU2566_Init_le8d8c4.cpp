@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): sets the minimap up: takes the default view, registers
 // itself as the factory of the "minimap" and "mmapdef" resources, sets the style of each icon kind, watches the
-// tunable's group and loads the map's definition. Names and layouts are placeholders.
+// tunable's group and loads the map's definition. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/DeferredSet.h"
 #include "base/UnkAssetResRef.h"

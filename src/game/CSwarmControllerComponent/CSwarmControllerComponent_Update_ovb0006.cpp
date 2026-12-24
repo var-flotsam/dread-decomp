@@ -5,7 +5,7 @@
 // (fn_710074c180), the removal of a group (fn_7100748234), two per-group visitors (fn_710074e190,
 // fn_710074c684) and the growth of four arrays (fn_710074e938, fn_710074e82c, fn_710074ea40,
 // fn_7100748064). The groups are the 0x148-byte entries at +0x50 of the object at +0x10 of the
-// definition (+0xe8), counted at its +0x110. Names and layouts are placeholders.
+// definition (+0xe8), counted at its +0x110. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntSmallDictionary.h"

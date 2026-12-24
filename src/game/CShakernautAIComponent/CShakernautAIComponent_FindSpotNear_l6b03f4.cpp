@@ -1,6 +1,6 @@
 // CShakernautAIComponent's unit: finds a point of the owner's target a circle (size 10) is accepted at: its position
-// or 20 above or below it, or, when it is not a ball, its "damage", chest or right leg colliders. Names and layouts
-// are placeholders.
+// or 20 above or below it, or, when it is not a ball, its "damage", chest or right leg colliders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

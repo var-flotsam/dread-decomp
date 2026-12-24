@@ -1,5 +1,6 @@
 // CQuetzoaEnergyWaveAttack's unit (tools/tu_map.py unit 968): whether a circle swept along the aim from just
-// ahead of the attacker hits something whose flags have bit 4 set. Names and layouts are placeholders.
+// ahead of the attacker hits something whose flags have bit 4 set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CQuetzoaEnergyWaveAttack.h"

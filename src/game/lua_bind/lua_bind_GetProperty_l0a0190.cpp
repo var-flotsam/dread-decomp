@@ -1,6 +1,6 @@
 // lua_bind's unit (unit 2675): the script binding that reads a property (second argument) of a section
 // (first argument) of the blackboard at +0xeb8 of the game manager and pushes it as a bool, float, integer or string, by its type.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

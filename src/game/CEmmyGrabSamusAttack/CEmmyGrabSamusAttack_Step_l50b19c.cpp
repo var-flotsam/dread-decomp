@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack unit (tools/tu_map.py unit 800): one step of the grab's state machine at +0x28. Unless
 // the tutorial's camera is still to come it looks at the current state and, from the timer against the
-// E.M.M.I.'s tunables, starts an effect and requests the next state. Names and layouts are placeholders.
+// E.M.M.I.'s tunables, starts an effect and requests the next state.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

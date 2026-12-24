@@ -1,5 +1,6 @@
 // Unit 2617 (tools/tu_map.py, "lua_lib"): a game object's __newindex, which sets the reflected field the
-// key names to the value at the top of the Lua stack. Names and layouts are placeholders.
+// key names to the value at the top of the Lua stack.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"

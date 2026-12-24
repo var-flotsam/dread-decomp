@@ -1,5 +1,6 @@
 // CCharClassCooldownXBossDamageShapesTrack's unit: replaces the track's list of string ids with the
-// ids of the comma-separated parts of one string id. Names and layouts are placeholders.
+// ids of the comma-separated parts of one string id.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkStrIdSplit.h"
 #include "UnkLeftoverReg.h"
 

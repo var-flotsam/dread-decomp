@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A function of a character class component (an element of CCharClassComponent::functions, 0x98 bytes): a call

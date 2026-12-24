@@ -1,5 +1,6 @@
 // CChozoZombieXPoisonClawsAttack's unit: sends the sub-object at +0x58 a mode-2 request under the given hash,
-// with one of two descriptor pairs chosen by the flag (as UnkSpitSend does). Names and layouts are placeholders.
+// with one of two descriptor pairs chosen by the flag (as UnkSpitSend does).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkTU1730.h"
 #include "types.h"

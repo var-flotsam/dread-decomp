@@ -1,7 +1,7 @@
 // CAudioComponent unit: plays the audio preset an asset link names on the component's owner, with its rumble,
 // and keeps the playing sound in a sound link of the component. A sound of the preset that already plays only
 // takes the new levels; a preset with a dim time starts or continues its volume fade.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/core/CAsset.h"

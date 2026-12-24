@@ -1,6 +1,7 @@
 // CCameraCtrl's unit (tools/tu_map.py, unit 2693): a camera controller's property handler for its
 // position, destination position, direction and destination direction ("o" vectors): writes the value
-// out or reads it in; returns -1 for any other property. Names and layouts are placeholders.
+// out or reads it in; returns -1 for any other property.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU56.h"

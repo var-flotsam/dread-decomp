@@ -1,7 +1,8 @@
 // navmesh::CFixedDynamicSmartLinkRule's unit: the call operators of two lambdas that walk a tree of
 // 0x50-byte nodes (fn_7100273f08 and its copy fn_7100273ff0). A leaf hands back its two points (x
 // negated when the captured flag is set); an inner node offers its children, last first, to a
-// captured std::function-like callable until one accepts. Names and layouts are placeholders.
+// captured std::function-like callable until one accepts.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 [[noreturn]] void fn_7100273ea0();  // throws bad_function_call

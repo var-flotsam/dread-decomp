@@ -1,5 +1,5 @@
 // Unit 2553 (CGameManager): mutes or restores the music, a sound group and the rumble channels while the
-// game is paused. Names and layouts are placeholders.
+// game is paused. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

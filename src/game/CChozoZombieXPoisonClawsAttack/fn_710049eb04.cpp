@@ -2,6 +2,7 @@
 // the object (the vector to it has a negative dot product with the object's direction, the third
 // column of its transform's matrix); otherwise whether the squared distance between the two is not
 // below the square of both radii (at 0x37c) plus 70.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "types.h"

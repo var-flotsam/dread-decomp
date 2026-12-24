@@ -1,7 +1,7 @@
 // CCameraFX_OscillationShake unit (tools/tu_map.py unit 1170): the per-frame update. While the shake runs, three
 // offsets swing back and forth between random limits and move the camera's position along its side, up and view
-// directions, scaled by the curve over the run (1 without a curve); then the base update runs. Names and layouts
-// are placeholders.
+// directions, scaled by the curve over the run (1 without a curve); then the base update runs.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CCameraFX_Shake.h"

@@ -3,7 +3,8 @@
 // 0x7101a47c78 and 0x7101a21050, next link at +8), two arrays of plain values at +0xa0 and +0xc8, a
 // registration at +0xf8 (removed from its deferred set through fn_7100514b7c), and at +0x120 the object
 // fn_7100514880 destroys (vtable 0x7101a47c40: a string id at +8, an array of 0x10-byte polymorphic
-// elements at +0x18); then the base's destructor fn_7100393ea0. Names are placeholders.
+// elements at +0x18); then the base's destructor fn_7100393ea0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"

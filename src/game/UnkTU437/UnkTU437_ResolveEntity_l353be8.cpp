@@ -1,6 +1,6 @@
 // Unit 437 (aim component's unit): resolves a reflected path to the entity it names, directly or through a
 // pointer value, and returns a counted reference to its weak handle (null when there is none).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkResolvedValue.h"
 #include "base/reflection/CPointerType.h"

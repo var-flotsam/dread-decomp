@@ -1,7 +1,7 @@
 // The string pool's release: called when a string id's reference count drops to zero. It
 // frees the string's heap copy, then finds the string's node in the pool's chained hash set
 // (keyed by the string's CRC-64, fn_7100001570) and erases it (layouts in
-// base/global/StringPool.h).
+// base/global/StringPool.h). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU210.h"
 #include "types.h"
 #include "base/global/CRntVector.h"

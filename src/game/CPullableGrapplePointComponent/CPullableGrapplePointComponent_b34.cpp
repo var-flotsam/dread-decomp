@@ -1,5 +1,5 @@
 // In the CPullableGrapplePointComponent unit: adds (fn_7100d7c828) or removes (fn_7100d7c94c) one
-// timeline id on the actor (+0x30). Names and layouts are placeholders.
+// timeline id on the actor (+0x30). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"

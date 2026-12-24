@@ -2,7 +2,7 @@
 // (state 1 at +0x468) takes the handle fn_7100353be8 builds from +0x440 into the slot at +0x470 and moves to
 // state 2; then, when the slot's target is `other` and that object tracks something (+0x220), re-hooks the
 // link at +0x768 (handle at +0x780) to it, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp
-// without setting the callback. Returns 1. Names and layouts are placeholders.
+// without setting the callback. Returns 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

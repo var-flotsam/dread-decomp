@@ -1,6 +1,6 @@
 // Unit 442: appends a segment to an open path: its end point (and its start too when the path is
 // empty), its length and its element. A segment that does not start where the last leg ends is
-// dropped. Names and layouts are placeholders.
+// dropped. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkElem.h"

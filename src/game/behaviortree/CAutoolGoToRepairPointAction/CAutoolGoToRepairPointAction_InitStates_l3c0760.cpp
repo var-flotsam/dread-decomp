@@ -1,6 +1,6 @@
 // behaviortree::CAutoolGoToRepairPointAction's unit (tools/tu_map.py): runs the class entries
 // (fn_7100023854), binds the callbacks of four of the action's six states, then registers all six on its
-// state machine (+0x2d0), each once by id. Names and layouts are placeholders.
+// state machine (+0x2d0), each once by id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "types.h"
 

@@ -2,7 +2,7 @@
 
 // UnkTU275: functions and globals of this translation unit that other files use (tools/tu_map.py unit 275,
 // 0x71001f4dcc-0x71001f84ec). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"

@@ -1,6 +1,6 @@
 // CCharClassSoundTriggerComponent's unit: switches the trigger's sound effects on or off through the
 // sound manager (a reverb send and a group duck), only when the state changes.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU23.h"
 #include "types.h"

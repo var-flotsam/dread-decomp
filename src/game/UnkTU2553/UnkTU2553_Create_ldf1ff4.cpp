@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): creates the object kept under a string
-// id in the map at +0x2290, deleting and erasing any object already there, and returns it. Names and layouts
-// are placeholders.
+// id in the map at +0x2290, deleting and erasing any object already there, and returns it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

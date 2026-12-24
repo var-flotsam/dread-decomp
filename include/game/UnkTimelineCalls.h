@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The calls on the timeline component (game/UnkTimelineComponent.h) that need only a pointer to

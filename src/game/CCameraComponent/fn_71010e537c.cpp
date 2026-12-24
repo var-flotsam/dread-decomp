@@ -1,5 +1,6 @@
 // A lookup in the CCameraComponent unit (unit 2691 of tools/tu_map.py): the block at +0x38 of the
 // object the holder's reference at +0x60 points to, or a constant default block when there is none.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkCameraCtrl.h"
 
 extern const u8 g_unk_710164cf20[] __attribute__((visibility("hidden")));

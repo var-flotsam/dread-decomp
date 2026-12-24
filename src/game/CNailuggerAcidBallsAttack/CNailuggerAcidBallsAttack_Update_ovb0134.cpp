@@ -6,7 +6,7 @@
 // switches to state 2; state 2 counts its timer (+0x7c) up to the duration of the current entry
 // (+0x74) of the AI's pattern (fn_7100621aa8, by +0x70), fires that entry (fn_71006250c0, with the
 // pattern's name) and moves to the next one, switching to state 3 after the last (+0x78). State
-// changes go through fn_7100624fe0. Names and layouts are placeholders.
+// changes go through fn_7100624fe0. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -2,7 +2,7 @@
 // name it registers under): a 3D model shown in a GUI frame. Its destructor, reset and
 // registration with the item list (g_unk_7172729910), its unregistering clean-up, the two maps
 // of string ids at +0x3d0 (built with 11 buckets, emptied), and dropping the model file
-// (<root>maps/levels/c50_gui/<name>/<name>.bmssd). Names and layouts are placeholders.
+// (<root>maps/levels/c50_gui/<name>/<name>.bmssd). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include "base/UnkVtableList.h"
 

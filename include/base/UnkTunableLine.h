@@ -3,7 +3,7 @@
 // A string with 0x100 bytes of inline storage (0x148 bytes): a CRntString whose allocator is the
 // inline buffer after it. The tunables' registry and its text helpers (fn_710013c834 replaces text in
 // one) build these on the stack; the runtime asset path keeps one as a guarded static. Members by
-// their uses; the names and the layout are placeholders.
+// their uses; inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

@@ -1,7 +1,7 @@
 // Reserve and shrink-to-fit of a container of two parallel arrays (0xa8-byte records and string
 // ids) sharing a count and capacity: both are reallocated, the records moved over and the old
 // ones destroyed (their arrays freed), the ids moved (reserve) or copied (shrink) and the old ones
-// released, and the old arrays freed.
+// released, and the old arrays freed. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

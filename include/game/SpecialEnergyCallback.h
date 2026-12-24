@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A callback in CSpecialEnergyComponent's `on_energy_changed` (the names are inferred: no RTTI, reflected type or

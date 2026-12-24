@@ -1,6 +1,7 @@
 // A constructor in the CCharClassGooplotAIComponent unit: the base constructor fn_7100416db8, the
 // vtable, the members at +0x510 and +0x600 (fn_71005931d8, fn_7100593de8), the float at +0x3ac
-// set to pi, then the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// set to pi, then the post-construction virtual call (slot 3).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassBehaviorTreeAIComponent.h"
 #include "game/CCharClassGooplotAIComponent.h"
 #include "game/CCharClassGooplotJumpAttack.h"

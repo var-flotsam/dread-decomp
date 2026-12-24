@@ -1,6 +1,7 @@
 // From unit 811 of tools/tu_map.py (0x7100537bf0-0x710056a378), named after the CEmmyAIComponent
 // reflection data it registers: the E.M.M.I. AI component. A tunable (reached through the GOT)
-// picks how one of its checks is decided. Names and layouts are placeholders; the older per-function
+// picks how one of its checks is decided. Inferred names, layouts and comments are unchecked unless marked;
+// the older per-function
 // sources of the unit are under src/game_s2/.
 // Holds fn_710055b444.
 #include "game/UnkTU811.h"

@@ -1,5 +1,5 @@
 // CRumbleComponent's unit: starts a rumble at the point the owner's component at +0x228 gives for `name`, or else
-// at the owner's position, and records it. Names and layouts are placeholders.
+// at the owner's position, and records it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

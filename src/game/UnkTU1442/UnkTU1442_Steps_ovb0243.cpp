@@ -1,7 +1,7 @@
 // Unit 1442 of tools/tu_map.py (no name hint): a state-machine class built on the base of unit 1440
 // (fn_7100969000; cf. src/game/UnkUnit1442/UnkUnit1442_Refresh_b50.cpp and unit 1444). Its destructor, the
 // checks and steps around the 0x100-byte object at +0xb48 and the owner's navigation, and the transform
-// copy of a turn. Names and layouts are placeholders.
+// copy of a turn. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"

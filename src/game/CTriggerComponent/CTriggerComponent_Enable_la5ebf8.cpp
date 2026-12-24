@@ -1,7 +1,8 @@
 // CTriggerComponent unit (tools/tu_map.py unit 1578): enabling the trigger, the counterpart of fn_7100a5f210.
 // Unless already enabled (+0x202, or always with +0x200 set), runs the owner's script "OnEnable" and its
 // "<scenario>.<name>" function for the name at +0x1f0; then fn_7100a5e8a4, the player's position, the timers
-// of kind 3 restarted as in fn_7100a5e758, and event 4. Names and layouts are placeholders.
+// of kind 3 restarted as in fn_7100a5e758, and event 4.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CRntString.h"

@@ -1,5 +1,6 @@
 // CMorphBallLauncherComponent's unit: the component's destructor. Listeners, references, name, callback
-// set, state machine and its four states, then the component base. Names and layouts are placeholders.
+// set, state machine and its four states, then the component base.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkReflCast.h"

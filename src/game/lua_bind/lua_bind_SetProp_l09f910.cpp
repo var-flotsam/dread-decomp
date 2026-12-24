@@ -2,7 +2,7 @@
 // property named by the second argument in the section named by the first, in the game manager's
 // blackboard at +0x820. The third argument is the type ("b", "f", "i" or "s"); it must agree with the
 // property's existing type, if any, and nothing is written while the blackboard is locked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "../../../lib/lua/lauxlib.h"

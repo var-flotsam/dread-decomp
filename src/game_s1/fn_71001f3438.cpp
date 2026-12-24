@@ -1,7 +1,7 @@
 // Destructor of a class (vtable unk_7101a1f000) that marks the word at 0x100 as dead
 // (0xdeaddead), destroys a member at 0x80 (fn_7100216934), drops a counted object at 0x78 (count
 // at +0x54, freed by fn_710001737c) and releases a string id at 0x10; it has no base destructor.
-// fn_710019e82c is a smaller relative.
+// fn_710019e82c is a smaller relative. Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCloneHelpers.h"
 #include "base/core/CAsset.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // What spells base::global::CRntVector<CActorComponentDef*> as a member (CActorDef's components, which

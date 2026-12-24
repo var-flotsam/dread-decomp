@@ -2,7 +2,7 @@
 
 // animtree::CLookAtPosControl: functions of this translation unit that other files call (tools/tu_map.py
 // unit 418, 0x71002e6470-0x71002e6d20). One declaration per function: include this instead of declaring
-// one. Names and layouts are placeholders.
+// one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

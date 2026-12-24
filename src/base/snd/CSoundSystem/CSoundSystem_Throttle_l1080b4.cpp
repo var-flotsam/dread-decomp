@@ -1,6 +1,6 @@
 // base::snd::CSoundSystem's unit: plays a sound at most once per its group's interval and only while
 // few sounds are pending; a sound of a group whose bit is set in the mask at +0x40091c gets 0.2 through
-// fn_7100105bac. Names and layouts are placeholders.
+// fn_7100105bac. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

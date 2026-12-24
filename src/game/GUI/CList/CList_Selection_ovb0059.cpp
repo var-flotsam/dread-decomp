@@ -1,8 +1,8 @@
 // GUI::CList (tools/tu_map.py unit 2759): a container whose children (the list at +0x1d0, counted at
 // +0x1c8) are the entries; one is selected (+0x244, the previous one at +0x248) and the selection is
 // applied by fn_71011ff97c. Here: the factory and the second constructor, selecting by name, the
-// handlers for focus, events and children (laying out the visible entries is fn_71012004ac). Names and layouts
-// are placeholders.
+// handlers for focus, events and children (laying out the visible entries is fn_71012004ac).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

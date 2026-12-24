@@ -1,6 +1,6 @@
 // CCharClassLogicSoundEvent's unit: the default constructor on the event base (fn_7100067ea4): the
-// vtable, then two empty string ids (+0x10, +0x18), the id constructor inlined. Names and
-// layouts are placeholders.
+// vtable, then two empty string ids (+0x10, +0x18), the id constructor inlined.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/CCharClassLogicSoundEvent.h"

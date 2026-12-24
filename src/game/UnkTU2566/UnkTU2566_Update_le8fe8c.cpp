@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): the manager's frame step: works out the map's opacity, steps the icons, moves the
 // map to a requested icon, redraws it while it shows, keeps where the map menu left it and tells the menu when
-// the highlight changes. Names and layouts are placeholders.
+// the highlight changes. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

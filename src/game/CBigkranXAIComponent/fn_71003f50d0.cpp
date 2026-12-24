@@ -1,6 +1,7 @@
 // CBigkranXAIComponent's unit: spawns a magma ball. Loads the ball's actor definition through the actordef
 // factory, checks that it is an entity whose movement is a CVulkranMagmaBallMovementComponent with its char
-// class, places it above the owner, aims it along `angle` and starts it. Names and layouts are placeholders.
+// class, places it above the owner, aims it along `angle` and starts it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

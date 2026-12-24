@@ -1,5 +1,6 @@
 // A unit with no known name (unit 210): flips the emitter double buffer, restarts the frame's counters and
-// returns the slots queued for release to the free table. Names and layouts are placeholders.
+// returns the slots queued for release to the free table.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU210.h"
 #include "types.h"

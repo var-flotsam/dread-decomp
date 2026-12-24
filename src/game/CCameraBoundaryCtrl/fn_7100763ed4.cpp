@@ -1,5 +1,6 @@
 // Constructor of an unidentified class: runs the base constructor, sets the vtable and clears
 // its own members (a 1.0 / 0.01 pair and a flag set to 1 aside).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraCtrl.h"
 #include "types.h"

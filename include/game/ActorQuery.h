@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A function called with an actor, and the context it was given: CPickableComponent asks one whether an actor may

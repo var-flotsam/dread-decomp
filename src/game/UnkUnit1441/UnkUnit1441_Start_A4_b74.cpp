@@ -1,7 +1,7 @@
 // Unit 1441 of tools/tu_map.py: after the base fn_7100969130, when the owner (+0x30) tracks an object at +0x220,
 // hooks the callback fn_7100969e84 (link at +0xd0, handle at +0xe8) up to it, as the track-link family
 // (src/game/CCooldownXBossStrongWhipAttack/CCooldownXBossStrongWhipAttack_Start_A2_b72.cpp); then resets the
-// fields after it. Names and layouts are placeholders.
+// fields after it. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU1440.h"

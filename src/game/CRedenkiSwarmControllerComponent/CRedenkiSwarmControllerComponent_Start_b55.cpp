@@ -3,7 +3,7 @@
 // finds the billboard component under the controller's +0xe8 and starts the effect keyed by the value
 // at +0x30 of its +0xd0 (creating the global manager on first use), then stores the member's byte
 // value shifted by 128 (fn_71007452a4 / fn_71007456fc) and its float at +0x168, and makes the float
-// at +0x160 non-negative. Names and layouts are placeholders.
+// at +0x160 non-negative. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // Unit 253 of tools/tu_map.py (0x71001c071c-0x71001c33cc, no reflected class): clears the word at 0x350
 // and resets every material of the model at 0x78 with all flags (0x7ff) through fn_71001a6ec8
-// (src/game/msapi/material/CMaterial.cpp). Names and layouts are placeholders.
+// (src/game/msapi/material/CMaterial.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/msapi/material/SAlpha.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py unit 1047): tries the attack the current mode picks (mode 1
 // or 2) against the target, with a query carrying the horizontal distance; starts it (fn_710110592c) when its
-// check passes, else tells the AI component (slot 0x220). Names and layouts are placeholders.
+// check passes, else tells the AI component (slot 0x220).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

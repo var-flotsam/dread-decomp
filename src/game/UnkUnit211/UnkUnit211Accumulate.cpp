@@ -1,6 +1,6 @@
 // From unit 211 of tools/tu_map.py: two passes over a list of indices that add a value read before
 // calling the source's slot 0x10 with the index back onto the same entry once the call returns: one over floats (at +0x18 of the target), one over 3-float vectors
-// (at +0x20). Names and layouts are placeholders.
+// (at +0x20). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 typedef f32 UnkUnit211Float;

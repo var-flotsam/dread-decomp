@@ -1,6 +1,6 @@
 // UnkTU2689 (CPlayerMovement's unit): fn_71010da978, the per-frame step of a timed recovery: the progress advances
 // (faster once no interrupting entry was queued for a while) and a periodic damage request is sent to the
-// owner's life component. Names and layouts are placeholders.
+// owner's life component. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CGrabComponent.h"

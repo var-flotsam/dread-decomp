@@ -1,6 +1,6 @@
 // Unit 1442 of tools/tu_map.py: starts a turn onto the next edge of the ground polygon when the owner stands at
 // a corner: finds the edge, its direction and its neighbours, and hands the turn to the movement; without a turn
-// it follows the turn track's animation. Names and layouts are placeholders.
+// it follows the turn track's animation. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <new>

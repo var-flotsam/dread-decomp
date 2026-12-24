@@ -1,6 +1,6 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): switches to the next selectable weapon group after the
 // current one (the alternative groups when the alternative weapon is in use, the main groups otherwise).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

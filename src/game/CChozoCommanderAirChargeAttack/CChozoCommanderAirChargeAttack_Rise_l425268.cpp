@@ -1,6 +1,6 @@
 // CChozoCommanderAirChargeAttack's unit (tools/tu_map.py, unit 643): the rise before the charge. The actor's
 // navigation (+0x298) is sent to a point at the actor's own x and z, raised to the higher of the target's height
-// and the AI component's ceiling. Names and layouts are placeholders.
+// and the AI component's ceiling. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

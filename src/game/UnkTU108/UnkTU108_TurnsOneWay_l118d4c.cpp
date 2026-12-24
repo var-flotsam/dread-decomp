@@ -1,5 +1,5 @@
 // Unit 108: whether a 2D polygon (open or closed) turns the same way at every corner: each edge's direction
-// against the previous edge's unit normal. Names and layouts are placeholders.
+// against the previous edge's unit normal. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"

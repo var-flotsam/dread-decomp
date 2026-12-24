@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit (tools/tu_map.py unit 2704): disables the component and its owner entity and, when
 // automanaged, stores false for its "Enabled" property in the current scenario's blackboard section.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

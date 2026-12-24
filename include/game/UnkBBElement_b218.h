@@ -2,7 +2,7 @@
 
 // One 0x190-byte element of a billboard node (unit 2560's lists of elements; their code is unit 1159's,
 // tools/tu_map.py). The destructor (fn_7100744d48) and the per-frame update (fn_7100744e4c) are out of line.
-// Only the members the update reads are named. Names and layouts are placeholders.
+// Only the members the update reads are named. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "types.h"
 

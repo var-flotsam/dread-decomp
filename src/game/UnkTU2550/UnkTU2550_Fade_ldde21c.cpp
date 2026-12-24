@@ -1,5 +1,5 @@
 // Unit 2550: fades the two marker pools' colours by their alpha, hiding the markers that faded out.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkTU220.h"

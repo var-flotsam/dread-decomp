@@ -1,5 +1,5 @@
-// Unit 247: adds a name to the binder's names (+0xd8) unless it is there already. Names and
-// layouts are placeholders inferred from the code.
+// Unit 247: adds a name to the binder's names (+0xd8) unless it is there already.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"

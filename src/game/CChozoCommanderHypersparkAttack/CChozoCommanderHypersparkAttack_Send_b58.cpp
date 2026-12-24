@@ -1,7 +1,7 @@
 // CChozoCommanderHypersparkAttack's unit (tools/tu_map.py): when the owner's (+0x8) component at +0x240 is a
 // CChozoCommanderAIComponent, its sub-objects at +0x218, +0x220 and +0x298 and its actor (fn_7100d7c990)
 // all exist and the stage at +0x58 is 3, sends the +0x220 sub-object a one (refl_EmitU32) and moves to
-// stage 4. Names are placeholders.
+// stage 4. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,6 @@
 // A CTakumakuDashAttack method: runs the base's part (fn_71003609b8), clears +0x38, then
 // unregisters and releases the listener's owner (listener at +0x40, owner at +0x58). The shape of
-// fn_71003f38f8.
+// fn_71003f38f8. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/UnkAttack.h"
 

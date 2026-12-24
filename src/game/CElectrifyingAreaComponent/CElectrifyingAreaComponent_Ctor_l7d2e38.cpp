@@ -1,5 +1,6 @@
 // CElectrifyingAreaComponent unit: constructor; component base constructor, vtable, identity matrix,
-// two empty containers, then the post-construction virtual call. Names and layouts are placeholders.
+// two empty containers, then the post-construction virtual call.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CComponent.h"

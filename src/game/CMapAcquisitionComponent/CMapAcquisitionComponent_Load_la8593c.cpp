@@ -1,7 +1,7 @@
 // CMapAcquisitionComponent's unit: reads the "acquired" flag (+0x539) from the blackboard after the base
 // method: first under the qualified id of the property g_unk_7172750dd0 in the section the component names
 // (its slot 0x2d8), and when that is missing under the property g_unk_7172750da8's entry in its id table
-// (+0x7d0). Names and layouts are placeholders.
+// (+0x7d0). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

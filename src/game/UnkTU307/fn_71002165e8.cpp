@@ -1,5 +1,5 @@
 // Unit 307: three (min, max) float ranges from +8; each valid range (min <= max) is scaled about a per-axis
-// centre. Names and layouts are placeholders.
+// centre. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkRange.h"
 #include "game/UnkRanges.h"
 #include "types.h"

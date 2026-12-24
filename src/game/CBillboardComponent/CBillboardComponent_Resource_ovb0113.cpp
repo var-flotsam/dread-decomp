@@ -1,7 +1,7 @@
 // CBillboardComponent's unit (tools/tu_map.py, unit 1152): the resource holder's load from a registered key
 // (fn_710072a000), the part of UnkResHolderLoad (base/UnkResKey.h) after the key lookup, with the
 // UnkResHolder2 layout: the resource the key names is kept in both holders and the notified object is told.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResKey.h"

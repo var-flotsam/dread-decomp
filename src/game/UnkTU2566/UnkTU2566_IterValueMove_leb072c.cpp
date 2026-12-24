@@ -1,5 +1,5 @@
 // CTunableMinimapManager's unit (2566): the move assignment of the iterator value over a keyed collection of
-// (string id, vector of id-keyed entries) pairs. Names and layouts are placeholders.
+// (string id, vector of id-keyed entries) pairs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

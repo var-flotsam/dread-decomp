@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): what the E.M.M.I. does when it is defeated. It runs the base handler,
 // marks "<scenario>#<owner>" (and "<scenario>#CentralUnit" on the central unit scenario) in the counters
 // singleton, resets its light, and reports the scenario's record to the inventory and the report board.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

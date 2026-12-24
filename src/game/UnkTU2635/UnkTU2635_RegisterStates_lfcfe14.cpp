@@ -1,5 +1,6 @@
 // Unit 2635: registers the eight states of a music-state holder on its state machine (+0x30), each once
-// by id, then, unless held, switches the machine to state 1. Names and layouts are placeholders.
+// by id, then, unless held, switches the machine to state 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMusicState.h"
 #include "base/UnkCountedArray.h"
 #include "types.h"

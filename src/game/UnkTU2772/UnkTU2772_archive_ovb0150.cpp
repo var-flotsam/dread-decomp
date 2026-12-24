@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: sound-archive loading (items, groups and their waves), the audio renderer work-buffer
-// size, a flag-copy helper and the mixer's per-frame lock/update. Names and layouts are placeholders.
+// size, a flag-copy helper and the mixer's per-frame lock/update.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkItemRefs.h"

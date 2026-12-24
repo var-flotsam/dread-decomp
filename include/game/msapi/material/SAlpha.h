@@ -2,7 +2,7 @@
 
 // SAlpha: functions and globals of this translation unit that other files use (tools/tu_map.py unit 229,
 // 0x71001a12f4-0x71001a9f3c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CRntFile.h"

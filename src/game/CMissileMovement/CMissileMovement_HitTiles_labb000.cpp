@@ -1,6 +1,7 @@
 // CMissileMovement's unit (tools/tu_map.py unit 1618): unless the missile hit a breakable tile group directly,
 // queries the collision tree around the hit point (pulled back along the normal when bit 5 of the flags is set)
-// and hands every breakable tile group found to the tile hit handler (fn_7100ac7db8). Names and layouts are placeholders.
+// and hands every breakable tile group found to the tile hit handler (fn_7100ac7db8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

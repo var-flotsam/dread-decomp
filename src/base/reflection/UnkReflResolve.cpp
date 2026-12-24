@@ -3,7 +3,7 @@
 // function at +0xf0) and the target resolved in turn; a collection and a class object each go to
 // their own resolver (fn_7100ad8120, fn_7100ad8238, the class by the object's dynamic type); a
 // result that is itself a pointer becomes a reference to the object it points to.
-// Holds fn_7100ad7db8. Names and layouts are placeholders.
+// Holds fn_7100ad7db8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkResolvedPair.h"

@@ -1,7 +1,7 @@
 // CChozoCommanderSentenceSphereLifeComponent's unit (tools/tu_map.py unit 672): after the base's handler
 // (fn_71008a4090), when the hit's amount (+0xf8) is positive, shows the owner's sphere part scaled by the
 // ratio at +0x5dc / +0x5e0 and keeps the direction from the hit point to the owner at +0x27c.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"

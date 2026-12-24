@@ -1,6 +1,6 @@
 // CMapAcquisitionComponent unit (tools/tu_map.py): fn_7100a854fc runs the usable component's state setup,
 // registers the component's four states on its machine (+0x548) and binds their callbacks, then fills the
-// registry map at +0x7c0 under the owner's name. Names and layouts are placeholders.
+// registry map at +0x7c0 under the owner's name. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CUsableComponent.h"

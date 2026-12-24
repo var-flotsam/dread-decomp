@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit (tools/tu_map.py unit 800): places the grab. Works out where the grab stands, turns
 // (and, when asked, moves) the E.M.M.I. there, plays the grab's effects and its animation on both actors, hands the
-// grab to the player's grab component and tells the registry. Names and layouts are placeholders.
+// grab to the player's grab component and tells the registry.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CRntString.h"

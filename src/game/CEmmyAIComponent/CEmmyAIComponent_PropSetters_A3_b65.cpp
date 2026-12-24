@@ -1,8 +1,8 @@
 // CEmmyAIComponent's unit (tools/tu_map.py): bool property setters in the shape of fn_71004224bc
 // (src/game/CCharClassChozoCommanderPowerPulseAttack/CCharClassChozoCommanderPowerPulseAttack_Set_b40.cpp):
 // the bool picked from the argument goes to the object returned by slot 0xd8 of the component's
-// +0x29ee0 member, and is mirrored in the component. Return an empty result of kind 2. Names and
-// layouts are placeholders.
+// +0x29ee0 member, and is mirrored in the component. Return an empty result of kind 2.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
 #include "game/UnkActor.h"

@@ -1,4 +1,5 @@
 // The default allocator's sub-allocators: allocate, free and look up over one fixed range.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDefaultAllocator.h"
 
 using base::UnkSubAllocator;

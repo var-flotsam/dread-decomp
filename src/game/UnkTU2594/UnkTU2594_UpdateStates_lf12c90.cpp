@@ -1,6 +1,6 @@
 // Unit 2594 (tools/tu_map.py): updates a small state machine (states 0 to 8, none 9). Applies a pending state
 // change, then updates the current state and applies the changes it asks for, at most ten times.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "types.h"
 

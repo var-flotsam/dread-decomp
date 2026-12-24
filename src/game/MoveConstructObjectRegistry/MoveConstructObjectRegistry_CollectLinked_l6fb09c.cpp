@@ -1,5 +1,6 @@
 // Unit 1115 (the registry of objects): collects the registered objects behind the neighbour ids that an
-// object accepts (null for an id the registry lacks). Names and layouts are placeholders.
+// object accepts (null for an id the registry lacks).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

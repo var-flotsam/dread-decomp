@@ -3,7 +3,7 @@
 // The part of the model manager (game/UnkModelManager.h) that keeps effects for reuse: a chained hash map
 // at +0x38 from an effect's file path to its pool (CFXPool), and at +0xc0 the list of effects in use.
 // The functions that get an effect for a path (one per kind of effect, each in a unit of its own) ask here
-// first. Names and layouts are placeholders.
+// first. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"

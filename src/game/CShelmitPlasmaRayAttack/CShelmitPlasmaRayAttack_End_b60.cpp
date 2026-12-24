@@ -5,7 +5,8 @@
 // with fn_7100146dac and the one at +0x68 with fn_7100146e60; with a world (+0x280 of the owner) and a
 // shape (+0x158 of the collider), the effect 0x81576b5cecf37e8b that is live in the world is moved to the
 // middle of the shape's box bottom (vf_0x10) and scaled by the box height / 100 (vf_0x20); then the
-// collider is removed (fn_7100863e04) and the flag at +0x72 cleared. Names and layouts are placeholders.
+// collider is removed (fn_7100863e04) and the flag at +0x72 cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "game/CCollisionComponent.h"

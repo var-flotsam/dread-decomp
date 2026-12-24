@@ -1,7 +1,7 @@
 // Unit 260 of tools/tu_map.py (render setup, no class hint): two resets of the object at +0xf0 that
 // hand it a global string id, the blocks at +0x118 and +0x308, then clear it through a fixed run of
 // its methods; fn_71001db968 and fn_71001dbfb0 differ only in the third call (fn_71001cea20 or
-// fn_71001ced1c). Names and layouts are placeholders.
+// fn_71001ced1c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU259.h"
 #include "types.h"

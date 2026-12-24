@@ -1,7 +1,8 @@
 #pragma once
 
 // CExplosionGfx (tools/tu_map.py unit 2552), as far as its hand-written sources know it. The field names come
-// from its reflected members (src/game/CExplosionGfx/fn_7100ddf434.cpp); the layout is a placeholder.
+// from its reflected members (src/game/CExplosionGfx/fn_7100ddf434.cpp);
+// inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct CExplosionGfx {

@@ -1,5 +1,5 @@
 // Unit 2508: a + b * (target - dot(a, b)), a vec3 result returned in memory.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkTU2508Vec3 {

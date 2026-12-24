@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CRobotAIComponent as its own functions and its subclasses' read it (tools/tu_map.py unit 982): the owner at

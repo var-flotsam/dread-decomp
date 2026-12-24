@@ -1,7 +1,7 @@
 // CCharClassSteamJetComponent unit (tools/tu_map.py): the update. While the jet runs (+0x1fc) it advances its
 // timer and passes the progress to its own vtable slot 0x170; then it either sets a level from two actors'
 // heights or eases the current level (+0xe0) towards a target and hands it to the jet actor's component.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"

@@ -1,7 +1,7 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): keeps a counted weak handle (+0x230) to
 // `shooter` (none for null) and records the shooter's position, its transform's translation
-// (include/game/UnkXformNode.h), or zero when the handle points at nothing. Names and layouts are
-// placeholders.
+// (include/game/UnkXformNode.h), or zero when the handle points at nothing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"

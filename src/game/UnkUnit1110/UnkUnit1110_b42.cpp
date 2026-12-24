@@ -1,6 +1,6 @@
 // Unit 1110 (tools/tu_map.py, no name hint). fn_71006f3390: the constructor of an object holding two
 // polygon collection shapes (fn_7100d62b04 builds each) followed by an id -1, a cleared word, a float
-// 1000 and a count 20. Names and layouts are placeholders.
+// 1000 and a count 20. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU1110.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"

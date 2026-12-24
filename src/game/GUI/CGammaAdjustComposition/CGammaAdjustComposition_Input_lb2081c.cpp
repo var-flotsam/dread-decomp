@@ -1,6 +1,6 @@
 // GUI::CGammaAdjustComposition's unit (tools/tu_map.py 1678): on the input event of kind 2 asks
 // "#GUI_GAMMA_LABEL_CONFIRM_OPTIONS" on a pop-up composition and marks the event handled.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

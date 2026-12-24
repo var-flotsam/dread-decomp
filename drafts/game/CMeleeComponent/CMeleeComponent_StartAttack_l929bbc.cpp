@@ -2,7 +2,7 @@
 // the game manager for one. A held grab throws instead; otherwise the melee action starts (fn_710092ab38), the
 // attack listens to the owner's animation, the gun stops, and the owner turns by a quarter turn towards its
 // movement's side or towards the stick. The attack's side, its time and the running lists are then recorded.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

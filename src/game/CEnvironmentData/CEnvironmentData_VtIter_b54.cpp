@@ -2,7 +2,7 @@
 // COffset's (src/game/COffset/COffset_VtIter_b52.cpp: fn_710061d54c, fn_710061d634): the
 // CEnvironmentData unit's (tools/tu_map.py unit 2599, sync fn_7100f49724) and unit 2601's (sync
 // fn_7100f81c98), both with the element base vtable g_unk_7101cab1f8 (declared in
-// base/UnkCloneHelpers.h). One file for the family. Names are placeholders.
+// base/UnkCloneHelpers.h). One file for the family. Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"

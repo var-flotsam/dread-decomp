@@ -3,7 +3,7 @@
 // current scenario's blackboard section (as src/game/CActionSwitcherComponent/CActionSwitcherComponent_b48.cpp's
 // fn_7100875d98) and, when it was set, flags the owner's (+0x30) animation (+0x2c8), sends it a request under
 // the definition's (+0x250) id and notifies the owner's object with one of two ids by the definition's flag
-// (+0x70). Names and layouts are placeholders.
+// (+0x70). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

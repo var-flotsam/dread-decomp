@@ -2,7 +2,7 @@
 
 // CAsset: functions of this translation unit that other files call (tools/tu_map.py unit 24,
 // 0x7100016890-0x7100018a44). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 //
 // This is also the header to include for base::core::CAsset itself (its layout is the generated
 // reflected/base/core/CAsset.h, included here): the counted asset that asset links and the resource registry's

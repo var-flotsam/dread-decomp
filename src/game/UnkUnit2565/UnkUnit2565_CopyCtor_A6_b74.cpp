@@ -1,6 +1,7 @@
 // Unit 2565 (tools/tu_map.py): the reflected copy constructor (slot 0x30) of a 0x5f78-byte type: a
 // string id, four words, then a secondary base (vtable g_unk_7101aa9d38 at +0x18; its destructor is
-// fn_7100e7c4fc) whose plain data is copied as one block. Names and layouts are placeholders.
+// fn_7100e7c4fc) whose plain data is copied as one block.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

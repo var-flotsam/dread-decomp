@@ -1,6 +1,6 @@
 // Unit 811 (CEmmyAIComponent hint): whether the E.M.M.I. may proceed: not while the owner's movement is in
 // mode 4, and not while the movement is tracked, the timer at +0x29418 runs or the flag at +0x29f26 is
-// clear. Names and layouts are placeholders.
+// clear. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"

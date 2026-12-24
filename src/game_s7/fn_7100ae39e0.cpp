@@ -1,5 +1,5 @@
 // Static initialiser of a reflected unit: the header ids, then the unit's own statics and
-// registrations (helpers in UnkStaticInitS7.h). Layouts are placeholders.
+// registrations (helpers in UnkStaticInitS7.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/GUI/CMissionLog.h"
 #include "UnkStaticInitS7.h"
 #include "base/animation/CBlendSpaceResource.h"

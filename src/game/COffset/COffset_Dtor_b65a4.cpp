@@ -1,6 +1,6 @@
 // The destructors of two reflected classes with the same members (tools/tu_map.py: COffset
 // fn_710060ef24, CTentacle fn_7100708a38): after the vtable, the string-id array at +0x10 (CRntVector) is
-// freed, then the string id at +0x8 released. Names and layouts are placeholders.
+// freed, then the string id at +0x8 released. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

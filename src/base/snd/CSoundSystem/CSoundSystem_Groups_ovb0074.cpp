@@ -3,7 +3,7 @@
 // is mirrored into the global settings g_tunable_sound_system from +0x21), the two group masks at +0x400918
 // and +0x40091c (fn_71001082a8, fn_7100108464), and two ways of playing a sound under the system's
 // mutex at +0x400920 (fn_7100108620, fn_71001088d4). The temporaries handed to the member by address
-// sit in 8-byte slots in the original (alignas). Names and layouts are placeholders.
+// sit in 8-byte slots in the original (alignas). Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

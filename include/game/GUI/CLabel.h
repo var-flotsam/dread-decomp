@@ -2,7 +2,7 @@
 
 // CLabel: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2752,
 // 0x71011e8df8-0x71011f0810). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "base/global/CRntVector.h"

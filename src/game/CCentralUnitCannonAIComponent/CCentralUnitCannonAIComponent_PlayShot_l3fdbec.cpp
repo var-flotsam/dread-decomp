@@ -1,7 +1,7 @@
 // CCentralUnitCannonAIComponent's unit (tools/tu_map.py): sends the owner's (+0x30) character class (+0x220) the shot
 // track of the area kind at +0x146cc ("shot_cave", "shot_magma", "shot_lab", "shot_forest", "shot_sanc") with mode 2
 // (as src/game_s2/UnkSpitSend.h). Returns what the send returns, false without a class or for another kind.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,6 @@
 // game::logic::collision::CCapsuleShape2D's unit (tools/tu_map.py): the capsule read from a file. The
-// capsule's centre is at +0xa8, its half length at +0xb0 and its radius at +0xb4. Names and layouts are
-// placeholders.
+// capsule's centre is at +0xa8, its half length at +0xb0 and its radius at +0xb4.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "game/logic/collision/CShape.h"
 #include "types.h"

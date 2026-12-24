@@ -1,5 +1,5 @@
 // CMinimapData's unit (2563): the move assignment of an iterator value over records of two arrays and four words
-// keyed by string ids (no self-check). Names and layouts are placeholders.
+// keyed by string ids (no self-check). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

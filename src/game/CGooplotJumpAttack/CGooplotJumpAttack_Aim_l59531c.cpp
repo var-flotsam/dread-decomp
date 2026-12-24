@@ -1,5 +1,6 @@
 // CGooplotJumpAttack unit: aims the jump along the direction to the AI component's target point and
-// writes the signed angle between the owner's up axis and that direction. Names and layouts are placeholders.
+// writes the signed angle between the owner's up axis and that direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

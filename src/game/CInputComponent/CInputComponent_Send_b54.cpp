@@ -1,7 +1,7 @@
 // CInputComponent's unit (tools/tu_map.py): calls vf_0x1e8(0) on the owner's (+0x30) object at
 // +0x200 when there is one, then sends the owner's sub-object at +0x220 the hash its +0x2b8 holds
 // at +0x30, with mode 1, under UnkSpitSend's kind, descriptors and mask
-// (src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (src/game_s2/UnkSpitSend.h). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CInputComponent.h"
 #include "types.h"

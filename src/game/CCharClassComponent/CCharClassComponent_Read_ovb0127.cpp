@@ -1,6 +1,7 @@
 // CCharClassComponent's unit (tools/tu_map.py): the empty message of a component function (two empty
 // string ids, the argument array, the argument stream) and the reader of the component's functions (a
-// count, then that many functions, the old ones destroyed first). Other names and layouts are placeholders.
+// count, then that many functions, the old ones destroyed first).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkHashStream.h"

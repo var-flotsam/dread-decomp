@@ -3,7 +3,7 @@
 // class (+0x220) and the actor the owner acts against: stops layer 5 and plays layer 4 when that actor's x
 // is below the owner's (the other way round otherwise), sends the class a request (descriptors as
 // UnkSpitSend) and drops the weak handle at +0x78 after unlinking +0x60 from its target. Returns true.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"

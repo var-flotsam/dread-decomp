@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (977): assigns swarm members to target points by an auction.
 // Every member bids for the target whose value to it less the target's price is highest; a displaced member
-// is queued again. Members left over take the target of the highest value. Names and layouts are placeholders.
+// is queued again. Members left over take the target of the highest value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

@@ -3,7 +3,7 @@
 // (fn_710007b430); the chain from the second object (+0x29558, its +0x10, the target fn_71002a76a4
 // gives for +0x5a8, its +0x10, the tracker fn_710028aca8 finds, its +0x30) leads to a shape that
 // answers 0x10 to vtable slot 0x18, whose 0x48-byte entries are tested in turn (fn_7100116de0 with
-// 0, 1 and a scale of 1). Names and layouts are placeholders.
+// 0, 1 and a scale of 1). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::core::AssetID: an asset's string id at 0 and its file-path id at 8 (0x10 bytes).

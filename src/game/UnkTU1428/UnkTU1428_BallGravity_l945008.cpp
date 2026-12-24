@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit (hint only): adds the ball's gravity to its accumulated force (+0x208). The pull
 // is down, or against fn_7100949b7c's push direction in modes 2, 4 and 5, none in mode 3; on a contact it
 // is kept along the surface (normal `normal`) while +0x3a8 is set or, with +0x3ac zero, the ball moves.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

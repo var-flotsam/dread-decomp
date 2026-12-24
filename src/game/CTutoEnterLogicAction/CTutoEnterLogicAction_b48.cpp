@@ -1,6 +1,6 @@
 // CTutoEnterLogicAction unit (tools/tu_map.py): fn_7100a59074 calls the script function the id at +0x60
 // names, when it is set, with the object at +8 as its argument; the id's use count (+0x44 of its
-// string) goes up first. Returns 1. Names and layouts are placeholders.
+// string) goes up first. Returns 1. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"

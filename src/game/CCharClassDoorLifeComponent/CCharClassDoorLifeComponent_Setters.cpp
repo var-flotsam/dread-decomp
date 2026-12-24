@@ -1,6 +1,7 @@
 // In the CCharClassDoorLifeComponent unit: two reflected setters of a colour (base::math::CVector4D),
 // at +0x130 (fn_71008b309c) and +0x140 (fn_71008b3184) of the object, assigned through the vector's
-// out-of-line assignment fn_710007b518. They return the empty value. Names and layouts are placeholders.
+// out-of-line assignment fn_710007b518. They return the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkReflValue.h"

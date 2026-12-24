@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): plays the effect of a hit on the AI: finds where the hit's source touches the
 // AI's colliders and which way the surface faces (in one of four ways, by the AI tunables), turns that away from
-// the AI's own up direction and starts the effect there. Names and layouts are placeholders.
+// the AI's own up direction and starts the effect there.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <float.h>
 #include <math.h>
 

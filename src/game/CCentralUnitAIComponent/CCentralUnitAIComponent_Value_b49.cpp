@@ -1,7 +1,7 @@
 // CCentralUnitAIComponent unit (tools/tu_map.py): reads the object behind the lazily resolved handle
 // at +0x38 of the holder (source +0x8, state +0x30; the shape of CTutoExitLogicAction_b47.cpp) as a
-// reflected value of the type fn_7100407170 describes, holding a counted reference to it. Names and
-// layouts are placeholders.
+// reflected value of the type fn_7100407170 describes, holding a counted reference to it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/UnkDestructors.h"

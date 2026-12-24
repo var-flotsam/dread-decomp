@@ -1,5 +1,6 @@
 // CWeaponMovement unit (tools/tu_map.py unit 1624): a weapon movement's hit on an object. It tells the
-// object's hit components, fills the damage request and hands the hit on. Names and layouts are placeholders.
+// object's hit components, fills the damage request and hands the hit on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CWeaponMovement.h"

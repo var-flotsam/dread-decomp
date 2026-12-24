@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): draws the E.M.M.I.'s fading diamond marker. Advances its timer up to two
 // seconds, builds the diamond's points, colours and triangles for the draw layer not in use, places it 20 units
-// below its position, scales it in and switches it on. Names and layouts are placeholders.
+// below its position, scales it in and switches it on.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkCountedArray.h"

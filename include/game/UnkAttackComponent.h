@@ -4,8 +4,8 @@
 // see it: fn_7101136308 (game/CAttackComponent.h, in the unit tools/tu_map.py names after
 // CAttackComponent) reads its flag at +0x48, which the callers take as "an attack is running", and
 // +0x1a0 is the attack it runs now (the CBigFistAIComponent sources test its class). The AI actors'
-// is a CAIAttackComponent (0x348 bytes). Only the members the callers share are spelled out; the
-// names and the layout are placeholders.
+// is a CAIAttackComponent (0x348 bytes). Only the members the callers share are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

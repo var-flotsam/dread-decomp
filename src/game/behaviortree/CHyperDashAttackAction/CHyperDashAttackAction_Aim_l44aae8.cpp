@@ -1,6 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): aims the dash. Points the
 // commander along the owner's facing, clamps the goal to the path's first leg, picks the dash action by
-// whether the goal lies ahead, steps back by the run-up and starts the action. Names and layouts are placeholders.
+// whether the goal lies ahead, steps back by the run-up and starts the action.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

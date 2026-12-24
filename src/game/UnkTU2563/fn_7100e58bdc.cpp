@@ -1,5 +1,5 @@
 // CMinimapData's unit (2563): erases an entry of a map of record arrays keyed by string ids by moving the
-// last entry (value and key) into its slot. Names and layouts are placeholders.
+// last entry (value and key) into its slot. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

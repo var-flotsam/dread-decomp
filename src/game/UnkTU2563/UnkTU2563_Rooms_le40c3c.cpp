@@ -1,6 +1,6 @@
 // Unit 2563 (minimap data): rebuilds the outline record of every freeze room and every no-freeze room (points
 // moved by the owner's position and flattened to one height, then their 2D bounds).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

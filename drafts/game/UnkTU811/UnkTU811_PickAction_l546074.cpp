@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): picks the E.M.M.I.'s next search action from the movement's direction
 // (or a fixed one on a special cell) and plays it on the animation's main track when the AI lets it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

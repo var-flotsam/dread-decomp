@@ -2,7 +2,7 @@
 // transform matrix: copies the matrix to the entry (+8), passes its translation and its largest
 // scale component to the entry's sphere at +0x48 (fn_7100216978, fn_7100216d30), then latches
 // the owner's flag at +0x5e9b87 (set, or set from whether the entry's +0xd8 is zero). Returns
-// false for a null or out-of-pool entry.
+// false for a null or out-of-pool entry. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSphere.h"
 #include "game/UnkXformNode.h"
 

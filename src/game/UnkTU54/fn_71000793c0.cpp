@@ -1,5 +1,5 @@
 // Unit 54: the matrix of a translation followed by a rotation from three angles (the rotation is
-// identity when all angles are tiny). Names and layouts are placeholders.
+// identity when all angles are tiny). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

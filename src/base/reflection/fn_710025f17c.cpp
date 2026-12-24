@@ -1,6 +1,6 @@
 // Two identical constructors of a class (vtable unk_7101a20c98) with an empty string id at 8, an
 // allocator handle at 0x10 and an array of 8-byte values at 0x20 that is resized to 11 zeroed
-// entries: fn_710025f17c, fn_7100262c34.
+// entries: fn_710025f17c, fn_7100262c34. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

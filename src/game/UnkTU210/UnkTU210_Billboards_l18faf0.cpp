@@ -1,6 +1,6 @@
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
-// with one size, texture pivot, scale and angle, and one colour and alpha. Names and layouts
-// are placeholders.
+// with one size, texture pivot, scale and angle, and one colour and alpha.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

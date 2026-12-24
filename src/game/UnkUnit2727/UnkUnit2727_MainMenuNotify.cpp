@@ -1,6 +1,6 @@
 // Unit 2727 (near gui/scripts/msemenu_mainmenu.lua's strings): unless the GUI object
 // (g_unk_7101d47330) answers fn_7101196fd8, passes the value and a set flag to the game manager
-// (g_unk_7101d47310) through fn_7100dec69c. Names are placeholders.
+// (g_unk_7101d47310) through fn_7100dec69c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"

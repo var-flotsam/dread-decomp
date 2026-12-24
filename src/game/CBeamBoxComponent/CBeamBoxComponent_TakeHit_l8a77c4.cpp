@@ -1,7 +1,7 @@
 // CBeamBoxComponent unit: a hit on the beam box. The first two hits of the breaking kind only play the
 // hit effect; the third measures how far the box slides (along its path, then stopped by collision),
 // plays the break effects, turns its collision off and stores the end point in the blackboard.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/FixedVector.h"

@@ -1,8 +1,8 @@
 // A family of track-value resolvers (one per value type, in several units; the first matched one is
 // fn_7100b179f8 in src/game/GUI/IDisplayObjectTrack/IDisplayObjectTrack_ValueResolve_b46.cpp): a
 // value of two parts, stored (kind 1) or given through a pointer to each part (kind 2), is moved or
-// copied into the result, which is left empty (kind 0) for anything else. Names and layouts are
-// placeholders.
+// copied into the result, which is left empty (kind 0) for anything else.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 template <class A, class B>

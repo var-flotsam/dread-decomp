@@ -1,6 +1,6 @@
 // GUI::CList unit: an entry of the list was pressed. Unless the event is already handled, selects the
 // entry the event comes from (by name), sends the list's handlers a kind-0x11 event naming the entry and
-// "ActivationButton", and marks the event handled. Names and layouts are placeholders.
+// "ActivationButton", and marks the event handled. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

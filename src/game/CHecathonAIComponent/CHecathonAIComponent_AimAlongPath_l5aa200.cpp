@@ -1,5 +1,6 @@
 // CHecathonAIComponent's unit: after fn_710110ca7c, sets a flag and points the direction at +0x14788
-// along the path's end nearest the owner, normalized. Names and layouts are placeholders.
+// along the path's end nearest the owner, normalized.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The hand-written sources' older name for base::tunable::CTunableManager (base/tunable/CTunableManager.h, which

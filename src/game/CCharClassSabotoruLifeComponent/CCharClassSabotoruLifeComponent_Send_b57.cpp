@@ -2,7 +2,7 @@
 // component (+0x240) is a CSabotoruAIComponent (the class of fn_7100677dd4) in state 1 (+0x14778) and the
 // actor has its sub-object at +0x220, that sub-object is sent the hash of "door_death" under the usual
 // track kind with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h) and the empty id is returned;
-// otherwise the component's own id at +0x70. Names are placeholders.
+// otherwise the component's own id at +0x70. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

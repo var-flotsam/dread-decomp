@@ -2,7 +2,7 @@
 
 // An explosion effect slot of CShotManager::CTunableShotManager (0xfc bytes; the manager keeps a
 // base::global::CRntVector of them at +0x30). Its copy takes the first six words one by one and the rest as a
-// block. Names and layout are placeholders.
+// block. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkShotEffectState_b0011 {

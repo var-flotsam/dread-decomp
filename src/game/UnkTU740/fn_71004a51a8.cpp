@@ -1,6 +1,6 @@
 // Unit 740 (hint CCooldownXBossLavaCarpetDef): a coin flip stored on the attack the owner's
 // CCooldownXBossAIComponent names with g_unk_71726d33d8, and the destructor's array clean-up.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,5 @@
 // CDropterAIComponent unit: sets the dropter's state (+0x14864) and runs the state's entry: animation, timeline
-// ids, effects and render item of the owner. Names and layouts are placeholders.
+// ids, effects and render item of the owner. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCollisionComponent.h"

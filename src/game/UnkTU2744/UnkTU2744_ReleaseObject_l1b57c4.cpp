@@ -1,6 +1,7 @@
 // Unit 2744 (gui/scripts/guimanager.lua): tells the GUI root about an object. While the root defers (+0x70)
 // and the object is listed, its weak handle is queued (+0xc8); otherwise the object leaves its parent and
-// the root's lists, loses the focus property and is released. Names and layouts are placeholders.
+// the root's lists, loses the focus property and is released.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

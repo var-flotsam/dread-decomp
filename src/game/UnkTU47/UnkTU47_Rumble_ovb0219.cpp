@@ -1,5 +1,5 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. This one sets a new strength scale
-// and marks every player dirty when it changed. Names and layouts are placeholders.
+// and marks every player dirty when it changed. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRumbleTarget_ovb0219 {

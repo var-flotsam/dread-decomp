@@ -1,7 +1,7 @@
 // Sets the interpolated integer of fn_7100105f94's block (at +0x64) from a value used as is,
 // capped at 16000 (-1 also meaning 16000): with a zero time it jumps there and tells the
 // listener the new value, otherwise it starts a transition from the current value. Called by
-// fn_71000fc98c.
+// fn_71000fc98c. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU99.h"
 #include "types.h"
 

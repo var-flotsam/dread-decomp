@@ -1,6 +1,6 @@
 // CElevatorUsableComponent's unit (tools/tu_map.py unit 1591): the constructor. On the usable base: the
-// vtable, four empty string ids (one before a flag, three after it) and the flag, set. Names and layouts
-// are placeholders.
+// vtable, four empty string ids (one before a flag, three after it) and the flag, set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
 #include "types.h"

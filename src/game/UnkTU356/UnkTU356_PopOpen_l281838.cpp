@@ -1,5 +1,6 @@
 // Unit 356 (navmesh query state): takes the cheapest node off the open list, a binary heap on the estimated
-// total cost (src/game/navmesh/UnkNavMeshQueryState.cpp pushes onto it). Names and layouts are placeholders.
+// total cost (src/game/navmesh/UnkNavMeshQueryState.cpp pushes onto it).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 #include <new>
 

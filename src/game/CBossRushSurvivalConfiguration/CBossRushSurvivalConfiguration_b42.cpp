@@ -1,7 +1,6 @@
 // CBossRushSurvivalConfiguration's unit (tools/tu_map.py): the constructor and move constructor of a
 // record of four arrays with allocator flags 0xe (step 10, the default allocator; the second built out
-// of line, fn_7100dcf890, with 5) and a last word. Names and layouts are
-// placeholders.
+// of line, fn_7100dcf890, with 5) and a last word. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkSurvivalArray_b42a3.h"

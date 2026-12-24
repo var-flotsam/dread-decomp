@@ -1,6 +1,7 @@
 // Unit 2510: registers an actor with a scenario sub-object. It keeps a weak reference to the actor in the
 // first array, links the actor back to the owner and either refreshes the owner or keeps a second weak
-// reference, or hands the actor to the owner's records. Names and layouts are placeholders.
+// reference, or hands the actor to the owner's records.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/WeakHandle.h"

@@ -2,6 +2,7 @@
 // (each by its own constructor) and sets a few defaults (four pairs of tuning floats and two flags).
 //
 // The two flag bytes at +0x4fc and +0x4fd (one u16 member of the base) are addressed by offset.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkBossAIComponent.h"
 #include "types.h"

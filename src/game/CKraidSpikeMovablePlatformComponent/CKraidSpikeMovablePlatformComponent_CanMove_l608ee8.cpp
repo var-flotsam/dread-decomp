@@ -1,6 +1,7 @@
 // CKraidSpikeMovablePlatformComponent unit (tools/tu_map.py unit 931): whether the platform may move: the base
 // check (fn_710095268c) has to pass and, when there is a player with a life component, fn_7101161088 has to say
-// no to that component. The answer is a whole word (0 or 1). Names and layouts are placeholders.
+// no to that component. The answer is a whole word (0 or 1).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLifeComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

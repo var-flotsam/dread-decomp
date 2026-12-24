@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The vtable of an unidentified polymorphic class holding a container of owned objects and five

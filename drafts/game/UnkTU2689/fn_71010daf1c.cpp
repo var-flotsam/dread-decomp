@@ -1,7 +1,7 @@
 // Unit 2689 (CPlayerMovement hint): while the game manager's input part at +0x38 reports an axis outside
 // +-0.001, scales the axis by a weight that falls as fn_7100f0e230 approaches 0.1 and adds it, times dt, to
 // the values at +0x6c and +0x60; a value pointing against the axis' sign is cleared first, one with it
-// resets both. Names and layouts are placeholders.
+// resets both. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

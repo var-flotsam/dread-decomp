@@ -1,7 +1,7 @@
 // CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py): when the owner's (+0x8) timeline (+0x2e8)
 // knows the id g_unk_7101649b40, sets that id to the all-flags mask (as
 // src/game/CKraidSpikeMovablePlatformComponent/CKraidSpikeMovablePlatformComponent_Start_b59.cpp).
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

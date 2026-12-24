@@ -1,7 +1,7 @@
 // CItemLifeComponent unit (tools/tu_map.py unit 1379): when the scenario's blackboard section says the item
 // is "Dead", shows the model's "_DEBRIS" parts and hides the others (but "Root"), turns on only the debris
 // colliders, and, with no debris shown and no object found, takes the entity out; then switches off the
-// entity's component fn_71008e0e54 finds. Names and layouts are placeholders.
+// entity's component fn_71008e0e54 finds. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"

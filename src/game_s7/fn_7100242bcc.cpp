@@ -2,7 +2,7 @@
 // repeats at other addresses: fn_7100242bcc, fn_7100120e3c.
 // Clear of a hash map keyed by string ids whose nodes are also chained in a list: unless it is
 // already empty, releases each node's key and frees the node, then empties the buckets and the
-// list.
+// list. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntDictionary.h"
 #include "types.h"

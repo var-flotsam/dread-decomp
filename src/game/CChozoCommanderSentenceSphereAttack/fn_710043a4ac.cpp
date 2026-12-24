@@ -1,6 +1,7 @@
 // CChozoCommanderSentenceSphereAttack unit (tools/tu_map.py unit 656): spawns the sentence sphere once,
 // places it at the owner's hand with a random spin, then sends it at the target (directly when the
-// target is hit, otherwise towards the first wall between). Names and layouts are placeholders.
+// target is hit, otherwise towards the first wall between).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include <stdlib.h>
 #include "base/math/Matrix44.h"

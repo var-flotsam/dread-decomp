@@ -2,7 +2,8 @@
 // (fn_71005f2018, a thunk to fn_71003608ac), when the owner's (+0x8) AI component (+0x240) is a
 // CKraidAIComponent it gets fn_71005ff8f0; then the word at +0x30 is cleared and the ids
 // g_unk_710164a1e0 and g_unk_710164a1e8 are set on the owner's timeline (+0x2e8) to the all-flags
-// mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are placeholders.
+// mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

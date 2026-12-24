@@ -3,6 +3,7 @@
 // slot, then frees the old storage; here for one array type, fn_7100da2900. Three more with the same body,
 // fn_7100afe1d0 (the file's name), fn_7100d5cb38 and fn_7100e169a4, match through
 // src/game/CActor/UnkRefPtrSlotReserve_b42.cpp's Reserve. Also the arrays' destructor and Clear.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

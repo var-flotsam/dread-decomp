@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::animation::AnimationFile: the start of a skeletal animation file (.bcskla) as it is held in memory, its

@@ -1,6 +1,6 @@
 // Unit 209 (a particle-style emitter, no reliable name): advances the emitter's time, updates whether
 // it is active and, once past its duration and its next time (+0x14), moves the fraction at +0x18 and the
-// next time on by randomly varied steps. Names and layouts are placeholders.
+// next time on by randomly varied steps. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

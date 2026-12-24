@@ -1,6 +1,6 @@
 // Unit 604: the copy constructor of a list of 8-byte values in 0x10-byte nodes over an embedded block
-// pool: the pool is sized like the other's, then the other's values are appended in order. Names and
-// layouts are placeholders.
+// pool: the pool is sized like the other's, then the other's values are appended in order.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU604.h"

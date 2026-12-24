@@ -1,7 +1,7 @@
 // Unit 2577 (near CSubAreaManager::CTunableSubAreaManager): collects the entries of the game manager's
 // table at +0x1af8, drops those that some group member's id answers with, and, when any are left,
-// copies them into the list the table keeps under the fifth sub-area id. Names and layouts are
-// placeholders.
+// copies them into the list the table keeps under the fifth sub-area id.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 
 #include "base/global/CRntVector.h"

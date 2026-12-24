@@ -1,6 +1,6 @@
 // Unit 140: builds the points of a circle of `radius` around `center` (closed, and with the centre
 // first when `mode` is set) and hands them with a colour to the object's renderer.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

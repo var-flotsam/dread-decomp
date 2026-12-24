@@ -1,5 +1,6 @@
 // CGunComponent unit: switches the gun between its two weapon slots (the player's gun follows along),
-// unless the character class, the missile count or the current weapon forbid it. Names and layouts are placeholders.
+// unless the character class, the missile count or the current weapon forbid it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"

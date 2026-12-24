@@ -1,5 +1,6 @@
 // Equality of two arrays of owned-object lists (fn_71004a8ddc and its copies are the same): the lists
 // must have the same lengths and hold the same object pointers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkOwnedList.h"
 
 bool fn_71004bedf4(const base::global::CRntVector<UnkOwnedList>* self, const base::global::CRntVector<UnkOwnedList>* other) {

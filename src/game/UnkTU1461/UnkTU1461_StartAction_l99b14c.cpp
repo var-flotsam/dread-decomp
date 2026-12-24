@@ -1,6 +1,6 @@
 // CSamusGrappleMovementState's unit (tools/tu_map.py, unit 1461): starts the grapple's action and works out the
 // turn that is left to do over it, from where the action's own motion ends to the wanted angles. False when the
-// action can't start. Names and layouts are placeholders.
+// action can't start. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"

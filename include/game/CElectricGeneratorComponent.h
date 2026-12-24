@@ -2,7 +2,7 @@
 
 // CElectricGeneratorComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1587,
 // 0x7100a7bfc0-0x7100a7df30). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

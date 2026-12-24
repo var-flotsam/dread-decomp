@@ -1,7 +1,8 @@
 // GUI::CRumbleTunableButton's unit (tools/tu_map.py): pressing the button. It updates the button's list
 // (+0x120, when it is a GUI::CList), flips whether rumble is enabled (+0x2a1) and its "on"/"off" label,
 // saves the "RumbleTunable" setting to the user data blackboard, applies it to the rumble manager, plays
-// the press sound and, when rumble is now on, a short sample rumble. Names and layouts are placeholders.
+// the press sound and, when rumble is now on, a short sample rumble.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

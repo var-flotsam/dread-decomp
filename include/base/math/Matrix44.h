@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::math::Matrix44: a 4x4 matrix of f32, row-major (the transform matrix of Transform,

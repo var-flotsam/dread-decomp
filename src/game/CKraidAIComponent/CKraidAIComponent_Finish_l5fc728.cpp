@@ -1,7 +1,8 @@
 // The CKraidAIComponent unit. fn_71005fc728 runs the base step (fn_71010ff2b8), unlinks the listener at
 // +0x14e08 from the target of the weak handle at +0x14e20 and drops the handle, sends the game manager's
 // second loaded object the key of the id table's string id at +0x1d78 with mode 1, re-enables the player's
-// input and unregisters the component (fn_7101199818). Names are placeholders.
+// input and unregisters the component (fn_7101199818).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CInputComponent.h"

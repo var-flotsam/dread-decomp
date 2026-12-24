@@ -2,7 +2,7 @@
 
 // UnkTU2768: functions of this translation unit that other files call (tools/tu_map.py unit 2768,
 // 0x710120320c-0x710120391c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

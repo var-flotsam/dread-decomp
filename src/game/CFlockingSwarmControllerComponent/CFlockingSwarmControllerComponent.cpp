@@ -1,6 +1,6 @@
 // In the CFlockingSwarmControllerComponent unit: destroys the 0x20-byte polymorphic elements of the
-// array at +0x2d0 (through vtable slot 1), empties it and sets the flag at +0x395. Names and
-// layouts are placeholders.
+// array at +0x2d0 (through vtable slot 1), empties it and sets the flag at +0x395.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSwarmElement {

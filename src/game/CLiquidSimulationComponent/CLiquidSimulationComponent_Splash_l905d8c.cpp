@@ -1,6 +1,7 @@
 // CLiquidSimulationComponent's unit (tools/tu_map.py unit 1395): disturbs the liquid's surface at `value` (0 to 1
 // across it): the column there takes half the preset's strength and the one before it and itself three tenths. A
-// position within 0.001 of the last one is ignored unless `flag` is set. Names and layouts are placeholders.
+// position within 0.001 of the last one is ignored unless `flag` is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CLiquidSimulationComponent.h"
 #include "types.h"
 

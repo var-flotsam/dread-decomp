@@ -2,7 +2,8 @@
 
 // A registry of objects keyed by "<prefix>|<short class name>" (fn_7100072940 and 181 identical
 // copies, one per instantiation in the original). The object's class comes from its first
-// virtual; the short name is the class name after the last "::". Names are placeholders.
+// virtual; the short name is the class name after the last "::".
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include <string.h>
 

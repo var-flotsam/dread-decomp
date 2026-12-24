@@ -1,6 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): the per-frame update. Fades each of the ten
 // emitters' models out or in, hiding a faded-out emitter's points, then fades the shared strip and
-// hands its shapes and colours to the strip's model. Names and layouts are placeholders.
+// hands its shapes and colours to the strip's model.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

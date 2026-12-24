@@ -1,5 +1,5 @@
 // Static initialiser of the unit of CEmmyCaveAIComponent: a string id, a property and the class
-// registration.
+// registration. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "../../game_5821e4/UnkStatics_71004f1820.h"
 #include "base/reflection/UnkClassGetters.h"

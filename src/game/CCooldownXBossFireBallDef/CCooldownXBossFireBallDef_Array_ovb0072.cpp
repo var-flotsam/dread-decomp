@@ -3,7 +3,7 @@
 // (../CCooldownXBossLavaDropsMovementDef/CCooldownXBossLavaDropsMovementDef_Array_ovb0072.cpp): the
 // begin iterator, erase, grow-to-index and copy constructor. The element is the class
 // (reflected/CCooldownXBossFireBallDef.h): its default constructor sets bEnabled, fPreparationTimeOffset
-// and bBreakable to true, 0 and false.
+// and bBreakable to true, 0 and false. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "reflected/CCooldownXBossFireBallDef.h"

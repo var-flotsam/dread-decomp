@@ -2,6 +2,7 @@
 // erase by index from a base::global::CRntVector of owning pointers (game_s2/UnkOwnedList.h's UnkOwnedPtr, each
 // destroyed through its vtable slot 0x10). When the index is in range, the entry is destroyed, each later
 // one is moved down a slot (the moved-from slot destroyed, now empty) and the count decremented.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 

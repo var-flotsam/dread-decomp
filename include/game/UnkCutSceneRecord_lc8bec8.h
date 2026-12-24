@@ -1,7 +1,7 @@
 #pragma once
 
 // A record of CCutSceneDef's unit (tools/tu_map.py unit 2200): two string ids and a word, kept in a
-// CRntSmallDictionary under a string id. Names and layouts are placeholders.
+// CRntSmallDictionary under a string id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Reflection functions of CTunableMenuHelperClass. Written from the refl_attrs draft; the class's
 // own getter, used as a return type, lives in this translation unit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CType.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

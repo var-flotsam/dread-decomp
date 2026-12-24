@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: false while the state at +0x448 is 0 or 2, otherwise whether the owner actor's
-// character class (+0x220 of the object at +0x30 of the one at +0xc0) is the dash-trail track class. Names
-// and layouts are placeholders.
+// character class (+0x220 of the object at +0x30 of the one at +0xc0) is the dash-trail track class.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

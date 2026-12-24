@@ -2,7 +2,7 @@
 // under `path` in the owner's chained hash map at +0x10 (bucket = the string's 64-bit hash at +0x30,
 // halves xored, modulo the bucket capacity; next node at +0x40); each index it holds names an id in
 // the owner's array at +0x88, and a copy of that id is appended to `out`. False when there is no
-// such set. Names and layouts are placeholders.
+// such set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"

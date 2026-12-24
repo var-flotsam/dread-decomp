@@ -1,5 +1,6 @@
 // Unit 2602 (tools/tu_map.py, no reliable name): the static initialiser that registers the class
-// CEnvironmentMusicPresets (helpers in game/UnkTUInit.h). Names and layouts are placeholders.
+// CEnvironmentMusicPresets (helpers in game/UnkTUInit.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTUInit.h"
 
 extern UnkTUHeaderFns g_unk_71729ea440 __attribute__((visibility("hidden")));

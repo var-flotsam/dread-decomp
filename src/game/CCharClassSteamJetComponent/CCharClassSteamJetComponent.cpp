@@ -1,7 +1,7 @@
 // In the CCharClassSteamJetComponent unit: fn_710089ff24, a reflected setter. It stores its float
 // argument at +0xc70 of the object and, when the object has the node holder at +0xc58, scales that
-// holder's node (+0x28) uniformly by it (fn_7100208fa4). Returns the empty value. Names and layouts
-// are placeholders.
+// holder's node (+0x28) uniformly by it (fn_7100208fa4). Returns the empty value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU285.h"
 #include "game/UnkXformNode.h"

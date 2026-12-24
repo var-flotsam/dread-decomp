@@ -1,7 +1,7 @@
 #pragma once
 
-// The E.M.M.I. AI component's layout as unit 811 (fn_710054b4b0, fn_710054b93c) uses it. Names and layouts are
-// placeholders.
+// The E.M.M.I. AI component's layout as unit 811 (fn_710054b4b0, fn_710054b93c) uses it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"
 #include "game/UnkActor.h"

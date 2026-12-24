@@ -2,8 +2,8 @@
 // in the list at +0x2d18 runs its slot 0x48; the link at +0x5240 is moved to the owner's object at
 // +0x1d8 (+0xc70); the three bone controls registered in the owner's +0x220 under the keys at
 // 0x7172741000/08/10 are kept (+0x5460 a CCallbackBoneControl, +0x5468/+0x5470 CSamusLegsBoneControl)
-// and given a callback each (fn_71002e3bd8); then the legs update runs once (fn_71009e0160). Names
-// and layouts are placeholders.
+// and given a callback each (fn_71002e3bd8); then the legs update runs once (fn_71009e0160).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1501.h"

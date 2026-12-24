@@ -1,7 +1,7 @@
 // Destructor (fn_71006b9ec4) and deleting destructor (fn_71006b9f94) of an object that embeds a
 // CShelmitPlasmaRayAttack at +0x146d0 and a ref-counted pointer at +0x14788: the pointer is
 // released, then the attack's destructor (its listener at +0x38, then CAttack's), then the
-// base's (fn_7100369380).
+// base's (fn_7100369380). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
 

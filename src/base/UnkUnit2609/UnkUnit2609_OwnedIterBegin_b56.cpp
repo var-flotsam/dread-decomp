@@ -2,7 +2,7 @@
 // UnkUnit2609_OwnedIterSync_b55.cpp syncs (fn_7100f9f5d0): a temporary (index, element) iterator is
 // built and synced inline, copied to the output unless it is the output, the output synced out of
 // line, and the temporary's variant reset (state 1 owns an object, fn_7100ef1e1c destroys it and
-// fn_7100083c00 frees it). Names and layouts are placeholders.
+// fn_7100083c00 frees it). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2577.h"
 #include "types.h"

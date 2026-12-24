@@ -1,7 +1,7 @@
 // Unit 2566 (minimap manager): for an object of the class fn_71008cb078, takes the "DoorPresenceL/R" kinds
 // (when fn_71008d2684 holds) or, for a "doorshutter" definition, the "DoorShutter" and "PropFootstepPlatform"
 // kinds out of the hidden ones and refreshes the map; then whether neither "DoorPresenceL" nor "DoorShutter"
-// is still hidden. Names and layouts are placeholders.
+// is still hidden. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

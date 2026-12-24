@@ -1,6 +1,6 @@
 // CAutsniperAIComponent's unit: picks one of two names by which side the owner's transform faces, and
 // when the owner's model-updater object lacks that state (or restart is set) swaps the two flags and restarts
-// the owner's animation. Names and layouts are placeholders.
+// the owner's animation. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CModelUpdaterComponent.h"

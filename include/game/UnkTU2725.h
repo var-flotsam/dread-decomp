@@ -2,7 +2,7 @@
 
 // UnkTU2725: functions of this translation unit that other files call (tools/tu_map.py unit 2725,
 // 0x7101186780-0x71011868fc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMusicTrigger;

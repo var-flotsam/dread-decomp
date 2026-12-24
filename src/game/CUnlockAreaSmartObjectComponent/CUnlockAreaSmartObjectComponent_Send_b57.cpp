@@ -3,7 +3,7 @@
 // src/game_s2/UnkSpitSend.h, with the mode written out), forwards an input request (fn_71008724b4, with
 // the tunable's +0x24) to the player's input component (+0x1d8) and clears +0x150, and asks the player's
 // +0x1f0 component, when it is of the class fn_710093b204 describes, for mode 1 (fn_710093fa80); then
-// resets the id at +0x148 to the empty id. Names are placeholders.
+// resets the id at +0x148 to the empty id. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

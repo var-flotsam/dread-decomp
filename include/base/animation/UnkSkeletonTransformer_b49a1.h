@@ -3,8 +3,8 @@
 // base::animation::CAnimationSkeletonTransformer's object (0x60 bytes), as its constructor, copy and
 // assignment (src/base/animation/CAnimationSkeletonTransformer/CAnimationSkeletonTransformer_Ctor_b49.cpp)
 // and the bone walk (CAnimationSkeletonTransformer_VisitBone_l005c98.cpp) use it: a shared pointer, plain
-// fields copied as one block, and a member at 0x28 built, copied and assigned out of line. Names and
-// layouts are placeholders.
+// fields copied as one block, and a member at 0x28 built, copied and assigned out of line.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "base/animation/CAnimationSkeletonTransformer.h"

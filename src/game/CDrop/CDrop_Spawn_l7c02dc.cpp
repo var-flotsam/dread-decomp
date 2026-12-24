@@ -1,6 +1,6 @@
 // CDrop (tools/tu_map.py unit 1222): spawns a drop through the dropped-item manager, first moving the
 // position by the velocity turned by the actor's drop component, then tells the drop it was spawned.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/UnkDropSpawn_l7c02dc.h"

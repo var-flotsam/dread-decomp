@@ -1,6 +1,7 @@
 // CFreezeRoomComponent (tools/tu_map.py unit 1537): fn_7100a22cf4, the constructor. On the damage
 // trigger base (fn_7100a45a30): the vtable, an empty enter sound path and handle, the environment ids
-// ("ICEZONE"), the trigger's name "Freeze Zone" and its flags. Names and layouts are placeholders.
+// ("ICEZONE"), the trigger's name "Freeze Zone" and its flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"

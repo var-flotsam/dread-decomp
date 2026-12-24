@@ -1,6 +1,6 @@
 // Unit 2563 (CMinimapData hint): collects what the map draws of the scenario's logic shapes and of its moving magnet
 // surfaces: a layer per part of a shape, and per path of a moving surface its line (from the edge of the surface's
-// box), its kind and its two ends. Names and layouts are placeholders.
+// box), its kind and its two ends. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <new>

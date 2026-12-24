@@ -1,4 +1,5 @@
-// UnkTU227: cosine of half the larger of two extents times a scale (degrees). Names and layouts are placeholders.
+// UnkTU227: cosine of half the larger of two extents times a scale (degrees).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "types.h"
 

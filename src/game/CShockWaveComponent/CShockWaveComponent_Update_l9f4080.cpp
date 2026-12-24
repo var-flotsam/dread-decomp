@@ -1,7 +1,7 @@
 // CShockWaveComponent unit (tools/tu_map.py unit 1505): its update. Advances the wave's timer and radius,
 // follows a model joint with the owner while the wave runs, moves the owner outward and ends it at the
-// limits, spawns a ring of effects along the wave as it grows, and counts the cooldown down. Names and
-// layouts are placeholders.
+// limits, spawns a ring of effects along the wave as it grows, and counts the cooldown down.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

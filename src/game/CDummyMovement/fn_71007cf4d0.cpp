@@ -1,7 +1,7 @@
 // CDummyMovement's unit (tools/tu_map.py, unit 1232): the update. After the base step it records the owner's
 // position and angles, takes the move (vf_0x280 with a target at +0x230, vf_0x288 without), adds the animation's
 // root motion turned into world space, keeps the result above the floor at +0x254 and moves the owner there.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"

@@ -1,5 +1,5 @@
 // CSpawnPointComponent's unit (tools/tu_map.py unit 2704): tests whether the component's name id is on the
-// id list or one of four fixed names. Names and layouts are placeholders.
+// id list or one of four fixed names. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2704.h"

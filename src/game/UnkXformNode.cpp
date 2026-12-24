@@ -1,7 +1,7 @@
 // The transform node of include/game/UnkXformNode.h, translation unit 282 of data/tu_map.csv
 // (0x7100205bc4-0x710020694c, no class hint; its constructors and setters are the per-function
 // sources in src/game_s1/). Holds fn_7100206078, which moves the node's target along a velocity.
-// Names are placeholders inferred from the code.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU244.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"

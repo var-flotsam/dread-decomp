@@ -1,6 +1,6 @@
 // Passes the request on to fn_7100424b50 when the object is above its target's position by more
 // than the component's offset (at 0x10c of the setup at 0x50) and horizontally further away than its
-// limit (at 0x108); otherwise answers false.
+// limit (at 0x108); otherwise answers false. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoCommanderAirAttack.h"
 #include "game/UnkActor.h"
 #include "types.h"

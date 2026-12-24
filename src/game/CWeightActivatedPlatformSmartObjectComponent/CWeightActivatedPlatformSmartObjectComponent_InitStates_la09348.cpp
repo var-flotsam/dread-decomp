@@ -1,7 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): fn_7100a09348 sets up the
 // platform's state machine (+0x180): registers its seven states (each once, by id) and binds their callbacks
 // to the platform, fills the registry map at +0x560 under the owner's name, and caches a name's hash at +0x5a0.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "types.h"

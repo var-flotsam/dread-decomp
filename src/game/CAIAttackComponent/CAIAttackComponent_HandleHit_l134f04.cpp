@@ -1,6 +1,7 @@
 // CAIAttackComponent unit (tools/tu_map.py unit 2705): a hit on a target. While the target slides through a
 // floor tunnel, a hit is refused (6) when the owner's collision is among what the target's shape touches. A
-// landed hit (1) is passed on to the attack, the AI and the weapon. Names and layouts are placeholders.
+// landed hit (1) is passed on to the attack, the AI and the weapon.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

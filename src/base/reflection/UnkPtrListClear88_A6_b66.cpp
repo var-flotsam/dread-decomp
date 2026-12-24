@@ -1,5 +1,5 @@
 // base::reflection unit (tools/tu_map.py): clears the pointer at +0x88 of every element of a (data, count) list
-// of pointers. Names and layouts are placeholders.
+// of pointers. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkElem88_A6 {

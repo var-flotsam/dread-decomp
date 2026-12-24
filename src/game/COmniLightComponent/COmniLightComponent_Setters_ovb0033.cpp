@@ -1,7 +1,7 @@
 // COmniLightComponent's unit (tools/tu_map.py): three reflected setters that forward to the light
 // object behind the component (+0x58): a float and a bool to its member at +0x28 (fn_710020c9ac,
 // fn_710020c494), and a float raised to at least 0.01 into its +0x140 -> +0x78 object (+0x110).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU290.h"
 #include "types.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CRedenkiSwarmControllerComponent as its hold step and target read it: a flocking swarm controller

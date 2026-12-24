@@ -1,5 +1,6 @@
 // Unit 2565 (tools/tu_map.py): the destructor of a secondary base (vtable g_unk_7101aa9d38 at +0x18)
-// that holds a string id at +0 and calls no base destructor. Names are placeholders.
+// that holds a string id at +0 and calls no base destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU2563.h"
 

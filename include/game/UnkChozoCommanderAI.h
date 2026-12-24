@@ -1,7 +1,7 @@
 #pragma once
 
-// CChozoCommanderAIComponent (tools/tu_map.py unit 665), as far as its functions use it. Names and layouts
-// are placeholders.
+// CChozoCommanderAIComponent (tools/tu_map.py unit 665), as far as its functions use it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkActor;

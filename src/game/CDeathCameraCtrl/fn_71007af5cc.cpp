@@ -1,7 +1,7 @@
 // CDeathCameraCtrl unit (tools/tu_map.py): places the death camera along -z from the player, at most the
 // tuning's distance (+0x40 of its tuning) away, shifted by the target's offset when the target is a
 // "METROID" or "BOSS"; runs the base step and then follows the game manager's focus object through its
-// weak handle. Names and layouts are placeholders.
+// weak handle. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/CRntString.h"

@@ -1,6 +1,6 @@
 // CTunableAIManager's unit: wakes every AI in the manager's list, optionally skipping the Emmy and
 // central unit AIs, those their navigation group refuses and those outside the game's view.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

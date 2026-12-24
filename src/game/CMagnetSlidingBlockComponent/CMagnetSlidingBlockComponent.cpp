@@ -1,5 +1,6 @@
 // CMagnetSlidingBlockComponent's static initialiser: the unit header, the component's id, one bool
 // property, the class's registration, four names and the looping vibration file.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMagnetSlidingBlockComponent.h"

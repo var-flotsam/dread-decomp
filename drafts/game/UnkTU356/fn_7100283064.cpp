@@ -1,5 +1,5 @@
 // Unit 356 (navmesh query state): looks for a point where an agent's cells meet the query's target cells
-// and records it as the query's exit point. Names and layouts are placeholders.
+// and records it as the query's exit point. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkNavCellSide_l283064 {

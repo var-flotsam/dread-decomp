@@ -1,7 +1,8 @@
 // A table of counted resources (at 0) and string ids (at 8) sharing a count, cleared: the ids are
 // released, then the resources (fn_710001737c frees one whose count reaches zero), and the count
 // is zeroed; the arrays stay. The same code in the CMinimapManager::CTunableMinimapManager unit
-// (fn_7100eb346c) and the CCharClass unit (fn_71011ac8e8). Names and layouts are placeholders.
+// (fn_7100eb346c) and the CCharClass unit (fn_71011ac8e8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkResKey.h"
 #include "types.h"

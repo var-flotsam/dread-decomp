@@ -1,7 +1,7 @@
 // The string pool's insert: allocates a node for a string not in the pool yet, links it into
 // its bucket and fills its StringPoolEntry (reference count 1). With `copy` the pool keeps its
 // own heap copy of the string; otherwise it points at the caller's. Layouts in
-// base/global/StringPool.h.
+// base/global/StringPool.h. Inferred names, layouts and comments are unchecked unless marked.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,5 @@
 // Unit 2565: constructor of an object holding an empty string id and a hash table whose buckets
-// all start as ones. Names and layouts are placeholders.
+// all start as ones. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 #include <new>
 

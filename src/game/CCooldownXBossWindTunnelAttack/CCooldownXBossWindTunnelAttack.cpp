@@ -1,6 +1,6 @@
 // Two identical constructors in the CCooldownXBossWindTunnelAttack unit (fn_71004cb480,
 // fn_71004cc988): the base constructor fn_71004c1894, the vtable, then cleared fields from +0x68 to
-// +0x90. Names and layouts are placeholders.
+// +0x90. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCooldownXBossAttack.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
 #include "types.h"

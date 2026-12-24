@@ -2,7 +2,8 @@
 // base step (fn_7100a55ac8), with the flag at +0x10 set it points the rail camera controller (when the
 // holder's controller for the id at +0x1d30 of the id table is a CRailCameraCtrl) at the +0x30 part of the
 // rail component of the entity at +8, then switches to that id; with the flag clear it runs
-// fn_7100a4dffc on the holder and switches to the id at +0x17e0. Names and layouts are placeholders.
+// fn_7100a4dffc on the holder and switches to the id at +0x17e0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"

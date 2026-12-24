@@ -2,7 +2,7 @@
 // member at +0x58 (a polymorphic object) drops its counted reference (+0x90), falls back to its
 // base's vtable and frees its callback array (+0x60, each callback destroyed through its manager's
 // +0x40); the deferred-set entry at +0x40 is removed (fn_71004f3ea4); then the component's base
-// destructor runs (fn_71010c4194). Names and layouts are placeholders.
+// destructor runs (fn_71010c4194). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"

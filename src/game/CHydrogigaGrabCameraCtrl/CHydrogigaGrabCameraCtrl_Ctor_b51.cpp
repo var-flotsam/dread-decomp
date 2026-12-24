@@ -1,7 +1,7 @@
 // CHydrogigaGrabCameraCtrl (unit 1324): the constructor. The base constructor (fn_71010ed044), the
 // vtable, two empty string ids with cleared words after them (+0x1d8 and +0x1f8; the shape of
-// CNailuggerAcidBallMovementComponent_b40.cpp), then the base fields it overrides. Names and
-// layouts are placeholders.
+// CNailuggerAcidBallMovementComponent_b40.cpp), then the base fields it overrides.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"
 #include "types.h"

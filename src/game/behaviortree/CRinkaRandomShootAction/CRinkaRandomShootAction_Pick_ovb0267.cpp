@@ -2,7 +2,7 @@
 // weights at +0x30, +0x34 and +0x38; a draw in [0, 1] scaled by their sum, or used as it is when the sum
 // is not positive: below 0.33, below 0.66, else the third) and hands the pick, with the action's slot
 // (+0x2c), to the owner's central-unit AI component (fn_7100405d58). A negative slot fails (6); a weight
-// that is zero is never picked. Names and layouts are placeholders.
+// that is zero is never picked. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

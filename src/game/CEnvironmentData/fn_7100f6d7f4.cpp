@@ -1,6 +1,7 @@
 // Assignment of a pair of a value and a record (held in place or by reference, state 2) from
 // another such pair, in CEnvironmentData's unit: the same as fn_7100eaee5c
 // (src/base/reflection/fn_7100adae44.cpp) with this unit's record.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

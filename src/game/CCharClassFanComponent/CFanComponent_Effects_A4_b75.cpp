@@ -2,7 +2,8 @@
 // object (+0xae0): drops the old one (fn_7101153c6c), and when the effect's file path id in the description (+0xb00)
 // is not empty, creates it (fn_71011520a8, kind 3), places it with the default offsets (fn_710115217c) and scales its
 // node by the fan's size over a constant (fn_7100207be8). The steam jet's pair is
-// src/game/CCharClassSteamJetComponent/CSteamJetComponent_Effects_A4_b75.cpp. Names and layouts are placeholders.
+// src/game/CCharClassSteamJetComponent/CSteamJetComponent_Effects_A4_b75.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFXComponent.h"

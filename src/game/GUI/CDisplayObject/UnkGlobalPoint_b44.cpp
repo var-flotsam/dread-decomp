@@ -1,7 +1,7 @@
 // GUI::CDisplayObject: the inverse of fn_71011cf12c (UnkLocalPoint.cpp): a point taken out of the
 // object's local space, after stale derived state is brought up to date (fn_71011cee40): moved by the
 // object's position (+0x40), multiplied by its scale (+0x54, +0x58), then turned by its angle (+0x48),
-// a result the original drops. Names and layouts are placeholders.
+// a result the original drops. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"

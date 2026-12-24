@@ -1,7 +1,8 @@
 // CAbilitySpeedBooster's unit (tools/tu_map.py): the ability's stop. After CAbility's (fn_71002f9f18) it
 // resets the model colour of the player and of the camera's actor, switches the boost state machine (+0x3a8)
 // to state 2 ("none" is 4), stops the owner's boost animation and records whether the owner faces forward
-// (+0x3a0), and, unless fn_7100df5a4c says otherwise, clears two timeline keys. Names and layouts are placeholders.
+// (+0x3a0), and, unless fn_7100df5a4c says otherwise, clears two timeline keys.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"

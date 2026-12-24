@@ -1,6 +1,6 @@
 // Copy of fn_71002cc5dc (src/game/UnkUnit395/UnkUnit395_BlockArrayEnd_b49.cpp) in
 // CCharClassRodomithonXAIComponent's unit: End (slot 0x168) of a reflected array of 16-byte plain
-// elements, as base::refl_End. Names are placeholders.
+// elements, as base::refl_End. Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkClone.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"

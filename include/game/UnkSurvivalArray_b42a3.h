@@ -1,6 +1,7 @@
 #pragma once
 
-// One of the boss rush and survival configuration's arrays. Names and layouts are placeholders.
+// One of the boss rush and survival configuration's arrays.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

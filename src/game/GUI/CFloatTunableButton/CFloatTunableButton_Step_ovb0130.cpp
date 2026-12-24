@@ -1,4 +1,5 @@
-// GUI::CFloatTunableButton's unit (tools/tu_map.py, unit 1676). Names and layouts are placeholders.
+// GUI::CFloatTunableButton's unit (tools/tu_map.py, unit 1676).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

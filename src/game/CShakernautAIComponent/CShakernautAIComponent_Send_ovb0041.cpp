@@ -2,7 +2,7 @@
 // sends id 4 (mode at +0x14804 zero) or 8 to the owner's (+0x30) controller (+0x220) through fn_71011785a8.
 // fn_71006b14ec: an impact record takes its point, the target's three values (+0x240, +0x10, +0x728..), and
 // spawns its effect (g_unk_7172706450) at the point, turned half a turn when the transform's z axis points left.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

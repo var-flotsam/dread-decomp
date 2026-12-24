@@ -2,7 +2,7 @@
 // argument; then in mode 2 (+0x390) with the word at +0x530 clear, takes the position of fn_7100739c64's
 // object (fn_7100745e24) and asks fn_710073fea8 for a point within 50 of it; when it finds one, the
 // point goes to the record at +0x31c (fn_7100737d4c, its flag set), fn_710073f7bc gets 1 and +0x568
-// becomes 1.5. Names and layouts are placeholders.
+// becomes 1.5. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkSwarmPoint_b65a4.h"
 #include "game/UnkSwarmRecord_b65a4.h"

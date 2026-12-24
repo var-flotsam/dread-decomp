@@ -1,6 +1,6 @@
 // CNailongThornsAttack's unit. fn_710060b274: the attack can start when CAttack's test passes and, unless
 // the owner's flag at +0xec is set, a freshly picked string id (fn_710060b344, moved into +0x78) is not the
-// global empty id. Names and layouts are placeholders.
+// global empty id. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 #include "game/CAttack.h"

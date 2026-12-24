@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): starts an action instance on its owner: points its event walks at the action's and
 // its first segments' lists, plays the segment under the start frame and tells the owner; an action that is over
-// at once ends right away. Names and layouts are placeholders.
+// at once ends right away. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/global/timeline/TLayers.h"

@@ -1,6 +1,7 @@
 // CItemLifeComponent unit (tools/tu_map.py unit 1379): the item takes a hit. A "HUSK" hit hides the model parts
 // named for the husk collider's suffix; a "HIT" hit counts only when it lands on a matching enabled collider; any
-// other hit takes damage. A counted hit tints the item, or kills it on the last one. Names and layouts are placeholders.
+// other hit takes damage. A counted hit tints the item, or kills it on the last one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

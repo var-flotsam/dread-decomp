@@ -1,6 +1,6 @@
 // CChozoCommanderKiStrikeAttack's unit: starts the attack. Plays the opening action on the owner, then on the
 // actor it acts against picks the near or far strike by distance, records the phase and applies the settings'
-// slow-motion entry if it has one. Names and layouts are placeholders.
+// slow-motion entry if it has one. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharacterMovement.h"
 #include "game/CChozoCommanderKiStrikeAttack.h"

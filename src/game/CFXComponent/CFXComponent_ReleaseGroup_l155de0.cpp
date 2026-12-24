@@ -1,6 +1,6 @@
 // CFXComponent's unit: releases every effect of the named group the message names, then erases the
 // group from the component.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "types.h"

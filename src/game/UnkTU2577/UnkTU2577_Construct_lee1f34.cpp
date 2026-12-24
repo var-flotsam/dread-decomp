@@ -1,5 +1,6 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): the manager's constructor. Every list starts empty, the
-// path list with room for 18 paths, then the sub-area group names are set up. Names and layouts are placeholders.
+// path list with room for 18 paths, then the sub-area group names are set up.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkDestructors.h"

@@ -1,6 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack unit: unless the owner's animation is in a recoil track or one of two
 // states, turns the cannon angle toward its target at a full turn per second, wraps it to (-pi, pi] and
-// writes it in degrees to the animation's property bag. Names and layouts are placeholders.
+// writes it in degrees to the animation's property bag.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "types.h"
 #include "base/global/CStrId.h"

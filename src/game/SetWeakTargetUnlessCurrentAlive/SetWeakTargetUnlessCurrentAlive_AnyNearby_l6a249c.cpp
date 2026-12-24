@@ -1,6 +1,6 @@
 // Unit 1038 (tools/tu_map.py): fn_71006a249c says whether any entity in the list at +0x270, other than the
 // target itself, lies within twice the target's radius plus 20, optionally leaving out those that face away from it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "types.h"
 

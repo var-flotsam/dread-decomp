@@ -1,6 +1,6 @@
 // CEnemyMovement unit: handles a movement request. Requests for state 0 or "none" (5) go to the current state;
 // others notify the change callback, go to the requested state and switch the state machine at +0x838 to it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/CEnemyMovement.h"
 #include "types.h"

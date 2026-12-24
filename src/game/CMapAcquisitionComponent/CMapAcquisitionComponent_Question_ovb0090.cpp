@@ -2,7 +2,7 @@
 // GUI composition (the game manager's +0x2258, its +0x10) with "#GUI_SAVESTATION_QUESTION", accept and
 // back texts and two callbacks on the component: after the delay at +0x804 runs out (fn_7100a86138,
 // callbacks fn_7100a88610/fn_7100a8861c) and directly (fn_7100a86d00, callbacks
-// fn_7100a88640/fn_7100a88644). Names and layouts are placeholders.
+// fn_7100a88640/fn_7100a88644). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"

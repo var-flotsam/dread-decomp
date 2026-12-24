@@ -1,6 +1,6 @@
 // GUI::CModel3D's unit (unit 2753 of tools/tu_map.py, the name from reflection): two copies of its
 // constructor over the display object's (fn_71011cce1c, game/UnkGuiDisplayObject.h); the second
-// ends by calling the object's vf_0x18. Names and layouts are placeholders.
+// ends by calling the object's vf_0x18. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntString.h"

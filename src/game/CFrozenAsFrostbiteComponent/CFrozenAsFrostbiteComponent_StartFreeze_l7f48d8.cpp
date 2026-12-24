@@ -1,6 +1,6 @@
 // CFrozenAsFrostbiteComponent's unit: the frostbite freeze start. Tints the actor, replaces the ice objects
-// (one per part of the definition), sorts them and shows effects on two of them. Names and layouts are
-// placeholders.
+// (one per part of the definition), sorts them and shows effects on two of them.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "game/CAIManager/CTunableAIManager.h"

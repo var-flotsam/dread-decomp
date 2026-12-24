@@ -1,7 +1,8 @@
 // CNailongAIComponent's unit (tools/tu_map.py 937): after the AI component's fn_7101105c94, when `actor` is
 // the owner's (+0x30) actor (fn_7100d7c990) and the owner's animation component (+0x220) plays none of
 // four track classes (fn_710117b348), sends the animation component the hit track for where the actor
-// is: in front, behind, above or below the owner (mode 0, UnkSpitSend). Names are placeholders.
+// is: in front, behind, above or below the owner (mode 0, UnkSpitSend).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

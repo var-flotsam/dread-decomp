@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 110: geometry tests. Whether a sphere (centre `p`, `radius`) touches an
 // axis-aligned box, by the distance from the centre to its closest point in the box; and whether a
-// direction lies between two segments' unit normals (fn_7100125e78 inlined). Names are placeholders.
+// direction lies between two segments' unit normals (fn_7100125e78 inlined).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

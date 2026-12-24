@@ -1,6 +1,6 @@
 // Unit 1461 (tools/tu_map.py, near CSamusGrappleMovementState): after the base step, tells the owner
 // g_unk_710164b368 (fn_7100d7c94c), requests state 1 from the state machine at +0x188 (none is 5), then drops
-// the reference held at +0xb18 and clears +0xb88. Names and layouts are placeholders.
+// the reference held at +0xb18 and clears +0xb88. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CSamusMovementState/CParams.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"

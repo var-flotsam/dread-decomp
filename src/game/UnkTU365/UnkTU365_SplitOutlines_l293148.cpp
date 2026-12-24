@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): reports the edges of a set of polygons and the
 // parts of other outlines inside them to a callback that collects the segments left open, so that they can be
-// chained into polygons again. Names and layouts are placeholders.
+// chained into polygons again. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"

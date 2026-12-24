@@ -1,7 +1,7 @@
 // CCharClassChozoCommanderSentenceSphereMovementComponent's unit (tools/tu_map.py unit 669): runs the
 // movement base's handler (fn_7100ac4ec0) and, when it succeeds and its first argument is the
 // owner's (+0x30) target (fn_7100d7c990), calls fn_710045c5e8 with 1. Returns the base's result.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CChozoCommanderSentenceSphereMovementComponent.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"

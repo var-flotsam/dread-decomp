@@ -1,5 +1,5 @@
 // game::logic::collision::CCollider's unit (2503): reflection helpers with the same code as other units'.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../UnkMovedArray_b52.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

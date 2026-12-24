@@ -1,8 +1,8 @@
 // CCharClassFrozenComponent (the name from reflection): the in-place constructor its reflection descriptor points
 // to (fn_0x28). After the char class base constructor (fn_71011acd10) it sets the vtable, clears +0x58, copies the
 // global empty string id (base::global::CStrId::Empty()) into the eight ids at +0x60, then makes the post-construction virtual
-// call (slot 3). Defined under the `void()` symbol src/reflection/CCharClassFrozenComponent.cpp declares. Names
-// and layouts are placeholders.
+// call (slot 3). Defined under the `void()` symbol src/reflection/CCharClassFrozenComponent.cpp declares.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

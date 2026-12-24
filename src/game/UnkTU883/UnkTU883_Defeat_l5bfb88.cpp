@@ -1,6 +1,7 @@
 // CHydrogigaAIComponent's unit: what the component does when Hydrogiga is defeated: sends the
 // "#MLOG_DEFEAT_BOSS_HYDROGIGA" message, resets the collisions, stops the player's object, the dropped
-// items and the component, fades two music slots and runs the owner's defeat step. Names and layouts are placeholders.
+// items and the component, fades two music slots and runs the owner's defeat step.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"

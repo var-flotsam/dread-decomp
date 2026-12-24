@@ -2,6 +2,7 @@
 // (the comments are adapted from the original's): fn_710011ab88, fn_710011ac48, fn_710011b010, fn_710011b0d0. A value
 // and an optional external array, with a pair referring to both: assignment copies the value and the array pointer and
 // rebinds the pair. The in-place array (followed by 0x20 more bytes) frees its storage.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkFreedVectorRecord.h"

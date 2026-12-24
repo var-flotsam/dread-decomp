@@ -1,7 +1,7 @@
 // Unit 399 (tools/tu_map.py): a destructor: deletes the objects of the keyed table at +0x78 (and
 // releases its ids), the objects of the vector at +0xa0, drops the counted resource at +0x118,
 // frees the two key/value tables at +0xc8 and +0xf0, then the keyed table and the object at +0x70,
-// and runs the base destructor. Names and layouts are placeholders.
+// and runs the base destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"

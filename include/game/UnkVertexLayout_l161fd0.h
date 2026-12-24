@@ -2,7 +2,7 @@
 
 // A vertex layout of the device layer (tools/tu_map.py unit 182): up to 16 bound elements (vertex
 // buffers), the NVN attribute and stream states built from them (fn_7100161fd0), and the memory the
-// buffers live in. fn_7100161800 makes one current. Names and layout are placeholders.
+// buffers live in. fn_7100161800 makes one current. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkNvnVertexAttribState {

@@ -4,8 +4,9 @@
 // is `owner`, and `skip` is false, it notifies the owner object (+0x30) and passes the component to
 // fn_7101199818. fn_7100600194: a stage step that resets the owner's component at +0x278 (vtable slot
 // 0x178), gives the actor five timeline keys, passes every object of two lists (fn_710060694c,
-// fn_7100604664) to fn_7100606964 and fn_7100604cc0, and runs the next scenario script. Names and layouts
-// are placeholders. fn_71005ff9c0: passes every object of four lists to their functions and hands the
+// fn_7100604664) to fn_7100606964 and fn_7100604cc0, and runs the next scenario script.
+// Inferred names, layouts and comments are unchecked unless marked.
+// fn_71005ff9c0: passes every object of four lists to their functions and hands the
 // component, with the callback fn_7100602164, to fn_71011995c0. fn_71005ff92c: whether any object of the
 // list fn_71009526a4 is a CKraidSpikeMovablePlatformComponent. fn_71005fbdb0: initialisation; runs the
 // base step, keeps the owner's object at 0x14a30 when it is a CCharClassKraidAIComponent, and registers

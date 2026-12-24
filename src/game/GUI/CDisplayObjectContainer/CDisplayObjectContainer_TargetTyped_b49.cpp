@@ -2,7 +2,8 @@
 // (src/game/logic/collision/CCollider/CCollider_TargetTyped_b46.cpp) for this class. The object a weak
 // handle refers to, paired with its dynamic type descriptor (the class's static descriptor refined
 // twice), or with the static descriptor alone when there is none. The class getter runs once per
-// branch, through a second function the linker folded into it. Names are placeholders.
+// branch, through a second function the linker folded into it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/GUI/CDisplayObjectContainer.h"

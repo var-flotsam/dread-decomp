@@ -1,7 +1,7 @@
 // GUI::CPowerDescriptionButton's unit (tools/tu_map.py unit 1710): the description setter (fn_7100b62f9c: the
 // string id at +0x308, shown on the button's label and refreshed when not empty) and the destructor
-// (fn_7100b6308c: the two ids, the two strings, then GUI::CButton's destructor fn_71011bf1a4). Names and
-// layouts are placeholders.
+// (fn_7100b6308c: the two ids, the two strings, then GUI::CButton's destructor fn_71011bf1a4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

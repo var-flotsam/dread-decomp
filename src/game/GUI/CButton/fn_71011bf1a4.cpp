@@ -1,5 +1,6 @@
 // Destructor of a GUI class: releases a refcounted pointer, unregisters from a deferred set,
 // releases four string ids, then runs the base destructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "game/GUI/CButton.h"

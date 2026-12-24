@@ -1,6 +1,6 @@
 // CPlaythrough's unit: replaces the owned record stored for a key in a flat map (parallel value
 // and key arrays) with the one passed in, then destroys the old record (its owned object at +0x30,
-// its string id at +0x8) and frees it. Names are placeholders.
+// its string id at +0x8) and frees it. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

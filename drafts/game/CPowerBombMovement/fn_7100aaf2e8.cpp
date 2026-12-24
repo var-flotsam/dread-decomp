@@ -1,7 +1,7 @@
 // CPowerBombMovement unit (tools/tu_map.py, unit 1612): where the power bomb is placed and how it is turned.
 // The ground's normal under the actor is found (along its velocity, from its ground state, or by a short
 // horizontal then vertical cast), the bomb's base placement runs, the bomb is pushed back along the normal
-// and tilted to it. Names and layouts are placeholders.
+// and tilted to it. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVector.h"

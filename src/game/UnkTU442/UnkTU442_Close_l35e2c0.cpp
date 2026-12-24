@@ -1,6 +1,6 @@
 // Unit 442: closes a path with a segment that runs from where its last leg ends to where its first
 // leg starts, adding the segment's length and its element. Any other segment is ignored.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkElem.h"

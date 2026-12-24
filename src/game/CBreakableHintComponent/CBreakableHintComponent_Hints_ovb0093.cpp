@@ -7,7 +7,8 @@
 // component's shape (fn_7100752208); the update (fn_71007527ac: entering the shape marks the component,
 // and while the player stands in it in state 3 a 0.6 s timer runs out into fn_7100e9d654 unless the
 // minimap table holds a zero); and the load from the scenario's blackboard section (fn_7100751ffc: the
-// BREAKABLE_HINTS property, a map of entity ids to flags). Names and layouts are placeholders.
+// BREAKABLE_HINTS property, a map of entity ids to flags).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/DeferredSet.h"

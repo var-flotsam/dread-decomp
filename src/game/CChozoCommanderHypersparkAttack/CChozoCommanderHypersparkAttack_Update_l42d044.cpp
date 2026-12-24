@@ -1,6 +1,6 @@
 // CChozoCommanderHypersparkAttack's unit (tools/tu_map.py): the attack's update. Steps the commander through the
 // wind-up, the dash and the landing by playing each stage's action, reports the distance left to the owner's
-// effect sink and runs the base update. Names and layouts are placeholders.
+// effect sink and runs the base update. Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/math/CVector.h"

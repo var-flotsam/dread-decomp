@@ -1,5 +1,5 @@
 // A Lua binding: reads a string argument, asks the game manager about the string id built from it
-// (fn_7100deb830) and pushes the integer answer. Names are placeholders.
+// (fn_7100deb830) and pushes the integer answer. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2677.h"

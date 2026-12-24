@@ -1,6 +1,6 @@
 // navmesh::CNavMesh: follows the sides in line with a side of a cell and adds up their lengths: those of the first
 // sides that fn_71002afc84 accepts, and those of all. Where the line ends with every side accepted, it goes on in
-// the neighbour across the last side. Names and layouts are placeholders.
+// the neighbour across the last side. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"

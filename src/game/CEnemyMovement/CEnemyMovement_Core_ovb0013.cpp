@@ -1,7 +1,7 @@
 // CEnemyMovement's unit (unit 2686 of tools/tu_map.py): its constructor and destructor, update, message and
 // contact handlers, direction and probe helpers, and the deferred pointer list next to it. The state machines
 // at +0x700 and +0x838 and the listener at +0x1be8 are spelled out only as far as these functions touch them.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "UnkClone.h"
 #include "base/UnkCountedDeferredSet.h"

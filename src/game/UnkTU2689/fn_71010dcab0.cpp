@@ -1,6 +1,6 @@
 // Unit 2689 (CPlayerMovement hint): with the player busy, finds the collision component of the actor behind
 // the argument, takes its record's linked object and asks the frost-bite component whether it is frozen but
-// not thawing. Names and layouts are placeholders.
+// not thawing. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFrozenComponent.h"

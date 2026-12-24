@@ -1,6 +1,7 @@
 // CDoorLifeComponent unit (tools/tu_map.py, the name from reflection): a reflected query: stores the
 // answer of fn_71008d5c1c as a bool in the value `out` (in place when it already holds a compatible
-// type, else by resetting and rebuilding it) and reports success. Names are placeholders.
+// type, else by resetting and rebuilding it) and reports success.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

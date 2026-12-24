@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkSelf_710048a194: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkSelf_710048a194: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkSelf_710048a194 {

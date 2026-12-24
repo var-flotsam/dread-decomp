@@ -1,6 +1,6 @@
 // CMorphBallLauncherComponent's unit: starts a launch. It copies the linked actor's position, takes over its input
-// and an ability, sends the animations their actions and resolves the launched target. Names and layouts are
-// placeholders.
+// and an ability, sends the animations their actions and resolves the launched target.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

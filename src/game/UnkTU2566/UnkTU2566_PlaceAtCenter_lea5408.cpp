@@ -1,6 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): adds a marker (fn_7100ea5584) 100 below the centre of
 // the area's part at `index`, or of the shown rectangle when the area has no record. Returns the marker's key.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"

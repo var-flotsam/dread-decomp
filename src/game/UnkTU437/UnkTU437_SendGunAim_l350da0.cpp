@@ -1,6 +1,6 @@
 // Unit 437 (CAimComponent): while the owner has the central unit energy item or the tunable flag is set, starts
 // and stops the aim's action on the owner's animation as the gun's flag (+0x128) changes, with its camera
-// effect. Names and layouts are placeholders.
+// effect. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

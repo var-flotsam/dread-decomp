@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::color::CColor4F. The name and size (0x10) come from reflection (refl_GetType

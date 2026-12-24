@@ -1,7 +1,8 @@
 // CCharClassShootActivatorHidrogigaComponent unit (tools/tu_map.py): resolves the lazily resolved handle at
 // +0x5f8 (source at +0x5c8; state at +0x5f0 is 1 until the handle takes its value and 2 after; the shape of
 // CMagmaKraidScenarioControllerComponent_b45.cpp's fn_710091793c) and stores `value` at +0x2f8 of what
-// fn_7100897b0c finds for the object the handle names. Names and layouts are placeholders.
+// fn_7100897b0c finds for the object the handle names.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "base/UnkDestructors.h"

@@ -1,5 +1,6 @@
 // CAudioComponent's unit (tools/tu_map.py unit 1148): sets the volume of the categories a mask selects,
-// rescaling the playing sounds of each category to fit. Names and layouts are placeholders.
+// rescaling the playing sounds of each category to fit.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/snd/SoundHandle.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkSoundHandleTable.h"

@@ -2,7 +2,8 @@
 // the timer at +0x34 runs up to the value at +0xf0 of the object at +0x28; each time it gets there
 // fn_710063d920 runs, the timer restarts and the count at +0x38 drops; at zero the flag clears and the
 // owner's (+0x8) sub-object at +0x220 is sent hash 0xb60395f638ac5184 under the usual track kind with
-// mode 1 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// mode 1 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"

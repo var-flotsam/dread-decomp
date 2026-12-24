@@ -1,6 +1,6 @@
 // CDropComponent unit (tools/tu_map.py unit 1223): picks what an actor drops: sets the drop kinds' weights from
 // the drop values and what the player lacks, balances them, and draws one kind within the limits (or past them
-// when nothing is left under them). Names and layouts are placeholders.
+// when nothing is left under them). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): while the E.M.M.I. follows a path upright, looks along the navigation mesh
 // for the next place where the passage changes its width, and stores its kind and the end of the side it is at.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"

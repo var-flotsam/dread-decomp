@@ -1,7 +1,7 @@
 // Unit 99 of tools/tu_map.py (base::snd::CSoundSystemATK's range): fn_7100102a40 starts the sound of an
 // id: it adds the id to the sound map at +0x4007d0 when missing, makes the id's sound from the engine heap
 // (or resets the one it has), prepares it from the resource the request names and starts it, telling the
-// sound thread what happened. Names and layouts are placeholders.
+// sound thread what happened. Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

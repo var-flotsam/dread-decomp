@@ -1,6 +1,6 @@
 // CWeightActivatedPlatformSmartObjectComponent unit: fn_7100a09bf8 sets the linked object's colour slot (+0x174) to
 // white, with an alpha that follows the given value, when the object's user is busy or the value is not near zero.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/UnkSlots.h"

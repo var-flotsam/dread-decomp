@@ -2,7 +2,7 @@
 
 // CAnimTreeNode: functions of this translation unit that other files call (tools/tu_map.py unit 404,
 // 0x71002df4e8-0x71002dfd50). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAnimTreeNode_ovb0097;

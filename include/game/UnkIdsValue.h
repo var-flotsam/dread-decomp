@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkIdsValue: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkIdsValue: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHandleCallbackSet.h"
 #include "types.h"
 

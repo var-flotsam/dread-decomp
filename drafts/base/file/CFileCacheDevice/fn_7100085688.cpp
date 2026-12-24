@@ -1,7 +1,7 @@
 // base::file::CFileCacheDevice unit (tools/tu_map.py unit 62): loads the size cache from an open
 // file. The file holds a count, then that many 12-byte records (a 64-bit key and a 32-bit size),
 // each put into the cache's chained hash set; a short or truncated file leaves the cache empty and
-// unloaded. Names and layouts are placeholders.
+// unloaded. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkHashMap.h"
 #include "base/file/UnkFileCacheSet.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Destructor of a large object: runs its shutdown helper, releases two refcounted pointers and
 // nine registrations (each removes itself from the set it was added to), then destroys the
 // secondary base at +0x10, which clears its inline array of 0x120-byte polymorphic elements.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"

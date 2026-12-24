@@ -1,7 +1,7 @@
 // CWeightActivableMovablePlatformComponent unit (unit 1432 of tools/tu_map.py): the destructor,
 // fn_7100952fec. The vtable (g_unk_7101a849b8) is stored, the string-id table at +0x290
 // (base/UnkStrIdTable.h) reset and its arrays freed, the string ids at +0x288 and +0x270 released,
-// then the base destructor (fn_71009516e0) runs. Names and layouts are placeholders.
+// then the base destructor (fn_71009516e0) runs. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"

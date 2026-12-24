@@ -1,5 +1,5 @@
 // The deleting destructor of the class fn_7100086d7c destroys (vtable unk_7101a1aeb0): the same
-// body, then the object is freed (fn_7100083c00).
+// body, then the object is freed (fn_7100083c00). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

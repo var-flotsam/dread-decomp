@@ -1,6 +1,6 @@
 // game::logic::collision::CCircleShape2D unit (tools/tu_map.py): the circle's box in the world, its centre (the
 // origin) moved by a transform's translation and grown by the radius (+0xa8), at the translation's z.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

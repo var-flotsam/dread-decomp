@@ -1,7 +1,7 @@
 // CThermalRoomFX: its constructor (fn_710087c0a4). The activatable part (the component base
 // constructor fn_71010c4148, CActivatableComponent's vtable, the string-id list at +0x40
 // (fn_71007b1528), a cleared flag and word), then its own vtable and the class-entry pass of
-// base::core::CBaseObject (fn_7100023854). Names and layouts are placeholders.
+// base::core::CBaseObject (fn_7100023854). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CComponent.h"

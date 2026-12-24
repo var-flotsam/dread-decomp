@@ -1,7 +1,7 @@
 // Constructor of a component in the CCharClassKraidAIComponent unit (the shape of fn_710044e048):
 // the boss base constructor, the vtable, then eleven members constructed in place (the launch
 // patterns of src/game/CAcidBlobsLaunchPattern among them) and three flags. The fields are
-// addressed by offset; names are placeholders.
+// addressed by offset; inferred names, layouts and comments are unchecked unless marked.
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkBossAIComponent.h"
 #include "types.h"

@@ -2,7 +2,8 @@
 // at 0x149a0 when it is a CCharClassScorpiusAIComponent (null otherwise), and registers eight embedded
 // entries in the list at 0x1618 (the count, then the entries), each initialised from its part of that
 // object. Returns bit 0 of the base step's result. The same shape as fn_71005fbdb0 in
-// src/game/CKraidAIComponent/CKraidAIComponent_b40.cpp. Names and layouts are placeholders.
+// src/game/CKraidAIComponent/CKraidAIComponent_b40.cpp.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

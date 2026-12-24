@@ -1,5 +1,5 @@
 // Unit 54: a matrix with its translation cleared and its rotation columns scaled to unit length
-// (a zero-length column is left as it is). Names and layouts are placeholders.
+// (a zero-length column is left as it is). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

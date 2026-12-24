@@ -2,7 +2,8 @@
 // has its constructor and layout; this one sits in unit 1691 of tools/tu_map.py): the parts are
 // destroyed last to first (each: its own vtable, its description's string holder freed and destroyed,
 // its name destroyed, then the part base's vtable and its reflected value), then the part list (its
-// vtable, cleared), then the music trigger base (fn_71011867d4). Names and layouts are placeholders.
+// vtable, cleared), then the music trigger base (fn_71011867d4).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1691.h"

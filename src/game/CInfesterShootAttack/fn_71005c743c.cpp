@@ -1,5 +1,6 @@
 // CInfesterShootAttack (reflection: size 0x60): its copy constructor (fn_71005c743c) and move
 // constructor (fn_71005c7508), both the implicit copy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAttack.h"
 
 #include <new>

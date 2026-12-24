@@ -14,7 +14,7 @@
 // - fn_710050a1b0 places both effects at a point of the screen, facing the camera.
 // - fn_710050c06c sets the grab up (or, when the player can't be grabbed, gives control back).
 // - fn_71005091d4 says whether a navmesh side can be climbed for the grab.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

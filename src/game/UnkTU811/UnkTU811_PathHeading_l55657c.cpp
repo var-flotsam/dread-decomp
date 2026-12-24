@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): the unit direction of the first path found from one of the sides near a point
 // to another point: how it sets out, or how it arrives. Zero without such a path.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

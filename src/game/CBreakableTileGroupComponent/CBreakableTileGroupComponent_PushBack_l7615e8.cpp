@@ -1,5 +1,5 @@
 // CBreakableTileGroupComponent unit: appends a record (moved in) to the array of 0x48-byte records, growing
-// its capacity by the step when full. Names and layouts are placeholders.
+// its capacity by the step when full. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

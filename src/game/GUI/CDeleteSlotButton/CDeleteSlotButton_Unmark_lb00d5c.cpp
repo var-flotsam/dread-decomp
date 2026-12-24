@@ -1,6 +1,6 @@
 // GUI::CDeleteSlotButton's unit (tools/tu_map.py unit 1664): plays the button's sound and, unless the game
 // manager reports the slot's profile, clears the main menu's mark for the button's slot.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkDeleteSlotButton.h"

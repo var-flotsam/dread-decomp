@@ -1,6 +1,6 @@
 // CSluggerSpitAttack's unit: a message handler; for the spit id, a kind-3 message moves to state 2 and
 // aims with the owner's angles, a kind-1 message moves to state 4. Always returns true.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CSluggerSpitAttack.h"
 #include "game/UnkActor.h"

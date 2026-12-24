@@ -1,6 +1,6 @@
 // CDropterDiveAttack's unit: when the attack is active, sweeps a circle of radius 20 at the owner's position
 // 60 units along the owner's forward axis through the collision tree and returns whether it hits.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

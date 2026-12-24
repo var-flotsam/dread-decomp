@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): the action's step. Watches for the player,
 // then, by the AI's target state, runs the search, leaves the action, or goes to the point the AI remembers and
-// starts the search there. Names and layouts are placeholders.
+// starts the search there. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"

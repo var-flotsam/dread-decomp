@@ -1,5 +1,5 @@
 // Unit 2530 (tools/tu_map.py, no name hint): fills four parameters for preset 0 or 1 (zeros for any
-// other preset). Names and layout are placeholders.
+// other preset). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkPresetParams_b48a3 {

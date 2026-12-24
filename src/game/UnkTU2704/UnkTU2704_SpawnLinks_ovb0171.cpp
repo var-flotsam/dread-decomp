@@ -4,7 +4,7 @@
 // handle (its copy assignment fn_7101130850, the iterator value's move assignment fn_7101130dec and the two
 // equality tests fn_7101130c3c, fn_710113111c), the iterator sync of reflected values holding an
 // object (fn_710112d438, fn_710112d91c), the weak handle setter fn_7101127c24 and the setup from the two
-// resolved links (fn_710112b7c4). Names and layouts are placeholders.
+// resolved links (fn_710112b7c4). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBatalloonAIComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"

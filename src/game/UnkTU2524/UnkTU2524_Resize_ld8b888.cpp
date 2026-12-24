@@ -1,5 +1,5 @@
 // Unit 2524 (no reliable name): sets the id of a table of frame-timed slots, resizes the table and rescales its
-// total time by the new number of slots. Names and layouts are placeholders.
+// total time by the new number of slots. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"

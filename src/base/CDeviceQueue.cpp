@@ -1,5 +1,5 @@
 // base::file::CDeviceQueue: its destructors, adding a device, and the calls it forwards to its
-// devices.
+// devices. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CDeviceQueue.h"
 
 using base::file::CDeviceQueue;

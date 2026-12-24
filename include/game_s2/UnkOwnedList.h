@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A growable array of owned objects (each destroyed through its vtable slot at +0x10) and the

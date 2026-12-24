@@ -3,7 +3,8 @@
 // the minimap owner (the object behind the game manager world pointer) at raw offsets: the hidden
 // icon kinds (+0xd642c8) that callbacks show again, the kind ids (+0xd642f0), the keyed table
 // (+0xd643f0), the camera follow (fn_7100e910fc) and the blackboard properties it publishes
-// (fn_7100ea585c, fn_7100e9b6ac). Names and layouts are placeholders; the owner is declared by
+// (fn_7100ea585c, fn_7100e9b6ac). Inferred names, layouts and comments are unchecked unless marked;
+// the owner is declared by
 // src/game/CMinimapManager.cpp as UnkMinimapOwner, so the layouts here carry their own names and
 // are cast to it at the call sites.
 #include <new>

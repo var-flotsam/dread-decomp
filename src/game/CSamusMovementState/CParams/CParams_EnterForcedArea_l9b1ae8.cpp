@@ -1,6 +1,6 @@
 // CSamusMovementState's unit (1468): on entering, moves the owner's shape bounds by the animation's root motion and
 // switches on the first enabled CForcedMovementAreaComponent they overlap, then listens to the animation.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

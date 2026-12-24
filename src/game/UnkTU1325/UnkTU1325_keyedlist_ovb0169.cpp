@@ -1,5 +1,6 @@
 // Unit 1325 (no class hint): a keyed list (vtable g_unk_7101a7a548) of timed nodes: each holds a string id, a
-// timer, an inner list (vtable g_unk_7101a46040) of plain values and two flags. Names and layouts are placeholders.
+// timer, an inner list (vtable g_unk_7101a46040) of plain values and two flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CEmmyProtoAIComponent.h"

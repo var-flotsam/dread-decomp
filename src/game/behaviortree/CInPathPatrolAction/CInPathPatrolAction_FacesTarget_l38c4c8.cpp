@@ -1,6 +1,6 @@
 // behaviortree::CInPathPatrolAction's unit: whether the owner stands in the patrol box round its target and
 // faces the target. In mode 2 the box is first turned to the slope of the floor under the owner.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/RefCounted.h"

@@ -1,7 +1,8 @@
 // CShootActivatorComponent (unit of CCharClassShootActivatorComponent, tools/tu_map.py): the update. After the
 // base update, runs the activation timer (+0x4bc) down to zero within the duration (+0x4b0), calling slot 0x1f0
 // while it runs and 0x218 once it reaches the duration; while the sound fades (+0x570) lowers its volume with the
-// remaining share, and stops it on the owner when the fade is over. Names and layouts are placeholders.
+// remaining share, and stops it on the owner when the fade is over.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"

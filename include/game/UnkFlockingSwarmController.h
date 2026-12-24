@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // CFlockingSwarmControllerComponent (0x468 bytes, by reflection; base CSwarmControllerComponent) as the

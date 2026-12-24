@@ -1,6 +1,6 @@
 // CPolygonCollection2D: whether any polygon has an edge whose ends lie within a tolerance of a given
-// segment's ends (with `either_way`, also an edge running the other way). Names and layouts are
-// placeholders.
+// segment's ends (with `either_way`, also an edge running the other way).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"

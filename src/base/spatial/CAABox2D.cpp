@@ -1,7 +1,7 @@
 // base::spatial::CAABox2D's unit (tools/tu_map.py unit 106: 0x710010c7a4-0x710010d604; its class
 // registration is src/game_s1/fn_710010d540.cpp): an axis-aligned 2D box, its minimum corner then
 // its maximum corner.
-// Holds fn_710010d02c (a corner by index). Names and layouts are placeholders.
+// Holds fn_710010d02c (a corner by index). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Unit 299: constructor of a 0x138-byte scene content object: six pointer arrays with room for 0x80 entries,
-// an auxiliary object, a render object and three optional helpers. Names and layouts are placeholders.
+// an auxiliary object, a render object and three optional helpers.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

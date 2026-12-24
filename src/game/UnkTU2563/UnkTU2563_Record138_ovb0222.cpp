@@ -1,7 +1,8 @@
 // CMinimapData's unit (tools/tu_map.py unit 2563, no reliable name): sets the record at an index in a
 // base::global::CRntVector of 0x138-byte area records (destructor fn_7100e4e310 and move constructor fn_7100e51078,
 // both out of line): the array grows to the index (moving the records over) and the record is copy-assigned
-// member by member. Names and layouts are placeholders (siblings: src/game/CMinimapData/).
+// member by member. Inferred names, layouts and comments are unchecked unless marked
+// (siblings: src/game/CMinimapData/).
 #include <new>
 
 #include "base/global/CRntVector.h"

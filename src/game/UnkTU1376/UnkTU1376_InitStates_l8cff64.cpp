@@ -1,7 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): fn_71008cff64 runs the base state
 // setup, shows the door's two side effects (flipping one of them by which side is set), resets its three
 // colours, and registers its three states on the machine (+0x420) with their callbacks bound to the door.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"

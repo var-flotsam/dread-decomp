@@ -1,6 +1,7 @@
 // GUI::CDialogComposition's unit (tools/tu_map.py): opens a dialog page. Shows the text label with the given
 // text, hides the continue arrow, sends the page's event, posts the page's sound state, stores the page
-// parameters and slows the player's input for half a second. Names and layouts are placeholders.
+// parameters and slows the player's input for half a second.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

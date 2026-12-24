@@ -1,5 +1,5 @@
 // Dropped-item manager's unit (2562): the box around the active slots' positions, each widened by 100
-// on x and y; returns whether any slot was active. Names and layouts are placeholders.
+// on x and y; returns whether any slot was active. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

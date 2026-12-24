@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: plays a request on a track, restarting the track's
 // entry when the request names another path and stopping the track's queued requests when asked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkMask.h"

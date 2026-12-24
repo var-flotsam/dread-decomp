@@ -2,7 +2,7 @@
 
 // UnkTU2737: functions of this translation unit that other files call (tools/tu_map.py unit 2737,
 // 0x71011a50cc-0x71011a5efc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkScheduler_b0253;

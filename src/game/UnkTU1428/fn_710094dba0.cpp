@@ -2,7 +2,7 @@
 // (fn_71010d9638, then fn_710093ed64), keeps the touched shape when it is of kind 0x10 (else clears it)
 // and, when the touched element (fn_710012431c) changes, resets the roll axis from +0x154 if it lies
 // along the contact, keeps the element and runs fn_7100943f3c; then the base contact (fn_710097a664).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharacterMovement.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2689.h"

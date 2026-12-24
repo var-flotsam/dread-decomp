@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): renames an entity: takes it out of the registries, gives it
-// a free name made from `name`, then registers it again where it was. Names and layouts are placeholders.
+// a free name made from `name`, then registers it again where it was.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkSList.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntDictionary.h"

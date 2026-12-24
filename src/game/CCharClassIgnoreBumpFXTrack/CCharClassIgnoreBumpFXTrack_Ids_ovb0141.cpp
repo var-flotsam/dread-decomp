@@ -1,6 +1,7 @@
 // CCharClassIgnoreBumpFXTrack's unit (tools/tu_map.py): sets the string id at +0x18 and refills the id list at
 // +0x20 from the comma-separated pieces of the new id's text (the tokenizer fn_71000fc570 as in
-// src/base/UnkTunableRegistry.cpp), unless the id is the empty one. Names and layouts are placeholders.
+// src/base/UnkTunableRegistry.cpp), unless the id is the empty one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"

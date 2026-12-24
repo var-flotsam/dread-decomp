@@ -1,7 +1,7 @@
 // In unit 2567 of tools/tu_map.py (the minimap's items; src/game/CMinimapManager.cpp lays the item
 // out in full): whether an item is drawn, that is, it has an icon, the product of its alpha
 // modifiers' factors is positive (when it has any) and so is its size times its size modifiers'.
-// Only the members read here are laid out; names are placeholders.
+// Only the members read here are laid out; inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMinimapItemModifier {

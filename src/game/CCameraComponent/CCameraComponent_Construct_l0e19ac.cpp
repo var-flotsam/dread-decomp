@@ -1,6 +1,6 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the component's constructor. Builds the base
 // component, two node lists and a keyed id table, two interpolated slots and the camera state, then
-// resets both slots to their start values. Names and layouts are placeholders.
+// resets both slots to their start values. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "game/CCameraComponent.h"

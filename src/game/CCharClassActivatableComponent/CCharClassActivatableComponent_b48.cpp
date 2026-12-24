@@ -3,8 +3,8 @@
 // or fn_710024fb2c refuses; the property's name looked up in the key list at +0x58, count +0x60, values
 // at +0x50, as in CEventScenarioComponent_b46.cpp; the setter as in CDoorLifeComponent.cpp), then sets
 // +0x7c to 1 or 0 from it. fn_7100878570 is its reader: it marks the component loaded (+0x78) and, when
-// the flag is found, switches the entity at +0x18 to it (fn_7100232864) and sets +0x7c to 1. Names and
-// layouts are placeholders.
+// the flag is found, switches the entity at +0x18 to it (fn_7100232864) and sets +0x7c to 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

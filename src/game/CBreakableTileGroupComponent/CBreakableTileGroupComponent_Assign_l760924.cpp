@@ -1,6 +1,7 @@
 // CBreakableTileGroupComponent unit (unit 1167): TActorTileStatesMap's copy assignment (parallel arrays of
 // 16-byte-element arrays and string-id keys; the rest of its container code is in
-// CBreakableTileGroupComponent_Containers_ovb0028.cpp). Names and layouts are placeholders.
+// CBreakableTileGroupComponent_Containers_ovb0028.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

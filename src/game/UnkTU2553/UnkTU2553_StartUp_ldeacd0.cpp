@@ -1,6 +1,6 @@
 // CGameManager's unit: the game manager's start-up. It creates the managers it needs that don't exist yet and
 // runs their set-up, registers its seven modes, loads the system scripts, and builds the minimap manager.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

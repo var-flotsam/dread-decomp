@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The music manager object (0xf18 bytes), built by fn_7100fd3804 into a block the lazily created

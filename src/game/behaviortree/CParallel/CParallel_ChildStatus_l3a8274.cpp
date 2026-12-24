@@ -1,8 +1,8 @@
 // behaviortree::CParallel's unit: a child reports success (5) or failure (6). After the base node's own
 // handling (fn_7100394bd8) the child leaves the running list (+0x70) and is counted (+0xd8, +0xdc); once
 // the policy for that result (+0x58, +0x5c: one child or all of them) is met, the running children the tree
-// drops (fn_71003aad48) are removed and the result goes to the tree (fn_71003aac0c). Names and layouts are
-// placeholders.
+// drops (fn_71003aad48) are removed and the result goes to the tree (fn_71003aac0c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBehaviorTree.h"
 #include "types.h"

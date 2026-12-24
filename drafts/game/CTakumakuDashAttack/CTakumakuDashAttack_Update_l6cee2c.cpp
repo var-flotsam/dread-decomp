@@ -1,6 +1,7 @@
 // CTakumakuDashAttack's unit (tools/tu_map.py): counts the delay at +0x60 down and, once it is spent, sends
 // the owner's character class the attack's id when the flag at +0x64 is set, the target's life component is
-// gone, or the target is out of the range the life component gives. Names and layouts are placeholders.
+// gone, or the target is out of the range the life component gives.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/reflection/UnkReflStatics.h"

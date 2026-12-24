@@ -4,7 +4,8 @@
 // bone of the skeleton reached through +0x68/+0x70 (its +0x80), then marked full; the root node
 // (first of the array at +0x10/+0x18) is evaluated into it (slot 0x38) with the busy flag at
 // +0x60/+0x68 set, then every child of the array at +0xe8/+0xf0 whose weight (+0x8) is above zero
-// (slot 0x10); last the skeleton's dirty flag (+0x30) is cleared. Names and layouts are placeholders.
+// (slot 0x10); last the skeleton's dirty flag (+0x30) is cleared.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "types.h"
@@ -103,8 +104,8 @@ void fn_710014c0b8(UnkAnimTree_b0119<0>* self, UnkMatrixBuffer_b0119* out) { Eva
 // engine::render::anim::CSkeletalAnimTree's unit (tools/tu_map.py unit 150): fn_710014bb58 sets a
 // key's flag in the chained hash map at +0xa8 (the map fn_710014bdec reads; a missing key reads as
 // true): true erases the key's node (fn_710014bca8), false adds a node with the flag clear when the
-// key has none, at the front of its bucket and at the end of the list of all nodes. Names and
-// layouts are placeholders.
+// key has none, at the front of its bucket and at the end of the list of all nodes.
+// Inferred names, layouts and comments are unchecked unless marked.
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
 
 struct UnkMapNode_b54a1;

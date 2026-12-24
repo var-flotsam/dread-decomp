@@ -1,7 +1,7 @@
 // GUI::CLegendMenuEntryItemRenderer's unit (tools/tu_map.py): binding the renderer's widgets. After the
 // base's (fn_71011d9328), the child named by the id table's id at +0x1588 is kept at +0x230 when it is a
-// GUI::CLabel and the one at +0x1390 at +0x238 when it is a GUI::CSprite. Names and layouts are
-// placeholders.
+// GUI::CLabel and the one at +0x1390 at +0x238 when it is a GUI::CSprite.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

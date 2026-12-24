@@ -1,5 +1,5 @@
 // Unit 268: tests whether an owner already has an entry in a slot table.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkOwnerInfo_l1ea098 {

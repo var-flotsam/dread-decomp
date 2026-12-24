@@ -6,8 +6,8 @@
 // of 0x38-byte edge records at +0x30 (count at +0x38), each tagged with the index of the side it is
 // on. The functions here look an edge up by that index; fn_71002afc84, fn_71002afcd8 (the
 // crossing test fn_7100ebfa7c uses) and fn_71002afe60 (the vertex pair of a side) belong to the
-// same unit. Only the members the hand-written files touch are spelled out; names and layouts are
-// placeholders inferred from the code.
+// same unit. Only the members the hand-written files touch are spelled out;
+// inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/math/CVector.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): reads a pass's texture stages from a
 // file (a count, then that many 0x88-byte stages, each added default-built and read in place) and
-// keeps the count in the material. Names and layouts are placeholders.
+// keeps the count in the material. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/UnkNoArg.h"

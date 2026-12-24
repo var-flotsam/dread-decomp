@@ -2,7 +2,7 @@
 // destructor is fn_71006da89c (src/game/CCharClassVulkranAIComponent/CCharClassVulkranAIComponent_Dtor_A4_b70.cpp):
 // the base constructor fn_7100416db8, the vtable 0x7101a687e8, four records (a small array, a string
 // id set to base::global::CStrId::Empty(), two floats of -1) at +0x570, an array of records at +0x690 and a string
-// id at +0x6d8 set to the empty string. Names and layouts are placeholders.
+// id at +0x6d8 set to the empty string. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"

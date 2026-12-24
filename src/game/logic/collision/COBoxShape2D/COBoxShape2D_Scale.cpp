@@ -1,5 +1,6 @@
 // game::logic::collision::COBoxShape2D: scaling the box's half extents (+0xc0, +0xc4) by a 2D
-// factor, then the shape's update (vtable slot 0x80). Field names are placeholders.
+// factor, then the shape's update (vtable slot 0x80).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

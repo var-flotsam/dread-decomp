@@ -1,6 +1,6 @@
 // GUI::CBossRushReport's unit: the text id of a boss's name by its number, counted from 1, from the boss rush list or
 // the practice one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

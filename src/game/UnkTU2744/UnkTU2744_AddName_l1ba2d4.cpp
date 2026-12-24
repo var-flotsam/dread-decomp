@@ -1,5 +1,5 @@
 // Unit 2744 (gui manager): adds a name to the root's list of names unless it is already listed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkLinkedList.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

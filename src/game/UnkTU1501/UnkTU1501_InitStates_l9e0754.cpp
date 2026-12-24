@@ -1,5 +1,6 @@
 // CSamusMovement's unit: sets up the movement's state machine: gives each of its fourteen states what it works on and
-// adds it once, by id, then enters state 2 unless the machine is busy. Names and layouts are placeholders.
+// adds it once, by id, then enters state 2 unless the machine is busy.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

@@ -4,7 +4,7 @@
 // (fn_7100d7c990) to the owner (+0x30) at +0x149b8; then, when the owner has the objects at +0x228 (with its
 // +0x50) and +0x220, hooks the callback fn_71004db7f8 (link at +0x149d8, handle at +0x149f0) up to the object
 // the owner tracks (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, and sets
-// the +0x50 object's +0x114 when its +0x11c is set. Names and layouts are placeholders.
+// the +0x50 object's +0x114 when its +0x11c is set. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

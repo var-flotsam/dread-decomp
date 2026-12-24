@@ -1,6 +1,6 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): starts the dash attack `target` when
 // the owner is a Chozo commander with an attack player and a target actor, after the attack's own check on a
-// query carrying the distance to the target. Names and layouts are placeholders.
+// query carrying the distance to the target. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

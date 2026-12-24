@@ -1,5 +1,6 @@
 // Unit 432 (hint CAbilityOpticCamouflage): a nearest-target visitor: keeps the candidate nearest to a point,
-// breaking ties by its direction. Result 1 when taken, else the "skip" 0. Names and layouts are placeholders.
+// breaking ties by its direction. Result 1 when taken, else the "skip" 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"

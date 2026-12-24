@@ -1,7 +1,7 @@
 // game::logic::collision::CCapsuleShape2D unit: the capsule's box in the world. Its centre (+0xa8) is
 // moved by a transform's translation (+0xc, +0x1c, +0x2c of a 3x4 matrix); the box reaches the radius
 // (+0xb4) across and the half height (+0xb0) plus the radius up and down, at the translation's z.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "types.h"
 

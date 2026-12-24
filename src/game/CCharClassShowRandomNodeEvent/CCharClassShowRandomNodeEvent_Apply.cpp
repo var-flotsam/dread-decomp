@@ -1,6 +1,6 @@
 // CCharClassShowRandomNodeEvent unit: hands the event to the actor's component at +0x280
 // (fn_710115635c) when its id at +0x10 is set, else to the one at +0x228 (fn_7101173a04).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 struct UnkShowNodeEvent {

@@ -1,5 +1,5 @@
 // Unit 2566 (minimap): equality of two (u32, keyed position) pairs, each held in place or by reference (state 2); the
-// position matches within a tolerance. Names and layouts are placeholders.
+// position matches within a tolerance. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 #include "base/math/UnkScaleTolerance.h"
 

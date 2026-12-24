@@ -4,8 +4,8 @@
 // patrol's object at +0x48 is not already set (its slot 0x18). fn_7100515db8 resets the action and the
 // AI's patrol list (as fn_7100515cc8 in CEmmyPatrolBaseAction_Start_b55.cpp) and calls it with 0;
 // fn_71005154dc does the same after the base start (fn_710051dae0), also registering the action
-// (+0xf8) in the AI's deferred set at +0x29f90 with the callback fn_710051645c at +0x14760. Names and
-// layouts are placeholders.
+// (+0xf8) in the AI's deferred set at +0x29f90 with the callback fn_710051645c at +0x14760.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

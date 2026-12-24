@@ -1,7 +1,7 @@
 // game::logic::collision::CCollider unit (tools/tu_map.py): the deleting form of the destructor
 // fn_7100d3b4c8 (src/game/logic/collision/CCollider/CCollider_Dtor.cpp), a hash map clear whose
 // nodes hold a string id and a refcounted value, and the copy-assignment of an array of pointer
-// arrays (elements appended by fn_7100d43e70). Names and layouts are placeholders.
+// arrays (elements appended by fn_7100d43e70). Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string.h>
 

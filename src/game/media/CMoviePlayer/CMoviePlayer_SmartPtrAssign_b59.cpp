@@ -1,7 +1,7 @@
 // media::CMoviePlayer's unit: slot 0xf8 of the reflected base::global::CSmartPtr<media::CMoviePlayer>
 // pointer type (src/reflection/media_CMoviePlayer.cpp): assigns the pointer a typed pointer holds
 // (+0x8) to the smart pointer. The object keeps an intrusive count at +0x8 and is destroyed through
-// vtable slot 2 when it reaches zero. Names and layouts are placeholders.
+// vtable slot 2 when it reaches zero. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkMoviePlayerRef_b59 {

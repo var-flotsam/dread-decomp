@@ -1,7 +1,7 @@
 // CBigFistAIComponent (unit 592): the per-frame update. After the base update (skipped while the game
 // manager says so), the "patrol to combat" flag is dropped once the target stands in front, out of
 // reach and the patrol-to-combat animation is not playing; the state is reset when the target's
-// grab is about to end. Names and layouts are placeholders.
+// grab is about to end. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

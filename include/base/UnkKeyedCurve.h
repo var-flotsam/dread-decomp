@@ -3,7 +3,7 @@
 // Keyed float curves (unit 34 of tools/tu_map.py): sorted key times and one key per time. A curve type
 // gives `count`, Times() and Keys(); its key table gives Value(i) and the tangents InTangent(i) and
 // OutTangent(i). Before the first and after the last time the end value holds.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 // The first address at or after `address` that is a multiple of Alignment.

@@ -1,6 +1,6 @@
 // Destructor (fn_710069f1a0) and deleting destructor (fn_710069f244) of an object that embeds a
 // CScourgeTongueSlashAttack at +0x146c8: the attack's destructor (its listener at +0x40, then CAttack's),
-// then the base's (fn_7100369380).
+// then the base's (fn_7100369380). Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
 

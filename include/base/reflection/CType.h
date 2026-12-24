@@ -2,7 +2,7 @@
 
 // CType: functions and globals of this translation unit that other files use (tools/tu_map.py unit 81,
 // 0x710009c7b4-0x71000a16c4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/TypeObject.h"
 #include "base/reflection/ReflectedAttributes.h"

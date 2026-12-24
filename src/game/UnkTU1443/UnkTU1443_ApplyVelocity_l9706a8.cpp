@@ -1,8 +1,8 @@
 // Unit 1443 of tools/tu_map.py: after the base fn_71009690a0, a message of kind 0 or 3 copies its optional
 // values into the object (and its flag when the message's kind is the object's), then the owner's two vectors
 // at +0x40 and +0x70 are set from the stored ones (or from the owner's own, vf_0x370), the second only when it
-// is not zero, and the first, scaled, is pushed to the owner when the flag is set and clear. Names and layouts
-// are placeholders.
+// is not zero, and the first, scaled, is pushed to the owner when the flag is set and clear.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkTU1440.h"

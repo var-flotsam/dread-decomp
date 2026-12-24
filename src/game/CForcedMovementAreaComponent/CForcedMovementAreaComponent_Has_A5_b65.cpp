@@ -1,6 +1,6 @@
 // CForcedMovementAreaComponent's unit: whether the entry keyed by the collider's id (+0x30) in the
-// flat map at +0x48 (0x28-byte values, u64 keys at +0x50, count at +0x58) is set (+8). Names are
-// placeholders.
+// flat map at +0x48 (0x28-byte values, u64 keys at +0x50, count at +0x58) is set (+8).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkAreaEntry_A5_b65 {

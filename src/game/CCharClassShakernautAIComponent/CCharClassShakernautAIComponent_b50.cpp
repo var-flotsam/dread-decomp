@@ -1,7 +1,7 @@
 // CCharClassShakernautAIComponent unit (tools/tu_map.py). fn_71006acd1c and its identical copy
 // fn_71006acdc0 pick one of four path ids (the unit's statics g_unk_71727062a8..c0) at random
 // (fn_71012395a0) and by whether the actor's animation (+0x220) plays a CCharClassSetAnimStateTrack
-// (fn_710117b08c with fn_7100c4c1b8). Names and layouts are placeholders.
+// (fn_710117b08c with fn_7100c4c1b8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

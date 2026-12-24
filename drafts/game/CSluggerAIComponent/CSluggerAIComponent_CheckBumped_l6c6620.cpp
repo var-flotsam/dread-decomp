@@ -1,6 +1,6 @@
 // CSluggerAIComponent unit: the base's answer (fn_7101110cb0), or the owner's movement's (+0x218),
 // or whether the owner's animation (+0x220) plays a CCharClassBumpedTrack.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"

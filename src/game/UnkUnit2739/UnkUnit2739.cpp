@@ -1,7 +1,7 @@
 // From unit 2739 of tools/tu_map.py (no reflected class): flushes the queue of items at +0xc8 (a
 // counted singly linked list with its allocator), handing each item to fn_71011a91c4 without
-// deferring, frees the nodes, clears the list and finishes with fn_71011a9980. Names and layouts
-// are placeholders.
+// deferring, frees the nodes, clears the list and finishes with fn_71011a9980.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2739.h"
 #include "types.h"

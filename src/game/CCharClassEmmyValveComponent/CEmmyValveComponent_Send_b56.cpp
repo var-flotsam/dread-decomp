@@ -3,7 +3,7 @@
 // mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), with second descriptor g_anim_time_ref_to_end_fraction instead
 // when fn_710117ae38 says yes for a third hash; then look the owner's (+0x30) collision container
 // (+0x2a0) up for the string id g_unk_717271a2c0 (fn_71008640a4) and call the found object's
-// vf_0x60 with 0x408 or 0x40a. Names are placeholders.
+// vf_0x60 with 0x408 or 0x40a. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassEmmyValveComponent.h"

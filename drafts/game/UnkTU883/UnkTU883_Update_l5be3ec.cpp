@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit (unit 883): the boss's update. Updates its state machine (asking for state 3 once both
 // tentacle parts are used up), keeps the half-empty water animations in step with the water level, and hits the parts
-// the water no longer covers. Names and layouts are placeholders.
+// the water no longer covers. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

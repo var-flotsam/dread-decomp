@@ -1,7 +1,8 @@
 // The constructor variant of the CCharClassItemLifeComponent unit's component without the
 // post-construction virtual call (fn_71008b4c88), otherwise as fn_71008b4d80 in
 // CCharClassItemLifeComponent.cpp: the base constructor fn_71008bca30, the vtable, the member at
-// +0xa8 (fn_71008c2da8) and the word at +0x118 set to 1. Names and layouts are placeholders.
+// +0xa8 (fn_71008c2da8) and the word at +0x118 set to 1.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CCharClassItemLifeComponent.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/CDamageSourceFactor.h"

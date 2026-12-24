@@ -2,7 +2,7 @@
 
 // CAudioComponent's sound slots: the request a sound is played from, the slot that keeps the request with its
 // playing sound and rumble, and the growing array of slots at +0x48 of the component. Used by the two players
-// fn_710071b550 and fn_710071bae8. Names and layouts are placeholders.
+// fn_710071b550 and fn_710071bae8. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

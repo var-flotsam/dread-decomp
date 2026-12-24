@@ -1,6 +1,7 @@
 // Constructor of an object derived from fn_7100393e68's: sets its vtable, clears its members, makes
 // the two string ids at +0x40 and +0x48 the empty string (creating the pool first when there is
 // none) and finishes in the constructor of the sub-object at +0x50, fn_71002acfe4.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"

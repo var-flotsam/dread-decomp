@@ -1,7 +1,7 @@
 // GUI::CBoolTunableButton's setup (after its base step fn_71011bfd28): creates the "TunableLabel" label,
 // keeps it at +0x2a8, shows it in the digital_medium font, adds it to the button and writes the value
-// ("true" or "false") into it; then calls the script function named at +0x2c8 with the value. Names and
-// layouts are placeholders.
+// ("true" or "false") into it; then calls the script function named at +0x2c8 with the value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

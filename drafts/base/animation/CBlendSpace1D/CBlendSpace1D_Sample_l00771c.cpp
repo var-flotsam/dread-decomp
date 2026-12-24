@@ -1,5 +1,6 @@
 // base::animation::CBlendSpace1D's unit (unit 13): samples the blend space at a position into a pose: the
-// entry at that place, or the blend of the two entries around it. Names and layouts are placeholders.
+// entry at that place, or the blend of the two entries around it.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU23.h"
 #include "types.h"
 

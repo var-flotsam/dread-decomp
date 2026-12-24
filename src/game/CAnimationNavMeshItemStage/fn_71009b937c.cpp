@@ -1,6 +1,6 @@
 // CAnimationNavMeshItemStage unit: fn_71009b937c copies one fixed-capacity list of (string id, flag)
 // entries over another: the entries both hold are assigned, the other's extra ones appended, and the
-// count taken. Names and layouts are placeholders.
+// count taken. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CStrId.h"

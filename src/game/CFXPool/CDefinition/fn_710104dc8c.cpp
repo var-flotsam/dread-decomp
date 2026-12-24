@@ -1,6 +1,6 @@
 // The CFXPool::CDefinition unit: takes an object from a pool of up to 32 (a bit per object in the
 // mask at +0x38). With a free one it resets it (vf_0x118) and marks it used; when all are in use it
-// reuses the one with the highest vf_0x78 value. Names and layouts are placeholders.
+// reuses the one with the highest vf_0x78 value. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CPlasmaBeamGun.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // GUI::IDisplayObjectTrack unit: samples a float track at a time, finding the key by binary search and
-// interpolating towards the next key (wrapping when looping). Names and layouts are placeholders.
+// interpolating towards the next key (wrapping when looping).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 u64* fn_7100b172f8(void* self, u32 key);

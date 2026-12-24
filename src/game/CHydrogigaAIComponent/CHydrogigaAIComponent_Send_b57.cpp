@@ -3,7 +3,7 @@
 // sends 0x252f517d6a8cfb08 under that kind with mode 1 to the owner's sub-object (+0x220 of the owner
 // at +0x30; descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h), then unregisters the link at
 // +0x15040 from the target of the weak handle at +0x15058 and drops the handle. Always returns
-// true. Names are placeholders.
+// true. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

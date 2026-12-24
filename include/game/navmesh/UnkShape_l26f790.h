@@ -1,6 +1,7 @@
 #pragma once
 
-// The shape of a navmesh::CFixedDynamicSmartLinkRule. Names and layouts are placeholders.
+// The shape of a navmesh::CFixedDynamicSmartLinkRule.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "types.h"
 

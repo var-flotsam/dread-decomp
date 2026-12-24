@@ -2,7 +2,7 @@
 // the reflected collection type) of an array (base::global::CRntVector's layout) of pairs of string ids, in
 // the shape of src/game/CLightsDef/CLightsDef_b42.cpp: an index past the end of a growable array
 // first reserves (fn_71002da674) and constructs the new pairs (zeroed, then fn_71002dacc0), then
-// the pair is assigned member by member. Names and layouts are placeholders.
+// the pair is assigned member by member. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/animtree/CAnimTreeDef.h"

@@ -1,6 +1,6 @@
 // CCharClassShootActivatorComponent unit: inserts a copy of an entry (a callback set and a string id) at an
 // index of the entry array, moving the later entries up one place (growing the array first); appending is
-// fn_710089566c. Names and layouts are placeholders.
+// fn_710089566c. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/ErasedValueVector.h"

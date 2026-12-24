@@ -1,5 +1,5 @@
 // SaveListFlagsToPreviousAndOptionallyClear's unit (218): copies one of an entry's vectors out, from one of
-// two sets (kind 0: +0x240, kind 1: +0x14c). Names and layouts are placeholders.
+// two sets (kind 0: +0x240, kind 1: +0x14c). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector4D.h"
 #include "game/UnkSlots.h"
 #include "types.h"

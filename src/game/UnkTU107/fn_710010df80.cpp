@@ -1,5 +1,5 @@
 // Unit 107 (the kd-tree builder's boxes): the mean of the centres of a range of boxes, growing the box
-// array on demand. Names and layouts are placeholders.
+// array on demand. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkBoxVector_b0236.h"
 #include "game/UnkTU107.h"
 #include "game/UnkXformNode.h"

@@ -1,7 +1,7 @@
 // CFrozenComponent unit (tools/tu_map.py, unit 1260): after the base fn_71010c4228, when the owner (+0x30) tracks an
 // object at +0x220, hooks the callback fn_71007fb694 (link at +0x48, handle at +0x60) up to it, as the track-link
-// family (src/game/CCooldownXBossStrongWhipAttack/CCooldownXBossStrongWhipAttack_Start_A2_b72.cpp). Names and
-// layouts are placeholders.
+// family (src/game/CCooldownXBossStrongWhipAttack/CCooldownXBossStrongWhipAttack_Start_A2_b72.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"

@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::global::CName: a name kept as its 64-bit hash (fn_7100001570, the hash of `length`

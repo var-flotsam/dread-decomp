@@ -1,6 +1,7 @@
 // The CActionInstance unit (tools/tu_map.py unit 2206, by its reflected class): a lookup of the
 // entries filed under a key, first in an override set and then in the defaults (fn_7100c97868).
-// Which objects these are is inferred from the code only; names and layouts are placeholders.
+// Which objects these are is inferred from the code only;
+// inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTimelineRun.h"
 #include "types.h"
 

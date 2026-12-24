@@ -1,5 +1,6 @@
 // CExplosionGfx (tools/tu_map.py unit 2552): spawns one burst of an explosion: its particles (the additional ones when
-// asked for and set) and its mesh, whose two constant colours it starts blending. Names and layouts are placeholders.
+// asked for and set) and its mesh, whose two constant colours it starts blending.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"

@@ -1,7 +1,7 @@
 // base::animation::CBlendSpace1D's unit (unit 13): the blend's total, recomputed when its dirty
 // flag (bit 1 of +0x40) is set: the sum over its two inputs of each one's sample (its source's
-// vf_0x30 at the input's weight) over the source's length, times the weight. Names and layouts
-// are placeholders.
+// vf_0x30 at the input's weight) over the source's length, times the weight.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/animation/CBlendSpace1D.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): connects two areas both ways: each records the other with
 // the key (id and kind) it is reached through, adding the key to an existing link or a new link.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkIdKindKey.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Unit 1519: helpers of an object that follows a target (placeholders for names and layouts): the
 // detach of its effect and the constructor holding weak handles of two targets.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkTU132.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

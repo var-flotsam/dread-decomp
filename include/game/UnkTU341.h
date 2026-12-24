@@ -2,7 +2,7 @@
 
 // UnkTU341: functions and globals of this translation unit that other files use (tools/tu_map.py unit 341,
 // 0x710022739c-0x710024e2e8). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

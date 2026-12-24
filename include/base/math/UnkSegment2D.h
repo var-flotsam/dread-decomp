@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A 2D segment: start and end points, then one more word. fn_7100125b1c builds one from the two

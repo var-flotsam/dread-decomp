@@ -1,6 +1,6 @@
 // CForcedMovementAreaComponent's unit: picks the area's push direction (+0xa0) from the player's movement when it
 // is still zero, fixes it to +-1 for the two side modes, hands it to the movement, then gives the player's +0x1d8
-// object a list of flag values. Names and layouts are placeholders.
+// object a list of flag values. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkZeroVector3.h"

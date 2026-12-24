@@ -2,7 +2,7 @@
 // a CChozoRobotSoldierAIComponent that accepts the argument (fn_71004745a8) and the owner's sub-object at
 // +0x220 exists: while the flag at +0x44 is set, asks the sub-object about one hash (fn_710117ae38) and,
 // if it answers, sends it a zero under another (refl_EmitU32); with the flag clear it clears +0x40.
-// Names are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

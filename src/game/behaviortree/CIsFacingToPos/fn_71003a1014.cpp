@@ -2,6 +2,7 @@
 // position (within 0.001 on every axis) the answer is no; otherwise yes if the position lies in
 // front of the object at +0x18, i.e. the vector to it from there has a positive component along
 // the object's facing (the third column of its matrix).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"

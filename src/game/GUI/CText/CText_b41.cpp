@@ -1,6 +1,6 @@
 // GUI::CText unit (tools/tu_map.py, the name from reflection): a reflected function of the text at 8
 // (registered by fn_7100b863ec) that takes an int, formats it as decimal UTF-32 text and passes that
-// text to fn_7100b868b0; returns an empty value. Names and layouts are placeholders.
+// text to fn_7100b868b0; returns an empty value. Inferred names, layouts and comments are unchecked unless marked.
 #include <wchar.h>
 
 #include "base/global/timeline/CEvent.h"

@@ -2,7 +2,7 @@
 
 // UnkTU367: functions of this translation unit that other files call (tools/tu_map.py unit 367,
 // 0x71002af630-0x71002b106c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRegion_710027a41c;

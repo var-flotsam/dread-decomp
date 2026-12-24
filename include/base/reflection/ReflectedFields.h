@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Member fields of a reflected class, as its refl_AddFields registers them (src/reflection/,

@@ -1,6 +1,7 @@
 // CWaterPlatformUsableComponent unit (tools/tu_map.py unit 1608): one step of the platform's descent or return: it
 // moves the platform's bone, jolts it at each notch, restarts or completes when the time runs out and, when it
-// starts, moves the collider and reports the depth to the nav-mesh item. Names and layouts are placeholders.
+// starts, moves the collider and reports the depth to the nav-mesh item.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "../UnkSmRequest_A5_b73.h"

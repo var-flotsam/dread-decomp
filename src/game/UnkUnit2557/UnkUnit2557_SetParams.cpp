@@ -1,5 +1,5 @@
 // From unit 2557 of tools/tu_map.py (0x7100e0f028-0x7100e140c0, no reflected class): copies a 0x34-byte block
-// of parameters into the object at 0x1ec. Names and layouts are placeholders.
+// of parameters into the object at 0x1ec. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkUnit2557Params {

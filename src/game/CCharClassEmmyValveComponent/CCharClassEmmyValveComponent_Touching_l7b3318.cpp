@@ -1,6 +1,6 @@
 // CCharClassEmmyValveComponent unit (tools/tu_map.py, unit 1212): fn_71007b3318 tells whether any registered
 // E.M.M.I. that is on walkable ground (or whose path crosses a walkable boundary) has one of its two valve
-// collision objects overlapping the valve's shape. Names and layouts are placeholders.
+// collision objects overlapping the valve's shape. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

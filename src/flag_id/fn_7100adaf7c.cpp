@@ -1,4 +1,5 @@
 // Builds a typed value whose type comes from a reflection getter.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

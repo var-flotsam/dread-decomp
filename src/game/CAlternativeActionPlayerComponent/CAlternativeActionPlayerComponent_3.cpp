@@ -2,7 +2,7 @@
 // call (fn_710071185c), otherwise as fn_7100712448 in CAlternativeActionPlayerComponent_2.cpp: the
 // component base constructor fn_71010c4148, the vtable, 0.5 at +0x40, an empty array from +0x48, a
 // listener at +0x70 with two callbacks bound to the component. The fields are addressed by offset.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAlternativeActionPlayerComponent.h"

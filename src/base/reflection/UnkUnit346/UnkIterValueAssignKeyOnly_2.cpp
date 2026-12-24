@@ -1,8 +1,8 @@
 // Copies of fn_710025f084 (src/base/reflection/UnkUnit346/UnkIterValueAssignKeyOnly.cpp): copy
 // assignments of reflected iterator values (base/UnkCollectionIter.h) whose element's assignment
 // does nothing, so only the string-id key is copied. fn_7101041c3c keys by CStrId; fn_7100e0dd5c
-// keys by a file-path id, whose assignment follows CStrId's on its own pool. Names and layouts are
-// placeholders.
+// keys by a file-path id, whose assignment follows CStrId's on its own pool.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkUnassignedElem.h"
 #include "base/global/CFilePathStrId.h"

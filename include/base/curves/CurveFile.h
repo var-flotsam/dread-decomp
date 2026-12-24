@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::curves::CurveFile: the start of a curve file (.bcurv) as it is held in memory: a header, then the offsets of

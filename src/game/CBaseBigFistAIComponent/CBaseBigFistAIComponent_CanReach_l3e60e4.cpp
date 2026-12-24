@@ -1,7 +1,7 @@
 // CBaseBigFistAIComponent's unit (tools/tu_map.py unit 591): whether an attack would reach the target. Builds the
 // attack's outline ahead of the owner, makes a collision shape of it and asks the collision tree whether the first
-// thing it touches, seen from the outline's far corner, is the target's collision component. Names and layouts are
-// placeholders.
+// thing it touches, seen from the outline's far corner, is the target's collision component.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

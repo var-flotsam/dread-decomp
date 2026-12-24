@@ -1,6 +1,7 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): stops the block's three sounds and, unless
 // the scenario's blackboard section records the block as destroyed (g_unk_7172730c98), plays the first one
-// again and then the husk or the plain second sound. Names and layouts are placeholders.
+// again and then the husk or the plain second sound.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CDemolitionBlockLifeComponent.h"

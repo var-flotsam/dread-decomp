@@ -1,6 +1,6 @@
 // Unit 2677: pushes a new Lua table with the values of a property bag, each under its id's text (an integer
-// becomes a number). Values of other kinds, and those whose id the bag did not keep, are left out. Names and
-// layouts are placeholders.
+// becomes a number). Values of other kinds, and those whose id the bag did not keep, are left out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "../../game_aca57c/UnkBufferString.h"

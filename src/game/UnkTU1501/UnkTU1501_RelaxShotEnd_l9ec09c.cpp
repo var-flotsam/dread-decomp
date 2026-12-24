@@ -1,5 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): ends a relax shot by inserting the relax-shot-end track's request, or
-// by sending the stealth track's, the crouch or the default end action. Names and layouts are placeholders.
+// by sending the stealth track's, the crouch or the default end action.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,7 +1,7 @@
 // CXParasiteAIComponent's unit (tools/tu_map.py unit 1102): the component's destructor (vtable 0x7101a6a1c8).
 // It drops the counted references at +0x147b0 to +0x14790, empties the keyed table of bindings (each
 // binding's file path id first) and the array of entries, drops the reference at +0x146d0, then runs the
-// base's destructor, fn_7100369380. Names are placeholders.
+// base's destructor, fn_7100369380. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkXParasiteAI.h"

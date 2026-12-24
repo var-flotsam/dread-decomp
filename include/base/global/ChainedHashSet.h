@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // An intrusive chained hash set (0x50 bytes) of the string pool (base/global/StringPool.h), the file

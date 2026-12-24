@@ -2,7 +2,7 @@
 // timer (+0x520) runs down by `dt` and ends it when it runs out; otherwise, unless the owner's
 // flag at +0x1b5 is set or the range (+0x480) is negative, it ends when the shooter (the weak
 // handle at +0x230) is out of range, or there is none, and the owner query fn_7100d7bea0 fails.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"

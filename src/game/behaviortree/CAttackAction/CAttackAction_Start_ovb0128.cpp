@@ -2,8 +2,8 @@
 // fn_7100394bd0 the started flag (+0x69) is cleared; the attack is the owner's AI component's attack named by
 // the string at +0x30 (overridden by the blackboard value the id at +0x60 names, fn_7100395044), or the
 // component's current one (+0x1148) without a name. The flag is set when the owner's attack player
-// (fn_71003729a8) is busy (fn_7101136308) or starts that attack (fn_7101134420). Names and layouts are
-// placeholders.
+// (fn_71003729a8) is busy (fn_7101136308) or starts that attack (fn_7101134420).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

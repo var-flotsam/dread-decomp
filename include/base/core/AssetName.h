@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // base::core::AssetName (the reflected name of the element type of the CRntVector descriptor built

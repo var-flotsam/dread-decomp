@@ -1,6 +1,6 @@
 // The CAbilitySonar unit (tools/tu_map.py unit 434, by its reflected class): fn_7100339ea0 loads a
 // resource of one registered type from a path and keeps it in two holders. Which object the holders
-// belong to is inferred from the code only; names and layouts are placeholders.
+// belong to is inferred from the code only; inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"

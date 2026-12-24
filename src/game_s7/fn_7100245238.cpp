@@ -2,7 +2,7 @@
 // repeats at other addresses: fn_7100245238, fn_71002487ac, fn_7100a75724.
 // Hash map node inserts: a node holding a string id and a vector, moved in, is allocated, pushed onto the front of the key's bucket chain
 // and appended to the list of all nodes. The bucket comes from the key's two hash words modulo
-// the bucket count.
+// the bucket count. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

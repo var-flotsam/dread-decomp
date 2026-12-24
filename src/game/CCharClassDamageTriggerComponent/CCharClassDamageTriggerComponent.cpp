@@ -1,6 +1,7 @@
 // CCharClassDamageTriggerComponent's static initialiser: the unit header, a default pair of -1.0
 // values and a flag in the unit's data, the class's registration, then the CDamageTriggerConfig
 // class type and CDamageTriggerComponent's registration.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"
 

@@ -1,7 +1,7 @@
 // The registry of conversions between reflected types (base/reflection/TypeConverter.h): a
 // singly linked list of converters, newest first, that the static initialisers push onto. A
 // converter's link is only written when the list already has a head, so the first one keeps its
-// zero-initialised link.
+// zero-initialised link. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/TypeConverter.h"
 
 using base::reflection::TypeConverter;

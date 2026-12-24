@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkWaterPuzzle_b43a3: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkWaterPuzzle_b43a3: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

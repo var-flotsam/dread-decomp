@@ -1,5 +1,6 @@
 // CBeamDoorLifeComponent unit: constructor. Runs the door shield base constructor, sets the vtable and
-// the initial state, then builds the listener at +0x5a8 and calls virtual slot 3. Names and layouts are placeholders.
+// the initial state, then builds the listener at +0x5a8 and calls virtual slot 3.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"

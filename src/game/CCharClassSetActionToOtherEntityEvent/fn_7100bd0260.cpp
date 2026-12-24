@@ -1,5 +1,6 @@
 // Copy-assignments of polymorphic records of string ids and plain values (the vtable is not
 // copied): a value, then ids each followed by plain data, or two ids then a 0x20-byte block.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "types.h"
 

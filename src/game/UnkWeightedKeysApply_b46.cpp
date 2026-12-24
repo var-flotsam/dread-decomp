@@ -1,7 +1,7 @@
 // A small unit of its own (tools/tu_map.py unit 2199): passes each key of a list (8-byte entries,
 // +0x20, count at +0x28) with its weight (+0x0) on to fn_71006cc484 on the owner's object
 // (+0x30, its +0x220, at +0x80); a pending flag (+0x38) stops it through fn_7100c812e0, which
-// does not return. Names and layouts are placeholders.
+// does not return. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkWeightTarget_b46a3;

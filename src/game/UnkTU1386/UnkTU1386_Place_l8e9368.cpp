@@ -1,5 +1,5 @@
 // Unit 1386: places the target's node at a scaled distance, rotated by the actor's angles (or those of a
-// named frame of its model) and an offset. Names and layouts are placeholders.
+// named frame of its model) and an offset. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"

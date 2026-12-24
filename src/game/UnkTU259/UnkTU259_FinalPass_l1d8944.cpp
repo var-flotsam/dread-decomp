@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system's unit): runs the last pass of the filter, after the three fn_71001d8e18 sets
 // up: binds its sources, sizes it from the screen and passes it the screen effects' parameters. Returns the
-// pass's output. Names and layouts are placeholders.
+// pass's output. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/tunable/CTunable.h"

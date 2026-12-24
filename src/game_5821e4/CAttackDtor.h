@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Destructor parts shared by CAttack's subclasses, written with explicit vtable stores (the

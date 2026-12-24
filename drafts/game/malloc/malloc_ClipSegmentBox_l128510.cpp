@@ -1,6 +1,6 @@
 // Unit 110 (2D geometry): a segment against an axis-aligned box: the points where it enters and leaves the
 // box, each with the normal of the side crossed. With `inside`, a segment that starts in the box without
-// crossing it counts too, at its middle. Names and layouts are placeholders.
+// crossing it counts too, at its middle. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"

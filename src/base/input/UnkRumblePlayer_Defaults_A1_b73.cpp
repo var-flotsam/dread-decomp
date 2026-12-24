@@ -1,6 +1,7 @@
 // From unit 48 of tools/tu_map.py: puts the vibration player's fade, gains, flags and both
 // modulations back to their defaults without touching the SDK player (the tail of fn_7100070dd4,
 // src/base/input/UnkRumblePlayer_Reset_b67a1.cpp). Called by fn_710006fbb0. Layout placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"

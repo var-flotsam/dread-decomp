@@ -1,6 +1,6 @@
 // CQuetzoaAIComponent's unit: the component's constructor without the final virtual call. Runs the
 // base constructor and two member constructors, builds two callback sets and clears its fields.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/CAbilityGhostAura.h"

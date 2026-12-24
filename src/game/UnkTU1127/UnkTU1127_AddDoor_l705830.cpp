@@ -1,5 +1,6 @@
 // Unit 1127: adds an actor to a list of weak handles when it is not there yet and its component at +0x1b8
-// is a door life component; returns whether it was added. Names and layouts are placeholders.
+// is a door life component; returns whether it was added.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

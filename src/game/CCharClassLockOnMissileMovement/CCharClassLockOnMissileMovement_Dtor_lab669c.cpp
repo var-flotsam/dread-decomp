@@ -1,7 +1,7 @@
 // CCharClassLockOnMissileMovement's unit (tools/tu_map.py, unit 1616): the movement's destructor. Takes the
 // trail effect (+0x860) out of the render manager, destroys the path at +0x870, frees the array at +0x830,
 // drops the reference at +0x810, clears the member at +0x760 and the two value holders, then runs the
-// base destructor fn_7100aba38c. Names and layouts are placeholders.
+// base destructor fn_7100aba38c. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"

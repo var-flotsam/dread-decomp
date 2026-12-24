@@ -1,5 +1,6 @@
 // CSpotLightComponent unit: sets the light's texture from a path (none for the empty path) and hands
-// it, when it is a render resource, to the light at +0x58. Names and layouts are placeholders.
+// it, when it is a render resource, to the light at +0x58.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

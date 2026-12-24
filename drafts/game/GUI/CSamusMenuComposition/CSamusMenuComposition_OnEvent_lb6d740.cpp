@@ -1,7 +1,7 @@
 // GUI::CSamusMenuComposition's unit (1714): the event handler. On event kind 2 the menu is filled in from the
 // player: the life, missile and power bomb counters, the energy fragments, Samus's portrait for the suit she
 // wears, and the item buttons of each category, the one just acquired being picked out.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdio.h>
 
 #include "base/BlockFreeList.h"

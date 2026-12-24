@@ -1,5 +1,6 @@
 // Sets a global flag; when it changes, also sets two other global flags and calls a global
 // function pointer for each of the eight slots 0-7 of a global object with the new value.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU177.h"
 #include "types.h"

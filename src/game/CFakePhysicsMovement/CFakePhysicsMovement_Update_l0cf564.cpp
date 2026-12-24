@@ -1,6 +1,6 @@
 // CFakePhysicsMovement's unit (tools/tu_map.py unit 2687): the movement's update: sums the forces of the step into
 // the acceleration and velocity, moves the owner or bounces it off what it hits, and turns it (towards its rest
-// angles once it has bounced enough). Names and layouts are placeholders.
+// angles once it has bounced enough). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkVtableList.h"
 #include "base/math/Vector3.h"
 #include "game/CMovementComponent.h"

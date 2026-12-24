@@ -1,6 +1,6 @@
 // Unit 1581 (CAccessPointComponent): when the manager's current lut name differs from the component's,
 // takes it and loads "system/luts/<language>/<name>.blut" (lower case) into the component's handle.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

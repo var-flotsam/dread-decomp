@@ -1,6 +1,6 @@
 // CCharacterMovement (unit 1445): advances a movement's transform: the start transform times the
 // relative matrix, rescaled to `scale` (or normalized when it is 1), moved by the offset plus
-// velocity * t + acceleration * t^2 / 2. Names and layouts are placeholders.
+// velocity * t + acceleration * t^2 / 2. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"

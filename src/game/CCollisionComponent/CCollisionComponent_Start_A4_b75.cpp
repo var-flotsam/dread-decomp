@@ -2,7 +2,8 @@
 // CCharClassCollisionComponent's class (+0xc0) and copies its flag at +0x88, hands each record's value at +0x20 to its
 // object (slot 0x60), notifies the owner's object at +0x1f0 (slot 0x258), then hooks the callback fn_7100866c4c up to
 // the owner's tracked object (+0x220) as the track-link family
-// (src/game/CFrozenComponent/CFrozenComponent_Start_A4_b74.cpp). Names and layouts are placeholders.
+// (src/game/CFrozenComponent/CFrozenComponent_Start_A4_b74.cpp).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

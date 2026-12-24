@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): finds the path along the navigation mesh for a path request: probes the mesh
 // below the owner, searches it both ways from the side found and adds each side walked to the path. Returns
-// whether there was a side to walk. Names and layouts are placeholders.
+// whether there was a side to walk. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include <new>

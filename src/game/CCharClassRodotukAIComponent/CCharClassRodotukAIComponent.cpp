@@ -19,7 +19,7 @@ void fn_7100671864(const base::global::CRntVector<UnkRecord_7100671864>* v, UnkR
 
 // The constructor (fn_71006707e8): the base constructor fn_7100416db8, the vtable, the array at
 // +0x518 (capacity 10, growth 15, default allocator), the member at +0x540 (fn_7100669dec), then
-// the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// the post-construction virtual call (slot 3). Inferred names, layouts and comments are unchecked unless marked.
 
 // Declared as src/game/CCharClassYamplotXAIComponent/CCharClassYamplotXAIComponent.cpp does.
 struct UnkObject_7100416db8;

@@ -2,7 +2,7 @@
 // (fn_71009da040 the original, on the list at +0x48; fn_71009da0a8 on the list at +8). Marks (byte
 // +0x63) the first 0x68-byte entry whose weak handle (an object pointer and the id it was taken
 // with, live while the object's id at +8 still matches and is not -1) names the given object.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkRumbleTarget_b45a2 {

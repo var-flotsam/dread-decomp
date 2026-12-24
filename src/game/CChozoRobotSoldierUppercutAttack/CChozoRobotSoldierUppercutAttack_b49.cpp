@@ -1,7 +1,7 @@
 // CChozoRobotSoldierUppercutAttack (tools/tu_map.py): whether the attack may start, as the dash slash's
 // check (src/game/CChozoRobotSoldierDashSlashAttack/CChozoRobotSoldierDashSlashAttack_b49.cpp) with four
 // state tests; when the actor it acts against is busy (+0x208, fn_71009e12d0) the answer is the AI
-// component's flag at +0x3f. Names and layouts are placeholders.
+// component's flag at +0x3f. Inferred names, layouts and comments are unchecked unless marked.
 #include "../CChozoRobotSoldierDashSlashAttack/UnkRobotSoldierAttack_b49.h"
 #include "game/CAttack.h"
 

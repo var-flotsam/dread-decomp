@@ -1,5 +1,5 @@
 // UnkTU1444: grows a vector of 0x18-byte (vtable, counted reference, u32) elements.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/CountedRef.h"

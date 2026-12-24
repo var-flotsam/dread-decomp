@@ -1,6 +1,6 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): puts the 0xd0-byte object fn_7100fa45a4 constructs
-// back to its default state: the ids and the two lists emptied, -1 and two cleared flags. Names and layouts
-// are placeholders.
+// back to its default state: the ids and the two lists emptied, -1 and two cleared flags.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

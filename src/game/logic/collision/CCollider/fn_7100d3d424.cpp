@@ -1,7 +1,7 @@
 // Resets and assignments of small holders of string ids: a two-state variant (state 1 holds a
 // string id and a reference; state 2 holds nothing to destroy) reset to state 0, a counted
 // array of ids stored after its count, and a move-assignment of an id with two values that
-// destroys the old id first.
+// destroys the old id first. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

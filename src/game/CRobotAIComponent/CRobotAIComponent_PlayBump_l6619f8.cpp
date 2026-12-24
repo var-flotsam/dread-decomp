@@ -1,6 +1,6 @@
 // CRobotAIComponent's unit (tools/tu_map.py unit 982): plays one of the two autrack "bumped" sounds at
 // random, then spawns the bump effect (its path in the AI data) at the owner's position.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stdlib.h>
 
 #include "base/global/CFilePathStrId.h"

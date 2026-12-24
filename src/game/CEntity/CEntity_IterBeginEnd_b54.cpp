@@ -2,7 +2,7 @@
 // (src/game/CActor/CActor_ArrayMapIter_b49.cpp: fn_71002488f4, fn_7100248a18; and
 // src/game/CActor/CActor_CallbackSetEnd_b49.cpp: fn_71002476ec; CActor_CountedListBegin_b49.cpp:
 // fn_7100240c44) with this unit's out-of-line iterator
-// re-pointers (fn_7100d81b0c, fn_7100d80b84). Names are placeholders.
+// re-pointers (fn_7100d81b0c, fn_7100d80b84). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"

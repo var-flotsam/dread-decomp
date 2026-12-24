@@ -1,6 +1,6 @@
 // CModelInstanceComponent unit (tools/tu_map.py): a component destructor that releases its render object
 // (+0x50, 0xffffffff when none) from the render manager, then its file path id (+0x48), then runs the base
-// component destructor. Names and layout are placeholders.
+// component destructor. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/UnkComponent.h"
 #include "game/UnkRenderManager.h"

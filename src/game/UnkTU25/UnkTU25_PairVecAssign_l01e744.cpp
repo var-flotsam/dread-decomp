@@ -1,6 +1,6 @@
 // Unit 25: copy-assignment of an array (base::global::CRntVector's layout) of string id and file-path id
 // pairs: unless it is the array itself, empties it, reserves the other's capacity and appends a copy of each
-// pair with PushBack's growth. Names and layouts are placeholders.
+// pair with PushBack's growth. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkStrIdPathPair.h"

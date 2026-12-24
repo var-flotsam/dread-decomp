@@ -2,8 +2,8 @@
 
 // The object at +0x1f0 of an actor as the follow-path actions of the behaviour tree see it
 // (fn_7100387680, fn_71003dd084, fn_710060e888): they copy the 12 bytes at +0x40 (a position,
-// moved as a word pair) into the AI component (game/UnkAIComponent.h, +0x14678). The name and the
-// layout are placeholders.
+// moved as a word pair) into the AI component (game/UnkAIComponent.h, +0x14678).
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

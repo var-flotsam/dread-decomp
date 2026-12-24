@@ -2,7 +2,7 @@
 
 // CTriggerLogicAction: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1575,
 // 0x7100a54720-0x7100a57e38). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/CClass.h"
 #include "types.h"
 

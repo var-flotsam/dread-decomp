@@ -1,5 +1,5 @@
 // CCollisionComponent (unit 1319): growing a paired array of 0x44-byte entries (a count and up to
-// eight 8-byte items) and their 4-byte keys. Names and layouts are placeholders.
+// eight 8-byte items) and their 4-byte keys. Inferred names, layouts and comments are unchecked unless marked.
 #include <cstring>
 
 #include "base/global/CRntVector.h"

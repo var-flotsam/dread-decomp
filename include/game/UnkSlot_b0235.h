@@ -1,8 +1,8 @@
 #pragma once
 
 // A resource slot of unit 210's GPU particle system (src/game/UnkTU210/UnkTU210_Emitter_ovb0235.cpp creates
-// 0x400 of them): the resource and the slot's index in the slot table (-1 once released). Names and layout
-// are placeholders.
+// 0x400 of them): the resource and the slot's index in the slot table (-1 once released).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkGfxBuffer252;

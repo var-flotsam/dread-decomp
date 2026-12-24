@@ -1,7 +1,7 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): the sonar's update. Pays the energy cost, follows the
 // owner's position, grows the pulse along its curve and places its model, gathers the objects it reaches
 // (nearest first), fades the sounds in and updates each pulse while the fade runs, and stops once the
-// active time is over. Names and layouts are placeholders.
+// active time is over. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilitySonar.h"

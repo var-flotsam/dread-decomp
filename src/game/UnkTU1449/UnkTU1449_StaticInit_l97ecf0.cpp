@@ -1,6 +1,6 @@
 // Static initialiser of unit 1449 of tools/tu_map.py (no name hint): the header ids, then four lists of
 // two string ids each (the magnet wall and magnet ceiling grapple transitions), each list's destructor
-// registered after it is built. Names and layouts are placeholders.
+// registered after it is built. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "UnkClone.h"
 #include "base/UnkCloneRecords.h"

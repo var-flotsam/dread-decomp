@@ -1,6 +1,6 @@
 // base::reflection unit (tools/tu_map.py): merges one record into another. The kind id and a flag are
 // always copied; when the kind is the id table's default kind (+0xd80) every field is copied, otherwise
-// only those the source sets. Names and layouts are placeholders.
+// only those the source sets. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

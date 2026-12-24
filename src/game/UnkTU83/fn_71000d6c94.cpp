@@ -1,6 +1,6 @@
 // Unit 83 (base::reflection): adds an entry (a string id and a reflected value built from an argument value)
 // to a chained hash table, in the bucket its id's hash picks, and to the table's list of entries; returns
-// the new entry. Names and layouts are placeholders.
+// the new entry. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -2,7 +2,7 @@
 // (+0x28c) over `t`: the step from the owner's position (+0x30, translation at +0x44/+0x54/+0x64)
 // to where the velocity takes it, normalised, is the direction (+0x2c8); the pitch (+0x2d4) and the
 // yaw (+0x2d8, -1.57 less the angle in the x/z plane) follow from it, and the three angles from
-// +0x2d4 are wrapped (fn_710007a1d0). Returns 0. Names and layouts are placeholders.
+// +0x2d4 are wrapped (fn_710007a1d0). Returns 0. Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

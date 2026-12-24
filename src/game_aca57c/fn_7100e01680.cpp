@@ -1,6 +1,7 @@
 // Looks up the start point to use: the object's own start point id, unless the current scenario
 // overrides it (the script call fills a property bag with the result, read back as a string),
-// then the start point registered under the id's hash. Layouts are placeholders.
+// then the start point registered under the id's hash.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkBufferStringPool.h"

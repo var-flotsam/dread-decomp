@@ -1,6 +1,7 @@
 // CVulkranAttackManager::CTunableVulkranAttackManager's unit (tools/tu_map.py), fn_71006de9f8: adds `attacker` to the
 // attackers list (once), makes it the current attacker when there is none, the cooldown is over and no other listed
-// attacker is nearer to its target, and tells whether it is the current one. Names and layouts are placeholders.
+// attacker is nearer to its target, and tells whether it is the current one.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkLinkedList.h"

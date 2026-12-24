@@ -3,7 +3,8 @@
 // with fn_71005077f8, sends it with fn_710050a500 unless it is the empty id, releases it, runs
 // fn_710050d150 and sets the flag at 0x6b0. fn_710050eca0 runs fn_710050cd98 and, unless the
 // player's +0x1c0 object has its flag at +0x5c set, looks the id's hash up in the player's
-// animation (+0x220) and stores that entry's +0x28 minus 0.3 at 0x6c0. Names are placeholders.
+// animation (+0x220) and stores that entry's +0x28 minus 0.3 at 0x6c0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEmmyGrabSamusAttack.h"

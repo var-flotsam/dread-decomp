@@ -1,6 +1,6 @@
 // Unit 218: builds a model from its description: the skeleton, the drawables with their bone matrices, the
 // materials (by name), the visibility flags, the parts that pair a drawable with a material, and the node
-// table. Names and layouts are placeholders.
+// table. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResKey.h"

@@ -1,5 +1,5 @@
-// Unit 209 (a particle-style emitter, no reliable name): builds the emitter from its parameters. Names
-// and layouts are placeholders.
+// Unit 209 (a particle-style emitter, no reliable name): builds the emitter from its parameters.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkEmitter.h"

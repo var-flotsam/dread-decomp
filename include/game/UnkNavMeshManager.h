@@ -11,8 +11,9 @@
 // and, at the end, a registry of navmesh::CDynamicSmartLinkGroup objects keyed by string id
 // (fn_7100ec0d20 looks one up for game_s2/fn_7100413ef8, creating it on demand): a dictionary
 // whose 0x18-byte nodes come from the block pool after it (the UnkPoolList shape of
-// base/UnkCloneHelpers.h; fn_7100ebf2fc constructs it with 100 nodes). Names and layouts are
-// placeholders; only what the hand-written files touch is spelled out.
+// base/UnkCloneHelpers.h; fn_7100ebf2fc constructs it with 100 nodes).
+// Inferred names, layouts and comments are unchecked unless marked;
+// only what the hand-written files touch is spelled out.
 
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // Move assignment of a record made of an array (CRntVector, whose elements are destroyed first) and a
 // string id (released like a destructor would, then taking the other's; the other is left with the
-// empty id).
+// empty id). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

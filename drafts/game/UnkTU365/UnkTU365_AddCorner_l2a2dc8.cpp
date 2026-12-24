@@ -1,5 +1,6 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): adds the end of an edge to the polygon being built, unless a
-// point is already there, and moves the edge's links over to the new edge. Names and layouts are placeholders.
+// point is already there, and moves the edge's links over to the new edge.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/global/CRntVector.h"

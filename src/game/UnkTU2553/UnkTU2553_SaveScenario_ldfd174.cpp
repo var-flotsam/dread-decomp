@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): saves the game for the scenario and start
 // point given: brings the blackboards up to date, copies the reserve tanks' flags to the profile's one, stores the
-// callback and starts the save (fn_7100dfde4c), whose ticket it returns. Names and layouts are placeholders.
+// callback and starts the save (fn_7100dfde4c), whose ticket it returns.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <nn/os.h>
 
 #include "base/UnkAtExit.h"

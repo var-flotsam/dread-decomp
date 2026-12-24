@@ -1,6 +1,6 @@
 // CMinimapManager unit (2566): sets the minimap's target fade value (0 while the HUD or minimap is hidden by
 // the player's track, an action state or a game manager target, else 1) and moves the current value toward it.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

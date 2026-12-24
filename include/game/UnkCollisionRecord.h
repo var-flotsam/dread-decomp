@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A collision container (the object at +0x2a0 of an actor's owner) and the records of its array at

@@ -1,5 +1,5 @@
 // Unit 215 (tools/tu_map.py): switches a slot of the table on (appending it to the active list) or off
-// (moving the list's last entry into its place). Names and layouts are placeholders.
+// (moving the list's last entry into its place). Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkSlotTable_b0238.h"
 #include "types.h"
 

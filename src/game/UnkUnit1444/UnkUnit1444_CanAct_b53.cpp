@@ -2,7 +2,7 @@
 // (+0x1fe), not blocked (+0x202), not forced (+0x200), the owner's character class (the animation
 // component at +0x220 of the owner at +0x30) has neither a CCharClassCanBeAbortedTrack nor a
 // CCharClassAllowAttackTrack, and the owner's AI component answers no to its slot 0x5b8 query.
-// Names and layout are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"

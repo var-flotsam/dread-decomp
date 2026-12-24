@@ -1,7 +1,7 @@
 // CRinkaUnitComponent's unit (tools/tu_map.py unit 981): restarts the spawning loop effect. Clears +0x258, drops
 // the actor control's old effect, creates the spawning loop effect at the actor's position and angles, enables it
 // and hands it to the control; then caches the weak handle of the registered object's target (+0x260) and tells it
-// the unit's kind. Names and layouts are placeholders.
+// the unit's kind. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CAutclastChargeAttack.h"

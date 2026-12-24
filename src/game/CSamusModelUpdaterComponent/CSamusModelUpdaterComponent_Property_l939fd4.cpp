@@ -1,7 +1,7 @@
 // CSamusModelUpdaterComponent's unit (tools/tu_map.py unit 1427): the property handler. One key reads a
 // model name from the property's stream, hands its id to fn_7100938ebc and clears the flag at +0x219;
-// other keys go to the multi-model updater's handler (fn_710093881c). Names and layouts are
-// placeholders.
+// other keys go to the multi-model updater's handler (fn_710093881c).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
 #include "game/CMultiModelUpdaterComponent.h"

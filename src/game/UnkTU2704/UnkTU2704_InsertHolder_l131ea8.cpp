@@ -1,7 +1,7 @@
 // CSpawnPointComponent's unit (unit 2704): inserts a copy of a holder (0x40 bytes: vtable, callback vector
 // at +0x8, state at +0x30, refcounted handle at +0x38) at an index of the holder array, moving the later
 // entries up one place (growing the array first when it is full); appending is fn_7101131b98.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkSpawnHolder.h"

@@ -1,7 +1,7 @@
 // CCharClassSabotoruAIComponent's unit (tools/tu_map.py unit 999): whether the actor's CSabotoruAIComponent (its
 // AI component at +0x240, cast without a null check, as in the original) is in state 1 (+0x14778); while its
 // frost-bite component (+0x2c8) is frozen (fn_71007f9f20) the answer is whether it is thawing (fn_71007f9fd0).
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFrozenComponent.h"

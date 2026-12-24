@@ -1,6 +1,6 @@
 // Two identical copy constructors in the CShotVariableAngleLaunchConfig unit: the base vtable and the
 // base's 16 bytes at +8, then the derived vtable and the two 16-byte members at +0x18 and +0x28.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 extern void* g_unk_7101a8ad08[];

@@ -1,6 +1,6 @@
 // Unit 208: for each index in a list, samples a value from a source (slot 0x10), turns it into
 // a vector (2 or 3 words) and stores it in the target's array at that index (fn_710016de34,
-// fn_710016d7c8). Names and layouts are placeholders inferred from the code.
+// fn_710016d7c8). Inferred names, layouts and comments are unchecked unless marked.
 
 #include "types.h"
 

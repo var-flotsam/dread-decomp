@@ -1,5 +1,5 @@
 // tools/tu_map.py unit 816 (no class hint): changes the state at +0x2c; entering state 1 sets +0x5c
-// to 1 and copies +0x38 to +0x60. Names are placeholders.
+// to 1 and copies +0x38 to +0x60. Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkStateHolder816 {

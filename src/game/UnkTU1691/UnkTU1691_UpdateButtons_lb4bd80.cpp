@@ -1,6 +1,6 @@
 // Unit 1691: updates the boss rush screen: lays out its three buttons and locks those not earned yet, follows
 // the list's mode, and after a delay shows the prompt that a rush is unlocked.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

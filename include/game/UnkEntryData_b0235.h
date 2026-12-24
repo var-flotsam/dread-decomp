@@ -1,7 +1,8 @@
 #pragma once
 
 // A save slot's entry data (unit 2621, src/game/UnkTU2621/UnkTU2621_Save_ovb0235.cpp): 0x80 bytes, the
-// first of which says whether the slot is used, then the profile's name. Names and layout are placeholders.
+// first of which says whether the slot is used, then the profile's name.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "types.h"
 

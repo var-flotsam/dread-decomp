@@ -1,6 +1,6 @@
 // base::reflection::CClass: the types a class refers to (vtable slot 0x30): the base's (fn_710009d020),
-// then each field's type, only the persistent fields' when `persistentOnly` is set. Names and layouts
-// are placeholders.
+// then each field's type, only the persistent fields' when `persistentOnly` is set.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"

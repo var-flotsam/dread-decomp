@@ -4,7 +4,7 @@
 // header-defined string ids (after a u32, 6), then its own statics (string ids built from the
 // class name through fn_7100de8f78, or directly from strings), each destructor registered with
 // __cxa_atexit, and a registration of the class (its getter called, then fn_710009ec00 adding
-// an entry to a list). Names and layouts are placeholders.
+// an entry to a list). Inferred names, layouts and comments are unchecked unless marked.
 
 #include <new>
 
@@ -75,7 +75,7 @@ inline void InitId(StrIdBase* id, const char* str) {
 
 // A reflected enum's type object (a global shared between units, so reached through the GOT),
 // built from its name by its own constructor, then two conversions registered with
-// fn_71000a16c4: from the enum to int and back. Layouts are placeholders.
+// fn_71000a16c4: from the enum to int and back. Inferred names, layouts and comments are unchecked unless marked.
 struct UnkTypeInfo {
     u8 pad_0x0[0x30];
     u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)

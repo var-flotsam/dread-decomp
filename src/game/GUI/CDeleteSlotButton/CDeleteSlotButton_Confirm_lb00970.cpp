@@ -2,7 +2,8 @@
 // When there is a main menu whose pop-up (+0x540) is a GUI::CPopUpComposition, switches the menu's display
 // off (fn_71011cf2a4), marks the pop-up (+0x3a1) and shows "#GUI_FILESELECT_OPTIONS_PROMPT_DELETE_CONFIRM_"
 // with the slot's number, accept and back texts and the button's two callbacks (fn_7100b01090 on accept,
-// fn_7100b01094 on back), as fn_7100afb410 does for copying. Names and layouts are placeholders.
+// fn_7100b01094 on back), as fn_7100afb410 does for copying.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

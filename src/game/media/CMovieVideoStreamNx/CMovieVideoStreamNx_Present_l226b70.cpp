@@ -1,5 +1,6 @@
 // media::CMovieVideoStreamNx (unit 333): under the stream's lock, drops the decoded frames that are
-// already late and copies the first one due into the frame texture. Names and layouts are placeholders.
+// already late and copies the first one due into the frame texture.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/MediaData.h"
 #include "game/UnkMutexLock.h"
 #include "game/UnkTU172.h"

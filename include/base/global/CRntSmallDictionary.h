@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // The engine's small dictionary, base::global::CRntSmallDictionary (the name reflection gives it): the

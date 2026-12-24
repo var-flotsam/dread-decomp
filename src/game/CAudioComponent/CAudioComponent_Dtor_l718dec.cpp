@@ -1,6 +1,6 @@
 // CAudioComponent unit (tools/tu_map.py): the destructor. Every sound is stopped, the slots' two
 // handles are let go, then the pair list, the links and the slots are freed, then the base.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAudioComponent.h"

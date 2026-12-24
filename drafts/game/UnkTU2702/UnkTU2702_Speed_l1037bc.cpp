@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): caps a requested value at a minimum while the owner stands at the near end of its
-// path, close to it, or close to where its chase state is heading. Names and layouts are placeholders.
+// path, close to it, or close to where its chase state is heading.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

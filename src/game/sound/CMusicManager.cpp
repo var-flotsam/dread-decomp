@@ -2,6 +2,7 @@
 // request, slot and activity arrays from the sound manager's slot count, builds four chained maps
 // and the channel, bank and track sub-objects, then gives every slot a list and a 0x10-byte data
 // object and clears its activity flag. Also a request's flag setter (fn_7100fd63b0).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 

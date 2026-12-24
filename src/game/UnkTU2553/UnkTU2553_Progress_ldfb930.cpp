@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): the game progress in percent: the progress count the
-// blackboard holds over the maximum the script's Init.GetMaxGameProgressStats returns. Names and layouts
-// are placeholders.
+// blackboard holds over the maximum the script's Init.GetMaxGameProgressStats returns.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

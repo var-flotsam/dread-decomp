@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // Reference-counted objects and the weak handles an object hands out: a 0x18-byte handle (vtable

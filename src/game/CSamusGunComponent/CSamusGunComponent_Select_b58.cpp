@@ -3,7 +3,7 @@
 // primary (fn_710085961c) or secondary (fn_7100859798) weapon key under kind 0x5d523009b8f43e5f with
 // mode 0x80 (otherwise as UnkSpitSend, src/game_s2/UnkSpitSend.h) and gives the owner the key
 // "onprimaryweaponselected" or "onsecondaryweaponselected" (fn_7100d7c828); for the secondary weapon
-// it then calls fn_7100859938. Names and layouts are placeholders.
+// it then calls fn_7100859938. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "base/reflection/UnkClassGetters.h"

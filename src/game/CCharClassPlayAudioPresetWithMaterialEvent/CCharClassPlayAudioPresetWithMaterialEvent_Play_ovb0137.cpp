@@ -1,5 +1,5 @@
 // CCharClassPlayAudioPresetWithMaterialEvent's unit (tools/tu_map.py): the event's run, as CCharClassPlayAudioPresetEvent's (fn_7100bc3164) but played only when the owner has a material source (fn_710094c9ac), with the material fn_7100798e88 gives.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"

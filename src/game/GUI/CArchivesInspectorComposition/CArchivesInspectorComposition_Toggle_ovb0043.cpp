@@ -1,5 +1,5 @@
 // GUI::CArchivesInspectorComposition's unit (tools/tu_map.py): the show/hide toggle (fn_7100af25dc) and the
-// destructor (fn_7100af21a8). Names and layouts are placeholders.
+// destructor (fn_7100af21a8). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiDisplayObject.h"

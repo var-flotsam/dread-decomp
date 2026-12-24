@@ -1,6 +1,6 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): the copy constructor of a model
 // map value: a name, a file path, a counted resource and one more word. Both ids start empty, then
-// every member is assigned from the source. Names and layouts are placeholders.
+// every member is assigned from the source. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

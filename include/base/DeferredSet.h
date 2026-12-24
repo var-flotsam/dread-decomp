@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A set of pointers whose changes are deferred while it is locked (iterated): additions and

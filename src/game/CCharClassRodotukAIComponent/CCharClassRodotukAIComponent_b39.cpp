@@ -1,6 +1,7 @@
 // CCharClassRodotukAIComponent's unit (tools/tu_map.py unit 991): the same state code as fn_710041b180
 // (src/game/CCharClassRobotAIComponent/CCharClassRobotAIComponent_State.cpp): 4 without the actor's
-// component at +0x2f8, else 5 or 4 by fn_710092b6f8. Names are placeholders.
+// component at +0x2f8, else 5 or 4 by fn_710092b6f8.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CMeleeComponent.h"
 #include "types.h"
 

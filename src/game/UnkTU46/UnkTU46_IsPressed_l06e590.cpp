@@ -1,5 +1,5 @@
 // UnkTU46: tells whether an input item is held on the controller's current pad and not consumed.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkNoArg.h"
 #include "types.h"
 

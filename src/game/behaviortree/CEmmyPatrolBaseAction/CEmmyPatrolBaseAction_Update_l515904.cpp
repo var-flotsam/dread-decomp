@@ -2,7 +2,7 @@
 // the timer at +0x118 (setting +0x11c when it runs out), restarts the patrol (or stops the navigation
 // with a kind-5 block when that fails), lets the owner's CEmmyAIComponent react to the actor it has to act
 // against, then, in AI state 2 or 1, enters the matching state and writes it to the blackboard section
-// g_unk_71726b7cb8. Always returns 2 (running). Names and layouts are placeholders.
+// g_unk_71726b7cb8. Always returns 2 (running). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

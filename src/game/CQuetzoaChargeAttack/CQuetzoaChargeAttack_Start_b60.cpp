@@ -4,7 +4,7 @@
 // parameter block (game_s2/UnkParams.h) facing +1 or -1 by the sign of the owner's transform element 2 goes
 // to the navigation (fn_71006f4b0c); and when the owner's AI component (+0x240) is a CQuetzoaXAIComponent
 // it gets fn_71006407e0 with 1 and the owner's timeline (+0x2e8) g_unk_710164a3a8 set to the all-flags
-// mask. Names and layouts are placeholders.
+// mask. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

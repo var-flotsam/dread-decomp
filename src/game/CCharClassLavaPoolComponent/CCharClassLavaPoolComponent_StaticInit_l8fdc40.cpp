@@ -1,7 +1,7 @@
 // CCharClassLavaPoolComponent's unit (tools/tu_map.py unit 1393): the unit's static initialiser. The header
 // data and a pair of -1 limits with a flag, the "LAVA_POOL" id, the "Used" and "LAVA_VOLUMES" properties, the
 // component's class, CLavaPoolConfig's class, CLavaPoolComponent's class and its registry id.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkAtExit.h"

@@ -1,5 +1,5 @@
 // Unit 88 (tools/tu_map.py): lists the paths of every resource of a given type in the resource registry's first
-// set (src/base/UnkResRegistry.cpp). Names and layouts are placeholders.
+// set (src/base/UnkResRegistry.cpp). Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

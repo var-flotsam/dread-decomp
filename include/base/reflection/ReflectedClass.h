@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // How a reflected class is described in src/reflection/ (tools/gen_reflection.py writes these).

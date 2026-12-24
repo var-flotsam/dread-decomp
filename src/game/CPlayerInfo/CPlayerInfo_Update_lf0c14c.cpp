@@ -1,5 +1,5 @@
 // CPlayerInfo unit: per-frame update. Counts down the pending update (running it when it reaches zero), advances
-// two timers and ticks the timed entries. Names and layouts are placeholders.
+// two timers and ticks the timed entries. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CPlayerInfo.h"

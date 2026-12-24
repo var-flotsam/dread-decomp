@@ -1,6 +1,6 @@
 // CLifeComponent unit: changing the state at +0x70 and, on entering state 1 or 2, notifying the
 // component through vtable slot 0x1c8 (with the old state) or 0x1c0 (with the
-// old state and the caller's argument). Names are placeholders.
+// old state and the caller's argument). Inferred names, layouts and comments are unchecked unless marked.
 #include "types.h"
 
 struct UnkLifeState {

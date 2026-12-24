@@ -1,6 +1,6 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): takes a copy of the component's link at an
 // index, resolves it, and reports whether the linked object's part has an AI component that passes
-// fn_71003fc1e4, or a Rinka unit. Names and layouts are placeholders.
+// fn_71003fc1e4, or a Rinka unit. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"

@@ -3,7 +3,7 @@
 // What the functions of CActionInstance's unit (tools/tu_map.py unit 2206) share: an action instance with its
 // two event walks, the segments of its frames (each an animation or a blend space) and the transformer that
 // plays them. Includes <memory>: a unit that calls its own copy of std::__throw_bad_function_call declares
-// that before including this. Names and layouts are placeholders.
+// that before including this. Inferred names, layouts and comments are unchecked unless marked.
 #include <memory>
 
 #include "base/core/CAsset.h"

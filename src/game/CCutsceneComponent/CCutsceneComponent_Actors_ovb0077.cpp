@@ -2,7 +2,7 @@
 // polymorphic entries at +0xd0, each with a reflected property that resolves once into a weak handle to an
 // actor), their updates and the cutscene manager calls on them; the entries' copy (fn_71007abba4), copy
 // assignment and the vector's copy, assignment, PushBack and Insert; a reflected CStrId getter, and a CStrId
-// set from a number's text. Names and layouts are placeholders.
+// set from a number's text. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 #include <string>
 

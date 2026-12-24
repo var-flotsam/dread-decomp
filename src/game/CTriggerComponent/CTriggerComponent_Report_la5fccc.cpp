@@ -1,6 +1,6 @@
 // CTriggerComponent's unit: for the player, walks the states of its list of entries (+0x328) and passes two
 // summary flags to the game manager's sub-object at +0x38: whether every state is either off or marked, and
-// whether any is on. Names and layouts are placeholders.
+// whether any is on. Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

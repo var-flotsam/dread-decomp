@@ -1,5 +1,5 @@
 // Unit 2635: asks a state machine (+0x30) for state `id` once `delay` has run out; with no delay the machine
-// switches at once. Names and layouts are placeholders.
+// switches at once. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkUpdatedStateMachine.h"
 #include "types.h"
 

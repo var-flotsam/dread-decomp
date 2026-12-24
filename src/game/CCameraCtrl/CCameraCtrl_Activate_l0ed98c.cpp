@@ -1,5 +1,5 @@
 // CCameraCtrl unit: the camera controller's base activation on a scene camera: saves the camera's state,
-// then restores it or the pushed-back one. Names and layouts are placeholders.
+// then restores it or the pushed-back one. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"

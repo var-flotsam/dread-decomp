@@ -1,3 +1,4 @@
+// Inferred names, layouts and comments are unchecked unless marked.
 #pragma once
 
 // A large global object (reached through the GOT) whose flag at +0x318367c blocks the requests

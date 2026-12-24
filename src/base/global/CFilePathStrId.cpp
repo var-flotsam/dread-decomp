@@ -1,5 +1,6 @@
 // The file-path string id's constructor from a CRntString (fn_710001a270), out of line: the
 // counterpart of fn_7100000850 (src/base/global/fn_71000003d4.cpp) on the file-path pool.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/StrIdInline.h"

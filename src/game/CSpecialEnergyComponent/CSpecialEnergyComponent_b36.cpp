@@ -1,4 +1,5 @@
-// Functions in the CSpecialEnergyComponent unit (tools/tu_map.py). Names and layouts are placeholders.
+// Functions in the CSpecialEnergyComponent unit (tools/tu_map.py).
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1501.h"

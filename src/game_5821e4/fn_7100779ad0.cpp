@@ -1,5 +1,5 @@
 // Move constructor of a keyed holder (UnkKeyedHolder.h) whose record is two 0x40-byte members
-// moved out of line (fn_71002458a4).
+// moved out of line (fn_71002458a4). Inferred names, layouts and comments are unchecked unless marked.
 #include "UnkKeyedHolder.h"
 
 struct UnkMember_71002458a4 {

@@ -1,5 +1,6 @@
 // nn::atk unit 2772: takes an audio voice slot for a sound voice by its sample mode, routes it to the owner's
-// mix and keeps the voice's node id. Answers whether a slot was available. Names and layouts are placeholders.
+// mix and keeps the voice's node id. Answers whether a slot was available.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <stddef.h>
 
 #ifdef NNSDK

@@ -1,6 +1,7 @@
 // CDredhedDiveAttack's unit: starts the dive. Resets the attack's state, then, when the target has its
 // object at +0x210 and its flag at +0xf9 is clear, plays the owner's animation one way and enables the
-// collider; otherwise the other way with the collider's flag 0x100000. Names and layouts are placeholders.
+// collider; otherwise the other way with the collider's flag 0x100000.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"

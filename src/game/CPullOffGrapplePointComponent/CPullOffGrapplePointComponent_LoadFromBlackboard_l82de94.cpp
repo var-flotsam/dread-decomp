@@ -1,8 +1,8 @@
 // CPullOffGrapplePointComponent unit (tools/tu_map.py): after the grapple point's own read, reads "Used" from
 // the component's blackboard section (resetting the point when it is missing) and the name of the last
 // animation the activatable object played ("ActivatableObjectLastAnim"); when there is one, resolves the
-// object's link and sends that animation to the object's character class with mode 0. Names and layouts
-// are placeholders.
+// object's link and sends that animation to the object's character class with mode 0.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

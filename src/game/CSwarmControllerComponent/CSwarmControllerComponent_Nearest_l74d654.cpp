@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit: among the valid members of a list, finds the one whose ray test from the
 // searcher hits within the billboard component's reach and farthest along, and returns it with its hit point.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

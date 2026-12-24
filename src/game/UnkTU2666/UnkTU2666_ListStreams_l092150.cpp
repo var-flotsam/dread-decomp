@@ -1,7 +1,7 @@
 // Unit 2666 (lua_bind): a script binding that returns the streamed sounds the sound system has, one name after the
 // other with a '|' between them. It lists the files under "rom:sounds/streams" through the file registry
 // (g_unk_7101d4b5a0, created on first use) and asks the sound system about each stream file's name.
-// Names and layouts are placeholders.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"

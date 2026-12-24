@@ -1,6 +1,6 @@
 // A lookup in the CBTObserverComponent unit (unit 2216 of tools/tu_map.py): the entry a numeric id
 // names in the manager's map of parallel arrays at +0x90 (base/UnkParallelFind.h; the ids are
-// 32-bit words), or null.
+// 32-bit words), or null. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkParallelFind.h"
 
 struct UnkObserverEntryMap {

@@ -1,6 +1,6 @@
 // Unit 2503 (game::logic::collision::CCollider, tools/tu_map.py): a copy of fn_71001254a4
 // (src/base/UnkUnit109/UnkNestedVectorFree_b54.cpp), the free of a base::global::CRntVector of 0x28-byte
-// records, each a vector of its own. Names and layouts are placeholders.
+// records, each a vector of its own. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

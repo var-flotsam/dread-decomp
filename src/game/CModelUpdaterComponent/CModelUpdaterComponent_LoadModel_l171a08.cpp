@@ -1,7 +1,7 @@
 // CModelUpdaterComponent's unit: loads the updater's model from a file path. The model already shown is dropped
 // (unless the owner keeps it), the path is remembered, the model is created on the render manager's layer (under
 // asset paths with another base path when one is given) and takes the owner's scale, its visibility and a bone's
-// height. Returns whether a model was made. Names and layouts are placeholders.
+// height. Returns whether a model was made. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/UnkResKey.h"
 #include "base/core/AssetPathTable.h"
 #include "base/global/CFilePathStrId.h"

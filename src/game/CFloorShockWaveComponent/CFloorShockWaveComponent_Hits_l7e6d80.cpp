@@ -1,7 +1,8 @@
 // CFloorShockWaveComponent's unit: whether the floor wave hits an actor. Past the base test
 // (fn_71009f4d18), an actor with a body (+0x1f0) must lie on the floor line through the owner, as wide as
 // the wave's radius plus half the actor's box, within the height tolerance (+0x240); then only actors on
-// the side the wave travels (+0x16c, its sign) count. Names and layouts are placeholders.
+// the side the wave travels (+0x16c, its sign) count.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkActorPosition.h"

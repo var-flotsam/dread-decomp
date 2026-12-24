@@ -1,5 +1,6 @@
 // The resource type's constructor (base/UnkResType.h): its name, a copy of each of its formats,
 // each format's extension when it has one, and every format's source extensions.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkResFormatMembers.h"

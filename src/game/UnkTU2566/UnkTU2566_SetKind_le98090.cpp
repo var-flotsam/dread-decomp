@@ -1,5 +1,6 @@
 // Unit 2566 (hint CMinimapManager::CTunableMinimapManager): finds the record of an icon kind in a keyed
-// table, adding one with that kind's tunable default value when missing. Names and layouts are placeholders.
+// table, adding one with that kind's tunable default value when missing.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "game/UnkTU2566.h"

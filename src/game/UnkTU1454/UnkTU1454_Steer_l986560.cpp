@@ -1,5 +1,6 @@
 // Unit 1454: grapple swing steering: applies a requested state, resets the swing when the input is idle, else
-// moves to state 2 (swinging) or plays an action when the input flips direction. Names and layouts are placeholders.
+// moves to state 2 (swinging) or plays an action when the input flips direction.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1450.h"

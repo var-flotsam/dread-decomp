@@ -2,6 +2,7 @@
 // the object at `Offset` (dropping the temporary handle, or keeping the handle itself),
 // configures it and hands it to the menu itself (compare fn_7100b4d0ec, which hands it to the
 // main menu). Some also call the composition's vf_0x78.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

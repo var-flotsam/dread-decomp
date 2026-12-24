@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkStrIdVecMoveVariant: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+// UnkStrIdVecMoveVariant: one definition for the 2 sources that each wrote it out.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "game/UnkMovedVec.h"
 #include "types.h"
 
