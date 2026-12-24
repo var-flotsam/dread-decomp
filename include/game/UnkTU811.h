@@ -136,3 +136,4 @@ struct UnkSides_l54efb0 {
 };
 struct UnkStaggerAI_l54efb0;  // the E.M.M.I. AI component as its stagger reads it
 UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);  // the sides no wall blocks
+char* fn_710054abc4(char* p0, UnkActor* actor);

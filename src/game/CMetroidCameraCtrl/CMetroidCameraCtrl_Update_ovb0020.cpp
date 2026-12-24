@@ -13,11 +13,11 @@
 #include "game/CCameraCtrl.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTU58.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkGfxFrameSource;
-f32 fn_7100080eac(UnkGfxFrameSource* clock);
 struct UnkFixedCamera_fc;
 struct UnkArg_fc;
 struct CSynchronizedBlockCameraCtrl;

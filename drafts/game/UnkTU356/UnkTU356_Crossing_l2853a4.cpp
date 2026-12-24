@@ -1,6 +1,7 @@
 // Unit 356: where the way from a search node to the next one crosses the side between their cells: the side
 // drawn in by the agent's size at a corner that isn't free, and the spans before, at and after the crossing.
 // Names and layouts are placeholders.
+#include "game/InitNavQueryFromActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavPathNode.h"
 #include "game/UnkTU356.h"
@@ -18,7 +19,6 @@ struct UnkSize2f {
 };
 
 // The agent's size.
-UnkSize2f fn_7100286a0c(UnkUnit357Object* self, u32 arg);
 // Whether the way round the corner after a side (forwards or backwards) meets something other than the cell on
 // its other side: a corner the agent has to keep clear of.
 bool fn_710027d180(UnkNavMesh_l27d180* mesh, const u16* cell, const u8* side, bool forward, u32 flags);

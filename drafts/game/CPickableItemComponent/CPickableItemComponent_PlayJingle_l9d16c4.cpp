@@ -109,7 +109,7 @@ struct UnkPickableItem_l9d16c4 {
 };
 
 // The music manager, created on first use.
-static inline void* MusicManager() {
+static inline void* MusicManager_l9d16c4() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
         manager = AllocateObject(0xf18, 0x3f);
@@ -120,7 +120,7 @@ static inline void* MusicManager() {
 }
 
 // The rumble manager, created on first use.
-static inline UnkRumbleManager* RumbleManager() {
+static inline UnkRumbleManager* RumbleManager_l9d16c4() {
     if (!g_unk_7101d47348) {
         UnkRumbleManager* m = static_cast<UnkRumbleManager*>(AllocateObject(sizeof(UnkRumbleManager), 0x3f));
         fn_71000733e4(m);
@@ -136,7 +136,7 @@ void fn_71009d16c4(UnkPickableItem_l9d16c4* self, bool known) {
     fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
     alignas(8) u32 groups = 0x20;
     fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820), true, &groups);
-    void* music = MusicManager();
+    void* music = MusicManager_l9d16c4();
     const CRntString* jingle = self->powerup ? &s_powerupJingle : known ? &s_pickupJingle : &s_unknownJingle;
     UnkMusicMode mode;
     mode.kind = 0x62;
@@ -150,5 +150,5 @@ void fn_71009d16c4(UnkPickableItem_l9d16c4* self, bool known) {
     params.field_0x10 = 4;
     params.field_0x20[2] = 1.0f;
     params.field_0x34 = 0.1f;
-    fn_7100074354(RumbleManager(), reinterpret_cast<const UnkRumbleParams*>(&params));
+    fn_7100074354(RumbleManager_l9d16c4(), reinterpret_cast<const UnkRumbleParams*>(&params));
 }

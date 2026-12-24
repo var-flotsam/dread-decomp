@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005542c0,928,drafts/game/UnkTU811/UnkTU811_AnswerHit_l5542c0.cpp,match,100.0,0,declland,matches; its declarations agree with src/; check.py cannot verify 8 references of class other (an inline helper's static and its guard)
+0x71005542c0,928,drafts/game/UnkTU811/UnkTU811_AnswerHit_l5542c0.cpp,match,100.0,0,lanea7-ceiling,matches; 8 references to the static s_win of its static helper and its guard are class other (0x71726e22c8; 0x71726e22d0); naming both as globals schedules the lazy set-up differently (91.8%); an inline helper 88.4%

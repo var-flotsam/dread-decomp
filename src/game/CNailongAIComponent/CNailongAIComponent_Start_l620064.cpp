@@ -268,8 +268,8 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
         if (pose) {
             for (CStrId *id = state->bones.data, *end = id + state->bones.count; id != end; ++id) {
                 UnkMtx44_b46a2 mtx = Identity();
-                fn_7101179878(reinterpret_cast<UnkAnimActionSetsOwner*>(animation), pose, 0, id->data->string.key, &mtx,
-                              2, 0.0f);
+                fn_7101179878(reinterpret_cast<UnkAnimActionSetsOwner*>(animation), pose, 0, id->data->string.key, 0.0f,
+                              &mtx, 2);
                 CVector3D translation = Translation(mtx);
                 CVector3D axis = AxisX(mtx);
                 CVector2D position;

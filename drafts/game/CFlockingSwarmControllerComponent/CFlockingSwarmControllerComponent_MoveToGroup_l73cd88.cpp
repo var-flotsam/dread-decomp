@@ -31,7 +31,6 @@ bool fn_7100749ebc(UnkSwarmController_l74e028* self, UnkSwarmSlot_l74e028* slot)
 f32 fn_710074bc40(UnkSwarmController_710074bc40* self, const UnkSwarmPathPos_710074bc40& a, f32 fa,
                   const UnkSwarmPathPos_710074bc40& b, f32 fb);
 void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
-void fn_710073912c(UnkFlockingSwarm_l73f888* self, UnkSwarmMember_l73f888* member, s32 group);
 
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73cd88 {

@@ -16,6 +16,7 @@
 #include "game/UnkTU1643.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
+#include "game/UnkTU2661.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2728.h"
 #include "game/sound/CMusicManager.h"
@@ -36,8 +37,6 @@ void fn_710070d6f8(UnkUnit1134_b49a3* self, const u32* mask, bool set);
 void fn_7100e047f4(UnkGameManager* self, f32 a, f32 b);
 void fn_7100e04814(UnkGameManager* self, f32 a, f32 b);
 void fn_7100e04834(UnkGameManager* self, f32 a, f32 b);
-void fn_7101069a6c(UnkCutscene_l0694f4* self, f32 time, bool flag_a, bool flag_b);
-void fn_710106a57c(UnkCutscene_l06a57c* self);
 void fn_7101023e94(UnkDropTarget* self);
 
 struct UnkActorModel_l0694f4 {

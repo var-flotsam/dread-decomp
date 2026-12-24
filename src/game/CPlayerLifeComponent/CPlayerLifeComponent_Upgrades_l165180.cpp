@@ -28,7 +28,7 @@ void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 void fn_7101144104(UnkInventory* inventory, const CGameBBPropID& item, f32 amount, bool flag);
 
 // CPlayerLifeComponent_Life_ovb0049.cpp's UnkPlayerLife_ovb0049 (its caller) seen with the fields used here;
-// its layout there does not name the change signal at 0x118 yet.
+// its layout there does not name the set of callbacks at 0x118 yet.
 struct UnkPlayerLife_ovb0049;
 struct UnkPlayerLife_l165180 {
     void** vtable;
@@ -36,7 +36,7 @@ struct UnkPlayerLife_l165180 {
     f32 max_life;  // 0x50
     f32 life;      // 0x54
     u8 pad_0x58[0xc0];
-    u8 on_change[0x8];  // 0x118
+    u8 on_life_set[0x8];  // 0x118
 
     void vf_0x170(f32 value) {
         reinterpret_cast<void (*)(UnkPlayerLife_l165180*, f32)>(vtable[0x170 / 8])(this, value);
@@ -118,7 +118,7 @@ void fn_7101165180(UnkPlayerLife_ovb0049* component) {
         self->vf_0x170(self->max_life + 100.0f);
         fn_7101160348(self, 100.0f);
         UnkLifeChange_ovb0000 change(self->life, false);
-        fn_710116179c(self->on_change, &change);
+        fn_710116179c(self->on_life_set, &change);
     }
 
     bool missiles_archived = false;

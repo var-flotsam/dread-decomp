@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007fe49c,540,drafts/game/CAreaFXComponent/fn_71007fe49c.cpp,operations,0.7,123,lean-fam0a,rect result copies: original keeps the sret result in x21-x24 and makes two stack copies before fn_71007ff210;
+0x71007fe49c,540,drafts/game/CAreaFXComponent/CAreaFXComponent_Refresh_l7fe49c.cpp,registers or order,92.6,10,lanea7,same instructions: the zero offset's load sits before the four float moves; and the new centre's two multiplie

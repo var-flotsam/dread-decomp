@@ -1752,7 +1752,7 @@ address,size,name,name_source,subsystem,status
 0x7100459f5c,56,fn_7100459f5c,unknown,game/components?,O
 0x7100459f94,24,fn_7100459f94,unknown,game/components?,O
 0x7100459fac,8,fn_7100459fac,unknown,game/components?,O
-0x7100459fb4,840,fn_7100459fb4,unknown,game/components?,U
+0x7100459fb4,840,fn_7100459fb4,unknown,game/components?,O
 0x710045a2fc,1112,fn_710045a2fc,unknown,game/components?,U
 0x710045a754,296,fn_710045a754,unknown,game/components?,O
 0x710045a87c,56,fn_710045a87c,unknown,game/components?,O
@@ -5336,7 +5336,7 @@ address,size,name,name_source,subsystem,status
 0x71004ddda8,4,behaviortree::CDaivoGoToPlatformEdgeAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71004dddac,388,behaviortree::CDaivoGoToPlatformEdgeAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71004ddf30,120,fn_71004ddf30,unknown,ai/behaviortree?,O
-0x71004ddfa8,908,fn_71004ddfa8,unknown,ai/behaviortree?,U
+0x71004ddfa8,908,fn_71004ddfa8,unknown,ai/behaviortree?,O
 0x71004de334,36,fn_71004de334,unknown,ai/behaviortree?,O
 0x71004de358,228,fn_71004de358,unknown,ai/behaviortree?,O
 0x71004de43c,8,fn_71004de43c,unknown,ai/behaviortree?,O

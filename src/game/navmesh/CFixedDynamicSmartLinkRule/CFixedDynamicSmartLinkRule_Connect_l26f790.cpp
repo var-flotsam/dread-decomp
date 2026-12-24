@@ -19,6 +19,7 @@
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
+#include "game/UnkTU376.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTimeline.h"
@@ -45,12 +46,6 @@ bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 n
 struct UnkPoint2_l2b5aa8;
 struct UnkLinkKeys_l2b5aa8;
 struct UnkLinkRecord_l2b5aa8;
-void fn_71002b5aa8(UnkLinkRecord_l2b5aa8* self, const u16* from_id, const u8* from_kind,
-                   const UnkPoint2_l2b5aa8* from_point, const base::math::Vector3* from_pos, u32 from_value,
-                   const u16* to_id, const u8* to_kind, const UnkPoint2_l2b5aa8* to_point,
-                   const base::math::Vector3* to_pos, u32 to_value, const CStrId* name, bool flag_a, f32 a, f32 b,
-                   bool flag_b, bool flag_c, f32 c, const CRntVector<u16>* entries, const UnkLinkKeys_l2b5aa8* keys_a,
-                   const UnkLinkKeys_l2b5aa8* keys_b, const UnkLinkKeys_l2b5aa8* keys_c);
 
 inline bool IsNear(f32 value, f32 centre, f32 margin) { return value - margin <= centre && value + margin >= centre; }
 

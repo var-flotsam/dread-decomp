@@ -1,0 +1,84 @@
+// CAudioComponent's unit: placing the sounds marked for it. Each one takes the point the owner's
+// component at +0x228 gives for the sound's name (when the name is set and is not one of two ids of
+// the game's table), or else the owner's position, and its sound is moved there (fn_7100105ebc).
+// Names and layouts are placeholders.
+#include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
+#include "game/CModelUpdaterComponent.h"
+#include "game/UnkGameManagerIdTable.h"
+#include "game/UnkTU101.h"
+#include "game/UnkXformNode.h"
+#include "types.h"
+
+using base::global::CStrId;
+
+// A sound slot of the component (0xd0 bytes).
+struct UnkAudioPlaceSound_l71ddac {
+    CStrId name;  // 0x0
+    u8 pad_0x8[0x30 - 0x8];
+    base::math::Vector3 position;  // 0x30
+    u8 pad_0x3c[0x78 - 0x3c];
+    base::snd::SoundHandle handle;  // 0x78
+    u8 pad_0x88[0xc4 - 0x88];
+    bool field_0xc4_0 : 1;
+    bool restart : 1;  // 0xc4 bit 1
+    u8 pad_0xc5[0xd0 - 0xc5];
+};
+static_assert(sizeof(UnkAudioPlaceSound_l71ddac) == 0xd0, "UnkAudioPlaceSound_l71ddac layout");
+
+struct UnkAudioPlaceOwner_l71ddac {
+    u8 pad_0x0[0x44];
+    f32 x;  // 0x44
+    u8 pad_0x48[0xc];
+    f32 y;  // 0x54
+    u8 pad_0x58[0xc];
+    f32 z;  // 0x64
+    u8 pad_0x68[0x228 - 0x68];
+    void* field_0x228;
+};
+
+struct UnkAudioPlaceComponent_l71ddac {
+    u8 pad_0x0[0x30];
+    UnkAudioPlaceOwner_l71ddac* owner;  // 0x30
+    u8 pad_0x38[0x48 - 0x38];
+    UnkAudioPlaceSound_l71ddac* sounds;  // 0x48
+    u32 count;                           // 0x50
+};
+
+// The id table's slot at +0x2128 (a string id; UnkGameManagerIdTable has no member for it yet).
+static inline const CStrId& IdTableSlot2128() {
+    return *reinterpret_cast<const CStrId*>(reinterpret_cast<const u8*>(&GameManagerIdTable()) + 0x2128);
+}
+
+// Whether two string ids are the same.
+template <class A, class B>
+static inline bool SameId(const A& a, const B& b) {
+    return a.data == b.data;
+}
+
+void fn_710071ddac(UnkAudioPlaceComponent_l71ddac* self) {
+    for (UnkAudioPlaceSound_l71ddac *it = self->sounds, *end = it + self->count; it < end; ++it) {
+        if (!it->restart)
+            continue;
+        base::math::Vector3 point(0.0f, 0.0f, 0.0f);
+        void* target = self->owner->field_0x228;
+        bool found = false;
+        // The name gives a point of its own when it is set and is neither of two ids of the table.
+        if (target && !SameId(it->name, g_empty_str_id) && !SameId(it->name, GameManagerIdTable().field_0xd40) &&
+            !SameId(it->name, IdTableSlot2128())) {
+            u64 hash = it->name.data->string.key;
+            found = fn_710117364c(target, &hash, reinterpret_cast<UnkGrappleAnswer_b50*>(&point));
+        }
+        if (found) {
+            it->position = point;
+        } else {
+            UnkAudioPlaceOwner_l71ddac* owner = self->owner;
+            it->position = base::math::Vector3(owner->x, owner->y, owner->z);
+        }
+        if (UnkSound* sound = it->handle.Get())
+            fn_7100105ebc(reinterpret_cast<UnkLoopSound_l9459b8*>(sound),
+                          reinterpret_cast<const base::math::CVector3D&>(it->position));
+    }
+}

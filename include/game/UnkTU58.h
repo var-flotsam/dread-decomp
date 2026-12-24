@@ -17,3 +17,4 @@ void* fn_71000813e4(base::UnkSubAllocator* self, u64 size, u64 align, u32 flags)
 void fn_7100081420(base::UnkSubAllocator* self, void* ptr);
 void fn_7100081040(u32 total, UnkHms* out);
 f32 fn_7100080e30(UnkGfxFrameSource* timer);
+f32 fn_7100080eac(UnkGfxFrameSource* clock);

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710081a6fc,988,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_Splash_l81a6fc.cpp,calls,58.8,97,lean-m,the two fn_7100d541c0 sweep calls are not tail-merged into one (their result temporaries get different stack s
+0x710081a6fc,988,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_Splash_l81a6fc.cpp,registers or order,99.2,2,lanea7,the z of the far point's multiply takes s7; the original s0 (float register choice only); operator+ by value or with its operands swapped gives the same

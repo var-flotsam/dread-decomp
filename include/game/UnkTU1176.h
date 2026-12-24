@@ -44,3 +44,4 @@ void* fn_710077368c(UnkEntity_b0165* entity);
 struct UnkProtoCentralUnitBase_ovb0265;
 void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* unit, s32 mode);
 void fn_7100771064(UnkComponent_l771064* self);
+bool fn_7100775348(char* p0);

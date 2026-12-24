@@ -11,7 +11,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/MovementListener.h"
-#include "game/NavigationListener.h"
+#include "game/NavigationHitListener.h"
 #include "types.h"
 
 class CCharClassAINavigationComponent;
@@ -42,7 +42,7 @@ public:
     base::math::CVector3D ignore_node_start;  // 0x58
     f32 ignore_time;  // 0x64
     MovementListener movement_listener;  // 0x68
-    NavigationListener navigation_listener;  // 0x88
+    NavigationHitListener hit_listener;  // 0x88
     CCharClassAINavigationComponent* ai_navigation_def;  // 0xa8
     NavigationSlot* navigation_slot = nullptr;  // 0xb0
 };
@@ -57,7 +57,7 @@ static_assert(offsetof(CAINavigationComponent, ignore_node) == 0x50, "CAINavigat
 static_assert(offsetof(CAINavigationComponent, ignore_node_start) == 0x58, "CAINavigationComponent::ignore_node_start");
 static_assert(offsetof(CAINavigationComponent, ignore_time) == 0x64, "CAINavigationComponent::ignore_time");
 static_assert(offsetof(CAINavigationComponent, movement_listener) == 0x68, "CAINavigationComponent::movement_listener");
-static_assert(offsetof(CAINavigationComponent, navigation_listener) == 0x88, "CAINavigationComponent::navigation_listener");
+static_assert(offsetof(CAINavigationComponent, hit_listener) == 0x88, "CAINavigationComponent::hit_listener");
 static_assert(offsetof(CAINavigationComponent, ai_navigation_def) == 0xa8, "CAINavigationComponent::ai_navigation_def");
 static_assert(offsetof(CAINavigationComponent, navigation_slot) == 0xb0, "CAINavigationComponent::navigation_slot");
 #pragma GCC diagnostic pop

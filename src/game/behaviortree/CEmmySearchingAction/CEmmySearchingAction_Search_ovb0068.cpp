@@ -97,7 +97,8 @@ bool fn_7100519cec(UnkEmmySearch_l519cec* self, bool flag);
 struct UnkEmmySearch_l51a00c;  // the action with the members the path check reads
 struct UnkEmmySearch_l51aaec;
 void fn_710051aaec(UnkEmmySearch_l51aaec* self);
-s32 fn_71005193a0(UnkEmmySearchingAction_b0068* self, bool a, bool b);
+struct UnkEmmySearchingAction_l5193a0;
+s32 fn_71005193a0(UnkEmmySearchingAction_l5193a0* self, bool wait, u32 index);
 void fn_710051d60c(UnkEmmySearchingAction_b0068* self);
 
 // Starts a search when one can run (fn_7100519cec, or the AI's fn_71005472bc and a second try),
@@ -119,7 +120,7 @@ void CEmmySearchingAction_TryStartSearch(UnkEmmySearchingAction_b0068* self, boo
         return;
     }
     state->active = true;
-    s32 result = fn_71005193a0(self, !flag, false);
+    s32 result = fn_71005193a0(reinterpret_cast<UnkEmmySearchingAction_l5193a0*>(self), !flag, 0);
     state->result = result;
     state->pending = true;
     if (result == 3 || result == 0) {
@@ -208,7 +209,9 @@ struct UnkCollectOwner_A3_b70;
 struct UnkCollectList_A3_b70;
 void fn_710051cdd8(UnkCollectOwner_A3_b70* self, bool flag, u32 mode, UnkCollectList_A3_b70* list);
 void fn_710051cc5c(UnkSearch_b0068* self);  // pops the open list's best node
-void fn_710051cf50(UnkSearch_b0068* self, UnkSearchNode_b0068* node);
+struct UnkPathSearch_l51cf50;
+struct UnkPathNode_l51cf50;
+bool fn_710051cf50(UnkPathSearch_l51cf50* self, UnkPathNode_l51cf50* node);
 
 // One step of the search: takes the open list's best node, ending the search when it costs more than
 // the path's last node, adding it to the path when it reaches the goal's item, or else visiting it and
@@ -240,7 +243,8 @@ bool fn_710051c9b0(UnkSearch_b0068* self) {
                     fn_710051cdd8(reinterpret_cast<UnkCollectOwner_A3_b70*>(top), self->flag, self->mode,
                                   reinterpret_cast<UnkCollectList_A3_b70*>(&list));
                     for (UnkSearchNode_b0068* node = list.head; node; node = node->next)
-                        fn_710051cf50(self, node);
+                        fn_710051cf50(reinterpret_cast<UnkPathSearch_l51cf50*>(self),
+                                      reinterpret_cast<UnkPathNode_l51cf50*>(node));
                     list.vtable = g_unk_7101a47f88 + 2;
                     for (UnkSearchNode_b0068* node = list.head; node;) {
                         UnkSearchNode_b0068* next = node->next;

@@ -22,3 +22,4 @@ void fn_710051d694(UnkEmmySearchingAction_b0068* self);
 void fn_710051d698(UnkEmmySearchingAction_b0068* self);
 void fn_7100519b48(UnkEmmySearchingAction_b63a3* self);
 bool fn_710051a00c(UnkEmmySearch_l51a00c* self);
+extern UnkPropertyName g_unk_71726df1b8;

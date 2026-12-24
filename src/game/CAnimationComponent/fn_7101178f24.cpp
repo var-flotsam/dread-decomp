@@ -214,7 +214,7 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
                     motion.m[0] = 1.0f;
                     fn_7101179878(reinterpret_cast<UnkAnimActionSetsOwner*>(self), fn_710070d4e8(track), 0,
                                   reinterpret_cast<UnkIdTableSlots_l178f24*>(&GameManagerIdTable())->field_0xd50.data->Key(),
-                                  reinterpret_cast<UnkMtx44_b46a2*>(&motion), 2, fn_710070d89c(track));
+                                  fn_710070d89c(track), reinterpret_cast<UnkMtx44_b46a2*>(&motion), 2);
                     UnkAnimOwner_l178f24* owner = self->owner;
                     base::math::CopyMatrix(&owner->transform, fn_71000127c8(fn_710002614c(&self->xform), motion));
                     owner->flags = (owner->flags | 8) & ~g_unk_7172a0ae60;

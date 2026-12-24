@@ -32,8 +32,6 @@ bool fn_71002847a4(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode
                    const UnkObject_0x100* data, u32* result);
 u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node);
 u32 fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node);
-// The point a path crosses a cell side at.
-UnkNavPathPoint fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
 
 struct UnkSize2f {
     f32 x, y;
@@ -215,7 +213,8 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
                 CNavMesh_GetVertex(mesh, ends.b);
                 UnkNavNode_l283970* next = NewNode_l283970(self);
                 next->Init(self->mesh, edge->field_0x2, edge->pad_0x4[0], 1,
-                           fn_71002860bc(self, edge->field_0x2, edge->pad_0x4[0]));
+                           reinterpret_cast<const UnkNavPathPoint&>(static_cast<const UnkPoint_l284cac&>(
+                               fn_71002860bc(self, edge->field_0x2, edge->pad_0x4[0]))));
                 OpenNext_l283970(self, next, node);
             }
         }

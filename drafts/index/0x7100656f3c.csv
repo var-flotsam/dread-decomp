@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100656f3c,948,drafts/game/CRedenkiSwarmControllerComponent/fn_7100656f3c.cpp,operations,34.2,155,lean-oc1,frame 0x10 smaller and 10 fewer insns (spills/regs in loop); positions copied as words in original (base::math::Vector3-l
+0x7100656f3c,948,drafts/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_ExtendPath_l656f3c.cpp,registers or order,57.0,102,lanea7,opcodes 97.5% in order; same length and control flow; the turned direction's selects come y before x; and the

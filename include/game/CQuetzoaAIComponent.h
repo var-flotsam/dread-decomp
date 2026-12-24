@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkQuetzoaAI;
 struct UnkQuetzoaDodgeAI_A3_b76;
 struct UnkQuetzoaPos_A3_b76;
 struct UnkQuetzoaVec_A3_b76;
@@ -15,3 +16,4 @@ struct UnkQuetzoaAI_l649b44;
 // The constructor without the final virtual call; derived components call it as their base's.
 void fn_7100649b44(UnkQuetzoaAI_l649b44* self);
 UnkQuetzoaVec_A3_b76 fn_710064b0b4(UnkQuetzoaDodgeAI_A3_b76* self, const UnkQuetzoaPos_A3_b76& pos);
+bool fn_710064b3f4(UnkQuetzoaAI* ai);

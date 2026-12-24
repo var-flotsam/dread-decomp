@@ -6,6 +6,7 @@
 #include "game/UnkMapData.h"
 #include "game/UnkTU1689.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ using base::global::CStrId;
 
 struct UnkIdMenu;
 void fn_7100b2ad0c(UnkIdMenu* self, const CStrId& a, const CStrId& b);
-u64 fn_7100e68f20(u32 p0);
 
 struct UnkMapMenuController_ovb0203;
 void fn_7100b459e4(UnkMapMenuController_ovb0203*, bool);

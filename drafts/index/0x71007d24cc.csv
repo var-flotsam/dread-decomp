@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007d24cc,1288,drafts/game/CElectrifyingAreaComponent/CElectrifyingAreaComponent_Collider_l7d24cc.cpp,operations,42.4,185,lanea7,one extra instruction: ours makes the shape address again after the clear call (sub x22; x29; #0x100) where th

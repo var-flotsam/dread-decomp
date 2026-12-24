@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/CDrop.h"
 #include "game/CDropComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -274,7 +275,6 @@ void CDropComponent_ComputeRadiusFromOwnerCollision(UnkDropComp_ovb0096* self) {
 
 
 struct UnkDropVec3_b44a2;
-void fn_71007c0284(void* a, void* b, const UnkDropVec3_b44a2* pos, void* d, bool e, bool f, f32 g, f32 h);
 
 using base::math::CVector3D;
 
@@ -294,8 +294,6 @@ struct UnkDropComp3_ovb0096 {
     UnkDropSpawner_ovb0096* spawner;
 };
 
-void* fn_71007c4c94(UnkDropComp3_ovb0096* self, void* type, void* params, void* extra);
-void fn_71007c4a54(UnkDropComp3_ovb0096* self, void* params, CVector3D* dir, f32* speed, u32* slots);
 struct UnkDropOwner_b45a2;
 f32 fn_71007c7e4c(UnkDropOwner_b45a2* self);
 

@@ -7,6 +7,8 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkMoveSource_l9788f4;
+struct UnkMoveState_l9788f4;
 struct UnkContact_l9778e8;
 struct UnkMoveState_l9778e8;
 struct UnkMorphBall_l94b548;
@@ -48,3 +50,5 @@ ActionInsertRequest fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced);
 struct UnkMoveBody_l9698f8;
 void fn_7100978c24(UnkMoveBody_l9698f8* body, void* velocity, void* v, f32 k);
 void fn_710097762c(UnkContact_l9778e8* contact, void* b, void* a, void* d, UnkMoveState_l9778e8* state, void* extra);
+void fn_71009788f4(UnkMoveState_l9788f4*, f32, const UnkMoveSource_l9788f4*);
+void fn_7100978f18(void* source, void* target);
