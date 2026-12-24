@@ -2,6 +2,9 @@
 // returns their depths mapped to [0, 1].
 // Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
+#include "game/UnkMat4f.h"
+#include "game/UnkMatrixArg_l1d54e0.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkVec4f {
@@ -10,11 +13,9 @@ struct UnkVec4f {
     UnkVec4f(const UnkVec4f& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 };
 
-struct UnkMat4f {
-    f32 m[4][4];
-};
-
 UnkVec4f fn_7100078218(const UnkMat4f* m, const UnkVec4f* v);
+
+struct UnkLight_l1d54e0;
 
 struct UnkVec3_l1c75e0 {
     f32 x, y, z;
@@ -29,11 +30,11 @@ struct UnkDepthBox_l1c75e0 {
     f32 field_0x80;
 };
 
-static inline UnkVec3_l1c75e0 Sub(const UnkVec3_l1c75e0& a, const UnkVec3_l1c75e0& b) {
+static inline UnkVec3_l1c75e0 Sub(const UnkVec3_l1c75e0& a, const base::math::Vector3& b) {
     return {a.x - b.x, a.y - b.y, a.z - b.z};
 }
 
-static inline f32 Dot(const UnkVec3_l1c75e0& a, const UnkVec3_l1c75e0& b) {
+static inline f32 Dot(const UnkVec3_l1c75e0& a, const base::math::Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -75,8 +76,10 @@ static inline bool PickCorners(bool minBehind, f32 dMin, f32 dMax, const UnkVec3
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71001c75e0(const UnkDepthBox_l1c75e0* box, const UnkVec3_l1c75e0* point, const UnkVec3_l1c75e0* dir,
-                   const UnkMat4f* viewProj, f32* outNear, f32* outFar) {
+void fn_71001c75e0(const UnkLight_l1d54e0* light, const base::math::Vector3* point,
+                   const base::math::Vector3* dir, UnkMatrixArg_l1d54e0 matrix, f32* outNear, f32* outFar) {
+    const auto* box = reinterpret_cast<const UnkDepthBox_l1c75e0*>(light);
+    const UnkMat4f* viewProj = matrix.Get();
     const UnkVec3_l1c75e0 min = {box->center.x - box->extent.x, box->center.y - box->extent.y,
                                  box->center.z - box->extent.z};
     const UnkVec3_l1c75e0 max = {box->center.x + box->extent.x, box->center.y + box->extent.y,

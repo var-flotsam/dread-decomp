@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710058a9fc,2736,drafts/game/CGoliathXBurstProjectionBombMovement/CGoliathXBurstProjectionBombMovement_Update_l58a9fc.cpp,registers or order,99.6,3,lanec11,3 instructions; registers only: in the chase step the heading's z is in s7; and ours puts the next product (z

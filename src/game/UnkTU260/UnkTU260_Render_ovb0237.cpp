@@ -18,6 +18,7 @@
 using base::global::CStrId;
 
 struct UnkRenderTargetA1;
+struct UnkGfx_l1d54e0;
 struct UnkBoundTarget;
 
 extern CStrId g_unk_716e596080 __attribute__((visibility("hidden")));
@@ -33,7 +34,7 @@ extern CStrId g_unk_716e596120 __attribute__((visibility("hidden")));
 void fn_71001d6b94(UnkRenderTargetA1* target);
 void fn_71001d0c84(UnkRenderTargetA1* target, void* p, u32 n, s32 a, s32 b);
 void fn_71001d1c50(UnkRenderTargetA1* target, void* p, u32 n);
-void fn_71001d54e0(UnkRenderTargetA1* target, void* a, void* b, void** c, u32 n);
+void fn_71001d54e0(UnkGfx_l1d54e0* target, void* a, void* b, void** c, u32 n);
 void fn_71001d476c(UnkRenderTargetA1* target, f32 a, f32 b, f32 c, f32 d);
 void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
 void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
@@ -271,7 +272,7 @@ void fn_71001debe8(UnkRenderOwner_b0237* self) {
     bound[2] = fn_710015c450(self->slot_0x270);
     bound[3] = fn_710015c450(self->slot_0x498);
     fn_71001d09fc(self->target, g_unk_7101a1e970);
-    fn_71001d54e0(self->target, &self->field_0x118, self->block_0x8, bound, 4);
+    fn_71001d54e0(reinterpret_cast<UnkGfx_l1d54e0*>(self->target), &self->field_0x118, self->block_0x8, bound, 4);
     fn_71001cdd18(self->target);
     fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
     fn_71001cdd70(self->target);

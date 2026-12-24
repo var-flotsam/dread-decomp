@@ -283,7 +283,7 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
 
     s32 result = 0;
     if (self->state != 2 ? query.result && HasAction(query) : !query.result || HasAction(query)) {
-        if ((fn_7100f0e228(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38)) & 1) || Gate()->field_0x13c)
+        if (fn_7100f0e228(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38)) || Gate()->field_0x13c)
             return 1;
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;

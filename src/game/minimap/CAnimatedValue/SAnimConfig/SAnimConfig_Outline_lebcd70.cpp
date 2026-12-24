@@ -18,16 +18,16 @@ using base::math::CVector2D;
 namespace {
 
 // A 2D vector as the original's: copied component by component.
-struct Vec2 : CVector2D {
-    Vec2(f32 x_, f32 y_) {
+struct UnkVec2_lebcd70 : CVector2D {
+    UnkVec2_lebcd70(f32 x_, f32 y_) {
         x = x_;
         y = y_;
     }
-    Vec2(const Vec2& o) {
+    UnkVec2_lebcd70(const UnkVec2_lebcd70& o) {
         x = o.x;
         y = o.y;
     }
-    Vec2& operator=(const Vec2& o) {
+    UnkVec2_lebcd70& operator=(const UnkVec2_lebcd70& o) {
         x = o.x;
         y = o.y;
         return *this;
@@ -35,8 +35,8 @@ struct Vec2 : CVector2D {
 };
 
 // The vector at length one; a zero vector stays as it is.
-inline Vec2 UnitVector(f32 x, f32 y) {
-    Vec2 v(x, y);
+inline UnkVec2_lebcd70 UnitVector(f32 x, f32 y) {
+    UnkVec2_lebcd70 v(x, y);
     f32 length = sqrtf(v.x * v.x + v.y * v.y);
     if (length != 0.0f) {
         f32 inverse = 1.0f / length;
@@ -46,16 +46,16 @@ inline Vec2 UnitVector(f32 x, f32 y) {
     return v;
 }
 
-inline Vec2 Direction(const UnkSegment2D& s) {
+inline UnkVec2_lebcd70 Direction(const UnkSegment2D& s) {
     return UnitVector(s.end.x - s.start.x, s.end.y - s.start.y);
 }
 
 // `base` moved by `distance` along `v`.
-inline Vec2 MoveAlong(const Vec2& v, f32 distance, const CVector2D& base) {
-    return Vec2(v.x * distance + base.x, v.y * distance + base.y);
+inline UnkVec2_lebcd70 MoveAlong(const UnkVec2_lebcd70& v, f32 distance, const CVector2D& base) {
+    return UnkVec2_lebcd70(v.x * distance + base.x, v.y * distance + base.y);
 }
 
-inline f32 Cross(const Vec2& a, const Vec2& b) {
+inline f32 Cross(const UnkVec2_lebcd70& a, const UnkVec2_lebcd70& b) {
     return -a.y * b.x + a.x * b.y;
 }
 
@@ -81,8 +81,8 @@ inline void Push(UnkDashMesh* mesh, const UnkMeshVertex& v) {
 void fn_7100ebcd70(const UnkPolygon2D* polygon, UnkDashMesh* mesh, f32 width, f32 z) {
     UnkSegment2D edge = polygon_edges::EdgeAt(polygon, 0);
     UnkVec2Result normal = fn_7100125e78(&edge);
-    Vec2 dir = Direction(edge);
-    Vec2 corner = MoveAlong(Vec2(dir.x - normal.x, dir.y - normal.y), width, edge.start);
+    UnkVec2_lebcd70 dir = Direction(edge);
+    UnkVec2_lebcd70 corner = MoveAlong(UnkVec2_lebcd70(dir.x - normal.x, dir.y - normal.y), width, edge.start);
     Push(mesh, UnkMeshVertex(edge.start.x, edge.start.y, z));
     Push(mesh, UnkMeshVertex(corner.x, corner.y, z));
 
@@ -90,21 +90,21 @@ void fn_7100ebcd70(const UnkPolygon2D* polygon, UnkDashMesh* mesh, f32 width, f3
     for (u32 i = 1; i < count; ++i) {
         UnkSegment2D next = polygon_edges::EdgeAt(polygon, i);
         UnkVec2Result next_normal = fn_7100125e78(&next);
-        Vec2 next_dir = Direction(next);
+        UnkVec2_lebcd70 next_dir = Direction(next);
 
         // The line on which the two offset edges meet.
-        Vec2 joint(0.0f, 0.0f);
+        UnkVec2_lebcd70 joint(0.0f, 0.0f);
         f32 cross = Cross(dir, next_dir);
         if (IsNearZero(cross, 0.1f)) {
-            joint = Vec2(-next_normal.x, -next_normal.y);
+            joint = UnkVec2_lebcd70(-next_normal.x, -next_normal.y);
         } else {
             joint = UnitVector(next_dir.x - dir.x, next_dir.y - dir.y);
             if (cross > 0.0f)
-                joint = Vec2(-joint.x, -joint.y);
+                joint = UnkVec2_lebcd70(-joint.x, -joint.y);
         }
 
         f32 reach = fn_7100125fbc(&edge) * 2.0f;
-        Vec2 target = MoveAlong(joint, reach, next.start);
+        UnkVec2_lebcd70 target = MoveAlong(joint, reach, next.start);
         UnkSweep2D sweep;
         SetSweep(&sweep, next.start, target);
         UnkSegment2D side(corner, MoveAlong(dir, reach, corner));
@@ -132,7 +132,7 @@ void fn_7100ebcd70(const UnkPolygon2D* polygon, UnkDashMesh* mesh, f32 width, f3
     }
 
     Push(mesh, UnkMeshVertex(edge.end.x, edge.end.y, z));
-    Vec2 last = MoveAlong(Vec2(-dir.x - normal.x, -dir.y - normal.y), width, edge.end);
+    UnkVec2_lebcd70 last = MoveAlong(UnkVec2_lebcd70(-dir.x - normal.x, -dir.y - normal.y), width, edge.end);
     Push(mesh, UnkMeshVertex(last.x, last.y, z));
     // Two triangles over the last four vertices.
     u16 end = (u16)mesh->vertices.count;

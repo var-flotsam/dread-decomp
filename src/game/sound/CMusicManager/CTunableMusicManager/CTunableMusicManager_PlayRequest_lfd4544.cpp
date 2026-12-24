@@ -30,7 +30,7 @@ struct UnkRequest_7100fd16ec;
 // The volume override of a music stream, or a negative number when it has none.
 f32 fn_71010182fc(const UnkId_71010182fc& id);
 void SetMusicStreamVolumeOverrideIfUnset(const UnkId_71010182fc& id, f32 volume);
-void fn_7100fd6438(UnkMgr_0xf18* manager, u32 slot, UnkRequest_7100fd16ec* request, const UnkMask* kind);
+void fn_7100fd6438(UnkMgr_0xf18* manager, u32 slot, const UnkRequest_7100fd16ec& request, const UnkMask& kind);
 UnkPathVec_b0019* fn_7100fdd4fc(UnkPathVec_b0019* self, const UnkPathVec_b0019* other);
 
 // A track of a request: its file and how it loops.
@@ -174,7 +174,7 @@ void fn_7100fd4544(UnkMgr_0xf18* manager, u32 slot, UnkRequest_7100fd16ec* new_r
     if (tracks.count == 0)
         return;
     if (tracks.count != 1) {
-        fn_7100fd6438(manager, slot, new_request, kind);
+        fn_7100fd6438(manager, slot, *new_request, *kind);
         return;
     }
     const UnkMusicTrack_lfd4544& track = tracks.data[0];

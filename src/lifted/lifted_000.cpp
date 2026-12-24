@@ -1409,11 +1409,6 @@ void fn_7100008a5c() {
     return;
 }
 
-namespace noret { [[noreturn]] void fn_7101238e20(); }
-void fn_7100008bb0() {
-    noret::fn_7101238e20();
-}
-
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_7100008ea0(char* p0) {
     return callee::fn_7100083c00(p0);

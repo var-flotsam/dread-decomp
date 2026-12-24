@@ -2,6 +2,7 @@
 // view, places and draws the icon of every other one and, for a kind the map points out, hands the icons to the
 // second pass with a marker over the whole group. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkMinimapIconKinds.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapVec3.h"
@@ -80,15 +81,28 @@ struct UnkTileColors_lea10f0 {
     UnkMinimapVec3 highlight_broken;  // 0x9c
 };
 
-// The icons of the kinds of tile from 1 on, by what breaks them: game/UnkMinimapIconKinds.h's ids in order, with
-// the empty id for kind 8. Most likely the table the compiler made of a switch.
-extern const CStrId* const g_unk_7101ca9f28[9] __attribute__((visibility("hidden")));
-
+// The icon of a kind of tile, by what breaks it.
 static inline const CStrId& TileIconKind(u32 kind) {
-    const s32 index = kind - 1;
-    if (static_cast<u32>(index) < 9)
-        return *g_unk_7101ca9f28[index];
-    return g_empty_str_id;
+    switch (kind) {
+    case 1:
+        return g_unk_71727c80b0;
+    case 2:
+        return g_unk_71727c80b8;
+    case 3:
+        return g_unk_71727c80c0;
+    case 4:
+        return g_unk_71727c80c8;
+    case 5:
+        return g_unk_71727c80d0;
+    case 6:
+        return g_unk_71727c80d8;
+    case 7:
+        return g_unk_71727c80e0;
+    case 9:
+        return g_unk_71727c80e8;
+    default:
+        return g_empty_str_id;
+    }
 }
 
 inline bool Overlaps(const UnkMinimapRect& view, const UnkMinimapRect& box) {

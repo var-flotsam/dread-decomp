@@ -43,7 +43,7 @@ bool fn_710002a5e4(UnkAmiiboSingleton_laf0d38* self);
 struct UnkAmiiboRewards_laf1044;
 extern UnkAmiiboRewards_laf1044* g_unk_717275c388;
 void fn_7100daf6d8(UnkAmiiboRewards_laf1044* self);  // constructor
-void fn_7100daf6dc(UnkAmiiboRewards_laf1044* self, u32 reward);
+u32 fn_7100daf6dc(UnkAmiiboRewards_laf1044* self, u32 reward);
 
 struct UnkAmiiboComposition_laf0d38;
 void fn_7100af1d78(UnkAmiiboComposition_laf0d38* self);

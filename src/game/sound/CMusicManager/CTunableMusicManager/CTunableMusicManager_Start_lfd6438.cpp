@@ -158,7 +158,7 @@ struct UnkRequestPaths_lfd6438 {
     }
 };
 
-struct UnkRequest_lfd6438 {
+struct UnkRequest_7100fd16ec {
     u32 field_0x0;
     u32 field_0x4;
     f32 volume;      // 0x8
@@ -175,16 +175,16 @@ struct UnkRequest_lfd6438 {
     void (*on_start)(const char* path);      // 0x50
     CStrId name;                             // 0x58
 };
-static_assert(sizeof(UnkRequest_lfd6438) == 0x60, "UnkRequest_lfd6438 layout");
+static_assert(sizeof(UnkRequest_7100fd16ec) == 0x60, "UnkRequest_7100fd16ec layout");
 
 struct UnkRequestArray_lfd6438 {
-    UnkRequest_lfd6438* data;
+    UnkRequest_7100fd16ec* data;
     u32 count;
     u32 capacity;
     u32 step;
     bool autoGrow;
 
-    UnkRequest_lfd6438& operator[](u32 i) {
+    UnkRequest_7100fd16ec& operator[](u32 i) {
         if (autoGrow && count <= i) {
             u32 n = capacity;
             if (capacity <= i && step != 0)
@@ -248,7 +248,8 @@ static inline const UnkMusicPath_l08cdc0* PathsOf(const UnkPathVec_b0019& list) 
     return reinterpret_cast<const UnkMusicPath_l08cdc0*>(list.data);
 }
 
-void fn_7100fd6438(UnkMusicMgr_lfd6438* self, u32 index, const UnkRequest_lfd6438& request, UnkMask kind) {
+void fn_7100fd6438(UnkMgr_0xf18* manager, u32 index, const UnkRequest_7100fd16ec& request, const UnkMask& kind) {
+    auto* self = reinterpret_cast<UnkMusicMgr_lfd6438*>(manager);
     if (request.paths.list.count == 0)
         return;
 

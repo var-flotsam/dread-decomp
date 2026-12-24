@@ -1530,7 +1530,7 @@ address,size,name,name_source,subsystem,status
 0x710093d548,388,CMorphBallMovement::CTunableMorphBallMovement::refl_InitClass,reflection,game,O
 0x710093d6cc,380,CTunableMorphBallMovement_DescribeSetter_fWalkingSpeedFactor,inferred,game?,O
 0x710093d848,696,CMorphBallMovement::CTunableMorphBallMovement::refl_RegisterTunable,reflection,game?,O
-0x710093db00,2684,fn_710093db00,unknown,game?,U
+0x710093db00,2684,fn_710093db00,unknown,game?,O
 0x710093e57c,1256,fn_710093e57c,unknown,game?,O
 0x710093ea64,36,fn_710093ea64,unknown,game?,O
 0x710093ea88,112,fn_710093ea88,unknown,game?,O

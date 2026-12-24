@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710030ed9c,5064,drafts/game/CAbilityGhostAura/CAbilityGhostAura_FlyAhead_l30ed9c.cpp,conditions,99.4,7,lanec11,7 instructions: 4 fadd operand orders that need the compiler to know fn_7100308a90 only reads the position (sa
