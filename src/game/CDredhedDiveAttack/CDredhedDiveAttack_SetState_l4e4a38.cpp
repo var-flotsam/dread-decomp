@@ -31,7 +31,8 @@ struct UnkDredhedSend_b57;
 struct UnkDredhedAI_b61a2;
 
 void fn_71004e4a38(UnkDredhedDiveAttackStart* self, u32 value);
-bool fn_71004e58d4(UnkDredhedDiveAttack_l4e4a38* self);
+struct UnkDredhedDive_l4e5448;
+bool fn_71004e58d4(UnkDredhedDive_l4e5448* self);
 void fn_71004e5c60(UnkDredhedSend_b57* self, u64 hash, const u32* value);
 bool fn_71004e5d74(UnkDredhedDiveAttack_l4e5d74* self);
 void fn_71004e7660(UnkDredhedAI_b61a2* self, bool on);
@@ -69,7 +70,7 @@ struct UnkDiveAI_l4e4a38 {
 
 struct UnkDiveTargetState_l4e4a38 {
     u8 pad_0x0[0xf9];
-    u8 field_0xf9;
+    bool field_0xf9;
 };
 
 struct UnkDiveActor_l4e4a38 {
@@ -126,10 +127,10 @@ struct UnkDiveParams_l4e4a38 {
         field_0x20 = 0;
         field_0x28 = 0;
         vtable = g_unk_7101a25b10 + 2;
-        kind = 5;
         field_0x39 = false;
         field_0x3b = false;
         field_0x3d = false;
+        kind = 5;
         field_0x18 = 0;
         field_0x1c = true;
     }
@@ -146,7 +147,7 @@ static inline f32 Sign(f32 x) {
 }
 
 static inline f32 OppositeSign(f32 x) {
-    return (f32)-((x > 0.0f) - (x < 0.0f));
+    return (f32)((x < 0.0f) - (x > 0.0f));
 }
 
 static inline bool IsNearSide(f32 facing, f32 side) {
@@ -179,6 +180,9 @@ struct UnkDredhedDiveAttack_l4e4a38 {
     bool field_0x50;
     f32 ground_distance;  // 0x54
     bool field_0x58;
+
+    u32 State() const { return state; }
+    void StoreState(u32 next) { state = next; }
 
     void SetState(u32 next) { fn_71004e4a38(reinterpret_cast<UnkDredhedDiveAttackStart*>(this), next); }
 
@@ -222,9 +226,9 @@ static_assert(__builtin_offsetof(UnkDredhedDiveAttack_l4e4a38, field_0x58) == 0x
 
 void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
     UnkDredhedDiveAttack_l4e4a38* self = reinterpret_cast<UnkDredhedDiveAttack_l4e4a38*>(attack);
-    self->state = state;
+    self->StoreState(state);
     UnkDiveActor_l4e4a38* owner = self->owner;
-    switch (state) {
+    switch (self->State()) {
     case 0: {
         UnkDiveAI_l4e4a38* ai = owner->ai;
         self->turned = false;
@@ -233,9 +237,8 @@ void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
                 self->SetState(1);
             } else {
                 self->Send(0x0c2b658779670071, 2);
-                f32 facing = fn_710002614c(&self->owner->transform).m[2];
+                f32 away = OppositeSign(fn_710002614c(&self->owner->transform).m[2]);
                 void* navigation = self->owner->field_0x298;
-                f32 away = OppositeSign(facing);
                 UnkDiveParams_l4e4a38 params;
                 params.SetDirection(Vector3(away, 0.0f, 0.0f));
                 fn_71006f4b0c(navigation, &params, 1);
@@ -249,7 +252,7 @@ void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
         if (self->IsFacingTarget()) {
             if (self->owner->ai && !self->owner->ai->field_0x121e)
                 self->SetState(8);
-            else if (fn_71004e58d4(self))
+            else if (fn_71004e58d4(reinterpret_cast<UnkDredhedDive_l4e5448*>(self)))
                 self->Send(0x9b521e61997abed2, 0);
             else
                 self->SetState(2);
@@ -272,23 +275,23 @@ void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
             self->field_0x40 = true;
             self->field_0x50 = false;
             UnkDiveActor_l4e4a38* target = self->Target();
-            u8 blocked = target->field_0x1f0->field_0xf9;
             void* object = target->field_0x210;
-            bool enabled = (object != nullptr) & (blocked == 0);
+            bool blocked = target->field_0x1f0->field_0xf9;
+            bool enabled = (object != nullptr) & !blocked;
             self->enabled = enabled;
             self->field_0x44 = enabled ? 0.0f : 1.0f;
             UnkShakernautCtrl_b53* control = reinterpret_cast<UnkShakernautCtrl_b53*>(self->owner->animation);
             UnkCollisionContainer* collision = self->owner->collision;
-            if (object != nullptr && blocked == 0) {
-                UnkShakernautId_b53 id;
-                id.value = 0x200;
-                fn_7101178564(control, &id, true, false);
-                self->SetColliderFlags(collision, 0);
-            } else {
+            if (object == nullptr || blocked) {
                 UnkShakernautId_b53 id;
                 id.value = 0x200;
                 fn_71011785a8(control, &id, true, false);
                 self->SetColliderFlags(collision, 0x100000);
+            } else {
+                UnkShakernautId_b53 id;
+                id.value = 0x200;
+                fn_7101178564(control, &id, true, false);
+                self->SetColliderFlags(collision, 0);
             }
             self->Send(0x884c8e254ba39908, 0);
             fn_710033187c(reinterpret_cast<PropertyBag*>(animation->properties), g_unk_71726da330, self->field_0x44);
@@ -296,8 +299,8 @@ void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
         break;
     }
     case 4:
-        self->enabled = self->field_0x3c == 1;
         self->field_0x40 = false;
+        self->enabled = self->field_0x3c == 1;
         UnkDredhedDiveAttack_l4e4a38::Enable(owner, self->enabled);
         break;
     case 5:
@@ -314,13 +317,7 @@ void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
         ReflectedObject* char_class = owner->ai->char_class;
         if (Is_l4e4a38<fn_71004e6770>(char_class) &&
             reinterpret_cast<UnkDiveCharClass_l4e4a38*>(char_class)->kind == 1) {
-            if (self->field_0x58) {
-                self->field_0x58 = false;
-                if (fn_71004e5d74(reinterpret_cast<UnkDredhedDiveAttack_l4e5d74*>(self)))
-                    self->Send(0x0277c95e4bfb8114, 0);
-                else
-                    self->Send(0x7153a28eb176ac96, 0);
-            } else {
+            if (!self->field_0x58) {
                 if (self->turned) {
                     self->turned = false;
                     if (self->ground_distance < 400.0f)
@@ -339,6 +336,12 @@ void fn_71004e4a38(UnkDredhedDiveAttackStart* attack, u32 state) {
                     else
                         self->SetState(5);
                 }
+            } else {
+                self->field_0x58 = false;
+                if (fn_71004e5d74(reinterpret_cast<UnkDredhedDiveAttack_l4e5d74*>(self)))
+                    self->Send(0x0277c95e4bfb8114, 0);
+                else
+                    self->Send(0x7153a28eb176ac96, 0);
             }
         } else if (self->turned && self->IsFacingTarget()) {
             self->turned = false;

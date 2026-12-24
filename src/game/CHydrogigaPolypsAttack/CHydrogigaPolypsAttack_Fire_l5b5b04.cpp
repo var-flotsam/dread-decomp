@@ -41,7 +41,7 @@ struct UnkHolder_l5c10e4;
 void fn_71005c10e4(UnkHolder_l5c10e4* self, const u64* key, bool flag);
 
 struct UnkPolypsModel_ovb0090;
-void fn_71005b63fc(UnkNoArg self, UnkPolypsModel_ovb0090* model, bool on);
+void fn_71005b63fc(UnkNoArg, UnkPolypsModel_ovb0090* model, bool on);
 
 // How far from the target the salvo falls.
 enum UnkPolypsRange_l5b5b04 : u32 { kFar = 0, kMiddle = 1, kClose = 2 };
@@ -163,7 +163,8 @@ static inline UnkPolypsPart_l5b5b04* FindPart(void* effects, const CStrId& name)
     return reinterpret_cast<UnkPolypsPart_l5b5b04*>(fn_7101152b90(static_cast<UnkWorld*>(effects), name.data->Key()));
 }
 
-// The range of the next salvo: the one of the distance, or at even odds another when that was the last one.
+// The range of the next salvo: the one of the distance, or one of the others at even odds when that was the last
+// one.
 static inline u32 PickRange(const UnkPolypsFire_l5b5b04* self, f32 distance) {
     u32 range;
     if (distance < 750.0f) {
@@ -190,15 +191,31 @@ static inline u32 PickRange(const UnkPolypsFire_l5b5b04* self, f32 distance) {
     return range;
 }
 
-static inline const UnkPolypsPattern_l5b5b04* PickPattern(CPolypFallPatternLists* patterns, u32 range) {
+static inline const UnkPolypsPattern_l5b5b04* PickPattern(const UnkPolypsFire_l5b5b04* self) {
     void* pattern;
-    if (range == kFar)
-        pattern = CCharClassHydrogigaPolypsAttack_PickUnbreakableFarPattern(patterns);
-    else if (range == kMiddle)
-        pattern = CCharClassHydrogigaPolypsAttack_PickUnbreakableMiddlePattern(patterns);
+    if (self->range == kFar)
+        pattern = CCharClassHydrogigaPolypsAttack_PickUnbreakableFarPattern(self->patterns);
+    else if (self->range == kMiddle)
+        pattern = CCharClassHydrogigaPolypsAttack_PickUnbreakableMiddlePattern(self->patterns);
     else
-        pattern = CCharClassHydrogigaPolypsAttack_PickUnbreakableClosePattern(patterns);
+        pattern = CCharClassHydrogigaPolypsAttack_PickUnbreakableClosePattern(self->patterns);
     return static_cast<const UnkPolypsPattern_l5b5b04*>(pattern);
+}
+
+// Colours a polyp's glow by its kind.
+static inline void SetGlowColours(UnkPolypsPart_l5b5b04* glow, bool breakable) {
+    CColor4F solid_start(0.01f, 1.0f, 0.01f, 1.0f);
+    CColor4F solid_end(0.001f, 0.5f, 0.5f, 0.1f);
+    CColor4F breakable_start(10.0f, 0.1f, 0.01f, 1.0f);
+    CColor4F breakable_end(0.02f, 0.01f, 0.01f, 0.0f);
+    const CColor4F* start = breakable ? &breakable_start : &solid_start;
+    fn_71001c2a2c(glow->slots, 0, start, 1);
+    fn_71001c2a2c(glow->slots, 1, breakable ? &breakable_end : &solid_end, 1);
+}
+
+// Whether a polyp takes one of the breakable places left: at even odds, and always once one was skipped.
+static inline bool TakesPlace(bool skipped) {
+    return skipped || Random() < 0.5f;
 }
 
 void fn_71005b5b04(UnkPolypsAttack_l5b55d4* attack) {
@@ -206,31 +223,37 @@ void fn_71005b5b04(UnkPolypsAttack_l5b55d4* attack) {
     UnkHydrogigaAI_l5b5b04* ai = AsHydrogiga(static_cast<ReflectedObject*>(self->owner->field_0x240));
     UnkActor* owner = self->owner;
     void* animation = owner->field_0x220;
-    UnkCollisionContainer* collision = owner->field_0x2a0;
     UnkFlagTarget* model = static_cast<UnkFlagTarget*>(owner->field_0x228);
+    UnkCollisionContainer* collision = owner->field_0x2a0;
     void* effects = owner->field_0x280;
     UnkActor* target = fn_7100d7c990(owner);
     if (target && collision && animation && model && ai) {
         UnkPolyps_l5b5b04& polyps = ai->polyps;
-        u32 range = PickRange(self, fabsf(target->field_0x44 - self->owner->field_0x44));
-        self->range = range;
-        const UnkPolypsPattern_l5b5b04* pattern = PickPattern(self->patterns, range);
+        self->range = PickRange(self, fabsf(target->field_0x44 - self->owner->field_0x44));
+        const UnkPolypsPattern_l5b5b04* pattern = PickPattern(self);
         f32 rates[3] = {pattern->rates[0], pattern->rates[1], pattern->rates[2]};
 
-        u32 first = CHydrogigaAIComponent_FetchAndAdvanceWrappingIndex(reinterpret_cast<CHydrogigaAIComponent*>(ai)) * 3;
+        u32 set = CHydrogigaAIComponent_FetchAndAdvanceWrappingIndex(reinterpret_cast<CHydrogigaAIComponent*>(ai));
         s32 breakable_left = polyps.breakable_count;
         bool skipped = false;
         for (u32 i = 0; i < 3; ++i) {
-            const UnkPolyp_l5b5b04& polyp = polyps.polyps[first + i];
+            const u32 index = set * 3 + i;
+            const UnkPolyp_l5b5b04& polyp = polyps.polyps[index];
             SetTunable(reinterpret_cast<UnkPolypsObject_l5b5b04*>(&g_tunable_char_class_tweak_play_rate_track), polyp.rate_field.data->Key(), &rates[i]);
 
-            // The polyp of the range's own number is breakable, and as many others as are left; one may be skipped.
-            bool breakable = false;
+            // The polyp of the range's own number is breakable, and of the others as many as are left.
+            bool breakable;
             s32 left = breakable_left;
-            if (i == self->range || (--left >= 0 && (skipped || Random() < 0.5f)))
+            if (i == self->range) {
                 breakable = true;
-            else if (left >= 0)
+            } else if (--left < 0) {
+                breakable = false;
+            } else if (TakesPlace(skipped)) {
+                breakable = true;
+            } else {
+                breakable = false;
                 skipped = true;
+            }
             // The node of its kind first, then the other one.
             const CStrId* other;
             if (breakable) {
@@ -257,14 +280,7 @@ void fn_71005b5b04(UnkPolypsAttack_l5b55d4* attack) {
             if (glow && !fn_710114e680(static_cast<UnkObject*>(effects), glow->kind))
                 glow = nullptr;
             fn_7101152c0c(static_cast<UnkObject*>(effects), glow, 1, 1);
-            CColor4F solid_start(0.01f, 1.0f, 0.01f, 1.0f);
-            CColor4F solid_end(0.001f, 0.5f, 0.5f, 0.1f);
-            CColor4F breakable_start(10.0f, 0.1f, 0.01f, 1.0f);
-            CColor4F breakable_end(0.02f, 0.01f, 0.01f, 0.0f);
-            const CColor4F& start = breakable ? breakable_start : solid_start;
-            const CColor4F& end = breakable ? breakable_end : solid_end;
-            fn_71001c2a2c(glow->slots, 0, &start, 1);
-            fn_71001c2a2c(glow->slots, 1, &end, 1);
+            SetGlowColours(glow, breakable);
 
             const CStrId& action = Random() < 0.5f ? polyp.actions[0] : polyp.actions[1];
             UnkSendAction(animation, action.data->Key(), polyp.track, 1, base::global::timeline::AllLayers().bits);

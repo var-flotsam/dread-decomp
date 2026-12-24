@@ -59,5 +59,5 @@ void fn_710059ee10(UnkGooshockerAI_l59ee10* self, const UnkGooshockerHit_l59ee10
     CVector3D to = {target->field_0x44, target->field_0x54, target->field_0x64};
     CVector3D dir = Normalized(from - to);
     self->field_0x148e0 = false;
-    fn_710059b0c0(self, &dir, true, false);
+    fn_710059b0c0(reinterpret_cast<UnkGooplotAI_l59b0c0*>(self), &dir, true, false);
 }

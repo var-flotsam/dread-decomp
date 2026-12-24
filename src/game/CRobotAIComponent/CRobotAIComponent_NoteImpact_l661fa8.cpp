@@ -1,6 +1,5 @@
-// CRobotAIComponent's unit: after the base step, when the player lies in front of the owner (positive dot
-// product of the owner's direction at +0x218 and the vector to the player), stores true under "bImpacted"
-// in the owner's blackboard section g_unk_71726fd2f8 unless the blackboard is locked. The base step gets the hit's arguments. Names and layouts
+// CRobotAIComponent's unit: after the base step, when the player lies in front of the owner, stores true under
+// "bImpacted" in the owner's blackboard section g_unk_71726fd2f8 unless the blackboard is locked. Names and layouts
 // are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
@@ -10,8 +9,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
-#include "types.h"
 #include "game/UnkTypedValue.h"
+#include "types.h"
 
 using base::global::CStrId;
 using base::math::CVector3D;
@@ -51,18 +50,22 @@ struct UnkRobotAI_l661fa8 {
 };
 
 // Whether `target` lies on the side `actor` faces.
-static inline bool IsFacing(const UnkRobotActor_l661fa8* actor, const UnkRobotActor_l661fa8* target) {
-    const UnkRobotFacing_l661fa8* facing = actor->facing;
-    if (!actor || !facing)
+static inline bool IsFacing(const UnkRobotFacing_l661fa8* facing, const UnkRobotActor_l661fa8* actor,
+                            const UnkRobotActor_l661fa8* target) {
+    if (!facing)
         return false;
-    return Dot(facing->Direction(), target->Position() - actor->Position()) > 0.0f;
+    const CVector3D direction = facing->Direction();
+    const f32 along = Dot(direction, target->Position() - actor->Position());
+    if (!actor)
+        return false;
+    return along > 0.0f;
 }
 
 void fn_7100661fa8(UnkRobotAI_l661fa8* self, void* arg, UnkChozoWarriorHitTarget_b67a2** hit) {
     fn_71011088e4(reinterpret_cast<UnkChozoWarriorAI_l499f78*>(self), arg, hit);
     auto* player = reinterpret_cast<UnkRobotActor_l661fa8*>(fn_7100dec788(g_unk_7101d47310));
     UnkRobotActor_l661fa8* actor = self->owner;
-    if (!IsFacing(actor, player))
+    if (!IsFacing(actor->facing, actor, player))
         return;
     UnkRobotBlackboardOwner_l661fa8* o = actor->field_0x240;
     if (!o)
