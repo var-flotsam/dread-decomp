@@ -1,5 +1,5 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): sets the fixed id g_unk_7101648cf8 on the owner's (+0x30)
-// timeline (+0x2e8) to the all-flags mask, with no null checks (the checked form is
+// timeline (+0x2e8) to the mask of all timeline layers, with no null checks (the checked form is
 // src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbilityLayout.h"

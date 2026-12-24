@@ -23,11 +23,11 @@ void CCharClassPlayEntityTimelineEvent_FindEntityAndPlayTimeline(UnkPlayEntityTi
         return;
     UnkGameManager* manager = g_unk_7101d47310;
     u64 key;
-    alignas(8) u32 kind;
-    u32 kind_value = g_unk_71727bebb8;
+    alignas(8) u32 flags;
+    u32 flags_value = g_unk_71727bebb8;
     key = entity_name->Key();
-    kind = kind_value;
-    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &flags);
     if (!target)
         return;
     key = self->timeline->Key();

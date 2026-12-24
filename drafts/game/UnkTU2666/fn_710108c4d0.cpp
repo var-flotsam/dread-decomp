@@ -40,15 +40,15 @@ void refl_UnkStaticsUse_710108c4d0(void** out) {
     out[8] = &unk_statics_anchor;
 }
 
-// The entity of the given name and kind in the game manager.
-static inline void* FindEntity(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+// The entity registered under the given name in the game manager, looked up with the given flags.
+static inline void* FindEntity(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100debbc8(manager, &hash, &kind);
+    flags = k;
+    return fn_7100debbc8(manager, &hash, &flags);
 }
 
 // CLEANUP(steering): padding: the unit's statics between this function's guard and its sound parameters

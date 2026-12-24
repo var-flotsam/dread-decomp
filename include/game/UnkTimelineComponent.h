@@ -38,16 +38,17 @@ struct UnkKeyedTable {
     }
 };
 
+// An addition put off: the action's id and the mask of timeline layers.
 struct UnkPendingAdd {
     u64 key;
-    u32 value;  // the mask of timeline layers
+    u32 layers;
 
-    UnkPendingAdd(u64 key, u32 value) : key(key), value(value) {}
+    UnkPendingAdd(u64 key, u32 layers) : key(key), layers(layers) {}
     // The key is copied bitwise (the original reloads the array's count and data pointer
     // after the copies).
     UnkPendingAdd(const UnkPendingAdd& other) {
         __builtin_memcpy(&key, &other.key, sizeof(key));
-        value = other.value;
+        layers = other.layers;
     }
 };
 

@@ -34,9 +34,9 @@ struct UnkTU2571Id_ec9780 {
     }
 };
 
-// Two words (the music mode first) and a string id.
+// Two words (the video's id first) and a string id.
 struct UnkTU2571Entry_ec9780 {
-    u32 mode = 0;
+    u32 video = 0;
     u32 field_0x4 = 0;
     UnkTU2571Id_ec9780 name;
 
@@ -64,10 +64,10 @@ static inline void Reallocate(UnkTU2571Entries_ec9780* self, u32 n) {
 
 // The music list of UnkTU2571_Music_ovb0166.cpp, which declares this function: its array of records
 // starts at +0x0.
-struct UnkMusicList_b0166;
-struct UnkMusicEntry_b0166;
+struct UnkVideoList_b0166;
+struct UnkVideoEntry_b0166;
 
-UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* list, u32 index) {
+UnkVideoEntry_b0166* fn_7100ec9780(UnkVideoList_b0166* list, u32 index) {
     auto* self = reinterpret_cast<UnkTU2571Entries_ec9780*>(list);
     if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
@@ -87,5 +87,5 @@ UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* list, u32 index) {
             new (&self->data[i]) UnkTU2571Entry_ec9780();
         self->count = n;
     }
-    return reinterpret_cast<UnkMusicEntry_b0166*>(&self->data[index]);
+    return reinterpret_cast<UnkVideoEntry_b0166*>(&self->data[index]);
 }

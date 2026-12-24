@@ -1,6 +1,6 @@
 // Unit 2727 (gui/scripts/msemenu_mainmenu.lua): the main menu leaves for a screen. Resets the render
-// parameters, drops its two GUI objects (credits) or hides its panel, fades its sound and the music out,
-// and hands over to the game manager. Names and layouts are placeholders.
+// parameters, drops its two GUI objects (credits) or hides its panel, fades its sound out and stops the title
+// video, and hands over to the game manager. Names and layouts are placeholders.
 #include "base/snd/UnkSound.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -58,9 +58,9 @@ struct UnkMainMenu_l19139c {
     base::snd::SoundHandle sound;              // 0x440
 };
 
-struct UnkMusicState_l19139c {
+struct UnkVideoManager_l19139c {
     u8 pad_0x0[0x11c];
-    f32 volume;  // 0x11c
+    f32 brightness;  // 0x11c
 };
 
 struct UnkGameManagerView_l19139c {
@@ -88,10 +88,10 @@ static inline void FadeOut(base::snd::SoundHandle* handle) {
     }
 }
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -113,9 +113,9 @@ void fn_710119139c(UnkMainMenu_l19139c* self, char* screen) {
         DropWidget(self->credits[1]);
         fn_7100000790("msemessage.SetTextVersionEnabled", "b", false);
         FadeOut(&self->sound);
-        fn_7100f011c4(Music(), 0x4a);
-        fn_7100f00714(Music());
-        reinterpret_cast<UnkMusicState_l19139c*>(Music())->volume = 1.0f;
+        fn_7100f011c4(VideoManager(), 0x4a);
+        fn_7100f00714(VideoManager());
+        reinterpret_cast<UnkVideoManager_l19139c*>(VideoManager())->brightness = 1.0f;
     } else {
         fn_71011cf2a4(self->panel, false);
         fn_71011cdce8(self->panel, false);

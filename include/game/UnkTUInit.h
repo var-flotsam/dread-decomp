@@ -20,16 +20,17 @@
 
 using base::global::CStrId;
 
-struct UnkReflTypeInfo {
+// A type's name: its entry in the string pool.
+struct UnkReflTypeName {
     u8 unk_0x0[0x30];
-    u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
+    u64 field_0x30;  // the 64-bit key of the name (a TypeConverter's from and to)
 };
 struct UnkValue;
 struct UnkReflType {
     void* vtable;
-    UnkReflTypeInfo* info;
+    UnkReflTypeName* name;  // CType::sName
     u8 unk_0x10[0x28];
-    void (*construct)(UnkValue* value, const void* src);  // CType::m_moveConstruct
+    void (*move_construct)(UnkValue* value, const void* src);  // CType::m_moveConstruct
     void (*destroy)(UnkValue* value);
 };
 
@@ -95,9 +96,9 @@ __attribute__((always_inline)) static inline void InitEnumConverters(UnkReflType
                                                                      base::reflection::TypeConverter& from_int,
                                                                      base::reflection::TypeConverter::Function from_int_fn,
                                                                      UnkReflType* (*int_type)() = refl_TypeOf<base::reflection::ValueType<s32>>) {
-    to_int = {type->info->field_0x30, int_type()->info->field_0x30, to_int_fn, nullptr};
+    to_int = {type->name->field_0x30, int_type()->name->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(&to_int);
-    from_int = {int_type()->info->field_0x30, type->info->field_0x30, from_int_fn, nullptr};
+    from_int = {int_type()->name->field_0x30, type->name->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(&from_int);
 }
 
@@ -168,9 +169,10 @@ __attribute__((always_inline)) static inline void InitHeaderFns(Header& h) {
 }
 
 // A collection type (a vector or a dictionary): constructed from its name by `ctor`.
-typedef void (*UnkVectorCtor)(UnkReflType* self, const CStrId& name, void* a, void* b);
+typedef void (*UnkCollectionCtor)(UnkReflType* self, const CStrId& name, void* a, void* b);
 
-__attribute__((always_inline)) static inline void InitVector(UnkReflType* type, const char* name, UnkVectorCtor ctor) {
+__attribute__((always_inline)) static inline void InitCollection(UnkReflType* type, const char* name,
+                                                                 UnkCollectionCtor ctor) {
     {
         CStrId id(name, true);
         ctor(type, id, nullptr, nullptr);
@@ -191,8 +193,8 @@ struct UnkValue {
             type = nullptr;
         }
         type = t;
-        if (t->construct)
-            t->construct(this, &v);
+        if (t->move_construct)
+            t->move_construct(this, &v);
     }
 };
 
@@ -200,7 +202,7 @@ struct UnkValue {
 __attribute__((always_inline)) static inline void InitConverter(base::reflection::TypeConverter& c,
                                                                 UnkReflType* (*type)(), UnkReflType* (*to)(),
                                                                 base::reflection::TypeConverter::Function fn) {
-    c = {type()->info->field_0x30, to()->info->field_0x30, fn, nullptr};
+    c = {type()->name->field_0x30, to()->name->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 
@@ -215,13 +217,13 @@ __attribute__((always_inline)) static inline UnkReflType* TUType(Header& h) {
 __attribute__((always_inline)) static inline void InitConverterTo(base::reflection::TypeConverter& c,
                                                                   UnkReflType* type, UnkReflType* (*to)(),
                                                                   base::reflection::TypeConverter::Function fn) {
-    c = {type->info->field_0x30, to()->info->field_0x30, fn, nullptr};
+    c = {type->name->field_0x30, to()->name->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 __attribute__((always_inline)) static inline void InitConverterFrom(base::reflection::TypeConverter& c,
                                                                     UnkReflType* type, UnkReflType* (*from)(),
                                                                     base::reflection::TypeConverter::Function fn) {
-    c = {from()->info->field_0x30, type->info->field_0x30, fn, nullptr};
+    c = {from()->name->field_0x30, type->name->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 

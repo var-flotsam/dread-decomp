@@ -13,7 +13,7 @@
 
 struct UnkSpawnHolder {
     virtual ~UnkSpawnHolder();
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                       // 0x30
     base::CountedRef handle;       // 0x38
 
@@ -31,7 +31,7 @@ struct UnkSpawnHolder {
             handle.ptr = p;
         }
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 };
 static_assert(sizeof(UnkSpawnHolder) == 0x40, "layout");

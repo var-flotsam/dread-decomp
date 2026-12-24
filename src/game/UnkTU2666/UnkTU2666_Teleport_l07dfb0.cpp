@@ -55,9 +55,10 @@ struct UnkTeleportEntity_l07dfb0 {
     UnkTeleportMovement_l07dfb0* movement;  // 0x1f0
 };
 
-static inline UnkTeleportEntity_l07dfb0* FindById(UnkGameManager* manager, const CStrId& id, u32 kind) {
+static inline UnkTeleportEntity_l07dfb0* FindById(UnkGameManager* manager, const CStrId& id,
+                                                    u32 flags_value) {
     u64 key = id.data->Key();
-    alignas(8) u32 flags = kind;
+    alignas(8) u32 flags = flags_value;
     return reinterpret_cast<UnkTeleportEntity_l07dfb0*>(fn_7100debbc8(manager, &key, &flags));
 }
 

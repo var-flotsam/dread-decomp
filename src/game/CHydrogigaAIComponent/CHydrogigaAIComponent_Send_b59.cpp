@@ -1,8 +1,9 @@
-// The CHydrogigaAIComponent unit. fn_71005c2500 clears the word at +0x149d0, then, when the owner (+0x30)
-// has its collision container (+0x2a0), turns off every collider found under g_unk_71726eb438
-// (fn_71008651c8 into a local list) and turns on the one named g_unk_71726eb440; sends the owner's
-// sub-object at +0x220 a one under id 0x3bef2eb1f76bd18c for two kinds (all-flags mask, then the empty one)
-// and clears +0x149c4; finally sets the timeline (+0x2e8) id g_unk_710164a0e0 to the all-flags mask. Names are placeholders.
+// The CHydrogigaAIComponent unit. fn_71005c2500 clears the word at +0x149d0, then, when the owner (+0x30) has
+// its collision container (+0x2a0), turns off every collider found under g_unk_71726eb438 (fn_71008651c8 into
+// a local list) and turns on the one named g_unk_71726eb440; sends the owner's sub-object at +0x220 a one
+// under id 0x3bef2eb1f76bd18c for two kinds (mask of all timeline layers, then the empty one) and clears
+// +0x149c4; finally sets the timeline (+0x2e8) id g_unk_710164a0e0 to the mask of all timeline layers. Names
+// are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/CCollisionComponent.h"

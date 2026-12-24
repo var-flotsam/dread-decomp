@@ -1,7 +1,7 @@
 // Unit 785 (tools/tu_map.py: 0x71004f3560-0x71004f40f8, between CEmmyForestAIComponent's and
 // CCharClassEmmyLabAIComponent's units; no reflected class): sets "ice_cone_audioloop" (on) or
-// "ice_cone_audiostop" (off) on the owner's (+0x8) timeline (+0x2e8) to the all-flags mask; returns false.
-// Names are placeholders.
+// "ice_cone_audiostop" (off) on the owner's (+0x8) timeline (+0x2e8) to the mask of all timeline layers;
+// returns false. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"

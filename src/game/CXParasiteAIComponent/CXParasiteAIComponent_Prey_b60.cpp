@@ -1,10 +1,10 @@
-// CXParasiteAIComponent's unit (tools/tu_map.py): takes a new prey. For a non-null `prey`, the counted
-// weak handle at +0x14798 is pointed at it (fn_7100d78378, AssignRef as
+// CXParasiteAIComponent's unit (tools/tu_map.py): takes a new prey. For a non-null `prey`, the counted weak
+// handle at +0x14798 is pointed at it (fn_7100d78378, AssignRef as
 // src/game/CProjectileMovement/CProjectileMovement_SetTarget_b46.cpp); the owner's (+0x30) +0x220 object is
 // sent the hash at +0x30 of its +0x2b8 object with mode 2 (as src/game/CAttack/CAttack_Send_b55.cpp), the
-// owner's timeline (+0x2e8) gets g_unk_710164a840 set to the all-flags mask, and the value at +0x147a8 is
-// the prey's value at +0x37c, or fn_7100977b20's when the prey has its +0x218 object. Names and layouts
-// are placeholders.
+// owner's timeline (+0x2e8) gets g_unk_710164a840 set to the mask of all timeline layers, and the value at
+// +0x147a8 is the prey's value at +0x37c, or fn_7100977b20's when the prey has its +0x218 object. Names and
+// layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"

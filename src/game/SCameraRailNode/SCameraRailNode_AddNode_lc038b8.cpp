@@ -14,7 +14,7 @@ struct UnkPosArg_lc038b8 {
     void* vtable;
     f32 x, y, z;
     void* set_vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
     UnkRefCounted* owner;
 

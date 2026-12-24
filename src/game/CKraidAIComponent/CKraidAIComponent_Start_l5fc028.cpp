@@ -294,10 +294,11 @@ static inline f32 RandomBetween(f32 low, f32 high) {
     return low + (high - low) * r;
 }
 
-static inline UnkWeakTarget* FindTarget(UnkGameManager* manager, UnkKraidHash_l5fc028* const& name, u32 kind_value) {
+static inline UnkWeakTarget* FindTarget(UnkGameManager* manager, UnkKraidHash_l5fc028* const& name,
+                                        u32 flags_value) {
     const u64 key = name->hash;
-    const u32 kind = kind_value;
-    return fn_7100debbc8(manager, &key, &kind);
+    const u32 flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 void fn_71005fc028(UnkKraidAI_l5fc028* self) {

@@ -1,7 +1,7 @@
-// CNailongThornMovementComponent unit (tools/tu_map.py): the update. After the base update, when the
-// thorn's shooter (+0x10 of the link at +0x230) has a CNailongAIComponent (+0x240) and the thorn has
-// gone farther from it than the AI's range (+0x4d8 of its tunables at +0x1610), the owner's timeline
-// gets the id hashed from "onimpact" set to the all-flags mask. Names and layouts are placeholders.
+// CNailongThornMovementComponent unit (tools/tu_map.py): the update. After the base update, when the thorn's
+// shooter (+0x10 of the link at +0x230) has a CNailongAIComponent (+0x240) and the thorn has gone farther
+// from it than the AI's range (+0x4d8 of its tunables at +0x1610), the owner's timeline gets the id hashed
+// from "onimpact" set to the mask of all timeline layers. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "base/math/CVectorOps.h"

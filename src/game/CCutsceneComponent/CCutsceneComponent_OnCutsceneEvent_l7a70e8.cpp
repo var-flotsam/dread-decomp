@@ -201,17 +201,17 @@ static inline void SendText(void* manager, u32 id, const CRntString& text) {
     fn_7101199544(manager, id, const_cast<CRntString*>(&text));
 }
 
-// The object registered under a name, looked up with the kind `value`.
+// The object registered under a name, looked up with the flags `value`.
 static inline UnkWeakTarget* FindNamed(UnkGameManager* manager, const CStrId& name, u32 value) {
     u64 key = name.data->Key();
-    alignas(8) u32 kind = value;
-    return fn_7100debbc8(manager, &key, &kind);
+    alignas(8) u32 flags = value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 // Runs an entity's update for `dt`.
 static inline void Advance(UnkCutsceneActorHandle_l7a70e8* const& handle, f32 dt) {
     fn_7100d7b068(dt, reinterpret_cast<UnkEntityUpd_b0220*>(Target(handle)), false);
-    fn_7100d7b1c0(Target(handle), 0, dt);
+    fn_7100d7b1c0(Target(handle), false, dt);
 }
 
 void fn_71007a70e8(UnkCutsceneComponent_l7a70e8* self, UnkCutscene_l7a70e8* cutscene, u32 event) {

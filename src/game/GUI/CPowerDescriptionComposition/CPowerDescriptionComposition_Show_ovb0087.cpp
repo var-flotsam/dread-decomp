@@ -1,12 +1,12 @@
 // GUI::CPowerDescriptionComposition's unit (tools/tu_map.py): more members of the composition (see
-// CPowerDescriptionComposition_Hide_b49.cpp, _Init_b49.cpp and _b43.cpp): setting the music mode (+0x328: the old one,
-// unless 79, handed back through fn_7100f011c4, a new one in 44..71 started through fn_7100f01838 on the music manager
-// created on first use), the input handler (the description label (+0x2d8) scrolls by its vf_0x150 / vf_0x158 on
-// event kinds 7/15 and 8/16; a changed line updates the continue arrows, the scroll handle and posts
-// g_unk_71729f0298), the show (focus remembered at +0x2b8 as a weak handle, "OnShow", the modal panel's set watched
-// at +0x310), the close (event 0x2b to the on-close set at +0x230, focus handed back, the Samus menu's flag cleared
-// when the focus was a GUI::CList in menu state 8, else the environment manager told) and the destructor. Names and
-// layouts are placeholders.
+// CPowerDescriptionComposition_Hide_b49.cpp, _Init_b49.cpp and _b43.cpp): setting the ability video (+0x328:
+// the old one, unless 79, is stopped through fn_7100f011c4, a new one in 44..71 played through fn_7100f01838
+// on the video manager, created on first use), the input handler (the description label (+0x2d8) scrolls by
+// its vf_0x150 / vf_0x158 on event kinds 7/15 and 8/16; a changed line updates the continue arrows, the
+// scroll handle and posts g_unk_71729f0298), the show (focus remembered at +0x2b8 as a weak handle, "OnShow",
+// the modal panel's set watched at +0x310), the close (event 0x2b to the on-close set at +0x230, focus handed
+// back, the Samus menu's flag cleared when the focus was a GUI::CList in menu state 8, else the environment
+// manager told) and the destructor. Names and layouts are placeholders.
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -30,13 +30,13 @@
 using base::global::CRntString;
 using UnkGuiObj = UnkGuiDisplayObject;
 
-// The music manager (as src/base/input/UnkPadVibration.cpp declares it).
-struct UnkStruct_0x128;
+// The video manager (game/UnkTU2578.h).
+struct UnkVideoManager;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -45,15 +45,15 @@ static inline UnkStruct_0x128* Music() {
 
 struct UnkPowerDescCompositionMusic {
     u8 pad_0x0[0x328];
-    u32 music;  // 0x328
+    u32 video;  // 0x328
 };
 
 void fn_7100b641cc(UnkPowerDescCompositionMusic* self, u32 mode) {
-    if (self->music != 79)
-        fn_7100f011c4(Music(), self->music);
-    self->music = mode;
+    if (self->video != 79)
+        fn_7100f011c4(VideoManager(), self->video);
+    self->video = mode;
     if (mode - 44 <= 27)
-        fn_7100f01838(Music(), self->music);
+        fn_7100f01838(VideoManager(), self->video);
 }
 
 struct UnkChangeMenuStateButton_b48a3;

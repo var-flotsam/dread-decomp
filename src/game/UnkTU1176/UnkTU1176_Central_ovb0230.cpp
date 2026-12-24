@@ -284,14 +284,14 @@ void fn_7100772cf8(UnkCentral_b0230* self, const CStrId* name) {
     if (auto* h = static_cast<UnkCountedCentral_b0230*>(src->handle_slot.ptr))
         if (h->field_0x10)
             return;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     UnkWeakTarget* found;
     UnkGameManager* manager = g_unk_7101d47310;
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     {
         u64 key = name->data->Key();
-        kind = kind_value;
-        found = fn_7100debbc8(manager, &key, &kind);
+        flags = flags_value;
+        found = fn_7100debbc8(manager, &key, &flags);
     }
     if (!found)
         return;
@@ -526,15 +526,15 @@ void fn_7100775358(UnkCentralUnit_b49* unit) {
     if (in_caves) {
         static_cast<u8*>(g_unk_71726af0b0)[0x1270] = 1;
         UnkGameManager* manager = g_unk_7101d47310;
-        alignas(8) u32 kind;
+        alignas(8) u32 flags;
         u64 key;
         UnkWeakTarget* found;
         {
             base::global::CStrId id("Door015 (CG-CG)", true);
-            u32 kind_value = g_unk_71727bebb8;
+            u32 flags_value = g_unk_71727bebb8;
             key = id.data->Key();
-            kind = kind_value;
-            found = static_cast<UnkWeakTarget*>(fn_7100deba8c(manager, &key, &kind));
+            flags = flags_value;
+            found = static_cast<UnkWeakTarget*>(fn_7100deba8c(manager, &key, &flags));
         }
         if (found) {
             if (UnkDoorLock* door = fn_71002af860(found))

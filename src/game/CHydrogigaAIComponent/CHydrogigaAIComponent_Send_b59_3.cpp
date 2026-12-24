@@ -1,7 +1,7 @@
 // The CHydrogigaAIComponent unit. fn_71005c2b2c sets +0x149c8 to -1; when the owner (+0x30) has its
 // collision container (+0x2a0), its sub-object at +0x220 and the collider named g_unk_71726eb440, sends
 // the sub-object a one under one of two ids (picked by the collider's flag at +0x6a) for two kinds (the
-// all-flags mask, then the empty one) and turns the collider off; finally clears +0x149c4.
+// mask of all timeline layers, then the empty one) and turns the collider off; finally clears +0x149c4.
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkBroadphaseObject.h"

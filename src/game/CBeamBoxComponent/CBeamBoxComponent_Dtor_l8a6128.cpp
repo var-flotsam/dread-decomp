@@ -21,7 +21,7 @@
 
 struct UnkBeamSetBase_l8a6128 {
     char* vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     ~UnkBeamSetBase_l8a6128() { vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10; }

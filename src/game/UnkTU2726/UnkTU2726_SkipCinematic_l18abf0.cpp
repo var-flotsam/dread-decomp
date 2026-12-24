@@ -38,7 +38,8 @@ void fn_710118abf0(UnkMenuSkip_l18abf0* self) {
         return;
 
     UnkGuiRoot* root = g_unk_717271e8f8;
-    UnkGuiDisplayObject* found = fn_71011d99ac(root->menu, StringCrc64("SkipCinematicComposition", 0x18));
+    UnkGuiDisplayObject* found =
+        fn_71011d99ac(root->root_object, StringCrc64("SkipCinematicComposition", 0x18));
     if (found) {
         WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(found));
         AssignRef(&self->skip, handle);
@@ -54,5 +55,5 @@ void fn_710118abf0(UnkMenuSkip_l18abf0* self) {
     CallVf78(self->skip->target ? Target(self->skip) : nullptr, -2000, true);
     fn_71011cde44(Target(self->skip), 2);
     if (!found)
-        fn_71011d968c(root->menu, Target(self->skip));
+        fn_71011d968c(root->root_object, Target(self->skip));
 }

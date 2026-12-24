@@ -92,7 +92,7 @@ struct UnkCameraVtable_ovb0070 {
 };
 
 struct UnkCameraCallbackBase_ovb0070_0105263c : UnkCameraVtable_ovb0070 {
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
     UnkCameraCallbackBase_ovb0070_0105263c() : field_0x30(0) {}
 };
@@ -102,7 +102,7 @@ struct UnkCameraCallbackSet_ovb0070 : UnkCameraCallbackBase_ovb0070_0105263c {
     base::CountedRef owner;
 
     // The move constructor (fn_7101052fd4): an empty set takes the other's owner, state and
-    // callbacks; the other is left empty.
+    // path; the other is left empty.
     UnkCameraCallbackSet_ovb0070(UnkCameraCallbackSet_ovb0070&& other);
 };
 
@@ -111,8 +111,8 @@ inline UnkCameraCallbackSet_ovb0070::UnkCameraCallbackSet_ovb0070(UnkCameraCallb
     owner.ptr = nullptr;
     owner.Set(other.owner.ptr);
     field_0x30 = other.field_0x30;
-    ErasedValueVector* from = &other.callbacks;
-    fn_710023b29c(&callbacks, from);
+    ErasedValueVector* from = &other.path;
+    fn_710023b29c(&path, from);
     other.field_0x30 = 0;
     fn_7100ad3588(from);
     if (base::RefCounted* p = other.owner.ptr) {

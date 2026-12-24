@@ -97,7 +97,7 @@ void CAccessPointComponent_InitStatics() {
               fn_7100a71dac, fn_7100a71a28, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717274ef08, &g_unk_717274edd0);
     fn_710009ec00(&g_unk_717274ef09, fn_7100a71f30());
-    InitVector(&g_type_CRntDictionary_CStrId_CRntVector_CStrId,
+    InitCollection(&g_type_CRntDictionary_CStrId_CRntVector_CStrId,
                "base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>",
                fn_7100a7200c);
     fn_710009ec00(&g_unk_717274f080, &g_type_CRntDictionary_CStrId_CRntVector_CStrId);

@@ -180,7 +180,7 @@ bool fn_7100b5f184(UnkPopUp_b6032c* popup, const CStrId* text, const CStrId* scr
 
     fn_71011cdce8(accept_label, false);
     fn_71011cdce8(back_label, false);
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(text_label), reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(text_label), *text);
     fn_71011cdce8(prompt_label, show_prompt);
     if (static_cast<UnkPopUpLabel_lb5f184*>(text_label)->line_count >= 2)
         fn_71011ec424(prompt_label,

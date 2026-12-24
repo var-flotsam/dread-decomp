@@ -56,7 +56,7 @@ static inline void PlayAnimation(UnkGuiDisplayObject* object, const char* name) 
 
 // The label's text setter is given the label's string id.
 static inline void SetLabel(UnkGuiDisplayObject* object, const CStrId* text) {
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(object), reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(object), *text);
 }
 
 struct UnkMapMenu_lb3e5ac : UnkGuiDisplayObject {

@@ -1,8 +1,7 @@
-// Unit 2571 of tools/tu_map.py (no class hint): two small widgets. A list of music entries (count at +0x8)
-// that can be stopped (fn_7100ec9a24) and started (fn_7100ec9640: its toggle, labels and music mode, via the
-// music manager created on first use as src/game/GUI/CPowerDescriptionComposition/
-// CPowerDescriptionComposition_Show_ovb0087.cpp), and a store of counters (enabled flag at +0x8) kept in the game manager's
-// blackboard (fn_7100ec78e8 writes true under a name). Names and layouts are placeholders.
+// Unit 2571 of tools/tu_map.py (no class hint): two small widgets. A list of videos with captions (count at
+// +0x8) that can be stopped (fn_7100ec9a24) and started (fn_7100ec9640: its toggle, labels and first video,
+// via the video manager created on first use), and a store of counters (enabled flag at +0x8) kept in the
+// game manager's blackboard (fn_7100ec78e8 writes true under a name). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -26,24 +25,24 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// ---- the music manager (as the composition sources declare it) ----
+// ---- the video manager ----
 
-struct UnkStruct_0x128;
+struct UnkVideoManager;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
     return m;
 }
 
-// ---- the music list ----
+// ---- the video list ----
 
-struct UnkMusicEntry_b0166 {
-    u32 mode;
+struct UnkVideoEntry_b0166 {
+    u32 video;
     u32 field_0x4;
 };
 
@@ -59,7 +58,7 @@ struct UnkToggleHolder_b0166 {
     u8 toggle[0xf9];  // 0x18
 };
 
-struct UnkMusicList_b0166 {
+struct UnkVideoList_b0166 {
     u8 pad_0x0[8];
     u32 count;  // 0x8
     u8 pad_0xc[0x1c];
@@ -75,11 +74,11 @@ struct UnkMusicList_b0166 {
 
 using UnkGuiObj = UnkGuiDisplayObject;
 
-void fn_7100ec9a24(UnkMusicList_b0166* self) {
+void fn_7100ec9a24(UnkVideoList_b0166* self) {
     for (u32 i = 0; i < self->count; ++i) {
-        UnkMusicEntry_b0166* entry = fn_7100ec9780(self, i);
-        fn_7100f011c4(Music(), entry->mode);
-        fn_7100f00f4c(Music(), entry->mode, true);
+        UnkVideoEntry_b0166* entry = fn_7100ec9780(self, i);
+        fn_7100f011c4(VideoManager(), entry->video);
+        fn_7100f00f4c(VideoManager(), entry->video, true);
     }
     fn_71011cdce8(self->field_0x38, false);
     fn_71011cdc30(self->field_0x38, false);
@@ -90,7 +89,7 @@ void fn_7100ec9a24(UnkMusicList_b0166* self) {
     self->field_0x58 = false;
 }
 
-void fn_7100ec9640(UnkMusicList_b0166* self) {
+void fn_7100ec9640(UnkVideoList_b0166* self) {
     if (!self->field_0x59 || self->field_0x58)
         return;
     self->field_0x58 = true;
@@ -106,9 +105,9 @@ void fn_7100ec9640(UnkMusicList_b0166* self) {
     auto* b = reinterpret_cast<UnkGuiLabel_b0166*>(self->field_0x40);
     b->field_0x13c = 0xfff85ee0;
     b->field_0x186 = true;
-    UnkMusicEntry_b0166* entry = fn_7100ec9780(self, self->field_0x28);
-    if (!fn_7100f00a24(Music(), entry->mode))
-        fn_7100f01838(Music(), entry->mode);
+    UnkVideoEntry_b0166* entry = fn_7100ec9780(self, self->field_0x28);
+    if (!fn_7100f00a24(VideoManager(), entry->video))
+        fn_7100f01838(VideoManager(), entry->video);
     self->field_0x48 = entry->field_0x4;
 }
 

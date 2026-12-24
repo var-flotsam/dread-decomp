@@ -8,7 +8,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1689.h"
 #include "game/UnkTU2553.h"
@@ -101,11 +101,11 @@ static_assert(__builtin_offsetof(UnkMapMenuPan_lb3d6b8, id_count) == 0x8c0, "Unk
 
 inline UnkMenuInput_lb3d6b8* MenuInput_lb3d6b8() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }
-    return reinterpret_cast<UnkMenuInput_lb3d6b8*>(g_unk_7101d47340->group);
+    return reinterpret_cast<UnkMenuInput_lb3d6b8*>(g_unk_7101d47340->input);
 }
 
 inline const UnkPanTunables_lb3d6b8& Tunables_lb3d6b8() {

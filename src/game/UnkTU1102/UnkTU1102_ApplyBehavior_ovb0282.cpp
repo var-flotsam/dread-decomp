@@ -32,7 +32,7 @@ CStrId fn_71007cd398(void* behavior);
 
 void fn_71006ea210(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior) {
     u64 key;
-    alignas(8) u32 kind_value;
+    alignas(8) u32 flags;
     UnkXParasiteWeights* weights = &self->weights;
     fn_71006ea3fc(self, behavior->flag);
     if (behavior->param_0x10 >= 0.0f)
@@ -54,10 +54,10 @@ void fn_71006ea210(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior) {
         UnkWeakTarget* entity;
         {
             CStrId name = fn_71007cd398(cast);
-            u32 kv = g_unk_71727bebb8;
+            u32 flags_value = g_unk_71727bebb8;
             key = name.data->Key();
-            kind_value = kv;
-            entity = fn_7100debbc8(manager, &key, &kind_value);
+            flags = flags_value;
+            entity = fn_7100debbc8(manager, &key, &flags);
         }
         if (entity)
             fn_71006ea824(self, reinterpret_cast<UnkActor*>(entity));

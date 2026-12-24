@@ -60,7 +60,7 @@ void CBlackboard_InitStatics() {
               fn_71010462b8, fn_7101045f34, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71729fc868, &g_unk_71729fc730);
     fn_710009ec00(&g_unk_71729fc869, refl_TypeOf<fn_710104643c>());
-    InitVector(&g_type_CBlackboard_TSectionContainer, "CBlackboard::TSectionContainer", fn_7101046518);
+    InitCollection(&g_type_CBlackboard_TSectionContainer, "CBlackboard::TSectionContainer", fn_7101046518);
     fn_710009ec00(&g_unk_71729fc9e0, &g_type_CBlackboard_TSectionContainer);
     fn_710009ec00(&g_unk_71729fc9e1, refl_TypeOf<fn_7101045d7c>());
     fn_710009ec00(&g_unk_71729fc9e2, refl_TypeOf<fn_710104670c>());

@@ -1,5 +1,5 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py): on the owner's (+0x8) timeline (+0x2e8), when there is
-// one, removes the id g_unk_71016492d8 and sets g_unk_71016492e0 to the all-flags mask.
+// one, removes the id g_unk_71016492d8 and sets g_unk_71016492e0 to the mask of all timeline layers.
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
@@ -30,7 +30,8 @@ struct UnkAutsniperKey2_b60a2;
 extern UnkAutsniperKey2_b60a2 g_unk_71016492b0;  // reached through the GOT
 extern UnkAutsniperKey2_b60a2 g_unk_71016492b8;  // reached through the GOT
 
-// When the timeline knows the id `has` but not `hasnt`, removes `from` and sets `to` to the all-flags mask.
+// When the timeline knows the id `has` but not `hasnt`, removes `from` and sets `to` to the mask of all
+// timeline layers.
 static inline void Swap_b60a2(UnkAutsniperTimeline_b60a2* self, u64 has, u64 hasnt, UnkAutsniperKey2_b60a2* from,
                               UnkAutsniperKey2_b60a2* to) {
     auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);

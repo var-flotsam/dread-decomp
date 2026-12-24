@@ -26,7 +26,7 @@ static inline UnkGuiObj* FindByPath(void* self, const CRntString& path) {
 
 // Sets a label's text from a string id (declared as src/game_s7/UnkGuiS7.h does: the text by address).
 static inline void SetText(UnkGuiObj* label, const CStrId& text) {
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(label), reinterpret_cast<const char32_t*>(&text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(label), text);
 }
 
 struct UnkGuiLabelWord {

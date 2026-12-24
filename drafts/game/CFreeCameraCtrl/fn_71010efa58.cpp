@@ -1,7 +1,7 @@
-// CFreeCameraCtrl unit: the per-frame step of the free camera. It takes the speeds from the held
-// buttons, builds the right and up axes from the viewing direction, moves the camera along them,
-// turns the direction from the right stick (or the sound group's look input), clamps the height
-// around the player and stores the distance factor. Names and layouts are placeholders.
+// CFreeCameraCtrl unit: the per-frame step of the free camera. It takes the speeds from the held buttons,
+// builds the right and up axes from the viewing direction, moves the camera along them, turns the direction
+// from the right stick (or the look axes of the input holder's object at +0x8), clamps the height around the
+// player and stores the distance factor. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
@@ -17,7 +17,7 @@
 
 using base::math::CVector3D;
 
-struct UnkSoundGroup {
+struct UnkPadInput {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -31,9 +31,9 @@ struct UnkSoundGroup {
     virtual void vf_0x50(f32* first, f32* second);
 };
 
-struct UnkSoundHolder {
+struct UnkInputHolder {
     u8 pad_0x0[8];
-    UnkSoundGroup* group;  // 0x8
+    UnkPadInput* input;  // 0x8
 };
 
 struct UnkGfxFrameSource {
@@ -120,16 +120,16 @@ void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
 
     f32 one = 1.0f;
     if (self->field_0xc0c) {
-        UnkSoundHolder* holder = g_unk_7101d47340;
+        UnkInputHolder* holder = g_unk_7101d47340;
         if (!holder) {
-            holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
-            fn_710006cd9c(reinterpret_cast<UnkSoundHolder*>(holder));
+            holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
+            fn_710006cd9c(reinterpret_cast<UnkInputHolder*>(holder));
             g_unk_7101d47340 = holder;
         }
-        UnkSoundGroup* group = holder->group;
-        if (group && group->vf_0x28()) {
+        UnkPadInput* input = holder->input;
+        if (input && input->vf_0x28()) {
             UnkLook_l0efa58 look = {};
-            group->vf_0x50(&look.turn, &look.pitch);
+            input->vf_0x50(&look.turn, &look.pitch);
             f32 stick = self->fast ? 0.2f : (self->slow ? 0.01f : 0.05f);
             if (look.turn > 0.01f) {
                 base::math::Vector3 r = fn_710007a320(reinterpret_cast<const base::math::Vector3*>(&self->forward), -(stick * look.turn));

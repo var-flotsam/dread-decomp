@@ -203,7 +203,7 @@ template <class T>
 inline T* Resolve_l557ae4(CGameLink<T>& link) {
     if (link.state == 1) {
         {
-            UnkRefPtr reference = fn_710023b580(&link.callbacks);
+            UnkRefPtr reference = fn_710023b580(&link.path);
             fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         link.state = 2;

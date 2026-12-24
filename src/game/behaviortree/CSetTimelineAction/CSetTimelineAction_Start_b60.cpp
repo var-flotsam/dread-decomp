@@ -1,7 +1,7 @@
 // behaviortree::CSetTimelineAction (tools/tu_map.py): the node's start. After the base routine
-// (fn_7100394bd0), when the id name (+0x30) is set and the owner (+0x18) has a timeline (+0x2e8), sets
-// the name's hash (+0x30 of its data) to the all-flags mask when the flag at +0x38 is set, else removes
-// it. Names and layouts are placeholders.
+// (fn_7100394bd0), when the id name (+0x30) is set and the owner (+0x18) has a timeline (+0x2e8), sets the
+// name's hash (+0x30 of its data) to the mask of all timeline layers when the flag at +0x38 is set, else
+// removes it. Names and layouts are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"

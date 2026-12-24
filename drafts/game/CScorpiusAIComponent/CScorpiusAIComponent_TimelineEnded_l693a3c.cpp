@@ -168,15 +168,15 @@ static inline UnkScorpiusActor_l693a3c* FindLandmark(const char* name) {
     UnkGameManager* manager = g_unk_7101d47310;
     u32 value = g_unk_71727bebb8;
     u64 id = StringCrc64(name, __builtin_strlen(name));
-    alignas(8) u32 kind = value;
-    return static_cast<UnkScorpiusActor_l693a3c*>(fn_7100deba8c(manager, &id, &kind));
+    alignas(8) u32 flags = value;
+    return static_cast<UnkScorpiusActor_l693a3c*>(fn_7100deba8c(manager, &id, &flags));
 }
 
 static inline void MakeBreakable(const CStrId& name) {
     u64 key = name.data->Key();
     UnkGameManager* manager = g_unk_7101d47310;
-    alignas(8) u32 kind = g_unk_71727bebb8;
-    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
+    alignas(8) u32 flags = g_unk_71727bebb8;
+    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &flags);
     fn_7100925348(reinterpret_cast<UnkMagnetSurfaceHusk_b48*>(fn_7100692bb0(target)), true);
 }
 

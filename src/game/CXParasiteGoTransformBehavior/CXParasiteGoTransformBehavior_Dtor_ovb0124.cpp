@@ -1,6 +1,6 @@
 // CXParasiteGoTransformBehavior's unit (tools/tu_map.py unit 1228): a deleting destructor (vtable 0x7101a71818)
 // of a class holding a callback set at +0x20 (game/UnkCallbackSetVector.h's set class: its owner is released,
-// then its callbacks) and an array of 0x40-byte polymorphic elements at +0x60. Names and layouts are
+// then its path) and an array of 0x40-byte polymorphic elements at +0x60. Names and layouts are
 // placeholders.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
@@ -17,10 +17,10 @@ struct UnkGoRefCounted_ovb0124 {
     };
 };
 
-// A callback set (vtable 0x7101a20950 over its base 0x7101a20998): the callbacks and a refcounted owner.
+// A callback set (vtable 0x7101a20950 over its base 0x7101a20998): the path and a refcounted owner.
 struct UnkGoCallbackSet_ovb0124 {
     void** vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 field_0x30;
     UnkGoRefCounted_ovb0124* owner;  // 0x38
 
@@ -31,7 +31,7 @@ struct UnkGoCallbackSet_ovb0124 {
                 p->Delete();
         }
         vtable = g_unk_7101a20998 + 2;
-        callbacks.~OwnedErasedValueVector();
+        path.~OwnedErasedValueVector();
     }
 };
 

@@ -1,9 +1,9 @@
-// CNailongAIComponent's unit (tools/tu_map.py): two handlers with one body. For each string id in the
-// list at +0x14898 (count at +0x148a0), when the owner (+0x30) has its component at +0x228, hands
-// the id's hash to it (fn_7101172764 or fn_7101172780, as in
-// src/game/CGooplotAIComponent/CGooplotAIComponent_Reset_b49.cpp); then, when the owner's timeline
-// (+0x2e8) knows its id (g_unk_710164a2f8 or g_unk_710164a2f0), sets that id to the all-flags mask
-// (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are placeholders.
+// CNailongAIComponent's unit (tools/tu_map.py): two handlers with one body. For each string id in the list at
+// +0x14898 (count at +0x148a0), when the owner (+0x30) has its component at +0x228, hands the id's hash to it
+// (fn_7101172764 or fn_7101172780, as in src/game/CGooplotAIComponent/CGooplotAIComponent_Reset_b49.cpp);
+// then, when the owner's timeline (+0x2e8) knows its id (g_unk_710164a2f8 or g_unk_710164a2f0), sets that id
+// to the mask of all timeline layers (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are
+// placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTimelineCalls.h"

@@ -39,7 +39,7 @@ base::snd::SoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b,
 // Plays a sound description (game/sound/UnkSoundDesc.h) on the entity, if it has a sound component.
 base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* desc, void* b, bool c, bool d, bool e);
 void fn_7100d7b054(void* target, f32 delay);
-void fn_7100d7c548(UnkActor* self, const UnkStrIdPathPair* ids, f32 blend, f32 start);
+void fn_7100d7c548(UnkActor* self, const UnkStrIdPathPair* ids, f32 fade_out, f32 delay);
 UnkEntityBox fn_7100d7bc70(const UnkEntityBounds* self);
 void fn_7100d7add4(UnkActor_7101105e44* actor, bool value);
 void fn_7100d7babc(UnkWeakTarget* entity, bool flag, f32 value);
@@ -68,6 +68,6 @@ void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);
 f32 fn_7100d7ce40(UnkFactorEntity* self);
 struct UnkEntityGuarded;
 void fn_7100d7b238(UnkEntityGuarded* self, void* a);
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
+void fn_7100d7b1c0(void* entity, bool flag, f32 dt);
 UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos);
 void fn_7100d7c604(void* owner, u64* path);

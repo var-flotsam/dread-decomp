@@ -1,8 +1,8 @@
-// Unit 1703 (tools/tu_map.py, no name hint; the title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp
-// and the main menu's member at +0x2f8): the destructor of the member that holds a sound handle (+0x30) and fades
-// the sound out, and the title screen's phases that fade their sound (0.2 and 0), tell the scene-state singleton
-// (g_unk_7101d47320, created on first use) the music modes 0x48, 0x49 (and 0x4a), and step the screen on.
-// Names and layouts are placeholders.
+// Unit 1703 (tools/tu_map.py, no name hint; the title screen of
+// src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp and the main menu's member at +0x2f8): the destructor
+// of the member that holds a sound handle (+0x30) and fades the sound out, and the title screen's phases that
+// fade their sound (0.2 and 0), have the video manager (g_unk_7101d47320, created on first use) stop and play
+// the title videos 0x48 to 0x4a, and step the screen on. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -33,12 +33,12 @@ static inline void FadeOut(base::snd::SoundHandle* handle) {
     }
 }
 
-struct UnkStruct_0x128;
+struct UnkVideoManager;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -65,28 +65,28 @@ struct UnkTitlePhase_ovb0215 {
 };
 
 void fn_7100b54418(UnkTitlePhase_ovb0215* self) {
-    if (!fn_7100f00778(Music()))
+    if (!fn_7100f00778(VideoManager()))
         return;
     FadeOut(&self->sound);
-    fn_7100f011c4(Music(), 0x48);
-    fn_7100f011c4(Music(), 0x49);
+    fn_7100f011c4(VideoManager(), 0x48);
+    fn_7100f011c4(VideoManager(), 0x49);
 }
 
-struct UnkMusicState_ovb0215 {
+struct UnkVideoManager_ovb0215 {
     u8 pad_0x0[0x11c];
-    f32 volume;  // 0x11c
+    f32 brightness;  // 0x11c
 };
 
 void fn_7100b541d0(UnkTitleScreenB* self) {
-    if (!fn_7100f00778(Music()))
+    if (!fn_7100f00778(VideoManager()))
         return;
     FadeOut(&self->sound);
-    fn_7100f011c4(Music(), 0x48);
-    fn_7100f011c4(Music(), 0x49);
-    fn_7100f01838(Music(), 0x4a);
-    fn_7100f00714(Music());
-    fn_7100f003e8(Music(), 0x32);
-    reinterpret_cast<UnkMusicState_ovb0215*>(Music())->volume = 0.75f;
+    fn_7100f011c4(VideoManager(), 0x48);
+    fn_7100f011c4(VideoManager(), 0x49);
+    fn_7100f01838(VideoManager(), 0x4a);
+    fn_7100f00714(VideoManager());
+    fn_7100f003e8(VideoManager(), 0x32);
+    reinterpret_cast<UnkVideoManager_ovb0215*>(VideoManager())->brightness = 0.75f;
 }
 
 using base::global::CRntString;
@@ -95,18 +95,18 @@ using base::global::CStrId;
 struct UnkMenuSoundOwner_l191198;
 
 void fn_7100b53fa0(UnkTitleScreenA* self) {
-    if (!fn_7100f00778(Music()))
+    if (!fn_7100f00778(VideoManager()))
         return;
     FadeOut(&self->sound);
     void* menu = fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU"));
     if (menu)
         fn_7101191198(static_cast<UnkMenuSoundOwner_l191198*>(menu), 0.0f);
-    fn_7100f011c4(Music(), 0x48);
-    fn_7100f011c4(Music(), 0x4a);
-    fn_7100f01838(Music(), 0x49);
-    fn_7100f00714(Music());
-    if (fn_7100f00778(Music()))
-        fn_7100f003e8(Music(), -0x87);
+    fn_7100f011c4(VideoManager(), 0x48);
+    fn_7100f011c4(VideoManager(), 0x4a);
+    fn_7100f01838(VideoManager(), 0x49);
+    fn_7100f00714(VideoManager());
+    if (fn_7100f00778(VideoManager()))
+        fn_7100f003e8(VideoManager(), -0x87);
     self->state = 1;
 }
 
@@ -127,7 +127,7 @@ struct UnkTitleScreenSteps_ovb0215 {
 };
 
 void StepTitleScreenPhasesByState(UnkTitleScreenSteps_ovb0215* self, f32 dt, UnkTitleTarget* target) {
-    if (!fn_7100f00778(Music())) {
+    if (!fn_7100f00778(VideoManager())) {
         self->delay = 0.001f;
         self->state = 3;
     }

@@ -32,7 +32,7 @@
 #include "game/UnkModeFlags.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkResourceHandle.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2527.h"
@@ -134,7 +134,7 @@ struct UnkMissionLog_b2de48 : UnkObject_b2de48 {
         b->field_0x263 = true;
     }
 };
-struct UnkSoundGroup;
+struct UnkPadInput;
 
 struct UnkStateOwner {
     u8 unk_0x0[0x248];
@@ -181,7 +181,7 @@ void fn_7100b2cb44(UnkStateOwner* self);
 void fn_7100af1bfc(UnkComposition* composition);
 void fn_7100b2c6a0(UnkStateOwner* self);
 void fn_7100b2c784(UnkStateOwner* self);
-void fn_710006d4d0(UnkSoundGroup* group, u32 id);
+void fn_710006d4d0(UnkPadInput* input, u32 id);  // Drops the pad's list of consumed buttons.
 
 // The item seen as the display object it is (game/UnkGuiDisplayObject.h), for the GUI setters.
 static inline UnkGuiDisplayObject* AsDisplayObject(UnkComposition* item) {
@@ -207,17 +207,17 @@ static inline UnkMissionLog_b2de48* GetMissionLog(UnkObjRef* ref) {
     return fn_710009d50c(obj->Type(), fn_7100b54a10()) ? static_cast<UnkMissionLog_b2de48*>(obj) : nullptr;
 }
 
-// Sends a sound id to the global sound holder (created on first use).
-template <void (*Play)(UnkSoundGroup*, u32) = fn_710006d2a0>
-static inline void PlaySound(u32 id) {
-    UnkSoundHolder* holder = g_unk_7101d47340;
+// Calls a function of the pad input object, when the global input holder (created on first use) has one.
+template <void (*Fn)(UnkPadInput*, u32) = fn_710006d2a0>
+static inline void CallPadInput(u32 id) {
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (!holder) {
-        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
-    if (holder->group)
-        Play(holder->group, id);
+    if (holder->input)
+        Fn(holder->input, id);
 }
 
 // Resets three settings of the global object.
@@ -251,7 +251,7 @@ void CIngameMenu_EnterSamusMenuState(UnkStateOwner* self) {
         RecordFlag<&UnkGameManager::field_0x2258>(&self->field_0x2dd);
         RecordFlag<&UnkGameManager::field_0x2270>(&self->field_0x2de);
     }
-    PlaySound(0xfd);
+    CallPadInput(0xfd);
 }
 
 // Start of the other state: the object at 0x2c8 (while the global flag at 0xb8 is set) or the
@@ -364,7 +364,7 @@ void fn_7100b2d0a4(UnkStateOwner* self) {
 
 // Start of the mission log state: unless already in mode 1 the parameter is set (-1 from mode
 // 8, else 1); the flags are recorded as in fn_7100b2de48, the owner is passed to
-// fn_71011b6bbc, the settings are reset and the sound global gets 0xfd; then the manager's
+// fn_71011b6bbc, the settings are reset and the held buttons consumed (pad 0xfd); then the manager's
 // object at 0x2228 is told 0x279, and with 0x279 set the owner is handed on.
 void fn_7100b2dad0(UnkStateOwner* self) {
     s32 mode = self->field_0x2e4;
@@ -386,7 +386,7 @@ void fn_7100b2dad0(UnkStateOwner* self) {
     }
     fn_71011b6bbc(g_unk_717271e8f8, reinterpret_cast<UnkGuiDisplayObject*>(self), false);
     ResetParams();
-    PlaySound(0xfd);
+    CallPadInput(0xfd);
     fn_7100e9b1f8(g_unk_7101d47310->field_0x2228, self->field_0x279);
     if (self->field_0x279)
         fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0178, self);
@@ -499,16 +499,16 @@ void CIngameMenu_ExitSamusMenuState(UnkStateOwner* self) {
 struct UnkResourceManager;
 void CIngameMenu_SetUpIconsHudComposition(UnkStateOwner* self);
 
-// Start of the playthrough state: one setting is changed, the menu at 0x2d0 (created when
-// missing) becomes current in mode -1, sound 0xfd is played, and the official playthrough's
-// data is requested (and the handle dropped).
+// Start of the playthrough state: one setting is changed, the menu at 0x2d0 (created when missing) becomes
+// current in mode -1, the pad's consumed buttons are dropped (0xfd), and the official playthrough's data is
+// requested (and the handle dropped).
 void CIngameMenu_EnterIconsHudState(UnkStateOwner* self) {
     fn_7100219da4(g_unk_7101d47300, false, true, 2);
     if (!self->field_0x2d0)
         CIngameMenu_SetUpIconsHudComposition(self);
     self->current = self->field_0x2d0;
     self->field_0x2e4 = -1;
-    PlaySound<fn_710006d4d0>(0xfd);
+    CallPadInput<fn_710006d4d0>(0xfd);
     UnkInlineString path;
     auto* str = reinterpret_cast<base::global::CRntString*>(&path);
     CRntString_InitWithAllocator(str, reinterpret_cast<base::IAllocator*>(&path.vtable));
@@ -563,13 +563,13 @@ UnkMissionLog_b2de48* CIngameMenu_GetOrCreateMissionMenu(UnkStateOwner* self) {
 }
 
 // Start of the mission log state from the game: the parameter is set to -1 (mode 1), the
-// mission log becomes current, sound 0xfd is played and the settings are reset.
+// mission log becomes current, the held buttons are consumed (pad 0xfd) and the settings are reset.
 void CIngameMenu_EnterMissionMenuState(UnkStateOwner* self) {
     f32 value = -1.0f;
     fn_7100219294(g_unk_7101d47300, 0xede73d1953baf654, &value, 2);
     self->field_0x2e4 = 1;
     self->current = reinterpret_cast<UnkComposition*>(CIngameMenu_GetOrCreateMissionMenu(self));
-    PlaySound(0xfd);
+    CallPadInput(0xfd);
     ResetParams();
 }
 

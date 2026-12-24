@@ -81,11 +81,11 @@ bool fn_7100b61748(UnkPopUpGeneric_lb61748* self, UnkWeakTarget* focus, const ba
     fn_7100b619b4(reinterpret_cast<UnkGuiFocusUser238*>(self));
     fn_7100b61670(reinterpret_cast<char*>(self));
     fn_71011cdce8(self->label_0x260, !IsEmpty(*text0));
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label_0x260), reinterpret_cast<const char32_t*>(text0));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label_0x260), *text0);
     fn_71011cdce8(self->label_0x268, !IsEmpty(*text1));
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label_0x268), reinterpret_cast<const char32_t*>(text1));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label_0x268), *text1);
     fn_71011cdce8(self->label_0x270, !IsEmpty(*text2));
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label_0x270), reinterpret_cast<const char32_t*>(text2));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label_0x270), *text2);
     fn_71011cd5a0(object);
     return true;
 }

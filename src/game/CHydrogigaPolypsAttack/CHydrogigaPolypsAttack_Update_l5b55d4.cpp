@@ -29,7 +29,8 @@ void fn_71005b5b04(UnkPolypsAttack_l5b55d4* self);
 
 using base::reflection::UnkReflTypeIdArg;
 
-// Sends `action` on the polyps track with mode 1 and the all-bits mask, through the caller's slots.
+// Sends `action` on the polyps track with mode 1 and the mask of all timeline layers, through the caller's
+// slots.
 static inline void SendAction(void* animation, u64 action, UnkReflTypeIdArg* mode, UnkReflTypeIdArg* mask) {
     mode->id = 1;
     mask->id = base::global::timeline::AllLayers().bits;

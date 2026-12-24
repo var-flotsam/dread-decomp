@@ -35,7 +35,7 @@ extern UnkTunable g_tunable_cutscene;
 
 void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, base::math::Vector3* position, base::math::Vector3* direction, f32* a,
                    f32* b, f32 t);
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
+void fn_7100d7b1c0(void* entity, bool flag, f32 dt);
 void fn_71010694f4(UnkCutscene_l0694f4* self);
 UnkGameManagerIdList* fn_710114bbb8();
 void fn_71011729b4(void* model, u32 index, f32 dt);
@@ -254,7 +254,7 @@ void fn_710106b490(UnkPlayer_l197e90* player, f32 dt) {
                 fn_7100d7b068(dt, reinterpret_cast<UnkEntityUpd_b0220*>(slot->actor), true);
                 if (slot->actor->model)
                     fn_71011729b4(slot->actor->model, 0, dt);
-                fn_7100d7b1c0(slot->actor, 1, dt);
+                fn_7100d7b1c0(slot->actor, true, dt);
             }
             self->Controller()->time += dt;
             PlaceListener_l06b490(self);

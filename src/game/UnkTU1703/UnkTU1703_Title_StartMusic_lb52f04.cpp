@@ -1,7 +1,8 @@
-// Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): on entering, the scene-state
-// singleton (g_unk_7101d47320) is told -0x87 and the music modes 0x49, 0x4a and 0x48, the old sound (+0x30) fades
-// out, a new sound (group 7, volume 1.4) is started and kept there, the main menu's sound is started (11.0) and the
-// state is cleared. Names and layouts are placeholders.
+// Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): on entering, the video
+// manager (g_unk_7101d47320) gets the draw key -0x87, stops the videos 0x49 and 0x4a and plays 0x48 (the
+// title backgrounds of src/tables/video_map_7100ef378c.cpp), the old sound (+0x30) fades out, a new sound
+// (group 7, volume 1.4) is started and kept there, the main menu's sound is started (11.0) and the state is
+// cleared. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -28,12 +29,12 @@ using base::global::StringPoolEntry;
 
 using UnkPathMember_lb52f04 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
-struct UnkStruct_0x128;
+struct UnkVideoManager;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -102,10 +103,10 @@ struct UnkMenuSoundOwner_l191198;
 
 void fn_7100b52f04(void* screen) {
     UnkTitleScreenA* self = static_cast<UnkTitleScreenA*>(screen);
-    if (!fn_7100f00778(Music()))
+    if (!fn_7100f00778(VideoManager()))
         return;
-    if (fn_7100f00778(Music()))
-        fn_7100f003e8(Music(), -0x87);
+    if (fn_7100f00778(VideoManager()))
+        fn_7100f003e8(VideoManager(), -0x87);
     FadeOut(&self->sound);
     UnkTitleSoundDesc_lb52f04 desc;
     desc.group = 7;
@@ -118,9 +119,9 @@ void fn_7100b52f04(void* screen) {
         reinterpret_cast<UnkSoundDesc_ovb0074*>(&desc));
     self->sound.ref = reinterpret_cast<base::snd::SoundSlot*>(playing.ref);
     self->sound.serial = playing.serial;
-    fn_7100f011c4(Music(), 0x49);
-    fn_7100f011c4(Music(), 0x4a);
-    fn_7100f01838(Music(), 0x48);
+    fn_7100f011c4(VideoManager(), 0x49);
+    fn_7100f011c4(VideoManager(), 0x4a);
+    fn_7100f01838(VideoManager(), 0x48);
     void* menu = fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU"));
     if (menu)
         fn_7101191198(static_cast<UnkMenuSoundOwner_l191198*>(menu), 11.0f);

@@ -85,11 +85,11 @@ struct UnkCommanderXLife_l8bf4fc {
 };
 static_assert(__builtin_offsetof(UnkCommanderXLife_l8bf4fc, link.ref) == 0x260, "layout");
 
-// The actor named `id`, looked up with the kind `value`.
+// The actor named `id`, looked up with the flags `value`.
 static inline UnkCommanderXActor_l8bf4fc* FindActor(UnkGameManager* manager, const CStrId& id, u32 value) {
     u64 key = id.data->Key();
-    alignas(8) u32 kind = value;
-    return reinterpret_cast<UnkCommanderXActor_l8bf4fc*>(fn_7100debbc8(manager, &key, &kind));
+    alignas(8) u32 flags = value;
+    return reinterpret_cast<UnkCommanderXActor_l8bf4fc*>(fn_7100debbc8(manager, &key, &flags));
 }
 
 void fn_71008bf4fc(UnkCommanderXLife_l8bf4fc* self, s32 previous, s32 state) {

@@ -13,6 +13,6 @@ void fn_7101113df0(UnkFlatSetVector_7101a20950* self, const u32* index, const Un
     UnkFlatSetElem_7101a20950* element = &self->data[i];
     fn_7100234f78(&element->owner, from);
     element->field_0x30 = value->field_0x30;
-    fn_710023b29c(&element->callbacks, &value->callbacks);
+    fn_710023b29c(&element->path, &value->path);
     element->field_0x40 = value->field_0x40;
 }

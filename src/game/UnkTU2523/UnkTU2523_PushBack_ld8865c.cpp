@@ -14,7 +14,7 @@
 
 struct UnkOwnedSet_ld8865c {
     virtual ~UnkOwnedSet_ld8865c();
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                       // 0x30
     base::CountedRef owner;        // 0x38
 
@@ -32,7 +32,7 @@ struct UnkOwnedSet_ld8865c {
             owner.ptr = p;
         }
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 };
 static_assert(sizeof(UnkOwnedSet_ld8865c) == 0x40, "layout");

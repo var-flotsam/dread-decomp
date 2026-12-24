@@ -31,7 +31,7 @@ static bool IsGone(const CGameLink<CActor>& link) {
 
 static void Resolve(CGameLink<CActor>& link) {
     {
-        UnkRefPtr ref = fn_710023b580(&link.callbacks);
+        UnkRefPtr ref = fn_710023b580(&link.path);
         fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
     }
     link.state = 2;
@@ -50,5 +50,5 @@ void fn_7101127834(CSpawnPointComponent* self, CGameLink<CActor> other) {
     }
     UnkLinkHandle_l127834::Of(mine) = UnkLinkHandle_l127834::Of(other);
     mine.state = other.state;
-    fn_710023b29c(&mine.callbacks, &other.callbacks);
+    fn_710023b29c(&mine.path, &other.path);
 }

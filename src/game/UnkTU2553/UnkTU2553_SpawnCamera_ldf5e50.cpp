@@ -71,14 +71,14 @@ static inline UnkSpawnDefRef_b52 CharClass(const char* name) {
     return fn_7100e051b4(factory, &id);
 }
 
-static inline void* FindByName(UnkGameManager* manager, const CStrId& name, u32 kind_value) {
+static inline void* FindByName(UnkGameManager* manager, const CStrId& name, u32 flags_value) {
     u64 id;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 key = reinterpret_cast<UnkGameManagerKey*>(name.data)->id;
     id = key;
-    kind = k;
-    return fn_7100deba8c(manager, &id, &kind);
+    flags = k;
+    return fn_7100deba8c(manager, &id, &flags);
 }
 
 // CLEANUP(steering): offset-form: the mode string read at +8 of the mode object (IsEditor)

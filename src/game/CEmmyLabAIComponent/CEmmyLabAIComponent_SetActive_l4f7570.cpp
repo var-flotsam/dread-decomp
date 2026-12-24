@@ -42,7 +42,7 @@ struct UnkEmmyLabTarget_l4f7570 {
     UnkEmmyLabTargetVt_l4f7570* vt;
 };
 
-// Sets the timeline value of `id` to the all-bits mask.
+// Sets the timeline value of `id` to the mask of all timeline layers.
 inline void PlayTimeline_l4f7570(UnkTimelineComponent* timeline, const u64* id) {
     UnkReflTypeIdArg value;
     value.id = base::global::timeline::AllLayers().bits;

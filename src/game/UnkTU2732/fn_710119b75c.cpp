@@ -1,12 +1,12 @@
 // Unit 2732 (tools/tu_map.py): records the state of one controller, or of every connected one, into the
 // next free slots of a capture table (up to 60 slots). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/nn/time.h"
 #include "types.h"
 
-struct UnkSoundGroup;
+struct UnkPadInput;
 
 // The controller source: 32 buttons per controller, each with three states and an analog value.
 struct UnkPadSource_l19b75c {
@@ -75,7 +75,7 @@ void fn_710119b75c(UnkPadRecorder_l19b75c* self) {
     if (!self->enabled || self->count >= 60)
         return;
     UnkPadSource_l19b75c* source = reinterpret_cast<UnkPadSource_l19b75c*>(
-        Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340)->group);
+        Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340)->input);
     u32 pad = source->pad;
     bool all = pad == 0xff || pad == 0xfe;
     u32 count = source->PadCount();

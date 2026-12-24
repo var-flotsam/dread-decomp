@@ -12,10 +12,10 @@
 
 using base::global::CStrId;
 
-// A callback set's base: an owned array of callbacks and a count.
+// A callback set's base: an owned array (the path) and a count.
 struct UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a20998
     virtual void vf0();
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkShootSetBase_l8959d4() : field_0x30(0) {}
@@ -31,7 +31,7 @@ struct UnkShootSet_l8959d4 : UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a33f
         owner.ptr = nullptr;
         owner.Set(other.owner.ptr);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkShootSet_l8959d4() {
         if (base::RefCounted* p = owner.ptr) {

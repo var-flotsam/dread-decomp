@@ -39,7 +39,7 @@ struct UnkCutsceneEntry_b0181;
 void* fn_7101066438(UnkCutsceneEntry_b0181* entry) {
     UnkSlotOwner_b0181* self = reinterpret_cast<UnkSlotOwner_b0181*>(entry);
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     u8 first = 0;
     u8 second = 0;
     fn_71010661a0(self, &first, &second);
@@ -50,10 +50,10 @@ void* fn_7101066438(UnkCutsceneEntry_b0181* entry) {
         fn_7100df3418(g_unk_7101d47310, true, true, nullptr);
     }
     UnkGameManager* manager = g_unk_7101d47310;
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     key = self->node->name->hash;
-    kind = kind_value;
-    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &flags);
     if (!target)
         return nullptr;
     if (second | changed) {

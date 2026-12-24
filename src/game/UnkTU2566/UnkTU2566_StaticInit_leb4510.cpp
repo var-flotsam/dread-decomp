@@ -378,7 +378,7 @@ void fn_7100eb4510() {
               fn_7100e885a0, fn_7100e8821c, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727caff8, &g_unk_71727caec0);
     fn_710009ec00(&g_unk_71727caff9, fn_7100e88724());
-    InitVector(AsUnk(&g_unk_71727cb000), "CMinimapManager::TCustomMarkerDataMap", fn_7100e88800);
+    InitCollection(AsUnk(&g_unk_71727cb000), "CMinimapManager::TCustomMarkerDataMap", fn_7100e88800);
     fn_710009ec00(&g_unk_71727cb170, &g_unk_71727cb000);
 
     fn_710009ec00(&g_unk_71727cb171, fn_7100e889f8());
@@ -394,7 +394,8 @@ void fn_7100eb4510() {
               fn_7100e89518, fn_7100e89194, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727cb3f0, &g_unk_71727cb2b8);
     fn_710009ec00(&g_unk_71727cb3f1, fn_7100e8969c());
-    InitVector(AsUnk(&g_type_CMinimapManager_TAreaMapIcons), "CMinimapManager::TAreaMapIcons", fn_7100e89778);
+    InitCollection(AsUnk(&g_type_CMinimapManager_TAreaMapIcons), "CMinimapManager::TAreaMapIcons",
+                   fn_7100e89778);
     fn_710009ec00(&g_unk_71727cb568, &g_type_CMinimapManager_TAreaMapIcons);
 
     fn_710009ec00(&g_unk_71727cb569, fn_7100e8996c());
@@ -411,7 +412,7 @@ void fn_7100eb4510() {
               fn_7100e8a48c, fn_7100e8a108, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727cb7e8, &g_unk_71727cb6b0);
     fn_710009ec00(&g_unk_71727cb7e9, fn_7100e8a610());
-    InitVector(AsUnk(&g_unk_71727cb7f0), "CMinimapManager::TGlobalMapIcons", fn_7100e8a6ec);
+    InitCollection(AsUnk(&g_unk_71727cb7f0), "CMinimapManager::TGlobalMapIcons", fn_7100e8a6ec);
     fn_710009ec00(&g_unk_71727cb960, &g_unk_71727cb7f0);
 
     fn_710009ec00(&g_unk_71727cb961, fn_7100e8a8e4());
@@ -428,7 +429,7 @@ void fn_7100eb4510() {
               fn_7100e8b404, fn_7100e8b080, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727cbbe0, &g_unk_71727cbaa8);
     fn_710009ec00(&g_unk_71727cbbe1, fn_7100e8b588());
-    InitVector(AsUnk(&g_unk_71727cbbe8), "base::global::CRntVector<EMapTutoType>", fn_7100e8b664);
+    InitCollection(AsUnk(&g_unk_71727cbbe8), "base::global::CRntVector<EMapTutoType>", fn_7100e8b664);
     fn_710009ec00(&g_unk_71727cbd58, &g_unk_71727cbbe8);
 
     InitPathId(&statics.definition_path, "system/minimap/minimap.bmmdef");

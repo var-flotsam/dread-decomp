@@ -46,8 +46,8 @@ static_assert(__builtin_offsetof(UnkSound, field_0x118) == 0x118, "UnkSound plac
 static_assert(__builtin_offsetof(UnkSound, field_0x122) == 0x122, "UnkSound placeholder layout");
 
 // Stops the sound: tells the callback object and drops it, then, when the sound is started (+0x118), marks it
-// stopped. One still waiting for its start never starts (+0x121). Otherwise it fades out over `value`
-// seconds (the stored time at +0x100 when negative): after `limit` seconds (at most 10, stored at +0x104)
+// stopped. One still waiting for its start never starts (+0x121). Otherwise it fades out over `fade`
+// seconds (the stored time at +0x100 when negative): after `delay` seconds (at most 10, stored at +0x104)
 // when that is positive, else at once, through fn_71000ff8c4 of the sound system at +0x78, with the level at
 // +0x0 fading to 0. The callers mostly pass 0.2 and 0. Defined in src/game_lo/fn_7100105a80.cpp.
-void fn_7100105a80(UnkSound* self, f32 value, f32 limit);
+void fn_7100105a80(UnkSound* self, f32 fade, f32 delay);

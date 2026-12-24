@@ -88,16 +88,16 @@ void fn_71004d35b0(UnkCooldownXBossAI_l4d35b0* self, void* target, u32 skip) {
     fn_7101199818(g_unk_7101d47330, self);
 
     UnkGameManager* manager = g_unk_7101d47310;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     base::reflection::UnkReflTypeIdArg all;
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     UnkCooldownEntity_l4d35b0* entity;
     {
         u64 key = g_unk_71726d8748.data->Key();
-        kind = kind_value;
-        entity = reinterpret_cast<UnkCooldownEntity_l4d35b0*>(fn_7100debbc8(manager, &key, &kind));
+        flags = flags_value;
+        entity = reinterpret_cast<UnkCooldownEntity_l4d35b0*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity)
         return;

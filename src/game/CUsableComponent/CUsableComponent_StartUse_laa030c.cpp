@@ -39,7 +39,8 @@ struct UnkMovement2_ovb0048;
 
 struct UnkUsable_laa0810;
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_laa030c() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

@@ -111,8 +111,8 @@ void fn_7100bd41bc(UnkSetDoorStateEvent_lbd41bc* self, UnkEventTimeline_lbd41bc*
         return;
 
     UnkGameManager* manager = g_unk_7101d47310;
-    alignas(8) u32 kind = g_unk_71727bebb8;
-    UnkWeakTarget* found = fn_7100debbc8(manager, &self->entity_name, &kind);
+    alignas(8) u32 flags = g_unk_71727bebb8;
+    UnkWeakTarget* found = fn_7100debbc8(manager, &self->entity_name, &flags);
     if (!found)
         return;
 

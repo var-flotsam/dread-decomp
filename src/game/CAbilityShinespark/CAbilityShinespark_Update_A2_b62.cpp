@@ -1,8 +1,8 @@
-// CAbilityShinespark's unit (tools/tu_map.py): after the ability step fn_71002f9bb4, looks at the sub-state at
-// +0x6b0: in state 2 removes g_unk_7101648e88 and g_unk_7101648ea8 from the actor's (+0x30 of +0xc0) timeline
-// (+0x2e8) and sets g_unk_7101648f30 to the all-flags mask; in states 3 and 4, when the actor has its +0x210, sends
-// its +0x220 the id at +0x30 of the id table's entry at +0x1d78 (as fn_710032f9b0,
-// src/game/CAbilityShinespark/CAbilityShinespark_Send_b55.cpp). Names are placeholders.
+// CAbilityShinespark's unit (tools/tu_map.py): after the ability step fn_71002f9bb4, looks at the sub-state
+// at +0x6b0: in state 2 removes g_unk_7101648e88 and g_unk_7101648ea8 from the actor's (+0x30 of +0xc0)
+// timeline (+0x2e8) and sets g_unk_7101648f30 to the mask of all timeline layers; in states 3 and 4, when the
+// actor has its +0x210, sends its +0x220 the id at +0x30 of the id table's entry at +0x1d78 (as
+// fn_710032f9b0, src/game/CAbilityShinespark/CAbilityShinespark_Send_b55.cpp). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGameManagerIdTable.h"

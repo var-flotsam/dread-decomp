@@ -1,12 +1,12 @@
 // behaviortree::CSwitchBetweenAIModesAction (tools/tu_map.py unit 449): the node's start. After the base
-// routine (fn_7100394bd0) it caches the owner's (+0x18) AI (+0x240) and animation (+0x220) and stops when either is
-// missing; with the flag at +0x6c set, an owner whose movement (+0x218) is in a smart link (state 4, fn_71010cc3a4)
-// only sets in_smart_link (+0x90). Otherwise it clears the state bytes, sets sTimelineStart's (+0x58) hash on the
-// owner's timeline (+0x2e8) to the all-flags mask and removes sTimelineEnd's (+0x60), hooks the callback
-// fn_710036c338 (link at +0x98, handle at +0xb0) up to the animation as
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, copies the animation name
-// (sAnim, +0x30 -> +0x70) and, when it is empty, asks the AI (slot 0x610) to switch with the two values at +0x48 and
-// the copied name. Names and layouts are placeholders.
+// routine (fn_7100394bd0) it caches the owner's (+0x18) AI (+0x240) and animation (+0x220) and stops when
+// either is missing; with the flag at +0x6c set, an owner whose movement (+0x218) is in a smart link (state
+// 4, fn_71010cc3a4) only sets in_smart_link (+0x90). Otherwise it clears the state bytes, sets
+// sTimelineStart's (+0x58) hash on the owner's timeline (+0x2e8) to the mask of all timeline layers and
+// removes sTimelineEnd's (+0x60), hooks the callback fn_710036c338 (link at +0x98, handle at +0xb0) up to the
+// animation as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, copies the animation name
+// (sAnim, +0x30 -> +0x70) and, when it is empty, asks the AI (slot 0x610) to switch with the two values at
+// +0x48 and the copied name. Names and layouts are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

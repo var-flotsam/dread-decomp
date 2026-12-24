@@ -1,13 +1,13 @@
 // Unit 2553 (game manager): folds the queued events of the frame into button flags and two axis values,
 // then forwards them to the handler object. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/nn/time.h"
 #include "types.h"
 
-struct UnkSoundGroupId_ldee000 {
+struct UnkPadInputId_ldee000 {
     u8 pad_0x0[0x10];
     u32 current;  // 0x10
 };
@@ -59,10 +59,10 @@ struct UnkOwner_ldee000 {
 };
 static_assert(__builtin_offsetof(UnkOwner_ldee000, event_count) == 0x1a50, "");
 
-static inline UnkSoundHolder* Sounds() {
-    UnkSoundHolder* holder = g_unk_7101d47340;
+static inline UnkInputHolder* InputHolder() {
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (!holder) {
-        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -70,7 +70,7 @@ static inline UnkSoundHolder* Sounds() {
 }
 
 void fn_7100dee000(UnkOwner_ldee000* self) {
-    UnkSoundHolder* sounds = Sounds();
+    UnkInputHolder* holder = InputHolder();
     bool button_0x8 = false;
     bool button_0x4 = false;
     bool current = false;
@@ -79,7 +79,7 @@ void fn_7100dee000(UnkOwner_ldee000* self) {
     f32 y = 0.0f;
     for (u32 i = 0; i != self->event_count; ++i) {
         const UnkEvent_ldee000& event = self->events[static_cast<s32>(i)];
-        if (event.kind == reinterpret_cast<const UnkSoundGroupId_ldee000*>(sounds->group)->current) {
+        if (event.kind == reinterpret_cast<const UnkPadInputId_ldee000*>(holder->input)->current) {
             current |= event.state == 1;
         } else {
             switch (event.kind) {

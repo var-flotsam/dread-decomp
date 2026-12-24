@@ -454,7 +454,7 @@ void fn_7100e01978(UnkGameManager* self) {
 // The singletons it creates on first use.
 struct UnkLoadingScreen;  // 0x220 bytes
 void fn_7100e100f8(UnkLoadingScreen* self, bool shown);
-struct UnkSoundHolder;  // 0x48 bytes (src/game/GUI/CIngameMenu/fn_7100b2de48.cpp)
+struct UnkInputHolder;  // 0x48 bytes (src/game/GUI/CIngameMenu/fn_7100b2de48.cpp)
 struct UnkMgr_0xf18;
 
 struct UnkTreeNode;  // src/engine/render/anim/CSkeletalAnimTree/fn_710014be78.cpp
@@ -622,7 +622,7 @@ void fn_7100df19c0(UnkGameManager* self) {
         fn_71010e4798(fn_7100defcec(self));
         fn_7100000790("Scenario.ActivateDefaultCamera", "b", true);
     }
-    fn_710006cea8(Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), true);
+    fn_710006cea8(Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), true);
     UnkSoundMgr* sound = g_unk_7101d4d820;
     f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x28);
     fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 0, volume, 0.0f);

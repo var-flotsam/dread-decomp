@@ -376,7 +376,7 @@ static inline void CreateLabel(UnkRush_ldc930c* self) {
     fn_71011ed018(self->label, 1);
     fn_71011ed084(self->label, 1);
     fn_71011ec424(self->label, CRntString::Empty());
-    fn_71011d968c(g_unk_717271e8f8->menu, self->label);
+    fn_71011d968c(g_unk_717271e8f8->root_object, self->label);
     SetPriority(self->label, -0x7fffffff, 0);
     fn_71011cde64(self->label, &g_unk_7101aa9488, 1, 1);
     fn_71011cde44(self->label, 2);

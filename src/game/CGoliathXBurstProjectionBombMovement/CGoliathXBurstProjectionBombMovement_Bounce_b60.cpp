@@ -1,7 +1,7 @@
 // CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py): while a delay (+0x500) is positive,
 // only flags a wait (+0x4fc) and clears +0x4f8; otherwise, with bounces left (+0x504), uses one up,
 // sets +0x4f5, clears the wait and +0x4f8 and sets the id g_unk_710164a018 on the owner's (+0x30)
-// timeline (+0x2e8) to the all-flags mask (as
+// timeline (+0x2e8) to the mask of all timeline layers (as
 // src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"

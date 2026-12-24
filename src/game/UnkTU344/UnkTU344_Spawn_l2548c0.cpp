@@ -39,14 +39,14 @@ struct UnkCastTraits<UnkActorDefCast_2548c0> {
 }  // namespace base::reflection
 
 // The entity of that name the game manager already has, if any.
-static inline void* FindEntity_2548c0(UnkGameManager* manager, const CStrId& name, u32 kind_value) {
+static inline void* FindEntity_2548c0(UnkGameManager* manager, const CStrId& name, u32 flags_value) {
     u64 id;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 key = name.data->string.key;
     id = key;
-    kind = k;
-    return fn_7100deba8c(manager, &id, &kind);
+    flags = k;
+    return fn_7100deba8c(manager, &id, &flags);
 }
 
 // Creates the entity; the flags are the helper's own copy.

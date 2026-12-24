@@ -32,7 +32,7 @@ struct UnkCallback_b0119 {
 
 struct UnkCallbackList_b0119 {
     void** vtable;
-    base::global::CRntVector<UnkCallback_b0119> callbacks;  // +0x8
+    base::global::CRntVector<UnkCallback_b0119> path;  // +0x8
     u8 pad_0x30[0x8];
     UnkRefObject* ref;  // +0x38
 };
@@ -60,7 +60,7 @@ void fn_71009d5cb0(UnkFrozenPlatformComponent_b0119* self) {
             ref->vf_0x10();
     }
     list->vtable = &g_unk_7101a20998[2];
-    list->callbacks.Free();
+    list->path.Free();
     if (self->entry.set) {
         fn_71004f3ea4(self->entry.set, &self->entry);
         self->entry.set = nullptr;

@@ -5,20 +5,20 @@
 #include "game/UnkTU2747.h"
 #include "types.h"
 
-void* fn_7100affb94(UnkDisplayContainer_l1d9e90* self, u32 input, void* event, bool d, bool all, bool f) {
+void* fn_7100affb94(UnkDisplayContainer_l1d9e90* self, s32 stage_key, void* point, bool d, bool all, bool f) {
     if (f)
-        return fn_71011d9e90(self, input, event, d, all, true);
-    return fn_71011cff5c(self, input, event, d, all, false);
+        return fn_71011d9e90(self, stage_key, point, d, all, true);
+    return fn_71011cff5c(self, stage_key, point, d, all, false);
 }
 
-void* fn_7100b33814(UnkDisplayContainer_l1d9e90* self, u32 input, void* event, bool d, bool all, bool f) {
+void* fn_7100b33814(UnkDisplayContainer_l1d9e90* self, s32 stage_key, void* point, bool d, bool all, bool f) {
     if (f)
-        return fn_71011d9e90(self, input, event, d, all, true);
-    return fn_71011cff5c(self, input, event, d, all, false);
+        return fn_71011d9e90(self, stage_key, point, d, all, true);
+    return fn_71011cff5c(self, stage_key, point, d, all, false);
 }
 
-void* fn_7100b75ae8(UnkDisplayContainer_l1d9e90* self, u32 input, void* event, bool d, bool all, bool f) {
+void* fn_7100b75ae8(UnkDisplayContainer_l1d9e90* self, s32 stage_key, void* point, bool d, bool all, bool f) {
     if (f)
-        return fn_71011d9e90(self, input, event, d, all, true);
-    return fn_71011cff5c(self, input, event, d, all, false);
+        return fn_71011d9e90(self, stage_key, point, d, all, true);
+    return fn_71011cff5c(self, stage_key, point, d, all, false);
 }

@@ -103,8 +103,8 @@ inline void TintGlow(UnkScorpiusAI_l6927ec* self) {
 inline void MakeUnbreakable(const CStrId& name) {
     u64 key = KeyOf(name);
     UnkGameManager* manager = g_unk_7101d47310;
-    u32 kind = g_unk_71727bebb8;
-    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
+    u32 flags = g_unk_71727bebb8;
+    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &flags);
     fn_7100925348(reinterpret_cast<UnkMagnetSurfaceHusk_b48*>(fn_7100692bb0(target)), false);
 }
 

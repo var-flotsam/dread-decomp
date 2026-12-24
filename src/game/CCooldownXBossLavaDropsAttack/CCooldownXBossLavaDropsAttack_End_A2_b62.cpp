@@ -1,8 +1,8 @@
-// CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py): after fn_71004c196c, unlinks the link at +0x328 from the
-// target of the weak handle at +0x340 and drops the handle; asks the state machine at +0x68 for state 1 (the
-// request of src/game/UnkStateMachineSet_b60.cpp, copied here); drops the render item at +0x348; sets the fixed id
-// g_unk_7101649b00 on the owner's (+0x8) timeline (+0x2e8) to the all-flags mask; switches the object at +0x320
-// off. Names are placeholders.
+// CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py): after fn_71004c196c, unlinks the link at +0x328
+// from the target of the weak handle at +0x340 and drops the handle; asks the state machine at +0x68 for
+// state 1 (the request of src/game/UnkStateMachineSet_b60.cpp, copied here); drops the render item at +0x348;
+// sets the fixed id g_unk_7101649b00 on the owner's (+0x8) timeline (+0x2e8) to the mask of all timeline
+// layers; switches the object at +0x320 off. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkActor.h"

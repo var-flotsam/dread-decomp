@@ -200,7 +200,7 @@ using UnkAddButtonFn_lb92e9c = UnkGuiDisplayObject* (*)(UnkNoArg, UnkButtonList_
 void fn_7100b92e9c(UnkResults_lb92e9c* self) {
     UnkGuiRoot* root = g_unk_717271e8f8;
     self->composition = fn_71011b69d8(root, CRntString("bossrushresults")).Get();
-    fn_71011d968c(g_unk_717271e8f8->menu, self->composition);
+    fn_71011d968c(g_unk_717271e8f8->root_object, self->composition);
     fn_71011cdce8(self->composition, true);
     fn_71011cf2a4(self->composition, true);
     fn_71011cde44(self->composition, 2);
@@ -292,7 +292,7 @@ void fn_7100b92e9c(UnkResults_lb92e9c* self) {
                 unk_gui::fn_71011ed0f0(label, number);
             if (UnkGuiDisplayObject* label = FindPart(parts, kNameLabel, fn_71011e8dfc))
                 fn_71011ecfbc(static_cast<UnkGuiLabel*>(label),
-                              reinterpret_cast<const char32_t*>(&unk_gui::fn_7100af4650(boss, false)));
+                              unk_gui::fn_7100af4650(boss, false));
             s32 split = (s32)(it.Time() - last_time);
             if (UnkGuiDisplayObject* label = FindPart(parts, kTimeLabel, fn_71011e8dfc)) {
                 fn_71011ec468(static_cast<UnkGuiLabel*>(label), unk_gui::fn_7100af45b0(split, false), false);

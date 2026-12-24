@@ -79,7 +79,7 @@ static inline void AddHidden(UnkGuiDisplayObject* composition) {
     fn_71011cf364(composition, -1);
     CallVf78(composition, -2000, true);
     fn_71011cde44(composition, 2);
-    fn_71011d968c(g_unk_717271e8f8->menu, composition);
+    fn_71011d968c(g_unk_717271e8f8->root_object, composition);
 }
 
 void fn_7101187644(char* self) {

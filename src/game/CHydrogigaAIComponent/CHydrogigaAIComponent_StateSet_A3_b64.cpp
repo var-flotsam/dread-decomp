@@ -104,8 +104,8 @@ struct UnkHydrogigaSm_A3_b64 {
 #define UNK_HYDROGIGA_REQUEST_A3_B64(owner, id)                                                               \
     RequestState_A3_b64<6, 7>(&(owner)->machine, id)
 
-// Once the timer reaches 0.5, sets g_unk_710164a0e8 to the all-flags mask on the owner's timeline (+0x2e8)
-// and asks for state 1.
+// Once the timer reaches 0.5, sets g_unk_710164a0e8 to the mask of all timeline layers on the owner's
+// timeline (+0x2e8) and asks for state 1.
 void fn_71005c2e80(UnkHydrogigaSm_A3_b64* self, f32 dt) {
     self->timer += dt;
     if (!(self->timer >= 0.5f))

@@ -113,7 +113,7 @@ void fn_710103cb70() {
     fn_710009ec00(&g_unk_71729fa4e0, &g_unk_71729fa3a8);
     fn_710009ec00(&g_unk_71729fa4e1, fn_7101036218());
 
-    InitVector(&g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial,
+    InitCollection(&g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial,
                "base::global::CArray<sound::CAudioMaterial, EnumClass<base::snd::EMaterial>::Count, "
                "base::snd::EMaterial>",
                fn_71010362f4);

@@ -17,7 +17,7 @@ using base::global::StringPool;
 
 struct UnkBeamSetBase_l8aba1c {
     char* vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkBeamSetBase_l8aba1c() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
@@ -34,7 +34,7 @@ struct UnkBeamSet_l8aba1c : UnkBeamSetBase_l8aba1c {
         owner.ptr = nullptr;
         owner.Set(other.owner.ptr);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkBeamSet_l8aba1c() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

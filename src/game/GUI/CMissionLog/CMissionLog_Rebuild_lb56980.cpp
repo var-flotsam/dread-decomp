@@ -131,7 +131,7 @@ struct UnkMissionLogName_ovb0079 {
 
 struct UnkMissionLogButtonText_ovb0079 {
     u64 field_0x0;
-    char32_t text[1];
+    CStrId text;
 };
 
 void fn_7100b599f0(void* self, u32 index, const UnkMissionLogButtonText_ovb0079* text,

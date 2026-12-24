@@ -107,7 +107,7 @@ inline const UnkMask& UnkMaskAll4() {
     return s;
 }
 
-struct UnkSoundHolder;
+struct UnkInputHolder;
 
 struct UnkInput_b0277 {
     virtual void vf_0x0();
@@ -120,9 +120,9 @@ struct UnkInput_b0277 {
     virtual bool IsPressed(u32 button, u32 mask);
 };
 
-static inline UnkSoundHolder* SoundHolder_b0277() {
+static inline UnkInputHolder* InputHolder_b0277() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }
@@ -144,7 +144,7 @@ void fn_7100dd60fc(UnkPanel_b0277* self) {
     fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(music), UnkMaskAll4(), UnkMaskOf<UnkMusicMaskTag>::All(), 0.0f);
     if (self->field_0x269)
         return;
-    auto* input = *reinterpret_cast<UnkInput_b0277**>(SoundHolder_b0277());
+    auto* input = *reinterpret_cast<UnkInput_b0277**>(InputHolder_b0277());
     if (input->IsPressed(1, 0xfd) || input->IsPressed(0x400, 0xfd) || input->IsPressed(0x800, 0xfd) ||
         input->IsPressed(2, 0xfd))
         self->field_0x269 = true;

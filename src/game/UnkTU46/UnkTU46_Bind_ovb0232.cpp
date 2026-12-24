@@ -1,11 +1,11 @@
-// Unit 46 of tools/tu_map.py: registers the controller buttons the owner reports for an id (0xfd meaning the current
-// one at +8) in that id's binding entry of the flat map, adding the entry when missing. Names and layouts
-// are placeholders.
+// Unit 46 of tools/tu_map.py: records the controller buttons the owner reports for an id (0xfd meaning the
+// current one at +8) in that id's list of the flat map, where they count as consumed (fn_710006e590), adding
+// the entry when missing. Names and layouts are placeholders.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-struct UnkSoundGroup;
+struct UnkPadInput;
 extern const u32 g_unk_7101647694[22];
 
 struct UnkBindingMap_b0232 {
@@ -38,7 +38,7 @@ struct UnkInputOwner_b0232 {
     UnkBindingMap_b0232 map;  // 0x18
 };
 
-void fn_710006d2a0(UnkSoundGroup* self_, u32 id) {
+void fn_710006d2a0(UnkPadInput* self_, u32 id) {
     UnkInputOwner_b0232* self = reinterpret_cast<UnkInputOwner_b0232*>(self_);
     if (id == 0xfd)
         id = self->field_0x8;

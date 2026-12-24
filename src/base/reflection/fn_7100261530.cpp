@@ -96,7 +96,7 @@ void fn_7100261530() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71726a0620, &g_unk_71726a04e8);
     fn_710009ec00(&g_unk_71726a0621, fn_7100258014());
-    InitVector(&g_unk_71726a0628,
+    InitCollection(&g_unk_71726a0628,
                "base::global::CRntSmallDictionary<base::global::CStrId, CActorSublayer>",
                fn_71002580f0);
     fn_710009ec00(&g_unk_71726a0798, &g_unk_71726a0628);
@@ -124,7 +124,7 @@ void fn_7100261530() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71726a0b58, &g_unk_71726a0a20);
     fn_710009ec00(&g_unk_71726a0b59, fn_710025a70c());
-    InitVector(&g_unk_71726a0b60,
+    InitCollection(&g_unk_71726a0b60,
                "base::global::CArray<CActorLayer, EnumClass<EActorLayer>::Count, EActorLayer>",
                fn_710025a7e8);
     fn_710009ec00(&g_unk_71726a0cd0, &g_unk_71726a0b60);

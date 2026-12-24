@@ -206,6 +206,6 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
             fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(list), button);
     }
     fn_71011cdce8(button, true);
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(button->label), reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(button->label), *text);
     return reinterpret_cast<UnkMissionLogEntry_b59574*>(button);
 }

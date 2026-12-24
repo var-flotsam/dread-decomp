@@ -165,7 +165,7 @@ struct UnkMeleeAction_l92b970 {
     ActionBlendTime time;  // 0x8
     AnimTimeRef start;     // 0x18
     u32 insertFlags;       // 0x24
-    u32 mask;              // 0x28
+    u32 layers;            // 0x28
 };
 
 // The fields followed by the name of the action, as fn_71007121e0 fills them in.

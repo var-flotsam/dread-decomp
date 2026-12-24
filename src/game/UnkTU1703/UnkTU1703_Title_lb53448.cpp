@@ -1,6 +1,6 @@
-// Unit 1703: the title screen's first phase. Once the scene-state singleton has the music mode 0x48 (and not
-// the other), and the title is armed, any input press fades the music, starts the screen fade and opens the
-// main menu; otherwise it sets up the labels. Names and layouts are placeholders.
+// Unit 1703: the title screen's first phase. While the video 0x48 plays (and is not yet in state
+// 0xd), and the title is armed, any input press stops it, starts the screen fade and opens the main menu;
+// otherwise it sets up the labels. Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
@@ -21,19 +21,19 @@ using base::global::CStrId;
 struct UnkMainMenu_ovb0186;
 void fn_7101190700(UnkMainMenu_ovb0186* menu);
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
     return m;
 }
 
-static inline UnkSoundHolder* SoundHolder() {
+static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }
@@ -82,14 +82,14 @@ static inline UnkTitleLabel_lb53448* FindLabel(UnkGuiDisplayObject* root, const 
 // NON_MATCHING(minor): instruction order only: four instructions are scheduled differently
 void fn_7100b53448(UnkTitleScreenA* screen) {
     auto* self = static_cast<UnkTitleScreenAFull_lb53448*>(screen);
-    if (!(fn_7100f00778(Music()) && fn_7100f0220c(Music(), 0x48)) && fn_7100f00778(Music()) &&
-        fn_7100f00a24(Music(), 0x48)) {
+    if (!(fn_7100f00778(VideoManager()) && fn_7100f0220c(VideoManager(), 0x48)) &&
+        fn_7100f00778(VideoManager()) && fn_7100f00a24(VideoManager(), 0x48)) {
         if (!self->armed)
             return;
-        auto* input = *reinterpret_cast<UnkInput_lb53448**>(SoundHolder());
+        auto* input = *reinterpret_cast<UnkInput_lb53448**>(InputHolder());
         if (input->IsPressed(1, 0xfd) || input->IsPressed(0x400, 0xfd) || input->IsPressed(0x800, 0xfd) ||
             input->IsPressed(2, 0xfd) || input->IsPressed(8, 0xfd) || input->IsPressed(4, 0xfd)) {
-            fn_7100f011c4(Music(), 0x48);
+            fn_7100f011c4(VideoManager(), 0x48);
             UnkGameManager* manager = g_unk_7101d47310;
             base::math::Vector3 b(0.0f, 0.0f, 0.0f);
             {

@@ -83,7 +83,9 @@ void fn_71002328dc(UnkActorParts_b52* self);
 namespace unk_static_init {
 struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
 }
-unk_static_init::UnkEnumType* fn_7100231c1c();  // the reflected type base::global::CWeakPtr<CGameObject>
+// The reflected type base::global::CWeakPtr<CGameObject>: no enum, but declared as the conversions take a
+// type.
+unk_static_init::UnkEnumType* fn_7100231c1c();
 void fn_7100233a38(void* object, ComponentMessage* command);
 char* fn_7100231cf8(char* p0, char* p1);
 void fn_71002324f0(void* entity);

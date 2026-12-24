@@ -1,7 +1,7 @@
-// Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): once the music mode 0x49 is on, the
-// sound group answers and the target has changed its word, a screen whose delay has run below zero shows its
-// "PressALabel" (when it is a visible one), plays the GUI's sound, flashes the effect player and goes on to state 3.
-// Names and layouts are placeholders.
+// Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): once the video 0x49
+// plays, the pad's button 1 is pressed and the target has changed its word, a screen whose delay has run
+// below zero shows its "PressALabel" (when it is a visible one), plays the GUI's sound, flashes the effect
+// player and goes on to state 3. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/GUI/CAmiiboComposition.h"
@@ -9,7 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1703.h"
 #include "game/UnkTU2578.h"
@@ -22,20 +22,20 @@
 
 using base::global::CStrId;
 
-struct UnkStruct_0x128;
+struct UnkVideoManager;
 struct UnkTitleScreenA;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
     return m;
 }
 
-struct UnkSoundGroupView_lb538b0 {
+struct UnkPadInputView_lb538b0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -44,7 +44,7 @@ struct UnkSoundGroupView_lb538b0 {
     virtual void vf_0x28();
     virtual void vf_0x30();
     virtual void vf_0x38();
-    virtual bool IsOn(u32 group, u32 mask);
+    virtual bool IsPressed(u32 button, u32 id);
 };
 
 struct UnkTitleTarget {
@@ -64,19 +64,19 @@ struct UnkTitleScreenWait_lb538b0 {
 
 void fn_7100b538b0(UnkTitleScreenA* screen, UnkTitleTarget* target) {
     UnkTitleScreenWait_lb538b0* self = reinterpret_cast<UnkTitleScreenWait_lb538b0*>(screen);
-    if (!fn_7100f00778(Music()))
+    if (!fn_7100f00778(VideoManager()))
         return;
-    if (!fn_7100f00a24(Music(), 0x49))
+    if (!fn_7100f00a24(VideoManager(), 0x49))
         return;
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
-    UnkSoundHolder* sounds = g_unk_7101d47340;
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (target->field_0x280 == self->field_0x14)
         return;
-    if (!reinterpret_cast<UnkSoundGroupView_lb538b0*>(sounds->group)->IsOn(1, 0xfd))
+    if (!reinterpret_cast<UnkPadInputView_lb538b0*>(holder->input)->IsPressed(1, 0xfd))
         return;
     if (!(self->delay < 0.0f))
         return;
@@ -87,7 +87,7 @@ void fn_7100b538b0(UnkTitleScreenA* screen, UnkTitleTarget* target) {
     }
     self->delay = 0.5f;
     fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self->root);
-    if (fn_7100f00778(Music())) {
+    if (fn_7100f00778(VideoManager())) {
         void* fx = g_unk_7101d47310->field_0x1040;
         base::math::CVector3D v;
         v.x = 1.0f;

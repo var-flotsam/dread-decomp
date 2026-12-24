@@ -31,8 +31,8 @@ struct UnkStopAudioPresetEvent_ovb0134 {
     base::UnkStrIdMemberOf<g_string_pool> name;  // 0x10
     UnkPresetName_ovb0134* Name() const { return reinterpret_cast<UnkPresetName_ovb0134*>(name.data); }
     base::core::CAssetLink preset;   // 0x18
-    f32 blend;                     // 0x30
-    f32 start;                     // 0x34
+    f32 fade_out;                  // 0x30
+    f32 delay;                     // 0x34
 };
 
 struct UnkActorRef_ovb0134_be45dc {
@@ -66,5 +66,5 @@ void fn_7100be4760(UnkStopAudioPresetEvent_ovb0134* self, UnkActorRef_ovb0134_be
             Resolve(self, preset, self->Name());
     }
     if (IsSet(preset))
-        fn_7100d7c548(ref->actor, &preset->ids, self->blend, self->start);
+        fn_7100d7c548(ref->actor, &preset->ids, self->fade_out, self->delay);
 }

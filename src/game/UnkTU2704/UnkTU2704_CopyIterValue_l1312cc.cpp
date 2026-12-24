@@ -23,7 +23,7 @@ struct UnkCallbackSet_7101cb2880 : UnkCallbackBase {  // vtable g_unk_7101cb2880
             owner = p;
         }
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 
     UnkCallbackSet_7101cb2880(UnkCallbackSet_7101cb2880&& other);  // address not known yet
@@ -38,7 +38,7 @@ struct UnkCallbackSet_7101cb2880 : UnkCallbackBase {  // vtable g_unk_7101cb2880
 
 static_assert(__builtin_offsetof(UnkCallbackSetIterValue<UnkCallbackSet_7101cb2880>, state) == 0x48, "layout");
 
-// CLEANUP(steering): disable_tail_calls: the shared assignment of the callbacks is called, not jumped to
+// CLEANUP(steering): disable_tail_calls: the shared assignment of the path is called, not jumped to
 __attribute__((disable_tail_calls)) void fn_71011312cc(
     UnkCallbackSetIterValue<UnkCallbackSet_7101cb2880>* self,
     const UnkCallbackSetIterValue<UnkCallbackSet_7101cb2880>* other) {

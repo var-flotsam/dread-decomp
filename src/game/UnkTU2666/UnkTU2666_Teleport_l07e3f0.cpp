@@ -167,15 +167,17 @@ struct UnkTeleportEntity_l07e3f0 {
 // The landmark's vectors are the same three floats.
 inline const UnkGroundPoint& AsPoint(const base::math::Vector3& v) { return reinterpret_cast<const UnkGroundPoint&>(v); }
 
-static inline UnkTeleportEntity_l07e3f0* FindById(UnkGameManager* manager, const CStrId& id, u32 kind) {
+static inline UnkTeleportEntity_l07e3f0* FindById(UnkGameManager* manager, const CStrId& id,
+                                                    u32 flags_value) {
     u64 key = id.data->Key();
-    alignas(8) u32 flags = kind;
+    alignas(8) u32 flags = flags_value;
     return reinterpret_cast<UnkTeleportEntity_l07e3f0*>(fn_7100debbc8(manager, &key, &flags));
 }
 
-static inline UnkTeleportEntity_l07e3f0* FindByName(UnkGameManager* manager, const char* name, u32 kind) {
+static inline UnkTeleportEntity_l07e3f0* FindByName(UnkGameManager* manager, const char* name,
+                                                      u32 flags_value) {
     u64 hash = StringCrc64(name, __builtin_strlen(name));
-    alignas(8) u32 flags = kind;
+    alignas(8) u32 flags = flags_value;
     return static_cast<UnkTeleportEntity_l07e3f0*>(fn_7100deba8c(manager, &hash, &flags));
 }
 

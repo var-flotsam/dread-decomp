@@ -5,7 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkSoundGroup;
+struct UnkPadInput;
 
 extern void* g_unk_7101a1a2b0[];
-void fn_710006d2a0(UnkSoundGroup* group, u32 id);
+// Records the buttons a pad holds now (0xfd: the current one) as consumed.
+void fn_710006d2a0(UnkPadInput* input, u32 id);

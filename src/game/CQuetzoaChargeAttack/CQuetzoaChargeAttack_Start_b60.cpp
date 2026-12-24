@@ -1,10 +1,10 @@
-// CQuetzoaChargeAttack's unit (tools/tu_map.py): starts the charge. When the owner (+0x8) has its
-// animation component (+0x220) and its navigation (+0x298) and the track 0x350329412d24f034 is not playing
+// CQuetzoaChargeAttack's unit (tools/tu_map.py): starts the charge. When the owner (+0x8) has its animation
+// component (+0x220) and its navigation (+0x298) and the track 0x350329412d24f034 is not playing
 // (fn_710117ae38), that track is sent with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h); a kind-5
 // parameter block (game_s2/UnkParams.h) facing +1 or -1 by the sign of the owner's transform element 2 goes
-// to the navigation (fn_71006f4b0c); and when the owner's AI component (+0x240) is a CQuetzoaXAIComponent
-// it gets fn_71006407e0 with 1 and the owner's timeline (+0x2e8) g_unk_710164a3a8 set to the all-flags
-// mask. Names and layouts are placeholders.
+// to the navigation (fn_71006f4b0c); and when the owner's AI component (+0x240) is a CQuetzoaXAIComponent it
+// gets fn_71006407e0 with 1 and the owner's timeline (+0x2e8) g_unk_710164a3a8 set to the mask of all
+// timeline layers. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

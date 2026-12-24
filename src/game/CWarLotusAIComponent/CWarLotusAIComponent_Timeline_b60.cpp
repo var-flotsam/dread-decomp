@@ -1,6 +1,6 @@
 // CWarLotusAIComponent's unit (tools/tu_map.py): picks one of two timeline ids. When the owner's (+0x30)
-// timeline (+0x2e8) does not know the first hashed entry, g_unk_710164a818 is set to the all-flags mask;
-// otherwise, when it does not know the second one, g_unk_710164a820 is (as
+// timeline (+0x2e8) does not know the first hashed entry, g_unk_710164a818 is set to the mask of all timeline
+// layers; otherwise, when it does not know the second one, g_unk_710164a820 is (as
 // src/game/CXParasiteAIComponent.cpp). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"

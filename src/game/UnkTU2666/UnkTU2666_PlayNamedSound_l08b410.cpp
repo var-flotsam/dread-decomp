@@ -62,11 +62,11 @@ struct UnkTextId_l08b410 {
 // CLEANUP(steering): padding: the unit's unwritten 0x80 bytes of statics between the params' guard and the params
 inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const UnkTextId_l08b410& name) {
     u64 key;
-    alignas(8) u32 kind;
-    u32 kind_value = g_unk_71727bebb8;
+    alignas(8) u32 flags;
+    u32 flags_value = g_unk_71727bebb8;
     key = name.data->Key();
-    kind = kind_value;
-    return fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 namespace {

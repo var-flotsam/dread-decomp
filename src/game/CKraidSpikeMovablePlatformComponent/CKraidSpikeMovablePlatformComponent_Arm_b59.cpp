@@ -1,5 +1,5 @@
 // CKraidSpikeMovablePlatformComponent: arms the platform once (flag at +0x268). When the owner's (+0x30)
-// timeline (+0x2e8) knows the id, sets it to the all-flags mask (as the start,
+// timeline (+0x2e8) knows the id, sets it to the mask of all timeline layers (as the start,
 // CKraidSpikeMovablePlatformComponent_Start_b59.cpp): g_unk_710164a2d0 when the platform's delay
 // (+0x94 of the config at +0x250) is -1 (Kraid's default), else g_unk_710164a2d8. Names and layouts
 // are placeholders.

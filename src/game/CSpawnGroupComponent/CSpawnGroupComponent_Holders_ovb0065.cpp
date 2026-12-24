@@ -545,7 +545,7 @@ void fn_710111c470(UnkSpawnGroupEach_ovb0065* self, UnkSpawnEachFn_ovb0065 fn) {
 
 struct UnkSpawnHolderBase_ovb0065 {
     char* vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                       // 0x30
 
     UnkSpawnHolderBase_ovb0065() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), state(0) {}
@@ -558,11 +558,11 @@ struct UnkSpawnHolderMoved_ovb0065 : UnkSpawnHolderBase_ovb0065 {
         vtable = reinterpret_cast<char*>(g_unk_7101cb2880) + 0x10;
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);
-        ErasedValueVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.path;
         state = other.state;
-        fn_710023b29c(&callbacks, from);
+        fn_710023b29c(&path, from);
         other.state = 0;
-        fn_7100ad3588(&other.callbacks);
+        fn_7100ad3588(&other.path);
         if (base::RefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();

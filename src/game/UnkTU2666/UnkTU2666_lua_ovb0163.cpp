@@ -581,10 +581,10 @@ s32 PlayFullScreenMovie(lua_State* L) {
 }  // namespace lua_bind
 
 inline void* FindByName_b0163(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 key = StringCrc64(name, strlen(name));
-    alignas(8) u32 kind = kind_value;
-    return fn_7100deba8c(manager, &key, &kind);
+    alignas(8) u32 flags = flags_value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 void fn_71010c7284(ComponentMessage* self, const CStrId* id, const CRntString* text, bool set, void* extra);

@@ -98,8 +98,8 @@ bool fn_71011ceb34(UnkGuiDisplayObject* self) {
 
 using base::global::CStrId;
 
-// A display state (the 0x40 bytes of src/game/UnkGuiItemState.cpp): no anchoring, no angle, unit
-// size and scale, depth 0, white, the parent's frame (INT32_MAX), active and shown.
+// A display state (GUI::DisplayState, game/GUI/DisplayState.h): no anchoring, no angle, unit size and scale,
+// depth 0, white, the parent's stage (INT32_MAX), enabled and visible, not under the root's object.
 struct UnkGuiStateInit {
     u32 anchor[4];
     f32 angle;
@@ -109,10 +109,10 @@ struct UnkGuiStateInit {
     f32 scale_y;
     f32 depth;
     f32 color[4];
-    s32 frame;
-    bool field_0x3c;
-    bool field_0x3d;
-    bool field_0x3e;
+    s32 stage_key;
+    bool enabled;
+    bool visible;
+    bool in_root_tree;
     u8 pad_0x3f;
 };
 
@@ -126,8 +126,8 @@ struct UnkGuiDisplayObjectInit {
     CStrId field_0x18;
     CStrId field_0x20;
     u64 field_0x28[2];
-    UnkGuiStateInit state;    // 0x38
-    UnkGuiStateInit derived;  // 0x78
+    UnkGuiStateInit derived;  // 0x38
+    UnkGuiStateInit local;    // 0x78
     u8 slots[0x48];           // 0xb8
     u32 field_0x100;
     u8 pad_0x104[0x1c];
@@ -166,10 +166,10 @@ static inline void InitState(UnkGuiStateInit* s) {
     s->color[1] = 1.0f;
     s->color[2] = 1.0f;
     s->color[3] = 1.0f;
-    s->frame = 0x7fffffff;
-    s->field_0x3c = true;
-    s->field_0x3d = true;
-    s->field_0x3e = false;
+    s->stage_key = 0x7fffffff;
+    s->enabled = true;
+    s->visible = true;
+    s->in_root_tree = false;
 }
 
 void fn_71011cce1c(UnkGuiDisplayObject* object) {
@@ -181,8 +181,8 @@ void fn_71011cce1c(UnkGuiDisplayObject* object) {
     new (&self->field_0x20) CStrId("", true);
     self->field_0x28[0] = 0;
     self->field_0x28[1] = 0;
-    InitState(&self->state);
     InitState(&self->derived);
+    InitState(&self->local);
     fn_7100b1df48(self->slots);
     self->field_0x100 = 0;
     self->field_0x130 = nullptr;

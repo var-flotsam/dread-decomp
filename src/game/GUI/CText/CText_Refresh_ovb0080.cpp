@@ -56,7 +56,7 @@ void fn_7100b86de8(UnkText_b0080* self, void* font, const UnkTextValue_b0080* va
         fn_71011baba0(*root, old, (old->bits >> 12) & 0xf);
         self->object = nullptr;
     }
-    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->frame;
+    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->stage_key;
     if (frame == 0x7fffffff)
         return;
     fn_71011bab10(*root, &self->object, frame);
@@ -87,7 +87,7 @@ void fn_7100b86f00(UnkText_b0080* self) {
     }
     void* font = self->font;
     if (!font) {
-        if (fn_71011cde14(display)->frame != 0x7fffffff && self->font_id.data != &g_string_pool->empty) {
+        if (fn_71011cde14(display)->stage_key != 0x7fffffff && self->font_id.data != &g_string_pool->empty) {
             font = CGUIManager_GetOrLoadCachedByPath(*root, &self->font_id);
             self->font = font;
         } else {

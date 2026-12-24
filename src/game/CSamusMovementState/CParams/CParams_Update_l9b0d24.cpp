@@ -22,7 +22,8 @@ bool CSamusMovementState_ApplyOffsetToTarget(CSamusMovementState::CParams* self,
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_l9b0d24() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

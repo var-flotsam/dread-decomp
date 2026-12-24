@@ -1,6 +1,6 @@
 // Unit 2727 (gui/scripts/msemenu_mainmenu.lua): the main menu opens for a screen. Resets the render
 // parameters, hides the loading screen, sets the menu up (or only shows its panel, for the credits), starts
-// the main theme and, for a named screen, the scene's sounds. Names and layouts are placeholders.
+// the main theme and, for a named screen, the title video 0x4a. Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CRntString.h"
@@ -57,9 +57,9 @@ struct UnkMainMenu_l1909e4 {
     bool ready;  // 0x438
 };
 
-struct UnkMusicState_l19139c {
+struct UnkVideoManager_l19139c {
     u8 pad_0x0[0x11c];
-    f32 volume;  // 0x11c
+    f32 brightness;  // 0x11c
 };
 
 static inline bool IsEmpty(const CRntString* text) {
@@ -99,15 +99,15 @@ static inline void PlayTheme(void* music, const CRntString* name, UnkMusicKind_l
     fn_7100fd90d8(time, time, music, name, 7, reinterpret_cast<const UnkMusicMode*>(&kind), 0, 0, nullptr);
 }
 
-// The scene state, created on first use.
-static inline UnkStruct_0x128* SceneState() {
-    UnkStruct_0x128* state = g_unk_7101d47320;
-    if (!state) {
-        state = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
-        fn_7100ef3494(state);
-        g_unk_7101d47320 = state;
+// The video manager, created on first use.
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* manager = g_unk_7101d47320;
+    if (!manager) {
+        manager = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
+        fn_7100ef3494(manager);
+        g_unk_7101d47320 = manager;
     }
-    return state;
+    return manager;
 }
 
 void fn_71011909e4(UnkMainMenu_l1909e4* self, CRntString* screen) {
@@ -129,7 +129,7 @@ void fn_71011909e4(UnkMainMenu_l1909e4* self, CRntString* screen) {
     fn_7100000790("loadingscreen.HideMainMenuLoadingScreen", g_empty_text);
     reinterpret_cast<void (*)(char*, void*)>(fn_71011867ec)(reinterpret_cast<char*>(self), screen);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -168,11 +168,11 @@ void fn_71011909e4(UnkMainMenu_l1909e4* self, CRntString* screen) {
             fn_7100b35704(panel, self->slot, true);
         self->slot = -1;
     }
-    if (!empty && fn_7100f00778(SceneState())) {
+    if (!empty && fn_7100f00778(VideoManager())) {
         fn_7101191198(reinterpret_cast<UnkMenuSoundOwner_l191198*>(self), 0.0f);
-        fn_7100f01838(SceneState(), 0x4a);
-        fn_7100f003e8(SceneState(), 0x32);
-        reinterpret_cast<UnkMusicState_l19139c*>(SceneState())->volume = 0.75f;
+        fn_7100f01838(VideoManager(), 0x4a);
+        fn_7100f003e8(VideoManager(), 0x32);
+        reinterpret_cast<UnkVideoManager_l19139c*>(VideoManager())->brightness = 0.75f;
     }
     fn_7100dcc2cc(reinterpret_cast<UnkRush_b0195*>(g_unk_71726bc570));
     fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172a0b9c8);

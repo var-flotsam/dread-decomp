@@ -56,9 +56,9 @@ struct UnkSceneNode {
 
 bool fn_7100219ae0(UnkRenderManager* self, UnkSceneNode* node, u32 layer);
 
-// Sets the parameter `hash` names from `value` on one item of the pass list at +0x220: the last argument is
-// the item's id (a layer), not a count.
-void fn_7100219294(UnkRenderManager* self, u64 hash, const f32* value, u32 count);
+// Sets the parameter `hash` names from `value` on one item of the pass list at +0x220, the one with
+// the id `layer`.
+void fn_7100219294(UnkRenderManager* self, u64 hash, const f32* value, u32 layer);
 // Switch one of a known layer's flags in the pass list (src/game/UnkRenderManager.cpp); nothing for
 // a layer the list does not know.
 void fn_7100219cb0(UnkRenderManager* self, bool flag, u32 layer);

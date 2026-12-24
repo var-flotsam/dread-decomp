@@ -1,9 +1,9 @@
 // GUI::CPowerDescriptionComposition's unit (tools/tu_map.py): hides the composition on an event not yet
-// handled (+0x1a, set afterwards): once (+0x2b0), the music mode goes back to 79 (the music manager,
-// created on first use, told through fn_7100f011c4 when it changes), "OnHide" is sent, the state key
+// handled (+0x1a, set afterwards): once (+0x2b0), the ability video's id goes back to 79 (none; the video
+// manager, created on first use, stops the old one through fn_7100f011c4), "OnHide" is sent, the state key
 // g_unk_71729f0180 is reported (fn_7100fc9d78), and when the "PopUpComposition.ModalPanel" is a
-// GUI::CDisplayObjectContainer the watch at +0x310 is dropped and the one at +0x2f8 moved to the set
-// at +0x18 of what the panel's vf_0x1f8 returns. Names and layouts are placeholders.
+// GUI::CDisplayObjectContainer the watch at +0x310 is dropped and the one at +0x2f8 moved to the set at +0x18
+// of what the panel's vf_0x1f8 returns. Names and layouts are placeholders.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -25,16 +25,16 @@ static inline UnkGuiObj* FindByPath(void* self, const CRntString& path) {
     return fn_71011d9508(static_cast<UnkGuiObj*>(self), reinterpret_cast<const char* const*>(&path));
 }
 
-// The music manager (as src/base/input/UnkPadVibration.cpp declares it).
-struct UnkStruct_0x128;
+// The video manager (game/UnkTU2578.h).
+struct UnkVideoManager;
 
 struct UnkStateSink;
 struct UnkStateKey;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -54,14 +54,14 @@ struct UnkPowerDescCompositionHide {
     u8 pad_0x300[0x10];
     base::DeferredSet<void>* watch_0x310;
     u8 pad_0x318[0x10];
-    u32 music;  // 0x328
+    u32 video;  // 0x328
 
     void SendEvent(const char* name, bool flag) {
         reinterpret_cast<void (*)(UnkPowerDescCompositionHide*, const char*, bool)>(
             (*reinterpret_cast<void***>(this))[0x1e8 / 8])(this, name, flag);
     }
 };
-static_assert(__builtin_offsetof(UnkPowerDescCompositionHide, music) == 0x328, "layout");
+static_assert(__builtin_offsetof(UnkPowerDescCompositionHide, video) == 0x328, "layout");
 
 static inline UnkGuiDisplayObject* AsContainer(UnkGuiDisplayObject* obj) {
     return obj && fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->GetClass()),
@@ -75,9 +75,9 @@ void CPowerDescriptionComposition_SendOnHideAndResetMusic(UnkPowerDescCompositio
         return;
     if (!self->hidden) {
         self->hidden = true;
-        if (self->music != 79)
-            fn_7100f011c4(Music(), self->music);
-        self->music = 79;
+        if (self->video != 79)
+            fn_7100f011c4(VideoManager(), self->video);
+        self->video = 79;
         self->SendEvent("OnHide", false);
         fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self);
         UnkGuiDisplayObject* panel = AsContainer(FindByPath(self, CRntString("PopUpComposition.ModalPanel")));

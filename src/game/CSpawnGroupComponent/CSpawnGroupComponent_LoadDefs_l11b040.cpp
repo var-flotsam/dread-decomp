@@ -30,7 +30,7 @@ struct UnkSpawnGroupComponent_l11b040 {
 static inline UnkSpawnDefHolder_b52* Get(CGameLink<UnkSpawnDefHolder_b52>& link) {
     if (link.state == 1) {
         {
-            UnkRef_c3 ref = fn_71003df480(&link.callbacks);
+            UnkRef_c3 ref = fn_71003df480(&link.path);
             fn_71006eb8cc(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;

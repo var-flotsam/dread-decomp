@@ -196,10 +196,10 @@ struct UnkMeleeCamera_l92e83c {
 static_assert(__builtin_offsetof(UnkMeleeCamera_l92e83c, distance) == 0x308, "layout");
 
 inline UnkActor_l92e83c* FindActor_710092e83c(UnkGameManager* manager, const CStrId& name) {
-    u32 kind_value = g_unk_71727bebb8;  // read before the key, stored after it
+    u32 flags_value = g_unk_71727bebb8;  // read before the key, stored after it
     u64 key = name.data->Key();
-    alignas(8) u32 kind = kind_value;
-    return reinterpret_cast<UnkActor_l92e83c*>(fn_7100debbc8(manager, &key, &kind));
+    alignas(8) u32 flags = flags_value;
+    return reinterpret_cast<UnkActor_l92e83c*>(fn_7100debbc8(manager, &key, &flags));
 }
 
 static inline UnkModelManager* ModelManager_710092e83c() {

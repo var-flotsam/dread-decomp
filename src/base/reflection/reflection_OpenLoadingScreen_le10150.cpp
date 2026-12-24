@@ -1,5 +1,5 @@
 // Unit 2557 (tools/tu_map.py): opens the loading screen. It silences the rumble and the music, picks the loading
-// scene's channel for the kind of trip and the best suit the player holds, puts the background up in the mode
+// video for the kind of trip and the best suit the player holds, puts the background up in the mode
 // flagged at +0xb8, fades in and starts the trip's music. Names and layouts are placeholders.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CFilePathStrId.h"
@@ -104,7 +104,7 @@ struct UnkLoadingScreen_le10150 {
     WeakHandle* gui;  // 0x10
     u8 pad_0x18[0x8];
     UnkFade_le10150* fade;  // 0x20
-    s32 channel;            // 0x28: the loading scene; 0x50 when there is none
+    s32 channel;            // 0x28: the loading video; 0x50 when there is none
     u8 pad_0x2c[0x1bc];
     bool open;  // 0x1e8
 };
@@ -130,14 +130,14 @@ static inline UnkMgr_0xf18* MusicManager_le10150() {
     return music;
 }
 
-static inline UnkStruct_0x128* SceneState_le10150() {
-    UnkStruct_0x128* state = g_unk_7101d47320;
-    if (!state) {
-        state = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
-        fn_7100ef3494(state);
-        g_unk_7101d47320 = state;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* manager = g_unk_7101d47320;
+    if (!manager) {
+        manager = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
+        fn_7100ef3494(manager);
+        g_unk_7101d47320 = manager;
     }
-    return state;
+    return manager;
 }
 
 static inline bool HasItem_le10150(UnkInventory* inventory, UnkPropertyEx<>& item) {
@@ -147,7 +147,7 @@ static inline bool HasItem_le10150(UnkInventory* inventory, UnkPropertyEx<>& ite
     return fn_71011428bc(inventory, qid);
 }
 
-// The first of a trip's three loading scenes, or the one for the best suit the player holds.
+// The first of a trip's three loading videos, or the one for the best suit the player holds.
 static inline s32 SuitChannel_le10150(s32 first, bool varia, bool gravity, bool hyper) {
     s32 channel = first;
     if (hyper)
@@ -238,8 +238,8 @@ void fn_7100e10150(UnkUnit2557Obj* screen) {
     }
 
     if (self->channel != 0x50) {
-        fn_7100f003e8(SceneState_le10150(), -30000);
-        fn_7100f01838(SceneState_le10150(), self->channel);
+        fn_7100f003e8(VideoManager(), -30000);
+        fn_7100f01838(VideoManager(), self->channel);
     }
 
     if (!self->gui || !self->gui->target) {

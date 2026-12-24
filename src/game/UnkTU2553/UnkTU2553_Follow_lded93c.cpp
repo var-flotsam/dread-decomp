@@ -144,11 +144,11 @@ static inline UnkSubAreaState_lded93c* SubAreaManager() {
     return reinterpret_cast<UnkSubAreaState_lded93c*>(manager);
 }
 
-// The actor named `id`, looked up with the kind `value`.
+// The actor named `id`, looked up with the flags `value`.
 static inline void* FindActor(UnkGameManager* manager, const CStrId& id, u32 value) {
     u64 key = id.data->Key();
-    alignas(8) u32 kind = value;
-    return fn_7100deba8c(manager, &key, &kind);
+    alignas(8) u32 flags = value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 static inline Vector3 operator+(const Vector3& a, const Vector3& b) {

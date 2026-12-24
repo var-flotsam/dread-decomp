@@ -62,21 +62,21 @@ struct UnkAttackCountedRef {
 using UnkAttackRefPtr = UnkAttackCountedRef<UnkRefObject>;
 
 // A polymorphic member (vtable 0x7101a22d48) with the weak handle of what it is registered with
-// (`owner`). Its copy constructor is user-written (the words are copied one by one). Assignment takes
-// the source owner's target and shares that target's weak handle, creating it if needed.
+// (`source`). Its copy constructor is user-written (the words are copied one by one). Assignment takes
+// the other's target and shares that target's weak handle, creating it if needed.
 // UnkAttackListener_7101a2aef8 below is another class of the same shape.
 struct UnkAttackListener {
     virtual ~UnkAttackListener();
     u64 field_0x8;
     u64 field_0x10;
-    UnkAttackCountedRef<WeakHandle> owner;
+    UnkAttackCountedRef<WeakHandle> source;
 
     UnkAttackListener(const UnkAttackListener& other)
-        : field_0x8(other.field_0x8), field_0x10(other.field_0x10), owner(other.owner) {}
+        : field_0x8(other.field_0x8), field_0x10(other.field_0x10), source(other.source) {}
 
     __attribute__((always_inline)) UnkAttackListener& operator=(const UnkAttackListener& other) {
         __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);
-        CopyWeakRef(&owner.ptr, other.owner.ptr);
+        CopyWeakRef(&source.ptr, other.source.ptr);
         return *this;
     }
 };
@@ -88,14 +88,14 @@ struct UnkAttackListener_7101a2aef8 {  // vtable g_unk_7101a2aef8
     virtual ~UnkAttackListener_7101a2aef8();
     u64 field_0x8;
     u64 field_0x10;
-    UnkAttackCountedRef<WeakHandle> owner;
+    UnkAttackCountedRef<WeakHandle> source;
 
     UnkAttackListener_7101a2aef8(const UnkAttackListener_7101a2aef8& other)
-        : field_0x8(other.field_0x8), field_0x10(other.field_0x10), owner(other.owner) {}
+        : field_0x8(other.field_0x8), field_0x10(other.field_0x10), source(other.source) {}
 
     __attribute__((always_inline)) UnkAttackListener_7101a2aef8& operator=(const UnkAttackListener_7101a2aef8& other) {
         __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);
-        CopyWeakRef(&owner.ptr, other.owner.ptr);
+        CopyWeakRef(&source.ptr, other.source.ptr);
         return *this;
     }
 };

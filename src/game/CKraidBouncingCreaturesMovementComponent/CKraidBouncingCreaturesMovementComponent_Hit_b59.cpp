@@ -1,10 +1,10 @@
-// CKraidBouncingCreaturesMovementComponent's unit (tools/tu_map.py): the hit test. A null `other` is no
-// hit; one whose movement (+0x1f0) is a CProjectileMovement hits at once. The one held at +0x230
-// (+0x10) sets the id g_unk_710164a290 on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask
-// (as src/game/CKraidAIComponent/fn_7100600c98.cpp); any other one either passes fn_7100605790 with a4 (when it
-// has no part at +0x240 or +0x200) or must not be playing a CCharClassMorphBallLauncherMovementTrack,
-// and then must pass the base test fn_7100ac4ec0. A hit through the held one or the base test clears
-// +0x4b8, +0x4c0 and +0x108. Names and layouts are placeholders.
+// CKraidBouncingCreaturesMovementComponent's unit (tools/tu_map.py): the hit test. A null `other` is no hit;
+// one whose movement (+0x1f0) is a CProjectileMovement hits at once. The one held at +0x230 (+0x10) sets the
+// id g_unk_710164a290 on the owner's (+0x30) timeline (+0x2e8) to the mask of all timeline layers (as
+// src/game/CKraidAIComponent/fn_7100600c98.cpp); any other one either passes fn_7100605790 with a4 (when it
+// has no part at +0x240 or +0x200) or must not be playing a CCharClassMorphBallLauncherMovementTrack, and
+// then must pass the base test fn_7100ac4ec0. A hit through the held one or the base test clears +0x4b8,
+// +0x4c0 and +0x108. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

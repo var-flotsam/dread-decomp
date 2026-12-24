@@ -118,7 +118,7 @@ void fn_7100b913b4(UnkIngameEntry_lb913b4* self, const base::global::CRntString*
     fn_71011867ec(reinterpret_cast<char*>(self));
     self->field_0x552 = false;
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }

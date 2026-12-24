@@ -1,6 +1,6 @@
-// Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's opening. Hides its widgets, sets the scene
-// state up, puts the fade screen's colour back, mutes sound groups and fades the music. Names and layouts are
-// placeholders.
+// Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's opening. Hides its widgets, stops the
+// game-over videos, puts the fade screen's colour back, mutes sound groups and fades the music. Names and
+// layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -36,9 +36,9 @@ struct UnkColorStore_l1898b4 {
 };
 extern UnkColorStore_l1898b4 g_unk_710164d1cc;
 
-struct UnkSceneState_l189e6c {
+struct UnkVideoManager_l189e6c {
     u8 pad_0x0[0x11c];
-    f32 field_0x11c;
+    f32 brightness;
 };
 
 struct UnkPlayerFlags_l189e6c {
@@ -70,11 +70,11 @@ inline const UnkMask& UnkMaskAll4() {
     return s;
 }
 
-static inline UnkStruct_0x128* SceneState() {
+static inline UnkVideoManager* VideoManager() {
     if (!g_unk_7101d47320) {
-        auto* state = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
-        fn_7100ef3494(state);
-        g_unk_7101d47320 = state;
+        auto* manager = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
+        fn_7100ef3494(manager);
+        g_unk_7101d47320 = manager;
     }
     return g_unk_7101d47320;
 }
@@ -122,10 +122,10 @@ void fn_7101189e6c(UnkMenu_l18a284* self) {
     fn_71011cdce8(g_unk_7172a0b8e0.labels[1], false);
     fn_71011cdc30(g_unk_7172a0b8e0.labels[1], false);
 
-    fn_7100f011c4(SceneState(), 0x4c);
-    fn_7100f011c4(SceneState(), 0x4d);
-    reinterpret_cast<UnkSceneState_l189e6c*>(SceneState())->field_0x11c = 1.0f;
-    fn_7100f00714(SceneState());
+    fn_7100f011c4(VideoManager(), 0x4c);
+    fn_7100f011c4(VideoManager(), 0x4d);
+    reinterpret_cast<UnkVideoManager_l189e6c*>(VideoManager())->brightness = 1.0f;
+    fn_7100f00714(VideoManager());
 
     self->field_0x2b8 = -1.0f;
 

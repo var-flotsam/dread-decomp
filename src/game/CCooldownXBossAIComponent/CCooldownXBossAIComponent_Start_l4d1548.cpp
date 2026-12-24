@@ -193,8 +193,8 @@ static inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
 
 static inline UnkCooldownXOwner_l4d1548* FindEntity(UnkGameManager* manager, const CStrId& id, u32 value) {
     u64 key = id.data->Key();
-    alignas(8) u32 kind = value;
-    return reinterpret_cast<UnkCooldownXOwner_l4d1548*>(fn_7100debbc8(manager, &key, &kind));
+    alignas(8) u32 flags = value;
+    return reinterpret_cast<UnkCooldownXOwner_l4d1548*>(fn_7100debbc8(manager, &key, &flags));
 }
 
 // CLEANUP(steering): offset-cast: the ability's fade at +0x5a8, passed at its offset

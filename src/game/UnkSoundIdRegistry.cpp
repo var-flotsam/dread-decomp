@@ -1,8 +1,8 @@
-// The unit of the object that registers sounds under ids and starts them (fn_7100f00af4,
-// fn_7100f00f4c, fn_7100f011c4 in src/game_hi/ have the same layouts as local structs): a chained
-// hash map of registrations by id at +0, lists of (id, playing instance) nodes at +0x50, +0x80
-// and +0xb0, and two items whose colour it sets. Names and layouts are placeholders inferred from
-// the code.
+// The unit of the video manager (UnkVideoManager, g_unk_7101d47320), which registers videos under ids and
+// plays them (fn_7100f00af4, fn_7100f00f4c, fn_7100f011c4 in src/game_hi/ have the same layouts as local
+// structs): a chained hash map of registrations by id at +0, lists of (id, playing instance) nodes at +0x50,
+// +0x80 and +0xb0, and the two items that show a video, whose colour it sets. Names and layouts are
+// placeholders inferred from the code.
 #include <string.h>
 #include "base/UnkLinkedList.h"
 
@@ -52,7 +52,7 @@ struct UnkSoundIdList : base::UnkLinkedList<UnkSoundIdListNode> {
     }
 };
 
-// A registration (the map's node): the sound's file path and name, flags, the link of the map's
+// A registration (the map's node): the video's file path and texture name, flags, the link of the map's
 // list of nodes (+0x20) and of its bucket (+0x30).
 struct UnkSoundIdEntry {
     u32 key;
@@ -102,8 +102,8 @@ struct UnkSoundIdRegistry {
     u8 pad_0xd8[0x30];
     UnkSoundIdItem* field_0x108;
     UnkSoundIdItem* field_0x110;
-    f32 field_0x118;
-    f32 field_0x11c;
+    f32 alpha;       // 0x118
+    f32 brightness;  // 0x11c
 
     UnkSoundIdEntry* Get(u32 key) {
         UnkSoundIdEntry* n = buckets.data[key % buckets.capacity];
@@ -153,8 +153,8 @@ void fn_7100f00780(UnkSoundIdRegistry* self, f32) {
             else
                 n = self->field_0x80.Erase(n);
         }
-        SetColor(self->field_0x108, self->field_0x11c, self->field_0x118);
-        SetColor(self->field_0x110, self->field_0x11c, self->field_0x118);
+        SetColor(self->field_0x108, self->brightness, self->alpha);
+        SetColor(self->field_0x110, self->brightness, self->alpha);
     } else {
         SetColor(self->field_0x108, 0.0f, 1.0f);
         SetColor(self->field_0x110, 0.0f, 1.0f);

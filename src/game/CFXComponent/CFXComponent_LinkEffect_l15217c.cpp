@@ -171,11 +171,11 @@ static inline void PlaceByAI(UnkFx_l15217c* effect, UnkFxAI_l15217c* ai, const C
     effect->SetScale(ai_scale);
 }
 
-// The object of `kind` the manager holds under `name`.
-static inline void* FindObject(UnkGameManager* manager, const CStrId& name, u32 kind) {
+// The object the manager holds under `name`, looked up with the flags `flags_value`.
+static inline void* FindObject(UnkGameManager* manager, const CStrId& name, u32 flags_value) {
     u64 key;
     alignas(8) u32 flags;
-    u32 value = kind;  // read before the key, stored after it
+    u32 value = flags_value;  // read before the key, stored after it
     key = name.data->Key();
     flags = value;
     return fn_7100deba8c(manager, &key, &flags);

@@ -8,11 +8,11 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-// The callback set a node holds (game/UnkCallbackSet_7101a20950.h's layout): a base with the callbacks,
+// The callback set a node holds (game/UnkCallbackSet_7101a20950.h's layout): a base with the path,
 // and the counted owner.
 struct UnkRailCallbackBase_lc03a2c {
     void** vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkRailCallbackBase_lc03a2c() : vtable(&g_unk_7101a20998[2]), field_0x30(0) {}

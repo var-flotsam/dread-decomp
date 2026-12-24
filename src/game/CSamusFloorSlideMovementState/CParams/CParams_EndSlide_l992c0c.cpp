@@ -26,7 +26,7 @@ struct UnkSlideRequest_l992c0c {
     u64 blend_kind;   // 0x18
     u32 blend_value;  // 0x20
     u32 flags;        // 0x24
-    u32 mask;         // 0x28
+    u32 layers;       // 0x28
 };
 
 // The track that fills the request in.
@@ -97,7 +97,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
         request.blend_kind = blendKind;
         request.blend_value = blendValue;
         request.flags = 0;
-        request.mask = mask;
+        request.layers = mask;
 
         UnkTrackQuery wallQuery;
         wallQuery.cls = fn_7100c5843c();
@@ -122,7 +122,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
         request.blend_kind = blendKind;
         request.blend_value = blendValue;
         request.flags = 0;
-        request.mask = mask;
+        request.layers = mask;
         reinterpret_cast<UnkSlideTrack_l992c0c*>(endQuery.result)->vf_0x18(&request);
         CAnimationComponent_SendActionRequestRecordToTrack(
             reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),

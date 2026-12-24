@@ -71,7 +71,7 @@ void fn_7100f173d0(UnkRewardsMode_b0242* self) {
     auto* screen = reinterpret_cast<UnkRewardSprites_lf173d0*>(self);
     fn_71002191a4(g_unk_7101d47300, 4);
     UnkGuiRoot* root = g_unk_717271e8f8;
-    UnkGuiDisplayObject* menu = root->menu;
+    UnkGuiDisplayObject* root_object = root->root_object;
     for (int i = 0; i < 4; i++) {
         char name[0x80];
         sprintf(name, "RewardsSprite_%i", i);
@@ -90,7 +90,7 @@ void fn_7100f173d0(UnkRewardsMode_b0242* self) {
             }
             screen->Sprite(i) = sprite;
         }
-        fn_71011d968c(menu, screen->Sprite(i));
+        fn_71011d968c(root_object, screen->Sprite(i));
         const UnkRewardSpriteInfo_lf173d0& info = g_unk_7101cab098[i];
         fn_71011f8bdc(screen->Sprite(i), CStrId(info.image, true));
         fn_71011cde44(screen->Sprite(i), 2);

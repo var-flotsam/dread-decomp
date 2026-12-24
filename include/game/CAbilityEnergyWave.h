@@ -46,10 +46,11 @@ extern char g_unk_7101648d28[];
 // The timeline key that selecting an ability (fn_71003010e0) can play on the component's owner.
 extern const u64 g_unk_7101648d18;
 extern void* g_unk_7101a22898[];  // CAbilityEnergyWave's vtable
-void fn_7100301860(void* service, const UnkStrIdHandle& handle);
+void fn_7100301860(CAbilityComponent* self, const UnkStrIdHandle& handle);
 struct CAbilityEnergyWave;  // game/CAbilityLayout.h
 // Switches the wave's three effects off, fades out what its handle holds and clears the handle. The tag and
 // the flag are not read.
 void fn_71003053c4(CAbilityEnergyWave* self, UnkNoArg, bool);
-void fn_7100301a08(CAbilityComponent* self, f32 energy);
+// Blocks the component's abilities for `blocked_time` seconds; not above 0, for none.
+void fn_7100301a08(CAbilityComponent* self, f32 blocked_time);
 void fn_7100302180(CAbilityComponent* self);

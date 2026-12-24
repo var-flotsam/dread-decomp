@@ -50,7 +50,7 @@ void fn_7100b94320(UnkResults_7100b94320* self) {
     UnkGuiRoot* root = g_unk_717271e8f8;
     self->composition = fn_71011b69d8(root, CRntString("bossrushresults")).Get();
     UnkGuiObj*& composition = self->composition;
-    fn_71011d968c(g_unk_717271e8f8->menu, composition);
+    fn_71011d968c(g_unk_717271e8f8->root_object, composition);
     fn_71011cdce8(composition, 1);
     fn_71011cf2a4(composition, 1);
     fn_71011cde44(composition, 2);

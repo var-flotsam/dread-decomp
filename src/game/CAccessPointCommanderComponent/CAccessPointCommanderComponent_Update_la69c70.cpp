@@ -92,7 +92,8 @@ static_assert(__builtin_offsetof(UnkMoveTarget_la69c70, machine) == 0x2cf8, "lay
 
 typedef u64 UnkU64Align4_la69c70 __attribute__((aligned(4)));
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_la69c70() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

@@ -31,7 +31,7 @@ struct UnkGuiKeyList {
 
 struct UnkGuiRoot {
     u8 unk_0x0[0x68];
-    UnkGuiDisplayObject* menu;
+    UnkGuiDisplayObject* root_object;  // the root of the tree, a container; everything shown hangs under it
     u8 unk_0x70[0x148];
     u8 field_0x1b8[0x78];  // the focusable objects' handles, by FocusIdx (fn_71011b7514 adds)
     WeakHandle* field_0x230;  // the focus: the weak handle of the focused object (its target is at +0x10)
@@ -40,7 +40,7 @@ struct UnkGuiRoot {
     UnkGuiKeyList field_0xca8;
 };
 static_assert(sizeof(UnkGuiKeyList) == 0x30, "UnkGuiKeyList layout");
-static_assert(__builtin_offsetof(UnkGuiRoot, menu) == 0x68, "UnkGuiRoot placeholder layout");
+static_assert(__builtin_offsetof(UnkGuiRoot, root_object) == 0x68, "UnkGuiRoot placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, field_0x230) == 0x230, "UnkGuiRoot placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, field_0x238) == 0x238, "UnkGuiRoot placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, field_0xca8) == 0xca8, "UnkGuiRoot placeholder layout");

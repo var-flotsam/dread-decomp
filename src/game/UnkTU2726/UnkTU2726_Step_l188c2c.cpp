@@ -185,9 +185,9 @@ struct UnkColorStore_l1898b4 {
 };
 extern UnkColorStore_l1898b4 g_unk_710164d1cc;
 
-struct UnkSceneState_l188c2c {
+struct UnkVideoManager_l188c2c {
     u8 pad_0x0[0x11c];
-    u32 field_0x11c;
+    u32 brightness;
 };
 
 // The kind of a sound group or of a piece of music, passed by value.
@@ -229,18 +229,18 @@ static inline UnkScriptValue_l188c2c* FindValue_l188c2c(PropertyBag& results, co
     return std::find_if(first, last, [key](const UnkScriptValue_l188c2c& v) { return v.key == key; }).p;
 }
 
-static inline UnkSceneState_l188c2c* SceneState() {
-    UnkStruct_0x128* s = g_unk_7101d47320;
+static inline UnkVideoManager_l188c2c* VideoView() {
+    UnkVideoManager* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        s = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
-    return reinterpret_cast<UnkSceneState_l188c2c*>(s);
+    return reinterpret_cast<UnkVideoManager_l188c2c*>(s);
 }
 
-static inline UnkStruct_0x128* Scene() {
-    return reinterpret_cast<UnkStruct_0x128*>(SceneState());
+static inline UnkVideoManager* VideoManager() {
+    return reinterpret_cast<UnkVideoManager*>(VideoView());
 }
 
 static inline base::input::UnkRumbleManager* RumbleManager() {
@@ -328,13 +328,13 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
             player->field_0x3c0 = true;
         }
         fn_7100d7b068(dt, Entity(player), false);
-        fn_7100d7b1c0(player, 0, dt);
+        fn_7100d7b1c0(player, false, dt);
         if (self->timer <= 0.0f)
             fn_710118bf50(self);
         break;
     case 2:
         fn_7100d7b068(dt, Entity(player), false);
-        fn_7100d7b1c0(player, 0, dt);
+        fn_7100d7b1c0(player, false, dt);
         if (Wait(self, dt))
             break;
         self->state = 3;
@@ -353,9 +353,9 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         break;
     case 4:
         fn_7100d7b068(dt, Entity(left), false);
-        fn_7100d7b1c0(left, 0, dt);
+        fn_7100d7b1c0(left, false, dt);
         fn_7100d7b068(dt, Entity(right), false);
-        fn_7100d7b1c0(right, 0, dt);
+        fn_7100d7b1c0(right, false, dt);
         if (Wait(self, dt))
             break;
         self->timer = 1.0f;
@@ -363,9 +363,9 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         break;
     case 5:
         fn_7100d7b068(dt, Entity(left), false);
-        fn_7100d7b1c0(left, 0, dt);
+        fn_7100d7b1c0(left, false, dt);
         fn_7100d7b068(dt, Entity(right), false);
-        fn_7100d7b1c0(right, 0, dt);
+        fn_7100d7b1c0(right, false, dt);
         if (Wait(self, dt))
             break;
         self->timer = 0.75f;
@@ -373,9 +373,9 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         break;
     case 6:
         fn_7100d7b068(dt, Entity(left), false);
-        fn_7100d7b1c0(left, 0, dt);
+        fn_7100d7b1c0(left, false, dt);
         fn_7100d7b068(dt, Entity(right), false);
-        fn_7100d7b1c0(right, 0, dt);
+        fn_7100d7b1c0(right, false, dt);
         if (Wait(self, dt))
             break;
         fn_710118cdfc(reinterpret_cast<UnkIngameMenu_l18cdfc*>(self));
@@ -435,10 +435,10 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         if (!prompt)
             break;
         if (self->field_0x2b8 < 0.0f) {
-            if (!fn_7100f00a24(Scene(), 0x4d)) {
-                fn_7100f003e8(Scene(), -2002);
-                fn_7100f01838(Scene(), 0x4d);
-                SceneState()->field_0x11c = 0;
+            if (!fn_7100f00a24(VideoManager(), 0x4d)) {
+                fn_7100f003e8(VideoManager(), -2002);
+                fn_7100f01838(VideoManager(), 0x4d);
+                VideoView()->brightness = 0;
             }
             self->field_0x2b8 = 1.5f;
             FadeSounds(g_unk_7101d4d820, 0xef, 0.2f);
@@ -474,8 +474,8 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
         fn_7100d7b068(dt, Entity(target), false);
         fn_7100d7b068(dt, Entity(left), false);
         fn_7100d7b068(dt, Entity(right), false);
-        fn_7100d7b1c0(target, 0, dt);
-        fn_7100d7b1c0(left, 0, dt);
-        fn_7100d7b1c0(right, 0, dt);
+        fn_7100d7b1c0(target, false, dt);
+        fn_7100d7b1c0(left, false, dt);
+        fn_7100d7b1c0(right, false, dt);
     }
 }

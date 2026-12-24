@@ -37,14 +37,14 @@ using base::global::CStrId;
 
 struct lua_State;
 
-// The object the game manager knows under a name (the name's CRC64 and the kind g_unk_71727bebb8).
+// The object the game manager knows under a name (the name's CRC64 and the flags g_unk_71727bebb8).
 static inline void* FindByName(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 hash;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     hash = StringCrc64(name, __builtin_strlen(name));
-    kind = kind_value;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = flags_value;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 struct UnkWeakTarget;
@@ -95,7 +95,7 @@ struct UnkInventory;
 
 namespace lua_bind {
 s32 SetItem(lua_State* L) {
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* first;
     const char* second;
     if (!fn_71010c0270(L, "ss", &first, &second))
@@ -107,8 +107,8 @@ s32 SetItem(lua_State* L) {
         CStrId a(first, true);
         u32 k = g_unk_71727bebb8;
         key = reinterpret_cast<UnkStrIdHash_b0164*>(a.data)->hash;
-        kind = k;
-        entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &kind));
+        flags = k;
+        entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity)
         return 1;
@@ -124,7 +124,7 @@ s32 SetItem(lua_State* L) {
 
 s32 GetItemAmount(lua_State* L) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* first;
     const char* second;
     if (!fn_71010c0270(L, "ss", &first, &second))
@@ -135,9 +135,10 @@ s32 GetItemAmount(lua_State* L) {
     UnkGameManager* manager = g_unk_7101d47310;
     u32 k = g_unk_71727bebb8;
     key = reinterpret_cast<UnkStrIdHash_b0164*>(a.data)->hash;
-    kind = k;
+    flags = k;
     s32 result = 0;
-    if (UnkEntityA_b0164* entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &kind))) {
+    if (UnkEntityA_b0164* entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key,
+                                                                                     &flags))) {
         if (entity->field_0x270)
             result = fn_71010c0b40(L, "f", (double)fn_7101142928(static_cast<UnkInventory*>(entity->field_0x270), reinterpret_cast<const CGameBBPropID&>(handle)));
     }
@@ -210,7 +211,7 @@ s32 GetPlayerSpecialEnergyStatus(lua_State* L) {
 }
 
 s32 HasItem(lua_State* L) {
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* first;
     const char* second;
     if (!fn_71010c0270(L, "ss", &first, &second))
@@ -222,8 +223,8 @@ s32 HasItem(lua_State* L) {
         CStrId a(first, true);
         u32 k = g_unk_71727bebb8;
         key = reinterpret_cast<UnkStrIdHash_b0164*>(a.data)->hash;
-        kind = k;
-        entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &kind));
+        flags = k;
+        entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity)
         return 1;
@@ -255,8 +256,8 @@ s32 PlayCutsceneOnScenarioLoaded(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkSoundHolder;
-struct UnkSoundGroup_b0164 {
+struct UnkInputHolder;
+struct UnkPadInput_b0164 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -266,9 +267,9 @@ struct UnkSoundGroup_b0164 {
     virtual bool vf_0x30(u32 mask, u32 flags);
 };
 
-static inline UnkSoundHolder* SoundHolder_b0164() {
+static inline UnkInputHolder* InputHolder_b0164() {
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* p = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }
@@ -277,8 +278,8 @@ static inline UnkSoundHolder* SoundHolder_b0164() {
 
 namespace lua_bind {
 s32 IsDebugPadButtonPressed(lua_State* L) {
-    UnkSoundGroup_b0164* group = *reinterpret_cast<UnkSoundGroup_b0164**>(SoundHolder_b0164());
-    if (!group || !group->vf_0x28())
+    UnkPadInput_b0164* input = *reinterpret_cast<UnkPadInput_b0164**>(InputHolder_b0164());
+    if (!input || !input->vf_0x28())
         return 0;
     const char* name;
     if (!fn_71010c0270(L, "s", &name))
@@ -300,7 +301,7 @@ s32 IsDebugPadButtonPressed(lua_State* L) {
         mask = 0x800;
     else
         mask = strcmp(name, "CIRCLE") == 0;
-    return fn_71010c0b40(L, "b", group->vf_0x30(mask, 0xfd));
+    return fn_71010c0b40(L, "b", input->vf_0x30(mask, 0xfd));
 }
 }  // namespace lua_bind
 

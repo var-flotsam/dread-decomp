@@ -26,22 +26,22 @@ struct UnkAudioComponent_ovb0015;
 // The base of a link: its callback array and its state.
 struct UnkSoundProofLinkBase_la3037c {
     void** vtable;
-    ErasedValueVector callbacks;  // 0x8
+    ErasedValueVector path;  // 0x8
     u32 state;                  // 0x30: 1 until resolved, then 2
 
     ~UnkSoundProofLinkBase_la3037c() {
         vtable = &g_unk_7101a20998[2];
-        if (callbacks.data) {
-            for (u64 i = 0; i < callbacks.count; ++i) {
-                ErasedValue& v = callbacks.data[i];
+        if (path.data) {
+            for (u64 i = 0; i < path.count; ++i) {
+                ErasedValue& v = path.data[i];
                 if (v.type) {
                     v.type->m_destroy(&v);
                     v.type = nullptr;
                 }
             }
-            callbacks.count = 0;
-            callbacks.allocator->Free(callbacks.data);
-            callbacks.capacity = 0;
+            path.count = 0;
+            path.allocator->Free(path.data);
+            path.capacity = 0;
         }
     }
 };

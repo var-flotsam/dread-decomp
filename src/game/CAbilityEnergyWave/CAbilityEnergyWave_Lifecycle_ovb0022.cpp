@@ -131,8 +131,8 @@ void CAbilityComponent::refl_Construct(CAbilityComponent* self) {
     self->field_0xd3 = false;
     self->field_0xd4 = false;
     self->input.vtable = g_unk_7101a22858 + 2;
-    self->energy = -1.0f;
-    self->life = nullptr;
+    self->blocked_time = -1.0f;
+    self->special_energy = nullptr;
     self->field_0xf0 = 0;
     new (&self->field_0xf8) CStrId(g_empty_text, true);
     self->field_0x100 = nullptr;
@@ -146,9 +146,9 @@ void fn_71002fd4b0(CAbilityComponent* self) {
             (*it)->Virtual(0x10);
     self->abilities.count = 0;
     self->field_0xf8.Reset();
-    if (WeakHandle* life = self->life) {
-        if (--life->ref_count == 0)
-            life->vf_0x10();
+    if (WeakHandle* handle = self->special_energy) {
+        if (--handle->ref_count == 0)
+            handle->vf_0x10();
     }
     self->input.vtable = g_unk_7101a22858 + 2;
     if (self->target && self->target->field_0x30 && InputOf(self->target))

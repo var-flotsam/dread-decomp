@@ -223,16 +223,16 @@ void fn_7100000980() {
 
 // ---------------------------------------------------------------------------------------------
 // The shutdown callback nnMain passes to fn_7100132e90 (which calls it before the shutdown
-// fn_7100132730): the scene state's shutdown step, then fn_71000810b0 with 100.
+// fn_7100132730): the video manager's reset, then fn_71000810b0 with 100.
 
-// The scene-state singleton (0x150 bytes, created on first use; src/game/UnkLoadingScreen.cpp's).
-struct UnkStruct_0x128;
-void fn_7100f00600(UnkStruct_0x128* self);
+// The video manager (0x150 bytes, created on first use; game/UnkTU2578.h).
+struct UnkVideoManager;
+void fn_7100f00600(UnkVideoManager* self);
 
-static inline UnkStruct_0x128* SceneState() {
-    UnkStruct_0x128* s = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        s = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -240,7 +240,7 @@ static inline UnkStruct_0x128* SceneState() {
 }
 
 void fn_7100000cf0() {
-    fn_7100f00600(SceneState());
+    fn_7100f00600(VideoManager());
     fn_71000810b0(100);
 }
 
@@ -299,8 +299,8 @@ f32 fn_710119a3d0(void* root);
 // The engine's singletons (src/engine/UnkEngineStart.cpp) and their per-frame updates.
 struct UnkEngineObject_0xf0;
 void fn_7100075e64(UnkEngineObject_0xf0* self, f32 dt);
-struct UnkSoundHolder;
-void fn_710006ce38(UnkSoundHolder* holder, f32 dt);
+struct UnkInputHolder;
+void fn_710006ce38(UnkInputHolder* holder, f32 dt);
 void fn_7100073af8(UnkRumbleManager* self, f32 dt);
 void fn_710013dee8(UnkTunableRegistry* self);
 // The language singleton (src/game/UnkLanguage.cpp); its per-frame step is empty.
@@ -316,7 +316,7 @@ struct UnkGameObject_0x60;
 void fn_7100dde7a0(UnkGameObject_0x60* self, f32 dt);
 struct UnkLoadingScreen;
 void fn_7100e134a0(UnkLoadingScreen* self, f32 dt);
-void fn_7100f00780(UnkStruct_0x128* self, f32 dt);
+void fn_7100f00780(UnkVideoManager* self, f32 dt);
 // The statistics object (0x78 bytes) the device's memory size is reported to, in KiB.
 struct UnkStatsObject;
 
@@ -403,7 +403,7 @@ void fn_7100000d40() {
         return;
     fn_7100083980(dt);
     fn_7100075e64(Singleton<UnkEngineObject_0xf0, 0xf0, fn_7100075db8>(g_unk_7101d47338), dt);
-    fn_710006ce38(Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), dt);
+    fn_710006ce38(Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), dt);
     fn_7100073af8(Singleton<UnkRumbleManager, 0x2210, fn_71000733e4>(g_unk_7101d47348), dt);
     fn_7100219db4(g_unk_7101d47300, 0.0f, 0.0f, 0.0f, false);
     fn_710013dee8(Singleton<UnkTunableRegistry, 0x58, CTunableManager_Construct>(g_tunable_manager));
@@ -414,12 +414,12 @@ void fn_7100000d40() {
     fn_7100dde7a0(Singleton<UnkGameObject_0x60, 0x60, fn_7100dde718>(g_unk_7101d47378), dt);
     if (fn_7100ded930(g_unk_7101d47310))
         return;
-    Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
+    Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
     fn_7100e134a0(Singleton<UnkLoadingScreen, 0x220, fn_7100e0f89c>(g_unk_7101d47380), dt);
     fn_71011994e0(g_unk_7101d47330, false);
     fn_7100decdfc(g_unk_7101d47310, dt);
     fn_7100001a60(dt);
-    fn_7100f00780(SceneState(), dt);
+    fn_7100f00780(VideoManager(), dt);
     ++g_unk_7101d47390;
 
     f32 elapsed = fn_7100081020(FrameTimer());

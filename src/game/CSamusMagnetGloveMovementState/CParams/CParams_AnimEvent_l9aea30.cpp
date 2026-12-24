@@ -25,7 +25,8 @@ using base::math::CVector3D;
 bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb0021* self, const base::reflection::CClass* cls, ActionInsertRequest* params,
                    bool forced);
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_l9aea30() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);
@@ -37,7 +38,7 @@ struct UnkGloveRequest_l9aea30 {
     ActionBlendTime time;
     AnimTimeRef start;
     UnkFlags_7101176ea8 insert_flags;
-    UnkFlags_7101176ea8 mask;
+    UnkFlags_7101176ea8 layers;
 };
 static_assert(sizeof(UnkGloveRequest_l9aea30) == sizeof(ActionInsertRequest), "request layout");
 

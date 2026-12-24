@@ -22,13 +22,13 @@ inline void DestroyValues(base::global::CRntVector<ErasedValue>& values) {
 
 struct UnkHandleSetBase_ld8a538 {
     void** vtable;
-    base::global::CRntVector<ErasedValue> callbacks;  // 0x8
+    base::global::CRntVector<ErasedValue> path;  // 0x8
     u32 state;                                        // 0x30: 2 once resolved
 
-    UnkHandleSetBase_ld8a538() : callbacks(0xf), state(0) {}
+    UnkHandleSetBase_ld8a538() : path(0xf), state(0) {}
     ~UnkHandleSetBase_ld8a538() {
         vtable = &g_unk_7101a20998[2];
-        DestroyValues(callbacks);
+        DestroyValues(path);
     }
 };
 
@@ -55,8 +55,8 @@ struct UnkHandleSet_ld8a538 : UnkHandleSetBase_ld8a538 {
         const base::CountedRef* source = reinterpret_cast<const base::CountedRef*>(&other.handle);
         fn_710031d208(reinterpret_cast<base::CountedRef*>(&handle), source);
         state = other.state;
-        ErasedValueVector* from = reinterpret_cast<ErasedValueVector*>(&other.callbacks);
-        fn_710023b29c(reinterpret_cast<ErasedValueVector*>(&callbacks), from);
+        ErasedValueVector* from = reinterpret_cast<ErasedValueVector*>(&other.path);
+        fn_710023b29c(reinterpret_cast<ErasedValueVector*>(&path), from);
         other.state = 0;
         fn_7100ad3588(from);
         if (base::RefCounted* p = other.handle.ref.ptr) {

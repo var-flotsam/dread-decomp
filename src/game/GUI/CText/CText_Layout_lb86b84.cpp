@@ -119,17 +119,17 @@ struct UnkTextState_lb86b84 {
     UnkLabelVec2 scale;           // 0x1c
     f32 depth;                    // 0x24
     base::color::CColor4F color;  // 0x28
-    s32 frame;                    // 0x38
+    s32 stage_key;                    // 0x38
     bool active;                  // 0x3c
     bool shown;                   // 0x3d
 };
-static_assert(__builtin_offsetof(UnkTextState_lb86b84, frame) == 0x38, "UnkTextState_lb86b84 layout");
+static_assert(__builtin_offsetof(UnkTextState_lb86b84, stage_key) == 0x38, "UnkTextState_lb86b84 layout");
 
 void fn_7100b86b84(UnkText_b0080* self) {
     auto* display = reinterpret_cast<UnkGuiDisplayObject*>(self);
     auto* text = reinterpret_cast<UnkTextLayout_lb86b84*>(self);
     auto* state = reinterpret_cast<const UnkTextState_lb86b84*>(fn_71011cde14(display));
-    if (state->frame != 0x7fffffff && state->active) {
+    if (state->stage_key != 0x7fffffff && state->active) {
         const bool visible = state->shown && state->color.a > 0.0f;
         text->object->SetVisible(visible);
         if (visible) {
@@ -149,8 +149,8 @@ void fn_7100b86b84(UnkText_b0080* self) {
 
             // The text's corner, scaled into its frame and then to the frame's pixels.
             UnkLabelVec2 scaled =
-                fn_71011b810c(state->frame, Sum(UnkLabelVec2(text->offset_x, 0.0f), state->pos));
-            UnkLabelVec2 pixels = ToPixels(state->frame, Sum(UnkLabelVec2(0.0f, text->offset_y), scaled));
+                fn_71011b810c(state->stage_key, Sum(UnkLabelVec2(text->offset_x, 0.0f), state->pos));
+            UnkLabelVec2 pixels = ToPixels(state->stage_key, Sum(UnkLabelVec2(0.0f, text->offset_y), scaled));
 
             const UnkLabelVec2& root_scale = *fn_71011b7e74(g_unk_717271e8f8);
             text->object->SetScale(root_scale);

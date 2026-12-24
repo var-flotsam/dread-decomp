@@ -1,7 +1,7 @@
-// In the CSamusCrouchMovementState::CParams unit (tools/tu_map.py unit 1457): fn_7100990e14 passes the
-// target at +0x8 a default request (fn_710098ae04): the reflected params base holding an unset action
-// insert request (no action, the default time and start, the all-flags mask), then the derived part
-// (vtable g_unk_7101a22d18) with 3 and zeros, as fn_71009a9434
+// In the CSamusCrouchMovementState::CParams unit (tools/tu_map.py unit 1457): fn_7100990e14 passes the target
+// at +0x8 a default request (fn_710098ae04): the reflected params base holding an unset action insert request
+// (no action, the default time and start, the mask of all timeline layers), then the derived part (vtable
+// g_unk_7101a22d18) with 3 and zeros, as fn_71009a9434
 // (src/game/CSamusMagnetGloveMovementState/CParams/CParams_Fall_ovb0082.cpp). Names and layouts are
 // placeholders.
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,7 +14,8 @@
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_ovb0131() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

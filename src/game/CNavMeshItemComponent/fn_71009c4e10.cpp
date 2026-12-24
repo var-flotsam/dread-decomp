@@ -89,7 +89,8 @@ void CNavMeshItemComponent_InitStatics() {
               fn_71009bf398, fn_71009bf014, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717273e7e8, &g_unk_717273e6b0);
     fn_710009ec00(&g_unk_717273e7e9, refl_TypeOf<fn_71009bf51c>());
-    InitVector(reinterpret_cast<UnkReflType*>(&g_unk_717273e7f0), "TEnabledOccluderCollidersMap", fn_71009bf5f8);
+    InitCollection(reinterpret_cast<UnkReflType*>(&g_unk_717273e7f0), "TEnabledOccluderCollidersMap",
+                   fn_71009bf5f8);
     fn_710009ec00(&g_unk_717273e960, &g_unk_717273e7f0);
     new (&tu.key) CStrId(fn_7100de8f78(NavMeshItemId()));
     fn_7100000250(CStrId_Destroy, &tu.key, &g_unk_7101a19000);

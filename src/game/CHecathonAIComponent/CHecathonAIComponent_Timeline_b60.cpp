@@ -1,6 +1,6 @@
 // CHecathonAIComponent's unit (tools/tu_map.py): a pair that toggles a flag (+0x147d0) and the
-// owner's timeline (+0x2e8) entry with it. Turning on sets id g_unk_710164a0a0 to the all-flags
-// mask; turning off removes that id and sets g_unk_710164a0a8 instead (the set as
+// owner's timeline (+0x2e8) entry with it. Turning on sets id g_unk_710164a0a0 to the mask of all timeline
+// layers; turning off removes that id and sets g_unk_710164a0a8 instead (the set as
 // src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp; the unused second argument is
 // passed as false by fn_71005a9eac). fn_71005a9eac resets the attack: turns it off, clears the
 // HECATHONPLANKTONFX child's intensity (fn_710080c9bc) unless +0x147c8 was set, removes the id

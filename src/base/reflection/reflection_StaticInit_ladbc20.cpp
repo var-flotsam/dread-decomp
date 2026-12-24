@@ -125,10 +125,11 @@ void fn_7100adbc20() {
     fn_710009ec00(g_unk_7172757370, &g_unk_7172757238);
     fn_710009ec00(g_unk_7172757371, fn_7100ad79f0());
 
-    InitVector(AsUnk(&g_unk_7172757378), "base::global::CRntVector<gameeditor::EPersistenceTarget>", fn_7100ad7acc);
+    InitCollection(AsUnk(&g_unk_7172757378), "base::global::CRntVector<gameeditor::EPersistenceTarget>",
+                   fn_7100ad7acc);
     fn_710009ec00(g_unk_71727574e8, &g_unk_7172757378);
 
-    g_unk_71727574f0 = {target->info->field_0x30, flagset->info->field_0x30, fn_7100ad51e0, nullptr};
+    g_unk_71727574f0 = {target->name->field_0x30, flagset->name->field_0x30, fn_7100ad51e0, nullptr};
     fn_71000a16c4(&g_unk_71727574f0);
     InitConverterFrom(g_unk_7172757510, flagset, refl_TypeOf<base::reflection::ValueType<u32>>, fn_7100ad5200);
 

@@ -143,10 +143,10 @@ static inline UnkShapeTester_A5_b68* GetTester_leea7b0() {
     return g_unk_71726a47a0;
 }
 
-// The object registered under a name with the given kind.
-static inline void* FindObject_leea7b0(UnkGameManager* gm, const char* name, u64 length, u32 kind) {
+// The object registered under a name, looked up with the given flags.
+static inline void* FindObject_leea7b0(UnkGameManager* gm, const char* name, u64 length, u32 flags_value) {
     u64 id = StringCrc64(name, length);
-    alignas(8) u32 flags = kind;  // in an 8-byte slot, as the other callers of fn_7100deba8c
+    alignas(8) u32 flags = flags_value;  // in an 8-byte slot, as the other callers of fn_7100deba8c
     return fn_7100deba8c(gm, &id, &flags);
 }
 

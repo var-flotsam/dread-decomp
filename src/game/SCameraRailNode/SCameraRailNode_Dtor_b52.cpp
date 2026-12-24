@@ -9,7 +9,7 @@
 
 struct UnkCameraRailCallbackSet_b52 {
     void** vtable;  // 0x20
-    OwnedErasedValueVector callbacks;  // 0x20
+    OwnedErasedValueVector path;  // 0x20
     u32 field_0x50;
     UnkRefObject* owner;  // 0x50
 };

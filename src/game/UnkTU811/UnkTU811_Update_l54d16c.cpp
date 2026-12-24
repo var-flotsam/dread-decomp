@@ -564,10 +564,10 @@ inline bool IsInShape(UnkLogicShape_A5_b68* shape, const UnkActor_l54d16c* actor
                                                                reinterpret_cast<const UnkShapeObject_A5_b68*>(actor));
 }
 
-inline UnkActor_l54d16c* FindActor(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+inline UnkActor_l54d16c* FindActor(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash = id.data->Key();
-    u32 kind = kind_value;
-    return static_cast<UnkActor_l54d16c*>(fn_7100deba8c(manager, &hash, &kind));
+    u32 flags = flags_value;
+    return static_cast<UnkActor_l54d16c*>(fn_7100deba8c(manager, &hash, &flags));
 }
 
 inline UnkCollider_l54d16c* FindCollider(UnkCollisionContainer* collision, const CStrId& name) {

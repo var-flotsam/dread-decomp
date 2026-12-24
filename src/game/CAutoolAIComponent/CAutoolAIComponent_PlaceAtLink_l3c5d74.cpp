@@ -39,7 +39,7 @@ struct UnkAutoolLinkRef_l3c5d74 {
 
 struct UnkAutoolLinkBase_l3c5d74 {
     void** vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                         // 0x30: 1 not resolved yet, 2 resolved
 
     UnkAutoolLinkBase_l3c5d74() {}
@@ -62,7 +62,7 @@ struct UnkAutoolLink_l3c5d74 : UnkAutoolLinkBase_l3c5d74 {
             owner.handle.ptr = p;
         }
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkAutoolLink_l3c5d74() {
         vtable = &g_unk_7101a20950[2];
@@ -75,7 +75,7 @@ struct UnkAutoolLink_l3c5d74 : UnkAutoolLinkBase_l3c5d74 {
     UnkAutoolLinkHandle_l3c5d74* Handle() {
         if (state == 1) {
             {
-                UnkRefPtr ref = fn_710023b580(&callbacks);
+                UnkRefPtr ref = fn_710023b580(&path);
                 owner = ref;
             }
             state = 2;

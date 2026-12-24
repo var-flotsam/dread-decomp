@@ -1,6 +1,6 @@
 // CShelmitPlasmaRayAttack's unit (tools/tu_map.py): ends the ray. When the owner (+0x8) has its collision
 // container (+0x2a0) and the unit's collider (g_unk_7172706938, fn_71008640a4) is in it: the owner's
-// timeline (+0x2e8) gets g_unk_710164a700 set to the all-flags mask unless it already holds it
+// timeline (+0x2e8) gets g_unk_710164a700 set to the mask of all timeline layers unless it already holds it
 // (fn_7100a2cfe8); the effects at +0x58 and +0x60 that are active (fn_71002084b4 on +0x28) are switched off
 // with fn_7100146dac and the one at +0x68 with fn_7100146e60; with a world (+0x280 of the owner) and a
 // shape (+0x158 of the collider), the effect 0x81576b5cecf37e8b that is live in the world is moved to the

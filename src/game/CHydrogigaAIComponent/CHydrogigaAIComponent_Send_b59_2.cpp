@@ -1,8 +1,8 @@
-// The CHydrogigaAIComponent unit. fn_71005c1ec0 sends the owner's (+0x30) sub-object at +0x220 a one
-// under id 0xff53965cbab52d86 for four kinds (the empty mask for the first three, the all-flags mask for
-// the last), turns off the collider the owner's collision container (+0x2a0) has under g_unk_71726eb450,
-// and makes two calls of fn_7100fdcf2c on the music manager (game/sound/CMusicManager.h) with 0.2.
-// Names are placeholders.
+// The CHydrogigaAIComponent unit. fn_71005c1ec0 sends the owner's (+0x30) sub-object at +0x220 a one under id
+// 0xff53965cbab52d86 for four kinds (the empty mask for the first three, the mask of all timeline layers for
+// the last), turns off the collider the owner's collision container (+0x2a0) has under g_unk_71726eb450, and
+// makes two calls of fn_7100fdcf2c on the music manager (game/sound/CMusicManager.h) with 0.2. Names are
+// placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"

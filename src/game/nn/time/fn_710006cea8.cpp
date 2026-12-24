@@ -1,4 +1,4 @@
-// Unit 45 (tools/tu_map.py, named after nn::time): sets the sound holder's rumble flag and, when it
+// Unit 45 (tools/tu_map.py, named after nn::time): sets the input holder's rumble flag and, when it
 // changes, applies the "RumbleTunable" setting the user data blackboard saves (or the manager's
 // current one) to the rumble manager. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
@@ -15,7 +15,7 @@ using base::global::CStrId;
 using base::input::UnkRumbleManager;
 
 
-struct UnkSoundHolderRumble_l06cea8 {
+struct UnkInputHolderRumble_l06cea8 {
     u8 pad_0x0[0x40];
     bool rumble;  // 0x40
 };
@@ -37,8 +37,8 @@ static inline UnkRumbleManager* RumbleManager() {
     return manager;
 }
 
-void fn_710006cea8(UnkSoundHolder* holder_, bool value) {
-    auto* holder = reinterpret_cast<UnkSoundHolderRumble_l06cea8*>(holder_);
+void fn_710006cea8(UnkInputHolder* holder_, bool value) {
+    auto* holder = reinterpret_cast<UnkInputHolderRumble_l06cea8*>(holder_);
     if (holder->rumble == value)
         return;
     holder->rumble = value;

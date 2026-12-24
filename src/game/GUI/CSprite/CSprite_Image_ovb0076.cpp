@@ -312,7 +312,7 @@ void fn_71011f9338(UnkSprite_ovb0076* self) {
             return;
         fn_71011f8bdc(reinterpret_cast<UnkGuiSprite*>(self), self->name);
     }
-    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->frame;
+    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->stage_key;
     if (frame == 0x7fffffff)
         return;
     if (!self->record) {

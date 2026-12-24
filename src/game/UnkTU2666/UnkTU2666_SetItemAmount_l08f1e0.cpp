@@ -25,12 +25,12 @@ s32 fn_710108f1e0(lua_State* L) {
         UnkActor* actor;
         {
             u64 key;
-            alignas(8) u32 kind;
+            alignas(8) u32 flags;
             UnkGameManager* manager = g_unk_7101d47310;
             u32 k = g_unk_71727bebb8;
             key = actor_id.data->Key();
-            kind = k;
-            actor = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &kind));
+            flags = k;
+            actor = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
         }
         if (!actor)
             return 1;

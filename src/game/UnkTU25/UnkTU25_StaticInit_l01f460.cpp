@@ -121,7 +121,7 @@ void InitAssetNameAndAssetIdStatics() {
               fn_7100019b6c, AsInit(fn_71000197e8), AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(g_unk_7101d4de90, g_unk_7101d4dd58);
     fn_710009ec00(g_unk_7101d4de91, const_cast<base::reflection::CType*>(fn_7100019cf0()));
-    InitVector(AsUnk(g_unk_7101d4de98), "base::global::CRntVector<base::core::AssetName>", fn_7100019dcc);
+    InitCollection(AsUnk(g_unk_7101d4de98), "base::global::CRntVector<base::core::AssetName>", fn_7100019dcc);
     fn_710009ec00(g_unk_7101d4e008, g_unk_7101d4de98);
 
     InitConverterFrom(g_unk_7101d4e010, AsUnk(&g_type_base_core_AssetID), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,

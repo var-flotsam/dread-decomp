@@ -47,7 +47,7 @@ static inline UnkActorSlots_l42f13c* Slots_l42f13c(UnkActor* actor) {
     return reinterpret_cast<UnkActorSlots_l42f13c*>(actor);
 }
 
-// Sends a request with mode 0 and the all-bits mask; the caller owns the two arguments.
+// Sends a request with mode 0 and the mask of all timeline layers; the caller owns the two arguments.
 static inline bool Send_l42f13c(void* cls, u64 hash, base::reflection::UnkReflTypeIdArg& mode,
                                 base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = 0;

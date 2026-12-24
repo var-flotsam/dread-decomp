@@ -99,13 +99,13 @@ bool fn_71007b0948(UnkDemolitionBlock_l7b0948* self) {
     }
 
     if (self->unused_at_restore) {
-        UnkGameManager* dispatcher = g_unk_7101d47310;
+        UnkGameManager* manager = g_unk_7101d47310;
         CStrId event("QUEEN_SHAKING_JUMP", true);
         UnkVec params;
         params.field_0x0 = 0;
         params.field_0x4 = 0;
         params.field_0x8 = 0;
-        fn_7100e038b0(dispatcher, &event, &params, 0);
+        fn_7100e038b0(manager, &event, &params, 0);
     }
 
     UnkGameManager* manager = g_unk_7101d47310;

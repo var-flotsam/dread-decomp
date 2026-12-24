@@ -60,7 +60,8 @@ extern const u64 g_unk_710164d080;
 extern char g_unk_7101a87320[];
 extern __attribute__((visibility("hidden"))) UnkCls_710117af10* g_unk_7172a0a1a0;
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

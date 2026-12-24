@@ -54,7 +54,7 @@ static inline void Load_lb72b30(base::file::UnkFileDevice* device, const UnkScen
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100b72b30(UnkScene3D_lb72b30* self, const CStrId& model) {
-    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->frame;
+    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->stage_key;
     if (frame == 0x7fffffff)
         return;
     self->frame = frame;

@@ -1,6 +1,6 @@
-// Unit 46 of tools/tu_map.py: the constructor of the pad group over the base of fn_710006daf0 (see
-// src/base/global/UnkSoundHolder_Init.cpp): clears its state, initialises the Npad layer for the full key and handheld
-// styles and nine supported ids (handheld first, then 0 to 7). Names and layouts are placeholders.
+// Unit 46 of tools/tu_map.py: the constructor (fn_710006daf0) of the pad input object, over its base (see
+// src/base/global/UnkInputHolder_Init.cpp): clears its state, initialises the Npad layer for the full key and
+// handheld styles and nine supported ids (handheld first, then 0 to 7). Names and layouts are placeholders.
 #include <nn/hid.h>
 
 #include "base/global/CRntVector.h"
@@ -9,7 +9,7 @@
 
 extern void* g_unk_7101a1a218[];
 
-struct UnkSoundGroup_710006cdb8;
+struct UnkPadInput_710006cdb8;
 
 struct UnkNpadGroup_b0232 {
     void* vtable;  // 0x0
@@ -35,7 +35,7 @@ struct UnkNpadGroup_b0232 {
 };
 static_assert(__builtin_offsetof(UnkNpadGroup_b0232, zeros) == 0x908, "layout");
 
-void fn_710006daf0(UnkSoundGroup_710006cdb8* self_) {
+void fn_710006daf0(UnkPadInput_710006cdb8* self_) {
     UnkNpadGroup_b0232* self = reinterpret_cast<UnkNpadGroup_b0232*>(self_);
     self->field_0x10 = 1;
     self->vtable = reinterpret_cast<char*>(g_unk_7101a1a2b0) + 0x10;

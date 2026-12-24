@@ -1,4 +1,4 @@
-// Unit 2578 (no reflected class): starts the sound or video with an id in the sound-id manager. One waiting in the
+// Unit 2578 (no reflected class): starts the video with an id in the video manager. One waiting in the
 // list at +0xb0 is taken out and resumed (false); any other is loaded and played from the start (true).
 // Names and layouts are placeholders.
 #include <new>
@@ -22,7 +22,7 @@ class CFilePathStrId;
 struct UnkGraphicsSystem;
 struct UnkMedia324;
 struct UnkMediaObject;
-bool fn_7100f00af4(UnkStruct_0x128* self, u32 channel, const CFilePathStrId* path, bool flag);
+bool fn_7100f00af4(UnkVideoManager* self, u32 channel, const CFilePathStrId* path, bool flag);
 u32 fn_710021f2a8(UnkMediaObject* obj, const char* name);
 u32 fn_710021f858(UnkMedia324* self);
 u32 fn_710021fa20(UnkMedia324* self);
@@ -119,7 +119,7 @@ struct SoundList : base::UnkLinkedList<SoundNode> {
     }
 };
 
-// What the manager knows of an id: its name and, for a video, how to show it.
+// What the manager knows of an id: its texture's name and, for one shown full screen, how to show it.
 struct SoundInfo {
     u32 key;
     u8 pad_0x4[0xc];
@@ -232,7 +232,7 @@ static_assert(__builtin_offsetof(UnkSoundIds_lf01838, pending) == 0xb0, "pending
 static_assert(__builtin_offsetof(UnkSoundIds_lf01838, front) == 0x108, "front");
 static_assert(__builtin_offsetof(UnkSoundIds_lf01838, enabled) == 0x122, "enabled");
 
-bool fn_7100f01838(UnkStruct_0x128* manager, u32 channel) {
+bool fn_7100f01838(UnkVideoManager* manager, u32 channel) {
     UnkSoundIds_lf01838* self = reinterpret_cast<UnkSoundIds_lf01838*>(manager);
     if (!self->enabled)
         return false;

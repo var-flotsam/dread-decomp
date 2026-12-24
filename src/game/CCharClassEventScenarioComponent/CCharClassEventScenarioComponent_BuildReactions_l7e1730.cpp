@@ -118,7 +118,7 @@ struct UnkLinkHandle_l7e1730 : base::RefCounted {
 
 struct UnkLinkBase_l7e1730 {
     void** vtable = g_unk_7101a20998 + 2;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                         // 0x30: 1 not resolved yet, 2 resolved
 
     UnkLinkBase_l7e1730() {}
@@ -134,7 +134,7 @@ struct UnkLink_l7e1730 : UnkLinkBase_l7e1730 {
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkLink_l7e1730() {
         vtable = g_unk_7101a20950 + 2;
@@ -147,7 +147,7 @@ struct UnkLink_l7e1730 : UnkLinkBase_l7e1730 {
     UnkLinkedActor_l7e1730* Target() {
         if (state == 1) {
             {
-                UnkRefPtr ref = fn_710023b580(&callbacks);
+                UnkRefPtr ref = fn_710023b580(&path);
                 fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;

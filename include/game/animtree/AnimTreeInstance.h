@@ -39,8 +39,9 @@ public:
     base::global::CRntVector<animtree::CAnimTreeControl*> controls;
     // 0xc8: the nodes that are animtree::CAnimatedNode (keys) with their definitions' +0x30 (values).
     base::UnkPairArrays animated_nodes;
-    // 0xf0: a second pair of arrays, sized like the one at 0xc8; fn_71002d5698 empties it. What fills it is
-    // not known yet.
+    // 0xf0: those of the nodes at 0xc8 whose global weight is above zero: fn_71002df844 recomputes a node's
+    // weight and has it added (fn_71002d2740) or removed (fn_71002d288c) when that changes; fn_71002d5698
+    // empties the arrays.
     base::UnkPairArrays field_0xf0;
     // 0x118: the resource the tree was built from; the tree holds a reference (its count is at +0x54).
     animtree::CAnimTreeRes* res;

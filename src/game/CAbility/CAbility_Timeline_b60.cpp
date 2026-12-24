@@ -1,6 +1,6 @@
 // CAbility's unit (tools/tu_map.py): in state 6 (state 7 defers to the ability at +0x20, as
-// src/game/CAbility/CAbility_StateChecks.cpp), on the timeline (+0x2e8) of the +0x30 actor of the
-// +0xc0 object, removes the id vf_0xe8 returns and sets the id vf_0xd8 returns to the all-flags mask.
+// src/game/CAbility/CAbility_StateChecks.cpp), on the timeline (+0x2e8) of the +0x30 actor of the +0xc0
+// object, removes the id vf_0xe8 returns and sets the id vf_0xd8 returns to the mask of all timeline layers.
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbility.h"
@@ -73,8 +73,8 @@ void fn_71002f9de8(UnkAbility_b60a2* self, void*) {
     fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
 }
 
-// Enters `kind`: clears +0xd8; for kind 4, sets the id vf_0xd0 returns on the player's timeline to the
-// all-flags mask; then passes a positive vf_0xc0 amount to fn_710030171c and itself to fn_71003020f0
+// Enters `kind`: clears +0xd8; for kind 4, sets the id vf_0xd0 returns on the player's timeline to the mask
+// of all timeline layers; then passes a positive vf_0xc0 amount to fn_710030171c and itself to fn_71003020f0
 // (both on +0xc0), and clears +0xe4.
 void fn_71002f9f18(UnkAbility_b60a2* self, s32 kind) {
     self->field_0xd8 = 0;

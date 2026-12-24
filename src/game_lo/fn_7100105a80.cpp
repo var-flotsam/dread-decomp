@@ -1,11 +1,12 @@
-// Releases the pending callback object, then applies a queued request: either cancels a running
-// countdown, or stores a new value (clamped to 10) / starts a fresh one through the helper.
+// Stops a sound: tells the callback object and drops it, then, when the sound is started, marks it stopped.
+// One still waiting for its start never starts; any other fades out over `fade` seconds (the stored time
+// when negative), at once or after `delay` seconds (at most 10).
 #include "base/snd/UnkSound.h"
 #include "types.h"
 
-void fn_71000ff8c4(void* p, UnkSound* owner, f32 value);
+void fn_71000ff8c4(void* p, UnkSound* owner, f32 fade);
 
-void fn_7100105a80(UnkSound* self, f32 value, f32 limit) {
+void fn_7100105a80(UnkSound* self, f32 fade, f32 delay) {
     if (self->field_0x80) {
         self->field_0x80->vf_0(self);
         self->field_0x80 = nullptr;
@@ -19,22 +20,22 @@ void fn_7100105a80(UnkSound* self, f32 value, f32 limit) {
         self->field_0x121 = true;
         return;
     }
-    if (value < 0.0f)
-        value = self->field_0x100;
-    if (limit <= 0.0f) {
+    if (fade < 0.0f)
+        fade = self->field_0x100;
+    if (delay <= 0.0f) {
         self->field_0x104 = 0.0f;
-        fn_71000ff8c4(self->field_0x78, self, value);
-    } else if (limit >= 10.0f) {
+        fn_71000ff8c4(self->field_0x78, self, fade);
+    } else if (delay >= 10.0f) {
         self->field_0x104 = 10.0f;
     } else {
-        self->field_0x104 = limit;
+        self->field_0x104 = delay;
     }
     f32 remaining = self->field_0x104;
-    self->field_0x100 = value;
-    if (value > 0.0f && remaining <= 0.0f) {
+    self->field_0x100 = fade;
+    if (fade > 0.0f && remaining <= 0.0f) {
         self->field_0x4 = self->field_0x0;
         self->field_0x8 = 0;
-        self->field_0xc = value;
+        self->field_0xc = fade;
         self->field_0x10 = 0;
     }
 }

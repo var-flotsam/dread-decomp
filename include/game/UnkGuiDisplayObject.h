@@ -86,14 +86,15 @@ struct UnkGuiObjectState {
     UnkLabelVec2 field_0x14;    // the size; a label's lines fit its height (src/game/GUI/CLabel)
     UnkLabelVec2 field_0x1c;    // the scale; a list's scroll step is the height times its y (fn_71011ff97c)
     u8 unk_0x24[0x14];
-    s32 frame;        // the key of the root's frame it is drawn in (0x7fffffff when none)
+    s32 stage_key;    // the key of the root's stage it is drawn on, its StageID (0x7fffffff when none)
     bool field_0x3c;  // enabled, with every parent
     u8 unk_0x3d;
     bool field_0x3e;  // under the root's object (needed to take the focus)
 };
 static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x14) == 0x14, "UnkGuiObjectState placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x1c) == 0x1c, "UnkGuiObjectState placeholder layout");
-static_assert(__builtin_offsetof(UnkGuiObjectState, frame) == 0x38, "UnkGuiObjectState placeholder layout");
+static_assert(__builtin_offsetof(UnkGuiObjectState, stage_key) == 0x38,
+              "UnkGuiObjectState placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x3e) == 0x3e, "UnkGuiObjectState placeholder layout");
 
 // The object's derived state (its +0x38), first brought up to date (fn_71011cee40) when +0x183 says

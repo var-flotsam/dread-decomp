@@ -29,7 +29,7 @@ struct UnkColliderTrigger_la4c6a0 {
 
 void CColliderTriggerComponent_ReadShapeLink(UnkColliderTrigger_la4c6a0* self, base::global::CRntFile* file) {
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     CTriggerComponent_LoadFromFile(reinterpret_cast<UnkColliderTrigger_b0058*>(self), file);
     CRntFile_ReadCString(file, &name);
@@ -37,11 +37,11 @@ void CColliderTriggerComponent_ReadShapeLink(UnkColliderTrigger_la4c6a0* self, b
     {
         UnkGameManager* manager = g_unk_7101d47310;
         CStrId id(name, true);
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         u64 hash = reinterpret_cast<UnkTriggerKey_la4c6a0*>(id.data)->hash;
         key = hash;
-        kind = kind_value;
-        actor = fn_7100deba8c(manager, &key, &kind);
+        flags = flags_value;
+        actor = fn_7100deba8c(manager, &key, &flags);
     }
     if (actor)
         fn_710023df08(reinterpret_cast<UnkWeakVariant_b62a1*>(self->shape_ref), static_cast<UnkWeakTarget*>(actor));

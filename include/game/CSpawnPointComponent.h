@@ -93,7 +93,7 @@ struct CSpawnPointComponent : UnkBaseComponent {
     static void ResolveLink(CGameLink<CActor>& link) {
         if (link.state == 1) {
             {
-                UnkRefPtr ref = fn_710023b580(&link.callbacks);
+                UnkRefPtr ref = fn_710023b580(&link.path);
                 // The reference's pointer is the handle's.
                 fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }

@@ -78,8 +78,8 @@ void CLightManager_Init(void* self);
 struct UnkGameObject_0x150;  // src/engine/HostArguments.cpp
 void fn_7100dde0e4(UnkGameObject_0x150* self);
 
-struct UnkStruct_0x128;  // the scene state, src/game/UnkLoadingScreen.cpp
-void fn_7100ef378c(UnkStruct_0x128* self);
+struct UnkVideoManager;  // the video manager (game/UnkTU2578.h)
+void fn_7100ef378c(UnkVideoManager* self);
 
 struct UnkGameObject_0x60;  // src/engine/HostArguments.cpp
 void fn_7100dde79c(UnkGameObject_0x60* self);
@@ -127,7 +127,7 @@ void fn_7100adfb20(const UnkStartupFlags* flags, CFilePathStrId root) {
     fn_710119b048(Singleton<void, 0x2208, 0x3f, fn_710119aee8>(g_unk_7172729910));
     CLightManager_Init(Singleton<void, 0x198, 0x3f, fn_7100359118>(g_unk_71726b1688));
     fn_7100dde0e4(Singleton<UnkGameObject_0x150, 0x150, 0x3f, fn_7100dde0c8>(g_unk_7101d47370));
-    fn_7100ef378c(Singleton<UnkStruct_0x128, 0x150, 0x3f, fn_7100ef3494>(g_unk_7101d47320));
+    fn_7100ef378c(Singleton<UnkVideoManager, 0x150, 0x3f, fn_7100ef3494>(g_unk_7101d47320));
     fn_7100dde79c(Singleton<UnkGameObject_0x60, 0x60, 0x3f, fn_7100dde718>(g_unk_7101d47378));
     fn_710109cc50(0, CRntString(g_empty_text));
     fn_7100db256c(Singleton<void, 0x60, 0x3f, fn_7100db23bc>(g_unk_7172758b18));

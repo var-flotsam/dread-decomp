@@ -62,7 +62,7 @@ void CComponent_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172a03000, &g_unk_7172a02ec8);
     fn_710009ec00(&g_unk_7172a03001, fn_71010c3d9c());
-    InitVector(AsUnk(&g_unk_7172a03008),
+    InitCollection(AsUnk(&g_unk_7172a03008),
                "base::global::CRntSmallDictionary<base::global::CStrId, CComponent*>",
                fn_71010c3e78);
     fn_710009ec00(&g_unk_7172a03178, &g_unk_7172a03008);

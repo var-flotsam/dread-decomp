@@ -1,7 +1,7 @@
-// CCentralUnitCannonBeamMovementComponent's unit (tools/tu_map.py unit 607): the beam's reaction to a hit. Unless
-// the hit actor is held (as fn_7100ac4864 tests it), sets the impact event of the area kind at +0x5d8 on the
-// owner's timeline to the all-flags mask; then runs the projectile's own reaction (fn_7100ac4864). Names and
-// layouts are placeholders.
+// CCentralUnitCannonBeamMovementComponent's unit (tools/tu_map.py unit 607): the beam's reaction to a hit.
+// Unless the hit actor is held (as fn_7100ac4864 tests it), sets the impact event of the area kind at +0x5d8
+// on the owner's timeline to the mask of all timeline layers; then runs the projectile's own reaction
+// (fn_7100ac4864). Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"
@@ -42,7 +42,7 @@ s32 fn_71004005d0(UnkCannonBeamMovement_l4005d0* self, UnkCannonHitActor_l4005d0
     bool can_be_held = ((flags & 0xc) == 0) & (other != nullptr) & ((flags & 2) == 0);
     if (!can_be_held || !other->IsHeld()) {
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
-            // The event of the area, set to the all-flags mask.
+            // The event of the area, set to the mask of all timeline layers.
             switch (self->area) {
             case 0: {
                 base::reflection::UnkReflTypeIdArg mask;

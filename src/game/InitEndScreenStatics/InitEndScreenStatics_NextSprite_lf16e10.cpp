@@ -1,4 +1,4 @@
-// Unit 2596: when neither effect state is busy, hides the end screen's display objects, stops its music and
+// Unit 2596: when neither effect state is busy, hides the end screen's display objects, stops its video and
 // shows the next of its named sprites (state 0x10 with a fade started), or goes on to state 0x40 when there is
 // none left. Names and layouts are placeholders.
 #include "../../game_s7/UnkGuiS7.h"
@@ -16,12 +16,12 @@
 using base::global::CStrId;
 using base::math::Vector3;
 
-struct UnkStruct_0x128;
+struct UnkVideoManager;
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -59,8 +59,8 @@ void fn_7100f16e10(UnkRewardsMode_b0242* mode) {
     for (s32 i = 0; i < 7; i++)
         fn_71011cdc30(static_cast<UnkGuiDisplayObject*>(g_unk_71729dc270[i]), false);
     fn_7100f15ce0(0);
-    if (fn_7100f00a24(Music(), 0x4e))
-        fn_7100f011c4(Music(), 0x4e);
+    if (fn_7100f00a24(VideoManager(), 0x4e))
+        fn_7100f011c4(VideoManager(), 0x4e);
 
     if (self->next > 2 || !self->names[self->next]) {
         self->state = 0x40;

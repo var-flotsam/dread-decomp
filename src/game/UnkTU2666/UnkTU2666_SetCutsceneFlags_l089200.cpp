@@ -112,11 +112,11 @@ static inline void CollectKeys(const PropertyBag& bag, UnkKeyList_l089200& keys)
         keys.Add(KeyOf(record));
 }
 
-// The entity of the given name and kind.
-static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 wanted_kind) {
+// The entity registered under the given name, looked up with the given flags.
+static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 key = id.data->Key();
-    u32 kind = wanted_kind;
-    return fn_7100debbc8(manager, &key, &kind);
+    u32 flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 // Reads the bool written under `key` into `out`, when the bag has one.

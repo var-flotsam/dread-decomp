@@ -56,7 +56,7 @@ struct UnkBeamEntry_l8a6d40 {
     UnkBeamActor_l8a6d40* Actor() {
         if (link.field_0x30 == 1) {
             {
-                base::UnkRefPtrMember fresh = fn_7100353be8(&link.callbacks);
+                base::UnkRefPtrMember fresh = fn_7100353be8(&link.path);
                 fn_710031d208(&link.owner, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             link.field_0x30 = 2;

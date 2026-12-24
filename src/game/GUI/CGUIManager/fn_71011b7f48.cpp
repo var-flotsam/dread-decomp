@@ -127,8 +127,8 @@ UnkLabelVec2 fn_71011b800c(UnkGuiRoot* root, s32 frame, const UnkLabelVec2* size
     return result;
 }
 
-// A point in the frame's -1..1 space (y through the frame's +0x3c and +0x40) to its pixels, through
-// +0x24 and +0x28.
+// A point from 0..1 to the frame's -1..1 space (y through the frame's +0x3c and +0x40), moved by half a
+// pixel through +0x24 and +0x28.
 // NON_MATCHING(minor): as fn_71011b800c, the original stores the intermediate point before loading
 // the frame's scales; Clang keeps it in registers. The behaviour is the same.
 UnkLabelVec2 fn_71011b7ec0(s32 key, const UnkLabelVec2* v) {

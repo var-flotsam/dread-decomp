@@ -377,7 +377,7 @@ static inline bool IsPhotoMode(CCameraComponent* holder) {
 // Steps the player at the unscaled time.
 static inline void UpdatePlayer(UnkGameManagerUpdate_ldecdfc* self, UnkGameManagerCameraEntity* player, f32 dt) {
     fn_7100d7b068(dt / self->time_scale, reinterpret_cast<UnkEntityUpd_b0220*>(player), false);
-    fn_7100d7b1c0(player, 0, dt / self->time_scale);
+    fn_7100d7b1c0(player, false, dt / self->time_scale);
 }
 
 static inline void DrawText(UnkRenderManager* render, s32 x, s32 y, const char* text, const Vector3& color) {

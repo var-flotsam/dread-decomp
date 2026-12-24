@@ -134,7 +134,7 @@ void fn_71004db05c(UnkCoreXAI_l4db05c* self) {
     UnkStrIdHandle handle(self->settings->field_0x558);
     if (handle.id.data != &g_string_pool->empty) {
         fn_71011437bc(fn_7100df55e4(g_unk_7101d47310), handle);
-        fn_7100301860(fn_7100df5440(g_unk_7101d47310), handle);
+        fn_7100301860(static_cast<CAbilityComponent*>(fn_7100df5440(g_unk_7101d47310)), handle);
         fn_7100b30454(fn_7100deac84(g_unk_7101d47310), handle);
     }
     if (UnkScriptCaller* script = self->owner->script) {

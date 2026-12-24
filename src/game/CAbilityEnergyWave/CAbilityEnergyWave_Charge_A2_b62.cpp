@@ -1,8 +1,8 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): once the timer at +0xe0 reaches the tunable's limit (+0x54 of
-// g_tunable_ability_multi_lockon) the key g_unk_7101648cf8 is set on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask;
-// the timer is cleared and the multi-lockon entry (fn_71003182d8, found by fn_7100300970) is told (slot 0xa0) to
-// stop when its state is 6 (state at +0xb4, or while that is 7 the state of its object at +0x20). Names are
-// placeholders.
+// g_tunable_ability_multi_lockon) the key g_unk_7101648cf8 is set on the owner's (+0x30) timeline (+0x2e8) to
+// the mask of all timeline layers; the timer is cleared and the multi-lockon entry (fn_71003182d8, found by
+// fn_7100300970) is told (slot 0xa0) to stop when its state is 6 (state at +0xb4, or while that is 7 the
+// state of its object at +0x20). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

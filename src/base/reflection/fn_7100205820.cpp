@@ -61,7 +61,8 @@ void fn_7100205820() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_716e5984f8, &g_unk_716e5983c0);
     fn_710009ec00(&g_unk_716e5984f9, fn_71001ff790());
-    InitVector(&g_type_CRntVector_engine_scene_CSceneSlot_ptr, "base::global::CRntVector<engine::scene::CSceneSlot*>", fn_71001ff86c);
+    InitCollection(&g_type_CRntVector_engine_scene_CSceneSlot_ptr,
+                   "base::global::CRntVector<engine::scene::CSceneSlot*>", fn_71001ff86c);
     fn_710009ec00(&g_unk_716e598670, &g_type_CRntVector_engine_scene_CSceneSlot_ptr);
     fn_710009ec00(&g_unk_716e598671, fn_71001ffa5c());
 }

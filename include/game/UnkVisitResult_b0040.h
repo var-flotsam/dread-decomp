@@ -2,7 +2,8 @@
 
 #include "types.h"
 
-// The "skip" result and its guard (shared with the other visitors).
+// What a visitor answers for one object, a set of flags: 1 when it took the object, 2 to stop the visit (its
+// list is full). 0, neither, is one guarded static the visitors share (0x71726a4778).
 struct UnkVisitResult_b0040 {
     s32 value;
     UnkVisitResult_b0040(s32 v) : value(v) {}

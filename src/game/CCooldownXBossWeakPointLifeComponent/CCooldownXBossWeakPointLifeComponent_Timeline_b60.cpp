@@ -1,7 +1,7 @@
 // CCooldownXBossWeakPointLifeComponent's unit (tools/tu_map.py): runs fn_71008a3c48 and, when its result
 // is 0 or 1, takes the global instance (0x108 bytes, created on first use as
 // src/game/CBehaviorTreeAIComponent/fn_7100369650.cpp) and, through its +0x100 object's +0x10 actor's
-// timeline (+0x2e8), sets the id at +0x280 to the all-flags mask. Returns the result.
+// timeline (+0x2e8), sets the id at +0x280 to the mask of all timeline layers. Returns the result.
 // Names are placeholders.
 #include "base/global/CRntVector.h"
 #include "../../game_s2/UnkSpitSend.h"

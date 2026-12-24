@@ -1,6 +1,6 @@
 // CCentralUnitCannonBeamMovementComponent's unit (tools/tu_map.py): after fn_7100ac3880, sets the launch event of
 // the area kind at +0x5d8 ("onlaunch_cave", "_magma", "_lab", "_forest", "_sanc") on the owner's (+0x30) timeline
-// (+0x2e8) to the all-flags mask. Names are placeholders.
+// (+0x2e8) to the mask of all timeline layers. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/CProjectileMovement.h"

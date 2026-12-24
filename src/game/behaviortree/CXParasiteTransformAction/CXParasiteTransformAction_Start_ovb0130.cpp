@@ -80,7 +80,7 @@ void fn_71006e3fd8(UnkXParasiteTransform_ovb0130* self) {
     if (!o || !fn_710009d50c(o->refl_GetDynamicClass(), fn_71006e5f28()))
         return;
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     UnkInlineString_ovb0130 str;
     if (self->target.data != &g_string_pool->empty &&
         reinterpret_cast<UnkResolveFn_ovb0130>(CBehavior_ReadStringProperty)(
@@ -88,9 +88,9 @@ void fn_71006e3fd8(UnkXParasiteTransform_ovb0130* self) {
             reinterpret_cast<UnkInlineString_A2_b72*>(&str))) {
         UnkGameManager* manager = g_unk_7101d47310;
         UnkXParasiteBuiltId_ovb0130 built(*str.Str());
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         key = reinterpret_cast<UnkStrData_ovb0130*>(built.id.data)->hash;
-        kind = kind_value;
-        fn_7100debbc8(manager, &key, &kind);
+        flags = flags_value;
+        fn_7100debbc8(manager, &key, &flags);
     }
 }

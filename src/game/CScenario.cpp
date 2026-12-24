@@ -283,7 +283,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
         }
     }
     UnkGuiRoot* root = g_unk_717271e8f8;
-    if (UnkGuiDisplayObject* menu = root->menu) {
+    if (UnkGuiDisplayObject* root_object = root->root_object) {
         bool shown = fn_710119c9fc(Language()) || fn_710119c9f4(Language()) == 0xe;
         UnkGameManagerIdMap* labels = &g_unk_7172a0bf10;
         if (!self->level_label && shown && labels->Find(self->sScenarioID) != labels->values + labels->count) {
@@ -296,7 +296,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
                 self->level_label = label;
             }
             if (UnkGuiDisplayObject* label = self->level_label) {
-                fn_71011d968c(menu, label);
+                fn_71011d968c(root_object, label);
                 {
                     UnkGuiDisplayObject* l = self->level_label;
                     CStrId font("digital_big", true);
@@ -330,7 +330,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
             UnkGameManagerIdMap* sprites = &g_unk_7172a0bee8;
             if (UnkGuiDisplayObject* sprite = self->level_sprite) {
                 if (sprites->Find(self->sScenarioID) != sprites->values + sprites->count) {
-                    fn_71011d968c(menu, sprite);
+                    fn_71011d968c(root_object, sprite);
                     fn_71011cde44(self->level_sprite, 2);
                     Vf78(self->level_sprite, -2000, 0);
                     fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->level_sprite), *sprites->Find(self->sScenarioID));

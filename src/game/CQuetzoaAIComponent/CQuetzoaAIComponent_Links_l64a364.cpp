@@ -1,7 +1,7 @@
 // CQuetzoaAIComponent's unit (tools/tu_map.py, unit 973): after the base's step (fn_71003acb5c), keeps weak
 // handles (+0x14ac0, +0x14ac8) to what fn_7100382150 finds for the actors of two lazily resolved links, then
-// sets g_unk_710164a3c8 on the owner's timeline (+0x2e8) to the all-flags mask. Names and layouts are
-// placeholders.
+// sets g_unk_710164a3c8 on the owner's timeline (+0x2e8) to the mask of all timeline layers. Names and
+// layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "game/CBossAIComponent.h"

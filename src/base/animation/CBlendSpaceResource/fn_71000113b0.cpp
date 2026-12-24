@@ -75,7 +75,7 @@ void CBlendSpaceResource_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7101d4bfb8, &g_unk_7101d4be80);
     fn_710009ec00(&g_unk_7101d4bfb9, fn_710000a4f4());
-    InitVector(&g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget,
+    InitCollection(&g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget,
                "base::global::CRntVector<base::animation::CBlendSpaceResource::SBlendTarget>",
                fn_710000a5d0);
     fn_710009ec00(&g_unk_7101d4c130, &g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget);

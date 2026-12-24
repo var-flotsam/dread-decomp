@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent's unit (tools/tu_map.py): updates the member at +0x15130 (fn_71004c7a88),
 // then, when the owner's (+0x30) timeline (+0x2e8) does not know the id g_unk_7101649b98 yet, sets it
-// to the all-flags mask. Names are placeholders.
+// to the mask of all timeline layers. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

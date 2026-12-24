@@ -1,7 +1,7 @@
-// Unit 2535 of tools/tu_map.py (no name hint): the copy constructor of a camera callback set's base (the sibling files
-// declare it with the asm label fn_7100da4dcc; Clang 9 ignores the label, so an alias names the definition). Its source
-// is really a pooled path name: "{EMPTY}" gives state 0, "{BROKEN}" state 2, any other is parsed into the callbacks.
-// Names and layouts are placeholders.
+// Unit 2535 of tools/tu_map.py (no name hint): the copy constructor of a camera callback set's base (the
+// sibling files declare it with the asm label fn_7100da4dcc; Clang 9 ignores the label, so an alias names the
+// definition). Its source is really a pooled path name: "{EMPTY}" gives state 0, "{BROKEN}" state 2, any
+// other is parsed into the path. Names and layouts are placeholders.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -44,7 +44,7 @@ void fn_7100da4dcc(UnkCameraCallbackBase_ovb0070*, const UnkCameraCallbackBase_o
 
 // The source is really a pooled path name (its record pointer is the first word).
 UnkCameraCallbackBase_ovb0070::UnkCameraCallbackBase_ovb0070(const UnkCameraCallbackBase_ovb0070& other)
-    : vtable(&g_unk_7101a20998[2]), callbacks(), state(0) {
+    : vtable(&g_unk_7101a20998[2]), path(), state(0) {
     const UnkPathId_a4dcc& id = reinterpret_cast<const UnkPathId_a4dcc&>(other);
     if (reinterpret_cast<void*>(id.record) == reinterpret_cast<void*>(g_unk_71727bbfc8.data))
         state = 0;
@@ -55,7 +55,7 @@ UnkCameraCallbackBase_ovb0070::UnkCameraCallbackBase_ovb0070(const UnkCameraCall
         {
             UnkBuilt_a4dcc built;
             ConstructValueArrayFromSeparatedText(&built.values, &id.record->text);
-            fn_710023b29c(&callbacks, &built.values);
+            fn_710023b29c(&path, &built.values);
         }
         state = 1;
     }

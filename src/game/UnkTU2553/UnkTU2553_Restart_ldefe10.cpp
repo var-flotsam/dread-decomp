@@ -37,7 +37,7 @@ struct UnkSoundMgr;
 struct UnkSoundSystem_b65a1;
 struct UnkOwner_b0188;
 struct CSubAreaManager;
-struct UnkSoundHolder;
+struct UnkInputHolder;
 struct UnkRefPtrArray;
 
 void fn_7100debf3c(UnkGameManager* self);

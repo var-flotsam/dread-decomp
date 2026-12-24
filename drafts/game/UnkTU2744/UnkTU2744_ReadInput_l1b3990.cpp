@@ -12,7 +12,7 @@
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTU39.h"
@@ -120,9 +120,9 @@ struct UnkTextHolder_l1b3990 {
 };
 
 static inline UnkInputHolder_l1b3990* Inputs() {
-    UnkSoundHolder* holder = g_unk_7101d47340;
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (!holder) {
-        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -193,7 +193,7 @@ struct UnkGuiInput_l1b3990 {
     CStrId* layer_ids;
     u32 layer_count;  // 0x50
     u8 pad_0x54[0x14];
-    UnkGuiDisplayObject* menu;  // 0x68
+    UnkGuiDisplayObject* root_object;  // 0x68
     u8 pad_0x70[0x230 - 0x70];
     UnkObjectHandle_l1b3990* focus;  // 0x230
     UnkObjectHandle_l1b3990* scope;  // 0x238
@@ -246,10 +246,12 @@ struct UnkGuiInput_l1b3990 {
         return nullptr;
     }
 
-    // The object of the menu at `pos`.
+    // The object under the root at `pos`, drawn on stage 2.
     UnkGuiDisplayObject* ObjectAt(const UnkLabelVec2& pos) {
-        typedef UnkGuiDisplayObject* (*HandleInput)(UnkGuiDisplayObject*, u32, const UnkLabelVec2*, bool, bool, bool);
-        return reinterpret_cast<HandleInput**>(menu)[0][0x210 / 8](menu, 2, &pos, false, true, false);
+        typedef UnkGuiDisplayObject* (*HitTest)(UnkGuiDisplayObject*, u32, const UnkLabelVec2*, bool, bool,
+                                                bool);
+        HitTest* vtable = reinterpret_cast<HitTest**>(root_object)[0];
+        return vtable[0x210 / 8](root_object, 2, &pos, false, true, false);
     }
 
     // Whether `object` takes input: it is shown, takes the focus and lies inside the scope, if there is one.
@@ -381,7 +383,7 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
     u32 count = input.Count();
     if (focused)
         focused = self->Focused();  // it may have given the focus away
-    UnkObjectRef_l1b3990 focus(focused ? GetObjectHandle(focused) : GetObjectHandle(self->menu));
+    UnkObjectRef_l1b3990 focus(focused ? GetObjectHandle(focused) : GetObjectHandle(self->root_object));
 
     bool cancelled = false;
     UnkTouch_l1b3990* touch = Inputs()->touch;

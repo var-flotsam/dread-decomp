@@ -24,15 +24,15 @@ struct UnkNamedKey_b0163 {
 };
 
 
-// The entity of the given name and kind in the game manager.
-static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+// The entity registered under the given name in the game manager, looked up with the given flags.
+static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkNamedKey_b0163*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100debbc8(manager, &hash, &kind);
+    flags = k;
+    return fn_7100debbc8(manager, &hash, &flags);
 }
 
 namespace {

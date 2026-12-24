@@ -1,4 +1,4 @@
-// Drops the entries registered under an id from two keyed lists (notifying each entry's object
+// The video manager stops an id: drops its entries from two keyed lists (notifying each entry's object
 // first and hiding two items for flagged ids), then forwards the id to fn_7100f00f4c.
 #include "base/global/CRntVector.h"
 #include "engine/scene/UnkToggle.h"
@@ -56,13 +56,13 @@ struct UnkHashNode_f011c4 {
     UnkHashNode_f011c4* next;
 };
 
-// An object holding a scene item at +0x18 (hidden for flagged ids).
+// An object holding a scene item at +0x18 (hidden for videos shown full screen).
 struct UnkItemHolder {
     u8 pad_0x0[0x18];
     UnkToggle item;
 };
 
-struct UnkStruct_0x128 {
+struct UnkVideoManager {
     u8 pad_0x0[0x10];
     UnkHashNode_f011c4** buckets;
     u32 field_0x18;
@@ -86,7 +86,7 @@ struct UnkStruct_0x128 {
     }
 };
 
-void fn_7100f011c4(UnkStruct_0x128* self, u32 id) {
+void fn_7100f011c4(UnkVideoManager* self, u32 id) {
     if (self->field_0x121)
         return;
     if (UnkListNode* n = self->field_0x80.Find(id)) {

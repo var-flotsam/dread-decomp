@@ -41,10 +41,10 @@ struct UnkInsertRequest_l9b25b0 {
     ActionBlendTime time;                // 0x8
     AnimTimeRef start;                   // 0x18
     UnkInsertFlags_l9b25b0 insertFlags;  // 0x24
-    UnkInsertFlags_l9b25b0 mask;         // 0x28
+    UnkInsertFlags_l9b25b0 layers;       // 0x28
 
-    UnkInsertRequest_l9b25b0(ActionBlendTime time_, AnimTimeRef start_, u32 mask_)
-        : action(-1), time(time_), start(start_), insertFlags(0), mask(mask_) {}
+    UnkInsertRequest_l9b25b0(ActionBlendTime time_, AnimTimeRef start_, u32 layers_)
+        : action(-1), time(time_), start(start_), insertFlags(0), layers(layers_) {}
 };
 static_assert(sizeof(UnkInsertRequest_l9b25b0) == sizeof(ActionInsertRequest), "layout");
 

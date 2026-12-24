@@ -1,6 +1,7 @@
-// Unit 2578 (no reflected class): the sound-id manager's pause (fn_7100f022c4, called by the controller applet). Pausing
-// pauses each playing instance (fn_710021f950) not paused already or in state 7 and keeps it in the paused list at
-// +0xe0; resuming resumes each paused one (fn_710021fa20) and empties the list. Names and layouts are placeholders.
+// Unit 2578 (no reflected class): the video manager's pause (fn_7100f022c4, called by the controller applet).
+// Pausing pauses each playing instance (fn_710021f950) not paused already or in state 7 and keeps it in the
+// paused list at +0xe0; resuming resumes each paused one (fn_710021fa20) and empties the list. Names and
+// layouts are placeholders.
 #include <new>
 
 #include "base/UnkLinkedList.h"
@@ -89,7 +90,7 @@ struct UnkSoundIds_lf022c4 {
 };
 static_assert(__builtin_offsetof(UnkSoundIds_lf022c4, paused) == 0xe0, "");
 
-void fn_7100f022c4(UnkStruct_0x128* manager, bool paused) {
+void fn_7100f022c4(UnkVideoManager* manager, bool paused) {
     UnkSoundIds_lf022c4* self = reinterpret_cast<UnkSoundIds_lf022c4*>(manager);
     if (paused) {
         UnkSoundIdListNode* n = self->field_0x80.head;

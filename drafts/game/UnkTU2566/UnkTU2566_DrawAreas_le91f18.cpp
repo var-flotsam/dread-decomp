@@ -247,8 +247,8 @@ static inline void AddPool_le91f18(const UnkMapGeo_le91f18* geo, CVector2D size,
 
 static inline void* FindActor_le91f18(UnkGameManager* manager, const CStrId& name) {
     const u64 id = name.data->string.key;
-    alignas(8) const u32 kind = g_unk_71727bebb8;
-    return fn_7100deba8c(manager, &id, &kind);
+    alignas(8) const u32 flags = g_unk_71727bebb8;
+    return fn_7100deba8c(manager, &id, &flags);
 }
 
 // A pool's component as the game runs it: its box's centre and size now.

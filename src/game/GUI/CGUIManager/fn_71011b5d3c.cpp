@@ -6,9 +6,9 @@
 #include "game/UnkGuiRoot.h"
 
 UnkGuiDisplayObject* CGUIManager_FindDisplayObjectByPath(UnkGuiRoot* root, const char* const* path) {
-    if (!root->menu)
+    if (!root->root_object)
         return nullptr;
     if (StringBuffer_Differs(reinterpret_cast<char*>(const_cast<const char**>(path)), "[Root]"))
-        return unk_gui::fn_71011d9508(root->menu, path);
-    return root->menu;
+        return unk_gui::fn_71011d9508(root->root_object, path);
+    return root->root_object;
 }

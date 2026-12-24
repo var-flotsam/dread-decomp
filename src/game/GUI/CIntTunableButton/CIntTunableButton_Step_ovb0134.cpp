@@ -81,7 +81,7 @@ void CIntTunableButton_StepTunableValue(UnkIntTunableButton_ovb0134* self, s32 d
     if (UnkTextTable_ovb0134* texts = self->texts) {
         u32 index = self->value;
         fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label),
-                      reinterpret_cast<const char32_t*>(&texts->entries[index]));
+                      reinterpret_cast<const base::global::CStrId&>(texts->entries[index]));
     } else {
         CRntString text("");
         fn_710007f634(&text, self->value);

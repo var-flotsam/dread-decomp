@@ -71,7 +71,7 @@ struct UnkChozoCommanderAI_l454b90 {
 };
 static_assert(__builtin_offsetof(UnkChozoCommanderAI_l454b90, field_0x15eb8) == 0x15eb8, "layout");
 
-// Sends the track with mode 2 and the all-bits mask; the caller owns the two arguments.
+// Sends the track with mode 2 and the mask of all timeline layers; the caller owns the two arguments.
 static inline bool SendTrack(void* target, u64 hash, base::reflection::UnkReflTypeIdArg& mode,
                              base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = 2;

@@ -54,12 +54,13 @@ struct UnkSpriteGridState {
     u8 pad_0x10[0x14];
     f32 field_0x24;
     base::color::CColor4F color;
-    s32 frame;
+    s32 stage_key;
     bool field_0x3c;
     bool field_0x3d;
 };
 static_assert(__builtin_offsetof(UnkSpriteGridState, color) == 0x28, "UnkSpriteGridState placeholder layout");
-static_assert(__builtin_offsetof(UnkSpriteGridState, frame) == 0x38, "UnkSpriteGridState placeholder layout");
+static_assert(__builtin_offsetof(UnkSpriteGridState, stage_key) == 0x38,
+              "UnkSpriteGridState placeholder layout");
 
 struct UnkSpriteGrid {
     virtual void vf_0x0();
@@ -109,8 +110,9 @@ void fn_71011fd234(UnkSpriteGrid* self) {
 
         // The state's anchor point, scaled into its frame and then to the frame's pixels.
         UnkLabelVec2 point = fn_71011f6344(&state->field_0x0);
-        SetPoint(point, fn_71011b810c(state->frame, point));
-        UnkLabelVec2 pixels = reinterpret_cast<UnkFramePixelsFn>(fn_71011b7ec0)(state->frame, &point, false);
+        SetPoint(point, fn_71011b810c(state->stage_key, point));
+        UnkLabelVec2 pixels =
+        reinterpret_cast<UnkFramePixelsFn>(fn_71011b7ec0)(state->stage_key, &point, false);
 
         f32 r = state->color.r * g_unk_710164d1c8;
         f32 g = state->color.g * g_unk_710164d1c8;

@@ -57,6 +57,7 @@ void CDynamicSmartLinkRule_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71726a2fb0, &g_unk_71726a2e78);
     fn_710009ec00(&g_unk_71726a2fb1, fn_710026a6c8());
-    InitVector(&g_unk_71726a2fb8, "base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>", fn_710026a7a4);
+    InitCollection(&g_unk_71726a2fb8, "base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>",
+                   fn_710026a7a4);
     fn_710009ec00(&g_unk_71726a3128, &g_unk_71726a2fb8);
 }

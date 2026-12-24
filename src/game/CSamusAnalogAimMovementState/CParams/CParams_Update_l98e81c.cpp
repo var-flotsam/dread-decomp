@@ -27,16 +27,17 @@ struct UnkDesc16_ovb0004 {
     u64 a, b;
 };
 
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
+// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask of timeline
+// layers.
 struct UnkMoveTransition_ovb0004 {
     s64 id;
     UnkDesc16_ovb0004 desc;
     AnimTimeRef blend;
     u32 field_0x24;
-    u32 mask;
+    u32 layers;
 
     UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
+        : id(-1), desc(d), blend(b), field_0x24(0), layers(m) {}
     UnkMoveTransition_ovb0004()
         : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
                                     g_anim_time_ref_start,

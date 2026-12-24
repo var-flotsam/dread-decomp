@@ -131,10 +131,10 @@ static inline bool FindMaterial_lbd802c(UnkShape_lbd802c* shape, const u64& name
     return fn_7100199d88(shape->model->materials, &name, index);
 }
 
-static inline void* FindObject_lbd802c(UnkGameManager* manager, const CStrId& name, u32 kind) {
+static inline void* FindObject_lbd802c(UnkGameManager* manager, const CStrId& name, u32 flags_value) {
     u64 id;
     alignas(8) u32 flags;
-    u32 value = kind;
+    u32 value = flags_value;
     id = name.data->Key();
     flags = value;
     return fn_7100deba8c(manager, &id, &flags);

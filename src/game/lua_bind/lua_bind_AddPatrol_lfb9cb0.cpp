@@ -148,14 +148,14 @@ struct UnkGraph_lfb9cb0 {
 };
 static_assert(__builtin_offsetof(UnkGraph_lfb9cb0, patrols) == 0x16a8, "UnkGraph_lfb9cb0 layout");
 
-static inline void* FindObject_lfb9cb0(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+static inline void* FindObject_lfb9cb0(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = k;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 static inline bool Contains_lfb9cb0(UnkEntry* polygon, UnkGraphNode_lfb9cb0* node) {

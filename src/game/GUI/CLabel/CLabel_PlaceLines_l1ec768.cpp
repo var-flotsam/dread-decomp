@@ -66,14 +66,14 @@ struct UnkLabelItemState_l1ec768 {
     UnkLabelVec2 scale;
     f32 depth;
     f32 r, g, b, a;
-    s32 frame;  // 0x7fffffff: the parent's
+    s32 stage_key;  // 0x7fffffff: the parent's
     bool field_0x3c;
     u8 field_0x3d;
     u8 field_0x3e;
 
     UnkLabelItemState_l1ec768()
         : anchor{0, 0, UnkGuiPos(0.0f, 0.0f)}, angle(0.0f), width(1.0f), height(1.0f), scale(1.0f, 1.0f), depth(0.0f),
-          r(1.0f), g(1.0f), b(1.0f), a(1.0f), frame(0x7fffffff), field_0x3c(true), field_0x3d(1),
+          r(1.0f), g(1.0f), b(1.0f), a(1.0f), stage_key(0x7fffffff), field_0x3c(true), field_0x3d(1),
           field_0x3e(0) {}
 
     UnkGuiItemState* AsState() { return reinterpret_cast<UnkGuiItemState*>(this); }
@@ -254,7 +254,7 @@ struct UnkLabel_l1ec768 : UnkGuiDisplayObject {
     u32 field_0x338;
 
     UnkFrameOwner* Font() {
-        if (!font && fn_71011cde14(this)->frame != 0x7fffffff && font_id.data != &g_string_pool->empty)
+        if (!font && fn_71011cde14(this)->stage_key != 0x7fffffff && font_id.data != &g_string_pool->empty)
             font = static_cast<UnkFrameOwner*>(CGUIManager_GetOrLoadCachedByPath(g_unk_717271e8f8, &font_id));
         return font;
     }
@@ -315,7 +315,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
     UnkLabel_l1ec768* self = reinterpret_cast<UnkLabel_l1ec768*>(layout);
     s32 reveal = self->reveal;
     auto* state = reinterpret_cast<UnkLabelItemState_l1ec768*>(fn_71011cde14(self));
-    if (state->frame != 0x7fffffff && self->page_count != 0) {
+    if (state->stage_key != 0x7fffffff && self->page_count != 0) {
         fn_71011eec70(self);
         s32 visible_lines = CLabel_GetVisibleLineCount(reinterpret_cast<UnkLabelFontView_b52*>(self));
         UnkFrameOwner* font = self->Font();
@@ -323,7 +323,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
             fn_71011b8724(reinterpret_cast<UnkOwner_71011b8724*>(g_unk_717271e8f8), &self->font_id));
         f32 space_width = (f32)fn_7100147960(font, ' ');
         f32 line_height = self->line_height >= 0 ? (f32)self->line_height : (f32)fn_71001479dc(font, ' ');
-        UnkLabelVec2 scaled = FrameSize(g_unk_717271e8f8, state->frame, space_width, line_height);
+        UnkLabelVec2 scaled = FrameSize(g_unk_717271e8f8, state->stage_key, space_width, line_height);
         UnkVec2Result local = fn_71011cf1b4(self, reinterpret_cast<const UnkVec2Result&>(scaled));
 
         self->char_count = 0;
@@ -370,9 +370,10 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                 line->object->SetField0x1b8(self->field_0x334);
 
                 UnkLabelVec2 framed = fn_71011b810c(
-                    state->frame,
+                    state->stage_key,
                     LinePosition_l1ec768(state, line, fn_71011f61bc(state->AsState(), &line->position), page_top));
-                UnkLabelVec2 screen = ToScreen(state->frame, UnkLabelVec2(0.0f, line->offset_y) + framed, true);
+                UnkLabelVec2 screen = ToScreen(state->stage_key,
+                                                     UnkLabelVec2(0.0f, line->offset_y) + framed, true);
                 UnkLabelVec2 line_scale = state->scale * *fn_71011b7e74(g_unk_717271e8f8);
                 line->object->SetScale(line_scale);
                 line->object->SetPosition(screen, state->depth);
@@ -395,12 +396,12 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                         UnkLabelSource* source = CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, &glyph->id);
                         UnkLabelVec2 size(0.0f, 0.0f);
                         if (source) {
-                            SetPoint(size, fn_7100b82b18(source, state->frame));
+                            SetPoint(size, fn_7100b82b18(source, state->stage_key));
                             if (glyph->scale >= 0.0f)
                                 item.Scale(glyph->scale);
                         } else {
                             UnkLabelVec2 own = glyph->object->size;
-                            SetPoint(size, fn_71011b7f88(state->frame, own));
+                            SetPoint(size, fn_71011b7f88(state->stage_key, own));
                             item.angle = 0.0f;
                         }
                         UnkLabelVec2 extent(size.x * item.scale.x, item.scale.y * size.y);
@@ -410,23 +411,23 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                         item.anchor.offset = position;
                         fn_7100b1c56c(state->AsState(), item.AsState(), item.AsState(), 0xffffffff, 0xffffffff);
 
-                        UnkLabelVec2 center = fn_71011b810c(item.frame, item.anchor.offset);
+                        UnkLabelVec2 center = fn_71011b810c(item.stage_key, item.anchor.offset);
                         UnkLabelVec2 half = extent * 0.5f;
                         center.x = half.x + center.x;
                         center.y = half.y + center.y;
                         if (glyph->kind == 1) {
-                            UnkLabelVec2 drop = fn_71011b8078(state->frame, UnkLabelVec2(0.0f, -1.0f));
+                            UnkLabelVec2 drop = fn_71011b8078(state->stage_key, UnkLabelVec2(0.0f, -1.0f));
                             center.x = drop.x + center.x;
                             center.y = drop.y + center.y;
                         }
-                        UnkLabelVec2 place = ToScreen(item.frame, center, false);
+                        UnkLabelVec2 place = ToScreen(item.stage_key, center, false);
                         place.y += 0.008333f;
                         glyph->object->SetPosition(place, item.depth);
                         glyph->object->SetAngle(-item.angle);
                         if (source && glyph->scale >= 0.0f) {
                             UnkLabelVec2 sized(extent.x, extent.y);
-                            SetPoint(sized, fn_71011b8160(item.frame, sized));
-                            UnkLabelVec2 scale = fn_71011b7f48(item.frame, sized);
+                            SetPoint(sized, fn_71011b8160(item.stage_key, sized));
+                            UnkLabelVec2 scale = fn_71011b7f48(item.stage_key, sized);
                             glyph->object->SetScale(scale);
                         }
                         item.r *= 0.925f;

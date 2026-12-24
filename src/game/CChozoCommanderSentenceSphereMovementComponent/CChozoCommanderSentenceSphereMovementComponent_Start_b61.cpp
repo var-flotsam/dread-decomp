@@ -1,8 +1,8 @@
-// CChozoCommanderSentenceSphereMovementComponent's unit (tools/tu_map.py): after fn_7100ac3880, clears +0x5d8, marks
-// the owner's (+0x30) object at +0x1b8 (+0x64), resets the one at +0x2a0 (fn_71008618cc), copies +0x13c of the
-// definition at +0x5d0 to +0x5dc, runs fn_710045b8e0, clears +0x5e4 and +0x5e8, sets g_unk_7101649730 on the owner's
-// timeline (+0x2e8) to the all-flags mask and registers itself with the game manager under g_unk_71726ca0e8.
-// Names are placeholders.
+// CChozoCommanderSentenceSphereMovementComponent's unit (tools/tu_map.py): after fn_7100ac3880, clears
+// +0x5d8, marks the owner's (+0x30) object at +0x1b8 (+0x64), resets the one at +0x2a0 (fn_71008618cc),
+// copies +0x13c of the definition at +0x5d0 to +0x5dc, runs fn_710045b8e0, clears +0x5e4 and +0x5e8, sets
+// g_unk_7101649730 on the owner's timeline (+0x2e8) to the mask of all timeline layers and registers itself
+// with the game manager under g_unk_71726ca0e8. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCollisionComponent.h"
 #include "game/CProjectileMovement.h"

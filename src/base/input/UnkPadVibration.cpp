@@ -102,17 +102,17 @@ void fn_710006fb30(UnkRumbleManager* self, nn::hid::VibrationDeviceHandle left,
                    nn::hid::VibrationDeviceHandle right);
 
 // What the controller applet pauses: the game (fn_7100132a70), the sound manager (fn_7100108b48) and
-// the scene state (fn_7100f022c4).
+// the video manager (fn_7100f022c4).
 void fn_7100132a70(bool paused);
 struct UnkSoundMgr;
 void fn_7100108b48(UnkSoundMgr* self, bool paused);
-struct UnkStruct_0x128;  // the scene state (src/game/UnkLoadingScreen.cpp)
-void fn_7100f022c4(UnkStruct_0x128* self, bool paused);
+struct UnkVideoManager;  // the video manager (game/UnkTU2578.h)
+void fn_7100f022c4(UnkVideoManager* self, bool paused);
 void fn_710006d55c(UnkPadSet* self);  // the frame's remaining input work
 
-static inline UnkStruct_0x128* PadSceneState() {
+static inline UnkVideoManager* VideoManager() {
     if (!g_unk_7101d47320) {
-        auto* s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        auto* s = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -180,7 +180,7 @@ static inline void ReadStick(const s32* raw, s32* prev_x, s32* prev_y, f32* out,
 
 // Each frame: picks the active pad (the only connected one, or the one input comes from), reads the
 // pads' states and sticks, and when no pad is active shows the controller applet (with the game,
-// its sound and the scene paused) and takes the pad it chooses. As in the original, a pad with
+// its sound and the videos paused) and takes the pad it chooses. As in the original, a pad with
 // neither style bit has its buttons read through a null pointer (the port's one pad is handheld).
 // NON_MATCHING(minor): the same loads, stores, calls and tests, but the pad loop's induction
 // variables are assigned differently (the original addresses the previous styles from the index
@@ -254,7 +254,7 @@ void fn_710006deac(UnkPadSet* self) {
     fn_710006d55c(self);
 }
 
-// Shows the controller applet (with the game, its sound and the scene paused) and takes the pad
+// Shows the controller applet (with the game, its sound and the videos paused) and takes the pad
 // it chooses.
 static inline void ShowApplet(UnkPadSet* self) {
     nn::hid::SetNpadJoyHoldType(static_cast<nn::hid::NpadJoyHoldType>(1));
@@ -267,11 +267,11 @@ static inline void ShowApplet(UnkPadSet* self) {
     arg[5] = 1;  // single mode
     fn_7100132a70(true);
     fn_7100108b48(g_unk_7101d4d820, true);
-    fn_7100f022c4(PadSceneState(), true);
+    fn_7100f022c4(VideoManager(), true);
     alignas(8) u8 result[0x8];
     auto r = nn::hid::ShowControllerSupport(reinterpret_cast<nn::hid::ControllerSupportResultInfo*>(result), support);
     fn_7100132a70(false);
-    fn_7100f022c4(PadSceneState(), false);
+    fn_7100f022c4(VideoManager(), false);
     fn_7100108b48(g_unk_7101d4d820, false);
     if (IsSuccess(r)) {
         u32 chosen = *reinterpret_cast<const u32*>(result + 4);

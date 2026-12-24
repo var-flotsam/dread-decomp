@@ -223,7 +223,7 @@ static inline s32 ItemAmount(UnkInventory* inventory, UnkPropertyEx<>& item) {
 
 static inline void SetLabelText(UnkGuiLabel* label, const char* text) {
     CStrId id(text, true);
-    fn_71011ecfbc(label, reinterpret_cast<const char32_t*>(&id));
+    fn_71011ecfbc(label, id);
 }
 
 static inline void SetDescription(UnkGuiDisplayObject* button, const char* text) {

@@ -1,7 +1,7 @@
 // CAnimationComponent's unit (tools/tu_map.py): the component's track queries and requests. The
 // component's tracks are the object at +0x40 (game/UnkAnimationComponent.h): every track at +0xc8,
 // the tracks now playing at +0xf0. Requests to a track go through fn_7101177044 with a mode, a key
-// and time, a blend descriptor and a guarded all-bits mask (the statics of
+// and time, a blend descriptor and a guarded mask of all timeline layers (the statics of
 // src/game_s2/UnkSpitSend.h). The listener lists at +0x438 are CAnimationComponent_b52.cpp's.
 // Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -119,18 +119,18 @@ static const u64 kMainTrack = 0xf4061ff25a2163d6;
 // ---- Requests -------------------------------------------------------------------------------
 
 // What fn_710070df40 and fn_710070dffc are given: the action, its mode, a blend time, a start,
-// a variant index and a mask; the defaults are the global time and start and the all-bits mask.
+// a variant index and a mask of timeline layers; the defaults are the global time and start and all layers.
 struct UnkAnimRequest {
     void* action;
     UnkFlags_7101176ea8 flags;
     ActionBlendTime time;
     AnimTimeRef start;
     s32 idx;
-    UnkFlags_7101176ea8 mask;
+    UnkFlags_7101176ea8 layers;
 
     UnkAnimRequest()
         : action(nullptr), flags(0), time(DefaultTime()), start(DefaultStart()), idx(-1),
-          mask(base::global::timeline::AllLayers().bits) {}
+          layers(base::global::timeline::AllLayers().bits) {}
 };
 
 bool CanAnimationTrackAcceptRequest(UnkTrack* track, UnkAnimRequest* request);
@@ -156,7 +156,7 @@ bool fn_7101177044(UnkStruct_7101176ea8* self, void* r, s32 idx, void* data, Unk
     request.time = time;
     request.start = start;
     request.idx = idx;
-    request.mask = c;
+    request.layers = c;
     if (!fn_710024fbc8(component))
         request.flags.value |= 0x2000;
     UnkTrack* track = static_cast<UnkTrack*>(data);
@@ -608,10 +608,10 @@ struct UnkActorTarget {
     u8 list_0x4c0[0x28];  // UnkOwner_710070f098
 };
 
-// Adds `value` to the list at +0x4c0 and, when `apply` is set, runs fn_7101178c88 (the counterpart
-// of fn_7101178e08, CAnimationComponent_b52.cpp).
-void fn_710117662c(UnkActorTarget* self, u32 value, u32 extra, bool apply, bool flag, f32 time) {
-    SetKeyEntryInListSortedByValueDesc(reinterpret_cast<UnkOwner_710070f098*>(self->list_0x4c0), value, extra);
+// Sets the entry of `key` to `value` in the list at +0x4c0 and, when `apply` is set, runs fn_7101178c88 (the
+// counterpart of fn_7101178e08, CAnimationComponent_b52.cpp).
+void fn_710117662c(UnkActorTarget* self, u32 key, u32 value, bool apply, bool flag, f32 time) {
+    SetKeyEntryInListSortedByValueDesc(reinterpret_cast<UnkOwner_710070f098*>(self->list_0x4c0), key, value);
     if (apply)
         CAnimationComponent_ResendActionsToAllTracks(reinterpret_cast<UnkAnimationComponent*>(self), flag, time);
 }

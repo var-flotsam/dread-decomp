@@ -31,11 +31,11 @@ struct UnkEntity_l0858c0 {
 // The entity with that name.
 inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& name) {
     u64 key;
-    alignas(8) u32 kind;
-    u32 kind_value = g_unk_71727bebb8;
+    alignas(8) u32 flags;
+    u32 flags_value = g_unk_71727bebb8;
     key = name.data->Key();
-    kind = kind_value;
-    return fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 // The owner of the entity's blackboard, when there is an entity.

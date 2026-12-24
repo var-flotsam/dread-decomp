@@ -53,11 +53,11 @@ static inline f32 Level_l5bf13c(UnkHydrogigaZiplines_l5bf13c* self) {
     return a->level;
 }
 
-// The entity named `name`, looked up with the kind `value`.
+// The entity named `name`, looked up with the flags `value`.
 static inline UnkWeakTarget* FindEntity_l5bf13c(UnkGameManager* manager, const CStrId& name, u32 value) {
     u64 key = name.data->Key();
-    alignas(8) u32 kind = value;
-    return fn_7100debbc8(manager, &key, &kind);
+    alignas(8) u32 flags = value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 void fn_71005bf13c(UnkHydrogigaZiplines_l5bf13c* self) {

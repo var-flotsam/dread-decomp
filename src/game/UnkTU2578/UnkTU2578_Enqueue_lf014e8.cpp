@@ -1,5 +1,5 @@
-// Unit 2578 (no reflected class): appends an id to the sound-id manager's list at +0xb0 unless it is still playing
-// or listed already, loading it first when needed. Names and layouts are placeholders.
+// Unit 2578 (no reflected class): appends an id to the video manager's list at +0xb0 unless it is still
+// playing or listed already, loading it first when needed. Names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkLinkedList.h"
@@ -11,7 +11,7 @@
 class CFilePathStrId;
 struct UnkMedia324;
 struct UnkMediaObject;
-bool fn_7100f00af4(UnkStruct_0x128* self, u32 channel, const CFilePathStrId* path, bool flag);
+bool fn_7100f00af4(UnkVideoManager* self, u32 channel, const CFilePathStrId* path, bool flag);
 u32 fn_710021f2a8(UnkMediaObject* obj, const char* name);
 u32 fn_710021f858(UnkMedia324* self);
 
@@ -131,7 +131,7 @@ static_assert(__builtin_offsetof(UnkSoundIds_lf014e8, loaded) == 0x50, "loaded")
 static_assert(__builtin_offsetof(UnkSoundIds_lf014e8, pending) == 0xb0, "pending");
 static_assert(__builtin_offsetof(UnkSoundIds_lf014e8, enabled) == 0x122, "enabled");
 
-bool fn_7100f014e8(UnkStruct_0x128* manager, u32 channel) {
+bool fn_7100f014e8(UnkVideoManager* manager, u32 channel) {
     UnkSoundIds_lf014e8* self = reinterpret_cast<UnkSoundIds_lf014e8*>(manager);
     if (!self->enabled)
         return false;

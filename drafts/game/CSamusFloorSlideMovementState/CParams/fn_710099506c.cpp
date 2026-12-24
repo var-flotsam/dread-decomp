@@ -26,7 +26,7 @@ struct UnkTrackBlend_ovb0021 {
 };
 
 // What a track request is built from (0x30 bytes): no id, the default time and blend descriptors,
-// no flags and an all-bits mask.
+// no flags and an mask of all timeline layers.
 struct UnkTrackParams_ovb0021 {
     s64 id;
     UnkTrackTime_ovb0021 time;

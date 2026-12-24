@@ -118,7 +118,7 @@ void fn_7101184c9c(void* mode) {
 
     if (!(self->credits && self->credits->target)) {
         UnkGuiDisplayObject* found =
-            fn_71011d99ac(g_unk_717271e8f8->menu, StringCrc64("creditsscreencomposition", 0x18));
+            fn_71011d99ac(g_unk_717271e8f8->root_object, StringCrc64("creditsscreencomposition", 0x18));
         if (found) {
             WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(found));
             AssignRef(&self->credits, handle);
@@ -132,12 +132,12 @@ void fn_7101184c9c(void* mode) {
         fn_71011cf364(Target(self->credits), -1);
         fn_71011cde44(Target(self->credits), 2);
         if (!found && Target(self->credits))
-            fn_71011d968c(g_unk_717271e8f8->menu, Target(self->credits));
+            fn_71011d968c(g_unk_717271e8f8->root_object, Target(self->credits));
     }
 
     fn_71011b6b5c(g_unk_717271e8f8, 0);
     UnkGuiRoot* root = g_unk_717271e8f8;
-    UnkGuiDisplayObject* menu = root->menu;
+    UnkGuiDisplayObject* root_object = root->root_object;
     char name[0x80];
     for (int i = 0; i < 4; i++) {
         sprintf(name, "CreditsSprite_%i", i);
@@ -153,7 +153,7 @@ void fn_7101184c9c(void* mode) {
             }
             self->Sprite(i) = sprite;
         }
-        fn_71011d968c(menu, self->Sprite(i));
+        fn_71011d968c(root_object, self->Sprite(i));
         const UnkCreditsSpriteInfo_l184c9c& info = g_unk_7101cb4de0[i];
         fn_71011f8bdc(self->Sprite(i), CStrId(info.image, true));
         fn_71011cde44(self->Sprite(i), 2);
@@ -177,7 +177,7 @@ void fn_7101184c9c(void* mode) {
                     fn_71011b5598(label_root, label);
             }
         }
-        fn_71011d968c(menu, label);
+        fn_71011d968c(root_object, label);
         fn_71011cde44(label, 2);
         CallVf78(label, -24500, false);
         auto* line = new (AllocateObject(sizeof(UnkCreditsLine_l184c9c), 3)) UnkCreditsLine_l184c9c();
@@ -197,7 +197,7 @@ void fn_7101184c9c(void* mode) {
 
     if (!(self->skip && self->skip->target)) {
         UnkGuiDisplayObject* found =
-            fn_71011d99ac(g_unk_717271e8f8->menu, StringCrc64("SkipCinematicComposition", 0x18));
+            fn_71011d99ac(g_unk_717271e8f8->root_object, StringCrc64("SkipCinematicComposition", 0x18));
         if (found) {
             WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(found));
             AssignRef(&self->skip, handle);
@@ -210,6 +210,6 @@ void fn_7101184c9c(void* mode) {
         CallVf78(reinterpret_cast<UnkGuiDisplayObject*>(self->skip->target), -2000, true);
         fn_71011cde44(Target(self->skip), 2);
         if (!found && Target(self->skip))
-            fn_71011d968c(g_unk_717271e8f8->menu, Target(self->skip));
+            fn_71011d968c(g_unk_717271e8f8->root_object, Target(self->skip));
     }
 }

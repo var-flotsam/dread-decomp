@@ -55,14 +55,14 @@ static inline T* Singleton(T*& instance) {
     return instance;
 }
 
-// The object the game manager knows under a name (the name's CRC64 and the kind g_unk_71727bebb8).
+// The object the game manager knows under a name (the name's CRC64 and the flags g_unk_71727bebb8).
 static inline void* FindByName(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 hash;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     hash = StringCrc64(name, __builtin_strlen(name));
-    kind = kind_value;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = flags_value;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 namespace lua_bind {

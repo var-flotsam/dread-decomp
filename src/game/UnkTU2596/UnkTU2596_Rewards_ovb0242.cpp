@@ -1,6 +1,6 @@
 // Unit 2596 (tools/tu_map.py): the rewards screen. Its text getters (the time and the counters as text
 // from the timer singleton g_unk_71726bc558), the "REWARDS" mode object's constructor and its steps (the
-// per-frame update, the start, the wait for the music/effects, the timed advance). Names and layouts
+// per-frame update, the start, the wait for the video, the timed advance). Names and layouts
 // are placeholders.
 #include <stdio.h>
 #include <string.h>
@@ -38,24 +38,24 @@ using base::global::CStrId;
 
 bool fn_7100f14f80(s32 kind, s32 variant);
 
-// The music manager (as src/base/input/UnkPadVibration.cpp declares it).
-struct UnkStruct_0x128;
+// The video manager (game/UnkTU2578.h).
+struct UnkVideoManager;
 void fn_7100132af0(bool);
 
-static inline UnkStruct_0x128* MusicCold() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManagerCold() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (__builtin_expect(!m, 0)) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
     return m;
 }
 
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* m = g_unk_7101d47320;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
+        m = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -155,15 +155,15 @@ void fn_7100f164ec(UnkRewardsMode_b0242* self, f32 dt) {
 }
 
 void fn_7100f165f4(UnkRewardsMode_b0242* self) {
-    if (fn_7100f00a24(Music(), 0x4b)) {
-        if (fn_7100f0220c(Music(), 0x4b)) {
-            if (fn_7100f00a24(Music(), 0x4b)) {
-                fn_7100f011c4(Music(), 0x4b);
-                fn_7100f00714(Music());
+    if (fn_7100f00a24(VideoManager(), 0x4b)) {
+        if (fn_7100f0220c(VideoManager(), 0x4b)) {
+            if (fn_7100f00a24(VideoManager(), 0x4b)) {
+                fn_7100f011c4(VideoManager(), 0x4b);
+                fn_7100f00714(VideoManager());
                 fn_7100132af0(false);
                 fn_7100132aa0(false);
-                fn_7100f003e8(Music(), 0x2710);
-                fn_7100f01838(Music(), 0x4e);
+                fn_7100f003e8(VideoManager(), 0x2710);
+                fn_7100f01838(VideoManager(), 0x4e);
             }
             self->state = 4;
             fn_7100f17218(self);
@@ -281,9 +281,9 @@ void fn_7100f178b4(UnkRewardsMode_b0242* self) {
     self->timer = 0.0f;
     self->state = 2;
     self->field_0x60 = 0;
-    fn_7100f003e8(Music(), -10000);
-    if (__builtin_expect(!fn_7100f00a24(MusicCold(), 0x4b), 0))
-        fn_7100f01838(Music(), 0x4b);
+    fn_7100f003e8(VideoManager(), -10000);
+    if (__builtin_expect(!fn_7100f00a24(VideoManagerCold(), 0x4b), 0))
+        fn_7100f01838(VideoManager(), 0x4b);
     void* music = MusicManagerCold();
     UnkMusicMode mode;
     mode.kind = 0x4e;

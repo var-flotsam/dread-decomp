@@ -59,7 +59,7 @@ void fn_710118ae80(UnkMenuOwner* self) {
         WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
         AssignRef(&self->field_0xf8, handle);
         fn_71011cde44(Target(handle), 2);
-        fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0xf8));
+        fn_71011d968c(g_unk_717271e8f8->root_object, Target(self->field_0xf8));
     }
 
     // Creates the in-game menu root and registers it with the GUI root under its name.
@@ -68,7 +68,7 @@ void fn_710118ae80(UnkMenuOwner* self) {
         WeakHandle* handle = GetWeakHandle(menu_root);
         AssignRef(&self->field_0xf0, handle);
         fn_71011cde44(Target(handle), 2);
-        fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0xf0));
+        fn_71011d968c(g_unk_717271e8f8->root_object, Target(self->field_0xf0));
         UnkWeakTarget** current = &self->field_0xe8;
         *current = self->field_0xf0 ? self->field_0xf0->target : nullptr;
         fn_7100e02acc(g_unk_7101d47310, Target(self->field_0xf0));

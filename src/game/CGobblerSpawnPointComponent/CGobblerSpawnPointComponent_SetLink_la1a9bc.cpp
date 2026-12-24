@@ -27,7 +27,7 @@ struct UnkLinkHandle_la1a9bc {
 
 struct UnkLinkBase_la1a9bc {
     void** vtable;
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                       // 0x30: 1 not resolved yet, 2 resolved
 
     UnkLinkBase_la1a9bc() {}
@@ -50,7 +50,7 @@ struct UnkLink_la1a9bc : UnkLinkBase_la1a9bc {
             owner.handle.ptr = p;
         }
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     ~UnkLink_la1a9bc() {
         vtable = &g_unk_7101a33fa0[2];
@@ -62,7 +62,7 @@ struct UnkLink_la1a9bc : UnkLinkBase_la1a9bc {
     UnkLink_la1a9bc& operator=(const UnkLink_la1a9bc& other) {
         owner = other.owner;
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         return *this;
     }
     // False when the handle was resolved to a target that is gone.

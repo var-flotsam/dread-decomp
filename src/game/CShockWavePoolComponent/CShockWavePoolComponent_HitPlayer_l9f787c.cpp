@@ -1,6 +1,6 @@
-// CShockWavePoolComponent's unit (1506): the wave reaches the player's actor. It drains the special energy and
-// the energy, sends the actor a damage request unless it is speed-boosting or shinesparking, and ends its optic
-// camouflage. Names and layouts are placeholders.
+// CShockWavePoolComponent's unit (1506): the wave reaches the player's actor. It drains the special energy,
+// blocks the abilities for a while, sends the actor a damage request unless it is speed-boosting or
+// shinesparking, and ends its optic camouflage. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"
@@ -104,14 +104,14 @@ struct UnkShockWavePool_l9f787c {
     u8 pad_0x1ec[0xc];
     bool drains_special_energy;  // 0x1f8
     f32 special_energy_drain;    // 0x1fc
-    bool sets_energy;            // 0x200
-    f32 energy;                  // 0x204
+    bool blocks_abilities;       // 0x200
+    f32 blocked_time;            // 0x204
     u8 pad_0x208[0x3c];
     bool timed;    // 0x244
     f32 hit_time;  // 0x248
     u8 pad_0x24c[0x58];
     bool special_energy_drained;  // 0x2a4
-    bool energy_set;              // 0x2a5
+    bool abilities_blocked;       // 0x2a5
     u8 pad_0x2a6[0x7a];
     f32 timer;   // 0x320
     bool taken;  // 0x324
@@ -222,10 +222,10 @@ void fn_71009f787c(UnkShockWavePool_l9f7774* pool, const base::math::Vector3* di
         if (self->drains_special_energy && !self->special_energy_drained &&
             fn_7100dec788(g_unk_7101d47310) == reinterpret_cast<UnkPlayer*>(actor)) {
             DrainSpecialEnergy(self, actor);
-            if (self->sets_energy && !self->energy_set) {
+            if (self->blocks_abilities && !self->abilities_blocked) {
                 if (void* abilities = fn_7100df5440(g_unk_7101d47310)) {
-                    fn_7100301a08(static_cast<CAbilityComponent*>(abilities), self->energy);
-                    self->energy_set = true;
+                    fn_7100301a08(static_cast<CAbilityComponent*>(abilities), self->blocked_time);
+                    self->abilities_blocked = true;
                 }
             }
         }
