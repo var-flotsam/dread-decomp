@@ -1,3 +1,6 @@
+// UnkTU259 unit: sets up the renderer's camera state for the current screen size: the view rectangle (centred,
+// or from the top when full), a render target of the scaled size and the quad's four texture corners. Names and
+// layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU179.h"
@@ -31,21 +34,20 @@ void fn_710019c2ac(UnkQuadTarget* self);
 
 #define UNK_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001c9550(UnkGfxQ2_b0154* self, bool full) {
     fn_7100132fc0();
     fn_7100132fd0();
     f32 width = (f32)fn_7100132f80();
     f32 scale_x = fn_7100133000();
+    scale_x *= width;
     f32 height = (f32)fn_7100132f90();
     f32 scale_y = fn_7100133000();
-    u32 view_w = UNK_MIN(fn_7100132fc0(), fn_7100132f80());
-    scale_x *= width;
     scale_y *= height;
-    UnkCamState_b0154q* cam = &self->cam;
-    u32 view_h = UNK_MIN(fn_7100132fd0(), fn_7100132f90());
     u32 target_w = (u32)scale_x;
     u32 target_h = (u32)scale_y;
+    u32 view_w = UNK_MIN(fn_7100132fc0(), fn_7100132f80());
+    UnkCamState_b0154q* cam = &self->cam;
+    u32 view_h = UNK_MIN(fn_7100132fd0(), fn_7100132f90());
     u32 x = (fn_7100132fc0() - view_w) >> 1;
     u32 y = full ? 0 : (fn_7100132fd0() - view_h) >> 1;
     cam->field_0x518 = view_w;
@@ -54,17 +56,23 @@ void fn_71001c9550(UnkGfxQ2_b0154* self, bool full) {
     cam->field_0x51c = view_h;
     cam->field_0x520 = 0.0f;
     cam->field_0x524 = 1.0f;
+    u32 zero_a;
+    u32 zero_b;
+    CVector2D corner;
     if (cam->target) {
         fn_710015c250(cam->target);
         cam->target = nullptr;
     }
-    fn_710015c1e0(&cam->target, target_w, target_h, 3, 2);
-    u32 zero_a = 0;
-    u32 zero_b = 0;
-    fn_71001606c0(fn_710015c450(reinterpret_cast<UnkBoundTarget*>(cam->target)), &zero_a, &zero_b);
-    fn_710019c124(cam->quad, 0, CVector2D{0.0f, 0.0f});
-    fn_710019c124(cam->quad, 1, CVector2D{1.0f, 0.0f});
-    fn_710019c124(cam->quad, 2, CVector2D{0.0f, 1.0f});
-    fn_710019c124(cam->quad, 3, CVector2D{1.0f, 1.0f});
+    // The format has an 8-byte slot of its own in the original.
+    alignas(8) s32 format = 2;
+    fn_710015c1e0(&cam->target, target_w, target_h, 3, format);
+    UnkBoundTarget* target = reinterpret_cast<UnkBoundTarget*>(cam->target);
+    zero_a = 0;
+    zero_b = 0;
+    fn_71001606c0(fn_710015c450(target), &zero_a, &zero_b);
+    fn_710019c124(cam->quad, 0, corner = CVector2D{0.0f, 0.0f});
+    fn_710019c124(cam->quad, 1, corner = CVector2D{1.0f, 0.0f});
+    fn_710019c124(cam->quad, 2, corner = CVector2D{0.0f, 1.0f});
+    fn_710019c124(cam->quad, 3, corner = CVector2D{1.0f, 1.0f});
     fn_710019c2ac(cam->quad);
 }

@@ -16,6 +16,7 @@
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -55,8 +56,8 @@ struct UnkHitTarget_l10893c {
 
 struct UnkHitOwner_l10893c {
     u8 pad_0x0[0x38];
-    base::math::Matrix44 transform;  // 0x38
-    u8 pad_0x78[0x208];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x1ec];
     void* fx_object;  // 0x280
 };
 static_assert(__builtin_offsetof(UnkHitOwner_l10893c, fx_object) == 0x280, "layout");
@@ -72,7 +73,6 @@ struct UnkHitMessage_l10893c {
     base::math::Vector3 direction;  // 0x20
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10893c* hit) {
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     if (!target)
@@ -88,12 +88,12 @@ void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10
     base::math::Vector3 position = hit->position;
     f32 nx = dx * inv;
     f32 ny = dy * inv;
-    f32 angle = atan2f(ny, nx);
+    base::math::Vector3 angles(0.0f, -1.5707964f, atan2f(ny, nx));
 
     UnkModelManager* manager = ModelManager();
     const CFilePathStrId& path = fn_710092f204(melee, 5);
     base::math::Vector3 at = position;
-    base::math::Vector3 rotation(0.0f, -1.5707964f, angle);
+    base::math::Vector3 rotation = angles;
     base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &path, false, true);
     if (fx) {
@@ -107,15 +107,15 @@ void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10
     }
 
     UnkHitOwner_l10893c* owner = self->owner;
-    const base::math::Matrix44& m = owner->transform;
-    base::math::Vector3 local(position.x - m.m[3], position.y - m.m[7], position.z - m.m[11]);
+    base::math::Vector3 local = position - owner->transform.GetTranslation();
     UnkMatrix44Words inverse =
-        CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(&owner->transform)));
+        CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&owner->transform.GetMatrix()));
     fn_710007839c(reinterpret_cast<base::math::Matrix44*>(&inverse));
     base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &local);
     local = moved;
+    void* object = self->owner->fx_object;
     base::math::Vector3 offset = moved;
-    base::math::Vector3 turn(0.0f, -1.5707964f, angle);
-    fn_710115217c(self->owner->fx_object, fx, 0, 4, &g_empty_str_id, reinterpret_cast<const CVector3D&>(offset),
+    base::math::Vector3 turn = angles;
+    fn_710115217c(object, fx, 0, 4, &g_empty_str_id, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(turn), nullptr);
 }

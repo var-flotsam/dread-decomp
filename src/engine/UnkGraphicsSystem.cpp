@@ -625,17 +625,12 @@ static inline void ResetOverlayProgram(UnkGraphicsSystem* self) {
     self->field_0x317af70 = nullptr;
 }
 
-// The fn_71001cdd74 (src/game_lo/fn_71001cdd74.cpp) view of this object.
-struct UnkStruct_71001cdd74;
-
 // Switches the overlay mode (2D drawing over the scene) on or off, or refreshes it when `refresh`
 // is set: the render states for each mode, and on entry the overlay program and its uniforms.
-// NON_MATCHING(functional): Operations differ from the original (the declaration in src/game_lo/fn_71001cdd74.cpp types the object as that file's struct and the two flags as words, where the original takes bools; with words Clang tests `refresh` before comparing the mode and lays the leaving path out first, and through the pointer cast the large offsets no longer share base registers); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_71001cafa0(UnkStruct_71001cdd74* owner, s32 enable_arg, s32 refresh, s32 program_key) {
-    UnkGraphicsSystem* self = reinterpret_cast<UnkGraphicsSystem*>(owner);
-    bool enable = enable_arg & 1;
+// NON_MATCHING(minor): order: the stores that clear the fields at +0x317add8 and +0x317ae00 come in another order.
+void fn_71001cafa0(UnkGraphicsSystem* self, bool enable, bool refresh, s32 program_key) {
     bool was = self->field_0x3183667;
-    if (was != enable || (refresh & 1)) {
+    if (was != enable || refresh) {
         self->field_0x3183667 = enable;
         if (enable) {
             if (self->field_0x317af78 != program_key)
@@ -1254,7 +1249,7 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
     self->field_0x317aa20 = camera;
     fn_710019c198(camera, false);
     fn_71001c9550(reinterpret_cast<UnkGfxQ2_b0154*>(self), settings ? settings->height_shift != 0 : false);
-    fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 1, 0);
+    fn_71001cafa0(self, false, true, 0);
 
     // Indices for quads: 0, 1, 2, 0, 2, 3 for each four vertices.
     base::IAllocator* allocator = GetDefaultAllocator();

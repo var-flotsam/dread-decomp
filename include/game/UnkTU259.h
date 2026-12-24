@@ -20,7 +20,6 @@ struct UnkGlobal_710b372a98;
 struct UnkMaskedEntry_b67a1;
 struct UnkRenderTargetA1;
 struct UnkDrawGather259;
-struct UnkStruct_71001cdd74;
 void fn_71001cdba4(UnkRenderTargetA1* target, void* block);
 void fn_71001cb604(UnkRenderTargetA1* target, u32 a, void* b, void* c, void* d, void* e);
 void fn_71001cdd18(UnkRenderTargetA1* target);
@@ -30,7 +29,7 @@ void fn_71001cde48(UnkRenderTargetA1* target);
 // Runs one draw pass (`pass`: 1, 0xe, 0x10, 0x1f, ...); `full` runs the per-object pass. The last
 // argument is never read.
 void fn_71001cde84(UnkRenderTargetA1* target, u32 pass, bool full, bool unused);
-void fn_71001cafa0(UnkStruct_71001cdd74* self, s32 a, s32 b, s32 c);
+void fn_71001cafa0(UnkGraphicsSystem* self, bool enable, bool refresh, s32 program_key);
 void fn_71001cc550(UnkRenderTargetA1* target, u32 a, u32 b, u32 c);
 void fn_71001cc570(UnkRenderTargetA1* target);
 void fn_71001ce704(UnkRenderTargetA1* target, u32 value);
