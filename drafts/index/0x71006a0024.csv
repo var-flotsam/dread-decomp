@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006a0024,468,drafts/game/CScourgeAIComponent/CScourgeAIComponent_Cone_l6a0024.cpp,registers or order,81.2,22,laneb1,schedule of the corner arithmetic after RotateVec2ByAngle (the original loads the origin point before the seco

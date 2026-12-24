@@ -18,3 +18,4 @@ extern void* g_unk_7101a23040[];  // the vtable of the member at +0x3f0
 void fn_710031c208(UnkSmLockon_A1_b64*);
 extern const base::global::CStrId g_unk_71726af978 __attribute__((visibility("hidden")));
 UnkLockOnTarget_A5_b68* fn_710031ca1c(u64 key);
+extern void* g_unk_7101a23080[];

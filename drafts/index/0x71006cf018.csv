@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006cf018,1348,drafts/game/CTakumakuDashAttack/CTakumakuDashAttack_Strike_l6cf018.cpp,control flow,96.1,13,laneb3,13 instructions; all one test: the original keeps `hits` (w24) uninverted and tests hits; then the animation;

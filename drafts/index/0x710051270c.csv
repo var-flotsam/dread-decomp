@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710051270c,1160,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_Chase_l51270c.cpp,control flow,36.0,185,lanea2,first 96 instructions match; later one branch fewer and 2 instructions more (likely reach += 50 becomes a sele
+0x710051270c,1160,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_Chase_l51270c.cpp,control flow,47.1,153,lanea4,one test: the original branches round reach += 50 (cbz); ours becomes a select; which also reorders the box ar

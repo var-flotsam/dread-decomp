@@ -21,6 +21,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU2704.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -31,7 +32,7 @@ using base::math::Matrix44;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-extern bool g_unk_7172a05e7a;
+extern u8 g_unk_7172a05e7a;
 extern f32 g_unk_7101cb1dbc;
 
 // The areas an actor may be kept to.
@@ -58,8 +59,6 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 UnkArea_l101dec* fn_7101119c90(UnkAIGroup_g* group);
 UnkArea_l101dec* fn_7101102fd8(UnkAI_l101c44* self);
-bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point,
-                   UnkAIPathCandidates* candidates);
 
 // The parameters of the AI's current mode.
 struct UnkStepParams_l101dec {
@@ -295,6 +294,23 @@ static inline f32 Radius(const UnkActor* actor) {
     return actor->field_0x1f8 ? fn_7100977b20(actor->field_0x1f8) : actor->field_0x37c;
 }
 
+// Whether the owner's body comes within the reach of a place, given by the way to it.
+static inline bool IsWithin(f32 reach, const CVector3D& away, const UnkActor* owner) {
+    if (!(reach > -0.001f))
+        return false;
+    const f32 distance = LengthSq(away);
+    const f32 sum = reach + Radius(owner);
+    return distance < sum * sum;
+}
+
+// Keeps the reason when a check fails, and gives the check's result back.
+static inline bool Checked(bool passes, UnkStepState_l101dec* state, u32 reason) {
+    if (passes)
+        return true;
+    state->reason = reason;
+    return false;
+}
+
 void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_, bool flag, s32* state_, f32 dt) {
     UnkStepState_l101dec* state = reinterpret_cast<UnkStepState_l101dec*>(state_);
     state->reason = 15;
@@ -323,7 +339,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
     const bool any_time = params.field_0x10;
     const bool in_play = fn_7100df5740(g_unk_7101d47310);
     if (!certain && !gone && !any_time && in_play) {
-        const bool skip = forced_out || g_unk_7172a05e7a;
+        const bool skip = forced_out || g_unk_7172a05e7a != 0;
         bool wait = true;
         if (!skip && !(self->field_0x1114 < g_unk_7101cb1dbc) &&
             (state->state == 0 || state->state == 2 || state->state == 3)) {
@@ -351,15 +367,13 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
     const f32 along = Dot(away, Plain(facing));
     const bool in_front = !(along < -0.001f);
     if (!gone && ok && !certain && params.field_0x18) {
-        if (!in_front) {
-            state->reason = 4;
-            ok = false;
-        }
+        ok = Checked(in_front, state, 4);
     }
     if (params.field_0x50 > 0.0f && params.field_0x54 > 0.0f) {
         const bool outside = !(LengthSq(away) <= params.field_0x50 * params.field_0x50);
+        const bool reset = outside || in_front;
         const f32 time = state->time_behind + dt;
-        state->time_behind = outside || in_front ? 0.0f : time;
+        state->time_behind = reset ? 0.0f : time;
         if ((state->reason == 4 || ok) && !gone && !certain && !in_front) {
             if (state->time_behind >= params.field_0x54) {
                 ok = true;
@@ -370,10 +384,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
         }
     }
     if (!gone && ok && !certain && params.field_0x37) {
-        if (!self->field_0x3f) {
-            state->reason = 7;
-            ok = false;
-        }
+        ok = Checked(self->field_0x3f, state, 7);
     }
     if (!gone && ok && !certain && params.keeps_to_area) {
         UnkArea_l101dec* area;
@@ -381,7 +392,9 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             area = fn_7101102fd8(self);
         else
             area = SpawnArea(self->owner);
-        bool own = self->field_0x112c > 0.0f && params.field_0x3a && self->field_0x112c < params.field_0x3c;
+        bool own = false;
+        if (self->field_0x112c > 0.0f && params.field_0x3a)
+            own = self->field_0x112c < params.field_0x3c;
         UnkStepSpawn_l101dec* spawn = Spawn(self->owner);
         if (!own && spawn && spawn->field_0x278 >= 0.0f)
             own = state->time_inside > spawn->field_0x278;
@@ -389,10 +402,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             area = fn_7101102fd8(self);
         if (area) {
             UnkPlanePoint_l101dec place(target_pos);
-            if (!area->Contains(place)) {
-                state->reason = 8;
-                ok = false;
-            }
+            ok = Checked(area->Contains(place), state, 8);
         }
     }
     if (!gone && ok && !certain && params.field_0x2c) {
@@ -405,7 +415,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             if (UnkStepSubArea_l101dec* current = SubAreaManager()->current) {
                 base::global::CRntVector<UnkRecB_b189*> areas(0xf);
                 if (FindSubAreas(SubAreaManager(), &areas, UnkPlanePoint_l101dec(Position(self->owner)))) {
-                    for (UnkRecB_b189 **it = areas.begin(), **end = areas.end(); it != end && !found; ++it) {
+                    for (UnkRecB_b189 **it = areas.begin(), **end = areas.end(); !found && it != end; ++it) {
                         if (SubAreaId(*it) == current->id)
                             found = true;
                     }
@@ -413,45 +423,29 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
                 areas.Free();
             }
         }
-        if (!found) {
-            state->reason = 5;
-            ok = false;
-        }
+        ok = Checked(found, state, 5);
     }
     if (!gone && ok && !certain) {
-        if (!(LengthSq(Away(target_pos, self->owner)) < params.range * params.range)) {
-            state->reason = 6;
-            ok = false;
-        }
+        ok = Checked(LengthSq(Away(target_pos, self->owner)) < params.range * params.range, state, 6);
     }
     if (!gone && ok && !certain && params.needs_sight) {
-        if (!self->vf_0x448(params.sight_mode, &g_unk_7101647780, &g_unk_7101647780, 3, params.sight_parts, &target_pos,
-                            nullptr)) {
+        if (self->vf_0x448(params.sight_mode, &g_unk_7101647780, &g_unk_7101647780, 3, params.sight_parts, &target_pos,
+                           nullptr)) {
+            ok = true;
+        } else {
             state->reason = 0;
             ok = false;
         }
     }
     if (!gone && ok && !certain && params.field_0x1a) {
-        if (!IsPartial(self->field_0x112c)) {
-            state->reason = 1;
-            ok = false;
-        }
+        ok = Checked(IsPartial(self->field_0x112c), state, 1);
     }
-    if (ok && fn_7101053a7c(g_unk_7101d47310->field_0x1040)) {
-        state->reason = 0;
-        ok = false;
-    }
+    ok = ok && Checked(!fn_7101053a7c(g_unk_7101d47310->field_0x1040), state, 0);
     if (!gone && ok && !certain && params.field_0x1b) {
-        if (!self->field_0x3e) {
-            state->reason = 2;
-            ok = false;
-        }
+        ok = Checked(self->field_0x3e, state, 2);
     }
     if (!gone && ok && !certain && params.field_0x1c) {
-        if (!IsPartial(self->field_0x112c) && !IsPartial(self->field_0x13d8)) {
-            state->reason = 3;
-            ok = false;
-        }
+        ok = Checked(IsPartial(self->field_0x112c) || IsPartial(self->field_0x13d8), state, 3);
     }
     if (!gone && ok && !certain && params.field_0x41) {
         // The same, going through all of them.
@@ -466,16 +460,20 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             }
             areas.Free();
         }
-        if (!found) {
+        if (found) {
+            ok = true;
+        } else {
             state->reason = 13;
-            forced_out |= params.field_0x42;
+            forced_out = forced_out || params.field_0x42;
             ok = false;
         }
     }
     if (!gone && ok && !certain && params.needs_path) {
         UnkOffsetScratch_b65a4 path;
-        if (!self->field_0x19c0 &&
-            !fn_7101103080(reinterpret_cast<UnkAIComponent_CAIComponent*>(self), &path, nullptr, nullptr)) {
+        if (self->field_0x19c0 ||
+            fn_7101103080(reinterpret_cast<UnkAIComponent_CAIComponent*>(self), &path, nullptr, nullptr)) {
+            ok = true;
+        } else {
             state->reason = 7;
             ok = false;
         }
@@ -492,7 +490,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
                     for (UnkStepMember_l101dec **it = group->members, **end = it + group->count; it != end; ++it) {
                         UnkStepMember_l101dec* member = *it;
                         if (!member || !member->actor ||
-                            reinterpret_cast<UnkActor*>(member->actor) == self->owner)
+                            self->owner == reinterpret_cast<UnkActor*>(member->actor))
                             continue;
                         UnkAI_l101c44* ai = member->actor->ai;
                         if (!ai || reinterpret_cast<ReflectedObject*>(ai)->refl_GetDynamicClass() !=
@@ -527,14 +525,8 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
         if (!forced_out && !(self->field_0x112c >= 0.001f && self->field_0x112c <= 0.1f)) {
             bool held = false;
             if (!(ReadBool(&self->blackboard, g_unk_71726b7cb8, GameManagerIdTable().field_0x8e8, &held) && held)) {
-                const f32 reach = along < -0.001f ? params.reach_back : params.reach_front;
-                bool close = false;
-                if (reach > -0.001f) {
-                    const f32 distance = LengthSq(away);
-                    const f32 sum = reach + Radius(self->owner);
-                    close = distance < sum * sum;
-                }
-                if (!close && !self->idle) {
+                if (!IsWithin(along < -0.001f ? params.reach_back : params.reach_front, away, self->owner) &&
+                    !self->idle) {
                     const f32 time = fn_71011037bc(self, &params);
                     near = time > 0.0f && state->time_near < time;
                 }
@@ -550,7 +542,7 @@ void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params_,
             state->place = Position(self->owner);
             next = 0;
         }
-    } else if (!forced_out && self->idle && params.field_0xc > 0.001f && state->time_idle < params.field_0xc) {
+    } else if (self->idle && !forced_out && params.field_0xc > 0.001f && state->time_idle < params.field_0xc) {
         state->time_idle += dt;
         next = 3;
     } else {

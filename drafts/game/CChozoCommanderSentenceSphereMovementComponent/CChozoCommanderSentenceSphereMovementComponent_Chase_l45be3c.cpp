@@ -80,7 +80,8 @@ void fn_710045be3c(UnkSentenceSphere_l45be3c* self, f32 dt) {
         CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(reinterpret_cast<UnkSentenceSphereMovement_ovb0135*>(self));
     }
 
-    UnkVec3Bits target = CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition(reinterpret_cast<UnkClamper*>(self));
+    UnkVec3Bits clamped = CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition(reinterpret_cast<UnkClamper*>(self));
+    Vector3& target = reinterpret_cast<Vector3&>(clamped);
     Vector3 position = self->owner->xform.GetTranslation();
     Vector3 offset(target.x - position.x, target.y - position.y, target.z - position.z);
     f32 goal_x = target.x;
@@ -88,21 +89,23 @@ void fn_710045be3c(UnkSentenceSphere_l45be3c* self, f32 dt) {
     f32 distance = Length(offset);
 
     f32 speed = Length(self->velocity);
+    Vector3 origin = self->owner->xform.GetTranslation();
+    origin.z = 0.0f;
     f32 inv_speed = 1.0f / speed;
     Vector3 heading(inv_speed * self->velocity.x, inv_speed * self->velocity.y, inv_speed * self->velocity.z);
 
     // On the way to the target the sphere stays above the blocking actor.
-    Vector3 origin = self->owner->xform.GetTranslation();
-    origin.z = 0.0f;
     Vector3 dir = heading;
     target.z = 0.0f;
     if (self->blocker && self->blocker->actor) {
         Vector3 blocker = self->blocker->actor->xform.GetTranslation();
         if (((origin.x > blocker.x && goal_x < blocker.x) || (origin.x < blocker.x && goal_x > blocker.x)) &&
             goal_y < blocker.y + 410.0f + self->radius) {
+            target = blocker;
+            target.z = 0.0f;
             goal_x = blocker.x;
             goal_y = self->radius + 410.0f + blocker.y;
-            target = UnkVec3Bits::CopyBits(blocker.x, goal_y, 0.0f);
+            target.y = goal_y;
         }
     }
 
@@ -118,6 +121,10 @@ void fn_710045be3c(UnkSentenceSphere_l45be3c* self, f32 dt) {
     // Turn to the side of the velocity the target is on.
     f32 side = Dot(to, Cross(dir, -Vector3(0.0f, 0.0f, 1.0f)));
     Vector3 turned = RotateVec3AboutZ(dir, side < 0.0f ? -step : step);
-    turned.z = 0.0f;
-    self->velocity = Vector3(speed * turned.x, speed * turned.y, speed * turned.z);
+    f32 velocity_z = speed * 0.0f;
+    f32 velocity_y = speed * turned.y;
+    f32 velocity_x = speed * turned.x;
+    self->velocity.x = velocity_x;
+    self->velocity.y = velocity_y;
+    self->velocity.z = velocity_z;
 }

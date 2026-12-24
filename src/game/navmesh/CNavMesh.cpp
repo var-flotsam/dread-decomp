@@ -28,6 +28,7 @@
 #include "game/UnkTU374.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU55.h"
+#include "game/navmesh/UnkNavMeshIdList.h"
 #include "game/UnkTU56.h"
 #include "game/malloc.h"
 #include "game/navmesh/CDynamicSmartLinkRules.h"
@@ -86,30 +87,6 @@ struct UnkNavMeshEdgeLayout {
     u8 neighbour_side;   // +0x4
     u8 pad_0x5[3];
     f32 width;           // +0x8
-};
-
-// A list of up to N cell ids. Its copy constructor copies only the used entries; destroying it
-// empties it.
-template <u32 N>
-struct UnkNavMeshIdList {
-    u32 count;
-    u16 ids[N];
-
-    UnkNavMeshIdList() : count(0) {}
-    UnkNavMeshIdList(const UnkNavMeshIdList& other) {
-        u32 n = other.count;
-        __builtin_memcpy(ids, other.ids, (u64)n * sizeof(u16));
-        count = n;
-    }
-    ~UnkNavMeshIdList() { count = 0; }
-
-    u16* begin() { return ids; }
-    u16* end() { return ids + count; }
-    bool Contains(u16 id) { return std::find(begin(), end(), id) != end(); }
-    void Push(u16 id) {
-        ids[count] = id;
-        count = count + 1;
-    }
 };
 
 // The cells a walk has passed through (passed by value).
@@ -291,11 +268,6 @@ struct UnkNavMeshRayProbe {
     UnkNavMeshHit* hit;
     f32* hit_distance;
     UnkNavMeshVisitor* visitor;
-};
-
-struct UnkNavMeshBox {
-    CVector2D min;
-    CVector2D max;
 };
 
 void fn_710027c298(UnkNavMeshVisitor* self, u16 cell, u8 side);
@@ -623,8 +595,6 @@ bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags
     }
     return true;
 }
-
-void fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, u32, u32, UnkNavMeshIdList<1024>* out);
 
 // The side nearest to `point` that passes the filters, searched over the cells reachable from the
 // one under the point without leaving the box the four probes (up, down, left and right, each at

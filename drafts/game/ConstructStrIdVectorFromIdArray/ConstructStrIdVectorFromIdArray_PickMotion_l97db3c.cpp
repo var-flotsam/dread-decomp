@@ -91,11 +91,10 @@ bool fn_710097db3c(UnkMotionPicker_l97db3c* self, base::global::CStrId* out_id, 
     UnkStruct_7101176ea8* animations = Owner_l97db3c(self)->animations;
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);
+    const base::global::CStrId* best = nullptr;
     f32 best_error = 3.4028235e38f;
     Vector3 best_scale(0.0f, 0.0f, 0.0f);
-    const base::global::CStrId* best = nullptr;
-    const base::global::CStrId* id = list->data;
-    do {
+    for (const base::global::CStrId* id = list->data; id != list->data + list->count; ++id) {
         reinterpret_cast<UnkResetMotionFn_l97db3c>(fn_71007143c8)(&motion,
                                                                   UnkFlags_71007142e8(UnkFlagsAll_71007142e8()));
         UnkTimeline* timeline =
@@ -103,19 +102,19 @@ bool fn_710097db3c(UnkMotionPicker_l97db3c* self, base::global::CStrId* out_id, 
         UnkMotionTracks* tracks = timeline->tracks;
         UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
         fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
-        const CVector3D wanted = self->offset * reach;
+        const CVector3D offset = self->offset;
         // The motion's move along the offset.
         const CVector3D move = {along.x * motion.xform.m[2][3], along.y * motion.xform.m[1][3],
                                 along.z * motion.xform.m[0][3]};
-        Vector3 scale(Ratio_l97db3c(wanted.x, move.x), Ratio_l97db3c(wanted.y, move.y),
-                                  Ratio_l97db3c(wanted.z, move.z));
+        const Vector3 scale(Ratio_l97db3c(offset.x * reach, move.x), Ratio_l97db3c(offset.y * reach, move.y),
+                            Ratio_l97db3c(offset.z * reach, move.z));
         f32 error = fabsf(1.0f - (scale.x * scale.x + scale.y * scale.y + scale.z * scale.z));
         if (!best || error < best_error) {
-            best_error = error;
-            best = id;
             best_scale = scale;
+            best = id;
+            best_error = error;
         }
-    } while (++id != list->data + list->count);
+    }
 
     *out_id = *best;
     *out_scale = best_scale;

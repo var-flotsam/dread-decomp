@@ -19,3 +19,5 @@ void fn_710105383c(void* effects);
 // Fades the screen to a colour at `alpha` over `duration`, after `delay` (none: at once).
 void fn_7101053c14(void* fx, f32 delay, f32 duration, const base::math::CVector3D* color, f32 alpha);
 void fn_7101053968(void* effects, base::math::Vector3* a, base::math::Vector3* b, f32 x, f32 y, f32 z);
+struct UnkScreenFadeState_b48a3;
+bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);

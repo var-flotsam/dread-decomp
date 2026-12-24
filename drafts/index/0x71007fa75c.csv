@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007fa75c,1160,drafts/game/CFrozenComponent/fn_71007fa75c.cpp,control flow,24.5,215,lean-r2kd,block placement: string-id cleanup placed at the end instead of after the freeze-in-frame path; node lookup ha
+0x71007fa75c,1160,drafts/game/CFrozenComponent/CFrozenComponent_Unfreeze_l7fa75c.cpp,match,100.0,0,lanea4,every byte matches; but only with an unused; unset local (a string id nothing uses) that places the ids' release after the freeze-in-frame path; that form is not allowed; and the real object it stands for is not known

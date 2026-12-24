@@ -25,7 +25,6 @@
 
 struct UnkWideStr_0x20;
 
-void fn_7100108afc(UnkSoundMgr* manager, u32 kind, f32 time, f32 delay);
 const u64* fn_7100ddb6b0(u32 kind, bool alternate);
 
 struct UnkResultsText_ldd6328 {

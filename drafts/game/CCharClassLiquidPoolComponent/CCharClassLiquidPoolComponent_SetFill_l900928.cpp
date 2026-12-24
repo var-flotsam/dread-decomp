@@ -139,7 +139,7 @@ void fn_7100900928(UnkLiquidPoolLevel* pool, f32 fill) {
 
     base::math::Vector3 scale = model->xform.GetScale();
     scale.y = fill;
-    fn_71001435f0(self->model, &scale);
+    fn_71001435f0(reinterpret_cast<UnkModel*>(self->model), &scale);
 
     UnkLiquidShape_l900928* shape = self->shape;
     s32 kind = shape->GetKind();

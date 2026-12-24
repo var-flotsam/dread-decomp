@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
@@ -19,8 +20,6 @@ using base::math::Vector3;
 
 struct UnkMorphBallMovement_293c;
 struct UnkMorphBallStep_293c;
-
-extern void* g_unk_7101a23080[];
 
 namespace {
 

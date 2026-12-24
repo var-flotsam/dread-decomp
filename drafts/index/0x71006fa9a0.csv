@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006fa9a0,796,drafts/game/MoveConstructObjectRegistry/MoveConstructObjectRegistry_FindNearest_l6fa9a0.cpp,control flow,17.6,163,lanec3,an extra copy of the local vector's data pointer in the append loop (three values; original two); which moves
+0x71006fa9a0,796,drafts/game/MoveConstructObjectRegistry/MoveConstructObjectRegistry_FindNearest_l6fa9a0.cpp,control flow,17.4,164,lanec8,the extra copy of the vector's data pointer is gone (append with the data pointer read once before the growth test; plain free); left is register allocation in the append loop: the original spills force and hoists the constant 10; ours keeps force and copies the capacity on the no-growth path; and t

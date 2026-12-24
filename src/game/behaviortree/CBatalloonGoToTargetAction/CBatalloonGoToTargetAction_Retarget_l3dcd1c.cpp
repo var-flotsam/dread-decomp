@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 #include <stdlib.h>
+#include "game/UnkTU2702.h"
 #include "types.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -13,7 +14,6 @@
 struct UnkAIComponent_CAIComponent;
 struct UnkAIPathPoint_CAIComponent;
 struct UnkAIPathCandidates;
-bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point, UnkAIPathCandidates* candidates);
 
 // The Batalloon's char class: the delay range and its cap.
 struct UnkBatalloonCharClass : base::reflection::ReflectedObject {

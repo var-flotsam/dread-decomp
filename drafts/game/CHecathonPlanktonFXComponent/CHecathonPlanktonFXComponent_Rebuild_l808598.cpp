@@ -175,22 +175,25 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
         new (&floors.items()[floors.count]) UnkFloorEdge_l808598(seg);
         ++floors.count;
         // The emitter whose segment shares more than an end with the edge, else the first free one.
-        UnkPlanktonEmitter_l808234* emitter = nullptr;
         s32 free = -1;
-        for (u64 j = 0; j < 10; ++j) {
+        s32 found = -1;
+        for (u32 j = 0; j < 10; ++j) {
             u32 overlaps = fn_710012be70(&self->emitters.At(j).segment, &seg, nullptr, true, 0.0f);
             if (overlaps && (SamePoint_l808598(&self->emitters.At(j).segment.start, &seg.end) ||
                              SamePoint_l808598(&self->emitters.At(j).segment.end, &seg.start)))
                 overlaps = 0;
             bool used = self->emitters.At(j).field_0x1c8;
             if (overlaps) {
-                emitter = &self->emitters.At(j);
+                found = j;
                 break;
             }
             if (!used && free == -1)
                 free = j;
         }
-        if (!emitter && free != -1)
+        UnkPlanktonEmitter_l808234* emitter = nullptr;
+        if (found != -1)
+            emitter = &self->emitters.At(found);
+        else if (free != -1)
             emitter = &self->emitters.At(free);
         f32 length = SquaredLength(Sub(seg.end, seg.start));
         CVector2D step = Scaled(Normalized(Sub(seg.end, seg.start)), 100.0f);

@@ -78,12 +78,13 @@ struct UnkGooshockerAI_l59eae0 {
 static_assert(__builtin_offsetof(UnkGooshockerAI_l59eae0, timer) == 0x146e0, "layout");
 static_assert(__builtin_offsetof(UnkGooshockerAI_l59eae0, field_0x148e4) == 0x148e4, "layout");
 
-void fn_710059b324(UnkGooshockerAI_l59eae0* self);
+struct UnkGooplotAI_l59b324;
+void fn_710059b324(UnkGooplotAI_l59b324* self);
 char* fn_710059e8e0(char* p0);
 
 void fn_710059eae0(UnkGooshockerAI_l59eae0* self) {
     bool active = self->field_0x146c8;
-    fn_710059b324(self);
+    fn_710059b324(reinterpret_cast<UnkGooplotAI_l59b324*>(self));
     if (self->field_0x146da) {
         self->field_0x146da = false;
         self->field_0x148e0 = false;

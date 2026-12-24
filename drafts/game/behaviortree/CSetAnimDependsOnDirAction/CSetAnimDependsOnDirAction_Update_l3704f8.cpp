@@ -74,14 +74,17 @@ static inline void ResolveName(UnkSetAnimDependsOnDir_l3704f8* self, CStrId* pro
 
 // The movement when it is a CEnemyMovement, otherwise null.
 static inline void* AsEnemyMovement(ReflectedObject* movement) {
-    if (!movement)
-        return nullptr;
-    return fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
+    return movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
 }
 
 // Whether the action waits for the owner's enemy movement and that is turning (state 4).
 static inline bool IsMovementTurning(UnkSetAnimDependsOnDir_l3704f8* self, void* enemy) {
     return self->use_movement && enemy && fn_71010cc3a4(enemy) == 4;
+}
+
+// Whether the action waits for the owner's animation and that is on a turn track.
+static inline bool IsOnTurnTrack(UnkSetAnimDependsOnDir_l3704f8* self, UnkAnimationComponent* animation) {
+    return animation && self->use_turn_track && fn_710117b348(animation, fn_7100d2b3a8());
 }
 
 u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
@@ -115,15 +118,13 @@ u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
     UnkDirOwner_l3704f8* owner = self->owner;
     UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
     void* enemy = AsEnemyMovement(owner->movement);
-    if (IsMovementTurning(self, enemy) ||
-        (animation && self->use_turn_track && fn_710117b348(animation, fn_7100d2b3a8()))) {
-        if (IsMovementTurning(self, enemy))
-            self->turning = true;
-        else
-            self->waited = true;
-    } else {
+    if (!IsMovementTurning(self, enemy) && !IsOnTurnTrack(self, animation)) {
         self->turning = false;
         self->waited = false;
+    } else if (IsMovementTurning(self, enemy)) {
+        self->turning = true;
+    } else {
+        self->waited = true;
     }
     if (!self->turning && !self->waited)
         fn_710036f938(self);

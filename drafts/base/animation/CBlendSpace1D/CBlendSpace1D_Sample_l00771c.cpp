@@ -42,74 +42,74 @@ struct UnkBlendEntry_l00771c {
     }
 };
 
-struct UnkBlendInput_l00771c {
-    f32 weight = 0.0f;
-    UnkBlendEntry_l00771c* entry = nullptr;
-
-    void Set(f32 w, UnkBlendEntry_l00771c* e) {
-        weight = w;
-        entry = e;
-    }
-};
-
 struct UnkBlendSpace_l00771c {
     u8 pad_0x0[0x34];
     f32 time;  // 0x34
     u8 pad_0x38[0x10];
     UnkBlendEntry_l00771c* entries;  // 0x48
     u32 count;                       // 0x50
-
-    // The entries around the position, with their weights.
-    void Pick(f32 position, UnkBlendInput_l00771c& a, UnkBlendInput_l00771c& b) const {
-        if (count == 0)
-            return;
-        UnkBlendEntry_l00771c* first = entries;
-        if (count == 1) {
-            a.Set(1.0f, first);
-            b.Set(0.0f, nullptr);
-            return;
-        }
-        if (first->position >= position) {
-            a.Set(1.0f, first);
-            b.Set(0.0f, nullptr);
-            return;
-        }
-        UnkBlendEntry_l00771c* last = entries + count - 1;
-        if (last->position <= position) {
-            a.Set(1.0f, last);
-            b.Set(0.0f, nullptr);
-            return;
-        }
-        UnkBlendEntry_l00771c* lower = first;
-        UnkBlendEntry_l00771c* upper = last;
-        for (UnkBlendEntry_l00771c* entry = first + 1; entry != last; ++entry) {
-            if (!(entry->position <= position)) {
-                upper = entry;
-                break;
-            }
-            lower = entry;
-        }
-        f32 t = (position - lower->position) / (upper->position - lower->position);
-        a.Set(1.0f - t, lower);
-        b.Set(t, upper);
-    }
 };
 static_assert(__builtin_offsetof(UnkBlendSpace_l00771c, count) == 0x50, "layout");
 
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 position, UnkAimPose_b8fb48* out) {
     const UnkBlendSpace_l00771c* self = reinterpret_cast<const UnkBlendSpace_l00771c*>(blend);
     UnkBlendPose13* pose = reinterpret_cast<UnkBlendPose13*>(out);
-    UnkBlendInput_l00771c a;
-    UnkBlendInput_l00771c b;
-    self->Pick(position, a, b);
-    if (a.weight > 0.0f && b.entry && a.entry && b.weight > 0.0f) {
-        a.entry->Sample(self->time, pose);
-        UnkBlendPose13 other(*pose);
-        b.entry->Sample(self->time, &other);
-        fn_71000157f4(pose, pose, &other, b.weight);
-    } else if (a.weight > 0.0f && a.entry) {
-        a.entry->Sample(self->time, pose);
-    } else if (b.entry && b.weight > 0.0f) {
-        b.entry->Sample(self->time, pose);
+    if (self->count == 0)
+        return;
+    UnkBlendEntry_l00771c* lower;
+    UnkBlendEntry_l00771c* upper;
+    f32 lowerWeight;
+    f32 upperWeight;
+    if (self->count == 1) {
+        lower = self->entries;
+        lowerWeight = 1.0f;
+        upper = nullptr;
+        upperWeight = 0.0f;
+    } else {
+        UnkBlendEntry_l00771c* first = self->entries;
+        const u64 lastIndex = static_cast<u64>(self->count) - 1;
+        if (first->position >= position) {
+            lower = first;
+            lowerWeight = 1.0f;
+            upper = nullptr;
+            upperWeight = 0.0f;
+        } else if (first[lastIndex].position <= position) {
+            lower = &first[lastIndex];
+            lowerWeight = 1.0f;
+            upper = nullptr;
+            upperWeight = 0.0f;
+        } else {
+            lower = first;
+            upper = &first[lastIndex];
+            if (lastIndex != 1) {
+                const UnkBlendEntry_l00771c* last = upper;
+                UnkBlendEntry_l00771c* entry = first + 1;
+                do {
+                    if (!(entry->position <= position)) {
+                        upper = entry;
+                        break;
+                    }
+                    lower = entry;
+                } while (++entry != last);
+            }
+            upperWeight = (position - lower->position) / (upper->position - lower->position);
+            lowerWeight = 1.0f - upperWeight;
+        }
     }
+    const bool hasBoth = upper && lower && upperWeight > 0.0f;
+    if (lowerWeight > 0.0f) {
+        if (hasBoth) {
+            lower->Sample(self->time, pose);
+            UnkBlendPose13 other(*pose);
+            upper->Sample(self->time, &other);
+            fn_71000157f4(pose, pose, &other, upperWeight);
+            return;
+        }
+        if (lower) {
+            lower->Sample(self->time, pose);
+            return;
+        }
+    }
+    if (upper && upperWeight > 0.0f)
+        upper->Sample(self->time, pose);
 }

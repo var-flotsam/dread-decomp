@@ -16,8 +16,6 @@
 struct UnkAIComponent_CAIComponent;
 struct UnkAIPathPoint_CAIComponent;
 struct UnkAIPathCandidates;
-bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point,
-                   UnkAIPathCandidates* candidates);
 
 // Where an actor stands on the navigation mesh: a cell and a side, either -1 when it stands nowhere.
 struct UnkNavSpot_l475604 {

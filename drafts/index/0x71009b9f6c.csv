@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b9f6c,692,drafts/game/CChangeStageNavMeshItemComponent/CChangeStageNavMeshItemComponent_Listed_l9b9f6c.cpp,operations,87.9,21,lanea2,only Contains' search loop: the original counts down a count (for u32 i < list->count; data[i]); ours walks po

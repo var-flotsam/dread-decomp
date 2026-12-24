@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710045be3c,828,drafts/game/CChozoCommanderSentenceSphereMovementComponent/CChozoCommanderSentenceSphereMovementComponent_Chase_l45be3c.cpp,operations,77.4,46,lanea2,one instruction too many in the blocker branch's write-back of the target (CopyBits store order); plus s14/s15
+0x710045be3c,828,drafts/game/CChozoCommanderSentenceSphereMovementComponent/CChozoCommanderSentenceSphereMovementComponent_Chase_l45be3c.cpp,registers or order,96.6,7,lanea4,x*x + y*y operand order in the last length (phi order of goal_x and goal_y); s2/s5 in the ramped turn speed; a

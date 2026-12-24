@@ -116,7 +116,7 @@ struct UnkScanAI_l69fbf4 {
 };
 
 bool fn_710069fbf4(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const base::math::Vector3* pos,
-                   const base::math::Vector3* forward, const base::math::Vector3* up, f32* distance) {
+                   const base::math::Vector3* forward, const base::math::Vector3* up, f32* distance, bool) {
     *distance = 3.40282347e+38f;
     UnkScanHit_l69fbf4 hit;
     UnkScanAI_l69fbf4* ai = reinterpret_cast<UnkScanAI_l69fbf4*>(self);

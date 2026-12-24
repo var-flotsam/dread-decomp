@@ -9,14 +9,24 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/math/Vector3.h"
 #include "game/UnkTU109.h"
 #include "game/malloc.h"
 #include "types.h"
 
+// A 2D vector that copies word by word, as base::math::Vector3 does.
 struct UnkVec2_lc6e8c4 {
     UnkVec2_lc6e8c4() {}
     UnkVec2_lc6e8c4(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2_lc6e8c4(const UnkVec2_lc6e8c4& o) : x(o.x), y(o.y) {}
+    UnkVec2_lc6e8c4(const UnkVec2_lc6e8c4& o) {
+        reinterpret_cast<a_u32&>(x) = reinterpret_cast<const a_u32&>(o.x);
+        reinterpret_cast<a_u32&>(y) = reinterpret_cast<const a_u32&>(o.y);
+    }
+    UnkVec2_lc6e8c4& operator=(const UnkVec2_lc6e8c4& o) {
+        reinterpret_cast<a_u32&>(x) = reinterpret_cast<const a_u32&>(o.x);
+        reinterpret_cast<a_u32&>(y) = reinterpret_cast<const a_u32&>(o.y);
+        return *this;
+    }
 
     f32 x;
     f32 y;
@@ -235,14 +245,6 @@ struct UnkScan_lc6e8c4 {
     f32 AngleTo(const UnkVec2_lc6e8c4& p) const { return AngleOf(DirectionTo(p)); }
 };
 
-// A walk along an outline: the moved copy of the edge it is on, and whether it ended before it came round.
-struct UnkWalk_lc6e8c4 {
-    explicit UnkWalk_lc6e8c4(const UnkEdge_lc6e8c4& edge) : current(edge) {}
-
-    UnkEdge_lc6e8c4 current;
-    bool cut_short;
-};
-
 bool fn_7100c7221c(UnkNoArg, const UnkEdge_lc6e8c4* segment, UnkOutline_lc6e8c4* outline, u32 start,
                    UnkNodes_lc6e8c4* nodes, u32* found);
 
@@ -258,6 +260,16 @@ static inline void MoveAllFromBack(UnkInPlaceArray_lc6e8c4<T, N>* to, UnkInPlace
         to->AddUnique(from.PopBack());
 }
 
+// Marks a node as used, and adds its record and point unless it was used already or its record is there.
+static inline void AddNode(UnkNodes_lc6e8c4* nodes, u32 node, const UnkRecord_lc6e8c4& record, const UnkVec2_lc6e8c4& p,
+                           UnkRecords_lc6e8c4* records, UnkPoints_lc6e8c4* points) {
+    if (!records->Contains(record) && !nodes->At(node).used) {
+        records->Add(record);
+        points->Add(p);
+    }
+    nodes->At(node).used = true;
+}
+
 bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const UnkEdge_lc6e8c4* segment,
                    const UnkContact_lc6e8c4* contact, bool forward, bool whole, const UnkVec2_lc6e8c4* offset,
                    u32 first_node, bool increasing, UnkNodes_lc6e8c4* nodes, UnkRecords_lc6e8c4* records,
@@ -265,8 +277,7 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
     auto* outline = reinterpret_cast<UnkOutline_lc6e8c4*>(
         ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(world->pool), contact->handle));
     u32 edge = contact->Edge();
-    UnkWalk_lc6e8c4 walk(*segment);
-    UnkEdge_lc6e8c4& current = walk.current;
+    UnkEdge_lc6e8c4 current(*segment);
     UnkVec2_lc6e8c4 origin(segment->start);
     UnkEdge_lc6e8c4 next = EdgeAfter(outline, edge);
     f32 contact_angle = self->AngleTo(ToVec2(contact->position));
@@ -276,9 +287,10 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
     UnkRecords_lc6e8c4 front_records;
     UnkPoints_lc6e8c4 front_points;
 
+    UnkVec2_lc6e8c4 start(current.start);
+    UnkVec2_lc6e8c4 end(current.end);
+    bool cut_short = false;
     for (;;) {
-        UnkVec2_lc6e8c4 start(current.start);
-        UnkVec2_lc6e8c4 end(current.end);
         UnkVec2_lc6e8c4 to_start = self->DirectionTo(start);
         f32 start_angle = self->AngleOf(to_start);
         f32 end_angle = self->AngleTo(end);
@@ -294,50 +306,40 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
                 points->AddUnique(start);
                 points->AddUnique(end);
             }
-            if (edge == outline->LastEdge()) {
-                walk.cut_short = false;
+            if (edge == outline->LastEdge())
                 break;
-            }
             ++edge;
         } else if (forward) {
             u32 found = 0;
-            if (fn_7100c7221c(UnkNoArg(), &current, outline, first_node, nodes, &found)) {
+            cut_short = fn_7100c7221c(UnkNoArg(), &current, outline, first_node, nodes, &found);
+            if (cut_short) {
                 u32 node = found;
                 UnkVec2_lc6e8c4 p = ToVec2(nodes->At(node).contact.position);
                 UnkRecord_lc6e8c4 record(p, self->AngleTo(p), outline, edge);
-                if (!front_records.Contains(record) && !nodes->At(node).used) {
-                    front_records.Add(record);
-                    front_points.Add(p);
-                }
-                nodes->At(node).used = true;
-                walk.cut_short = true;
+                AddNode(nodes, node, record, p, &front_records, &front_points);
                 break;
             }
             if (front_records.AddUnique(UnkRecord_lc6e8c4(end, end_angle, outline, edge)))
                 front_points.Add(end);
             if (!outline->closed && edge == outline->LastEdge()) {
-                walk.cut_short = true;
+                cut_short = true;
                 break;
             }
             edge = outline->NextEdge(edge);
         } else {
             u32 found = 0;
-            if (fn_7100c7221c(UnkNoArg(), &current, outline, first_node, nodes, &found)) {
+            cut_short = fn_7100c7221c(UnkNoArg(), &current, outline, first_node, nodes, &found);
+            if (cut_short) {
                 u32 node = found;
                 UnkVec2_lc6e8c4 p = ToVec2(nodes->At(node).contact.position);
                 UnkRecord_lc6e8c4 record(p, self->AngleTo(p), outline, 0);
-                if (!back_records.Contains(record) && !nodes->At(node).used) {
-                    back_records.Add(record);
-                    back_points.Add(p);
-                }
-                nodes->At(node).used = true;
-                walk.cut_short = true;
+                AddNode(nodes, node, record, p, &back_records, &back_points);
                 break;
             }
             if (back_records.AddUnique(UnkRecord_lc6e8c4(start, start_angle, outline, edge)))
                 back_points.Add(start);
             if (!outline->closed && edge == 0) {
-                walk.cut_short = true;
+                cut_short = true;
                 break;
             }
             edge = outline->PreviousEdge(edge);
@@ -348,13 +350,13 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
         current.start.y += offset->y;
         current.end.x += offset->x;
         current.end.y += offset->y;
-        if (!(origin != current.start)) {
-            walk.cut_short = false;
+        start = current.start;
+        end = current.end;
+        if (!(origin != current.start))
             break;
-        }
     }
 
-    if (!walk.cut_short) {
+    if (!cut_short) {
         if (whole)
             return true;
         f32 next_angle = self->AngleTo(next.end);

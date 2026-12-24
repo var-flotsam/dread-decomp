@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ed9bc,2356,drafts/game/UnkTU1501/fn_71009ed9bc.cpp,operations,80.1,117,laneb5,Same size (589 instructions); opcodes 97.5% in order; same frame and calls. Left: (1) the two arms that take l
+0x71009ed9bc,2356,drafts/game/UnkTU1501/UnkTU1501_RunNearWall_l9ed9bc.cpp,operations,99.2,5,laneb7,5 instructions; all else identical: in the arm where only the low probe hits; the original selects the action'

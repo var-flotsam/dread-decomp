@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710038b6ec,872,drafts/game/behaviortree/CInPathPatrolAction/CInPathPatrolAction_NextStep_l38b6ec.cpp,operations,9.6,193,lanea2,4 instructions short (214 vs 218); all at the class cast near the entry: the original keeps the csel of the ca
+0x710038b6ec,872,drafts/game/behaviortree/CInPathPatrolAction/CInPathPatrolAction_NextStep_l38b6ec.cpp,operations,9.6,193,lanea4,4 instructions short (214 of 218; 202 identical); all at the class cast near the entry: the original keeps the csel of the cast result beside the branch on it; six forms of the cast and the null checks fold it; and a barrier on the result keeps it but moves the blocks. The rest agrees except the place of the shared return

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011ec768,2132,drafts/game/GUI/CLabel/CLabel_PlaceLines_l1ec768.cpp,registers or order,96.2,20,laneb5,same instructions; one block scheduled in another order: after the glyph's size the original computes extent.x

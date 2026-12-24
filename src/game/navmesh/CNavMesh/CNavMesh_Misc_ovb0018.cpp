@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CGameObject.h"
+#include "game/CNavMeshItemComponent.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU367.h"
@@ -97,7 +98,6 @@ struct UnkNavRefreshList {
     UnkNavRefreshEntry** begin() const { return data; }
     UnkNavRefreshEntry** end() const { return data + count; }
 };
-UnkNavRefreshList* fn_71009c0ba4();
 void fn_71009c1180(void* object);
 
 struct UnkNavMeshCellSlotA24c {

@@ -472,7 +472,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                 min = desired - self->reached_distance;
             }
             f32 margin = self->fMovingToIdleLimitsOffset;
-            if (min >= 0.0f && max >= 0.0f && margin > 0.0f) {
+            if (max >= 0.0f && min >= 0.0f && margin > 0.0f) {
                 f32 span = max - min;
                 if (span < margin * 3.0f)
                     margin = span * 0.33f;
@@ -481,18 +481,17 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
             speed = 1.0f;
             f32 x = Owner(self)->field_0x44;
             if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-                (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f))) {
+                (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)) ||
+                fabsf(goal.x - x) <= self->reached_distance) {
                 SetState(self, kStanding);
             } else {
                 f32 reached = self->reached_distance;
-                bool far = fabsf(goal.x - x) > reached;
-                if (far && ((desired > 0.0f && distance - reached > desired) ||
-                            (max >= 0.0f && distance > max - margin))) {
+                if ((desired > 0.0f && distance - reached > desired) || (max >= 0.0f && distance > max - margin)) {
                     move = look;
                 } else {
                     move = -look;
-                    if (!far || !((desired > 0.0f && distance + reached < desired) ||
-                                  (min >= 0.0f && distance < min + margin))) {
+                    if (!((desired > 0.0f && distance + reached < desired) ||
+                          (min >= 0.0f && distance < min + margin))) {
                         move = CVector3D{0.0f, 0.0f, 0.0f};
                         SetState(self, kStanding);
                     }

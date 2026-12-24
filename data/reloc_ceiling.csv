@@ -5822,6 +5822,7 @@ generated:0x71012040c8,unresolved,3,
 0x71004d9014,unresolved,7,
 0x71004db05c,unresolved,3,"classes: own-static 3; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x71004f7570,unresolved,8,classes: inline-static 8; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
+0x71004f7ca4,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/laneb6-20261223: every instruction matches; the four references are the string pool holder of the inline base::global::EnsureStringPool (one) and its guard variable (three), whose destructor is registered at exit"
 0x71004faad4,unresolved,4,
 0x71004fbd00,unresolved,9,"classes: own-static 9; by: Claude; on: 2026-12-23; why: byte match of #1347: every reference counted is a function-local static of the function or of its inline helper, that static's guard, or the function's own jump table"
 0x7100507d24,unresolved,4,
@@ -5882,6 +5883,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100600c98,unresolved,3,
 0x71006197f8,unresolved,1,
 0x7100619938,unresolved,1,
+0x7100620064,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/laneb7-20261224: every instruction matches; the four references are EnsureStringPool's s_holder and its guard
 0x71006263dc,unresolved,7,
 0x710063c934,unresolved,1,
 0x710063cb28,unresolved,1,
@@ -5923,6 +5925,7 @@ generated:0x71012040c8,unresolved,3,
 0x710070bc3c,unresolved,1,
 0x710070d188,unresolved,10,
 0x71007121e0,unresolved,4,
+0x7100728a34,unresolved,9,"classes: own-static 9; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x710072a110,unresolved,10,
 0x710072ad30,unresolved,1,
 0x710072af70,unresolved,1,
@@ -5934,6 +5937,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100743030,unresolved,2,
 0x710075a400,unresolved,7,
 0x7100769fc0,unresolved,5,
+0x710076e964,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x710077afa4,unresolved,2,
 0x710077b1e8,unresolved,2,
 0x71007906cc,unresolved,5,"classes: inline-static-dtor 5; by: Claude; on: 2026-12-24; why: statics and guards of inline helpers (the empty ground set and the string pool holder; the default count), each at the address the function's own matched code encodes"
@@ -5945,6 +5949,7 @@ generated:0x71012040c8,unresolved,3,
 0x71007a8eec,unresolved,3,
 0x71007aa1d0,unresolved,4,
 0x71007abba4,unresolved,3,
+0x71007b046c,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x71007b7190,unresolved,5,
 0x71007d337c,unresolved,3,
 0x71007d9210,unresolved,19,
@@ -5981,11 +5986,13 @@ generated:0x71012040c8,unresolved,3,
 0x71008e4b24,unresolved,4,
 0x71008e7708,section,1,
 0x7100911630,unresolved,5,
+0x7100911ac0,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x7100912900,unresolved,5,
 0x7100916f30,unresolved,5,
 0x710091e260,unresolved,4,
 0x7100923d60,unresolved,7,
 0x7100928c0c,unresolved,8,
+0x710093094c,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7100938ba0,unresolved,4,
 0x7100939804,unresolved,4,
 0x710093a130,unresolved,4,
@@ -6004,6 +6011,7 @@ generated:0x71012040c8,unresolved,3,
 0x71009aadf4,unresolved,4,
 0x71009b0f24,unresolved,12,"classes: own-static 12; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x71009b7c9c,unresolved,4,
+0x71009b9f6c,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x71009ba9f0,unresolved,5,
 0x71009bafdc,unresolved,7,
 0x71009c4e10,unresolved,5,
@@ -6308,6 +6316,7 @@ generated:0x71012040c8,unresolved,3,
 0x71010f41a0,unresolved,37,"classes: inline-static-dtor 37; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7101104d58,unresolved,20,
+0x7101109858,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7101120730,unresolved,5,
 0x710112a558,unresolved,5,
 0x7101131b98,unresolved,1,
@@ -6336,6 +6345,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101188c2c,unresolved,6,"classes: inline-static-dtor 6; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7101189e6c,unresolved,8,"classes: inline-static 8; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
 0x710118a5c4,unresolved,8,"classes: inline-static 8; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
+0x710118b488,unresolved,10,"classes: inline-static-dtor 10; by: Claude; on: 2026-12-24; why: claude/lanec8-20261224: every instruction matches; UnkMaskOf<UnkMusicMaskTag>'s All and None statics and guards, as in 0x710118a5c4 and 0x7100197ef0"
 0x710118ba9c,unresolved,20,
 0x710118cdfc,unresolved,16,
 0x710118d308,unresolved,16,"classes: inline-static 16; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"

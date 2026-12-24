@@ -15,3 +15,4 @@ void fn_71006935a4(CScorpiusAIComponent* self, bool start, bool alternate);
 void* fn_7100692bb0(void* owner);
 // Leaves the stage: `stop` clears the started flag and tells the target's state machine; `alternate` as above.
 void fn_7100692c8c(CScorpiusAIComponent* self, bool stop, bool alternate);
+char* fn_710069408c(char* p0);

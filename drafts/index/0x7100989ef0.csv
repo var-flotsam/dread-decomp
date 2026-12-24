@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100989ef0,1904,drafts/game/CSamusAirMovementState/CParams/CParams_CheckWallJump_l989ef0.cpp,registers or order,98.5,7,laneb5,7 instructions; all in the hit normal's dot product with (0;1;0): the original adds normal.y before it loads n

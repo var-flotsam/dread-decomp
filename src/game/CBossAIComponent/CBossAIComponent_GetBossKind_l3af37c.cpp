@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2704.h"
+#include "game/UnkTU695.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -21,8 +22,6 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726bc5e8;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726bc5f0;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726bc5f8;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726bc608;
-
-bool fn_7100475530(char* p0);
 
 struct UnkBossLink_l3af37c {
     u8 pad_0x0[0x10];

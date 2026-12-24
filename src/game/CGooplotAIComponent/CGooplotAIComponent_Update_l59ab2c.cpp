@@ -1,6 +1,7 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): the per-frame update. It keeps the movement's last non-zero
 // velocity, rearms the jump once the owner leaves its area and times the active state. Names and layouts are
 // placeholders.
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "game/CAttackComponent.h"
@@ -17,7 +18,7 @@ using base::math::CVector3D;
 struct UnkQuetzoaArea_A3_b75;
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 UnkQuetzoaArea_A3_b75* fn_7101119c90(UnkAIGroup_g* group);
-bool fn_710059ad88();
+bool fn_710059ad88(UnkNoArg self);
 
 struct UnkGooplotArea_l59ab2c {
     void** vtable;
@@ -118,7 +119,7 @@ void fn_710059ab2c(UnkGooplotSelf_l59ab2c* self, f32 dt) {
             UnkGooplotMovement_l59ab2c* movement = owner->movement;
             bool attacking = fn_7101136308(owner->attack);
             if (movement && !attacking && fn_71010cc3a4(movement) != 3) {
-                if (jump.state->mode == 0 && fn_710059ad88())
+                if (jump.state->mode == 0 && fn_710059ad88(UnkNoArg()))
                     jump.active = true;
                 else
                     fn_710059aa2c(reinterpret_cast<UnkGooplotAI*>(self));

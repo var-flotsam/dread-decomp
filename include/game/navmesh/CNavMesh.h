@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/navmesh/UnkNavMeshIdList.h"
 #include "types.h"
 
 struct UnkNavTablesE93c;
@@ -48,3 +49,5 @@ void fn_710027e18c(UnkNavMesh* navmesh, UnkNode_71002b5698* link);
 bool fn_710027ce50(UnkNavMesh* self, u16 cell, u8 side, bool forward, UnkNavWidthsCd40 widths, u32 flags, f32 limit, u16* out_cell, u8* out_side, const u16& start_cell, const u8& start_side);
 f32 fn_710027d34c(UnkNavMesh* self, const u16* cell, const u8* side, u32 flags, f32 width);
 void fn_710027e93c(UnkNavTablesE93c* self);
+void fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, u32, u32, UnkNavMeshIdList<1024>* out);
+bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkNavWidthsCd40* widths, f32 limit, u32 flags, u16* out_cell, u8* out_side, bool* out_forward);

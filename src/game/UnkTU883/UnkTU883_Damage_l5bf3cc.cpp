@@ -16,55 +16,6 @@ using base::global::CStrId;
 
 extern CStrId g_unk_71726eb428 __attribute__((visibility("hidden")));
 
-// The collider a hit landed on: its group name at +0x20.
-struct UnkHydrogigaHitCollider_l5bf3cc {
-    u8 pad_0x0[0x20];
-    CStrId group;
-};
-
-struct UnkHydrogigaHit_l5bf3cc {
-    u8 pad_0x0[0x60];
-    UnkHydrogigaHitCollider_l5bf3cc* collider;  // +0x60
-    u8 pad_0x68[0x4c];
-    u32 flags;  // +0xb4
-    u8 pad_0xb8[0x40];
-    f32 damage;  // +0xf8
-};
-
-// The damage factor tables of CCharClassHydrogigaAIComponent.
-struct UnkHydrogigaCharClass_l5bf3cc {
-    u8 pad_0x0[0x578];
-    u8 field_0x578[0x658 - 0x578];
-    u8 field_0x658[0x6c8 - 0x658];
-    u8 field_0x6c8[0x8];
-};
-
-struct UnkHydrogigaOwner_l5bf3cc {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x78];
-    UnkCollisionContainer* colliders;  // +0x2a0
-    u8 pad_0x2a8[0x40];
-    UnkTimelineComponent* timeline;  // +0x2e8
-};
-
-struct UnkHydrogigaAI_l5bf3cc {
-    u8 pad_0x0[0x30];
-    UnkHydrogigaOwner_l5bf3cc* owner;  // +0x30
-    u8 pad_0x38[0x149a0 - 0x38];
-    UnkHydrogigaCharClass_l5bf3cc* char_class;  // +0x149a0
-    u8 pad_0x149a8[0x14];
-    f32 field_0x149bc;
-    bool field_0x149c0;
-    u8 pad_0x149c1[0xf];
-    f32 field_0x149d0;
-    u8 pad_0x149d4[4];
-    f32 field_0x149d8;
-};
-static_assert(__builtin_offsetof(UnkHydrogigaAI_l5bf3cc, field_0x149d8) == 0x149d8, "layout");
-
-bool fn_71005bf75c(UnkHydrogigaAI_l5bf3cc* self, UnkHydrogigaHit_l5bf3cc* hit);
-
 // Scales the hit's damage by the factor `table` gives for its flags.
 static inline void ScaleDamage(UnkHydrogigaHit_l5bf3cc* hit, u8* table) {
     f32 damage = hit->damage;

@@ -10,6 +10,7 @@
 #include "game/CComponent.h"
 #include "game/CWaterNozzleComponent.h"
 #include "game/UnkResolvedLink.h"
+#include "game/UnkModel.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU53.h"
@@ -61,18 +62,15 @@ struct UnkWaterModelData_la677b4 {
     UnkWaterMaterials_la677b4* field_0x78;
 };
 
-struct UnkWaterModel_la677b4 {
-    u8 head[0x38];        // the start, which fn_71001435f0 takes the model by
-    Transform transform;  // 0x38
-    u8 pad_0x94[0x138 - 0x94];
-    UnkWaterModelData_la677b4* data;  // 0x138
-};
-static_assert(__builtin_offsetof(UnkWaterModel_la677b4, data) == 0x138, "layout");
+// The transform of a model's scene node.
+static inline Transform* ModelTransform(UnkModel* model) {
+    return reinterpret_cast<UnkXformNode*>(model->field_0x20)->Xform();
+}
 
 // The component that shows a pool's water.
 struct UnkWaterModelComponent_la677b4 {
     u8 pad_0x0[0x50];
-    UnkWaterModel_la677b4* model;
+    UnkModel* model;
 };
 
 // The liquid simulation a pool drives.
@@ -162,7 +160,7 @@ static inline void Disable(void* component) {
 
 // Sets `value` under `name` on both of the water model's materials.
 static inline void SetMaterialValue(UnkWaterModelComponent_la677b4* component, const CStrId& name, const f32& value) {
-    void** materials = component->model->data->field_0x78->materials;
+    void** materials = reinterpret_cast<UnkWaterModelData_la677b4*>(component->model->field_0x138)->field_0x78->materials;
     void* surface = materials[0];
     void* volume = materials[1];
     fn_71001a883c(surface, reinterpret_cast<const u64*>(&name), &value);
@@ -238,11 +236,11 @@ void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
             fn_7100a48de8(collider, &size, &center);
         }
         if (self->first_component) {
-            const Vector3 current = self->first_component->model->transform.GetScale();
-            UnkWaterModel_la677b4* model = self->first_component->model;
+            const Vector3 current = ModelTransform(self->first_component->model)->GetScale();
+            UnkModel* model = self->first_component->model;
             Vector3 scale = current;
             scale.y = level;
-            fn_71001435f0(model->head, &scale);
+            fn_71001435f0(model, &scale);
         }
     }
 
@@ -264,12 +262,12 @@ void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
             fn_7100a48de8(collider, &size, &center);
         }
         if (self->second_component) {
-            const Vector3 current = self->second_component->model->transform.GetScale();
-            UnkWaterModel_la677b4* model = self->second_component->model;
+            const Vector3 current = ModelTransform(self->second_component->model)->GetScale();
+            UnkModel* model = self->second_component->model;
             Vector3 scale = current;
             scale.y = level;
-            fn_71001435f0(model->head, &scale);
-            fn_71001436a0(reinterpret_cast<UnkModel*>(self->second_component->model), scale.y > 0.001f);
+            fn_71001435f0(model, &scale);
+            fn_71001436a0(self->second_component->model, scale.y > 0.001f);
         }
     }
 

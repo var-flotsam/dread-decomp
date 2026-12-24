@@ -26,9 +26,11 @@ bool fn_7101109e8c(UnkAIComponent_CAIComponent* self, UnkNavMeshHit* side);
 
 extern void* g_unk_7101a25b60[];
 
+struct UnkOptionVec_l46b37c;
+
 // The two directions the soldier faces in: towards one side or the other.
-extern const CVector3D g_unk_71016497b8 __attribute__((visibility("hidden")));
-extern const CVector3D g_unk_71016497c4 __attribute__((visibility("hidden")));
+extern const UnkOptionVec_l46b37c g_unk_71016497b8 __attribute__((visibility("hidden")));
+extern const UnkOptionVec_l46b37c g_unk_71016497c4 __attribute__((visibility("hidden")));
 
 struct UnkRobotSoldierAI_l46b37c {
     u8 pad_0x0[0x14b8c];
@@ -73,86 +75,101 @@ struct UnkGotoShootingPosition_l46b37c {
     bool restart;  // 0x2c
 };
 
-// The kind-5 parameter block: which way to face.
-struct UnkFaceParams_l46b37c {
+// The navigation's parameter blocks: options, each a value and whether it was given.
+template <class T>
+struct UnkOption_l46b37c {
+    T value;
+    bool set;
+
+    UnkOption_l46b37c() : set(false) {}
+    void Set(const T& v) {
+        value = v;
+        set = true;
+    }
+};
+
+struct UnkOptionVec_l46b37c {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    UnkOptionVec_l46b37c() : x(0.0f), y(0.0f), z(0.0f) {}
+};
+
+struct UnkOptionCallback_l46b37c {
+    void* context;
+    void (*fn)();
+
+};
+
+// What every kind of block has.
+struct UnkParamsBase_l46b37c {
     void** vtable;
-    CVector3D direction;  // 0x8
-    bool field_0x14;
-    u8 pad_0x15[0x3];
-    u32 field_0x18;
-    bool field_0x1c;
-    u8 pad_0x1d[0x3];
-    u64 field_0x20[2];
-    bool field_0x30;
-    u8 pad_0x31[0x3];
-    u32 kind;  // 0x34
-    u8 pad_0x38;
-    bool field_0x39;
-    u8 pad_0x3a;
-    bool field_0x3b;
-    u8 pad_0x3c;
-    bool field_0x3d;
+    UnkOption_l46b37c<UnkOptionVec_l46b37c> direction;  // 0x8
+    UnkOption_l46b37c<f32> speed;                       // 0x18
+    UnkOptionCallback_l46b37c on_end;                   // 0x20
+    bool has_on_end;                                    // 0x30
+    u32 kind;                                           // 0x34
+
+    UnkParamsBase_l46b37c() {
+        has_on_end = false;
+        on_end.context = nullptr;
+        on_end.fn = nullptr;
+    }
+};
+
+// The kind-5 parameter block: which way to face.
+struct UnkFaceParams_l46b37c : UnkParamsBase_l46b37c {
+    UnkOption_l46b37c<bool> field_0x38;
+    UnkOption_l46b37c<bool> field_0x3a;
+    UnkOption_l46b37c<bool> field_0x3c;
+
+    UnkFaceParams_l46b37c() {
+        kind = 5;
+        vtable = g_unk_7101a25b10 + 2;
+    }
 };
 
 // The go-to-point parameter block (vtable 0x7101a25b38), with its target in a reflected value.
-struct UnkGotoParams_l46b37c {
-    void** vtable;
-    CVector3D direction;  // 0x8
-    bool has_direction;   // 0x14
-    u8 pad_0x15[0x3];
-    f32 speed;  // 0x18
-    bool has_speed;  // 0x1c
-    u8 pad_0x1d[0x3];
-    u64 field_0x20[2];
-    bool field_0x30;
-    u8 pad_0x31[0x3];
-    u32 field_0x34;
-    u8 pad_0x38[0x4];
-    bool field_0x3c;
+struct UnkGotoParams_l46b37c : UnkParamsBase_l46b37c {
+    f32 field_0x38;
+    bool has_field_0x38;
     bool field_0x3d;
-    bool field_0x3e;
+    bool has_field_0x3d;
     bool field_0x3f;
-    bool field_0x40;
-    u8 pad_0x41[0x7];
-    u64 field_0x48[2];
-    bool field_0x58;
+    bool has_field_0x3f;
+    UnkOptionCallback_l46b37c field_0x48;
+    bool has_field_0x48;  // 0x58
     u8 pad_0x59[0x7];
     void* field_0x60;
-    bool field_0x68;
-    u8 pad_0x69;
-    bool field_0x6a;
-    u8 pad_0x6b[0x5];
+    bool has_field_0x60;  // 0x68
+    bool field_0x69;
+    bool has_field_0x69;
     UnkReflValue target;  // 0x70
-    bool has_target;  // 0x88
+    bool has_target;      // 0x88
 
     UnkGotoParams_l46b37c() {
-        direction.x = 0.0f;
-        direction.y = 0.0f;
-        direction.z = 0.0f;
-        has_direction = false;
-        field_0x30 = false;
-        field_0x20[0] = 0;
-        field_0x20[1] = 0;
         vtable = g_unk_7101a25b38 + 2;
+        has_field_0x38 = false;
+        has_field_0x3d = false;
+        has_field_0x3f = false;
+        has_field_0x60 = false;
+        has_field_0x69 = false;
+        has_field_0x48 = false;
         target = base::reflection::refl_EmptyValue();
-        field_0x3c = false;
-        field_0x3e = false;
-        field_0x40 = false;
-        field_0x68 = false;
-        field_0x6a = false;
-        field_0x58 = false;
+        field_0x48.context = nullptr;
+        field_0x48.fn = nullptr;
         has_target = false;
-        field_0x34 = 1;
-        speed = 1.0f;
-        has_speed = true;
-        field_0x48[0] = 0;
-        field_0x48[1] = 0;
+        kind = 1;
     }
     ~UnkGotoParams_l46b37c() {
         vtable = g_unk_7101a25b38 + 2;
         fn_71000a1c60(&target);
     }
 };
+
+static_assert(__builtin_offsetof(UnkGotoParams_l46b37c, target) == 0x70, "layout");
+static_assert(__builtin_offsetof(UnkFaceParams_l46b37c, field_0x38) == 0x38, "layout");
 
 // CAIGotoPointNavigationState::SPointTarget: a position to go to.
 struct UnkPointTarget_l46b37c {
@@ -178,17 +195,9 @@ static inline bool IsKindOf(ReflectedObject* object) {
 
 // Turns the owner towards the side of it the target is on.
 static inline void FaceTarget(UnkGotoShootingPosition_l46b37c* self, UnkSoldierNav_l46b37c* nav, UnkActor* target) {
+    const UnkOptionVec_l46b37c& direction = self->owner->field_0x44 > target->field_0x44 ? g_unk_71016497b8 : g_unk_71016497c4;
     UnkFaceParams_l46b37c params;
-    params.field_0x1c = false;
-    params.kind = 5;
-    params.field_0x30 = false;
-    __builtin_memset(params.field_0x20, 0, 16);
-    params.field_0x39 = false;
-    params.field_0x3b = false;
-    params.field_0x3d = false;
-    params.vtable = g_unk_7101a25b10 + 2;
-    params.direction = self->owner->field_0x44 > target->field_0x44 ? g_unk_71016497b8 : g_unk_71016497c4;
-    params.field_0x14 = true;
+    params.direction.Set(direction);
     fn_71006f4b0c(nav, &params, 1);
 }
 
@@ -269,18 +278,19 @@ u32 fn_710046b37c(UnkGotoShootingPosition_l46b37c* self) {
         }
         case kMove: {
             UnkGotoParams_l46b37c params;
+            params.speed.Set(1.0f);
             params.field_0x3f = true;
-            params.field_0x40 = true;
+            params.has_field_0x3f = true;
             bool restart = true;
             if (self->restart || soldier->pending == 1) {
                 self->restart = false;
                 params.field_0x60 = soldier->field_0x14b90;
-                params.field_0x68 = true;
+                params.has_field_0x60 = true;
             } else {
                 restart = false;
             }
             params.field_0x3d = true;
-            params.field_0x3e = true;
+            params.has_field_0x3d = true;
             UnkPointTarget_l46b37c goal(Translation(target));
             params.has_target = true;
             SetTarget(&params.target, &goal);

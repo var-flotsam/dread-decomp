@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006e2b9c,716,drafts/game/UnkTU1095/UnkTU1095_PickPoint_l6e2b9c.cpp,operations,72.8,48,anyu1222n,final offset = target - owner position: original stores x;y as one stp then z; ours three str (720 vs 716 B; s
+0x71006e2b9c,716,drafts/game/UnkTU1095/UnkTU1095_PickPoint_l6e2b9c.cpp,operations,72.8,48,lanea4,only the final offset's x and y stores: the original pairs them (stp); ours stay three str (the compiler's store-pair suppression); +4 bytes

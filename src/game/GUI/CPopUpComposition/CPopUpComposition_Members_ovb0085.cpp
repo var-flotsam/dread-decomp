@@ -10,6 +10,7 @@
 
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -248,11 +249,9 @@ void fn_7100b5e7c8(UnkPopUpComposition_ovb0085* self) {
     fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }
 
-void fn_7100b60190(UnkPopUpComposition_ovb0085* self);
-
-// Closes the pop-up (fn_7100b60190) with `action` pending, when it has one.
+// Closes the pop-up (fn_7100b60190, whose second argument stays unloaded here) with `action` pending, when it has one.
 static inline void Close(UnkPopUpComposition_ovb0085* self, const UnkPopUpAction_ovb0085& action) {
-    fn_7100b60190(self);
+    reinterpret_cast<void (*)(UnkPopUpComposition_ovb0085*, UnkNoArg)>(fn_7100b60190)(self, UnkNoArg());
     self->pending.field_0x8 = nullptr;
     self->pending.field_0x0 = nullptr;
     if (action.field_0x8)

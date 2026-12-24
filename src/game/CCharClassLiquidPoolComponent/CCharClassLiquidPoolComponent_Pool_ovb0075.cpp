@@ -578,8 +578,6 @@ struct UnkLiquidPoolSet_ovb0075 {
 };
 static_assert(__builtin_offsetof(UnkLiquidPoolSet_ovb0075, size) == 0xc70, "layout");
 
-void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);
-
 // fn_7100900928 applies a level; its declaration elsewhere (CCharClassLiquidPoolComponent_Level_b50.cpp)
 // leaves out the level argument it takes.
 static inline void ApplyLevel(UnkLiquidPoolSet_ovb0075* self, f32 level) {

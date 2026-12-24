@@ -32,7 +32,7 @@ struct UnkModelState_l1f48dc {
 
 struct UnkModelPart_l1f48dc {
     u8 pad_0x0[0x50];
-    void* model;  // 0x50
+    UnkModel* model;  // 0x50
     u8 pad_0x58[0x8];
     f32 height;  // 0x60
 };

@@ -4,6 +4,7 @@
 // match with the second goes on to fn_7100dca36c (kind 1). Empty ids never match. Names and
 // layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkTU2544.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,8 +33,6 @@ struct UnkSurvivalConfiguration_b46a3 {
     bool matched;  // 0xa44
 };
 
-void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* self, UnkSurvivalObject_b46a3* object);
-
 // Written on integers: as pointers Clang swaps the cmp operands.
 static inline bool IsEmpty(const CStrId& id) {
     return reinterpret_cast<u64>(id.data) == reinterpret_cast<u64>(g_string_pool) + 0x10;
@@ -55,7 +54,7 @@ void fn_7100dd1358(UnkSurvivalConfiguration_b46a3* self, UnkSurvivalObject_b46a3
     case 1: {
         const CStrId& id = self->stages[stage].second;
         if (!IsEmpty(id) && object->id == id.data)
-            fn_7100dca36c(self, object);
+            fn_7100dca36c(self);
         break;
     }
     }

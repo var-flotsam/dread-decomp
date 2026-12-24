@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/UnkReflCast.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkBillboardItem_l72fe60.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU272.h"
 #include "reflected/base/res/CRes.h"
@@ -15,20 +16,6 @@
 using base::global::CFilePathStrId;
 
 struct UnkBillboardResource_l72f844;
-
-struct UnkBillboardSettings_l72fe60 {
-    u8 pad_0x0[0x1dc];
-    u32 min_level;  // 0x1dc
-};
-
-struct UnkBillboardItem_l72fe60 {
-    u8 pad_0x0[0x8];
-    base::core::CAsset* asset;  // 0x8
-    u8 pad_0x10[0x8];
-    u8 toggle[0x110];  // 0x18, an UnkToggle
-    UnkBillboardSettings_l72fe60* settings;  // 0x128
-};
-static_assert(__builtin_offsetof(UnkBillboardItem_l72fe60, settings) == 0x128, "layout");
 
 // The resource's path, after the reflected base's header.
 struct UnkPathedRes_l72fe60 {

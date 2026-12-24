@@ -4,8 +4,10 @@
 // 0x7100a461c0-0x7100a4983c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "types.h"
 
+struct UnkLiquidPoolSet_ovb0075;
 struct UnkMagmaArea_b50;
 struct CFreezeRoomComponent;
 struct UnkFan_A4_b74;
@@ -19,3 +21,4 @@ bool fn_7100a47e00(UnkMagmaArea_b50*, const base::math::CVector2D*);
 void fn_7100a46b64(char*);
 extern void* g_unk_7101a8ebc8[];
 void fn_7100a48fe0(void* self, f32 angle, f32 a, f32 b, const base::math::CVector2D* dir);
+void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);

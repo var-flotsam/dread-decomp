@@ -2,6 +2,7 @@
 // collision shape (vf_0x1b8) and against the navigation mesh, and gives the nearer of the two contacts.
 // Returns whether either was hit. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -15,8 +16,6 @@ UnkFlags fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape* shape, 
 
 struct Result;
 bool fn_7100ebfa7c(UnkNavMeshManager* self, Vec2* pos, Result* out, f32 a, u32 flags, f32 b);
-
-extern void* g_unk_7101a23080[];
 
 static inline UnkShapeTester_A5_b68* Tester() {
     UnkShapeTester_A5_b68* t = g_unk_71726a47a0;
