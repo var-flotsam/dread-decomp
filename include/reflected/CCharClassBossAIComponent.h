@@ -24,7 +24,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBossAIComponent() override;
-    bool boss_handling_disabled = false;  // 0x50c: when set, the steps of CBossAIComponent that read it (update, death, start of combat, damage effect, arena landmarks, area name) return early or run only their base step, and the gun's push is not the boss one (the name is inferred from those readers)
+    bool boss_handling_disabled = false;  // 0x50c: when set, the AI is not handled as a boss: several steps of CBossAIComponent return early or run only their base step (the name is inferred from those readers)
     bool bUseIsInFrustumForBossCamera = true;  // 0x50d: the reflected property bUseIsInFrustumForBossCamera's storage (the name is the property's)
     bool bUseAngry = false;  // 0x50e: the reflected property bUseAngry's storage (the name is the property's)
     bool bManuallyRemoveFromTeamManager;  // 0x50f

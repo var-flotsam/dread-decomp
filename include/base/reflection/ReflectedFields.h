@@ -143,7 +143,7 @@ inline void AddAttribute(Attributes& attrs, const CType*, const TypedAttrKey& ke
 
 }  // namespace base::reflection
 
-// The keys whose values are of their own enum type, with that type (TypedAttrKey); the other keys are
+// Two keys whose values are of an enum type, with that type (TypedAttrKey); the other keys are
 // declared by name in base/reflection/ReflectedAttributes.h.
 namespace base::reflection::attr {
 inline TypedAttrKey Persistence() { return {PersistenceKey(), &base::reflection::TypeObject<base::serialization::EPersistence>::object}; }

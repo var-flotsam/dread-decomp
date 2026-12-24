@@ -1,6 +1,6 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): tells the callback set at +0x198 `true`, then,
 // when the owner's animation component is a CSamusAnimationComponent, sends it a 0x80 under the id of
-// fn_710085a1e8 or fn_710085961c, picked by `aiming` and the autofocus camera. Names and layouts are
+// fn_710085a1e8 or fn_710085961c, picked by `primary` (whether the primary gun fires) and the autofocus camera. Names and layouts are
 // placeholders.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
@@ -71,14 +71,14 @@ static inline bool AutofocusFree(UnkInventory* inventory) {
 // The animation track the gun's actions play on.
 static const u64 kGunTrack = 0x5d523009b8f43e5f;
 
-void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
+void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool primary) {
     bool arg = true;
     fn_71000303c0(&self->field_0x198, &arg);
     ReflectedObject* animation = self->owner->animation;
     if (!animation || !fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         return;
     UnkEnergyGun_A4_b76* gun = reinterpret_cast<UnkEnergyGun_A4_b76*>(self);
-    if (aiming) {
+    if (primary) {
         self->field_0x384 = 0.0f;
         if (AutofocusFree(self->owner->inventory))
             UnkSendAction(animation, fn_710085a1e8(gun), kGunTrack, 0x80, base::global::timeline::AllLayers().bits);

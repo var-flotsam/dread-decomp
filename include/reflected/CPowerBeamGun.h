@@ -29,10 +29,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerBeamGun() override;
-    bool hit_since_shot;  // 0x1880: set once a hit's sound was played since the last shot (the name is inferred)
+    bool blast_damages_hit_actor;  // 0x1880: whether the blast of a diffusion shot also damages the actor the shot itself hit: a shot clears it, and slots 0x170 and 0x178 set it when they report a hit (the name is inferred)
 };
 static_assert(sizeof(CPowerBeamGun) == 0x1888, "CPowerBeamGun size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CPowerBeamGun, hit_since_shot) == 0x1880, "CPowerBeamGun::hit_since_shot");
+static_assert(offsetof(CPowerBeamGun, blast_damages_hit_actor) == 0x1880, "CPowerBeamGun::blast_damages_hit_actor");
 #pragma GCC diagnostic pop

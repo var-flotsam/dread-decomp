@@ -1,5 +1,5 @@
 // CProjectileMovement's unit (tools/tu_map.py, unit 1623): reacts to a hit. Unless the hit actor is held
-// (state kind 2), classifies the hit (fn_7100ac82c0) and either deflects (re-aims through slot 0x348) or stops
+// (state kind 2), classifies the hit (fn_7100ac82c0) and answers it as one that took effect (its collision effect through slot 0x348) or a blocked one
 // (slot 0x350), starting the owner's hit timeline once, copying the position back to the owner and telling the
 // listener for some classes; then runs the owner's "OnCollision" script. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
@@ -11,7 +11,7 @@
 #include "types.h"
 #include "game/CProjectileMovement.h"
 
-extern u64 g_unk_71727556c8 __attribute__((visibility("hidden")));  // the stop timeline's name
+extern u64 g_unk_71727556c8 __attribute__((visibility("hidden")));  // the blocked hit's timeline's name
 
 struct UnkHitState_lac4864 {
     u8 pad_0x0[0x70];
@@ -80,7 +80,7 @@ struct UnkProjectileHit_lac4864 {
     UnkHitLink_lac4864* link;  // 0x4d0
     u8 pad_0x4d8[0x4c];
     bool timeline_started;  // 0x524
-    bool stopped;           // 0x525
+    bool hit_blocked;           // 0x525
     u8 pad_0x526[0x72];
     base::global::CStrId timeline_id;  // 0x598
     u8 pad_0x5a0[0x28];
@@ -108,7 +108,7 @@ struct UnkProjectileHit_lac4864 {
         o->moved = true;
     }
 
-    void Deflect(void* hit_timeline) {
+    void TakeEffect(void* hit_timeline) {
         vf_0x348(&position, Ptr(Angles()), g_unk_710164b89c, &g_empty_file_path_id);
         if (hit_timeline && !timeline_started) {
             fn_7100a2cddc(hit_timeline, vf_0x2d8(), &timeline_id, 0.0f, false);
@@ -117,8 +117,8 @@ struct UnkProjectileHit_lac4864 {
         SyncOwner();
     }
 
-    void Stop(void* hit_timeline) {
-        stopped = true;
+    void Block(void* hit_timeline) {
+        hit_blocked = true;
         vf_0x350(&position, Ptr(Angles()));
         if (hit_timeline && !timeline_started) {
             fn_7100a2cddc(hit_timeline, &g_unk_71727556c8, &timeline_id, 0.0f, false);
@@ -132,21 +132,21 @@ struct UnkProjectileHit_lac4864 {
         case 0:
         case 6:
         case 8:
-            Stop(hit_timeline);
+            Block(hit_timeline);
             break;
         case 11:
             break;
         default:
-            Deflect(hit_timeline);
+            TakeEffect(hit_timeline);
             break;
         }
     }
 
-    void NotifyDeflected(UnkHitActor_lac4864* other) {
+    void NotifyTookEffect(UnkHitActor_lac4864* other) {
         if (link && link->listener)
             link->listener->vf_0x160(flags, owner->Position(), other, nullptr);
     }
-    void NotifyStopped(UnkHitActor_lac4864* other) {
+    void NotifyBlocked(UnkHitActor_lac4864* other) {
         if (link && link->listener)
             link->listener->vf_0x168(flags, owner->Position(), other, nullptr);
     }
@@ -167,16 +167,16 @@ s32 fn_7100ac4864(UnkProjectileHit_lac4864* self, UnkHitActor_lac4864* other) {
                 self->React(result, hit_timeline);
                 break;
             }
-            // A plain hit on an owner without a target is a deflection.
+            // A hit without a result takes effect when the owner has no component at +0x240.
             [[fallthrough]];
         case 1:
         case 7:
-            self->Deflect(hit_timeline);
-            self->NotifyDeflected(other);
+            self->TakeEffect(hit_timeline);
+            self->NotifyTookEffect(other);
             break;
         case 2:
-            self->Stop(hit_timeline);
-            self->NotifyStopped(other);
+            self->Block(hit_timeline);
+            self->NotifyBlocked(other);
             break;
         default:
             self->React(result, hit_timeline);

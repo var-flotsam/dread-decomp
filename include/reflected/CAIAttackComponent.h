@@ -36,13 +36,13 @@ public:
     base::global::CRntString field_0x168;  // 0x168
     f32 blocked_wait_time = 0.0f;  // 0x198: how long the component waits after a melee has blocked its attack (the name is inferred)
     CAttack* attack = nullptr;  // 0x1a0: the attack being made (the name is inferred)
-    bool attack_hit = false;  // 0x1a8: whether attack has hit (the name is inferred)
+    bool attack_hit = false;  // 0x1a8: set when the life component of what attack hit has taken the hit (the name is inferred)
     f32 blocked_wait = -1.0f;  // 0x1ac: the time still to wait after a melee has blocked the attack (the name is inferred)
-    // Documented unknown: a second time the update counts down and nothing found starts (data/documented_unknowns.csv)
+    // Documented unknown: a second time the update counts down, during which CAttack's start check refuses an attack as during blocked_wait; nothing found starts it (data/documented_unknowns.csv)
     f32 field_0x1b0 = -1.0f;  // 0x1b0
     // Documented unknown: data only built, emptied and destroyed (data/documented_unknowns.csv)
     AIAttackData field_0x1b8;  // 0x1b8
-    // Documented unknown: a word only zeroed (data/documented_unknowns.csv)
+    // Documented unknown: a word whose first byte the owner's AI component sets to 1 and the update zeroes; nothing found reads it (data/documented_unknowns.csv)
     u32 field_0x2c8 = 0;  // 0x2c8
     u32 blocked_count = 0;  // 0x2cc: how often a melee has blocked the owner's attack while a CCharClassAttackFailActionTrack played (the name is inferred)
     bool hit_landed = false;  // 0x2d0: whether a hit of the owner's has landed since the last update (the name is inferred)

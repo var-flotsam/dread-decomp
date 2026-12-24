@@ -49,7 +49,7 @@ public:
     // Documented unknown: twelve bytes only the constructor zeroes, typed as a vector by their size (data/documented_unknowns.csv)
     base::math::CVector3D field_0x9c0 = {};  // 0x9c0
     CGameLink<CActor> shape_actor;  // 0x9d0: the actor whose shape the trigger has, when it is not the owner (the name is inferred)
-    base::NamedHolds disable_holds;  // 0xa10: who keeps the trigger from working (the name is inferred, after DisableLogic)
+    base::NamedHolds disable_holds;  // 0xa10: the names DisableLogic holds the trigger disabled under (the name is inferred, after DisableLogic)
 };
 static_assert(sizeof(CBaseTriggerComponent) == 0xac0, "CBaseTriggerComponent size");
 #pragma GCC diagnostic push

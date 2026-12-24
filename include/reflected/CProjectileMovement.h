@@ -44,7 +44,7 @@ public:
     WeakHandle* collision_collider = nullptr;  // 0x4a8: the collider checked for collisions (the name is inferred, after sColliderToCheckCollisions)
     WeakHandle* damage_collider = nullptr;  // 0x4b0: the collider checked for damage (the name is inferred, after sColliderToCheckDamage)
     base::math::CVector3D projectile_velocity = {};  // 0x4b8: the velocity the projectile flies with, apart from CMovementComponent's own velocity (the name is inferred)
-    base::math::CVector3D last_shooter_pos = {};  // 0x4c4: where the shooter was at the start, or, while follow_shooter is set and the shooter is the player, at the last update (the name is inferred)
+    base::math::CVector3D last_shooter_pos = {};  // 0x4c4: where the shooter was when it was set, or, while follow_shooter is set and the shooter is the player, at the last update (the name is inferred)
     WeakHandle* hit_listener = nullptr;  // 0x4d0: what is told about the projectile's hits (the name is inferred)
     base::color::CColor4F color = {1.0f, 1.0f, 1.0f, 1.0f};  // 0x4d8: a colour of the projectile, white unless its class sets one (the name is inferred)
     bool has_color = false;  // 0x4e8: whether color has been set (the name is inferred)
@@ -57,14 +57,14 @@ public:
     base::math::CVector3D cast_back_limit_pos = {};  // 0x510: a point of the line behind which the hit check is not started; nothing was found that sets it (the name is inferred)
     f32 cast_back_dist = 0.0f;  // 0x51c: how far back the hit check is started; nothing was found that sets it (the name is inferred)
     f32 life_time_left = -1.0f;  // 0x520: the time left of fMaxLifeTime (the name is inferred)
-    bool end_timeline_started = false;  // 0x524: whether the timeline of the projectile's end has been started (the name is inferred)
-    bool hit_blocked = false;  // 0x525: whether the projectile's hit was blocked, doing no damage (the name is inferred)
+    bool impact_timeline_started = false;  // 0x524: whether an impact or the projectile's end has started its timeline, so that a later impact starts none (the name is inferred)
+    bool hit_blocked = false;  // 0x525: whether a hit has been answered as a blocked one, which shows sNoDamageFX (the name is inferred)
     CollisionHit last_hit;  // 0x528: the hit the projectile went by last (the name is inferred; game/CollisionHit.h)
-    bool follow_shooter = true;  // 0x570: whether the drift is kept up with the velocity of a shooter that is the player (the name is inferred)
+    bool follow_shooter = true;  // 0x570: whether the drift is raised to the velocity of a shooter that is the player, when that is faster and the flight is level or upright (the name is inferred)
     bool update_angles = true;  // 0x571: whether the update turns the owner (the name is inferred)
-    bool check_overlap = false;  // 0x572: whether the hit check always looks for overlaps first, with overlap_mask as the layers; while it is clear and the projectile has moved, it does so only when its caller or bUseCheckBeforeCast asks, with the ordinary layers; nothing was found that sets it (the name is inferred)
-    u32 overlap_mask = 0;  // 0x574: the collision layers the hit check looks for overlaps in while check_overlap is set; nothing was found that sets it (the name is inferred)
-    bool stopped = false;  // 0x578: whether the projectile has stopped moving (the name is inferred)
+    bool check_overlap = false;  // 0x572: whether the hit check, unasked, looks for overlaps in the layers of overlap_mask before it casts a move; nothing was found that sets it (the name is inferred)
+    u32 overlap_mask = 0;  // 0x574: the collision layers of the overlaps check_overlap asks for; nothing was found that sets it (the name is inferred)
+    bool stopped = false;  // 0x578: while set, the update no longer moves or turns the projectile (the name is inferred)
     bool in_liquid = false;  // 0x579: whether the projectile is in a liquid (the name is inferred)
     CLiquidPoolBaseComponent::ELiquidType liquid_type = {};  // 0x57c: which liquid the projectile is in (the name is inferred)
     base::core::CAssetLink liquid_splash_sound;  // 0x580: the sound of the projectile entering or leaving a liquid (the name is its preset's, liquidsplash)
@@ -99,7 +99,7 @@ static_assert(offsetof(CProjectileMovement, side_friction) == 0x50c, "CProjectil
 static_assert(offsetof(CProjectileMovement, cast_back_limit_pos) == 0x510, "CProjectileMovement::cast_back_limit_pos");
 static_assert(offsetof(CProjectileMovement, cast_back_dist) == 0x51c, "CProjectileMovement::cast_back_dist");
 static_assert(offsetof(CProjectileMovement, life_time_left) == 0x520, "CProjectileMovement::life_time_left");
-static_assert(offsetof(CProjectileMovement, end_timeline_started) == 0x524, "CProjectileMovement::end_timeline_started");
+static_assert(offsetof(CProjectileMovement, impact_timeline_started) == 0x524, "CProjectileMovement::impact_timeline_started");
 static_assert(offsetof(CProjectileMovement, hit_blocked) == 0x525, "CProjectileMovement::hit_blocked");
 static_assert(offsetof(CProjectileMovement, last_hit) == 0x528, "CProjectileMovement::last_hit");
 static_assert(offsetof(CProjectileMovement, follow_shooter) == 0x570, "CProjectileMovement::follow_shooter");

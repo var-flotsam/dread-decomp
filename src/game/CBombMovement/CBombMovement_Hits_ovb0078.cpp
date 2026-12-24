@@ -317,8 +317,8 @@ struct UnkShape;
 
 struct UnkBombAimMovement_ovb0078 {
     u8 pad_0x0[0x4a0];
-    WeakHandle* field_0x4a0;  // the target
-    f32 field_0x4a8;             // the angle towards it
+    WeakHandle* field_0x4a0;  // the rotating floor the bomb lies on
+    f32 field_0x4a8;             // that floor's angle
 };
 
 void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkWeakTarget* target) {

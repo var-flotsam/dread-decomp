@@ -30,7 +30,7 @@
 //
 // The descriptor's per-type functions (CType+0x28..+0x68) are the class's value operations. Their
 // roles come from how the engine calls them (CClass.h has the slot types); a class lacks the ones its
-// description leaves out. A function declared and not defined here isn't reconstructed yet.
+// description leaves out. A function declared and not defined in a source is defined in another.
 
 #include "base/reflection/CClass.h"
 #include "types.h"
@@ -41,7 +41,7 @@ namespace base::reflection {
 // it and names the operations it has.
 struct ClassDescription {
     static constexpr bool abstract = false;
-    // Compares two values (CType+0x58).
+    // Whether two values are equal (CType+0x58): every reflected class compares the two addresses only, or answers false.
     static constexpr bool (*equals)(const void* a, const void* b) = nullptr;
     // A value's hash (CType+0x60): an enum returns its value; every class returns -1.
     static constexpr s32 (*hash)() = nullptr;
@@ -49,7 +49,7 @@ struct ClassDescription {
     static constexpr const CType& (*type_of)(const void* obj) = nullptr;
     // Default-constructs a value in place (CType+0x28).
     static constexpr void (*construct)(void* obj) = nullptr;
-    // Copy- and move-constructs a value in place (CType+0x30, +0x38).
+    // Copy- and move-constructs a value in place (CType+0x30, +0x38); many classes name functions that do nothing.
     static constexpr void (*copy_construct)(void* dst, const void* src) = nullptr;
     static constexpr void (*move_construct)(void* dst, const void* src) = nullptr;
     // Destroys a value in place (CType+0x40).
@@ -137,7 +137,7 @@ inline void DestroyDestructorFirst(void* obj) {
     DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::StrIdInline{}, #T, true), nullptr)
 
 // The descriptor constructor (CClass's constructor for T::refl_Description), as the getter macros instantiate it; on its own
-// for a class whose getter isn't generated. T may be a template instance with commas in its arguments.
+// for a class with no generated getter. T may be a template instance with commas in its arguments.
 #define DREAD_REFLECTED_DESCRIPTOR(...)                                                                 \
     template base::reflection::CClass::CClass(const base::global::CStrId&,                             \
                                               const base::reflection::CClass*,                         \

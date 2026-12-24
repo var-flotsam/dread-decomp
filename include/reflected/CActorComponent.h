@@ -34,7 +34,7 @@ public:
     CActor* owner;  // 0x18: the actor the component belongs to (the name is inferred)
     bool bWantsEnabled;  // 0x20: whether the component should be enabled (the name is the reflected property's)
     bool bUseDefaultValues;  // 0x21: whether the component takes its character class's values (the name is the reflected property's)
-    f32 update_elapsed;  // 0x24: the time counted towards the component's next update (the name is inferred)
+    f32 update_elapsed;  // 0x24: the time counted towards the component's next update, or 1.0 where it updates every frame (the name is inferred)
     f32 update_period;  // 0x28: the time between the component's updates; zero for every frame, negative for never (the name is inferred)
 };
 static_assert(sizeof(CActorComponent) == 0x30, "CActorComponent size");

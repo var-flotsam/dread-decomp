@@ -71,9 +71,9 @@ static_assert(__builtin_offsetof(UnkHitMsg_l9315b4, object) == 0x98, "UnkHitMsg_
 // The weapon movement a victim may have (+0x10 of what fn_710032df00 returns).
 struct UnkWeapon_l9315b4 : ReflectedObject {
     u8 pad_0x8[0xe6];
-    u8 can_be_meleed;  // 0xee
+    u8 ignore_cannon_impact_during_melee;  // 0xee
 };
-static_assert(__builtin_offsetof(UnkWeapon_l9315b4, can_be_meleed) == 0xee, "UnkWeapon_l9315b4 placeholder layout");
+static_assert(__builtin_offsetof(UnkWeapon_l9315b4, ignore_cannon_impact_during_melee) == 0xee, "UnkWeapon_l9315b4 placeholder layout");
 
 struct UnkWeaponHolder_l9315b4 {
     u8 pad_0x0[0x10];
@@ -124,7 +124,7 @@ u32 fn_71009315b4(UnkMelee_l9315b4* self, UnkHitMsg_l9315b4* msg) {
                 if (holder) {
                     UnkWeapon_l9315b4* weapon = holder->weapon;
                     if (weapon && fn_710009d50c(weapon->refl_GetDynamicClass(), fn_7100ab25ec()))
-                        hit = weapon->can_be_meleed != 0;
+                        hit = weapon->ignore_cannon_impact_during_melee != 0;
                 }
             }
             if (hit)

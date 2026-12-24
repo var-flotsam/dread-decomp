@@ -43,7 +43,7 @@ public:
     GUI::DisplayState derived_state;  // 0x38: the display state composed with the parent's (the name is inferred)
     GUI::DisplayState local_state;  // 0x78: the object's own display state (the name is inferred)
     base::global::CRntDictionary<u32, GUI::EventHandlerList*> event_handlers;  // 0xb8: the Lua event handlers by event kind, each a pointer to the list of that kind's handlers (the name is inferred, and so is the list's class's: the 0x30-byte list has no reflection, RTTI or string)
-    base::FixedVector<GUI::DisplayObjectEffect*, 3> effects;  // 0x100: the effects the display object owns and updates each step, the blink and fade effects (the name is inferred, and so is their base class's: neither kind's class has reflection, RTTI or a string)
+    base::FixedVector<GUI::DisplayObjectEffect*, 3> effects;  // 0x100: the display object's blink and fade effects, which it owns (the name is inferred, and so is their base class's: neither kind's class has reflection, RTTI or a string)
     GUI::CDisplayObject* parent = nullptr;  // 0x120: the container the object is a child of, a GUI::CDisplayObjectContainer, declared through its base (data/class_member_types.csv says why) (the name is inferred)
     GUI::DisplayObjectStateMachine* state_object = nullptr;  // 0x128: the state machine whose current state the State property names and sets (the name is inferred, and so is its class's: the class has no reflection, RTTI or string)
     base::global::CStrId sID;  // 0x130: the reflected property sID's storage (the name is the property's)

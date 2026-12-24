@@ -1,5 +1,5 @@
-// CProjectileMovement unit (tools/tu_map.py): the base hit handler. Fires the follow-up shot (vf_0x338)
-// from the hit position along the hit normal, nudged by the linked object's (+0x230) drift when the
+// CProjectileMovement unit (tools/tu_map.py): the base hit handler. Starts the impact timelines (vf_0x338)
+// at the hit position along the hit normal, nudged by the linked object's (+0x230) drift when the
 // normal is near vertical, moves the owner there and, when the definition says so, marks the
 // projectile done. Always returns true. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
