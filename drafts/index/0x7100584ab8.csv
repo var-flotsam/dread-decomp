@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100584ab8,3376,drafts/game/CGoliathXBurstProjectionBombsAttack/CGoliathXBurstProjectionBombsAttack_Launch_l584ab8.cpp,control flow,6.0,786,laneb5,opcodes 91% in order; frame now equal (def flags passed by value): original keeps &self->owner in a register (
+0x7100584ab8,3376,drafts/game/CGoliathXBurstProjectionBombsAttack/CGoliathXBurstProjectionBombsAttack_Launch_l584ab8.cpp,control flow,35.5,541,laneb15,control flow (91 vs 89 branches); the draft is attempt 9's text; opcodes 93% in order; and the low percentage

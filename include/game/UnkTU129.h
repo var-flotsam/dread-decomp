@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern char g_unk_7101a1c2f8[];
+char* fn_7100144458(char* p0, char* p1);

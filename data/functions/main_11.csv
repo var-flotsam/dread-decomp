@@ -1978,7 +1978,7 @@ address,size,name,name_source,subsystem,status
 0x71011834f4,380,CTunableCredits_DescribeSetter_m_vColorSubtitle,inferred,game?,O
 0x7101183670,380,CTunableCredits_DescribeSetter_m_vColorEntry,inferred,game?,O
 0x71011837ec,696,CCreditsMode::CTunableCredits::refl_RegisterTunable,reflection,game?,O
-0x7101183ab0,660,fn_7101183ab0,unknown,game?,U
+0x7101183ab0,660,fn_7101183ab0,unknown,game?,O
 0x7101183d44,576,fn_7101183d44,unknown,game?,m
 0x7101183f84,164,CCreditsMode_Construct,inferred,game?,O
 0x7101184028,396,fn_7101184028,unknown,game?,O
@@ -2029,7 +2029,7 @@ address,size,name,name_source,subsystem,status
 0x7101186860,16,fn_7101186860,unknown,unknown,O
 0x7101186870,140,fn_7101186870,unknown,unknown,O
 0x71011868fc,376,fn_71011868fc,unknown,unknown,O
-0x7101186a80,764,fn_7101186a80,unknown,game?,U
+0x7101186a80,764,fn_7101186a80,unknown,game?,O
 0x7101186d7c,608,fn_7101186d7c,unknown,unknown,O
 0x7101186fdc,36,fn_7101186fdc,unknown,unknown,O
 0x7101187000,1604,fn_7101187000,unknown,gui?,O

@@ -2698,7 +2698,7 @@ address,size,name,name_source,subsystem,status
 0x7100d56cec,476,fn_7100d56cec,unknown,unknown,O
 0x7100d56ec8,516,fn_7100d56ec8,unknown,unknown,O
 0x7100d570cc,556,fn_7100d570cc,unknown,engine/reflection?,O
-0x7100d572f8,452,fn_7100d572f8,unknown,unknown,U
+0x7100d572f8,452,fn_7100d572f8,unknown,unknown,O
 0x7100d574bc,4,operator.delete,symbol,unknown,O
 0x7100d574c0,4,fn_7100d574c0,unknown,unknown,O
 0x7100d574c4,200,fn_7100d574c4,unknown,unknown,O

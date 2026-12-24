@@ -44,6 +44,8 @@ struct UnkVec3;
 extern const UnkVec3 g_unk_7101649ed8 __attribute__((visibility("hidden")));
 bool fn_71005436e8(UnkEmmyAIComponent_b46a1* self);
 struct UnkEmmyAI_b0193;
+struct UnkEmmyAI_l5455e8;
+bool fn_71005455e8(UnkEmmyAI_l5455e8* self);
 bool fn_710054ead0(UnkEmmyAI_b0193*);
 void fn_7100544a34(UnkEmmyActor_b55* self, char* data, bool on);
 void fn_7100565ef0(UnkTutoHandle* handle, UnkTutoHandle** slot);
