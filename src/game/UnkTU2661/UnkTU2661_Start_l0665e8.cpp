@@ -6,6 +6,7 @@
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU341.h"
@@ -13,7 +14,6 @@
 
 struct UnkCutsceneEntry_b0181;
 struct UnkSlotOwner_b0181;
-char* fn_7101173c48(char* p0, u32 p1);
 bool CAnimationComponent_SendActionToTrackByHash(UnkAnimationComponent* self, void* r, s32 idx, u64 key, const u32& flags,
                                                  const ActionBlendTime& time, const AnimTimeRef& start, const u32& c);
 

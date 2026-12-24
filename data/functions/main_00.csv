@@ -164,7 +164,7 @@ address,size,name,name_source,subsystem,status
 0x71000063a0,4,base::animation::CBlendSpace1D::refl_AddFields,reflection,engine/base,O
 0x71000063a4,340,base::animation::CBlendSpace1D::refl_InitClass,reflection,engine/base,O
 0x71000064f8,104,fn_71000064f8,unknown,engine/base?,O
-0x7100006560,1640,fn_7100006560,unknown,engine/base?,U
+0x7100006560,1640,fn_7100006560,unknown,engine/base?,O
 0x7100006bc8,392,CBlendSpace1D_Construct,inferred,engine/base?,O
 0x7100006d50,292,fn_7100006d50,unknown,engine/base?,O
 0x7100006e74,36,fn_7100006e74,unknown,engine/base?,O

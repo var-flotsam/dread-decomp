@@ -24,8 +24,6 @@ struct UnkInventory;
 struct UnkPlayer;
 struct UnkScriptCaller;
 
-UnkAbility* fn_7100df59cc(UnkPlayer* self);
-
 // The player's multi-lockon ability, as this unit reads it.
 struct UnkMultiLockon_l304c84 : CAbility {
     u8 pad_0x390[0x260];

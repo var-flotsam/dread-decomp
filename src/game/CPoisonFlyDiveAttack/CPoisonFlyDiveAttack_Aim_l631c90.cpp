@@ -11,6 +11,7 @@
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CPoisonFlyDiveAttack.h"
+#include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU365.h"
@@ -27,7 +28,6 @@ using base::reflection::UnkReflValue;
 
 struct UnkBvhShape;
 struct UnkBvhTree;
-bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const CVector2D* delta, void* arg);
 
 char* fn_7100633aa0(char* p0);
 extern void* g_unk_7101a25b60[];

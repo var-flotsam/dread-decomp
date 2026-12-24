@@ -29,7 +29,6 @@ using base::global::CStrId;
 
 struct UnkBossAI_l3ae15c;
 struct UnkCommanderAI_l450950;
-void fn_7100450950(UnkCommanderAI_l450950* self);
 extern CStrId g_unk_71726c9578 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726c9510[] __attribute__((visibility("hidden")));
 

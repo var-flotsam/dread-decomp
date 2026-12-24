@@ -28,3 +28,4 @@ extern void* g_unk_7101cb4508[];
 char* fn_71011729a8(char* p0);
 bool fn_7101173914(char* p0, char* p1);
 bool fn_71011735d0(UnkModelPart_l1f48dc* part, const u64* id);
+char* fn_7101173c48(char* p0, u32 p1);

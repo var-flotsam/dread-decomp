@@ -48,12 +48,13 @@ using base::math::CVector2D;
 
 struct UnkContainer_71011da0c0;
 struct UnkUnit2557Obj;
+struct UnkLoadingScreen_le10d80;
 void fn_7100fdca28(void* manager, bool);
 void fn_71002199b0(UnkRenderManager* self);
 void fn_71002199b4(UnkRenderManager* self);
 void fn_71011da0c0(UnkContainer_71011da0c0* self, bool flag);
 void fn_71011f5e90(UnkGuiFrame* frame);
-void fn_7100e10d80(UnkLoadingScreen* self);
+void fn_7100e10d80(UnkLoadingScreen_le10d80* self);
 CFilePathStrId fn_7100ddb4f0(u32 index);
 
 // The view a render node shows its texture through.
@@ -276,7 +277,7 @@ void fn_7100e10150(UnkUnit2557Obj* screen) {
         fade_time = 0.3f;
     }
 
-    fn_7100e10d80(reinterpret_cast<UnkLoadingScreen*>(self));
+    fn_7100e10d80(reinterpret_cast<UnkLoadingScreen_le10d80*>(self));
     fn_71011da0c0(reinterpret_cast<UnkContainer_71011da0c0*>(self->gui ? self->gui->target : nullptr), true);
     fn_7100fdca28(MusicManager_le10150(), true);
     fn_71011b6b5c(g_unk_717271e8f8, 0);

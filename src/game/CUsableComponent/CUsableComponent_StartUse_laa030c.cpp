@@ -6,6 +6,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/ActionInsertRequest.h"
+#include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/CSamusInteractMovementState/CParams.h"
@@ -13,6 +14,7 @@
 #include "game/CTimelineComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
@@ -29,16 +31,13 @@ extern const u64 g_unk_710164b658[];
 
 struct UnkAccessTarget_la70e48;
 void fn_710031433c(UnkAccessTarget_la70e48* target, void* params);
-void fn_71009e8664(UnkAccessTarget_la70e48* movement);
 
 struct CAbilityComponent;
-void fn_7100302180(CAbilityComponent* self);
 
 struct UnkMovement2_ovb0048;
 
 
 struct UnkUsable_laa0810;
-void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, CStrId* animation_id);
 
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_laa030c() {

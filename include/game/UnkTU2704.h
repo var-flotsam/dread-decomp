@@ -8,6 +8,8 @@
 #include "game/UnkTUProperty.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/math/Vector3.h"
+#include "game/CSpawnPointComponent.h"
 #include "types.h"
 
 struct UnkQuetzoaArea_A3_b75;
@@ -60,3 +62,4 @@ void fn_710112b7c4(CSpawnPointComponent* self);
 bool fn_710112baa0(void* actor);
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 char* fn_7101127ac4(char* p0);
+void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);

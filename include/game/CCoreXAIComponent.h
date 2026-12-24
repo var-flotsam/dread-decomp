@@ -6,5 +6,7 @@
 #include "types.h"
 
 struct UnkActor;
+struct UnkXParasiteAI;
+UnkXParasiteAI* fn_71004daf78(UnkActor* actor);  // The actor's X parasite AI component, or null.
 char* fn_71004dad10(UnkActor*);
 void fn_71004db440(void* component, UnkActor* owner);

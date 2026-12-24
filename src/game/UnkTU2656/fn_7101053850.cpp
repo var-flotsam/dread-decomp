@@ -9,11 +9,11 @@
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU286.h"
+#include "game/UnkTU58.h"
 #include "types.h"
 
 struct UnkInputComponent;
 
-f32 fn_7100080e30(UnkGfxFrameSource* timer);
 __attribute__((visibility("hidden"))) extern char g_unk_71729fe170[];
 
 struct UnkFadeOwner_l053850 {

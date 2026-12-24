@@ -13,13 +13,6 @@
 
 extern "C" int rand();
 
-struct UnkRobotSoldierTuning_ovb0002 {
-    u8 pad_0x0[0x2c];
-    f32 field_0x2c;  // the timer's limit
-    u8 pad_0x30[0x20];
-    f32 field_0x50;  // a chance, 0 to 1
-};
-
 // A node of the state machine: its state at +0x8 and its child node at +0x18.
 struct UnkRobotSoldierStateNode_ovb0002 {
     u8 pad_0x0[0x8];
@@ -48,7 +41,7 @@ static_assert(__builtin_offsetof(UnkRobotSoldierAI_ovb0002, field_0x14b84) == 0x
 
 bool fn_7100472fa4(UnkRobotSoldierAI_ovb0002* self) {
     f32 t = self->field_0x14b1c;
-    return (t >= 0.0f) & (t < g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c);
+    return (t >= 0.0f) & (t < g_tunable_char_class_chozo_robot_soldier_ai_component.fTimeToChargeBeam);
 }
 
 // As src/game/CChozoWarriorAIComponent/fn_710049cbd8.cpp declares it.
@@ -80,6 +73,6 @@ void fn_7100473378(UnkRobotSoldierAI_ovb0002* self) {
         }
     }
     f32 r = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
-    if (r <= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x50)
+    if (r <= g_tunable_char_class_chozo_robot_soldier_ai_component.fChangeToRangedAttackOnSamePlatformProbability)
         self->field_0x14b84 = 1;
 }

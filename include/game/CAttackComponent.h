@@ -7,6 +7,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkAttackComponent_l1368a0;
+struct UnkDamageSource_l1368a0;
+struct UnkHit_l1368a0;
 struct UnkLinkOwner_ain;
 struct UnkListener_ain;
 struct UnkWeakTarget;
@@ -30,3 +33,4 @@ extern void* g_unk_7101cb2ec0[];
 // Sets the action an actor's timeline (+0x258) plays (the set-action events, src/game/CCharClassSetActionEvent).
 struct UnkActionTimeline;
 void fn_7101137a38(UnkActionTimeline* timeline, const base::global::CStrId* action, bool flag, u32 value, f32 time);
+bool fn_71011368a0(UnkAttackComponent_l1368a0* self, UnkHit_l1368a0* hit, UnkDamageSource_l1368a0* query);

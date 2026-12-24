@@ -7,11 +7,6 @@
 #include "game/UnkAreaFXResult_A5_b66.h"
 #include "types.h"
 
-struct UnkAreaFXPointPair_ovb0081 {
-    UnkAreaFXPoint_ovb0081 first;
-    UnkAreaFXPoint_ovb0081 second;
-};
-
 UnkAreaFXPointPair_ovb0081 fn_71007fe090(UnkAreaFXRecord_A5_b66 record, void* a, void* b, void* c, bool* hit) {
     UnkAreaFXPointPair_ovb0081 out;
     s32 r = fn_71007fdd80(record, b, &out.first);

@@ -5,5 +5,11 @@
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "base/math/CVector.h"
 #include "types.h"
+
+struct UnkBvhShape;
+struct UnkBvhTree;
+
 UnkColliderResult fn_7100d58ab4(void* a, void* b, base::reflection::ReflectedObject* obj, void* c, void* d, u32 layers, void* e, bool flag);
+bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const base::math::CVector2D* delta, void* arg);

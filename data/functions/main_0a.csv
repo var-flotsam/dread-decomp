@@ -3979,7 +3979,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa0f40,340,fn_7100aa0f40,unknown,game/components?,O
 0x7100aa1094,4,fn_7100aa1094,unknown,game/components?,O
 0x7100aa1098,404,fn_7100aa1098,unknown,game/components?,O
-0x7100aa122c,1628,fn_7100aa122c,unknown,game/components?,U
+0x7100aa122c,1628,fn_7100aa122c,unknown,game/components?,O
 0x7100aa1888,120,fn_7100aa1888,unknown,game/components?,O
 0x7100aa1900,204,fn_7100aa1900,unknown,game/components?,O
 0x7100aa19cc,316,fn_7100aa19cc,unknown,game/components?,O
@@ -4655,7 +4655,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac4c60,356,fn_7100ac4c60,unknown,game?,m
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
 0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,M
-0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,U
+0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,O
 0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,U
 0x7100ac62c8,216,fn_7100ac62c8,unknown,game?,O
 0x7100ac63a0,36,fn_7100ac63a0,unknown,game?,O
@@ -5885,7 +5885,7 @@ address,size,name,name_source,subsystem,status
 0x7100af9fb0,352,GUI::CContinueGameButton::refl_InitClass,reflection,gui,O
 0x7100afa110,4,fn_7100afa110,unknown,gui?,O
 0x7100afa114,376,fn_7100afa114,unknown,gui?,O
-0x7100afa28c,564,fn_7100afa28c,unknown,gui?,U
+0x7100afa28c,564,fn_7100afa28c,unknown,gui?,O
 0x7100afa4c0,556,fn_7100afa4c0,unknown,gui?,O
 0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,O
 0x7100afabb0,108,fn_7100afabb0,unknown,gui?,O

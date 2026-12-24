@@ -5,10 +5,9 @@
 #include "base/global/CStrId.h"
 #include "game/CPlaythrough.h"
 #include "game/UnkStrIdHandle.h"
+#include "game/UnkTU1645.h"
 
 using base::global::CStrId;
-
-void* fn_7100ae09a4(void* registry, CStrId id);
 
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id) {
     // The id's default constructor: the empty string of the pool, created if needed.

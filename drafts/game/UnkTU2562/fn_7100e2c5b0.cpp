@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/CDroppableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2553.h"
@@ -83,7 +84,6 @@ void fn_7100f05f5c(UnkDropItem_le2c5b0* d, bool flag);
 void fn_7100e2d67c(UnkDropManager_le2c5b0* self, UnkDropItem_le2c5b0* d);
 void fn_7100e2d80c(UnkDropManager_le2c5b0* self, UnkDropItem_le2c5b0* d, void* player, bool flag);
 bool fn_7100e2d93c(UnkDropItem_le2c5b0* d, const f32* a, const f32* b);
-void* fn_71007bad34(void* object);
 bool fn_7100f060f0(UnkDropItem_le2c5b0* d);
 
 struct UnkDropManager_le2c5b0 {

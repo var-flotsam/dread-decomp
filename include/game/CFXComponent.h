@@ -45,3 +45,4 @@ void fn_710115649c(void* p);
 // Erases an entry of the effect list (the last one takes its place) and returns its position.
 UnkFXEffectEntry_l153c6c* fn_7101157dbc(UnkFXEffectList_l153c6c* self, UnkFXEffectEntry_l153c6c* entry);
 void fn_7101150180(UnkFXComponent_ovb51* self);
+void fn_7101152008(void* p, bool value);

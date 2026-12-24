@@ -154,3 +154,4 @@ struct PropertyBag;  // game/PropertyBag.h
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 bool fn_7100df2568(UnkGameManager* manager);
 void fn_7100df6cd0(UnkGameManager* self, f32 a, f32 b);
+UnkAbility* fn_7100df59cc(UnkPlayer* self);

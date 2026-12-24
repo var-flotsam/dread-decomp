@@ -3058,7 +3058,7 @@ address,size,name,name_source,subsystem,status
 0x7101089110,88,lua_bind::GetCurrentCutsceneStr,string,script/bindings,O
 0x7101089170,80,lua_bind::GetCurrentCutsceneTakeIndex,string,script/bindings,O
 0x71010891c0,52,lua_bind::GetCurrentCutsceneTakeCount,string,script/bindings,O
-0x7101089200,7468,lua_bind::SetCutsceneExtraActorVisibilityPerTake,string,script/bindings,U
+0x7101089200,7468,lua_bind::SetCutsceneExtraActorVisibilityPerTake,string,script/bindings,O
 0x710108af30,304,lua_bind::SetActorVolumeOverride,string,script/bindings,O
 0x710108b060,72,lua_bind::SetSkippingQueuedCutscenes,string,script/bindings,O
 0x710108b0b0,56,lua_bind::AddSF,string,script/bindings,O
@@ -4225,7 +4225,7 @@ address,size,name,name_source,subsystem,status
 0x71010cf3f4,344,fn_71010cf3f4,unknown,game?,O
 0x71010cf54c,16,fn_71010cf54c,unknown,game?,O
 0x71010cf55c,8,fn_71010cf55c,unknown,game?,O
-0x71010cf564,2500,fn_71010cf564,unknown,game?,U
+0x71010cf564,2500,fn_71010cf564,unknown,game?,O
 0x71010cff28,204,fn_71010cff28,unknown,game?,O
 0x71010cfff4,12,fn_71010cfff4,unknown,game?,O
 0x71010d0000,4,fn_71010d0000,unknown,game?,O
@@ -4285,7 +4285,7 @@ address,size,name,name_source,subsystem,status
 0x71010d2118,684,fn_71010d2118,unknown,game/components?,U
 0x71010d23c4,360,fn_71010d23c4,unknown,game/components?,O
 0x71010d252c,116,fn_71010d252c,unknown,game/components?,O
-0x71010d25a0,1384,fn_71010d25a0,unknown,game/components?,U
+0x71010d25a0,1384,fn_71010d25a0,unknown,game/components?,O
 0x71010d2b08,148,fn_71010d2b08,unknown,game/components?,O
 0x71010d2b9c,192,fn_71010d2b9c,unknown,game/components?,O
 0x71010d2c5c,152,fn_71010d2c5c,unknown,game/components?,O
@@ -4383,7 +4383,7 @@ address,size,name,name_source,subsystem,status
 0x71010daf1c,360,fn_71010daf1c,unknown,game/player?,O
 0x71010db084,180,fn_71010db084,unknown,game/player?,O
 0x71010db138,1264,fn_71010db138,unknown,game/player?,m
-0x71010db628,316,fn_71010db628,unknown,game/player?,U
+0x71010db628,316,fn_71010db628,unknown,game/player?,O
 0x71010db764,148,fn_71010db764,unknown,game/player?,O
 0x71010db7f8,80,fn_71010db7f8,unknown,game/player?,O
 0x71010db848,8,fn_71010db848,unknown,game/player?,O

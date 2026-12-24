@@ -54,7 +54,7 @@ void fn_71007e41b8(UnkEventScenario_b49a2* self) {
     self->field_0x1d8 = 0;
     self->field_0x1ee = true;
     if (!self->finished)
-        fn_71007e2ecc(self, true, false, 0.0f, 0.0f, 0.0f, self->field_0x1e4 ? 0.0f : 0.25f);
+        fn_71007e2ecc(self, 1, false, 0.0f, 0.0f, 0.0f, self->field_0x1e4 ? 0.0f : 0.25f);
     self->finished = true;
     if (self->field_0x1e4) {
         UnkGameManager* manager = g_unk_7101d47310;

@@ -24,7 +24,7 @@ inline char* Input() {
 
 void fn_71010daf1c(UnkMorphBallMovement_293c* self, f32 dt, UnkMorphBallStep_293c* step, bool flag) {
     UnkStep_l0daf1c* values = reinterpret_cast<UnkStep_l0daf1c*>(step);
-    if (!(fn_7100f0e228(Input()) & 1))
+    if (!fn_7100f0e228(Input()))
         return;
     f32 axis = fn_7100f0e4cc(Input());
     if (axis + 0.001f >= 0.0f && axis - 0.001f <= 0.0f)

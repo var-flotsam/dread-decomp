@@ -6,4 +6,4 @@
 #include "types.h"
 
 struct UnkSelf_if41;
-void fn_71005c8160(UnkSelf_if41* self, u32 arg);
+bool fn_71005c8160(UnkSelf_if41* self, u32 arg);

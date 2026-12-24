@@ -41,7 +41,7 @@ struct UnkHolder_b0231 {
     u64 field_0x30;
 };
 
-void fn_71001ad4fc(UnkHolder_b0231* self, UnkHolderSource_b0231* source, void* arg);
+bool fn_71001ad4fc(UnkHolder_b0231* self, u8* from, u8* to);
 
 void fn_71001accdc(UnkHolder_b0231* self) {
     if (self->source && self->active) {
@@ -64,7 +64,7 @@ void fn_71001accdc(UnkHolder_b0231* self) {
                 last = last->next;
             while (last);
         }
-        fn_71001ad4fc(self, self->source, nullptr);
+        fn_71001ad4fc(self, reinterpret_cast<u8*>(self->source), nullptr);
         self->active = false;
     }
     if (base::core::CAsset* resource = self->resource) {

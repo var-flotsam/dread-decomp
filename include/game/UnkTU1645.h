@@ -4,6 +4,7 @@
 // 0x7100ae04dc-0x7100ae8bfc). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 extern UnkPropertyEx<> g_unk_7172758cf0;
 extern UnkPropertyEx<> g_unk_7172759d90;
@@ -72,3 +73,4 @@ extern UnkPropertyEx<> g_unk_717275b348;
 extern UnkPropertyEx<> g_unk_7172758bf0;
 extern UnkPropertyEx<> g_unk_71727593b8;
 extern UnkPropertyEx<> g_unk_71727592f8;
+void* fn_7100ae09a4(void* registry, base::global::CStrId id);

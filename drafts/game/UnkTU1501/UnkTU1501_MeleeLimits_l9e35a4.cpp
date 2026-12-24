@@ -50,7 +50,6 @@ struct UnkPath_b0151;
 struct UnkNavMeshPoint_b0252;
 void fn_710035debc(UnkPath_b0151* self, bool append, UnkSegment2D* seg, UnkElem* elem);
 f32 fn_7100287748(UnkNavMeshPoint_b0252* self, UnkNavMesh* mesh);
-const base::global::CStrId* fn_710092dfd4(bool second);
 
 // What one movement step carries.
 struct UnkStep_l9e35a4 {

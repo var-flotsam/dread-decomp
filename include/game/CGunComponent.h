@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
+#include "base/UnkCountedDeferredSet.h"
 #include "types.h"
 
 struct UnkAuraGunOwner;
@@ -41,3 +42,4 @@ const base::global::CStrId& fn_7100840844(UnkSamusGunComponent_b50*);
 void fn_710083ec2c(void* gun);
 void fn_710085ab38(UnkSamusGunComponent_b50* gun);
 void fn_7100841270(void* target, void** slot);
+void fn_7100841838(base::UnkCountedDeferredSet<void>* self, void* value);

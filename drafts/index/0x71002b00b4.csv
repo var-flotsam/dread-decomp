@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002b00b4,1996,drafts/game/UnkTU367/UnkTU367_IsBallSized_l2b00b4.cpp,control flow,23.2,381,lanea6,99% of opcodes in order; but only with an empty asm barrier before each test of narrow (LLVM otherwise threads the tests; the test must be narrow & 1 and the set cond ? 1 : narrow). Left: a zero vertex count's own path to the division (count as float 0); and the order of the two z loads/subtractions in the squared distance

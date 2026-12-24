@@ -1,5 +1,6 @@
 // CAutclastChargeAttack (tools/tu_map.py): picks one of three Autclast tunable values (+0x30, +0x34, +0x38)
 // from a 2D direction: mostly sideways, mostly downwards, or anything else. Names and layouts are placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "types.h"
 
@@ -16,7 +17,7 @@ enum ChargeDirection_l3b5d1c {
     kChargeDirectionDownwards = 2,
 };
 
-f32 fn_71003b5d1c(const f32* dir) {
+f32 fn_71003b5d1c(const f32* dir, base::reflection::ReflectedObject*) {
     const UnkAutclastTunable_l3b5d1c* tunable =
         reinterpret_cast<const UnkAutclastTunable_l3b5d1c*>(&g_tunable_char_class_autclast_ai_component);
 

@@ -57,7 +57,6 @@ void fn_71007e1730(UnkEventScenario_l7e2a88* self);
 void fn_71007e2cf4(UnkEventScenario_ovb0097* self);
 
 using UnkScenarioLoad_l7e2a88 = void (*)(UnkEventScenario_l7e2a88*, CBlackboard*);
-using UnkScenarioStart_l7e2a88 = void (*)(UnkEventScenario_l7e2a88*, s32, bool, f32, f32, f32, f32);
 
 void fn_71007e2a88(UnkEventScenario_l7e2a88* self) {
     if (fn_7100deabe4(g_unk_7101d47310))
@@ -81,8 +80,8 @@ void fn_71007e2a88(UnkEventScenario_l7e2a88* self) {
     fn_71007e2cf4(reinterpret_cast<UnkEventScenario_ovb0097*>(self));
     for (u32 i = 0; i < self->actors.count; ++i)
         self->actor_values.PushBack(0);
-    reinterpret_cast<UnkScenarioStart_l7e2a88>(fn_71007e2ecc)(
-        self, self->finished ? 2 : 0, true, self->finished ? 0.0f : self->start_time,
+    fn_71007e2ecc(
+        reinterpret_cast<UnkEventScenario_b49a2*>(self), self->finished ? 2 : 0, true, self->finished ? 0.0f : self->start_time,
         (self->field_0x1e4 || self->finished) ? 0.0f : 100.0f, 0.0f, 0.0f);
     fn_71007e35fc(self, 0.0f);
 }

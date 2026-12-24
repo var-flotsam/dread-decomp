@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e10d80,9400,drafts/base/reflection/reflection_ShowLoadingScreen_le10d80.cpp,match,100.0,0,lanec11,every byte matches; held: check.py refuses its ceiling; class other: the switch's own table of pointers is relocated data; not plain read-only data; every entry names the original's target

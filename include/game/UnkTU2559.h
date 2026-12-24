@@ -26,7 +26,17 @@ extern char g_unk_71727c0e10;
 extern char g_unk_71727c0f70;
 enum class ETooltipCond : s32;
 template <> UnkReflType base::reflection::TypeObject<ETooltipCond, UnkReflType>::object asm("g_unk_71727c0bc0");
-struct TTooltipConditions;
+// A set of tooltip conditions, one bit each.
+struct TTooltipConditions {
+    u32 bits;
+
+    TTooltipConditions() : bits(0) {}
+    TTooltipConditions(const TTooltipConditions& other) : bits(other.bits) {}
+
+    void Set(ETooltipCond condition) { bits |= 1u << static_cast<u32>(condition); }
+    bool Test(u32 i) const { return ((bits >> i) & 1) != 0; }
+};
+TTooltipConditions fn_7100e1a27c();  // the conditions that hold now
 template <> UnkReflType base::reflection::TypeObject<TTooltipConditions, UnkReflType>::object asm("g_unk_71727c0d20");
 enum class ETooltipType : s32;
 template <> UnkReflType base::reflection::TypeObject<ETooltipType, UnkReflType>::object asm("g_unk_71727c0e58");

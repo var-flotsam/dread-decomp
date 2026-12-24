@@ -9,8 +9,12 @@
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
 #include "base/UnkNoArg.h"
+#include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkSegmentList_l293e30;
+struct UnkTileOutlineList;
+struct UnkWordObject;
 struct UnkNavRegions_ovb0229;
 struct UnkCollisionObject;
 struct UnkListA_l291390;
@@ -54,7 +58,7 @@ using UnkCountedRefArrays_l2a6d38 =
     base::global::CRntSmallDictionary<base::global::CStrId, UnkCountedRef_l2a6d38>;
 void fn_71002a6d38(UnkCountedRefArrays_l2a6d38* self, u32 new_capacity);
 UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameRef_l289ec0* ref);
-void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
+u32 fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
 void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region, u8* part, const base::global::CStrId& name, f32 value);
 extern char g_unk_7101a20ff0[];
 extern char g_unk_7101a21010[];
@@ -66,3 +70,7 @@ void fn_7100295d28(UnkNoArg, UnkPart_l291390* part, UnkNavRegions_ovb0229* regio
 extern char g_unk_7101a20f00[];
 extern void* g_unk_7101a21030[];
 extern char g_unk_7101a21080[] __attribute__((visibility("hidden")));
+u64 fn_71002a6bdc(u32 value);
+// Chains the segments into closed polygons.
+void fn_7100293e30(UnkNoArg, const UnkSegmentList_l293e30* input, UnkTileOutlineList* polygons);
+void fn_71002a1778(base::global::CRntVector<UnkWordObject>* self, const UnkWordObject* value);

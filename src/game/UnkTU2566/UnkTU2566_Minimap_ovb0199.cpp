@@ -309,7 +309,7 @@ void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
 // Switches the shown area: starts the fade curve on the owner for a new area.
 void fn_7100e98768(UnkMinimapOwner* self);
 extern s32 g_unk_710164b8b4;
-extern const f32 g_unk_71727cc010[];
+extern f32 g_unk_71727cc010[];
 extern const char g_unk_7101603b01[] HIDDEN;
 
 struct UnkMmName_b0199 {

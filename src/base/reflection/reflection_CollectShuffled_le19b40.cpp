@@ -2,24 +2,16 @@
 // forbidden flags fit the current ones, then shuffles the collected pointers. Names and layouts are
 // placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2559.h"
 #include "types.h"
 
 extern "C" int rand(void);
 
-// A set of 20 flags.
-struct UnkFlagSet_le19b40 {
-    u32 bits;
-
-    UnkFlagSet_le19b40(const UnkFlagSet_le19b40& other) : bits(other.bits) {}
-
-    bool Test(u32 i) const { return ((bits >> i) & 1) != 0; }
-};
-
 struct UnkNameEntry_le19b40 {
     void* name;                    // 0x0
     s32 level;                     // 0x8
-    UnkFlagSet_le19b40 required;   // 0xc
-    UnkFlagSet_le19b40 forbidden;  // 0x10
+    TTooltipConditions required;   // 0xc
+    TTooltipConditions forbidden;  // 0x10
     f32 weight;                    // 0x14
 };
 
@@ -32,7 +24,6 @@ struct UnkNameList_le19b40 {
 };
 
 s32 fn_7100e19f84();
-UnkFlagSet_le19b40 fn_7100e1a27c();
 UnkNameEntry_le19b40*& fn_7100e19e34(base::global::CRntVector<UnkNameEntry_le19b40*>* v, u32 index);
 
 // A random number below `n`.
@@ -48,7 +39,7 @@ void fn_7100e19b40(UnkNameSource_ovb0262m* self, base::global::CRntVector<UnkLoa
     auto* list = reinterpret_cast<UnkNameList_le19b40*>(self);
     auto* out = reinterpret_cast<base::global::CRntVector<UnkNameEntry_le19b40*>*>(names);
     s32 level = fn_7100e19f84();
-    UnkFlagSet_le19b40 flags = fn_7100e1a27c();
+    TTooltipConditions flags = fn_7100e1a27c();
     for (UnkNameEntry_le19b40& entry : *list) {
         if (entry.level != level)
             continue;

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100948e50,2848,drafts/game/UnkTU1428/UnkTU1428_StickToFloor_l948e50.cpp,control flow,51.4,344,lanec11,98.7% of opcodes in order; one control-flow difference: the release of hit.field_0x8 (8 instructions) is laid

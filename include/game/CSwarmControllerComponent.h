@@ -6,6 +6,8 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkSwarmController_l74b57c;
+struct UnkSwarmMember_l74b57c;
 struct UnkSwarmController_ovb6;
 struct UnkSwarmGroup_ovb6;
 struct UnkFlockingSwarm_l73f888;
@@ -28,3 +30,4 @@ extern char g_unk_7101a6dee0[];
 extern void* g_unk_7101a6dc58[];
 UnkSwarmNode_l73f888* fn_7100749e44(UnkFlockingSwarm_l73f888* self, UnkSwarmNodeKey_l73f888* id);
 void fn_7100748234(UnkSwarmController_ovb6* self, UnkSwarmGroup_ovb6* group);
+void fn_710074b680(UnkSwarmController_l74b57c* self, UnkSwarmMember_l74b57c* member, void* alert, bool forced);

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006c3628,628,drafts/game/CSluggerSpitAttack/fn_71006c3628.cpp,control flow,0.6,149,lean-sib2,opcodes 95% in order; original keeps &self->owner in x20 and reloads owner in each guard branch (tail-duplicat

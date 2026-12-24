@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006533f0,1548,drafts/game/CRedenkiSwarmControllerComponent/fn_71006533f0.cpp,calls,1.3,232,lean-r2kh,original treats the returned vector as escaped (reloads step/flags/count; no constant folding of step 10); inl
+0x71006533f0,1548,drafts/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_ZigzagPoints_l6533f0.cpp,control flow,39.5,231,lanea6,same calls; blocks; frame and slots; one jump and the order of the stores that append a side point differ (97% of the opcodes in order; the draft's own grade was 39.5% with 97.3% in order; the 42.6% text had one more branch): the original reloads the list pointer after the turned test; ours before it

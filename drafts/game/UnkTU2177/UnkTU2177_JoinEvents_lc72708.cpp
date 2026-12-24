@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -276,7 +277,6 @@ static inline bool FindCrossing(const UnkEdge_lc72708& a, const UnkEdge_lc72708&
 }
 
 struct UnkPathCopy_b0255;
-bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
 static inline bool IsInside(const UnkOutline_lc72708* outline, const UnkOutline_lc72708* other) {
     return fn_7100118ef0(reinterpret_cast<UnkPathCopy_b0255*>(const_cast<UnkOutline_lc72708*>(outline)),
                          const_cast<UnkOutline_lc72708*>(other));

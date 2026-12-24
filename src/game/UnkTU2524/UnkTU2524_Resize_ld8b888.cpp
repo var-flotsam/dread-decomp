@@ -2,11 +2,10 @@
 // total time by the new number of slots. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU58.h"
 #include "types.h"
 
 using base::global::CRntVector;
-
-f32 fn_7100080e30(UnkGfxFrameSource* timer);
 
 // A count followed by the slots in place, each a growable array of pointers.
 struct UnkSlotList_ld8b888 {

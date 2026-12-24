@@ -191,7 +191,7 @@ address,size,name,name_source,subsystem,status
 0x7100f0dac0,636,CPlayerInfo_ActivateWithLoopingRumble,inferred,game/player?,O
 0x7100f0dd3c,232,fn_7100f0dd3c,unknown,game/player?,O
 0x7100f0de24,128,CPlayerInfo_SetEntryFlagAndRecomputeAny,inferred,game/player?,O
-0x7100f0dea4,604,fn_7100f0dea4,unknown,game/player?,U
+0x7100f0dea4,604,fn_7100f0dea4,unknown,game/player?,O
 0x7100f0e100,264,CPlayerInfo_RefreshHasItemFlagOnMessage,inferred,game/player?,O
 0x7100f0e208,12,fn_7100f0e208,unknown,game/player?,O
 0x7100f0e214,8,fn_7100f0e214,unknown,game/player?,O
@@ -782,7 +782,7 @@ address,size,name,name_source,subsystem,status
 0x7100f426c8,220,fn_7100f426c8,unknown,engine/reflection?,O
 0x7100f427a4,220,fn_7100f427a4,unknown,engine/reflection?,O
 0x7100f42880,964,fn_7100f42880,unknown,engine/reflection?,U
-0x7100f42c44,5388,fn_7100f42c44,unknown,engine/reflection?,U
+0x7100f42c44,5388,fn_7100f42c44,unknown,engine/reflection?,O
 0x7100f44150,372,fn_7100f44150,unknown,engine/reflection?,O
 0x7100f442c4,372,fn_7100f442c4,unknown,engine/reflection?,O
 0x7100f44438,372,fn_7100f44438,unknown,engine/reflection?,O
@@ -5269,7 +5269,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd613c,460,fn_7100fd613c,unknown,audio?,O
 0x7100fd6308,168,fn_7100fd6308,unknown,audio?,O
 0x7100fd63b0,136,fn_7100fd63b0,unknown,audio?,O
-0x7100fd6438,2856,fn_7100fd6438,unknown,audio?,U
+0x7100fd6438,2856,fn_7100fd6438,unknown,audio?,O
 0x7100fd6f60,20,fn_7100fd6f60,unknown,audio?,O
 0x7100fd6f74,1072,fn_7100fd6f74,unknown,audio?,M
 0x7100fd73a4,816,fn_7100fd73a4,unknown,audio?,O
@@ -5294,7 +5294,7 @@ address,size,name,name_source,subsystem,status
 0x7100fda01c,4,fn_7100fda01c,unknown,audio?,O
 0x7100fda020,1284,fn_7100fda020,unknown,audio?,O
 0x7100fda524,556,fn_7100fda524,unknown,audio?,O
-0x7100fda750,3820,fn_7100fda750,unknown,audio?,U
+0x7100fda750,3820,fn_7100fda750,unknown,audio?,O
 0x7100fdb63c,4,fn_7100fdb63c,unknown,audio?,O
 0x7100fdb640,340,fn_7100fdb640,unknown,audio?,O
 0x7100fdb794,292,fn_7100fdb794,unknown,audio?,O

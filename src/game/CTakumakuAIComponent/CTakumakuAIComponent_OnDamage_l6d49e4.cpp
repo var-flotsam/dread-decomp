@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAttackComponent.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/CTakumakuAIComponent.h"
@@ -65,7 +66,6 @@ struct UnkTakumakuRequest_l6d49e4 {
 struct UnkAttackComponent_l1368a0;
 struct UnkHit_l1368a0;
 struct UnkDamageSource_l1368a0;
-bool fn_71011368a0(UnkAttackComponent_l1368a0* self, UnkHit_l1368a0* hit, UnkDamageSource_l1368a0* out);
 
 // What the attack component answers: the source, its kind (0x7fffffff: none) and its amount (negative: the source's
 // own).

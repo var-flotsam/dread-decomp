@@ -43,7 +43,6 @@ namespace unit365 {
 }  // namespace unit365
 
 void fn_71002a7bfc(UnkFunction_b0228* self, UnkFunction_b0228* other);  // std::function::swap
-void fn_7100293e30(UnkNoArg, const UnkSegmentList_l293e30* input, UnkTileOutlineList* polygons);
 void fn_71002a5e50(UnkProjection_l2a5e50* self, const UnkPoint_ovb0229* point);
 
 // A list entry: a segment (its length not yet computed) and the next entry.
@@ -292,7 +291,8 @@ static void CutInside_l293148(const UnkSegment2D& edge, UnkPolygonCollection2D* 
     }
 }
 
-void fn_7100293148(UnkNoArg, const UnkPolygonCollection2D* outlines, const UnkPolygonCollection2D* polygons,
+void fn_7100293148(UnkNavGenerator_ovb0229*, const UnkPolygonCollection2D* outlines,
+                   const UnkPolygonCollection2D* polygons,
                    UnkSegList_l293148* open) {
     UnkSegList_l293148* segments = open;
     UnkNoArg unused;  // the callback is given its address and never uses it
