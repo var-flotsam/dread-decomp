@@ -1,17 +1,17 @@
 #pragma once
 
-// The engine array (base::global::CRntVector's layout) of 16-byte type-erased values: a value of at
-// most 8 bytes held in place and its reflection type (base::reflection::CType), whose copy-construct,
-// move-construct and destroy functions (CType+0x30, +0x38, +0x40) the array uses on the value. The
-// values are reflected values of any type (fn_7100ad32d0 returns a u32 or a CStrId as one, typed by
-// its reflection type; fn_7100ad370c compares the type with the u32 type), and the callback array of
-// a game link (CGameLink.h) is one. The layout of a value is base::reflection::InlineValue's
+// The engine array (base::global::CRntVector's layout) of 16-byte type-erased values: a value of at most 8
+// bytes held in place and its reflection type (base::reflection::CType), whose copy-construct, move-construct
+// and destroy functions (CType+0x30, +0x38, +0x40) the array uses on the value. The values are reflected
+// values of any type (fn_7100ad32d0 returns a u32 or a CStrId as one, typed by its reflection type;
+// fn_7100ad370c compares the type with the u32 type), and the property path of a game link (CGameLink.h,
+// resolved by fn_7100ad7cc0) is one. The layout of a value is base::reflection::InlineValue's
 // (base/reflection/ReflectedAttributes.h). The names ErasedValue, ErasedValueVector and
 // OwnedErasedValueVector are inferred from that role: no RTTI, reflection string or
-// mercury-engine-data-structures entry names any of them (they were UnkErasedValue_0x10,
-// UnkErasedVector and UnkOwnedErasedVector). The layout is what fn_710023b29c and its callers read.
-// ErasedValueVector itself has no constructor or destructor (fn_71007abba4 builds one field by
-// field); the owning form the callback sets hold is OwnedErasedValueVector.
+// mercury-engine-data-structures entry names any of them (they were UnkErasedValue_0x10, UnkErasedVector and
+// UnkOwnedErasedVector). The layout is what fn_710023b29c and its callers read. ErasedValueVector itself has
+// no constructor or destructor (fn_71007abba4 builds one field by field); the owning form the game links hold
+// is OwnedErasedValueVector.
 
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
@@ -51,7 +51,7 @@ struct ErasedValueVector {
 };
 static_assert(sizeof(ErasedValueVector) == 0x28, "ErasedValueVector layout");
 
-// The array as a callback set owns it: created empty with flags 0xf, destroyed with its values
+// The array as a game link owns it: created empty with flags 0xf, destroyed with its values
 // (the destructor's loop is written out; the element destructor inlined gives the same code).
 struct OwnedErasedValueVector : ErasedValueVector {
     OwnedErasedValueVector() {

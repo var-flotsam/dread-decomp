@@ -8,7 +8,7 @@
 #include "types.h"
 
 s32 fn_710009c3b8(UnkHashed* self) {
-    UnkScopedHashStream s(0x16, nullptr);
+    UnkScopedRntFile s(0x16, nullptr);
     s.Put(CType_ComputeBaseHash(self));
     s.Put(self->node_0xe8->inner_0x8->field_0x30);
     return s.Finish();

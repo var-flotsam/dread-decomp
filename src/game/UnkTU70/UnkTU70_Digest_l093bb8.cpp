@@ -70,7 +70,7 @@ struct UnkReflAttrEntry {
 
 u32 HashFlaggedAttributeKeysAndValues(void* ref) {
     auto& attrs = static_cast<base::reflection::Attributes*>(ref)->values;
-    UnkScopedHashStream stream(0x16, nullptr);
+    UnkScopedRntFile stream(0x16, nullptr);
     u32 count = attrs.count;
     UnkReflValue* values = attrs.values;
     UnkReflAttrEntry end(&attrs.keys[count], &values[count]);

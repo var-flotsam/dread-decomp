@@ -105,8 +105,8 @@ inline f32 Length(const CVector2D& v) {
 }
 
 // Normalises in place by dividing by the length, leaving a zero vector as it is. (The 3D one above multiplies
-// by an epsilon-guarded reciprocal; so does another 2D form, in fn_7100125e78, when the squared length is
-// above 1.19e-7.)
+// by the reciprocal of the length plus an epsilon. Another 2D form, in fn_7100125e78, multiplies by the plain
+// reciprocal of the length, and gives zero when the squared length is not above 1.19e-7.)
 inline void Normalize(CVector2D& v) {
     f32 length = Length(v);
     if (length != 0.0f) {

@@ -20,7 +20,7 @@ template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
 struct UnkRefl_fn_71005aa108;
 template <>
-void base::reflection::refl_SendTypeId<UnkRefl_fn_71005aa108>(void*);
+void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71005aa108>(void*);
 
 struct UnkPlanktonFX_A3_b71;
 
@@ -70,5 +70,5 @@ void fn_71005a9fd8(UnkHecathonAI_A3_b71* self) {
     fn_710080c5d4(reinterpret_cast<UnkPlanktonFX_A3_b71*>(
                       base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(self->field_0x18)),
                   Tunable_A3_b71<f32>(0x28));
-    base::reflection::refl_SendTypeId<UnkRefl_fn_71005aa108>(self);
+    base::reflection::refl_StartTimelineAction<UnkRefl_fn_71005aa108>(self);
 }

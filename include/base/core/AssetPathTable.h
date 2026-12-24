@@ -36,7 +36,7 @@ void fn_7100016b80(base::core::AssetPathTable* self);
 // Copies a table in place (src/base/core/CAsset/UnkIdRecordMapCopy_b45.cpp).
 void fn_7100016cfc(base::core::AssetPathTable* self, const base::core::AssetPathTable* other);
 
-// The table's dictionary of records: its reserve (drafts/base/core/CAsset/fn_7100017948.cpp), its shrink to
+// The table's dictionary of records: its reserve (src/base/core/CAsset/fn_7100017948.cpp), its shrink to
 // the count (src/base/core/CAsset/CAsset_RecordMapShrink_b49.cpp) and its copy-assignment
 // (src/base/core/CAsset/fn_7100018558.cpp).
 void fn_7100017948(base::global::CRntSmallDictionary<base::global::CStrId, base::core::AssetTypePaths>* self,

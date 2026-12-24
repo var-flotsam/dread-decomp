@@ -58,7 +58,7 @@ REFERENCES = {
     "registry_map": 0x71004F0648,  # refl_InitPropertyBlackboardIds (uses the registry of fn_71004f1338)
     # A static string id with internal linkage (a plain function; object and guard adjacent).
     "strid_local": 0x7100304140,
-    "send_type_id": 0x71003D3CF8,  # refl_SendTypeId
+    "start_timeline_action": 0x71003D3CF8,  # refl_StartTimelineAction
     "singleton_part": 0x71003B27B4,  # refl_GetSingletonPart
     "find_hidden": 0x71004EEA08,  # refl_FindTypedHidden
     "key_flags": 0x710000D120,  # refl_GetHashedAttrKey
@@ -197,13 +197,13 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
         return [f"const base::global::CStrId& fn_{addr:x}() {{",
                 f"    static base::global::CStrId s_id({refl_attrs.c_string(f['name'])}, true);",
                 "    return s_id;", "}"]
-    if kind == "send_type_id":
+    if kind == "start_timeline_action":
         if "x1_got" not in f or "x0_disp" not in f:
             return None
         decls.add(f"extern u8 g_unk_{f['x1_got']:x};")
         return head + [f"    static constexpr u32 offset = {f['x0_disp']:#x};",
                        f"    static const void* key() {{ return &g_unk_{f['x1_got']:x}; }}", "};",
-                       f"template void base::reflection::refl_SendTypeId<{tag}>(void*);"]
+                       f"template void base::reflection::refl_StartTimelineAction<{tag}>(void*);"]
     if kind == "find_hidden":
         calls = [c for c in f["calls"] if c not in KNOWN_CALLS]
         if len(calls) < 3 or len(f.get("x1_adds", [])) != 2 or "name" not in f:
@@ -431,7 +431,7 @@ def emit_emit_u32(addr: int, f: dict) -> list[str]:
     target = walk(f["target"])
     params = "char* self" + (", u64 hash" if f["hash"] is None else "")
     h = "hash" if f["hash"] is None else f"{f['hash']:#x}"
-    call = (f"base::reflection::refl_EmitU32({target}, {h}, {f['kind']:#x}, {f['value']:#x}, "
+    call = (f"base::reflection::refl_SendActionToTrack({target}, {h}, {f['kind']:#x}, {f['value']:#x}, "
             f"&g_unk_{f['a']:x}, &g_unk_{f['b']:x});")
     ret = "bool" if f["bool"] else "void"
     return [f"{ret} fn_{addr:x}({params}) {{"] + lines + [f"    {'return ' if f['bool'] else ''}{call}", "}"]

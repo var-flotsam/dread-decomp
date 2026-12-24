@@ -19,7 +19,7 @@ struct UnkHashed_71000e81e8 {
 u32 fn_710009ebb4(void* ref);
 
 s32 ComputeClassFieldChecksum(UnkHashed_71000e81e8* self) {
-    UnkScopedHashStream s(0x16, nullptr);
+    UnkScopedRntFile s(0x16, nullptr);
     s.Begin(0xc);
     s.Put(self->inner_0x0->field_0x30);
     s.Put(fn_710009ebb4(self->ref_0x10));

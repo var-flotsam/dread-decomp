@@ -14,7 +14,7 @@
 #include "types.h"
 
 void fn_7100e911c8(UnkMmOwner_b0199* self) {
-    UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310);
+    UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310);
     if (!target || !target->field_0x248)
         return;
     UnkCameraCtrl* cam = fn_71010e2080(target->field_0x248);

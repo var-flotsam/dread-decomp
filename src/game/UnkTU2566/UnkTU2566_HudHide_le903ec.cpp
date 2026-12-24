@@ -51,7 +51,7 @@ void fn_7100e903ec(UnkMinimapManager_e903ec* self, f32 dt) {
             hidden = acting | hidden;
         }
     }
-    if (UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310))
+    if (UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310))
         hidden |= fn_71010e5cfc(target->field_0x248);
     f32 goal = hidden ? 0.0f : 1.0f;
     self->field_0xd641bc = goal;

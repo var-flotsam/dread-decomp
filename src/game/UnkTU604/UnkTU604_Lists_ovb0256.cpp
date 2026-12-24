@@ -16,7 +16,7 @@ extern char g_unk_7101a326a0[];
 struct UnkPoolNodeList_b256;
 
 template <>
-struct base::UnkListOwnerTraits<UnkPoolNodeList_b256> {
+struct base::UnkPoolListDtorTraits<UnkPoolNodeList_b256> {
     static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a32660); }
     static char* base_vtable() { return reinterpret_cast<char*>(g_unk_7101a32680); }
     static char* member_vtable() { return g_block_pool_vtable; }
@@ -24,7 +24,7 @@ struct base::UnkListOwnerTraits<UnkPoolNodeList_b256> {
 
 // The destructor of one pooled list (the deleting form's body without the free).
 static inline void DestroyNodeList(char* self) {
-    using Traits = base::UnkListOwnerTraits<UnkPoolNodeList_b256>;
+    using Traits = base::UnkPoolListDtorTraits<UnkPoolNodeList_b256>;
     *reinterpret_cast<char**>(self) = Traits::vtable() + 0x10;
     *reinterpret_cast<bool*>(self + 0x6c) = true;
     base::refl_FreeListNodes<UnkPoolNodeList_b256, 8>(self);

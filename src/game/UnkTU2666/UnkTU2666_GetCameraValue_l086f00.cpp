@@ -89,7 +89,7 @@ int GetCameraCtrlValue(lua_State* L) {
     if (!fn_71010c0270(L, "ss", &camera_name, &field_name))
         return 0;
     u64 key = StringCrc64(field_name, __builtin_strlen(field_name));
-    UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310);
+    UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310);
     if (!target)
         return 0;
     void* holder = target->field_0x248;

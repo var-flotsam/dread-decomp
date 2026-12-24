@@ -65,9 +65,10 @@ struct CRntSmallDictionary {
         return End();
     }
 
-    // Reallocates both arrays to new_capacity entries, copying the entries over bitwise (for keys and
-    // values that are plain words) and freeing the old arrays. The original tests the count, not the
-    // capacity, against new_capacity.
+    // Reallocates both arrays to new_capacity entries, copying the entries over bitwise (for keys and values
+    // that are plain words) and freeing the old arrays. The original's reserves test the capacity
+    // (fn_7100018244, fn_71001d7e18); where one is inlined after `count == capacity` the compiled test reads
+    // the count (fn_7100dd0b9c), so this tests the count.
     void Grow(u32 new_capacity) {
         if (count >= new_capacity)
             return;

@@ -1,9 +1,9 @@
 #pragma once
 
-// Getters of guarded function-local statics that are templates in the original: their guard
-// and object are weak, so both are reached through the GOT, and the object's destructor is
-// registered with __cxa_atexit. G is a tag naming one instantiation (tools/gen_statics.py);
-// UnkReflStatic<G> gives its constants.
+// Getters of guarded function-local statics that are templates in the original: their guard and object are
+// weak, so both are reached through the GOT, and the object's destructor is passed to __cxa_atexit
+// (base/UnkAtExit.h). G is a tag naming one instantiation (tools/gen_statics.py); UnkReflStatic<G> gives its
+// constants.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -101,9 +101,9 @@ void refl_Register(void* item) {
 
 }  // namespace base::reflection
 
-// refl_Register<UnkRefl_fn_71004fd2cc> (src/reflection_statics/, flags 0xf): adds a reflected
-// property object (UnkPropertyEx<> of the TU initialisers, game/UnkTUProperty.h) to its
-// registry; the on_init callback of InitPropertyEx.
+// refl_Register<UnkRefl_fn_71004fd2cc> (src/reflection_statics/, flags 0xf): adds a property object to its
+// registry. InitPropertyEx's callers pass it as add_to_registry, but none of their objects is added: their
+// slot 2 returns false (game/UnkTUProperty.h).
 void fn_71004fd2cc(void* item);
 
 namespace base::reflection {
@@ -154,8 +154,9 @@ struct UnkReflTypeIdArg {
 
 }  // namespace base::reflection
 
-bool CAnimationComponent_SendActionToTrack(void* target, u64 hash, u64 kind, base::reflection::UnkReflTypeIdArg* value, const void* a,
-                   const void* b, base::reflection::UnkReflTypeIdArg* id);
+bool CAnimationComponent_SendActionToTrack(void* target, u64 action, u64 track,
+                                           base::reflection::UnkReflTypeIdArg* flags, const void* blend_time, const void* start_time,
+                                           base::reflection::UnkReflTypeIdArg* layers);
 
 namespace base::reflection {
 
@@ -163,19 +164,21 @@ namespace base::reflection {
 // to `track` ("FullBody" in the calls read), with the request's flags, blend time and start time and the mask
 // of all timeline layers (base/global/timeline/TLayers.h). Game code inlines it (tools/gen_statics.py parses
 // the callers).
-inline bool refl_EmitU32(void* target, u64 hash, u64 kind, u32 v, const void* a, const void* b) {
-    UnkReflTypeIdArg value;
-    value.id = v;
-    UnkReflTypeIdArg arg;
-    arg.id = base::global::timeline::AllLayers().bits;
-    return CAnimationComponent_SendActionToTrack(target, hash, kind, &value, a, b, &arg);
+inline bool refl_SendActionToTrack(void* target, u64 action, u64 track, u32 flags, const void* blend_time,
+                                   const void* start_time) {
+    UnkReflTypeIdArg request_flags;
+    request_flags.id = flags;
+    UnkReflTypeIdArg layers;
+    layers.id = base::global::timeline::AllLayers().bits;
+    return CAnimationComponent_SendActionToTrack(target, action, track, &request_flags, blend_time, start_time,
+                                                 &layers);
 }
 
 // Calls fn_7100a2cb7c on the timeline component at +0x2e8 of a context (at UnkReflStatic<G>::offset of
 // `self`), if there is one: starts the action UnkReflStatic<G>::key() names on all timeline layers, at once
-// (delay -1).
+// (delay -1), or queued while the component's table is locked.
 template <class G>
-void refl_SendTypeId(void* self) {
+void refl_StartTimelineAction(void* self) {
     char* ctx = *reinterpret_cast<char**>(static_cast<char*>(self) + UnkReflStatic<G>::offset);
     void* target = *reinterpret_cast<void**>(ctx + 0x2e8);
     if (target) {

@@ -9,9 +9,9 @@
 // value returns it through x8 (0x7100d6e0d4). The tree has that name on the plain struct of
 // base/math/CVector.h instead, which is wrong: the names are still to be put right.
 //
-// The plain struct is still needed where the original keeps three floats in s0-s2 or moves them as one block,
-// and src/game/UnkCollisionContacts.cpp (six functions) needs both side by side. Which original type that
-// code uses is not known.
+// The plain struct is still needed where the original keeps three floats in s0-s2 or moves them as one block
+// (src/game/UnkCollisionContacts.cpp uses only the plain one). Which original type that code uses is not
+// known.
 
 #include "types.h"
 

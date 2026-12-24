@@ -118,7 +118,7 @@ CSpawnerActorBlueprint* fn_710112bfc0(CSpawnPointComponent* self) {
         if (fn_71007e4924(Payload_l12bfc0(At_l12bfc0(self->voActorBlueprint, 0).value)))
             fn_710024fb64(self, 0.0f);
     } else {
-        UnkHashStream_0x38* stream = static_cast<UnkHashStream_0x38*>(fn_7100083b60(sizeof(UnkHashStream_0x38)));
+        base::global::CRntFile* stream = static_cast<base::global::CRntFile*>(fn_7100083b60(sizeof(base::global::CRntFile)));
         fn_710007be8c(stream, 0x16, nullptr);
         Assign_l12bfc0(blueprint, UnkObjectValue_l12bfc0(reinterpret_cast<const CType*>(g_unk_7101d58bd0), stream));
     }

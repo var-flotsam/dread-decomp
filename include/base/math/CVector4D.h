@@ -19,8 +19,8 @@ static_assert(sizeof(CVector4D) == 0x10, "CVector4D layout");
 // CVector4D with the copy constructor the reflected type has: a member-wise, user-provided copy
 // (0x7100024d60) and a default constructor that zeroes it (0x7100024d58), so the original passes or returns
 // one in memory (x8, or the address of a copy). The plain CVector4D above is this tree's aggregate, for the
-// reflection code and for the calls that take four floats in s0-s3 (fn_7100f98244); what type those calls
-// pass is not known.
+// reflection code and for the calls that take one as four floats in registers (fn_7100f98244 takes two, in
+// s0-s7); what type those calls pass is not known.
 struct UnkVector4D : CVector4D {
     UnkVector4D() {
         x = 0.0f;

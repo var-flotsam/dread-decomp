@@ -2,8 +2,9 @@
 
 // Times on an animation's clock and the two parts of an ActionInsertRequest built from them. All names here
 // are inferred: no reflection type, RTTI, string or mercury-engine-data-structures entry names these structs
-// (the reflected track classes have only the float properties fBlendTime, fToFrame and iFrame that fill them).
-// The evidence is in the comments; the functions are in unit 1730 (src/game/UnkAnimTime.cpp).
+// (the reflected track classes have only plain properties that fill them: the floats fBlendTime and fToFrame,
+// the int iFrame, and bMaintainFrame with its mode). The evidence is in the comments; the functions are in
+// unit 1730 (src/game/UnkAnimTime.cpp).
 #include "types.h"
 
 // The units a time can be in; fn_7100b8deec converts a time from one to another on an animation's clock.
@@ -33,9 +34,9 @@ enum AnimTimeOrigin : s32 {
 // A point on an animation's clock: an origin, a unit and a value. The start of an ActionInsertRequest:
 // fn_7100b8dff0 turns it into seconds; InitActionEnumStatics (0x7100b8e430) writes the unit's eight presets
 // (0x7172769740 to 0x7172769794: absolute frame 0, absolute fraction 1.0, and each of the two playing origins
-// with each unit); 0x7100d2c654 stores fToFrame as an absolute value in frames and 0x7100d2a9bc iFrame, or
-// the "from playing" preset in frames or as a fraction for CCharClassToStateTrack's eMaintainFrameMode Frame
-// and Pct.
+// with each unit); 0x7100d2c654 stores fToFrame and 0x7100d2a9bc iFrame as an absolute value in frames or,
+// with the flag at the track's +0x20 set (bMaintainFrame), the "from playing" preset in frames or as a
+// fraction by the mode at +0x24.
 struct AnimTimeRef {
     AnimTimeOrigin origin;
     AnimTimeUnit unit;
@@ -53,11 +54,12 @@ static_assert(sizeof(AnimTimeRef) == 0xc && alignof(AnimTimeRef) == 0x4, "AnimTi
 // inferred): the blend transformer's override (fn_71000038f8, the only caller of fn_7100199ef4) looks a mask
 // other than -1 up by this key in its skeleton's table of masks (fn_7100199ef4) and keeps the per-bone bytes
 // found, which its blend step (fn_7100003afc) uses to blend only the bones marked 1; the base transformer
-// ignores it. Most writers store -1; fn_7100c9a818 (CSamusAimAction) stores 0x424D34332A067652 for the recoil
-// blends, and whether that mask reaches the transformer was not traced. The id is signed, as the two
-// transformers take it: no code read orders it or does arithmetic on it (fn_71000038f8 tests it against -1,
-// fn_7100199ef4 compares it for equality with each mask's 64-bit key, fn_7100c9619c only passes it on), so
-// both spellings compile alike, and the one constant it is compared with is -1.
+// ignores it. Most writers found store -1; fn_7100c9a818 (CSamusAimAction, slot 0x38) stores
+// 0x424D34332A067652 for the recoil blends, and its caller fn_7100c97324 passes that blend on to
+// fn_7100c9619c, so it reaches the transformer. The id is signed, as the two transformers take it: no code
+// read orders it or does arithmetic on it (fn_71000038f8 tests it against -1, fn_7100199ef4 compares it for
+// equality with each mask's 64-bit key, fn_7100c9619c only passes it on), so both spellings compile alike,
+// and the one constant it is compared with is -1.
 struct ActionBlendTime {
     s64 bone_mask_id;
     AnimTime time;

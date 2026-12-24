@@ -99,7 +99,7 @@ bool fn_710109d0e0(UnkInlineString_710109d390* str, void* arg, bool create, bool
     const CRntString* path = reinterpret_cast<const CRntString*>(str);
     const CRntString* table = static_cast<const CRntString*>(arg);
     lua_State* L = g_unk_7172a01d18;
-    UnkHashStream_0x38 file;
+    base::global::CRntFile file;
     fn_710007be8c(&file, 0x16, nullptr);
     bool opened;
     {

@@ -26,7 +26,7 @@ struct UnkAnimState_l1757f4 {
     u64 field_0x70;
     u32 field_0x78;
     base::global::CRntVector<void*> field_0x80;  // 0x80 to 0x108: destroyed together by fn_710050e8e4
-    UnkHashStream_0x38 stream;     // 0xa8
+    base::global::CRntFile stream;     // 0xa8
     base::global::CRntVector<void*> field_0xe0;
     u8 field_0x108[0x70];
     u8 field_0x178[0x70];

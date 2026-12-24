@@ -10,7 +10,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
-#include "game/UnkTimelineId.h"
+#include "game/UnkId64.h"
 #include "reflected/CCharClassFromRecoilBlendTimeOverrideTrack.h"
 #include "reflected/CCharClassToAimBlendTimeOverrideTrack.h"
 #include "reflected/CCharClassToDefaultBlendTimeOverrideTrack.h"

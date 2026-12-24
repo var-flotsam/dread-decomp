@@ -4724,12 +4724,12 @@ struct UnkClone_fn_7100b5cf20;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101a9d490[];
 extern char g_unk_7101a9d4b0[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_7100b5cf20> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_7100b5cf20> {
     static char* vtable() { return g_unk_7101a9d490; }
     static char* base_vtable() { return g_unk_7101a9d4b0; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_7100b5cf20, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_7100b5cf20, 0x8>(char*);
 struct UnkClone_fn_7100b5d000;
 extern char g_unk_7101a9d4b0[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_7100b5d000> {

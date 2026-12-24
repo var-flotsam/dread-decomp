@@ -27,7 +27,7 @@
 #include "game/UnkTU394.h"
 #include "game/UnkTU53.h"
 #include "game/UnkTU55.h"
-#include "game/UnkTimelineId.h"
+#include "game/UnkId64.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -273,7 +273,7 @@ f32 fn_71010ff140(UnkSpeedSelf_h* self) {
     CStrId id(*fn_7101177ae8(anim, 0xf4061ff25a2163d6));
     u32 hash;
     {
-        UnkTimelineId tl = fn_7101177be0(anim, 0xf4061ff25a2163d6);
+        UnkId64 tl = fn_7101177be0(anim, 0xf4061ff25a2163d6);
         hash = fn_710050816c(reinterpret_cast<UnkNameHolder_50816c*>(&tl));
     }
     f32 speed = -1.0f;

@@ -11,7 +11,6 @@
 // The resource registry fills its own table's records from each asset type it registers (fn_71000ea29c,
 // through fn_710001acf8 for search_paths and fn_710001ae44 for directory). The resolution of an AssetID's
 // file (fn_710001b870) asks path_overrides first (fn_710001af30) and, when that gives nothing, searches
-// (fn_710001b870) asks path_overrides first (fn_710001af30) and, when that gives nothing, searches
 // (fn_710001b12c). When directory is set, it joins the folder of the table's base_path and then that of the
 // caller's path with directory and the file name; if both files exist the caller's is taken. When neither
 // does, it joins each of search_paths with the file name and takes the first file that exists.

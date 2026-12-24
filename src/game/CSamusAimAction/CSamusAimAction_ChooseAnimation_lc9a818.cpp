@@ -9,7 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1730.h"
-#include "game/UnkTimelineId.h"
+#include "game/UnkId64.h"
 #include "reflected/CCharClassFromRecoilBlendTimeOverrideTrack.h"
 #include "reflected/CCharClassIgnoreRecoilTopBoneMaskTrack.h"
 #include "reflected/CCharClassToAimBlendTimeOverrideTrack.h"
@@ -133,12 +133,12 @@ struct UnkAimRequest_c9a818 {
     UnkAimEntry_c9a818* entry;     // 0x10
     ActionBlendTime blend;         // 0x18
 
-    void SetBlend(f32 seconds, const UnkTimelineId& mask) {
+    void SetBlend(f32 seconds, const UnkId64& mask) {
         blend = BlendInSeconds(static_cast<s64>(mask.value), seconds);
     }
 };
 
-static const UnkTimelineId kNoMask = {~0ull};
+static const UnkId64 kNoMask = {~0ull};
 
 // The default blend times.
 struct UnkAimBlendTimes_c9a818 {
@@ -149,7 +149,7 @@ struct UnkAimBlendTimes_c9a818 {
     f32 to_default;   // 0x30
 };
 extern UnkAimBlendTimes_c9a818 g_tunable_samus_animation_component;
-extern UnkTimelineId g_unk_7101647910 __attribute__((visibility("hidden")));  // the default bone mask
+extern UnkId64 g_unk_7101647910 __attribute__((visibility("hidden")));  // the default bone mask
 
 static const u64 kAimHash = 0x56FFAA4887B8E2E8;
 static const u64 kHoldHash = 0x46CB3337BFED7326;
@@ -188,7 +188,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
     if (aim && aim->holding) {
         request->blend = g_action_blend_time_zero;
     } else if (entry) {
-        UnkTimelineId recoil_mask = {0x424D34332A067652};
+        UnkId64 recoil_mask = {0x424D34332A067652};
         bool masked = animation && !fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(animation),
                                                  CCharClassIgnoreRecoilTopBoneMaskTrack::refl_GetClass());
         if (!request->keep_blend) {
@@ -222,7 +222,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                     if (query.result) {
                         request->SetBlend(PlayingValue<CCharClassFromRecoilBlendTimeOverrideTrack>(query), kNoMask);
                     } else {
-                        UnkTimelineId mask = masked ? recoil_mask : g_unk_7101647910;
+                        UnkId64 mask = masked ? recoil_mask : g_unk_7101647910;
                         request->SetBlend(g_tunable_samus_animation_component.from_recoil, mask);
                     }
                 }

@@ -204,7 +204,7 @@ void fn_7100deee9c(UnkGameManager* self) {
     fn_7100df026c(self, file.Id());
     fn_710008989c(Instance(g_unk_7101d4d828, 0x1348, fn_71000893a8));
     if (!IsViewer(view)) {
-        if (UnkGameManagerTarget* target = fn_7100decab0(self)) {
+        if (UnkGameManagerCameraEntity* target = fn_7100decab0(self)) {
             if (void* camera = target->field_0x248) {
                 fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(camera), true);
                 fn_71010e21f0(static_cast<char*>(camera));

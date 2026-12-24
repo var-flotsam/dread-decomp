@@ -74,7 +74,7 @@ bool fn_710026ce78(UnkRuleSet_l26ce78* self) {
         ++entry->reads;
         self->name.ReleaseAndTake(CStrId(entry->String(), true));
     }
-    UnkScopedHashStream file(4, nullptr);
+    UnkScopedRntFile file(4, nullptr);
     bool opened;
     {
         UnkScopedPair_l26ce78 pair;

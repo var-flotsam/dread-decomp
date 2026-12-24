@@ -837,11 +837,11 @@ def wide_constant32(insns: Insns, reg: str) -> int | None:
     return None
 
 
-SET_NOTIFY = 0x7100FDD2B4  # fn_7100fdd2b4(target, &id) (refl_SetFieldMinNotify)
+SET_NOTIFY = 0x7100FDD2B4  # fn_7100fdd2b4(target, &id) (refl_SetMusicVolumeOverride)
 
 
 def field_set_min_notify(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:
-    """refl_SetFieldMinNotify (UnkReflValue.h): the field offset, the target global and the id."""
+    """refl_SetMusicVolumeOverride (UnkReflValue.h): the field offset, the target global and the id."""
     if len(insns) > 48 or ("fmax", "s0, s0, s1") not in insns or ("bl", f"#{SET_NOTIFY:#x}") not in insns:
         return None
     offs = [int(h.group(1) or "0", 0) for m, o in insns if m == "str" and (h := re.fullmatch(r"s0, \[x8(?:, #(0x[0-9a-f]+|\d))?\]", o))]
@@ -852,7 +852,7 @@ def field_set_min_notify(orig: asmdiff.Original, addr: int, tag: str, insns: Ins
     return "\n".join([f"extern char* g_unk_{target:x};",
                       f"template <> struct base::reflection::UnkSetterTraits<{tag}> {{",
                       f"    static char* target() {{ return g_unk_{target:x}; }}", "};",
-                      f"template base::reflection::UnkReflValue base::reflection::refl_SetFieldMinNotify<{tag}, "
+                      f"template base::reflection::UnkReflValue base::reflection::refl_SetMusicVolumeOverride<{tag}, "
                       f"{offs[0]:#x}, {ident:#x}>(void*, char*, base::reflection::UnkReflValue* const*);"])
 
 
@@ -1184,7 +1184,7 @@ def ref_pair_array_deleting_dtor(orig: asmdiff.Original, addr: int, tag: str, in
 
 
 def list_owner_deleting_dtor(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:
-    """refl_ListOwnerDeletingDtor (UnkDestructors.h): the three vtables and the nodes' link."""
+    """refl_PoolListDeletingDtor (UnkDestructors.h): the three vtables and the nodes' link."""
     if len(insns) != 56 or insns[31] != ("bl", "#0x71000837f4") or insns[55] != ("b", f"#{OPERATOR_DELETE:#x}"):
         return None
     vt, member, base = got_target(orig, insns, 4), got_at(orig, insns, 22, 25), got_target(orig, insns, 38)
@@ -1193,11 +1193,11 @@ def list_owner_deleting_dtor(orig: asmdiff.Original, addr: int, tag: str, insns:
     if None in (vt, member, base) or not link or not link2 or link.group(1) != link2.group(1):
         return None
     return "\n".join([f"extern char g_unk_{x:x}[];" for x in sorted({vt, member, base})] + [
-        f"template <> struct base::UnkListOwnerTraits<{tag}> {{",
+        f"template <> struct base::UnkPoolListDtorTraits<{tag}> {{",
         f"    static char* vtable() {{ return g_unk_{vt:x}; }}",
         f"    static char* base_vtable() {{ return g_unk_{base:x}; }}",
         f"    static char* member_vtable() {{ return g_unk_{member:x}; }}", "};",
-        f"template void base::refl_ListOwnerDeletingDtor<{tag}, {int(link.group(1), 16):#x}>(char*);"])
+        f"template void base::refl_PoolListDeletingDtor<{tag}, {int(link.group(1), 16):#x}>(char*);"])
 
 
 def iter_sync_strid_elem(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:
@@ -1232,7 +1232,7 @@ def chained_set_clear(orig: asmdiff.Original, addr: int, tag: str, insns: Insns)
 
 
 def cache_add(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:
-    """refl_CacheAdd (UnkCache.h): the bucket accessor."""
+    """UnkCacheAdd (UnkCache.h): the bucket accessor."""
     if len(insns) != 97 or got_list(orig, insns) != [STRID_POOL, FILE_PATH_POOL, 0x7101A19610]:
         return None
     callees = calls(insns)
@@ -1240,7 +1240,7 @@ def cache_add(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str 
         return None
     return "\n".join([f"char** fn_{callees[2]:x}(char*, u32);", f"template <> struct base::UnkCacheTraits<{tag}> {{",
                       f"    static char** bucket(char* b, u32 i) {{ return fn_{callees[2]:x}(b, i); }}", "};",
-                      f"template void* base::refl_CacheAdd<{tag}>(base::UnkCacheOwner*, const char*, u32, void*);"])
+                      f"template void* base::UnkCacheAdd<{tag}>(base::UnkAssetCache*, const char*, u32, void*);"])
 
 
 def iter_sync_callbacks(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:

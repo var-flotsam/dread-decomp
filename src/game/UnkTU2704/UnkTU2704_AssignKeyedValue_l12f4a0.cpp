@@ -29,7 +29,7 @@ static inline void DestroyPayload(UnkReflValue* v) {
         if (released) {
             fn_7100232124(static_cast<UnkBoundObj*>(payload));
         } else if (payload) {
-            fn_710007c0e4(static_cast<UnkHashStream_0x38*>(payload));
+            fn_710007c0e4(static_cast<base::global::CRntFile*>(payload));
             fn_7100083c00(payload);
         }
     }

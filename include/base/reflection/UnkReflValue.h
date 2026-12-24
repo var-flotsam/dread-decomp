@@ -138,22 +138,22 @@ struct UnkSetterTraits;
 
 }  // namespace base::reflection
 
-void fn_7100fdd2b4(char* target, const u64* id, f32 value);
+void fn_7100fdd2b4(char* target, const u64* path_hash, f32 value);
 
 namespace base::reflection {
 
 // Writes the f32 at `Offset` (a music volume override), raised to at least 0.0001, then, when there is a
 // music manager, has fn_7100fdd2b4 give that value to every active music entry whose file path's 64-bit hash
-// is `Id` (fn_710101a504 and its copies).
-template <class Tag, u32 Offset, u64 Id>
-UnkReflValue refl_SetFieldMinNotify(void*, char* obj, UnkReflValue* const* args) {
+// is `PathHash` (fn_710101a504 and its copies).
+template <class Tag, u32 Offset, u64 PathHash>
+UnkReflValue refl_SetMusicVolumeOverride(void*, char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     f32 v = *refl_ArgValue<f32>(args[0]);
     v = v < 0.0001f ? 0.0001f : v;
     *reinterpret_cast<f32*>(target + Offset) = v;
     if (char* s = UnkSetterTraits<Tag>::target()) {
-        u64 id = Id;
-        fn_7100fdd2b4(s, &id, v);
+        u64 path_hash = PathHash;
+        fn_7100fdd2b4(s, &path_hash, v);
     }
     return refl_EmptyValue();
 }

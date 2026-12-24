@@ -7,9 +7,10 @@
 // g_unk_7101d4ec50 under the name "base::core::CAssetLink", and the reflected fields typed by that object
 // (CActor's oActorDefLink, CMinimapDef's three ...MatLink fields 0x18 apart, CPlaythrough's oPlayDefLink)
 // are links of this layout. Its descriptor (src/reflection/class_descriptors_00.cpp) gives size 0x18; its
-// refl_Destroy (0x7100026f0c) only tail-calls fn_7100026f70, the destructor below, and its refl_Construct
-// (0x7100026d44) builds the empty ids and no asset, as the constructor here does. CAssetLink is not a
-// template: the mangled names of its collection types (data/inline_statics.csv) spell one plain class.
+// refl_Destroy (0x7100026f0c) only tail-calls fn_7100026f70, the destructor (it calls the release below,
+// fn_7100027044, then destroys the members), and its refl_Construct (0x7100026d44) builds the empty ids and
+// no asset, as the constructor here does. CAssetLink is not a template: the mangled names of its collection
+// types (data/inline_statics.csv) spell one plain class.
 //
 // Its members: `ids` is the AssetID the link is made from, at offset 0. The class's field registration
 // (fn_71000262b8) registers it as the property "assetID", typed AssetID, whose getter (fn_7100027244) returns

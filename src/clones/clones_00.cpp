@@ -71,7 +71,7 @@ char** fn_7100020cd0(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_7100020b48> {
     static char** bucket(char* b, u32 i) { return fn_7100020cd0(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_7100020b48>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_7100020b48>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_7100020cd0;
 template UnkCloneHandle<UnkClone_fn_7100020cd0>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_7100020cd0>>::GrowAt(u32);
 struct UnkClone_fn_7100020fa8;
@@ -92,7 +92,7 @@ char** fn_7100021a28(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_71000218a4> {
     static char** bucket(char* b, u32 i) { return fn_7100021a28(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_71000218a4>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_71000218a4>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_7100021a28;
 template UnkCloneHandle<UnkClone_fn_7100021a28>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_7100021a28>>::GrowAt(u32);
 struct UnkClone_fn_7100021cfc;
@@ -113,7 +113,7 @@ char** fn_710002277c(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_71000225f8> {
     static char** bucket(char* b, u32 i) { return fn_710002277c(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_71000225f8>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_71000225f8>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_710002277c;
 template UnkCloneHandle<UnkClone_fn_710002277c>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_710002277c>>::GrowAt(u32);
 struct UnkClone_fn_7100022a50;
@@ -1510,12 +1510,12 @@ struct UnkClone_fn_71000ebfec;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101a1b918[];
 extern char g_unk_7101a1b938[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_71000ebfec> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_71000ebfec> {
     static char* vtable() { return g_unk_7101a1b918; }
     static char* base_vtable() { return g_unk_7101a1b938; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_71000ebfec, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_71000ebfec, 0x8>(char*);
 struct UnkClone_fn_71000ec0cc;
 extern char g_unk_7101a1b938[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71000ec0cc> {
@@ -3081,12 +3081,12 @@ struct UnkClone_fn_7100240868;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101a20a30[];
 extern char g_unk_7101a20a50[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_7100240868> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_7100240868> {
     static char* vtable() { return g_unk_7101a20a30; }
     static char* base_vtable() { return g_unk_7101a20a50; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_7100240868, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_7100240868, 0x8>(char*);
 struct UnkClone_fn_7100240948;
 extern char g_unk_7101a20a50[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_7100240948> {
@@ -4513,7 +4513,7 @@ char** fn_71002f7a2c(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_71002f6ebc> {
     static char** bucket(char* b, u32 i) { return fn_71002f7a2c(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_71002f6ebc>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_71002f6ebc>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_71002f7a2c;
 template UnkCloneHandle<UnkClone_fn_71002f7a2c>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_71002f7a2c>>::GrowAt(u32);
 struct UnkClone_fn_71002f7efc;

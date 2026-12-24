@@ -148,7 +148,7 @@ struct UnkActorDefRef_ovb0118 {
 struct UnkActorDefContext_ovb0118 {
     u8 pad_0x0[0x20];
     base::UnkStrIdMember name;  // 0x20
-    UnkHashStream_0x38* stream;  // 0x28
+    base::global::CRntFile* stream;  // 0x28
 };
 
 struct UnkActorDefPart2_ovb0118 {
@@ -166,7 +166,7 @@ struct UnkActorDefLoad_ovb0118 {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
-    virtual bool vf_0x30(UnkHashStream_0x38* stream);
+    virtual bool vf_0x30(base::global::CRntFile* stream);
     virtual void vf_0x38();
     virtual void vf_0x40();
     virtual bool vf_0x48();

@@ -13,15 +13,15 @@
 // declared in base/global/CRntFile.h).
 using UnkHashStream_0x38 = base::global::CRntFile;
 
-void fn_710007be8c(UnkHashStream_0x38* s, u32 kind, void* arg);  // constructor
+void fn_710007be8c(UnkHashStream_0x38* s, u32 alloc_flags, void* allocator);  // constructor
 u64 fn_710007c1a4(UnkHashStream_0x38* s);  // the file's size in bytes (`size`)
 void fn_710007c0e4(UnkHashStream_0x38* s);  // destructor
 // `crc` updated by the CRC-32 of `length` bytes at `data` (no final xor)
-u32 fn_710007b750(void* dest, u64 buffer, s32 count);
+u32 fn_710007b750(void* data, u64 length, s32 crc);
 
-struct UnkScopedHashStream : UnkHashStream_0x38 {
-    UnkScopedHashStream(s32 kind, void* arg) { fn_710007be8c(this, kind, arg); }
-    ~UnkScopedHashStream() { fn_710007c0e4(this); }
+struct UnkScopedRntFile : UnkHashStream_0x38 {
+    UnkScopedRntFile(s32 alloc_flags, void* allocator) { fn_710007be8c(this, alloc_flags, allocator); }
+    ~UnkScopedRntFile() { fn_710007c0e4(this); }
 
     void Begin(s32 size) { CRntFile_Allocate(this, size); }  // the block's initial size
     void PutBytes(const void* data, u32 size) { CRntFile_Write(this, data, size); }
