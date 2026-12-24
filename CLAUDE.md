@@ -16,9 +16,10 @@ is its `--help`. Once per clone: `git config core.hooksPath tools/hooks && git s
   `proved`; its match is then the permuter's job, not a model's. 3: anything else, never done. The proof machinery
   is frozen unless a counted row is shown wrong.
 - **Readable:** no `fn_<addr>` or `Unk` name, no offset cast, typed members, no steering form, whoever wrote it; a
-  template family once its template reads so; a transliterated lift of a large function never. **Headline:** matching
-  and clean in form: hand-written with no steering form, or a generated family whose sampled read passed
-  (`tools/family_read.py`).
+  template family once its template reads so; a transliterated lift of a large function never. **Headline,
+  "matched, clean code":** hand-written with no steering form, or a generated family whose sampled read passed
+  (`tools/family_read.py`); hand-written names and comments are not looked at. **Read and right:** names and comments
+  read against the original by someone other than the writer; not counted yet, for want of a record.
 - **Order: behaviour, then readability, then bytes.** Never keep a text that behaves otherwise. Of texts that behave
   alike keep the readable one, except that a byte match needing a steering form lands, marked.
 

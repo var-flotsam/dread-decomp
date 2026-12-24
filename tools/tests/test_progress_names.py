@@ -257,7 +257,7 @@ class Report(unittest.TestCase):
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
         q["complete"] = {"functions": 2, "bytes": 32}
         self.assertEqual(progress.headline(q, after), {"functions": 2, "bytes": 32})
-        self.assertIn("matching and clean in form **8.33%** (2 functions;",
+        self.assertIn("matched, clean code **8.33%** (2 functions;",
                       progress.quality_line(q, {"bytes": 384}, after))
         line = progress.names_line(n, q, {"bytes": 384})
         self.assertTrue(line.startswith("Names, whole binary"))
@@ -374,14 +374,15 @@ class DefaultOutput(unittest.TestCase):
             self.assertEqual(progress.main(), 0)
         return out.getvalue()
 
-    def test_three_figures_by_default(self):
+    def test_the_default_output(self):
         lines = self.run_main().splitlines()
-        self.assertEqual(len(lines), 4, lines)
+        self.assertEqual(len(lines), 5, lines)
         self.assertTrue(lines[0].startswith("main: 5 functions; 1 library (L, excluded); 4 counted, 200 bytes"))
         self.assertEqual(lines[1], "done (O, or m proved equivalent): 75.0000% of code (2 functions)")
         self.assertEqual(lines[2], "headline: not computed (no check.py cache for 9.9.9: run tools/check.py --version "
                                    "9.9.9)")
-        self.assertEqual(lines[3], "U left (not decompiled): 1 functions, 30 bytes, 15.0000% of code")
+        self.assertIn("read and right", lines[3])
+        self.assertEqual(lines[4], "U left (not decompiled): 1 functions, 30 bytes, 15.0000% of code")
 
     def test_the_rest_behind_flags(self):
         out = self.run_main("--no-headline")
@@ -422,7 +423,7 @@ class DefaultOutput(unittest.TestCase):
         overall = progress.tally([r for r in ROWS if r["status"] != "L"], verified=frozenset(), tested=frozenset())
         lines = progress.summary_lines(overall, {"functions": 1, "bytes": 50})
         self.assertEqual(lines[0], "done (O, or m proved equivalent): 50.0000% of code (1 functions)")
-        self.assertTrue(lines[1].startswith("headline (matching and clean in form: "))
+        self.assertTrue(lines[1].startswith("headline (matched, clean code: "))
         self.assertTrue(lines[1].endswith("25.0000% of code (1 functions)"))
 
 

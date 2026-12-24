@@ -52,7 +52,7 @@ class Quality(unittest.TestCase):
     def test_every_row_has_a_label_and_the_line_names_both_qualities(self):
         q = {k: {"functions": 10, "bytes": 100} for k in progress.QUALITIES}
         line = progress.quality_line(q, {"bytes": 600})
-        self.assertIn("matching and clean in form **16.67%** (10 functions; byte-matching, hand-written, no steering "
+        self.assertIn("matched, clean code **16.67%** (10 functions; byte-matching, hand-written, no steering "
                       "form 16.67%, plus generated, read and passed 0.00%)", line)
         self.assertIn("byte-matching but not clean in form yet 33.33%", line)
         self.assertIn("identical behaviour with other bytes 16.67%", line)
@@ -65,7 +65,7 @@ class Quality(unittest.TestCase):
         self.assertEqual(progress.headline(q, n), {"functions": 15, "bytes": 150})
         self.assertEqual(progress.headline(q, None), {"functions": 10, "bytes": 100})
         line = progress.quality_line(q, {"bytes": 600}, n)
-        self.assertIn("matching and clean in form **25.00%** (15 functions; byte-matching, hand-written, no steering "
+        self.assertIn("matched, clean code **25.00%** (15 functions; byte-matching, hand-written, no steering "
                       "form 16.67%, plus generated, read and passed 8.33%)", line)
         self.assertIn("byte-matching but not clean in form yet 25.00% (generated source not yet read 8.33%", line)
 
