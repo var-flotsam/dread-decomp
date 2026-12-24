@@ -164,7 +164,8 @@ static inline void SetVolume_l728064(const SoundHandle& sound, f32 volume) {
 
 // Whether the part in use has fallen to the limit since the last step.
 static inline bool FellTo_l728064(f32 before, f32 now, f32 limit) {
-    return before > limit && now <= limit;
+    bool above = before > limit;
+    return now <= limit && above;
 }
 
 // CLEANUP(steering): padding: stands in for an 8-byte static of the unit that shares the guards' block

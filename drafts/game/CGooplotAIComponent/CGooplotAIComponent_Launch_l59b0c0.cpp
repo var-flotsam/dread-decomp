@@ -13,6 +13,29 @@
 using base::math::CVector3D;
 using base::math::Vector3;
 
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+extern base::global::timeline::TLayers g_unk_7101d57cc8;  // no timeline layer, built on first use
+extern u64 g_unk_7101d57cd0;                              // its guard
+
+// NoLayers() and AllLayers() with the first one's guard named, so that the two can be told apart.
+inline const base::global::timeline::TLayers& NoLayers_l59b0c0() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cd0), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57cd0)) {
+            g_unk_7101d57cc8.bits = 0;
+            __cxa_guard_release(&g_unk_7101d57cd0);
+        }
+    }
+    return g_unk_7101d57cc8;
+}
+
+inline const base::global::timeline::TLayers& AllLayers_l59b0c0() {
+    static base::global::timeline::TLayers s_all asm("g_unk_7101d57cb8") =
+        base::global::timeline::MakeLayers(u8(~NoLayers_l59b0c0().bits));
+    return s_all;
+}
+
 extern char g_unk_710164a040[];
 extern char g_unk_710164a048[];
 extern f32 g_unk_7101a4d0c0;  // the launch speed
@@ -64,6 +87,7 @@ static inline f32 Sign_l59b0c0(f32 v) {
     return static_cast<f32>(static_cast<s32>(v > 0.0f) - static_cast<s32>(v < 0.0f));
 }
 
+// NON_MATCHING(minor): the two action ids' addresses sit in swapped registers.
 void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVertical, bool vertical) {
     UnkGooplotMovement_l59b0c0* movement = self->owner->movement;
     self->velocity = movement->velocity;
@@ -93,7 +117,7 @@ void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVe
     mode.id = 2;
     const u64 action = launch;
     base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::global::timeline::AllLayers().bits;
+    mask.id = AllLayers_l59b0c0().bits;
     CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                           &g_anim_time_ref_start, &mask);
 

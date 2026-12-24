@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009817c4,744,drafts/game/UnkTU1452/UnkTU1452_PlayByTarget_l9817c4.cpp,registers or order,98.4,3,cloud4,x22/x23 swapped for the two words of the blend time in the first branch (3 insns); all else equal; the draft s
+0x71009817c4,744,drafts/game/UnkTU1452/UnkTU1452_PlayByTarget_l9817c4.cpp,registers or order,98.4,3,lanea9-guards,equiv_test.py proves this text; held: it names a shared inline static's guard by address so that the prover can place it; and one such name in src/ makes check.py stop verifying that static in every function (about 1270 go over their ceiling). Lands once the prover reads guards from data/inline_statics.csv; or by a byte match

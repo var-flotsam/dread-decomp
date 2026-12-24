@@ -569,6 +569,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100a47f08,a3:0a9b44bd5feadc53c311d547f199ec24,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x7100a66354,a3:91c0aa2c482ef2267eae411ecd85f2fb,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100a669ac,a3:91a77bdc1309c1452c29bb67e49c0c33,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
+0x7100a677b4,a3:766c30a197bb32359ab44b9939e453cf,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100a6dec4,a3:3b98130b7144cad9b6d794013a2bc7bf,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100a8a1ec,a3:2b7bf071cefaaee5fa024ce527e8a828,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100a9270c,a3:5cafbe895a85eb0d3c2121e1f580dfab,tested,13,tested (symbolic proof refused: a section-relative relocation (.data.rel.ro) the proof does not place),,

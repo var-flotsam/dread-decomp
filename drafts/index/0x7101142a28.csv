@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101142a28,3476,drafts/game/CInventoryComponent/CInventoryComponent_SetAmount_l142a28.cpp,registers or order,98.6,12,lanea3,two scheduling swaps: the entry copies of x0/w3; and the gun event's flag store before the dispatcher address;
+0x7101142a28,3476,drafts/game/CInventoryComponent/CInventoryComponent_SetAmount_l142a28.cpp,registers or order,99.1,8,lanea9-settled,order; 8 instructions; the original's own csetm is refused by the prover; so only a byte match can land it; permuter 8 to 8

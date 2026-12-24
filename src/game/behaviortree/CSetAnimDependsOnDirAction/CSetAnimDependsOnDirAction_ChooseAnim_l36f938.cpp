@@ -433,10 +433,12 @@ void fn_710036f938(UnkSetAnimDependsOnDir_l36f938* self) {
 
     if (self->bForceViewDir && self->anim_started && fn_71010cc3a4(movement) == 1) {
         const UnkPathState_l36f938& state = movement->state;
-        CVector2D along{state.to.x - state.from.x, state.to.y - state.from.y};
         bool reversed = Turned(state.IsReversed(), self->target_in_dir);
+        CVector2D along{state.to.x - state.from.x, state.to.y - state.from.y};
         Vector3 way = !reversed ? Normalized(along) : Normalized(along) * -1.0f;
-        Vector3 dir = self->bInvertViewDir ? way * -1.0f : way;
+        Vector3 dir = way;
+        if (self->bInvertViewDir)
+            dir = way * -1.0f;
         if (void* navigation = self->owner->navigation) {
             UnkMovementParams_l36f938 params;
             params.direction.Set(dir);
