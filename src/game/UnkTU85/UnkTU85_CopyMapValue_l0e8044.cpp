@@ -28,7 +28,7 @@ UnkReflValue fn_71000e8044(void* cls, const AttributeKey& key) {
         UnkReflValue r;
         r.data = nullptr;
         r.type = nullptr;
-        r.kind = it->kind;
+        r.alloc_flags = it->alloc_flags;
         const void* value = it->type ? base::reflection::refl_ArgValue<void>(it) : nullptr;
         fn_71000a18d4(&r, it->type, value, false);
         return r;

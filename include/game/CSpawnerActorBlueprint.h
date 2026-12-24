@@ -17,7 +17,7 @@ struct CSpawnerActorBlueprint {
     CSpawnerActorBlueprint() {
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
     }
     CSpawnerActorBlueprint(CSpawnerActorBlueprint&& other) { fn_71000a179c(&value, &other.value); }

@@ -30,7 +30,7 @@ UnkReflValue fn_7100c07c58(void* data, void* object, base::reflection::FunctionA
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, type, o, true);
     return r;
 }

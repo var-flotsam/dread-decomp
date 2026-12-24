@@ -54,7 +54,7 @@ struct UnkOptionValue_l4ddfa8 : UnkReflValue {
     UnkOptionValue_l4ddfa8() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
 

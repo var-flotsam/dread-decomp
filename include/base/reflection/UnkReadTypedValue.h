@@ -39,7 +39,7 @@ struct UnkScopedReflValue : UnkReflValue {
     UnkScopedReflValue() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     ~UnkScopedReflValue() { fn_71000a1c60(this); }

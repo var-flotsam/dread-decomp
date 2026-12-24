@@ -42,7 +42,7 @@ struct UnkContextValue_l0f0f38 : UnkReflValue {
     explicit UnkContextValue_l0f0f38(u32 value_kind) {
         data = nullptr;
         type = nullptr;
-        kind = value_kind;
+        alloc_flags = value_kind;
         by_reference = 1;
     }
     ~UnkContextValue_l0f0f38() { fn_71000a1c60(this); }

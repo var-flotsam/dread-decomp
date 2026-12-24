@@ -27,7 +27,7 @@ UnkReflValue fn_710011ec5c(void* self, const UnkHolder_11ec5c* holder) {
         data = *static_cast<void**>(data);
     result.type = nullptr;
     result.data = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, &g_type_base_spatial_CPolygon2D, data, true);
     return result;
 }

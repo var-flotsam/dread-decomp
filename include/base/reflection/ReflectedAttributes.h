@@ -90,7 +90,8 @@ struct TypedValueRef {
 
 // Get (creating on first use) a type's attribute container (CType+0x80).
 base::reflection::Attributes* TypeAttributes(base::reflection::CType* type);
-// Insert a (key, value) pair.
+// Sets a key's value, replacing the one it has; a new key is added only when the attribute registry accepts it for
+// this element.
 void SetAttribute(base::reflection::Attributes* attrs, const base::reflection::AttributeKey& key,
                    const base::reflection::TypedValueRef& value);
 
@@ -106,7 +107,8 @@ base::reflection::CVariable* AddReflectedField(base::reflection::CClass* cls, ba
                                               const base::reflection::CType* type, u64 offset, s64 getter_index,
                                               s64 setter_index);
 
-// The names of an associative collection's entry fields, "key" and "element", built once at start-up.
+// The names of the two fields of a collection's entry, "key" (a vector's is the index) and "element", built once at
+// start-up.
 extern base::global::CStrId g_unk_7101d5a450;
 extern base::global::CStrId g_unk_7101d5a458;
 namespace base::reflection {
@@ -130,7 +132,7 @@ inline const base::global::CRntString& refl_GlobalRntString() {
 
 namespace base::reflection {
 
-// The same for an id in the game manager's id table (game/UnkGameManagerIdTable.h): the count is
+// The same for a string id: the count is
 // incremented through a may_alias pointer, so the id is reloaded after it, as in the original.
 inline const base::global::CRntString& refl_RntStringOf(const base::global::CStrId& id) {
     typedef u32 __attribute__((may_alias)) a_u32;
@@ -174,8 +176,8 @@ template <>
 UnkReflList<base::global::CRntString>::UnkReflList(std::initializer_list<base::global::CRntString> items, u32 step,
                                                    base::IAllocator* allocator, u32 flags);  // fn_7100228ca0
 
-// A default value made of a u32 and a list of strings (e.g. "vSegments:*:vPos"), typed by a
-// global descriptor.
+// The value of the CompleteGameModelActionTreeFrom attribute: a u32 and a list of strings (e.g. "vSegments:*:vPos"),
+// typed by g_type_CompleteInfo.
 struct UnkReflStringList {
     u32 field_0x0;
     UnkReflList<base::global::CRntString> items;
@@ -188,22 +190,22 @@ struct UnkReflStringList {
 
 namespace base::reflection {
 
-// Enum default values kept in weak function-local statics, shared program-wide (one per
-// ADDR, the static's address): zero, set by a dynamic initialiser (a non-constexpr call), and
+// Values kept in weak function-local statics, shared program-wide (one per ADDR, the static's
+// address; those with a known type are empty flag sets): zero, set by a dynamic initialiser (a non-constexpr call), and
 // the complement of another one's low byte.
-inline u32 refl_EnumZero() {
+inline u32 refl_ZeroValue() {
     return 0;
 }
 
 template <u64 ADDR>
-const u32& refl_GetEnumZero() {
-    static u32 s_value = refl_EnumZero();
+const u32& refl_GetZeroValue() {
+    static u32 s_value = refl_ZeroValue();
     return s_value;
 }
 
 template <u64 ADDR, u64 SRC>
 const u32& refl_GetEnumNot8() {
-    static u32 s_value = u8(~refl_GetEnumZero<SRC>());
+    static u32 s_value = u8(~refl_GetZeroValue<SRC>());
     return s_value;
 }
 
@@ -417,8 +419,8 @@ struct FunctionArguments {
 using FunctionInvoker = CTypedValue (*)(void* data, void* object, FunctionArguments* args);
 
 // A reflected function (CFunction is the engine's name; 0xb8 bytes, CClass::m_functions). A polymorphic class:
-// its virtual table (0x7101a1b460) holds a type-info entry and 14 slots, and no other table derives from it. The
-// slots are matched as free functions under their addresses (the destructor and Invoke in
+// its virtual table (0x7101a1b460) holds two zero words (no type info) and 14 slots, and no other table holds its
+// Invoke. The slots are matched as free functions under their addresses (the destructor and Invoke in
 // src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp, the rest generated); the virtual functions' names and
 // the member names are inferred from what each does.
 struct CFunction {  // vtable g_unk_7101a1b460

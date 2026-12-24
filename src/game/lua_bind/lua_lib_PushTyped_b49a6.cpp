@@ -37,7 +37,7 @@ s32 fn_7100fbd320(lua_State* L, UnkTypedValue_b49a6* value, u32 owned, s32 mode)
     UnkReflValue* v = static_cast<UnkReflValue*>(lua_newuserdata(L, sizeof(UnkReflValue)));
     v->data = nullptr;
     v->type = nullptr;
-    v->kind = 6;
+    v->alloc_flags = 6;
     v->by_reference = 1;
     luaL_getmetatable(L, "__TypedValueType");
     lua_setmetatable(L, -2);

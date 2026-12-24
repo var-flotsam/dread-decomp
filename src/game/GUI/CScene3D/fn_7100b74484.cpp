@@ -24,7 +24,7 @@ static inline UnkReflValue GetId(const UnkHolder_b74484* holder) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, type, &id.id, false);
     return result;
 }
@@ -61,7 +61,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetEmptyId() {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, type, &id.id, false);
     return result;
 }

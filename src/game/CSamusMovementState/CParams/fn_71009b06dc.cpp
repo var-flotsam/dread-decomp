@@ -41,7 +41,7 @@ void fn_71009b06dc(UnkSamusParams_l9b06dc* self) {
     self->value.by_reference = 1;
     self->field_0x10 = 0xf;
     self->value.type = nullptr;
-    self->value.kind = 2;
+    self->value.alloc_flags = 2;
     self->vtable = &g_unk_7101a87850[2];
     self->field_0x8 = 0;
     for (UnkSamusParamsArrays_l9b06dc& group : self->arrays) {

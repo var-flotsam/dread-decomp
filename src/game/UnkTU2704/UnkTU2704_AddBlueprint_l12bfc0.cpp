@@ -80,7 +80,7 @@ struct UnkObjectValue_l12bfc0 : UnkReflValue {
     UnkObjectValue_l12bfc0(const CType* object_type, void* object) {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         fn_71000a18d4(this, object_type, object, true);
     }
     ~UnkObjectValue_l12bfc0() { fn_71000a1c60(this); }

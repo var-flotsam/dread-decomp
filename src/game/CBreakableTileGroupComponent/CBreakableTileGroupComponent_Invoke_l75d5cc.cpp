@@ -38,7 +38,7 @@ UnkReflValue fn_710075d5cc(char* obj, UnkReflValue* const* args) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(&g_type_CBreakableTileGroupComponent_STileInfo), result, true);
     if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {

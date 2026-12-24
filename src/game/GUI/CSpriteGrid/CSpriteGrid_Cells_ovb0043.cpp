@@ -54,7 +54,7 @@ UnkReflValue CSpriteGrid_InvokeGetter_BlendMode(void*, char* obj) {
     }();
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value.id, false);

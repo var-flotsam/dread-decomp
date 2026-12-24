@@ -39,7 +39,8 @@ struct StringPoolEntry {
 
     // The key, the string's 64-bit hash (the timeline and parasite lookups).
     u64 Key() const { return string.key; }
-    // The bucket hash: the key folded to one word.
+    // The bucket hash of the sets keyed by string ids: the key folded to one word (the pool's own set takes the
+    // key's low word).
     u32 Hash() const { return static_cast<u32>(Key() ^ (Key() >> 32)); }
     // The whole string, for the calls that take the CRntString by reference.
     const CRntString& String() const { return string; }
@@ -70,11 +71,11 @@ struct StringPool {
     // A byte the constructor clears and nothing reads; the name says just that (inferred). Its one access in
     // the binary is the constructor's store (fn_710007fe68, at 0x710007fe94): the pool's own functions (insert,
     // find, release, the destructor) do not touch it, and no load through either pool pointer's GOT slot
-    // (8,868 of them) is followed by a byte read at +8.
+    // is followed by a byte read at +8.
     bool unused_flag;
-    // The empty string, which every default id points at. It is in the set as well, under the key -1.
+    // The empty string, which every default id points at. The set holds a copy of it, under the key -1.
     StringPoolEntry empty;  // 0x10
-    // Every entry, the empty one included, by key.
+    // Every entry, the copy of the empty one included, by key.
     StringPoolSet set;  // 0x58
 };
 static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout");

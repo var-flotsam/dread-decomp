@@ -23,7 +23,7 @@ address,name,name_source,reason
 0x7101d58710,base::input::CRumbleManager::CTunableRumbleManager::fields_added,inferred,"the run-once guard of base::input::CRumbleManager::CTunableRumbleManager::refl_AddFields: it returns when this is set, and otherwise sets it before it adds the fields"
 0x7101d58900,g_type_base_math_ETransformSpace,reflection,the type object of the reflected type base::math::ETransformSpace: its static initialiser constructs it with that name (data/reflection_fields.csv)
 0x7101d58a60,g_type_base_math_EMaxAxis,reflection,the type object of the reflected type base::math::EMaxAxis: its static initialiser constructs it with that name (data/reflection_fields.csv)
-0x7101d58d10,g_empty_rnt_string,inferred,"the global empty CRntString (CRntString::Empty): default strings are copied from it, and a getter (fn_71009cfaa0) returns it for the pool's empty id (checked #1403)"
+0x7101d58d10,g_empty_rnt_string,inferred,"the global empty CRntString (CRntString::Empty): default strings are copied from it, and CPickableItemComponent_GetSetProperty (fn_71009cf8f8) reads the pool's empty id as it (checked #1403)"
 0x7101d5af48,g_type_void,reflection,the type object of void: the pointee of the reflected pointer type void* (src/reflection_types/pointer_types_00.cpp) and the return type of the reflected functions whose invokers return the empty value
 0x7101d5c078,g_type_CRntVector_base_math_CVector3D,reflection,the type object of the reflected type base::global::CRntVector<base::math::CVector3D>: its static initialiser constructs it with that name
 0x7101d5c998,g_type_CRntVector_CStrId,reflection,the type object of the reflected type base::global::CRntVector<base::global::CStrId>: its static initialiser constructs it with that name

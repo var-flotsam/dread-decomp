@@ -30,7 +30,7 @@ UnkReflValue fn_71010e7860(char* self, void*, UnkReflValue* const* args) {
     s32 v = 0;
     const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
@@ -60,7 +60,7 @@ UnkReflValue fn_71010e791c(void*, char* obj, UnkReflValue* const* args) {
     void* v = it == target->values + target->count ? nullptr : *it;
     const base::reflection::CType* type = fn_71010df6c0();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

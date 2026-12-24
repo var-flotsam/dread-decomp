@@ -32,7 +32,7 @@ public:
     // The global empty string (g_empty_rnt_string, below): default strings are copied from it.
     static CRntString& Empty();
 
-    // Leaves owns_allocator unset (inlined in fn_710007eee0).
+    // Leaves share_allocator unset (inlined in fn_710007eee0).
     CRntString() {
         borrowed = false;
         data = nullptr;
@@ -55,7 +55,7 @@ public:
     char* data;
     u32 length;
     IAllocator* allocator;  // +0x10
-    bool owns_allocator;      // +0x18: copies take the allocator only when set
+    bool share_allocator;     // +0x18: whether a string copied or moved from this one takes its allocator
     s64 key;                  // +0x20: the string's CRC-64, -1 when empty
     bool borrowed;            // +0x28
 };
@@ -69,7 +69,8 @@ static_assert(sizeof(CRntString) == 0x30, "CRntString layout");
 void CRntString_Destroy(base::global::CRntString* self);
 // Replaces the text with a copy of `str` up to its terminator, in a block sized by `length` (fn_710007ebc8).
 void CRntString_SetText(base::global::CRntString* self, const char* str, u32 length, s64 key);
-void CRntString_AppendText(base::global::CRntString* self, const char* str, u32 length);  // appends all of str; length sizes the block
+// Appends all of str; length only sizes the new block.
+void CRntString_AppendText(base::global::CRntString* self, const char* str, u32 length);
 // Appends another string's text (fn_710007f3b4, through fn_710007f3e4 with its data and length);
 // returns the string.
 base::global::CRntString* CRntString_Append(base::global::CRntString* self, const base::global::CRntString* other);
@@ -87,14 +88,14 @@ base::global::CRntString CRntString_Concat(const base::global::CRntString* a, co
 
 // Builds an empty string that allocates from `allocator` (fn_710007e6e4): the first step of
 // constructing a string with inline storage, whose allocator object follows the string (the
-// callers set that object's vtable afterwards). Leaves owns_allocator and borrowed clear.
+// callers set that object's vtable afterwards). Leaves share_allocator and borrowed clear.
 void CRntString_InitWithAllocator(base::global::CRntString* self, base::IAllocator* allocator);
 // Assigns a C string (fn_710007e77c) or another string's text and key (fn_710007eaa0), both
 // through fn_710007ebc8.
 void CRntString_AssignCString(base::global::CRntString* self, const char* str);
 void CRntString_Assign(base::global::CRntString* self, const base::global::CRntString* other);
 // Move-constructs from `other`: the heap copy and allocator are taken over, leaving `other` no text,
-// unless `other` allocates from an allocator it doesn't own (inline storage), when the text is
+// unless `other` has an allocator it doesn't share (inline storage; +0x18 clear), when the text is
 // copied instead.
 void CRntString_MoveConstruct(base::global::CRntString* self, base::global::CRntString* other);
 // Clears the string: frees the heap copy (unless borrowed) and resets data, length and key; the
@@ -102,7 +103,8 @@ void CRntString_MoveConstruct(base::global::CRntString* self, base::global::CRnt
 // fn_710007ecd4.
 void CRntString_Clear(base::global::CRntString* self);
 
-// A global empty string: what a string id with no data reads as (its text, +0x10 of the id's
-// data), and the default modifiers passed with a path.
+// The global empty string: default strings are copied from it, CPickableItemComponent_GetSetProperty
+// (0x71009cf8f8) reads the pool's empty id as it, and callers of fn_7100075f78 pass it as a curve's modifiers
+// when there are none.
 extern base::global::CRntString g_empty_rnt_string;
 inline base::global::CRntString& base::global::CRntString::Empty() { return g_empty_rnt_string; }

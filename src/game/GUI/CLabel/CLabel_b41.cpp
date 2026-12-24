@@ -18,7 +18,7 @@ static inline UnkReflValue GetValueName_b41a3(char* obj) {
     CStrId name = Name(*reinterpret_cast<u32*>(target + Offset));
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &name, false);

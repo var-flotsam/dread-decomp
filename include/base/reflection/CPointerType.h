@@ -2,7 +2,8 @@
 
 // base::reflection::CPointerType: the descriptor of a pointer type. The name comes from the
 // kind string its constructor hashes ("base::reflection::CPointerType", length 0x1e).
-// sizeof(T) is usually 8, but some pointer-like iterator types are larger (0x38).
+// sizeof(T) is 8 for plain and smart pointers and the collections' element iterators; the TKeyElement iterators are
+// 0x18 bytes and more, and CTypedValue, gameeditor::TPropertyId and CGameObjectRef<CLogicCamera> have their own sizes.
 // Layout: CType, then whether it owns its pointee, the pointee's descriptor and three accessors.
 //
 // Non-class type getters (refl_GetType<T>) are templates in the original: their guard and
@@ -29,8 +30,9 @@ public:
     bool m_owned;  // whether the pointer owns its pointee (read by the Lua binding)
     const CType* m_pointee;
     SlotFn m_get;        // the pointee as a typed reference: its dynamic type and its address
-    SlotFn m_set;        // store the address of a typed reference (a no-op for some types)
-    SlotFn m_increment;  // advance by one
+    SlotFn m_set;        // point it at a typed reference's object (a unique_ptr deletes its old one, TPropertyId
+                         // copies the value instead; nothing for void* and the TKeyElement iterators)
+    SlotFn m_increment;  // advance by one element (nothing for void*, the smart pointers, CTypedValue, TPropertyId)
 };
 static_assert(sizeof(CPointerType) == 0x108, "CPointerType layout");
 

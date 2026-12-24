@@ -156,7 +156,7 @@ UnkReflValue CType_GetAttributeValue(const CType* type, const AttributeKey& key)
         if (it != attrs->values.End()) {
             r.data = nullptr;
             r.type = nullptr;
-            r.kind = it->kind;
+            r.alloc_flags = it->alloc_flags;
             const CType* t = it->type;
             const void* value = nullptr;
             if (t)
@@ -167,7 +167,7 @@ UnkReflValue CType_GetAttributeValue(const CType* type, const AttributeKey& key)
     }
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }
@@ -248,7 +248,7 @@ UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CTyp
         void* from = src->ptr;
         r.data = nullptr;
         r.type = nullptr;
-        r.kind = 2;
+        r.alloc_flags = 2;
         r.by_reference = 1;
         fn_71000a2014(&r, to);
         TypeConverter::Function convert = conversion->convert;
@@ -260,7 +260,7 @@ UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CTyp
     }
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }

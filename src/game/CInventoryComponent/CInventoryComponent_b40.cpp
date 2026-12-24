@@ -67,7 +67,7 @@ UnkReflValue fn_7101149564(void*, char* obj, UnkReflValue* const* args) {
     f32 v = amount;
     const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

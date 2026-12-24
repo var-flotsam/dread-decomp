@@ -59,7 +59,7 @@ void CRntString_AssignPrefix(CRntString* self, const char* str, u32 length) {
     if (self->data == str) {
         if (n < 0x100) {
             UnkInlineString256 tmp;
-            tmp.str.owns_allocator = false;
+            tmp.str.share_allocator = false;
             tmp.str.borrowed = false;
             tmp.str.data = nullptr;
             tmp.str.length = 0;
@@ -75,7 +75,7 @@ void CRntString_AssignPrefix(CRntString* self, const char* str, u32 length) {
             if (n == 0xffffffff)
                 n = self->length;
             CRntString tmp;
-            tmp.owns_allocator = false;
+            tmp.share_allocator = false;
             tmp.borrowed = false;
             tmp.data = nullptr;
             tmp.length = 0;

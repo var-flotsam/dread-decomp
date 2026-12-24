@@ -102,12 +102,12 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
     if (it == self->AttrEnd()) {
         attr.data = nullptr;
         attr.type = nullptr;
-        attr.kind = 2;
+        attr.alloc_flags = 2;
         attr.by_reference = 1;
     } else {
         attr.data = nullptr;
         attr.type = nullptr;
-        attr.kind = it->kind;
+        attr.alloc_flags = it->alloc_flags;
         fn_71000a18d4(&attr, it->type, UnkReflValueData(it), 0);
     }
     if (attr.type) {

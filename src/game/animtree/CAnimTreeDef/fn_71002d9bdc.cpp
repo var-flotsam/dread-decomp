@@ -28,7 +28,7 @@ static inline UnkReflValue GetLinkDef(UnkArgument<UnkLinkDefIterValue>* argument
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, &g_unk_71726a9e80, def, 1);
     return result;
 }

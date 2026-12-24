@@ -41,7 +41,8 @@ namespace base::reflection {
 // it and names the operations it has.
 struct ClassDescription {
     static constexpr bool abstract = false;
-    // Whether two values are equal (CType+0x58): every reflected class compares the two addresses only, or answers false.
+    // Whether two values are equal (CType+0x58): most reflected classes compare the two addresses only, or answer
+    // false; 246 of 2,910 compare the contents (base::core::AssetName, the collections' KeyElementValue<T>).
     static constexpr bool (*equals)(const void* a, const void* b) = nullptr;
     // A value's hash (CType+0x60): an enum returns its value; every class returns -1.
     static constexpr s32 (*hash)() = nullptr;

@@ -26,7 +26,7 @@ inline UnkReflValue Attribute(const CType* type, const CStrId& name) {
         if (it != attrs->values.End()) {
             r.data = nullptr;
             r.type = nullptr;
-            r.kind = it->kind;
+            r.alloc_flags = it->alloc_flags;
             const CType* t = reinterpret_cast<const CType*>(it->type);
             const void* value = nullptr;
             if (t)
@@ -37,7 +37,7 @@ inline UnkReflValue Attribute(const CType* type, const CStrId& name) {
     }
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }

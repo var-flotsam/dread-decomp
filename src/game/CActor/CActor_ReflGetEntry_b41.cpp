@@ -46,7 +46,7 @@ UnkReflValue fn_710023e7cc(void* data, void* object, base::reflection::FunctionA
     void* v = it == target->values + target->count ? nullptr : *it;
     const auto* type = reinterpret_cast<const base::reflection::CType*>(fn_710023e498());
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

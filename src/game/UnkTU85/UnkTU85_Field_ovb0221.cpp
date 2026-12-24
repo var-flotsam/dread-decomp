@@ -114,7 +114,7 @@ UnkReflValue fn_71000e77dc(UnkReflField_ovb0221* field, const UnkReflTypedPtr* o
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     if (UnkFieldAccessor85* accessor = field->accessor) {
         void* p = obj->ptr;

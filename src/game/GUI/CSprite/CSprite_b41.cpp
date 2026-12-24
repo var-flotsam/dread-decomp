@@ -91,7 +91,7 @@ static inline UnkReflValue GetEnumName_b41a3(char* obj) {
     CStrId name = value <= Last ? CStrId(Names[static_cast<u32>(value)], true) : CStrId(base::global::CStrId::Empty());
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &name, false);
@@ -118,7 +118,7 @@ UnkReflValue CSprite_InvokeGetter_SpriteSheetItem(void*, char* obj) {
     CStrId name = source ? CStrId(*source) : CStrId("", true);
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &name, false);

@@ -26,7 +26,7 @@ public:
     const CType* type;
     // The allocation flags of the block a value larger than 8 bytes is copied into (the default allocator's
     // third argument in fn_71000a18d4 and fn_71000a2014).
-    u32 kind;
+    u32 alloc_flags;
     // 1: `data` points to a value the caller owns (fn_71000a18d4's last argument), which is never copied or
     // destroyed, or the value is empty; 0: the value is this object's own.
     u32 by_reference;

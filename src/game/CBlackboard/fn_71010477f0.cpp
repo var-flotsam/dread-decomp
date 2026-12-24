@@ -35,7 +35,7 @@ bool fn_71010477f0(ReflectedObject* self, const base::global::CRntFile* file) {
             base::reflection::UnkReflValue value;
             value.data = nullptr;
             value.type = nullptr;
-            value.kind = 2;
+            value.alloc_flags = 2;
             fn_71000a18d4(&value, type, self, true);
             fn_71000f0568(&target, &value, 0x15);
             fn_71000a1c60(&value);

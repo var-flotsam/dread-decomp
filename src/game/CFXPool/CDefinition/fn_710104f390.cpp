@@ -32,7 +32,7 @@ static inline UnkReflValue GetDefinition(UnkFxDefArgument* argument) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, &g_unk_71729fdbd0, def, 1);
     return result;
 }

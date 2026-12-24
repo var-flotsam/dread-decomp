@@ -83,8 +83,9 @@ struct BlockPool final : IAllocator {  // vtable g_block_pool_vtable
     IAllocator* parent;
     BlockFreeList blocks;
     u32 used_blocks;    // blocks handed out and not freed yet
-    // When set, a freed block is only uncounted, not pushed back on the free list. Every owner sets it
-    // before it frees its nodes one by one on destruction, as the whole buffer goes right after.
+    // When set, a freed block is only uncounted, not pushed back on the free list. Owners set it on
+    // destruction before they free their nodes one by one, as the whole buffer goes right after (0x71000800dc,
+    // fn_71000fc7cc); the string pool's destructor fn_7100080004 has freed its nodes by then.
     bool ignore_frees;
 };
 static_assert(sizeof(BlockPool) == 0x40, "BlockPool layout");

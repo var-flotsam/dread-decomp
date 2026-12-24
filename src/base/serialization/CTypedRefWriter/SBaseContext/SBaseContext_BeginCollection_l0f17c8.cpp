@@ -90,14 +90,14 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
     UnkOwnedValue_l0f17c8() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     // A copy of `other`'s value, or a reference to it.
     UnkOwnedValue_l0f17c8(const UnkReflValue& other, u32 by_ref) {
         data = nullptr;
         type = nullptr;
-        kind = other.kind;
+        alloc_flags = other.alloc_flags;
         fn_71000a18d4(this, Type(other), other.type ? Address(other) : nullptr, by_ref);
     }
     // A reference to `value`, typed by its reflected type.
@@ -106,7 +106,7 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
         const CType* value_type = base::reflection::ValueType<T>();
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         fn_71000a18d4(this, value_type, &value, true);
     }
     UnkOwnedValue_l0f17c8(UnkOwnedValue_l0f17c8&& other) { fn_71000a179c(this, &other); }

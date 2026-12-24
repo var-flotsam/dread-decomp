@@ -136,7 +136,7 @@ struct UnkBurstParams_ovb0135 {
         field_0x88 = false;
         field_0x34 = 1;
         field_0x30 = true;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
         __builtin_memset(field_0x8 + 5, 0, 8);
         __builtin_memset(field_0x48, 0, 16);

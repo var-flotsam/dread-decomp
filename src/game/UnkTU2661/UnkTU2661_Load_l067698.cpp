@@ -183,7 +183,7 @@ static inline void SetUpRead(UnkReadTarget* target, void* def, u32 mode) {
     base::reflection::UnkReflValue value;
     value.data = nullptr;
     value.type = nullptr;
-    value.kind = 2;
+    value.alloc_flags = 2;
     fn_71000a18d4(&value, type, def, true);
     fn_71000f0568(target, &value, mode);
     fn_71000a1c60(&value);

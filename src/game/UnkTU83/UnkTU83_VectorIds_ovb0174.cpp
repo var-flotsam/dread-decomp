@@ -224,7 +224,7 @@ struct UnkReflValueElem_b0174 {
     UnkReflValueElem_b0174(const UnkReflValueElem_b0174& other) {
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = other.value.kind;
+        value.alloc_flags = other.value.alloc_flags;
         const void* src = nullptr;
         if (other.value.type) {
             if (other.value.by_reference == 1 || other.value.type->m_size >= 9)
@@ -314,7 +314,7 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
             const UnkReflValue* src = &static_cast<const UnkReflValue*>(other->values)[i];
             dst->data = nullptr;
             dst->type = nullptr;
-            dst->kind = src->kind;
+            dst->alloc_flags = src->alloc_flags;
             const void* p = nullptr;
             if (src->type) {
                 if (src->by_reference == 1 || src->type->m_size >= 9)

@@ -39,7 +39,7 @@ UnkReflValue fn_71002f466c(void*, char* obj, UnkReflValue* const* args) {
     UnkPlaythroughEntry_A2_b71* found = Find_A2_b71(target, key);
     const CType* type = reinterpret_cast<const CType*>(fn_71002f239c());
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &found, false);

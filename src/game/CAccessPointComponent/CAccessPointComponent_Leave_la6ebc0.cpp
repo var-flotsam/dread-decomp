@@ -90,7 +90,7 @@ void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
         ++char_class->music->use_count;
         const CRntString* name = &char_class->music->name;
         UnkMusicMode mode;
-        mode.kind = base::reflection::refl_GetEnumZero<0x717274f508>();
+        mode.kind = base::reflection::refl_GetZeroValue<0x717274f508>();
         fn_7100fd90d8(-1.0f, -1.0f, music, name, 4, &mode, 0, 0, nullptr);
         UnkSoundSystemMasks_ovb0074* sound = reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820);
         alignas(8) u32 mask = 1;

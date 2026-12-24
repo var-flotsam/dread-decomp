@@ -54,7 +54,7 @@ UnkReflValue fn_7100da5368(void*, char* obj) {
     fn_7100ad2fac(reinterpret_cast<char*>(&list), *reinterpret_cast<char**>(obj + 8) + 8);
     const CType* type = reinterpret_cast<const CType*>(fn_710025d654());
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &list, 0);

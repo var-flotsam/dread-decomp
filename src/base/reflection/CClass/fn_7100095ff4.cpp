@@ -55,7 +55,7 @@ void fn_7100095ff4(Unk1_7100095ff4* self, u32 count) {
         base::reflection::UnkReflValue* v = &self->field_0x0[i];
         v->data = nullptr;
         v->type = nullptr;
-        v->kind = 2;
+        v->alloc_flags = 2;
         v->by_reference = 1;
     }
     self->field_0x8 = count;

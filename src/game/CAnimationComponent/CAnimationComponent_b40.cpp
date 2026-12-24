@@ -31,7 +31,7 @@ UnkReflValue fn_710117bc98(void* data, void* object, base::reflection::FunctionA
     s32 one = 1;
     const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &one, false);
@@ -41,7 +41,7 @@ UnkReflValue fn_710117bc98(void* data, void* object, base::reflection::FunctionA
 static inline UnkReflValue ReturnBool_b40a3(bool& v) {
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

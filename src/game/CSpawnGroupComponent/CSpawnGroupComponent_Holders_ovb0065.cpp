@@ -94,7 +94,7 @@ UnkReflValue fn_710112008c(UnkSpawnHolder_ovb0065* holder) {
     }
     auto* type = reinterpret_cast<const base::reflection::CType*>(fn_71011201e4());
     UnkReflValue value;
-    value.kind = 2;
+    value.alloc_flags = 2;
     value.data = nullptr;
     value.type = nullptr;
     fn_71000a18d4(&value, type, &ref, 0);
@@ -263,7 +263,7 @@ UnkReflValue CSpawnGroupComponent_InvokeEnableSpawnGroup(void*, UnkCollectArgs_o
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }

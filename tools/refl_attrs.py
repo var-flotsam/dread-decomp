@@ -488,7 +488,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                     return None
                 get = KNOWN_ENUM_STATICS.get((held[0], src[0] if src else None)) or (
                     f"base::reflection::refl_GetEnumNot8<{held[0]:#x}, {src[0]:#x}>()" if src
-                    else f"base::reflection::refl_GetEnumZero<{held[0]:#x}>()")
+                    else f"base::reflection::refl_GetZeroValue<{held[0]:#x}>()")
                 decls.append(f"extern base::reflection::CType g_unk_{types[0]:x};")
                 return j + 1, f"    {target}Add<s32>(fn_{key:x}(), &g_unk_{types[0]:x}, s32({get}));"
             if len(types) != 1 or len(stores) != 1 or len(vals) != 2 or stores[0][2] not in INT_TYPES:

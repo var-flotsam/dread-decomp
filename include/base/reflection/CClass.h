@@ -33,7 +33,7 @@ using CopyConstructFn = void (*)(void* dst, const void* src);  // copy-construct
 using DestroyFn = void (*)(void* obj);                         // destroys in place (complete dtor)
 using AssignFn = void* (*)(void* dst, const void* src);        // assigns, or returns null and assigns nothing
 using EqualsFn = bool (*)(const void* a, const void* b);       // whether two values are equal
-using HashFn = s32 (*)();                                      // returns -1 for every class
+using HashFn = s32 (*)();                                      // -1 for every class; called with the value's address
 using TypeOfFn = const CType& (*)(const void* obj);            // the object's dynamic class
 // The two functions a class getter passes in. Both receive the descriptor: the first
 // (CType+0x70) adds class attributes to the container at CType+0x80, the second (CClass+0xe0)
@@ -183,7 +183,7 @@ static_assert(sizeof(CClass) == 0x138, "descriptor stride observed in .bss");
 
 // Adds a type to the front of the registry's one list, linked through CType::m_nextRegistered. The first argument is
 // not used: each static initialiser passes the address of a byte of its own.
-void fn_710009ec00(void* list, void* type);
+void fn_710009ec00(void* unused, void* type);
 
 // Declares the tag type for one reflected class. INIT is the address of its descriptor
 // constructor instantiation (T::refl_InitClass), so that instantiation's symbol carries it.

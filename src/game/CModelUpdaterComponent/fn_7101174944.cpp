@@ -35,7 +35,7 @@ UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
     alignas(8) u32 v[3] = {x, y, z};
     const CType* type = base::reflection::ValueType<base::math::CVector3D>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

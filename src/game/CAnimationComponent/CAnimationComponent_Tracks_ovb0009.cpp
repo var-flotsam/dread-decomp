@@ -398,7 +398,7 @@ UnkReflValue fn_710117bef8(char* obj, UnkReflValue* const* args) {
     bool v = target->IsPlaying(id, *skipBusy);
     const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

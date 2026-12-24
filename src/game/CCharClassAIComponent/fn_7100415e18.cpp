@@ -28,7 +28,7 @@ UnkReflValue CCharClassAIComponent_GetInFrustumModeReflValue(void* data, void* o
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, &base::reflection::TypeObject<EInFrustumMode>::object, &value, 0);
     return result;
 }

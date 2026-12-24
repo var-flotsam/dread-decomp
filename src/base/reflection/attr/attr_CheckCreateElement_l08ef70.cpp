@@ -31,13 +31,13 @@ struct UnkAttrValue_l08ef70 : CTypedValue {
     UnkAttrValue_l08ef70() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     UnkAttrValue_l08ef70(const CTypedValue& other) {
         data = nullptr;
         type = nullptr;
-        kind = other.kind;
+        alloc_flags = other.alloc_flags;
         const void* value = nullptr;
         if (other.type)
             value = other.by_reference == 1 || other.type->m_size > 8 ? other.data : &other;

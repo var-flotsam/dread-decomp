@@ -41,7 +41,7 @@ base::reflection::CTypedValue fn_7100e7c6fc(void* data, void* object, base::refl
     base::reflection::CTypedValue value;
     value.data = nullptr;
     value.type = nullptr;
-    value.kind = 2;
+    value.alloc_flags = 2;
     fn_71000a18d4(&value, reinterpret_cast<const base::reflection::CType*>(g_type_CRntVector_unsigned), &blocks, false);
     blocks.Free();
     return value;

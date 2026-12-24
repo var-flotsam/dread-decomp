@@ -25,7 +25,7 @@ UnkReflValue fn_7100adaf7c(void* self, const UnkHolder_adaf7c* holder) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, type, data, true);
     return result;
 }

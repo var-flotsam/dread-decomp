@@ -21,7 +21,7 @@ static inline UnkReflValue GetPlace_b44a3(char* obj) {
     f32 value = p->mode[Axis] == Mode ? p->pos[Axis] : __builtin_nanf("");
     const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
