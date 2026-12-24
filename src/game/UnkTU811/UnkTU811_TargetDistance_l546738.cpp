@@ -28,20 +28,23 @@ struct UnkMovement_l546738 {
     CVector2D path_end;  // 0xa30
 };
 
-// The two kinds of navigation target: each has a path query and the point it is heading to.
+// A path query and the point it is heading to.
+struct UnkPathQuery_l546738 {
+    u8 pad_0x0[0x37fcc];
+    Vector3 goal;  // 0x37fcc
+
+    // The goal, null when the query has none.
+    const Vector3* Goal() { return fn_7100707c80(reinterpret_cast<char*>(this)) ? &goal : nullptr; }
+};
+
+// The two kinds of navigation target.
 struct UnkNavTargetA_l546738 {
     u8 pad_0x0[0x140];
-    char query[0x3810c - 0x140];  // 0x140
-    Vector3 point;                // 0x3810c
-
-    const Vector3* Point() { return fn_7100707c80(query) ? &point : nullptr; }
+    UnkPathQuery_l546738 query;  // 0x140
 };
 struct UnkNavTargetB_l546738 {
     u8 pad_0x0[0x150];
-    char query[0x3811c - 0x150];  // 0x150
-    Vector3 point;                // 0x3811c
-
-    const Vector3* Point() { return fn_7100707c80(query) ? &point : nullptr; }
+    UnkPathQuery_l546738 query;  // 0x150
 };
 
 // The navigation's current record; its kind is read again for each test.
@@ -85,23 +88,26 @@ inline void Project_l546738(CVector2D* out, const Vector3& v) {
 }
 
 // Gives the point the navigation is heading to; false when its path query has none.
-inline bool TargetPoint_l546738(const UnkNavTargets_l546738* targets, Vector3* out) {
+inline bool TargetPoint_l546738(const UnkNavTargets_l546738* targets, Vector3& out) {
     if (!targets->record || !targets->record->info)
         return false;
     const UnkNavInfo_l546738* info = targets->record->info;
-    const Vector3* point = nullptr;
+    const Vector3* goal = nullptr;
     if (info->Kind() == 1 && targets->target_a)
-        point = targets->target_a->Point();
+        goal = targets->target_a->query.Goal();
     else if (info->Kind() == 7 && targets->target_b)
-        point = targets->target_b->Point();
-    if (point) {
-        out->x = point->x;
-        out->y = point->y;
-        out->z = point->z;
-    }
-    return point != nullptr;
+        goal = targets->target_b->query.Goal();
+    if (!goal)
+        return false;
+    out.x = goal->x;
+    out.y = goal->y;
+    // Keeps z's load apart from y's.
+    asm volatile("" ::: "memory");
+    out.z = goal->z;
+    return true;
 }
 
+// CLEANUP(steering): barrier: keeps the goal's z loaded on its own, after y is stored (in TargetPoint_l546738)
 bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool) {
     *distance = -1.0f;
     if (self->owner->field_0x218) {
@@ -121,7 +127,7 @@ bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool) {
             f32 target_distance = -1.0f;
             {
                 Vector3 point;
-                if (TargetPoint_l546738(static_cast<UnkNavigation_l546738*>(self->owner->field_0x298)->targets, &point)) {
+                if (TargetPoint_l546738(static_cast<UnkNavigation_l546738*>(self->owner->field_0x298)->targets, point)) {
                     CVector2D target;
                     Project_l546738(&target, point);
                     if (IsClose_l546738(target.x, movement->position.x) &&

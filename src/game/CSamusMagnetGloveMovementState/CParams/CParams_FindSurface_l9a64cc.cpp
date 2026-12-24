@@ -273,7 +273,8 @@ struct UnkMagnetRequest_l9a64cc {
     s32 surface;             // 0x48
     Vector3 point;           // 0x4c
     Vector3 normal;          // 0x58
-    UnkSegment2D segment;    // 0x64, its last word the edge's handle
+    UnkSegment2D segment;    // 0x64
+    u32 field_0x78;          // the edge's handle
     WeakHandle* entity;      // 0x80, what the surface belongs to
     WeakHandle* collider;    // 0x88
     Vector3 entity_position;  // 0x90
@@ -512,6 +513,6 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
     AssignRef(&request->entity, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(component->owner)));
     AssignRef(&request->collider, GetWeakHandle(ColliderOf(hit)));
     request->entity_position = reinterpret_cast<UnkMagnetOwner_l9a64cc*>(request->entity->target)->Position();
-    request->segment.field_0x14 = hit->id;
+    request->field_0x78 = hit->id;
     return true;
 }

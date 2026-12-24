@@ -73,34 +73,6 @@ inline f32 Min(const f32& a, const f32& b) {
     return b < a ? b : a;
 }
 
-// Puts the horizontal speed on `target`; a turn starts from the speed it had, up to `max_speed`.
-static inline void Steer(UnkAimParams_l98eb0c* self, f32 facing, f32 input, f32 input_length, const Vector3& start) {
-    Vector3 velocity = start;
-    f32 speed = velocity.x;
-    f32 max_speed = fn_71009e754c(reinterpret_cast<UnkMove_b152*>(self->movement));
-
-    f32 target = 0.0f;
-    if (IsFree(self->movement))
-        target = input * max_speed;
-    else if (input_length > 0.0f)
-        target = facing * max_speed;
-
-    bool allowed = !self->movement->PushedAlong(target);
-    bool turning = (speed <= 0.0f && target > 0.0f) || (target < 0.0f && velocity.x >= 0.0f);
-    bool faster = IsFree(self->movement) || fabsf(velocity.x) < fabsf(target);
-    if (allowed && (turning || faster)) {
-        if ((GoesRight(target) && GoesLeft(velocity.x)) || (GoesLeft(target) && GoesRight(velocity.x))) {
-            if (GoesRight(target))
-                velocity.x = Min(max_speed, fabsf(velocity.x));
-            else
-                velocity.x = -Min(max_speed, fabsf(velocity.x));
-        } else {
-            velocity.x = target;
-        }
-        SetVelocity(self->movement, velocity);
-    }
-}
-
 void fn_710098eb0c(UnkAimState_l98e81c* state) {
     UnkAimParams_l98eb0c* self = reinterpret_cast<UnkAimParams_l98eb0c*>(state);
     if (self->movement->vtable->vf_0x3b0(self->movement)) {
@@ -115,6 +87,31 @@ void fn_710098eb0c(UnkAimState_l98e81c* state) {
         return;
     }
 
-    Steer(self, self->movement->facing, self->movement->input.x, self->movement->input_length,
-          self->movement->velocity);
+    const f32 facing = self->movement->facing;
+    const f32 input = self->movement->input.x;
+    const f32 input_length = self->movement->input_length;
+    Vector3 velocity = self->movement->velocity;
+    const f32 speed = self->movement->velocity.x;
+    f32 max_speed = fn_71009e754c(reinterpret_cast<UnkMove_b152*>(self->movement));
+
+    f32 target = 0.0f;
+    if (IsFree(self->movement))
+        target = input * max_speed;
+    else if (input_length > 0.0f)
+        target = facing * max_speed;
+
+    bool pushed = self->movement->PushedAlong(target);
+    bool turning = (speed <= 0.0f && target > 0.0f) || (target < 0.0f && velocity.x >= 0.0f);
+    bool faster = IsFree(self->movement) || fabsf(velocity.x) < fabsf(target);
+    if (!pushed && (turning || faster)) {
+        if ((GoesRight(target) && GoesLeft(velocity.x)) || (GoesLeft(target) && GoesRight(velocity.x))) {
+            if (GoesRight(target))
+                velocity.x = Min(max_speed, fabsf(velocity.x));
+            else
+                velocity.x = -Min(max_speed, fabsf(velocity.x));
+        } else {
+            velocity.x = target;
+        }
+        SetVelocity(self->movement, velocity);
+    }
 }

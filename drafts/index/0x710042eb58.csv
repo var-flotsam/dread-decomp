@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710042eb58,848,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_Bounds_l42eb58.cpp,operations,50.0,104,laneb8,waiting arm matches; in the other arm the load order of the player's position differs (the original loads its
+0x710042eb58,848,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_Bounds_l42eb58.cpp,operations,52.8,98,laneb12,opcodes 96.2%; 210 of 212 instructions: the schedule before the first Facing(player) call. Ours loads the play

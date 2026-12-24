@@ -370,19 +370,15 @@ inline Vector3 ViewDirection(const CMovementComponent* movement) {
 static inline bool FacesRight(const Vector3& angles) { return angles.y > -1.5f; }
 static inline bool FacesLeft(const Vector3& angles) { return angles.y < 1.5f; }
 
-// Whether the owner has been in the frustum for the attack's minimum, when the attack asks for it.
-static inline bool IsLongEnoughInFrustum(CAttack* self, UnkAttackAI_l360b84* ai, bool has_ai) {
-    const u8 check = self->char_class->bCheckInFrustum;
-    if (!(has_ai & (check != 0)))
-        return true;
-    if (self->char_class->skip_frustum_check_in_melee_camera && CurrentCamera<fn_7100927674>())
-        return true;
-    return ai->time_in_frustum >= self->char_class->min_time_in_frustum;
+// Whether the owner has been in the frustum for the attack's minimum.
+static inline bool IsLongEnoughInFrustum(CAttack* self, UnkAttackAI_l360b84* ai) {
+    return (self->char_class->skip_frustum_check_in_melee_camera && CurrentCamera<fn_7100927674>()) ||
+           ai->time_in_frustum >= self->char_class->min_time_in_frustum;
 }
 
 // Whether the attack, when it is the one the AI is on, has had its time to reach its position.
-static inline bool IsInTime(CAttack* self, UnkAttackAI_l360b84* ai, UnkAttackPreset_l360b84* preset) {
-    bool in_time = true;
+static inline u8 IsInTime(CAttack* self, UnkAttackAI_l360b84* ai, UnkAttackPreset_l360b84* preset) {
+    u8 in_time = true;
     if (ai->attack && ai->attack == self &&
         !(self->char_class->fMinTimeToReachDesiredAttackPos < ai->field_0x1154))
         in_time = ai->field_0x14518 == 2 && ai->field_0x1154 > preset->field_0x44;
@@ -416,7 +412,7 @@ static inline bool IsTargetInPlace(CAttack* self, UnkAttackQuery_l360b84* query,
     if (query->check_view) {
         UnkAttackActor_l360b84* owner = query->Owner();
         const bool has_both = target && owner;
-        if (has_movement && has_both) {
+        if (has_movement & has_both) {
             if (self->char_class->bCheckViewDirection) {
                 Vector3 target_position = target->xform.GetTranslation();
                 Vector3 owner_position = owner->xform.GetTranslation();
@@ -482,6 +478,16 @@ static inline s32 PresetCount(CAttack* self) {
     return self->char_class ? fn_71003646a8(reinterpret_cast<char*>(self->char_class)) : 0;
 }
 
+// Whether the current sub-area is among the areas.
+static inline bool HasCurrentSubArea(const UnkAreaList_l360b84& areas) {
+    bool found = false;
+    for (UnkRecB_b189* area : areas) {
+        if (reinterpret_cast<UnkSubAreaRec_l360b84*>(area)->id == SubAreaManager()->current->id)
+            found = true;
+    }
+    return found;
+}
+
 bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
     UnkAttackQuery_l360b84* query = static_cast<UnkAttackQuery_l360b84*>(arg);
     if (!g_unk_7101cb1dc8)
@@ -489,9 +495,9 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
     if (self->char_class && Def(self)->vf_0x20(self->owner) == 0.0f)
         return false;
 
-    UnkAttackAI_l360b84* ai = nullptr;
     UnkAttackAIClass_l360b84* ai_class = nullptr;
-    bool has_ai = false;
+    UnkAttackAI_l360b84* ai = nullptr;
+    u8 has_ai = false;
     UnkAttackActor_l360b84* actor = query->Owner();
     if (actor) {
         ai = actor->ai;
@@ -500,8 +506,8 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
             has_ai = true;
         }
     }
-    CMovementComponent* movement = nullptr;
     CMovementComponent* side_movement = nullptr;
+    CMovementComponent* movement = nullptr;
     bool has_movement = false;
     actor = query->Owner();
     if (actor) {
@@ -550,50 +556,52 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
               : nullptr;
 
     bool ok = !TeamManager()->field_0xf0;
-    ok = (has_ai & ok) && self->char_class->bCheckTargetReachable && !ai->bInBlindAttack
-             ? ai->target_reachable != 0
-             : ok;
-    ok = (has_ai & ok) && self->char_class->bCheckTargetOnFloor && !ai->bInBlindAttack ? IsNearFloor(target)
-                                                                                     : ok;
-    ok = (has_ai & ok) && self->char_class->bCheckTargetDetected && !ai->bInBlindAttack ? ai->target_detected != 0
-                                                                                       : ok;
-    ok = ok && (!self->char_class->bCheckTargetNotInvulnerable || !target || !target->life ||
-                (has_ai && ai->bInBlindAttack) || !fn_7101161088(target->life));
-    ok = (has_ai & ok) && self->char_class->waits_for_cooldown ? ai->vf_0x230() : ok;
-    ok = ok && (!Owner(self)->enemy_movement || !self->char_class->bCheckNotTurning ||
-                !fn_71010cab0c(Owner(self)->enemy_movement) ||
-                fn_710117b348(Owner(self)->animation, fn_7100bfac38()));
+    if (ok && has_ai && self->char_class->bCheckTargetReachable && !ai->bInBlindAttack)
+        ok = ai->target_reachable != 0;
+    if (ok && has_ai && self->char_class->bCheckTargetOnFloor && !ai->bInBlindAttack)
+        ok = IsNearFloor(target);
+    if (ok && has_ai && self->char_class->bCheckTargetDetected && !ai->bInBlindAttack)
+        ok = ai->target_detected != 0;
+    if (ok && self->char_class->bCheckTargetNotInvulnerable && target && target->life &&
+        !(has_ai && ai->bInBlindAttack))
+        ok = !fn_7101161088(target->life);
+    if (ok && has_ai && self->char_class->waits_for_cooldown)
+        ok = ai->vf_0x230();
+    if (ok && Owner(self)->enemy_movement && self->char_class->bCheckNotTurning &&
+        fn_71010cab0c(Owner(self)->enemy_movement))
+        ok = fn_710117b348(Owner(self)->animation, fn_7100bfac38());
 
     f32 radius = target ? target->radius : 0.0f;
-    ok = (has_ai & ok) && self->char_class->min_time_since_melee_crazy > 0.0f
-             ? ai->time_since_melee_crazy <= 0.0f ||
-                   self->char_class->min_time_since_melee_crazy <= ai->time_since_melee_crazy ||
-                   IsNearAfterMelee(self, query, radius)
-             : ok;
-    ok = (has_ai & ok) && self->char_class->min_time_since_melee_hit > 0.0f
-             ? ai->time_since_melee_hit <= 0.0f ||
-                   self->char_class->min_time_since_melee_hit <= ai->time_since_melee_hit ||
-                   IsNearAfterMelee(self, query, radius)
-             : ok;
-    ok = (has_ai & ok) && self->char_class->min_time_since_failed_melee > 0.0f
-             ? ai->time_since_failed_melee <= 0.0f ||
-                   self->char_class->min_time_since_failed_melee <= ai->time_since_failed_melee
-             : ok;
-    ok = (has_ai & ok) && IsEmpty(ai->sForcedAttack) && HasJustGrabbed(self, query) ? false : ok;
-    ok = (has_ai & ok) && self->char_class->min_time_before_first_attack > 0.0f && !ai->attack_count &&
-                 !(ai->time_since_reset > self->char_class->min_time_before_first_attack)
-             ? false
-             : ok;
-    ok = ok && IsLongEnoughInFrustum(self, ai, has_ai);
-    ok = (has_ai & ok) && ai->time_since_frozen >= 0.0f
-             ? ai->time_since_frozen >= self->char_class->fTimeSinceLastFrozen
-             : ok;
+    if (ok && has_ai && self->char_class->min_time_since_melee_crazy > 0.0f)
+        ok = ai->time_since_melee_crazy <= 0.0f ||
+             self->char_class->min_time_since_melee_crazy <= ai->time_since_melee_crazy ||
+             IsNearAfterMelee(self, query, radius);
+    if (ok && has_ai && self->char_class->min_time_since_melee_hit > 0.0f)
+        ok = ai->time_since_melee_hit <= 0.0f ||
+             self->char_class->min_time_since_melee_hit <= ai->time_since_melee_hit ||
+             IsNearAfterMelee(self, query, radius);
+    if (ok && has_ai && self->char_class->min_time_since_failed_melee > 0.0f &&
+        !(ai->time_since_failed_melee <= 0.0f))
+        ok = self->char_class->min_time_since_failed_melee <= ai->time_since_failed_melee;
+    if (ok && has_ai && IsEmpty(ai->sForcedAttack) && HasJustGrabbed(self, query))
+        ok = false;
+    if (ok && has_ai && self->char_class->min_time_before_first_attack > 0.0f && !ai->attack_count &&
+        !(ai->time_since_reset > self->char_class->min_time_before_first_attack))
+        ok = false;
+    if (ok) {
+        const u8 check_frustum = self->char_class->bCheckInFrustum;
+        if (has_ai && check_frustum)
+            ok = IsLongEnoughInFrustum(self, ai);
+    }
+    if (ok && has_ai && ai->time_since_frozen >= 0.0f)
+        ok = ai->time_since_frozen >= self->char_class->fTimeSinceLastFrozen;
 
     actor = query->Owner();
     char* attack_component = actor ? actor->attack_component : nullptr;
-    ok = ok && attack_component && (fn_7101134ee4(attack_component) || fn_7101134ef4(attack_component)) ? false
-                                                                                                         : ok;
-    ok = ok && (!query->attack_class || IsOfClass(self, query->attack_class));
+    if (ok && attack_component && (fn_7101134ee4(attack_component) || fn_7101134ef4(attack_component)))
+        ok = false;
+    if (ok && query->attack_class)
+        ok = IsOfClass(self, query->attack_class);
     if (has_movement & ok) {
         switch (self->char_class->owner_flying_condition) {
         case 1:
@@ -623,13 +631,13 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
         } else if (!((query->max_distance < 0.0f || max_distance >= query->max_distance) &&
                      (query->min_distance < 0.0f || min_distance <= query->min_distance))) {
             ok = is_current && movement_state == 6 &&
-                 ((min_distance <= query->min_distance) | (query->min_distance < 0.0f));
+                 ((query->min_distance < 0.0f) | (min_distance <= query->min_distance));
         }
     }
 
     // Along a path, the distances to its ends count too.
     if (has_ai && ai->attack_state->distance_mode != 2) {
-        bool has_target = (target != nullptr) & ok;
+        bool has_target = ok && target;
         if (max_distance > 0.0f && (has_movement & has_target)) {
             f32 end;
             if (movement->view_dir.x < 0.0f) {
@@ -642,7 +650,7 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
                     ok = !(fabsf(target->xform.m[0][3] - end) > max_distance);
             }
         }
-        has_target = (target != nullptr) & ok;
+        has_target = ok && target;
         if (min_distance > 0.0f && (has_movement & has_target)) {
             f32 end;
             bool found = movement->view_dir.x < 0.0f
@@ -655,13 +663,13 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
                 f32 missing = min_distance - to_end;
                 ok = !((missing > 0.0f) & (missing > to_target));
             }
-            if (is_current & (movement_state == 6))
+            if (is_current && movement_state == 6)
                 ok = true;
         }
     }
 
-    ok = ok && IsTargetInPlace(self, query, target, has_movement, movement, side_movement, min_distance,
-                               max_distance);
+    if (ok)
+        ok = IsTargetInPlace(self, query, target, has_movement, movement, side_movement, min_distance, max_distance);
 
     bool blocked = Def(self)->vf_0x38();
     if (ok && target && blocked && CurrentCamera<fn_7100927674>())
@@ -672,16 +680,17 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
     UnkAttackPreset_l360b84* preset = FindPreset(self, mode);
     if (ok && preset) {
         ok = preset->vf_0x30(query, self->char_class);
-        if ((has_ai & !ok) && !IsEmpty(ai->sForcedAttack) && ai->sForcedAttack == self->char_class->sName) {
+        if (!ok && has_ai && !IsEmpty(ai->sForcedAttack) && ai->sForcedAttack == self->char_class->sName) {
             for (s32 i = 0; i < PresetCount(self) && !ok; ++i) {
                 preset = FindPreset(self, i);
                 ok = preset->vf_0x30(query, self->char_class);
             }
         }
-        if ((has_ai & ok) && query->field_0x1b)
+        if (ok && has_ai && query->field_0x1b)
             ok = IsInTime(self, ai, preset);
     }
-    ok = has_ai & ok ? ai->vf_0x1f8(self) : ok;
+    if (ok && has_ai)
+        ok = ai->vf_0x1f8(self);
 
     if (target && ok && self->char_class->refusing_target_states) {
         if ((self->char_class->refusing_target_states & 2) && target->movement && !target->movement->in_air)
@@ -724,14 +733,8 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
         Vector3 position = Owner(self)->xform.GetTranslation();
         CVector2D position2d;
         fn_710007b430(&position2d, reinterpret_cast<CVector3D*>(&position));
-        if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &position2d, 4, nullptr)) {
-            bool found = false;
-            for (UnkRecB_b189* area : areas) {
-                if (reinterpret_cast<UnkSubAreaRec_l360b84*>(area)->id == SubAreaManager()->current->id)
-                    found = true;
-            }
-            in_current = found;
-        }
+        if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &position2d, 4, nullptr))
+            in_current = HasCurrentSubArea(areas);
     }
     return in_current;
 }

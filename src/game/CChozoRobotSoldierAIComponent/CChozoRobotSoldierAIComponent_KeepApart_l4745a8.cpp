@@ -30,6 +30,12 @@ struct UnkSoldierList_l4745a8 {
     UnkSoldierEntry_l4745a8** end() { return data + count; }
 };
 
+// What a check did to a move, as bits.
+enum UnkMoveChange_l4745a8 : u32 {
+    kMoveUnchanged_l4745a8 = 0,
+    kMoveSpeedCut_l4745a8 = 1,
+};
+
 struct UnkSoldierMove_l4745a8 {
     u8 pad_0x0[0x60];
     f32 field_0x60;
@@ -41,25 +47,26 @@ struct UnkSoldierMove_l4745a8 {
         field_0x60 = value;
     }
 
-    // Cuts the speed so that a step from my_x ends 201 or more from other_x; sets cut when it had to.
-    void StopShortOf(f32 other_x, f32 my_x, bool& cut) {
+    // Cuts the speed so that a step from my_x ends 201 or more from other_x; sets change when it had to.
+    void StopShortOf(f32 other_x, f32 my_x, UnkMoveChange_l4745a8& change) {
         if (my_x > other_x && speed < 0.0f) {
             const f32 overlap = (other_x + 201.0f) - (my_x + speed);
             if (overlap > 0.0f) {
                 SetSpeed(std::min(speed + overlap, 0.0f));
-                cut = true;
+                change = kMoveSpeedCut_l4745a8;
             }
         } else if (my_x < other_x && speed > 0.0f) {
             const f32 overlap = (my_x + speed) - (other_x - 201.0f);
             if (overlap > 0.0f) {
                 SetSpeed(std::max(speed - overlap, 0.0f));
-                cut = true;
+                change = kMoveSpeedCut_l4745a8;
             }
         }
-    }};
+    }
+};
 
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
-extern __attribute__((visibility("hidden"))) base::reflection::CClass g_unk_71726cca50;  // the soldier's class
+__attribute__((visibility("hidden"))) extern char g_unk_71726cca50[];  // the soldier's class
 
 // The object as a CChozoRobotSoldierAIComponent, null when it is none. The class getter runs for its registration.
 inline UnkSoldierAI_l4745a8* AsSoldierAI_l4745a8(ReflectedObject* object) {
@@ -67,7 +74,9 @@ inline UnkSoldierAI_l4745a8* AsSoldierAI_l4745a8(ReflectedObject* object) {
         return nullptr;
     const base::reflection::CClass* type = object->refl_GetDynamicClass();
     fn_710046ea2c();
-    return fn_710009d50c(type, &g_unk_71726cca50) ? reinterpret_cast<UnkSoldierAI_l4745a8*>(object) : nullptr;
+    const bool is_soldier =
+        fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_71726cca50));
+    return is_soldier ? reinterpret_cast<UnkSoldierAI_l4745a8*>(object) : nullptr;
 }
 
 static inline bool IsNear(f32 value, f32 target, f32 tolerance) {
@@ -82,7 +91,7 @@ bool fn_71004745a8(ReflectedObject* component, void* arg) {
     if (!(move->speed != 0.0f))
         return false;
 
-    bool cut = false;
+    UnkMoveChange_l4745a8 change = kMoveUnchanged_l4745a8;
     UnkSoldierAI_l4745a8* ai = AsSoldierAI_l4745a8(static_cast<ReflectedObject*>(self->owner->field_0x240));
     if (ai) {
         UnkSoldierList_l4745a8* soldiers = reinterpret_cast<UnkSoldierList_l4745a8*>(
@@ -97,8 +106,8 @@ bool fn_71004745a8(ReflectedObject* component, void* arg) {
                 continue;
             const f32 other_x = other->owner->field_0x44;
             const f32 my_x = me->field_0x44;
-            move->StopShortOf(other_x, my_x, cut);
+            move->StopShortOf(other_x, my_x, change);
         }
     }
-    return cut;
+    return (change & kMoveSpeedCut_l4745a8) != 0;
 }
