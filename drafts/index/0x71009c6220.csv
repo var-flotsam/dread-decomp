@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009c6220,1204,drafts/game/CNavMeshItemStage/CNavMeshItemStage_SwitchOn_l9c6220.cpp,control flow,31.2,206,cloud6,98.8% of opcodes in order; right frame and calls. Left: the inner walk first test; where the original keeps ls

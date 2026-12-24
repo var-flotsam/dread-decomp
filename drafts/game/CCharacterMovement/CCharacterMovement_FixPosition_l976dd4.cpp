@@ -137,68 +137,57 @@ bool fn_7100976dd4(UnkMovement_l976dd4* self, Vector3* pos, Vector3* normal_out,
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(p);
 
     bool free = false;
+    bool moved = true;
     Vector3 normal(0.0f, 0.0f, 0.0f);
-    if (iterations) {
-        u32 step = 0;
-        bool moved;
-        do {
-            xf.m[3] = p.x;
-            xf.m[7] = p.y;
-            xf.m[11] = p.z;
-            free = true;
-            if (!QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(probe),
-                                                               reinterpret_cast<const UnkMtx44*>(&xf), nullptr, 1))
-                break;
+    for (u32 step = 0; step < iterations && moved && !free; ++step) {
+        xf.m[3] = p.x;
+        xf.m[7] = p.y;
+        xf.m[11] = p.z;
+        free = true;
+        if (!QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(probe),
+                                                           reinterpret_cast<const UnkMtx44*>(&xf), nullptr, 1))
+            break;
 
-            moved = true;
-            {
-                UnkHitList_l976dd4 hits;
-                if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&area),
-                                                                  reinterpret_cast<const UnkMtx44*>(&xf), &hits, 1)) {
-                    moved = false;
-                    if (hits.begin() == hits.end()) {
-                        free = true;
-                    } else {
-                        free = false;
-                        Vector3 push(0.0f, 0.0f, 0.0f);
-                        f32 best =
-                            reinterpret_cast<const CCharacterMovement::CTunableCharacterMovement&>(g_tunable_character_movement)
-                                .fFixPositionDefaultTolerance;
-                        for (UnkHitRecord_l976dd4* hit = hits.begin(); hit != hits.end(); ++hit) {
-                            Vector3 to_hit = hit->point - p;
-                            Vector3 offset = to_hit;
-                            f32 size;
-                            Vector3 along = fn_7100977338(offset, hit->normal, bounds);
-                            if (IsShorter(along, best, size)) {
-                                push = along;
-                                best = size;
-                                normal = hit->normal;
-                                moved = true;
-                            } else {
-                                Vector3 away = fn_7100977338(offset, -to_hit, bounds);
-                                if (IsShorter(away, best, size)) {
-                                    push = away;
-                                    best = size;
-                                    moved = true;
-                                }
-                            }
-                        }
-                        if (moved) {
-                            f32 length_sq = LengthSq(push);
-                            if (length_sq > 0.0f) {
-                                // A push shorter than one is taken at unit length.
-                                Vector3 step_dir = push;
-                                if (length_sq < 1.0f)
-                                    step_dir = push * (1.0f / sqrtf(length_sq));
-                                p = step_dir * 1.01f + p;
-                            } else {
-                                moved = false;
-                            }
-                        }
+        moved = true;
+        UnkHitList_l976dd4 hits;
+        if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&area),
+                                                          reinterpret_cast<const UnkMtx44*>(&xf), &hits, 1)) {
+            moved = false;
+            Vector3 push(0.0f, 0.0f, 0.0f);
+            f32 best = reinterpret_cast<const CCharacterMovement::CTunableCharacterMovement&>(g_tunable_character_movement)
+                           .fFixPositionDefaultTolerance;
+            for (UnkHitRecord_l976dd4* hit = hits.begin(); hit != hits.end(); ++hit) {
+                free = false;
+                Vector3 to_hit = hit->point - p;
+                Vector3 offset = to_hit;
+                f32 size;
+                Vector3 along = fn_7100977338(offset, hit->normal, bounds);
+                if (IsShorter(along, best, size)) {
+                    push = along;
+                    best = size;
+                    normal = hit->normal;
+                    moved = true;
+                } else {
+                    Vector3 away = fn_7100977338(offset, -to_hit, bounds);
+                    if (IsShorter(away, best, size)) {
+                        push = away;
+                        best = size;
+                        moved = true;
                     }
                 }
             }
-        } while (++step < iterations && moved && !free);
+            if (moved) {
+                f32 length_sq = LengthSq(push);
+                if (length_sq > 0.0f) {
+                    // A push shorter than one is taken at unit length.
+                    if (length_sq < 1.0f)
+                        push = push * (1.0f / sqrtf(length_sq));
+                    p = push * 1.01f + p;
+                } else {
+                    moved = false;
+                }
+            }
+        }
     }
     if (probe)
         probe->Release();
@@ -207,6 +196,7 @@ bool fn_7100976dd4(UnkMovement_l976dd4* self, Vector3* pos, Vector3* normal_out,
         *pos = p;
         if (normal_out)
             *normal_out = normal;
+        return true;
     }
-    return free;
+    return false;
 }

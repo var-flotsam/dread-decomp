@@ -1,6 +1,6 @@
 #pragma once
 
-// A smooth path through points (unit 2562 of tools/tu_map.py). Names and layouts are placeholders.
+// A path through points, with the points its cubics take between them (unit 2562 of tools/tu_map.py). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "types.h"
@@ -23,3 +23,6 @@ static_assert(sizeof(UnkSmoothPath) == 0x80, "path layout");
 
 // Builds the path through `input` (at least three points, else false).
 bool fn_7100e2afe8(UnkSmoothPath* self, const base::global::CRntVector<base::math::Vector3>* input, f32 tension);
+
+// The point on the path at `t` of its length (0 to 1).
+base::math::Vector3 fn_7100e2be9c(const UnkSmoothPath* self, f32 t);

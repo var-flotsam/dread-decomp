@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100766a68,1080,drafts/game/CCameraBoundaryCtrl/fn_7100766a68.cpp,control flow,52.2,128,lean-fam0a,draft is attempt 3 (52.2%; opcodes 96.5% in order): string-id copy loads the pool after the id (original befor
+0x7100766a68,1080,drafts/game/CCameraBoundaryCtrl/CCameraBoundaryCtrl_ChangeArea_l766a68.cpp,operations,96.7,9,lanec15,only the copy of the area's name differs: ours computes the name's address once before the copy

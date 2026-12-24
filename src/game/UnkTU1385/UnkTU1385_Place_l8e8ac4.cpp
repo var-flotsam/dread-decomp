@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkTU129.h"
 #include "game/UnkTU1382.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3_b42.h"
@@ -12,8 +13,6 @@
 using base::global::StringPoolEntry;
 
 struct UnkMat4f;
-
-char* fn_7100144458(char* p0, char* p1);
 
 struct UnkAttachInfo_l8e8ac4 {
     u8 pad_0x0[0x4];
