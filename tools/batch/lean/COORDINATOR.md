@@ -263,8 +263,10 @@ changed it since its merge base with `origin/main`, or while a merge, rebase, ch
     a wrong callee or global, which no proof will pass: fix it or send the file back. A check.py that runs past
     the step's time may leave `data/functions/` half-written: `git checkout -- data/functions` by hand; `finish`
     puts `data/equivalence.csv` back itself (not `git checkout`: that would drop the rows step 8 recorded).
-12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
-    and open the pull request with `build/lean/pr_body.md` as `finish` wrote it, as soon as the batch is done:
+12. **Pull request.** First read the `blocker` of each `build/lean/results/*.json`, the matches' too: put the class
+    members they name into `data/class_members.csv`, run `PY tools/verify.py --version 2.1.0 --regen gen_classes`,
+    replace the structs kept for them, and run `finish --from 9`. Then commit (`<run>: ...`, with your session's own
+    attribution lines), push the branch and open the pull request with `build/lean/pr_body.md` as `finish` wrote it, as soon as the batch is done:
     it waits on no other pull request. Its description is the run's record (nothing copies it into a tracked
     file; `docs/JOURNAL.md` is frozen history, and the branch leaves it alone). You are the coordinator of this
     work, so you merge it with the merge script (`/dread-merge <n>`, `bash .claude/skills/dread-merge/merge.sh

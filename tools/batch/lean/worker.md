@@ -14,7 +14,7 @@ function's own files count toward its two extra files, not the batch's.
 Keep your context small. It is the main cost of this run.
 - Do NOT read CLAUDE.md, docs/, the journal, or browse src/ broadly. Everything you need is here and in
   `build/lean/ctx/<addr>.txt`. Open at most 2 other files per function (a header named in ctx, or one matched sibling
-  file from the same directory) and only if you need a type.
+  file from the same directory) and only if you need a type. A class's shared header (Conventions) doesn't count.
 - Grade only with `.venv/Scripts/python tools/batch/lean/try.py <file>`. It prints a short diff. Never run
   tools/trymatch.py -v directly, check.py, verify.py, decl_check.py without --symbol, permute.py,
   equiv_test.py, gen_*.py, Ghidra, port builds or git commands (git grep is fine).
@@ -77,7 +77,7 @@ retry another spelling: rewrite it in a literal form, or stop and report.
    (overwrite) and delete the src file (not when the function was already in src/: "A target already in src/").
    Then, last of all for this function, write `build/lean/results/<addr>.json` with the Write tool:
    `{"addr": "<addr>", "outcome": "match"|"order"|"registers"|"differs"|"skipped", "best": <0-100>, "attempts": <n>,
-     "file": "<the src path you used>", "blocker": "<few words on what still differs>"}`
+     "file": "<the src path you used>", "blocker": "<few words on what still differs, then the header members to fix>"}`
    (`attempts` is the n of try.py's last `ATTEMPT n of N` line.) A function is not done until this file is
    written: a match too, and a function whose budget ran out. Make no edit to the function's files after it
    (try.py would never grade the edit, so no one knows what it is). Then start the next function.
@@ -190,8 +190,13 @@ their addresses): the tools find padding by those names only. Each function of t
 
 ## Conventions (CLAUDE.md, condensed)
 
-- Inferred names and comments in the sources are guesses unless marked `(checked #N)`: where the disassembly says otherwise, it
-  is right.
+- Inferred names and comments in the sources and headers are guesses unless marked `(checked #N)`: where the disassembly
+  says otherwise, it is right.
+- A class declared under `include/reflected/` (`git grep -nE "^class ([A-Za-z_0-9]+::)*<Class>\b" -- include/reflected`;
+  generated, so never edit it, not even your unit's): use `<Class>*` and its members, not a struct of your own, unless
+  an existing signature has another type (step 4: cast). Where a member is missing or mistyped, or the class costs you
+  the match, keep a struct for that access, with a one-line reason above it. Name each missing, mistyped or misnamed
+  member in `blocker`, on a match too: class, offset, and what shows it.
 - Unknown names: `fn_<addr>`, `g_unk_<addr>`, structs `Unk<Something>` with `field_0x<off>` and padding
   `pad_0x<off>[n]`; use `static_assert(__builtin_offsetof(...))` for deep offsets. Real names only for
   locals, parameters and helper inlines you introduce.
