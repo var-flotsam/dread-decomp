@@ -1,6 +1,8 @@
 // CShakernautAIComponent unit (tools/tu_map.py): once per turn, when the animation that plays may still turn the
 // Shakernaut and its motion ends near the end of the path it stands at, turns the movement round and sends the
 // navigation to the path's other end. Names and layouts are placeholders.
+#include <new>
+
 #include "base/global/CStrId.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
@@ -82,21 +84,21 @@ struct UnkMoveParamsHead_l6ae948 {
     bool field_0x41;
     u8 pad_0x42[2];
 
-    UnkMoveParamsHead_l6ae948() : field_0xc(false), field_0x14(false), dir(), field_0x28() {
-        vtable = g_unk_7101a24db8 + 2;
-        field_0x3d = false;
-        field_0x3f = false;
-        field_0x41 = false;
-    }
+    UnkMoveParamsHead_l6ae948() : field_0xc(false), field_0x14(false), dir(), field_0x28() {}
 };
 
-// The whole block: an unset vector follows the head at +0x44, and the flags after it use its tail padding.
+// The whole block: another optional vector follows the head at +0x44, and the flags after it use its tail padding.
 struct UnkMoveParams_l6ae948 : UnkMoveParamsHead_l6ae948, UnkOptVec3Data_l6ae948 {
     u8 pad_0x51;
     bool field_0x52;
 
-    UnkMoveParams_l6ae948() : UnkMoveParamsHead_l6ae948(), UnkOptVec3Data_l6ae948() {
+    UnkMoveParams_l6ae948() {
+        vtable = g_unk_7101a24db8 + 2;
+        field_0x3d = false;
+        field_0x3f = false;
+        field_0x41 = false;
         field_0x52 = false;
+        new (static_cast<UnkOptVec3Data_l6ae948*>(this)) UnkOptVec3_l6ae948();
         kind = 1;
     }
 };
@@ -272,15 +274,15 @@ static inline bool IsInsideSpan(const UnkTimelineRun_ovb0044& run, f32 time) {
     f32 to = span->end;
     if (from < time && to > time)
         return true;
-    if (to < time) {
-        do {
-            span = *++it;
-            from = span->start;
-            to = span->end;
-            if (from < time && to > time)
-                return true;
-        } while (it != end && to < time);
-    }
+    if (!(to < time))
+        return false;
+    do {
+        span = *++it;
+        from = span->start;
+        to = span->end;
+        if (from < time && to > time)
+            return true;
+    } while (it != end && to < time);
     return false;
 }
 
@@ -290,12 +292,8 @@ static inline f32 NextSpanEnd(const UnkTimelineRun_ovb0044& run, f32 time) {
     UnkTrackSpan_l6ae948* span = *it;
     if (!span)
         return 0.0f;
-    UnkTrackSpan_l6ae948* const* end = it + run.count;
-    f32 start = span->start;
-    while (start < time && it != end) {
+    while (span->start < time && it != FirstSpan(run) + run.count)
         span = *++it;
-        start = span->start;
-    }
     return span->end;
 }
 
@@ -307,17 +305,17 @@ void fn_71006ae948(UnkShakernautAI_sna* ai) {
         return;
 
     base::global::CStrId action(*fn_7101177ae8(animation, kActionTrack));
+    u8 turned = self->turned;
     bool turning = action.data->Key() == 0x6596032ae6e891b5;
-    bool pending = self->turned != 1;
-    bool playing = fn_7101178e6c(reinterpret_cast<UnkTakumakuComponent*>(animation), 6);
+    bool pending = turned != 1;
+    bool may_turn = turning & pending & fn_7101178e6c(reinterpret_cast<UnkTakumakuComponent*>(animation), 6);
     f32 time = fn_710070d89c(CAnimationComponent_FindTrackByNameHash(animation, kActionTrack));
     UnkTimeline* timeline = static_cast<UnkTimeline*>(
         fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), kActionTrack));
     u64 track = reinterpret_cast<u64>(fn_7100d14318());
     UnkTimelineRun_ovb0044 run = fn_710006b990(reinterpret_cast<UnkTimelineEntries_ovb0044*>(&timeline->events), track);
-    if (IsInsideSpan(run, time))
-        return;
-    if (!(turning & pending & playing))
+    bool ignored = IsInsideSpan(run, time);
+    if (!(may_turn & !ignored))
         return;
 
     UnkBigFistLimit_ovb0050 min;

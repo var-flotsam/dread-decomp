@@ -14,17 +14,6 @@
 
 using base::math::Vector3;
 
-// A point of the limits fn_71010fc864 reports (zero unless set).
-struct UnkBigFistLimit_ovb0050 {
-    f32 x, y, z;
-    UnkBigFistLimit_ovb0050() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
-// The kind of limits asked for.
-struct UnkBigFistKind_ovb0050 {
-    u32 value;
-};
-
 // A navigation state: its kind, and a virtual that stops it at a point.
 struct UnkState_l3ddeec {
     void** vtable;
@@ -67,28 +56,28 @@ struct UnkMovement_l3ddeec {
     }
 };
 
-static inline Vector3 Position(const UnkBatalloonOwner_l3de5f4* owner) {
+inline Vector3 Position_l3ddeec(const UnkBatalloonOwner_l3de5f4* owner) {
     return Vector3(owner->x, owner->y, owner->z);
 }
-static inline Vector3 Position(const UnkActor* actor) {
+inline Vector3 Position_l3ddeec(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline f32 Dot(const Vector3& a, const Vector3& b) {
+inline f32 Dot_l3ddeec(const Vector3& a, const Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline Vector3 Difference(const UnkBigFistLimit_ovb0050& a, const Vector3& b) {
+inline Vector3 Difference_l3ddeec(const Vector3& a, const Vector3& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
-static inline Vector3 Normalized(const Vector3& v) {
-    f32 scale = 1.0f / (sqrtf(Dot(v, v)) + 0.0001f);
-    return Vector3(v.x * scale, v.y * scale, v.z * scale);
+inline f32 LengthSq_l3ddeec(const Vector3& v) {
+    return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
-static inline f32 DistanceSq(const UnkBigFistLimit_ovb0050& a, const Vector3& b) {
-    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+inline Vector3 Normalized_l3ddeec(const Vector3& v) {
+    f32 scale = 1.0f / (sqrtf(LengthSq_l3ddeec(v)) + 0.0001f);
+    return Vector3(v.x * scale, v.y * scale, v.z * scale);
 }
 
 // The owner's navigation state, if any.
@@ -107,32 +96,32 @@ static inline bool IsFollowing(const UnkBatalloonOwner_l3de5f4* owner) {
 }
 
 // Whether `to` is within 250 of `from` and ahead of it.
-static inline bool IsClosingIn(const Vector3& from, const Vector3& to, const Vector3& facing) {
-    Vector3 difference(to.x - from.x, to.y - from.y, to.z - from.z);
-    bool far = Dot(difference, difference) > 62500.0f;
-    bool behind = Dot(difference, facing) < 0.001f;
+inline bool IsClosingIn_l3ddeec(const Vector3& from, const Vector3& to, const Vector3& facing) {
+    Vector3 difference = Difference_l3ddeec(to, from);
+    bool far = LengthSq_l3ddeec(difference) > 62500.0f;
+    bool behind = Dot_l3ddeec(difference, facing) < 0.001f;
     return !(far || behind);
 }
 
 void fn_71003ddeec(UnkBatalloonAIComponent* self) {
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     UnkBatalloonOwner_l3de5f4* owner = self->owner;
-    UnkMovement_l3ddeec* movement = reinterpret_cast<UnkMovement_l3ddeec*>(owner->movementHolder);
+    auto* movement = static_cast<UnkMovement_l3ddeec*>(reinterpret_cast<const UnkActor*>(owner)->field_0x218);
     UnkNavigation_l3ddeec* navigation = reinterpret_cast<UnkNavigation_l3ddeec*>(owner->states);
     UnkState_l3ddeec* state = GetState(owner);
     if (!target)
         return;
-    if (!movement || !state)
+    if (!self->owner->movementHolder || !state)
         return;
     if (!self->owner->states || !self->params)
         return;
 
     bool following = IsFollowing(owner) && self->field_0x121e;
-    Vector3 position = Position(owner);
-    Vector3 target_position = Position(target);
+    Vector3 target_position = Position_l3ddeec(target);
+    Vector3 position = Position_l3ddeec(owner);
     Vector3 facing = movement->Facing();
     bool turn_back = false;
-    if (following && IsClosingIn(position, target_position, facing)) {
+    if (following && IsClosingIn_l3ddeec(position, target_position, facing)) {
         f32 distance = -1.0f;  // the squared distance to the limit that lies ahead, negative when none matters
         bool may_turn = !fn_71010cab0c(movement);
         if (may_turn) {
@@ -140,20 +129,22 @@ void fn_71003ddeec(UnkBatalloonAIComponent* self) {
             case 1:
                 return;
             case 2: {
-                UnkBigFistLimit_ovb0050 min;
-                UnkBigFistLimit_ovb0050 max;
-                UnkBigFistKind_ovb0050 kind;
-                kind.value = 2;
-                if (!fn_71010fc864(reinterpret_cast<UnkBigFistAI3_ovb0050*>(self), &kind, &min, &max))
+                Vector3 min(0.0f, 0.0f, 0.0f);
+                Vector3 max(0.0f, 0.0f, 0.0f);
+                u32 kind = 2;
+                if (!fn_71010fc864(reinterpret_cast<UnkBigFistAI3_ovb0050*>(self),
+                                   reinterpret_cast<UnkBigFistKind_ovb0050*>(&kind),
+                                   reinterpret_cast<UnkBigFistLimit_ovb0050*>(&min),
+                                   reinterpret_cast<UnkBigFistLimit_ovb0050*>(&max)))
                     return;
-                Vector3 to_min = Normalized(Difference(min, Position(self->owner)));
-                Vector3 to_max = Normalized(Difference(max, Position(self->owner)));
-                f32 towards_min = Dot(to_min, facing);
-                f32 towards_max = Dot(facing, to_max);
+                Vector3 to_min = Normalized_l3ddeec(Difference_l3ddeec(min, Position_l3ddeec(self->owner)));
+                Vector3 to_max = Normalized_l3ddeec(Difference_l3ddeec(max, Position_l3ddeec(self->owner)));
+                f32 towards_min = Dot_l3ddeec(to_min, facing);
+                f32 towards_max = Dot_l3ddeec(facing, to_max);
                 if (towards_min > towards_max)
-                    distance = DistanceSq(max, Position(self->owner));
+                    distance = LengthSq_l3ddeec(Difference_l3ddeec(max, Position_l3ddeec(self->owner)));
                 else
-                    distance = DistanceSq(min, Position(self->owner));
+                    distance = LengthSq_l3ddeec(Difference_l3ddeec(min, Position_l3ddeec(self->owner)));
                 break;
             }
             case 3:

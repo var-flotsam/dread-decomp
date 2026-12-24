@@ -321,7 +321,7 @@ address,size,name,name_source,subsystem,status
 0x710060b274,208,CNailongThornsAttack_CanStart,inferred,game/ai?,O
 0x710060b344,1652,fn_710060b344,unknown,game/ai?,m
 0x710060b9b8,884,fn_710060b9b8,unknown,game/ai?,O
-0x710060bd2c,1168,fn_710060bd2c,unknown,game/ai?,U
+0x710060bd2c,1168,fn_710060bd2c,unknown,game/ai?,O
 0x710060c1bc,1380,fn_710060c1bc,unknown,game/ai?,O
 0x710060c720,1552,fn_710060c720,unknown,game/ai?,m
 0x710060cd30,276,fn_710060cd30,unknown,game/ai?,O
@@ -2335,7 +2335,7 @@ address,size,name,name_source,subsystem,status
 0x71006619f8,1068,fn_71006619f8,unknown,game/ai?,O
 0x7100661e24,148,fn_7100661e24,unknown,game/ai?,M
 0x7100661eb8,240,fn_7100661eb8,unknown,game/ai?,O
-0x7100661fa8,360,fn_7100661fa8,unknown,game/ai?,U
+0x7100661fa8,360,fn_7100661fa8,unknown,game/ai?,O
 0x7100662110,384,fn_7100662110,unknown,game/ai?,O
 0x7100662290,28,CRobotAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x71006622ac,132,fn_71006622ac,unknown,game/ai?,O
@@ -4342,7 +4342,7 @@ address,size,name,name_source,subsystem,status
 0x71006afec0,604,fn_71006afec0,unknown,game/ai?,O
 0x71006b011c,728,fn_71006b011c,unknown,game/ai?,O
 0x71006b03f4,1036,fn_71006b03f4,unknown,game/ai?,O
-0x71006b0800,384,fn_71006b0800,unknown,game/ai?,U
+0x71006b0800,384,fn_71006b0800,unknown,game/ai?,O
 0x71006b0980,964,fn_71006b0980,unknown,game/ai?,O
 0x71006b0d44,204,CShakernautAIComponent_FlipDirectionAndSide,inferred,game/ai?,O
 0x71006b0e10,136,CShakernautAIComponent_ResetTimerForGivenMember,inferred,game/ai?,O

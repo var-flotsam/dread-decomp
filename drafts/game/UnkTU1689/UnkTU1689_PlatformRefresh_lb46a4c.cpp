@@ -85,6 +85,9 @@ struct UnkAreaRefresh_lb46a4c {
     CStrId field_0xf8;
     u8 pad_0x100[4];
     s32 state;  // 0x104
+
+    // What the menu points at, or null when its holder is gone.
+    UnkAreaTarget_lb46a4c* Target() const { return holder ? holder->target : nullptr; }
 };
 
 // The object and the function the map composition calls back with.
@@ -104,6 +107,12 @@ static inline void ShowArea(UnkMapComposition_ovb0109* composition, const CStrId
     fn_7100b2a898(composition, scenario, area, room, area, callback);
 }
 
+// The map menu's screen, or null when its entry is gone.
+static inline UnkMapMenuScreen_lb46a4c* MapMenu() {
+    auto* entry = reinterpret_cast<UnkMapMenuEntryRef_lb46a4c*>(fn_7100e8d8b0()->field_0xd63f40);
+    return entry ? entry->controller : nullptr;
+}
+
 void fn_7100b46a4c(UnkAreaRefresh_lb46a4c* self) {
     self->field_0xe8 = static_cast<UnkWorld_lb46a4c*>(g_unk_7101d47310->field_0x2228)->field_0xbc;
     if (self->field_0xec) {
@@ -114,29 +123,27 @@ void fn_7100b46a4c(UnkAreaRefresh_lb46a4c* self) {
         UnkMapMenuEntry_lb46a4c* current = menu->field_0x928;
         fn_7100b3e5ac(reinterpret_cast<UnkMapMenuControllerClose*>(menu), current ? current->kind : 0x7fffffff, 1);
     }
-    UnkMapMenuEntryRef_lb46a4c* entry = reinterpret_cast<UnkMapMenuEntryRef_lb46a4c*>(fn_7100e8d8b0()->field_0xd63f40);
-    UnkMapMenuScreen_lb46a4c* menu = entry ? entry->controller : nullptr;
-    CStrId platform(self->holder->target->area_ref->field_0x30);
+    UnkMapMenuScreen_lb46a4c* menu = MapMenu();
+    CStrId platform(self->Target()->area_ref->field_0x30);
     {
         UnkTunableLine name =
             ReplaceAllSubstrings(&refl_RntStringOf(self->holder->target->second), "_platform", g_empty_text);
         CStrId id(*name.Str(), true);
         self->field_0xf8.ReleaseAndTake(id);
     }
-    if (self->holder->target->second == self->field_0xf8) {
+    if (self->field_0xf8 == self->Target()->second) {
         UnkTunableLine name =
             ReplaceAllSubstrings(&refl_RntStringOf(self->holder->target->second), "_Platform", g_empty_text);
         CStrId id(*name.Str(), true);
         self->field_0xf8.ReleaseAndTake(id);
     }
     if (platform.data != &g_string_pool->empty) {
-        CStrId area(*reinterpret_cast<const CStrId*>(fn_7100e68f20(self->holder->target->field_0x588)));
+        CStrId area(*reinterpret_cast<const CStrId*>(fn_7100e68f20(self->Target()->field_0x588)));
         UnkMapComposition_ovb0109* composition = menu->field_0x238 ? menu->field_0x238[2] : nullptr;
-        ShowArea(composition, *fn_7100de9bf8(g_unk_7101d47310), area,
-                 (self->holder ? self->holder->target : nullptr)->first,
+        ShowArea(composition, *fn_7100de9bf8(g_unk_7101d47310), area, self->Target()->first,
                  UnkMapCallback_lb46a4c(self, &fn_7100b48c3c));
         menu->field_0x8b0 = 0.5f;
-        fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(menu), 2, 1);
+        fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(menu), 2, true);
         self->state = 1;
     } else {
         self->vf_0x20();

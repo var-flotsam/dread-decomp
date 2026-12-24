@@ -1,6 +1,6 @@
 // CGooplotAIComponent unit: launches the Gooplot along a direction, sends its movement an effect block and its
 // animation an action, and sets two flags on the owner's +0x228. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAutsharpAIComponent.h"
@@ -64,6 +64,7 @@ static inline f32 Sign_l59b0c0(f32 v) {
     return static_cast<f32>(static_cast<s32>(v > 0.0f) - static_cast<s32>(v < 0.0f));
 }
 
+// CLEANUP(steering): fixed-store: the 13-byte clear of each unset vector (three floats and the flag), as one store group
 void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVertical, bool vertical) {
     UnkGooplotMovement_l59b0c0* movement = self->owner->movement;
     self->velocity = movement->velocity;
@@ -88,10 +89,10 @@ void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVe
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);
 
     void* animation = self->owner->animation;
-    const u64& launch = self->field_0x14870 ? g_unk_710164a050 : g_unk_710164a058;
+    const bool raised = self->field_0x14870;
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
-    const u64 action = launch;
+    const u64 action = raised ? g_unk_710164a050 : g_unk_710164a058;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,

@@ -117,7 +117,8 @@ static inline void Send(UnkHangMovement_l9a0f30* movement, const ActionInsertReq
                   false);
 }
 
-bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const UnkHangInput_l9a0f30* input) {
+// Plays the hang where it fits; false when it does not fit anywhere.
+static inline bool PlayHang(UnkHangParams_l9a0f30* self, const UnkHangInput_l9a0f30* input) {
     if (!self->owner)
         return false;
     UnkAnimationComponent* animation = self->owner->animation;
@@ -137,29 +138,39 @@ bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const UnkHangInput_l9a0f30* inpu
         self->position = end;
         UnkSendAction(animation, key, 0xf4061ff25a2163d6, 2, g_action_blend_time_zero, g_anim_time_ref_start,
                       base::global::timeline::AllLayers().bits);
-    } else {
-        UnkHangManager_l9a0f30* manager = reinterpret_cast<UnkHangManager_l9a0f30*>(g_unk_7101d47310);
-        UnkHangPlayer_l9a0f30* player = manager->holder ? manager->holder->player : nullptr;
-        if (player && fn_71011428bc(self->owner->inventory, Qid_l9a0f30(g_unk_717275a8d8))) {
-            Vector3 player_pos = pos;
-            UnkHangMovement_l9a0f30* player_movement = player->movement;
-            player_movement->vf_0x288();
-            void* player_anim = AnimOf(player_movement);
-            key = HangId(6).data->Key();
-            if (has_track)
-                UseEarlyJump(animation, 0xffdf32709742b79c, key);
-            Vector3 player_end(0.0f, 0.0f, 0.0f);
-            if (fn_71009ebe04(reinterpret_cast<UnkSamusMovementB47*>(self->movement)) ||
-                !fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(self->movement), &key, player_anim,
-                               self->movement->field_0x3d0, &player_pos, &player_end))
-                return false;
+        return true;
+    }
+
+    UnkHangManager_l9a0f30* manager = reinterpret_cast<UnkHangManager_l9a0f30*>(g_unk_7101d47310);
+    UnkHangPlayer_l9a0f30* player = manager->holder ? manager->holder->player : nullptr;
+    if (player && fn_71011428bc(self->owner->inventory, Qid_l9a0f30(g_unk_717275a8d8))) {
+        Vector3 player_pos = pos;
+        UnkHangMovement_l9a0f30* player_movement = player->movement;
+        player_movement->vf_0x288();
+        void* player_anim = AnimOf(player_movement);
+        key = HangId(6).data->Key();
+        if (has_track)
+            UseEarlyJump(animation, 0xffdf32709742b79c, key);
+        Vector3 player_end(0.0f, 0.0f, 0.0f);
+        if (!fn_71009ebe04(reinterpret_cast<UnkSamusMovementB47*>(self->movement)) &&
+            fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(self->movement), &key, player_anim,
+                          self->movement->field_0x3d0, &player_pos, &player_end)) {
             self->position = player_end;
             Send(self->movement, ActionInsertRequest(key, g_action_blend_time_zero, g_anim_time_ref_start, 1,
                                                      base::global::timeline::AllLayers().bits));
-        } else {
-            return false;
+            return true;
         }
     }
+    return false;
+}
+
+struct UnkHangState_l9a02f4;
+struct UnkHangUpdate_l9a02f4;
+
+bool fn_71009a0f30(UnkHangState_l9a02f4* state, UnkHangUpdate_l9a02f4* update) {
+    UnkHangParams_l9a0f30* self = reinterpret_cast<UnkHangParams_l9a0f30*>(state);
+    if (!PlayHang(self, reinterpret_cast<const UnkHangInput_l9a0f30*>(update)))
+        return false;
     self->movement->vf_0x380();
     return true;
 }
