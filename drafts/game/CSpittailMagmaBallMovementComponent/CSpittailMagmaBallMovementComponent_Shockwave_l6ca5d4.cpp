@@ -83,6 +83,7 @@ struct UnkPoolWaveDesc_l6ca5d4 {
     bool field_0x20c;
     u8 pad_0x20d[3];
     UnkSegment2D edge;  // 0x210
+    u32 field_0x224;
 
     UnkPoolWaveDesc_l6ca5d4() { fn_71009f5730(reinterpret_cast<char*>(this)); }
     ~UnkPoolWaveDesc_l6ca5d4() { fn_71006c9404(reinterpret_cast<UnkShockWavePoolMember*>(this)); }
@@ -233,7 +234,7 @@ void fn_71006ca5d4(UnkSpittailMagmaBallMovement* ball, void* hit_info) {
         if (o && fn_710009d50c(o->refl_GetDynamicClass(), fn_71006db2b8())) {
             auto* ai = reinterpret_cast<UnkVulkranAI_l6ca5d4*>(o);
             base::global::CRntVector<UnkHandlePtr_l6ca5d4>& v = ai->waves;
-            desc.edge.field_0x14 = fn_7100413fd0(ai->nav_source);
+            desc.field_0x224 = fn_7100413fd0(ai->nav_source);
             UnkHandleRef_l6ca5d4 ref(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(wave)));
             u32 n = v.count;
             u32 capacity = v.capacity;

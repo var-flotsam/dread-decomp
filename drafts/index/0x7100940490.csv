@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100940490,8384,drafts/game/UnkTU1428/UnkTU1428_Input_l940490.cpp,control flow,2.6,2007,lanec11,2096 instructions; 89.7% of opcodes in order (the position score means little). Every stack slot matches apart
+0x7100940490,8384,drafts/game/UnkTU1428/UnkTU1428_Input_l940490.cpp,control flow,2.4,2009,lanec11,2096 instructions; 89.7% of opcodes in order (the position score means little). Every stack slot matches apart

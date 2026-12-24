@@ -58,15 +58,15 @@ struct UnkNavFloorEdge_l97a1fc {
     f32 Slope() const { return normal_y + normal_x * 0.0f; }
 };
 
-struct UnkNavCellEntry_l97a1fc {
-    UnkNavMeshCell cell;
-    u8 pad_0x68[0x8];
+struct UnkNavCellSlot_l97a1fc {
+    u8 data[0x70];
 };
-static_assert(sizeof(UnkNavCellEntry_l97a1fc) == 0x70, "UnkNavCellEntry_l97a1fc layout");
 
-struct UnkNavCells_l97a1fc {
+struct UnkNavMeshView_l97a1fc {
     u8 pad_0x0[0x290];
-    UnkNavCellEntry_l97a1fc* cells;  // 0x290
+    UnkNavCellSlot_l97a1fc* cells;  // 0x290
+
+    UnkNavMeshCell* Cell(u16 id) { return reinterpret_cast<UnkNavMeshCell*>(&cells[id]); }
 };
 
 static inline UnkNavMeshManager* NavManager() {
@@ -78,16 +78,8 @@ static inline UnkNavMeshManager* NavManager() {
     return g_unk_71726a4510;
 }
 
-static inline UnkNavMeshCell* CellAt(UnkNavMesh* mesh, u16 id) {
-    return &reinterpret_cast<UnkNavCells_l97a1fc*>(mesh)->cells[id].cell;
-}
-
 static inline const UnkNavFloorEdge_l97a1fc* EdgeOf(UnkNavMeshCell* cell, const u8* side) {
     return reinterpret_cast<const UnkNavFloorEdge_l97a1fc*>(fn_71002afbe4(cell, side));
-}
-
-static inline bool IsSide(u16 cell, u8 side) {
-    return cell != 0xffff && side != 0xff;
 }
 
 static inline void Reset(UnkNavMeshSideSegment* segment) {
@@ -98,76 +90,84 @@ static inline void Reset(UnkNavMeshSideSegment* segment) {
     segment->field_0x10 = -1.0f;
 }
 
-// Walks from the hit's side, `t` of the way along it, to the end of the floor.
-static inline void Walk(UnkNavWalk_l97a1fc& walk, UnkNavMesh* mesh, const u16& start_cell, const u8& start_side, f32 t,
-                        bool forward, const CVector2D& widths, bool* slopes_forward) {
+static inline bool IsSide(u16 cell, u8 side) {
+    return cell != 0xffff && side != 0xff;
+}
+
+static inline CVector2D Add(const CVector2D& a, const CVector2D& b) { return {a.x + b.x, a.y + b.y}; }
+static inline CVector2D Sub(const CVector2D& a, const CVector2D& b) { return {a.x - b.x, a.y - b.y}; }
+static inline CVector2D Scale(const CVector2D& a, f32 t) { return {a.x * t, a.y * t}; }
+
+// Walks from `t` of the way along the side to the end of the floor, and reports whether the side that ends it slopes up
+// the way the walk goes.
+static inline UnkNavWalk_l97a1fc WalkFloor(UnkNavMesh* mesh, const u16& start_cell, const u8& start_side, f32 t,
+                                           bool forward, const CVector2D& widths, bool* slopes_forward) {
+    UnkNavWalk_l97a1fc walk;
+    if (!IsSide(start_cell, start_side))
+        return walk;
+
     UnkNavMeshSideSegment segment;
     u16 next_cell;
     u8 next_side;
     UnkNavMeshSideSegment next_segment;
-
-    UnkNavMeshCell* cell = CellAt(mesh, start_cell);
+    auto* view = reinterpret_cast<UnkNavMeshView_l97a1fc*>(mesh);
+    UnkNavMeshCell* cell = view->Cell(start_cell);
     const UnkNavFloorEdge_l97a1fc* edge = EdgeOf(cell, &start_side);
     Reset(&segment);
     fn_71002afea8(cell, &start_side, &segment);
     walk.length = 0.0f;
-    walk.point.x = (segment.end.x - segment.start.x) * t + segment.start.x;
-    walk.point.y = (segment.end.y - segment.start.y) * t + segment.start.y;
+    walk.point = Add(segment.start, Scale(Sub(segment.end, segment.start), t));
     walk.cell = start_cell;
     walk.side = start_side;
-    if (edge->IsFloor()) {
-        walk.length = (forward ? 1.0f - t : t) * edge->length;
-        walk.SetPoint(forward ? segment.end : segment.start);
-        const CVector2D& next_end = forward ? next_segment.end : next_segment.start;
+    if (!edge->IsFloor()) {
+        if (slopes_forward) {
+            if (forward)
+                *slopes_forward = edge->Slope() > 0.0f;
+            else
+                *slopes_forward = edge->Slope() < 0.0f;
+        }
+        return walk;
+    }
+    walk.length = (forward ? 1.0f - t : t) * edge->length;
+    walk.SetPoint(forward ? segment.end : segment.start);
+
+    const CVector2D& next_end = forward ? next_segment.end : next_segment.start;
+    next_cell = 0xffff;
+    next_side = 0xff;
+    while (fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side)) {
+        cell = view->Cell(next_cell);
+        edge = EdgeOf(cell, &next_side);
+        if (!edge->IsFloor()) {
+            if (slopes_forward) {
+                if (forward)
+                    *slopes_forward = edge->Slope() > 0.0f;
+                else
+                    *slopes_forward = edge->Slope() < 0.0f;
+            }
+            return walk;
+        }
+        Reset(&next_segment);
+        fn_71002afea8(cell, &next_side, &next_segment);
+        walk.length = edge->length + walk.length;
+        walk.SetPoint(next_end);
+        walk.cell = next_cell;
+        walk.side = next_side;
         next_cell = 0xffff;
         next_side = 0xff;
-        while (fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side)) {
-            cell = CellAt(mesh, next_cell);
-            edge = EdgeOf(cell, &next_side);
-            if (!edge->IsFloor()) {
-                if (slopes_forward) {
-                    if (forward)
-                        *slopes_forward = edge->Slope() > 0.0f;
-                    else
-                        *slopes_forward = edge->Slope() < 0.0f;
-                }
-                return;
-            }
-            Reset(&next_segment);
-            fn_71002afea8(cell, &next_side, &next_segment);
-            walk.length = edge->length + walk.length;
-            walk.SetPoint(next_end);
-            walk.cell = next_cell;
-            walk.side = next_side;
-            next_side = 0xff;
-            next_cell = 0xffff;
-        }
-    } else if (slopes_forward) {
-        if (forward)
-            *slopes_forward = edge->Slope() > 0.0f;
-        else
-            *slopes_forward = edge->Slope() < 0.0f;
     }
+    return walk;
 }
 
-static inline void WalkFloor(UnkNavMesh* mesh, const u16& start_cell, const u8& start_side, f32 t, bool forward,
-                             const CVector2D& widths, UnkNavResult_l979f18* out, bool* slopes_forward) {
-    UnkNavWalk_l97a1fc walk;
-    if (IsSide(start_cell, start_side))
-        Walk(walk, mesh, start_cell, start_side, t, forward, widths, slopes_forward);
+void fn_710097a1fc(UnkNavProbe_l979f18* probe, bool facing_away, UnkNavResult_l979f18* out, bool* found) {
+    UnkNavMesh* mesh = NavManager()->navmesh;
+    UnkNavMeshHit* hit = probe->hit;
+    const f32 t = fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(hit), *probe->mesh);
+    const UnkNavWalk_l97a1fc walk =
+        WalkFloor(mesh, hit->cell, hit->side, t, facing_away, CVector2D{45.0f, 90.0f}, found);
     const u16 cell = walk.cell;
-    const u8 end_side = walk.side;
-    out->side = end_side;
+    out->side = walk.side;
     out->cell = cell;
     out->point.x = walk.point.x;
     out->point.y = walk.point.y;
     out->value = walk.length;
-}
-
-void fn_710097a1fc(UnkNavProbe_l979f18* probe, bool facing_away, UnkNavResult_l979f18* out, bool* found) {
-    UnkNavMeshManager* manager = NavManager();
-    UnkNavMeshHit* hit = probe->hit;
-    UnkNavMesh* mesh = manager->navmesh;
-    const f32 t = fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(hit), *probe->mesh);
-    WalkFloor(mesh, hit->cell, hit->side, t,facing_away, CVector2D{45.0f, 90.0f}, out, found);
 }
