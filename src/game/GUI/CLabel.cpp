@@ -122,8 +122,8 @@ static inline void SetViewSize(UnkLabelViewport* viewport, const CVector2D& size
 
 // Refreshes every entry of every item of the label's groups for the GUI frame (stage) the label is drawn on
 // (nothing without one): an item flagged at +0x10 first updates its object at +0x68; an unresolved entry gets
-// its viewport from the GUI root, placed, sized and scaled; then each viewport is shown at the label's depth
-// (field_0x140, else field_0x13c) less one. The frame is the label's derived state's (fn_71011cde14, with the
+// its viewport from the GUI root, placed, sized and scaled; then each viewport gets the label's sort key
+// (the override field_0x140, else field_0x13c) less one. The frame is the label's derived state's (fn_71011cde14, with the
 // label seen as the display object it is).
 void fn_71011ee5a8(UnkLabel_CLabel* self) {
     UnkGuiObjectState* composition = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self));

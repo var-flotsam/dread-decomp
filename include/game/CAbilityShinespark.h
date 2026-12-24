@@ -26,8 +26,8 @@ extern char g_unk_7101a234f8[];
 void fn_7100332c80(CBlackboard::CSection* section, UnkPropertyName* name, const UnkTypedValue* value);
 extern const u64 g_unk_7101648f30;
 extern void* g_unk_7101a23590[];
-// Stops the motion when `contact` is at least `min_angle` steep and the point where the move crosses the
-// contact polygon's edge is more than `max_distance` off `target` along `dir` (a CVector2D).
+// Stops the motion when the spark's direction meets `contact`'s surface at `min_angle` or more and the corner
+// where that surface ends (fn_71001182bc) is more than `max_distance` off `target` along `dir` (a CVector2D).
 void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput* contact, const void* dir,
                    f32 target, f32 max_distance, f32 min_angle);
 extern char g_unk_7101a232a0[];

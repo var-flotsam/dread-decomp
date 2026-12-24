@@ -1,10 +1,11 @@
 #pragma once
 
-// A collision container (an entity's CCollisionComponent, +0x2a0) and the records of its array at
-// +0x48 (src/game/CCollisionComponent/fn_71008618cc.cpp registers them, fn_7100863a8c.cpp unregisters one by its
-// id, fn_7100861148.cpp resets the objects): 0x30 bytes, three string ids, two 8-byte values and
-// the collision object registered under them. CRntVector's out-of-line GrowAt over them is
-// fn_71007253b8 (src/game/CBillboardCollisionComponent/fn_71007253b8.cpp). The names and the members past the ids are
+// A collision container (an entity's CCollisionComponent, +0x2a0) and the records of its array at +0x48
+// (src/game/CCollisionComponent/fn_71008618cc.cpp refreshes them and gives the objects at +0x98 to the
+// scenario's tracker, fn_7100861148.cpp takes those off it, fn_7100863a8c.cpp removes one record by its id):
+// 0x30 bytes, three string ids, 0x10 bytes of flags and numbers and the collision object registered under
+// them. CRntVector's out-of-line GrowAt over them is fn_71007253b8
+// (src/game/CBillboardCollisionComponent/fn_71007253b8.cpp). The names and the members past the ids are
 // placeholders.
 
 #include "base/UnkDestructors.h"
@@ -13,7 +14,7 @@
 #include "types.h"
 
 // A collision object (a collider or a collider group), as far as the container calls it: slot
-// 0x40 takes the state value 4 when it is reset or unregistered.
+// 0x40 takes the value 4 when it is taken off the tracker.
 struct UnkCollisionObject {
     virtual void vf_0x0();
     virtual void vf_0x8();

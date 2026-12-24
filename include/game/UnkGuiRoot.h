@@ -12,10 +12,10 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// The root's list of keys at +0xca8, as far as the two functions below use it: a linked list of
-// 0x18-byte nodes (key, f32 time, next) with the count at +8, the head at +0x10 and tail at +0x18, the
-// allocator at +0x20 (nodes come from its vf_0x40) and the allocation tag at +0x28. A callback set
-// follows at +0x30 (notified when the list becomes empty or non-empty). The keys are string ids
+// A list of keys (the root's at +0xca8; other classes have their own), as far as the two functions below use
+// it: a linked list of 0x18-byte nodes (key, f32 time, next) with the count at +8, the head at +0x10 and
+// tail at +0x18, the allocator at +0x20 (nodes come from its vf_0x40) and the allocation tag at +0x28. A
+// callback set follows at +0x30 (notified when the list becomes empty or non-empty). The keys are string ids
 // (compared by their pooled string, reference-counted by the list); the menus use globals
 // (g_unk_7172762fd8, ...).
 struct UnkGuiKeyList {
@@ -48,13 +48,15 @@ static_assert(__builtin_offsetof(UnkGuiRoot, field_0xca8) == 0xca8, "UnkGuiRoot 
 extern UnkGuiRoot* g_unk_717271e8f8;
 
 // Makes `object` the root's focused object (the reference at +0x230), or none when it is not under the
-// root's object, not Focusable, or neither the object of +0x238 nor below it. The previous one gets the
-// event Unselected (kind 3), the new one Selected (kind 2), which carries `value` as a property (the menus
-// pass false). Defined in src/game/GUI/CGUIManager.cpp.
+// root's object, not Focusable, or neither the object of +0x238 (when there is one) nor below it. The
+// previous one gets the event Unselected (kind 3), the new one Selected (kind 2), which carries `value` as a
+// property (the menus pass false). Nothing happens when `object` has the focus already. Defined in
+// src/game/GUI/CGUIManager.cpp.
 void fn_71011b6bbc(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool value);
 
 // Sends an event (built by fn_710120235c) to its object: vf_0xb8 of the object's parents from the topmost
-// down, then the object's own, then the parents' back up, until one stops it (+0x1a).
+// down, then the object's own, then, while the event's +0x19 is set (as it is built), the parents' back up,
+// until one stops it (+0x1a).
 void fn_71011b6e0c(UnkGuiRoot* root, UnkGuiEvent* message);
 
 // Adds `object` to the focusable objects at +0x1b8 (fn_71011b7514), or takes it out and drops the focus
@@ -71,8 +73,8 @@ void fn_71011b57c4(UnkGuiRoot* root, void* object);
 // `child` is not read. The container's add functions call it.
 void fn_71011ba2bc(UnkGuiRoot* root, void* child);
 
-// Adds `key` to the root's list, or sets the value of the entry it already has to -1.0f
-// (fn_710002fd10; also notifies the list's callback set when the list was empty).
+// Adds `key` to the list with the time -1.0f (it never runs out, fn_710002fb80), or gives the entry it
+// already has that time; notifies the list's callback set when the list was empty.
 void fn_710002fd10(UnkGuiKeyList* list, base::global::CStrId* key);
 // Removes `key` from the list (unlinks and frees its node; notifies the callback set when the list
 // becomes empty).

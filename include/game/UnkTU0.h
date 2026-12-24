@@ -22,7 +22,7 @@ bool fn_7100000790(const char* name, const char* fmt, ...);  // Calls a script f
 void CStrId_Construct(void*, const char*, bool);  // The string-id constructor (base/global/CStrId.h).
 extern UnkUserDataOwner* g_unk_7101d47308;
 extern UnkDropTarget* g_unk_7101d47318;
-// The input holder singleton (0x48 bytes): its first word is the pad input object.
+// The input holder singleton (0x48 bytes): its first word points to the pad input object.
 extern UnkInputHolder* g_unk_7101d47340;
 extern UnkVideoManager* g_unk_7101d47320;  // The video manager (0x150 bytes, created on first use).
 // The language singleton (0x2068 bytes, created on first use): it gives the localized texts.

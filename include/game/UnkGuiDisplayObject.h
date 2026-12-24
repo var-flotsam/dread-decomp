@@ -3,8 +3,8 @@
 // A GUI display object as the hand-written menu and screen sources (game_aca57c, game_s7) and the flag
 // setters of its own unit see it (tools/tu_map.py puts fn_71011cdce8 and fn_71011cf2a4 in the unit it names
 // after GUI::CDisplayObject): the class getter in vtable slot 0, the derived flags at +0x74 and +0x76, the
-// flags the setters keep at +0xb4, +0xb5 and +0x181..+0x185, and a container's name at +0x190. Only the
-// members the callers share are spelled out; the names and the layout are placeholders.
+// flags the setters keep at +0xb4, +0xb5 and +0x181..+0x185, and a container's sChildToFocus at +0x190. Only
+// the members the callers share are spelled out; the names and the layout are placeholders.
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiAnchor.h"
@@ -49,7 +49,7 @@ struct UnkGuiDisplayObject {
     u8 pad_0x77;
     UnkGuiItemState field_0x78;  // the anchor state (fn_71011f6240 takes it)
     u8 pad_0x9c[0x4];
-    f32 field_0xa0[4];  // four floats with reflected setters; a button's sprite's last is its alpha
+    f32 field_0xa0[4];  // the colour: red, green, blue, alpha (ColorR to ColorA)
     u8 pad_0xb0[0x4];
     bool field_0xb4;  // the flag fn_71011cdce8 sets
     u8 pad_0xb5[0x6b];
@@ -61,7 +61,7 @@ struct UnkGuiDisplayObject {
     u8 pad_0x148[0x39];
     bool field_0x181;  // the flag fn_71011cf2a4 sets
     u8 pad_0x182;
-    bool field_0x183;  // the derived flags are stale: fn_71011cee40 brings them up to date
+    bool field_0x183;  // the derived state (+0x38) is stale: fn_71011cee40 composes it again
     bool field_0x184;  // changed since vf_0x60 last ran; set together with a call of vf_0xa0
     bool field_0x185;  // the flag fn_71011d0088 sets
     u8 pad_0x186[0xa];
@@ -102,16 +102,16 @@ static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x3e) == 0x3e, "UnkGui
 UnkGuiObjectState* fn_71011cde14(UnkGuiDisplayObject* self);
 
 // Sets the flag at +0xb5, the object's own Visible (reflected, fn_71011d3954). On a change it sets +0x184
-// and runs vf_0xa0 if that was clear, the derived flags go stale (+0x183) and change bit 0x80 is set
+// and runs vf_0xa0 if that was clear, the derived state goes stale (+0x183) and change bit 0x80 is set
 // (+0x144). Defined in the unit's generated code.
 void fn_71011cdc30(UnkGuiDisplayObject* self, bool value);
 
 // Sets the flag at +0x185, as fn_71011cdc30 (change bit 4; src/game/GUI/CDisplayObject.cpp).
 void fn_71011d0088(UnkGuiDisplayObject* self, bool value);
 
-// Places the object: its position (+0x80) and the two modes it is placed by (+0x78 and +0x7c: the map
-// markers pass the side each coordinate is measured from). On a change the derived flags go stale
-// (src/game/GUI/CDisplayObject.cpp).
+// Places the object: its position (+0x80) and the two modes (+0x78 and +0x7c) that say which point of the
+// object that is (game/GUI/DisplayState.h). On a change as fn_71011cdc30 (change bit 1, and 0x10 unless both
+// scales are about 1; src/game/GUI/CDisplayObject.cpp).
 void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* position, u32 h_mode, u32 v_mode);
 
 // Sets the flag at +0x181 (the menus' focus handling, fn_7100b021fc, gives it to the newly focused

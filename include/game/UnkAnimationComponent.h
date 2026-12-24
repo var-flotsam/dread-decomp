@@ -2,7 +2,7 @@
 
 // CAnimationComponent as the hand-written sources see it: the actor slot at +0x220 of game/UnkActor.h, which
 // fn_7100d78a30 fills after checking for that class (0x7101174bd4). Its +0x40 is the animation tree
-// (animtree/AnimTreeInstance.h), whose animated nodes each have a track: a keyed lookup (the layout of
+// (game/animtree/AnimTreeInstance.h), whose animated nodes each have a track: a keyed lookup (the layout of
 // base::UnkKeyedValueLookup, keys are name hashes) of every such node at +0xc8 and one of those whose global
 // weight is above zero at +0xf0. An entry's track object is at its +0x70, and the action the track plays
 // (fn_7100426c7c tests one against CAIAimAction) is at the track's +0x28. Only the members the callers share
@@ -118,8 +118,8 @@ bool fn_710117ae38(UnkAnimationComponent* self, u64 id, bool flag);
 // The length in seconds of the action of the track whose name hash is `key`, 0 without one (defined in
 // src/game_hi/CAnimationComponent.cpp).
 f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
-// Sets the time of the action of the first track at +0xc8 (fn_710070d874, fn_7100c95f74): the time is in s0,
-// which this declaration leaves out.
+// Sets the time of the action of the first track at +0xc8 (fn_710070d874, fn_7100c95f74): the time, in
+// seconds, is in s0, which this declaration leaves out.
 void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 
 // Looks, among the actions the tracks at +0xf0 play, for a timeline track of exactly the query's class at the

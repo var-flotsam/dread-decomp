@@ -94,7 +94,7 @@ bool fn_7100a2be94(UnkTimelineComponent* self, const u64* id);
 // only test it or pass it on (fn_7100a2c200).
 struct UnkTimelineResourceEntry;
 UnkTimelineResourceEntry* fn_7100a2c13c(UnkTimelineComponent* self, const u64* id);
-// Whether the id is in the table (fn_7100d7c828 skips adding the default then).
+// Whether the id is in the table (fn_7100d7c828 doesn't add it then).
 bool fn_7100a2cfe8(UnkTimelineComponent* self, const u64* id);
 // fn_7100a2cb7c (starts the timeline action of an id) is declared in game/UnkTimelineCalls.h.
 // Gives the actor's component, when it has one, a key it doesn't know yet: removes the key first

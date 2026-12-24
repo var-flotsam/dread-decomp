@@ -22,8 +22,8 @@ inline UnkActor* OwnerActor(const CAttack* attack) {
     return reinterpret_cast<UnkActor*>(attack->owner);
 }
 
-// The base check whether an attack may start (the CAttack unit): the derived checks pass on the
-// pointer (x1) and the mode (w2) they are given.
+// The base check at slot 0x58 of CAttack's vtable, by its uses whether an attack may start: the derived checks
+// pass on the pointer (x1) and the mode (w2) they are given.
 bool fn_7100360b84(CAttack* self, void* arg, u32 mode);
 
 namespace base::global {

@@ -2,7 +2,7 @@
 
 // The default allocator (the one fn_7100083990 returns and operator new allocates through):
 // one object, set up by fn_7100083870 over the memory it is given and named "Default", that hands each
-// request to one of four 0x38-byte sub-allocators held in place. Names and layouts are placeholders
+// request to one of its 0x38-byte sub-allocators, held in place. Names and layouts are placeholders
 // inferred from the code; the slots are IAllocator's, named in base/global/CRntVector.h.
 
 #include <new>

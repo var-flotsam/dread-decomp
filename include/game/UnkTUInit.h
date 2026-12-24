@@ -88,8 +88,8 @@ __attribute__((always_inline)) static inline void InitEnum(UnkReflType* type, co
 // A converter between two types (base::reflection::TypeConverter) is registered with fn_71000a16c4: both are
 // declared in base/reflection/TypeConverter.h.
 
-// The converters to and from an integer type: int (fn_7100014768) for most enums, unsigned (fn_7100005178)
-// for some (EColMat, ELightType, ELightAttachment, EActorLayer) and for the flag sets.
+// The converters to and from an integer type: int (fn_7100014768) for the enums, a second pair with unsigned
+// (fn_7100005178) for EColMat, ELightType, ELightAttachment and EActorLayer; only unsigned for the flag sets.
 __attribute__((always_inline)) static inline void InitEnumConverters(UnkReflType* type,
                                                                      base::reflection::TypeConverter& to_int,
                                                                      base::reflection::TypeConverter::Function to_int_fn,

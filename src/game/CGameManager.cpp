@@ -714,21 +714,21 @@ void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3) {
     fn_7100df3300(reinterpret_cast<UnkTgmScreen_b205*>(manager), 2, 0, a, b, &id, false, x3);
 }
 
-// The start of a scenario load (fn_7100df99f8) and what it calls.
+// The start of a profile save (fn_7100df99f8) and what it calls.
 #include "base/UnkDefaultAllocator.h"
 
 // The user data's owner (created on first use; src/game_aca57c/fn_7100dc8828.cpp).
 struct UnkUserDataOwner;
 
-// The result a load reports to its callback.
-struct UnkLoadResult {
+// The record of a profile operation (load, delete, save), which its callback gets.
+struct UnkProfileOpResult {
     u8 pad_0x0[0xa8];
-    UnkLoadResult(u32 code) asm("fn_7100dfb050");
-    ~UnkLoadResult() { fn_7100de8ac4(this); }
+    UnkProfileOpResult(u32 code) asm("fn_7100dfb050");
+    ~UnkProfileOpResult() { fn_7100de8ac4(this); }
 };
-struct UnkLoadCallback {
+struct UnkProfileOpCallback {
     void* context;
-    void (*fn)(void* context, UnkLoadResult* result);
+    void (*fn)(void* context, UnkProfileOpResult* result);
 };
 
 // A vector of strings (base::global::CRntVector's layout) whose growth moves the strings across.
@@ -791,7 +791,7 @@ struct UnkGameManagerLoad {
     u8 pad_0x0[0x478];
     UnkNamedNode_CGameManager* field_0x478;
     u8 pad_0x480[0x2c8];
-    UnkLoadCallback field_0x748;
+    UnkProfileOpCallback field_0x748;
     UnkStrVector field_0x758;
     u8 pad_0x780[0x48];
     nn::os::MutexType field_0x7c8;
@@ -814,7 +814,7 @@ static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0x2948) == 0x2948, "U
 // Starts loading the scenario named at +0x7f0 (mode 2 first resets an int GAME_PROGRESS-style
 // property, runs the step callbacks and the blackboard's "profilesave" pass); without a name the
 // callback is told 5 and 0x7fffffff is returned.
-s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkLoadCallback* callback, bool flag) {
+s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkProfileOpCallback* callback, bool flag) {
     auto* load = reinterpret_cast<UnkGameManagerLoad*>(self);
     fn_7101203768(Singleton<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308));
     fn_7100dee46c(self);
@@ -877,7 +877,7 @@ s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkLoadCallback* callbac
             empty.Reserve(1);
             fn_710006691c(&load->field_0x7c8);
             fn_71000e0524(&load->field_0x758, &empty);
-            UnkLoadCallback copy = *callback;
+            UnkProfileOpCallback copy = *callback;
         load->field_0x748.context = copy.context;
         load->field_0x748.fn = copy.fn;
             fn_7100066920(&load->field_0x7c8);
@@ -888,7 +888,7 @@ s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkLoadCallback* callbac
         return fn_71012034b0(owner, 4, scenario, &name, &blackboards, true, reinterpret_cast<void (*)()>(&fn_7100df7468), flag, &none);
     }
     if (callback->fn) {
-        UnkLoadResult result(5);
+        UnkProfileOpResult result(5);
         callback->fn(callback->context, &result);
     }
     return 0x7fffffff;
@@ -949,7 +949,7 @@ struct UnkProfileOp {
     bool active;
     bool done;
     u8 pad_0x2[0x6];
-    UnkLoadCallback callback;  // +0x8
+    UnkProfileOpCallback callback;  // +0x8
     UnkStrVector strings;      // +0x18
     s32 result;                // +0x40: 2 and 5 are I/O errors
     u8 pad_0x44[0x4];
@@ -966,7 +966,7 @@ struct UnkGameManagerProfile_CGameManager {
     u8 pad_0x0[0x740];
     UnkProfileOp op;
     u8 pad_0x7e8[0x8];
-    CRntString field_0x7f0;  // the current profile (the scenario fn_7100df99f8 loads)
+    CRntString field_0x7f0;  // the current profile, which fn_7100df99f8 saves
 };
 static_assert(__builtin_offsetof(UnkGameManagerProfile_CGameManager, field_0x7f0) == 0x7f0, "UnkGameManagerProfile_CGameManager placeholder layout");
 
@@ -1080,7 +1080,7 @@ void fn_7100dee46c(UnkGameManager* self) {
         fn_7100087dc8(Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0), entry, 4);
     } else {
         if (op->callback.fn)
-            op->callback.fn(op->callback.context, reinterpret_cast<UnkLoadResult*>(op));
+            op->callback.fn(op->callback.context, reinterpret_cast<UnkProfileOpResult*>(op));
         switch (op->kind) {
         case 2:
             fn_7100000790("guicallbacks.OnASyncLoadProfileFinished", "si", CStr(op->entries->id), op->result);

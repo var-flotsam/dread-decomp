@@ -13,9 +13,9 @@ struct UnkBaseComponent {
     void** vtable;
     u8 unk_0x8[0x8];
     void* field_0x10;  // the component's definition; fn_710024f8ac stores it, fn_710024f910 clears it
-    void* field_0x18;  // the entity the component belongs to (fn_7100232864 enables and disables it)
+    void* field_0x18;  // CActorComponent::owner, the actor it belongs to (fn_7100232864 enables it)
     u8 unk_0x20[0x10];
-    void* field_0x30;  // an owner whose +0x28 member the property handler reads
+    void* field_0x30;  // CComponent::entity, the owner as an entity, or null
     u8 unk_0x38[0x8];  // a flag byte at +0x3c is passed to the property stream
 };
 static_assert(sizeof(UnkBaseComponent) == 0x40, "UnkBaseComponent layout");

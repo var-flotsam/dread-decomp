@@ -76,7 +76,7 @@ struct UnkContact_l32e678 {
 
 struct UnkShinespark_l32e678 {
     u8 pad_0x0[0x3ac];
-    CVector3D pos;  // 0x3ac
+    CVector3D direction;  // 0x3ac
 };
 
 struct UnkShinesparkMove_l32e678 {
@@ -107,7 +107,7 @@ void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput*
 
     // The direction's side vector.
     const CVector3D up = {0.0f, 0.0f, 1.0f};
-    const CVector3D cross = Cross(self->pos, up);
+    const CVector3D cross = Cross(self->direction, up);
     const f32 inv = 1.0f / (sqrtf(cross.z * cross.z + (cross.x * cross.x + cross.y * cross.y)) + 0.0001f);
     const CVector3D side = cross * inv;
     f32 angle = acosf(fabsf(Dot(contact->normal, side)));
@@ -129,7 +129,7 @@ void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput*
 
     UnkProbePoint_l9e6684 hit = fn_71001182bc(
         reinterpret_cast<UnkStruct_0x48*>(polygon), 0.001f, UnkPlanePoint_l32e678(contact->pos),
-        UnkPlanePoint_l32e678(self->pos),
+        UnkPlanePoint_l32e678(self->direction),
         BuildTranslationMatrixFromVec3(Translation(*contact->owner->shape->GetTransform())));
     if (fabsf(hit.x * dir->x + hit.y * dir->y - target) > max_distance) {
         move->velocity.x = 0.0f;

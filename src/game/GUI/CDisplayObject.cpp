@@ -37,8 +37,8 @@ void fn_71011cd424(UnkGuiDisplayObject* self, const PropertyBag* properties) {
         self->vf_0x80();
 }
 
-// Sets the flag at +0x185; a change runs vf_0xa0 the first time, marks the derived flags stale and
-// sets change bit 4.
+// Sets the flag at +0x185; a change sets +0x184 and runs vf_0xa0 if that was clear, marks the derived state
+// stale and sets change bit 4.
 void fn_71011d0088(UnkGuiDisplayObject* self, bool flag) {
     if (self->field_0x185 != flag) {
         self->field_0x185 = flag;
@@ -51,9 +51,9 @@ void fn_71011d0088(UnkGuiDisplayObject* self, bool flag) {
     }
 }
 
-// The conditions an object checks (+0x100: how many, from +0x104, an unaligned array of pointers),
-// each through its vf_0x20; and its state object at +0x30. Only these fields are laid out here.
-struct UnkGuiCondition {
+// The object's effects (GUI::CDisplayObject::effects, +0x100: how many, from +0x104, an unaligned array of
+// pointers), each asked through its vf_0x20; and its state player at +0x30. Only these fields are laid out here.
+struct UnkGuiEffect {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -64,21 +64,21 @@ struct UnkGuiObjectSub_0x30 {
     u8 pad_0x0[0x11];
     bool field_0x11;
 };
-struct UnkGuiConditionView {
+struct UnkGuiEffectView {
     u8 pad_0x0[0x30];
     UnkGuiObjectSub_0x30* field_0x30;
     u8 pad_0x38[0xc8];
-    u32 condition_count;  // 0x100
-    u8 conditions[1];     // 0x104
+    u32 effect_count;  // 0x100
+    u8 effects[1];     // 0x104
 
-    UnkGuiCondition** begin() { return reinterpret_cast<UnkGuiCondition**>(conditions); }
-    UnkGuiCondition** end() { return begin() + condition_count; }
+    UnkGuiEffect** begin() { return reinterpret_cast<UnkGuiEffect**>(effects); }
+    UnkGuiEffect** end() { return begin() + effect_count; }
 };
 
-// Whether any of the object's conditions fails.
+// Whether the vf_0x20 of any of the object's effects is false.
 bool fn_71011ceac0(UnkGuiDisplayObject* self) {
-    UnkGuiConditionView* view = reinterpret_cast<UnkGuiConditionView*>(self);
-    for (UnkGuiCondition** it = view->begin(); it != view->end(); ++it)
+    UnkGuiEffectView* view = reinterpret_cast<UnkGuiEffectView*>(self);
+    for (UnkGuiEffect** it = view->begin(); it != view->end(); ++it)
         if (!(*it)->vf_0x20())
             return true;
     return false;
@@ -86,7 +86,7 @@ bool fn_71011ceac0(UnkGuiDisplayObject* self) {
 
 // Whether the object has a state object at +0x30 whose flag at +0x11 is clear.
 bool fn_71011ceb34(UnkGuiDisplayObject* self) {
-    UnkGuiConditionView* view = reinterpret_cast<UnkGuiConditionView*>(self);
+    UnkGuiEffectView* view = reinterpret_cast<UnkGuiEffectView*>(self);
     if (view->field_0x30)
         return !view->field_0x30->field_0x11;
     return false;

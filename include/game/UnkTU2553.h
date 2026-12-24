@@ -86,7 +86,8 @@ UnkNamedMode* fn_7100deab70(UnkGameManager* manager, const base::global::CRntStr
 bool fn_7100dfaf88(UnkGameManager* self, void* name, const base::global::CRntString& tag, bool flag);
 const base::global::CStrId* fn_7100de9bf8(UnkGameManager* self);
 void fn_7100deac9c(UnkGameManager* manager, const base::global::CRntString& mode);
-// Starts loading `name` into the blackboard at +0x820, and into the one at +0xbf8 when `second_blackboard`.
+// Starts loading the profile `name` into the blackboard at +0x820, and the one at +0xbf8 when
+// `second_blackboard`.
 s32 fn_7100df78cc(UnkGameManager* manager, const base::global::CRntString& name, bool second_blackboard, bool flag);
 base::global::CStrId fn_7100de9c30(UnkGameManager*);
 void fn_7100df31b8(UnkGameManager* self, bool a, bool keep, u32 value, base::global::CStrId id, bool c);
@@ -135,16 +136,16 @@ void fn_7100e01fc8(UnkGameManager* self);
 void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 bool fn_7100df34c8(UnkGameManager* self, void* a, void* b, void* c, void* d, bool e, bool f);
 bool fn_7100df5b00(UnkGameManager* gm);
-// Destroys the result a scenario load reports.
-struct UnkLoadResult;
-void fn_7100de8ac4(UnkLoadResult* self);
-// Runs a callback over the manager's entities.
+// Destroys the record of a profile operation (load, delete, save), which its callback gets.
+struct UnkProfileOpResult;
+void fn_7100de8ac4(UnkProfileOpResult* self);
 struct UnkSmallFunction_b205;
 UnkEnergy_b0164* fn_7100df55c8(UnkGameManager* self);
+// Runs a callback over the manager's entities.
 void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool with_target, bool with_extra,
                    bool in_viewer);
 void* fn_7100dec7a0(void* self);
-// Whether the in-game mode is running and one of four buttons is pressed.
+// Whether the in-game mode is running and one of four buttons is held down.
 bool fn_7100de4a60();
 struct UnkResetManager_ldfe560;
 // Resets the scenario state and loads the scenario the blackboard at `index` names, if any.

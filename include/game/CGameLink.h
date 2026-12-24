@@ -30,13 +30,13 @@ struct CGameLinkHandle : base::RefCounted {
     T* target;  // 0x10
 };
 
-// The vtable is CGameLink<CActor>'s; another instance has its own (UnkSpawnHolder's g_unk_7101cb2880 is
-// likely CGameLink<CSpawnPointComponent>'s), which check.py would report as a RELOC where one is used.
+// The vtable is CGameLink<CActor>'s; another instance has its own (g_unk_7101cb2880 is
+// CGameLink<CSpawnPointComponent>'s), which check.py would report as a RELOC where one is used.
 template <class T>
 struct CGameLink : CBaseGameLink {  // vtable g_unk_7101a20950
-    // 0x30: 1 until resolved, then 2. The four bytes after it are alignment padding: CGameLink<CActor>'s
-    // construct, copy and assignments (0x7100245688 to 0x7100245814) read and write only these 32 bits,
-    // and nothing in main reads or writes them on their own.
+    // 0x30: 0 from the constructor, 1 until resolved, then 2. The four bytes after it are alignment padding:
+    // CGameLink<CActor>'s construct, copy and assignments (0x7100245688 to 0x7100245814) read and write only
+    // these 32 bits, and nothing in main reads or writes them on their own.
     u32 state;
     base::CountedRef handle;  // 0x38
 

@@ -22,7 +22,7 @@ struct ComponentFunction;
 struct ComponentMessage {
     // The name of the component it is for, as the actor's definition names its components (the character
     // class component's own name, CActorComponentDef's +0x8, when a component function builds it); empty
-    // for every component.
+    // for every component, each through its property handler only.
     base::global::CStrId component;  // 0x0
     // The name of the function called, or of the property set or read (the component function's name).
     base::global::CStrId function;  // 0x8
