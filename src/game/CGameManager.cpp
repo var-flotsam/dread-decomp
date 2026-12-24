@@ -466,7 +466,7 @@ void CMetroidCameraCtrl_ResetVectorsAndArmRerunCounter(UnkCameraCtrl* ctrl);
 void fn_7100e0203c(UnkGameManager* self);
 void fn_71010e4798(void* target);
 void fn_7101048af8(CBlackboard* self);
-void fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
+bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
 struct UnkHandleList_CGameManager {
     UnkGameManagerObjRef** data;
     u32 count;
@@ -1474,7 +1474,7 @@ void fn_7100dfe560(UnkResetManager_ldfe560* self, u32 index) {
             fn_71011a2a24(self->field_0x608, self->field_0x29a0->target);
     }
     fn_7100fdbd84(MusicManager(), 0);
-    fn_7100fdb9e0(MusicManager(), 1, 0, -1.0f, 0.5f);
+    fn_7100fdb9e0(MusicManager(), 1, false, -1.0f, 0.5f);
 
     ResetPlayers(self, &self->slots[0].blackboard);
     fn_71007c5b1c();

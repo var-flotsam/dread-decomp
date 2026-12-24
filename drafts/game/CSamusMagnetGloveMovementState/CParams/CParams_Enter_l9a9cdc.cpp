@@ -144,6 +144,7 @@ struct UnkMagnetMovement_l9a9cdc {
     bool field_0x2324;
     bool field_0x2325;
 
+    CVector3D Facing() const { return field_0x40; }
     CVector3D Direction() const { return field_0x58; }
     void SetFacing(const Vector3& direction) { vtable->vf_0x208(this, direction); }
 };
@@ -275,10 +276,8 @@ inline f32 Along_l9a9cdc(const CVector3D& a, const Vector3& b) { return a.x * b.
 
 // The same product with its three terms worked out first.
 inline f32 Across_l9a9cdc(const CVector3D& a, const CVector3D& b) {
-    const f32 x = a.x * b.x;
-    const f32 y = a.y * b.y;
-    const f32 z = a.z * b.z;
-    return x + y + z;
+    const CVector3D terms = {a.x * b.x, a.y * b.y, a.z * b.z};
+    return terms.x + terms.y + terms.z;
 }
 
 // The forward direction turned by the angles.
@@ -354,7 +353,7 @@ void fn_71009a9cdc(UnkMagnetState_l9a9cdc* self, s32 how) {
     UnkCapsule_l9a9cdc* capsule = reinterpret_cast<UnkCapsule_l9a9cdc*>(
         fn_7100976588(reinterpret_cast<UnkFlagged*>(self->movement))->field_0x158);
     if (capsule && capsule->GetKind() == 8) {
-        self->shape.SetSize(capsule->GetSize(),capsule->field_0xb4);
+        self->shape.SetSize(capsule->GetSize(), capsule->field_0xb4);
         const Vector3 offset = capsule->GetOffset();
         fn_7100d6c334(&self->shape, &offset);
         fn_7100d60184(&self->shape, 0.999f);
@@ -396,9 +395,10 @@ void fn_71009a9cdc(UnkMagnetState_l9a9cdc* self, s32 how) {
             request.insertFlags.bits |= 8;
         } else {
             UnkMagnetMovement_l9a9cdc* mover = self->movement;
+            const CVector3D facing = mover->Facing();
             const CVector3D direction = mover->Direction();
             const f32 onward = aiming ? Along_l9a9cdc(direction, mover->field_0x10c)
-                                      : Across_l9a9cdc(mover->field_0x40, direction);
+                                      : Across_l9a9cdc(facing, direction);
             const f32 distance = fabsf(self->params->point.x - self->owner->xform.m[0][3]);
             UnkShape* body = fn_7100976588(reinterpret_cast<UnkFlagged*>(mover));
             if (body->field_0x60)

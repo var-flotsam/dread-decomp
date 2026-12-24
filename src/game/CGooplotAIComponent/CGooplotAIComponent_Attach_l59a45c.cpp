@@ -236,7 +236,7 @@ void fn_710059a45c(UnkGooplotAI_l59a45c* self, UnkJumpHit_l594d5c* jump_hit) {
         } else {
             self->state.attached = false;
             self->state.field_0x12 = true;
-            fn_710059b0c0(reinterpret_cast<UnkGooshockerAI_l59ee10*>(self),
+            fn_710059b0c0(reinterpret_cast<UnkGooplotAI_l59b0c0*>(self),
                           reinterpret_cast<const CVector3D*>(&hit->normal), false, false);
         }
         return;

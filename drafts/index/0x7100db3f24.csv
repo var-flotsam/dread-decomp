@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100db3f24,376,drafts/game/UnkTU2543/UnkTU2543_Unregister_ldb3f24.cpp,registers or order,73.4,25,cloud3,opcodes 100%: x9 and x10 swapped in the two lookups and the unlink (the original gives the first found node x9
+0x7100db3f24,376,drafts/game/UnkTU2543/UnkTU2543_Unregister_ldb3f24.cpp,registers or order,73.4,25,laneb13,Same instructions in the same order; x9 and x10 are swapped in the two lookups and the unlink (the original gi

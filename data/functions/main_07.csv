@@ -626,7 +626,7 @@ address,size,name,name_source,subsystem,status
 0x71007181e4,4,fn_71007181e4,unknown,audio?,O
 0x71007181e8,4,fn_71007181e8,unknown,audio?,O
 0x71007181ec,76,fn_71007181ec,unknown,audio?,O
-0x7100718238,336,fn_7100718238,unknown,audio?,U
+0x7100718238,336,fn_7100718238,unknown,audio?,O
 0x7100718388,60,fn_7100718388,unknown,audio?,O
 0x71007183c4,28,CSoundTrigger::refl_GetDynamicClass,reflection,audio,O
 0x71007183e0,8,CCharClassSoundTriggerComponent::refl_Equals,reflection,game/characters,O
@@ -750,7 +750,7 @@ address,size,name,name_source,subsystem,status
 0x7100722254,456,CAutofocusAimCameraCtrl_OnPossess,inferred,game?,O
 0x710072241c,264,CAutofocusAimCameraCtrl_OnUnPossess,inferred,game?,O
 0x7100722524,100,fn_7100722524,unknown,game?,O
-0x7100722588,1328,fn_7100722588,unknown,game?,U
+0x7100722588,1328,fn_7100722588,unknown,game?,m
 0x7100722ab8,1640,fn_7100722ab8,unknown,game?,U
 0x7100723120,728,fn_7100723120,unknown,game?,O
 0x71007233f8,16,fn_71007233f8,unknown,game?,O
@@ -853,7 +853,7 @@ address,size,name,name_source,subsystem,status
 0x7100727c84,16,fn_7100727c84,unknown,game/components?,O
 0x7100727c94,592,fn_7100727c94,unknown,game/components?,O
 0x7100727ee4,384,CBillboardComponent_UpdateGroupsAndSwitchOnEntries,inferred,game/components?,O
-0x7100728064,2488,fn_7100728064,unknown,game/components?,U
+0x7100728064,2488,fn_7100728064,unknown,game/components?,O
 0x7100728a1c,24,fn_7100728a1c,unknown,game/components?,O
 0x7100728a34,956,fn_7100728a34,unknown,game/components?,O
 0x7100728df0,1764,fn_7100728df0,unknown,game/components?,U

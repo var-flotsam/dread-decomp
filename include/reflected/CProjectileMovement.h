@@ -60,7 +60,7 @@ public:
     f32 life_time_left = -1.0f;  // 0x520: the time left of fMaxLifeTime
     bool impact_timeline_started = false;  // 0x524
     bool hit_blocked = false;  // 0x525: whether a hit has been answered as a blocked one, which shows sNoDamageFX
-    CollisionHit last_hit;  // 0x528
+    CollisionHit last_collision;  // 0x528: the last one the hit check looked at, even if it then passed it over
     bool follow_shooter = true;  // 0x570: whether the drift is raised to the velocity of a shooter that is the player, when that is faster and the flight is level or upright
     bool update_angles = true;  // 0x571
     bool check_overlap = false;  // 0x572: whether the hit check, unasked, looks for overlaps in the layers of overlap_mask before it casts a move; nothing was found that sets it
@@ -102,7 +102,7 @@ static_assert(offsetof(CProjectileMovement, cast_back_dist) == 0x51c, "CProjecti
 static_assert(offsetof(CProjectileMovement, life_time_left) == 0x520, "CProjectileMovement::life_time_left");
 static_assert(offsetof(CProjectileMovement, impact_timeline_started) == 0x524, "CProjectileMovement::impact_timeline_started");
 static_assert(offsetof(CProjectileMovement, hit_blocked) == 0x525, "CProjectileMovement::hit_blocked");
-static_assert(offsetof(CProjectileMovement, last_hit) == 0x528, "CProjectileMovement::last_hit");
+static_assert(offsetof(CProjectileMovement, last_collision) == 0x528, "CProjectileMovement::last_collision");
 static_assert(offsetof(CProjectileMovement, follow_shooter) == 0x570, "CProjectileMovement::follow_shooter");
 static_assert(offsetof(CProjectileMovement, update_angles) == 0x571, "CProjectileMovement::update_angles");
 static_assert(offsetof(CProjectileMovement, check_overlap) == 0x572, "CProjectileMovement::check_overlap");

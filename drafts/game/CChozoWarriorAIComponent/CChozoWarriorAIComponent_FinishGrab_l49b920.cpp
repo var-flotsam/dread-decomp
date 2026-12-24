@@ -116,31 +116,63 @@ struct UnkState_l49b920 {
     u32 id;  // 0x10
 };
 
-typedef base::UnkUpdatedStateMachine<UnkState_l49b920, 14, 15> UnkMachine_l49b920;
+struct UnkMachine_l49b920 : base::UnkUpdatedStateMachine<UnkState_l49b920, 14, 15> {
+    // Leaves the current state for state `id`; only state 0 may be missing, which leaves it for none.
+    void ChangeState(u32 id) {
+        if (current && current->id == id)
+            return;
+        UnkState_l49b920* found;
+        bool enter;
+        UnkState_l49b920* next;
+        if (!Find(id, found)) {
+            if (id != 0)
+                return;
+            next = nullptr;
+            enter = false;
+        } else {
+            next = found;
+            enter = true;
+        }
+        if (current) {
+            current->vf_0x18(id);
+            vf_0x28(current, next);
+        }
+        previous = current;
+        current = found;
+        if (enter) {
+            typedef void (*EnteredFn)(UnkState_l49b920*, s32);
+            s32 previous_id = previous ? previous->id : 15;
+            EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
+            entered(next, previous_id);
+            vf_0x20(previous, next);
+        }
+    }
+};
 
 const u32 kStandState = 2;
 
 // Hands the matching state the stand state's params, when they are movement params, and changes to that state
 // unless busy.
-static inline void RequestStand(UnkMachine_l49b920* machine, UnkParamsBase_l49b920* params) {
-    if (!fn_710009d50c(fn_71009b3854(), fn_71009b0304()))
-        return;
-    u32 id = params->GetStateId();
-    if (id <= 14) {
-        if (UnkState_l49b920* state = base::FindState(machine->states, id))
-            state->SetParams(params);
-    }
-    machine->pending = id;
-    if (!machine->busy && machine->pending <= 14) {
-        machine->SwitchState(machine->pending);
-        machine->pending = 15;
-    }
-}
-
 struct UnkSamusMovement_l49b920 {
     u8 pad_0x0[0x2cf8];
     UnkMachine_l49b920 machine;  // 0x2cf8
 };
+
+static inline void RequestStand(UnkSamusMovement_l49b920* movement, UnkParamsBase_l49b920* params) {
+    if (!fn_710009d50c(fn_71009b3854(), fn_71009b0304()))
+        return;
+    u32 id = params->GetStateId();
+    if (id <= 14) {
+        UnkState_l49b920* state;
+        if (movement->machine.Find(id, state))
+            state->SetParams(params);
+    }
+    movement->machine.pending = id;
+    if (!movement->machine.busy && movement->machine.pending <= 14) {
+        movement->machine.ChangeState(movement->machine.pending);
+        movement->machine.pending = 15;
+    }
+}
 
 // The player's gun component.
 struct UnkGunOwner_l49b920 {
@@ -248,15 +280,15 @@ void fn_710049b920(UnkWarriorEventAI_l49b920* self) {
                 right->vf_0xd0(&right_pos, true);
                 SetAngles(right, AnglesOf(g_unk_71016499f8));
                 if (UnkHelper* helper = reinterpret_cast<UnkPlayer*>(target)->field_0x208) {
-                    UnkMachine_l49b920* machine = &reinterpret_cast<UnkSamusMovement_l49b920*>(helper)->machine;
+                    auto* movement = reinterpret_cast<UnkSamusMovement_l49b920*>(helper);
                     UnkInsertRequest_l49b920 request(
                         reinterpret_cast<const UnkIdTable_l49b920&>(GameManagerIdTable()).field_0x1d98.data->Key(),
                         ActionInsertRequest::DefaultTime(), AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, 16.0f}, 8,
                         base::global::timeline::AllLayers().bits);
-                    if (!machine->current || machine->current->id != kStandState) {
+                    if (!movement->machine.current || movement->machine.current->id != kStandState) {
                         UnkParams_l49b920 params(&g_unk_7101a22d18[2]);
                         params.request = request;
-                        RequestStand(machine,reinterpret_cast<UnkParamsBase_l49b920*>(&params));
+                        RequestStand(movement, reinterpret_cast<UnkParamsBase_l49b920*>(&params));
                     } else if (void* target_animation = target->field_0x220) {
                         CAnimationComponent_SendActionRequestRecordToTrack(
                             static_cast<UnkStruct_7101176ea8*>(target_animation),
@@ -276,6 +308,6 @@ void fn_710049b920(UnkWarriorEventAI_l49b920* self) {
     fn_7100fdcf2c(MusicManager(), 0, true, 0.2f);
     fn_7100fdcf2c(MusicManager(), 1, false, 0.2f);
     fn_7100fdbd84(MusicManager(), 0);
-    fn_7100fdb9e0(MusicManager(), 7, 0, -1.0f, 0.5f);
+    fn_7100fdb9e0(MusicManager(), 7, false, -1.0f, 0.5f);
     fn_7100fdbd84(MusicManager(), 1);
 }

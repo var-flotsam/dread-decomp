@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoGalleryBase() override;
     base::DeferredCallback<bool> reveal_finished;  // 0x230
-    s32 item_count;  // 0x248
+    s32 non_secret_item_count;  // 0x248
     s32 items_per_row;  // 0x24c
     s32 selected_item;  // 0x250
     bool has_secret_item = false;  // 0x254
@@ -46,7 +46,7 @@ static_assert(sizeof(GUI::CChozoGalleryBase) == 0x2b8, "GUI::CChozoGalleryBase s
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(GUI::CChozoGalleryBase, reveal_finished) == 0x230, "GUI::CChozoGalleryBase::reveal_finished");
-static_assert(offsetof(GUI::CChozoGalleryBase, item_count) == 0x248, "GUI::CChozoGalleryBase::item_count");
+static_assert(offsetof(GUI::CChozoGalleryBase, non_secret_item_count) == 0x248, "GUI::CChozoGalleryBase::non_secret_item_count");
 static_assert(offsetof(GUI::CChozoGalleryBase, items_per_row) == 0x24c, "GUI::CChozoGalleryBase::items_per_row");
 static_assert(offsetof(GUI::CChozoGalleryBase, selected_item) == 0x250, "GUI::CChozoGalleryBase::selected_item");
 static_assert(offsetof(GUI::CChozoGalleryBase, has_secret_item) == 0x254, "GUI::CChozoGalleryBase::has_secret_item");

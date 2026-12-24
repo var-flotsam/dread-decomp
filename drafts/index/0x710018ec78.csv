@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018ec78,1232,drafts/game/UnkTU210/UnkTU210_Billboards_l18ec78.cpp,operations,65.0,107,cloud5,309 vs 308 instructions: spill slots of the first size and order of its x and y sums; the size order of 710018
+0x710018ec78,1232,drafts/game/UnkTU210/UnkTU210_Billboards_l18ec78.cpp,operations,94.5,17,lanec14,same 17 insns as 710018ddb8: spill slots of sizeA.x; sizeA.y; side.y rotated and s14/s15 swapped (was 65.0)

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100226d9c,276,drafts/game/media/CMovieVideoStreamNx/CMovieVideoStreamNx_Sync_l226d9c.cpp,registers or order,97.1,2,lean-c,fallback due = media - prev + now: Clang reassociates to (media+now)-prev; original does (media-prev)+now
