@@ -25,7 +25,6 @@ struct UnkCamComponent_l0e53dc {
     f32 fov;
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71010e53dc(void* camera, UnkCameraViewBox* box) {
     UnkCamComponent_l0e53dc* self = static_cast<UnkCamComponent_l0e53dc*>(camera);
     if (!self->nodes)
@@ -33,6 +32,7 @@ bool fn_71010e53dc(void* camera, UnkCameraViewBox* box) {
     UnkCamTarget_l0e53dc* target = self->nodes->value;
     if (!target)
         return false;
+    base::math::CVector2D center;
     base::math::Vector3 position = target->position;
     f32 z = position.z;
     f32 half_fov = static_cast<f32>(self->fov * 3.14159265358979323846 / 180.0) * 0.5f;
@@ -40,11 +40,12 @@ bool fn_71010e53dc(void* camera, UnkCameraViewBox* box) {
     f32 scale = fn_7100132fa0();
     f32 adjusted = fn_7100217ee0(static_cast<f32>(half_fov * 180.0f / 3.14159265358979323846), scale);
     f32 half_height = tanf(static_cast<f32>(adjusted * 3.14159265358979323846 / 180.0)) * z;
-    base::math::CVector2D center;
     fn_710007b430(&center, reinterpret_cast<const base::math::CVector3D*>(&position));
-    box->minX = center.x - half_width;
-    box->minY = center.y - half_height;
-    box->maxX = half_width + center.x;
-    box->maxY = half_height + center.y;
+    base::math::CVector2D min = {center.x - half_width, center.y - half_height};
+    base::math::CVector2D max = {half_width + center.x, half_height + center.y};
+    box->minX = min.x;
+    box->minY = min.y;
+    box->maxX = max.x;
+    box->maxY = max.y;
     return true;
 }

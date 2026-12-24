@@ -12,6 +12,7 @@
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU260Statics.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -84,7 +85,6 @@ struct UnkHistoryStatics_l1ddc00 {
 };
 static_assert(__builtin_offsetof(UnkHistoryStatics_l1ddc00, last_view) == 0xa8, "UnkHistoryStatics_l1ddc00 layout");
 
-extern bool g_unk_716e596038 __attribute__((visibility("hidden")));
 extern CStrId g_unk_716e596118 __attribute__((visibility("hidden")));
 extern UnkHistoryStatics_l1ddc00 g_unk_716e5964f0 __attribute__((visibility("hidden")));
 extern base::math::CVector4D g_unk_7101a1e9ac __attribute__((visibility("hidden")));
@@ -122,7 +122,7 @@ static inline void Make(UnkLazyId_l1ddc00& lazy, const char* text) {
 }
 
 void fn_71001ddc00(UnkRenderOwner_b0237* owner) {
-    if (!g_unk_716e596038)
+    if (!g_unk_716e596038.field_0x0)
         return;
     auto* self = reinterpret_cast<UnkRenderPass_l1ddc00*>(owner);
     UnkHistoryStatics_l1ddc00& statics = g_unk_716e5964f0;

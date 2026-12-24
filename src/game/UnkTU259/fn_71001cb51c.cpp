@@ -4,16 +4,21 @@
 #include "game/UnkTU259.h"
 #include "types.h"
 
-u32 fn_71001598f0();
+bool fn_71001598f0();
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline bool IsFlagSet(const UnkRenderTargetA1* target) {
+    return target->field_0x3183668;
+}
+
 bool fn_71001cb51c(UnkRenderTargetA1* target) {
-    bool active = fn_71001598f0() & 1;
-    bool flag = target->field_0x3183668;
+    bool active = fn_71001598f0();
+    // Read twice: only then do the two tests below compile as in the original.
+    bool was_set = target->field_0x3183668;
+    bool flag = IsFlagSet(target);
     if (!active && !flag) {
         flag = true;
     } else {
-        if (!flag || !active)
+        if (!was_set || !active)
             return active;
         flag = false;
     }

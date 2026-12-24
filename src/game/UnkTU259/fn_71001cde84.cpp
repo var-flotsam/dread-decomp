@@ -24,7 +24,7 @@ void fn_71001cde84(UnkRenderTargetA1* self, u32 pass, bool full, bool unused) {
     g_unk_716e554938 = 0;
     fn_71001ce148(reinterpret_cast<UnkGfxN_b0154*>(self));
     if (full) {
-        fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
+        fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), false, false, 0);
         self->pass = pass;
         u32 kind;
         switch (pass) {
@@ -73,7 +73,7 @@ void fn_71001cde84(UnkRenderTargetA1* self, u32 pass, bool full, bool unused) {
         if (self->field_0x317a978 && (self->field_0x317a97c & self->pass))
             fn_71001ce514(reinterpret_cast<UnkGfx_l1ce514*>(self));
     } else {
-        fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 1, 0, 0);
+        fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), true, false, 0);
         UnkPassEntryA1* entry = self->entries;
         for (u32 n = self->entry_count; n != 0; n--) {
             UnkPassEntryA1* current = entry++;

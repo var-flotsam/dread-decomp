@@ -44,7 +44,7 @@ extern const UnkLegKeys g_unk_7172741018 __attribute__((visibility("hidden")));
 struct UnkEntity;
 struct UnkFlagged;
 void fn_71009eee34(UnkSamusMovement* self, const u64* key, bool active, bool flag);
-void fn_71009ef110(UnkSamusMovement* self, const base::math::Vector3* a, const base::math::Vector3* b);
+void fn_71009ef110(UnkSamusMovement* self, base::math::Vector3* left, base::math::Vector3* right);
 void fn_71009eff9c(UnkSamusMovement* self, bool flag, f32 dt);
 
 static inline bool HasTarget(const UnkSamusMovement* self) {

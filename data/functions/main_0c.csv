@@ -4111,7 +4111,7 @@ address,size,name,name_source,subsystem,status
 0x7100c75d5c,112,fn_7100c75d5c,unknown,game?,O
 0x7100c75dcc,104,fn_7100c75dcc,unknown,game?,O
 0x7100c75e40,2316,fn_7100c75e40,unknown,unknown,O
-0x7100c76750,964,fn_7100c76750,unknown,unknown,M
+0x7100c76750,964,fn_7100c76750,unknown,unknown,O
 0x7100c76b20,744,fn_7100c76b20,unknown,unknown,O
 0x7100c76e10,972,fn_7100c76e10,unknown,unknown,O
 0x7100c771e0,636,fn_7100c771e0,unknown,unknown,m
@@ -4623,7 +4623,7 @@ address,size,name,name_source,subsystem,status
 0x7100c91ed0,88,fn_7100c91ed0,unknown,unknown,O
 0x7100c91f28,16,fn_7100c91f28,unknown,unknown,O
 0x7100c91f38,16,fn_7100c91f38,unknown,unknown,O
-0x7100c91f48,260,fn_7100c91f48,unknown,unknown,M
+0x7100c91f48,260,fn_7100c91f48,unknown,unknown,m
 0x7100c9204c,16,fn_7100c9204c,unknown,unknown,O
 0x7100c9205c,36,fn_7100c9205c,unknown,unknown,O
 0x7100c92080,208,fn_7100c92080,unknown,game/cutscene?,O
@@ -4769,7 +4769,7 @@ address,size,name,name_source,subsystem,status
 0x7100c98888,244,CSamusAction::refl_GetClass,reflection,game/ai,O
 0x7100c9897c,4,CSamusAction::refl_AddFields,reflection,game/ai,O
 0x7100c98980,388,CSamusAction::refl_InitClass,reflection,game/ai,O
-0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,U
+0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,O
 0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,O
 0x7100c99f60,120,fn_7100c99f60,unknown,game/ai?,O
 0x7100c99fd8,28,CSamusAction::refl_GetDynamicClass,reflection,game/ai,O
