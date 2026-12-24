@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100293e30,1308,drafts/game/UnkTU365/fn_7100293e30.cpp,calls,13.0,284,lean-r2kh,17 vs 16 calls (one duplicated call site; not identified); register/stack layout of the segment list copy and
+0x7100293e30,1308,drafts/game/UnkTU365/UnkTU365_ChainPolygons_l293e30.cpp,conditions,92.0,26,lanea6,99.1% of opcodes in order; all calls and frame equal: in the second list removal the original falls through to

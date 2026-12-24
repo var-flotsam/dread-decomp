@@ -4,6 +4,7 @@
 // drops the unit's live count. Names and layouts are placeholders.
 #include "base/UnkStrIdPathPair.h"
 #include "game/CComponent.h"
+#include "game/CDroppableComponent.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "base/snd/SoundHandle.h"
@@ -45,7 +46,6 @@ bool fn_71007ba2d4(UnkDroppable_b51* self) {
 struct UnkHandleOwner_71010c4230;
 
 namespace base::snd { struct SoundSlot; }
-extern s32 g_unk_717271ab44;
 
 struct UnkSoundEntry_b51 {
     void* field_0x0;

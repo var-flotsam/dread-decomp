@@ -45,7 +45,8 @@ static_assert(__builtin_offsetof(UnkSteer_l703dd4, velocity) == 0x100, "layout")
 
 struct Unk1_7100703fec;
 Unk2_7100703fec fn_7100703fec(Unk1_7100703fec* self);
-void fn_710070419c(UnkSteer_l703dd4* self, const CVector2D* at, u32 mode, CVector3D* velocity, f32 dt, f32 limit);
+struct UnkSelf_l70419c;
+void fn_710070419c(UnkSelf_l70419c* self, f32 dt, const CVector2D* at, u32 mode, CVector3D* velocity, f32 limit);
 
 template <class T>
 struct UnkOpt_l703dd4 {
@@ -113,8 +114,8 @@ void fn_7100703dd4(UnkSteer_l703dd4* self, f32 dt) {
     self->velocity.x = x;
     self->velocity.y = y;
     self->velocity.z = z;
-    fn_710070419c(self, &position, static_cast<UnkSteerMovement_l703dd4*>(movement)->limit_mode, &self->velocity, dt,
-                  2000.0f);
+    fn_710070419c(reinterpret_cast<UnkSelf_l70419c*>(self), dt, &position,
+                  static_cast<UnkSteerMovement_l703dd4*>(movement)->limit_mode, &self->velocity, 2000.0f);
 
     CVector3D direction = Normalized(self->velocity);
     f32 speed = Length(self->velocity);

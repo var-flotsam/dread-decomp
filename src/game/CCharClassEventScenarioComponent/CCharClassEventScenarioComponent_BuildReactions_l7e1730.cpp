@@ -220,7 +220,6 @@ static_assert(__builtin_offsetof(UnkScenario_l7e1730, current) == 0x158, "layout
 
 bool CRntString_ContainsString(const CRntString* self, const CRntString* other);
 UnkScenarioIdList_ovb0097* fn_71007e4df4(CRntVector<UnkScenarioIdList_ovb0097>* self);  // Appends an empty list.
-void fn_71007e58a0(CRntVector<UnkGroups_l7e1730>* self, u32 n);                         // Sets the count.
 
 static inline base::reflection::ReflectedObject* AsActorDef(base::reflection::ReflectedObject* object) {
     if (object)

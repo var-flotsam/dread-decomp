@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/malloc.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
@@ -29,7 +30,6 @@ struct UnkUnit110Vec2 {
     UnkUnit110Vec2(const UnkUnit110Vec2& o) : x(o.x), y(o.y) {}
 };
 struct UnkUnit110Segment;
-UnkUnit110Vec2 fn_71001261e8(const UnkUnit110Segment* seg, const UnkUnit110Vec2* p);
 
 // The two facings: towards +x and towards -x.
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_7101649338;

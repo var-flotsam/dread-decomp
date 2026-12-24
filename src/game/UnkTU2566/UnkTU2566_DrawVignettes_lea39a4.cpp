@@ -30,7 +30,6 @@ using base::reflection::ReflectedObject;
 struct UnkMinimapMarkerColor;
 struct UnkMinimapMarkerArg;
 ReflectedObject* CBreakableVignetteComponent_FindByKey(void* key);
-char* fn_7100762b74();
 
 // A vignette's shape (0x60 bytes).
 struct UnkVignetteGeo_lea39a4 {

@@ -39,8 +39,6 @@ struct UnkNodeKey_l6504c0 {
     u32 index;
 };
 
-void fn_71007390d0(UnkController_l6504c0* self, UnkMember_l6504c0* member, const UnkNodeKey_l6504c0* key);
-
 struct UnkMember_l6504c0 {
     u8 pad_0x0[0x24];
     bool active;  // 0x24

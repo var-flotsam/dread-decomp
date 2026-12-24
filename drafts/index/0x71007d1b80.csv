@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007d1b80,1648,drafts/game/CElectrifyingAreaComponent/CElectrifyingAreaComponent_Build_l7d1b80.cpp,calls,51.9,173,lanea6,The draft as left grades 51.9% (differs; 387 of 412 instructions). Best graded text: 99.0%; all 412 instructio

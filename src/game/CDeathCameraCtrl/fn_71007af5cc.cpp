@@ -6,6 +6,7 @@
 
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -17,7 +18,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 u64 fn_71010e383c(char* p0);
-char* fn_71010e217c(char* p0);
 
 // Whether the id names the same text as `s` (by key); counts the read.
 static inline bool NameIs(const CStrId& id, const CRntString& s) {

@@ -13,22 +13,24 @@
 using base::math::CVector2D;
 
 // Segment `index` of an outline (the segment after the last point wraps to the first).
-static inline UnkSegment2D Segment_l2a3fb0(const UnkTileOutline* outline, u32 index) {
+inline UnkSegment2D Segment_l2a3fb0(const UnkTileOutline* outline, u32 index) {
     const UnkTilePoint* points = outline->points.data;
-    const UnkTilePoint* next = outline->points.count - 1 == index ? points : &points[index + 1];
-    return UnkSegment2D(reinterpret_cast<const CVector2D&>(points[index]), reinterpret_cast<const CVector2D&>(*next));
+    return UnkSegment2D(reinterpret_cast<const CVector2D&>(points[index]),
+                        reinterpret_cast<const CVector2D&>(outline->points.count - 1 == index ? points[0]
+                                                                                              : points[index + 1]));
 }
 
-static inline CVector2D SegmentEnd_l2a3fb0(const UnkTileOutline* outline, u32 index) {
+// How many segments an outline has: one less than its points when it is open.
+inline u32 SegmentCount_l2a3fb0(const UnkTileOutline* outline) {
+    return outline->points.count - (!outline->field_0x2c && outline->points.count != 0 ? 1 : 0);
+}
+
+inline CVector2D SegmentEnd_l2a3fb0(const UnkTileOutline* outline, u32 index) {
     return Segment_l2a3fb0(outline, index).end;
 }
 
 // The end point of segment `index`, or `fallback` without an outline.
-static inline const CVector2D& End_l2a3fb0(const UnkSegment2D& segment) { return segment.end; }
-
-static inline CVector2D EndPoint_l2a3fb0(const UnkTileOutline* outline, u32 index, const CVector2D& fallback) {
-    return outline ? End_l2a3fb0(Segment_l2a3fb0(outline, index)) : fallback;
-}
+inline const CVector2D& End_l2a3fb0(const UnkSegment2D& segment) { return segment.end; }
 
 // An edge between two outline segments; each end falls back to a stored point when it has no outline.
 struct UnkNavEdge_l2a3fb0 {
@@ -46,19 +48,34 @@ struct UnkNavEdge_l2a3fb0 {
         return outline_b && outline_b == outline && index_b == index;
     }
 
-    CVector2D PointA() const { return EndPoint_l2a3fb0(outline_a, index_a, point_a); }
-    CVector2D PointB() const { return EndPoint_l2a3fb0(outline_b, index_b, point_b); }
+    CVector2D PointA() const { return outline_a ? End_l2a3fb0(Segment_l2a3fb0(outline_a, index_a)) : point_a; }
+    CVector2D PointB() const { return outline_b ? End_l2a3fb0(Segment_l2a3fb0(outline_b, index_b)) : point_b; }
 };
 static_assert(__builtin_offsetof(UnkNavEdge_l2a3fb0, point_a) == 0x1c, "UnkNavEdge_l2a3fb0 layout");
 
 UnkNavEdge_l2a3fb0* fn_71002a4e74(UnkNoArg, UnkTileOutline* outline, u32 index, u32 next_index, CVector2D* prev,
                                   CVector2D* next, void* context, UnkNavEdge_l2a3fb0* edge, bool flag);
 
-static inline bool Near_l2a3fb0(const CVector2D& a, const CVector2D& b) {
-    return a.x + 1.0f >= b.x && a.x - 1.0f <= b.x && a.y + 1.0f >= b.y && a.y - 1.0f <= b.y;
+// Whether v lies within a unit of target.
+inline bool Within_l2a3fb0(f32 v, f32 target) {
+    return v - 1.0f <= target && v + 1.0f >= target;
 }
 
-static inline void AddPoint_l2a3fb0(UnkTileOutline* outline, const CVector2D& p) {
+inline bool Near_l2a3fb0(const CVector2D& p, const CVector2D& q) {
+    return Within_l2a3fb0(p.x, q.x) && Within_l2a3fb0(p.y, q.y);
+}
+
+// Whether the point is further than a unit from `q`.
+inline bool Far_l2a3fb0(const CVector2D& p, const CVector2D& q) {
+    return !Within_l2a3fb0(p.x, q.x) || !Within_l2a3fb0(p.y, q.y);
+}
+
+inline const CVector2D& LastPoint_l2a3fb0(const UnkTileOutline* outline) {
+    u32 last = outline->points.count - 1;
+    return reinterpret_cast<const CVector2D&>(outline->points.data[last]);
+}
+
+inline void AddPoint_l2a3fb0(UnkTileOutline* outline, const CVector2D& p) {
     UnkTilePoint point = {p.x, p.y, 0.0f};
     fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
@@ -87,8 +104,6 @@ u32 fn_71002a3fb0(void* self, void* context, UnkTileOutline* outline, UnkNavEdge
         e.point_b = edge->PointB();
     }
 
-    UnkTileOutline* start = e.outline_a;
-    u32 start_index = e.index_a;
     CVector2D target = e.PointA();
     CVector2D prev = e.PointA();
     AddPoint_l2a3fb0(outline, prev);
@@ -99,9 +114,7 @@ u32 fn_71002a3fb0(void* self, void* context, UnkTileOutline* outline, UnkNavEdge
     do {
         u32 next_index;
         if (cur) {
-            u32 count = cur->points.count;
-            u32 segments = count - ((count != 0 && !cur->field_0x2c) ? 1 : 0);
-            next_index = cur_index == segments - 1 ? 0 : cur_index + 1;
+            next_index = SegmentCount_l2a3fb0(cur) - 1 == cur_index ? 0 : cur_index + 1;
             next = SegmentEnd_l2a3fb0(cur, cur_index);
         } else {
             next_index = 0xffff;
@@ -109,32 +122,35 @@ u32 fn_71002a3fb0(void* self, void* context, UnkTileOutline* outline, UnkNavEdge
         CVector2D point = next;
 
         u32 count = outline->points.count;
-        if (count == 0 ||
-            !Near_l2a3fb0(reinterpret_cast<const CVector2D&>(outline->points.data[count - 1]), point))
+        if (count == 0 || Far_l2a3fb0(LastPoint_l2a3fb0(outline), point))
             AddPoint_l2a3fb0(outline, point);
 
         edge = fn_71002a4e74(UnkNoArg(), cur, cur_index, next_index, &prev, &next, context, edge, flag);
 
-        UnkTileOutline* to = cur;
-        u32 to_index = next_index;
         if (edge) {
-            bool at_a = edge->IsA(cur, cur_index);
-            bool at_b = !at_a && edge->IsB(cur, cur_index);
-            if (at_a || (!at_b && Near_l2a3fb0(next, edge->PointA()))) {
-                to = edge->outline_b;
-                to_index = edge->index_b;
+            if (edge->IsA(cur, cur_index)) {
+                cur = edge->outline_b;
+                next_index = edge->index_b;
                 next = edge->PointB();
-            } else if (at_b || Near_l2a3fb0(next, edge->PointB())) {
-                to = edge->outline_a;
-                to_index = edge->index_a;
+            } else if (edge->IsB(cur, cur_index)) {
+                cur = edge->outline_a;
+                next_index = edge->index_a;
+                next = edge->PointA();
+            } else if (Near_l2a3fb0(next, edge->PointA())) {
+                cur = edge->outline_b;
+                next_index = edge->index_b;
+                next = edge->PointB();
+            } else if (Near_l2a3fb0(next, edge->PointB())) {
+                cur = edge->outline_a;
+                next_index = edge->index_a;
                 next = edge->PointA();
             }
         }
         prev = point;
-        cur = to;
-        cur_index = to_index;
-    } while (start ? !(cur == start && cur_index == start_index) : !Near_l2a3fb0(next, target));
+        cur_index = next_index;
+    } while (e.outline_a ? !(cur == e.outline_a && cur_index == e.index_a) : !Near_l2a3fb0(next, target));
 
     fn_7100119f98(outline, true);
     return 0;
 }
+

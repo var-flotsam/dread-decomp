@@ -242,14 +242,10 @@ static inline void RandomizeEntries(UnkEventScenario_ovb0097* self) {
     }
 }
 
-// fn_71007e2ecc's first argument is a mode (3 here), not the bool src/game/CCharClassEventScenarioComponent/
-// CEventScenarioComponent_b49.cpp declares.
-using UnkScenarioStart_ovb0097 = void (*)(UnkEventScenario_ovb0097*, s32, bool, f32, f32, f32, f32);
-
 void fn_71007e3a8c(UnkEventScenario_ovb0097* self) {
     self->finished = false;
-    reinterpret_cast<UnkScenarioStart_ovb0097>(fn_71007e2ecc)(self, 3, false, 0.0f, 0.0f, 0.0f,
-                                                              self->field_0x1e4 ? 0.0f : 3.0f);
+    fn_71007e2ecc(reinterpret_cast<UnkEventScenario_b49a2*>(self), 3, false, 0.0f, 0.0f, 0.0f,
+                  self->field_0x1e4 ? 0.0f : 3.0f);
     RandomizeEntries(self);
 }
 

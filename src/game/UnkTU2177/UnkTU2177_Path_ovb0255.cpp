@@ -78,8 +78,6 @@ struct UnkPathSlot_b0255 {
     u32 field_0x40;
 };
 
-bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
-
 struct UnkWorld_b0255 {
     virtual void vf_0x0();
     virtual void vf_0x8();

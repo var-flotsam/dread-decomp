@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -55,7 +56,6 @@ static_assert(sizeof(UnkNode_lc75684) == 0x28, "UnkNode_lc75684 layout");
 
 struct UnkNodeSearch_lc75684;
 struct UnkPathCopy_b0255;
-bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
 UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
                               bool* found);
 

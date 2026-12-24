@@ -12,6 +12,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CComponent.h"
+#include "game/CDroppableComponent.h"
+#include "game/CFireComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"
@@ -39,7 +41,6 @@ struct UnkInventory;
 struct UnkFlagged;
 struct UnkParent;
 struct UnkGlobal2;
-void fn_7100841838(base::UnkCountedDeferredSet<void>* self, void* value);
 
 // A weapon of one of the slots. Its virtual methods are called by slot offset (VCall).
 struct UnkGunWeapon_ovb0091 {
@@ -164,7 +165,6 @@ struct UnkChargeTimes_ovb0091 {
 const UnkChargeTimes_ovb0091* GetGunModeParamsFromTunable(s32 mode);
 bool fn_710113db74(void* object);
 void fn_710083a034(UnkGun_ovb0091* self, bool flag, bool now);
-void* fn_71007bad34(void* object);
 void fn_710034f374(void* object);
 void fn_710083dd48(UnkGun_ovb0091* self, void* value);
 void fn_710083c17c(UnkGun_ovb0091* self);
@@ -176,7 +176,6 @@ struct UnkGunReleaseArgs_ovb0091 {
     bool full;
     bool field_0x5;
 };
-void fn_7100831dcc(void* object, UnkGunWeapon_ovb0091* weapon, bool flag, const UnkGunReleaseArgs_ovb0091* args);
 struct UnkSecondaryGun_l83b83c;  // the gun it adds (CGunComponent_AddSecondary_l83b83c.cpp)
 UnkSecondaryGun_l83b83c* CGunComponent_CreateGunByTypeNameAndAddToSlot(char* self, const char* a, const char* b, const char* c, f32 value, const char* d,
                    const char* e, const char* f, const char* g, const char* h, s32 i, s32 j);

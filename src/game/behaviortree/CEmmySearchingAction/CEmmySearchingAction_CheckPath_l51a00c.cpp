@@ -37,8 +37,9 @@ struct UnkEmmySearchingAction_l51b290;
 void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
                    const base::global::CRntVector<UnkChild_b257g*>& children, void* target);
 struct UnkEmmySearch_l51a00c;
+struct UnkEmmySearch_l51b5a8;
 // Drops from the children those the search may not pick after the step at `index`.
-void fn_710051b5a8(UnkEmmySearch_l51a00c* self, u32 index, base::global::CRntVector<UnkChild_b257g*>* children);
+void fn_710051b5a8(UnkEmmySearch_l51b5a8* self, u32 index, base::global::CRntVector<UnkChild_b257g*>* children);
 
 // A child of a record: an entity with a name.
 struct UnkRecordChild_l51a00c {
@@ -323,7 +324,7 @@ bool fn_710051a00c(UnkEmmySearch_l51a00c* self) {
                     UnkChildren_l51a00c children;
                     children.Collect(record, 0);
                     if (children.count >= 3) {
-                        fn_710051b5a8(self, i, &children);
+                        fn_710051b5a8(reinterpret_cast<UnkEmmySearch_l51b5a8*>(self), i, &children);
                         if (children.count < 3)
                             return true;
                         state->field_0x0 = RandomBetween(0.0f, 1.0f) < chance;

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a3fb0,1564,drafts/game/UnkTU365/UnkTU365_TraceOutline_l2a3fb0.cpp,control flow,11.3,331,lean-q,control flow: 42 vs 44 branches in the edge-matching chain and exit test; segment index math scheduled differe
+0x71002a3fb0,1564,drafts/game/UnkTU365/UnkTU365_TraceOutline_l2a3fb0.cpp,operations,33.5,259,lanea6,one instruction off (99.9% of opcodes in order; the low score is that one-place shift): the original adds 0x1c

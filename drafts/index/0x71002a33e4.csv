@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002a33e4,1732,drafts/game/UnkTU365/UnkTU365_CanConnect_l2a33e4.cpp,control flow,98.4,6,lanea6,2 of 433 instructions differ: the final 'if (blocked) return false; return true' folds to eor w0; w22; #1 wher

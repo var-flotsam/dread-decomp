@@ -11,6 +11,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CFXComponent.h"
+#include "game/CMeleeComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
@@ -25,7 +26,6 @@ using base::math::CVector3D;
 
 struct UnkMelee;
 struct UnkSwitchObject;
-const CFilePathStrId& fn_710092f204(UnkMelee* self, s32 kind);
 void fn_710007b8f0(char** self, const char* str);
 void fn_710007b9d8(char** self);
 

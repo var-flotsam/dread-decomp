@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005796a0,1640,drafts/game/CFingSwarmControllerComponent/fn_71005796a0.cpp,operations,77.6,92,lean-r2ki,same length; float register allocation and a few operand orders (sums; separation length) differ
+0x71005796a0,1640,drafts/game/CFingSwarmControllerComponent/CFingSwarmControllerComponent_Flock_l5796a0.cpp,registers or order,99.3,3,lanea6,one float temporary (push.z times dt) takes s7 where ours takes s2; 3 instructions; declfile: fn_7100745f10 mu

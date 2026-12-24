@@ -14,6 +14,7 @@
 #include "game/CActorComponent.h"
 #include "game/CAnimatedCameraCtrl.h"
 #include "game/CCameraComponent.h"
+#include "game/CChozoCommanderAIComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -42,7 +43,6 @@ const CStrId* fn_7100de9c14(UnkGameManager* self);
 void fn_710106698c(char* slot);
 void fn_7101176b98(UnkAnimArrayOwner_b48a3* self);
 void fn_71010e9c24(UnkAnimCamUpdate_l0e9324* self);
-void fn_7100450950(UnkCommanderAI_l450950* self);
 void fn_71010e4798(void* target);
 void fn_7101197d1c(UnkObj_710119770c* self);
 void fn_7101197ae0(UnkScene_b0188* self, UnkRefObj_b0188* arg);
