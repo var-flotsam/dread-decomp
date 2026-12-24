@@ -27,7 +27,9 @@ struct UnkBillboardKey_l72612c;
 // Takes a free collider for the billboard and places it there.
 UnkBillboardEntry_l72612c* fn_710072612c(UnkBillboardCollision_l72612c* self, UnkBillboardKey_l72612c* key);
 
+struct UnkBillboardCollision_l725d74;
 struct UnkGroup_l725d74;
+struct UnkWeakTarget;
 
 struct UnkBillboard_l725d74 {
     u8 pad_0x0[0x10];
@@ -128,14 +130,16 @@ static inline f32 DistanceSq(const UnkVec3Result& a, const UnkVec3Result& b) {
     return DistanceSq(reinterpret_cast<const CVector3D&>(a), reinterpret_cast<const CVector3D&>(b));
 }
 
-static inline UnkBillboardEntry_l72612c* Acquire(UnkCollision_l725d74* self, UnkBillboard_l725d74* billboard) {
-    return fn_710072612c(reinterpret_cast<UnkBillboardCollision_l72612c*>(self),
-                         reinterpret_cast<UnkBillboardKey_l72612c*>(billboard));
+static inline UnkWeakTarget* Acquire(UnkCollision_l725d74* self, UnkBillboard_l725d74* billboard) {
+    return reinterpret_cast<UnkWeakTarget*>(fn_710072612c(reinterpret_cast<UnkBillboardCollision_l72612c*>(self),
+                                                          reinterpret_cast<UnkBillboardKey_l72612c*>(billboard)));
 }
 
-UnkBillboardEntry_l72612c* fn_7100725d74(UnkCollision_l725d74* self, const UnkPoint_l7294d4* point) {
+UnkWeakTarget* fn_7100725d74(UnkBillboardCollision_l725d74* component, const CVector3D* pos) {
+    auto* self = reinterpret_cast<UnkCollision_l725d74*>(component);
     UnkGroupList_l725d74 groups;
-    fn_71007294d4(self->billboards ? self->billboards->object : nullptr, point,
+    fn_71007294d4(self->billboards ? self->billboards->object : nullptr,
+                  reinterpret_cast<const UnkPoint_l7294d4*>(pos),
                   reinterpret_cast<CRntVector<UnkObj_710072a110*>*>(&groups));
     for (UnkGroup_l725d74* group : groups) {
         if (!self->ai->object->CanCollide(group))

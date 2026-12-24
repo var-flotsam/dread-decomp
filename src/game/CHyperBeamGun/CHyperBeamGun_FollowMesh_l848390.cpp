@@ -1,8 +1,11 @@
 // CHyperBeamGun's unit: the path of the beam between two hits, along the sides of the navigation mesh: finds
 // the side under each hit, picks the way round that the target lets it take and walks to the second one.
 // Returns the path's length, -1 when there is none. Names and layouts are placeholders.
+#include <new>
+
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavMeshPoint_b0252.h"
@@ -15,7 +18,11 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
+struct UnkBeamHit_l847740;
 struct UnkCachedSegment2D;
+struct UnkHyperBeamEntry_ovb0127;
+struct UnkShape;
+using UnkHyperBeamEntries_ovb0127 = base::global::CRntVector<UnkHyperBeamEntry_ovb0127>;
 
 // Constructs a hit from a cell, a side and a point.
 void fn_71002875d8(UnkNavMeshHit* self, u16 cell, u8 side, const CVector2D* at);
@@ -71,6 +78,7 @@ struct UnkBeamContact_l848390 {
     CVector3D normal;  // 0x18
 };
 
+// A hit of the beam's query, as far as it is read here.
 struct UnkBeamHit_l848390 {
     u8 pad_0x0[0x14];
     UnkBeamContact_l848390 contact;  // 0x14
@@ -105,13 +113,14 @@ struct UnkBeamSweepResult_l848390 {
           points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
 };
 
-// A segment and its length, measured on demand.
+// A segment and its length, measured on demand: UnkSegment2D without its last word, which the constructor leaves
+// alone.
 struct UnkBeamSegment_l848390 {
     CVector2D start;
     CVector2D end;
     f32 length;
 
-    UnkBeamSegment_l848390(const CVector2D& s, const CVector2D& e) asm("fn_7100125b1c");
+    UnkBeamSegment_l848390(const CVector2D& s, const CVector2D& e) { new (this) UnkSegment2D(s, e); }
 
     f32 SquaredLength() { return fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(this)); }
 };
@@ -203,28 +212,30 @@ static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const
         UnkNavMeshSideSegment segment = {};
         segment.field_0x10 = -1.0f;
         fn_71002afea8(cell, &from.side, &segment);
-        auto y = segment.start.y;
+        const f32 y = segment.start.y;
         at.distance = 0.0f;
-        at.point.x = (segment.end.x - segment.start.x) * fraction + segment.start.x;
-        at.point.y = y + fraction * (segment.end.y - segment.start.y);
+        const f32 width = segment.end.x - segment.start.x;
+        at.point.x = width * fraction + segment.start.x;
+        const f32 end_y = segment.end.y;
+        at.point.y = y + fraction * (end_y - segment.start.y);
         at.cell = from.cell;
         at.side = from.side;
         if (fn_7100848f74(&walk, cell, &edge->index)) {
-            at.distance = (direction ? 1.0f - fraction : fraction) * edge->length;
+            const f32 length = edge->length;
+            at.distance = (direction ? 1.0f - fraction : fraction) * length;
             const CVector2D& point = direction ? segment.end : segment.start;
             at.point.x = point.x;
             u16 current_cell = from.cell;
             u8 current_side = from.side;
             at.point.y = point.y;
             for (;;) {
-                u16 next_cell;
-                next_cell = 0xffff;
+                u16 next_cell = 0xffff;
                 u8 next_side = 0xff;
                 UnkNavMeshSideSegment next;
-                const CVector2D& corner = direction ? next.end : next.start;
                 if (!fn_710027c460(mesh, current_cell, current_side, direction != kTowardsStart_l848390, &widths,
                                    flags, &next_cell, &next_side))
                     break;
+                const CVector2D& corner = direction ? next.end : next.start;
                 cell = MeshCell_l848390(mesh, next_cell);
                 edge = CellEdge_l848390(cell, &next_side);
                 if (!fn_7100848f74(&walk, cell, &edge->index))
@@ -245,16 +256,17 @@ static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const
     return at;
 }
 
-f32 fn_7100848390(UnkBeamTarget_l848f74* target, const UnkBeamHit_l848390* from, const UnkBeamHit_l848390* to,
-                  UnkBeamLegs_l848f74* legs) {
+f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeamHit_l847740* to,
+                  UnkHyperBeamEntries_ovb0127* path) {
+    UnkBeamTarget_l848f74* target = reinterpret_cast<UnkBeamTarget_l848f74*>(shape);
+    UnkBeamLegs_l848f74* legs = reinterpret_cast<UnkBeamLegs_l848f74*>(path);
     f32 length = -1.0f;
-    UnkNavMesh* mesh;
-    mesh = NavMeshManager_l848390()->navmesh;
+    UnkNavMesh* mesh = NavMeshManager_l848390()->navmesh;
     if (!mesh)
         return -1.0f;
 
-    const UnkBeamContact_l848390& from_contact = from->contact;
-    const UnkBeamContact_l848390& to_contact = to->contact;
+    const UnkBeamContact_l848390& to_contact = reinterpret_cast<const UnkBeamHit_l848390*>(to)->contact;
+    const UnkBeamContact_l848390& from_contact = reinterpret_cast<const UnkBeamHit_l848390*>(from)->contact;
     UnkBeamSweep_l848390 from_sweep(from_contact);
     UnkBeamSweepResult_l848390 from_result;
     UnkBeamSweep_l848390 to_sweep(to_contact);
@@ -266,20 +278,17 @@ f32 fn_7100848390(UnkBeamTarget_l848f74* target, const UnkBeamHit_l848390* from,
         UnkBeamMeshPoint_l848390 start(from_result.cell, from_result.side, UnkBeamProjected_l848390(from_contact.position));
         UnkBeamMeshPoint_l848390 goal(to_result.cell, to_result.side, UnkBeamProjected_l848390(to_contact.position));
 
-        UnkNavMeshCell* cell;
-        cell = fn_710027a33c(mesh, from_result.cell);
+        UnkNavMeshCell* cell = fn_710027a33c(mesh, from_result.cell);
         UnkNavMeshSideSegment segment = {};
-        UnkBeamDirection_l848390 direction;
-        direction = kTowardsEnd_l848390;
         segment.field_0x10 = -1.0f;
-        auto tmp = CellSide_l848390(cell, from_result.side, &segment);
-        if (tmp && 0 == target->vf_0x50(segment.end))
+        UnkBeamDirection_l848390 direction = kTowardsEnd_l848390;
+        if (CellSide_l848390(cell, from_result.side, &segment) && !target->vf_0x50(segment.end))
             direction = kTowardsStart_l848390;
 
-        length = UnkBeamSegment_l848390(start.point, direction ? SideEnd_l848390(segment) : SideStart_l848390(segment))
+        length = UnkBeamSegment_l848390(start.point, direction == kTowardsStart_l848390 ? SideStart_l848390(segment)
+                                                                                        : SideEnd_l848390(segment))
                      .SquaredLength();
-        s32 budget;
-        budget = 100;
+        s32 budget = 100;
         UnkBeamProjected_l848390 last(from_contact.position);
         WalkMesh_l848390(mesh, start, fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(&start), mesh), direction, CVector2D{45.0f, 45.0f}, 0,
                          UnkBeamWalk_l848f74{reinterpret_cast<const bool*>(&direction), legs, &length,

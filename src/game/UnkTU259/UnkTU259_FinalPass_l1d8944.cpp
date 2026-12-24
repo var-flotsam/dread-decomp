@@ -147,7 +147,7 @@ u64 fn_71001d8944(UnkFilterLastPass_l1d8944* self) {
     fn_710014cb98(pass, 1, &filtered, 0, 0);
     fn_710014c864(pass, g_unk_716e595ef0, 0);
     self->ready = true;
-    u64 output = fn_710014d1a0(pass);
+    u64 output = RunPass_b0237(pass);
     fn_71001cdd70(reinterpret_cast<UnkRenderTargetA1*>(self->view));
     return output;
 }

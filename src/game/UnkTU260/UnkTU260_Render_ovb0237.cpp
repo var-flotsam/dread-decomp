@@ -150,7 +150,7 @@ void fn_71001dba58(UnkRenderOwner_b0237* self, void* id, void* p) {
     fn_710014d17c(sub, &arg);
     fn_710014cb98(sub, 0, &id, 0, 0);
     fn_710014c864(sub, p, 0);
-    fn_710014d1a0(sub);
+    RunPass_b0237(sub);
     fn_71001cdd70(self->target);
 }
 
@@ -251,7 +251,7 @@ void fn_71001dbe3c(UnkRenderOwner_b0237* self, u64 id) {
     rect.d = 1.0f / static_cast<f32>(fn_7100132fd0());
     fn_710014cff0(sub, reinterpret_cast<u8*>(g_unk_716e596050) + 0x20, &rect, 1);
     fn_710014cb98(sub, 0, &id, 0, 0);
-    fn_710014d1a0(sub);
+    RunPass_b0237(sub);
     fn_71001cdd70(self->target);
 }
 

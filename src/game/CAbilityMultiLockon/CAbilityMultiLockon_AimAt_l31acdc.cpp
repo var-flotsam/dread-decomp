@@ -10,6 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -164,6 +165,9 @@ struct UnkAimPair_l31acdc {
 static_assert(sizeof(UnkAimPair_l31acdc) == 0x30, "layout");
 
 struct UnkAimPairs_l31acdc : base::UnkCountedArray<UnkAimPair_l31acdc, 5> {
+    UnkAimPair_l31acdc* begin() { return reinterpret_cast<UnkAimPair_l31acdc*>(&storage); }
+    UnkAimPair_l31acdc* end() { return begin() + count; }
+
     UnkAimPair_l31acdc& Add() {
         const u32 n = count;
         UnkAimPair_l31acdc* added = new (&begin()[n]) UnkAimPair_l31acdc();
@@ -171,13 +175,12 @@ struct UnkAimPairs_l31acdc : base::UnkCountedArray<UnkAimPair_l31acdc, 5> {
         return *added;
     }
 
-    void Resize(u32 n) {
-        const u32 old = count;
-        if (old < n) {
-            for (u32 i = old; i < n; ++i)
-                new (&begin()[i]) UnkAimPair_l31acdc();
+    // Growing starts from an empty array here: the only call passes count - 1, above count when it is 0.
+    void Resize(u64 n) {
+        if (n > count) {
+            __builtin_memset(storage, 0, n * sizeof(UnkAimPair_l31acdc));
         } else {
-            for (u32 i = n; i < count; ++i)
+            for (u64 i = n; i < count; ++i)
                 begin()[i].~UnkAimPair_l31acdc();
         }
         count = n;
@@ -318,14 +321,6 @@ static inline UnkShapeTester_A5_b68* Tester_l31acdc() {
     return tester;
 }
 
-static inline CVector2D Add_l31acdc(const CVector2D& a, const CVector2D& b) {
-    return CVector2D{a.x + b.x, a.y + b.y};
-}
-
-static inline CVector2D Scale_l31acdc(const CVector2D& v, f32 scale) {
-    return CVector2D{v.x * scale, v.y * scale};
-}
-
 static inline f32 Length_l31acdc(const CVector2D& v) {
     return sqrtf(v.x * v.x + v.y * v.y);
 }
@@ -396,10 +391,9 @@ void fn_710031acdc(UnkMultiLockon_l31a958* ability, UnkRefPtr actor, f32 dt) {
         fn_710007b430(&from, &self->Aim()->from);
         const CVector2D delta = {to.x - from.x, to.y - from.y};
         const CVector2D dir = Normalized_l31acdc(delta);
-        const f32 reach = Length_l31acdc(delta) + 5.0f;
-        const UnkHitSegment_l31acdc segment(from, Add_l31acdc(from, Scale_l31acdc(dir, reach)));
+        const UnkHitSegment_l31acdc segment(from, from + dir * (Length_l31acdc(delta) + 5.0f));
 
-        u32 full = false;
+        bool full = false;
         if (billboard) {
             const CVector3D pos = {to.x, to.y, 0.0f};
             UnkWeakTarget* collider =
@@ -408,7 +402,6 @@ void fn_710031acdc(UnkMultiLockon_l31a958* ability, UnkRefPtr actor, f32 dt) {
             AssignRef(pair.collider.Slot(), handle);
             full = true;
         } else if (part) {
-            bool single = false;
             {
                 UnkTempList_l31acdc<UnkAimCollider_l31acdc> hits;
                 if (base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(target.Get())) {
@@ -446,14 +439,21 @@ void fn_710031acdc(UnkMultiLockon_l31a958* ability, UnkRefPtr actor, f32 dt) {
                 if (!first) {
                     first = reinterpret_cast<UnkWeakTarget*>(
                         fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(part), 0));
-                    single = true;
+                    full = true;
                 }
                 WeakHandle* handle = first ? GetWeakHandle(first) : nullptr;
                 AssignRef(pair.collider.Slot(), handle);
-                for (UnkAimCollider_l31acdc* collider : hits)
-                    single = self->pairs.Holds(collider);
+                for (UnkAimCollider_l31acdc* collider : hits) {
+                    full = false;
+                    bool same = false;
+                    for (UnkAimPair_l31acdc *held = self->pairs.begin(), *last = self->pairs.end();
+                         held != last && !same; ++held) {
+                        same = held->collider.Get() == collider;
+                        if (same)
+                            full = true;
+                    }
+                }
             }
-            full = single;
         }
 
         pair.time = 0.0f;

@@ -160,18 +160,12 @@ static inline UnkLockOnTarget_l84cd84& TargetAt(base::UnkCountedArray<UnkLockOnT
 
 // The part of the owner's velocity a missile fired along `direction` starts with: none of it against the shot.
 static inline Vector3 StartVelocity(UnkMissileOwner_l84cd84* const& owner, u32 aim, const UnkBeamVec_ovb0138& direction) {
-    Vector3 velocity(0.0f, 0.0f, 0.0f);
     if (owner->grab && fn_710113d83c(owner->grab))
-        return velocity;
+        return Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 velocity(0.0f, 0.0f, 0.0f);
     if (UnkMissileOwnerPhysics_l84cd84* physics = owner->physics)
         velocity = physics->velocity;
     switch (aim) {
-    case 0:
-    case 2:
-    case 3:
-    case 4:
-        velocity.y = 0.0f;
-        break;
     case 1:
         velocity.x = 0.0f;
         if (velocity.y < 0.0f)
@@ -181,6 +175,12 @@ static inline Vector3 StartVelocity(UnkMissileOwner_l84cd84* const& owner, u32 a
         velocity.x = 0.0f;
         if (velocity.y > 0.0f)
             velocity.y = 0.0f;
+        break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+        velocity.y = 0.0f;
         break;
     }
     if (velocity.x > 0.0f && direction.x <= 0.0f)

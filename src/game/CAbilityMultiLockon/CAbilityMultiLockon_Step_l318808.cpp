@@ -389,15 +389,9 @@ struct UnkMultiLockon_l318808 {
 static_assert(__builtin_offsetof(UnkMultiLockon_l318808, machine) == 0x3f0, "layout");
 static_assert(__builtin_offsetof(UnkMultiLockon_l318808, pairs) == 0x60c, "layout");
 
-static inline f32 Dot_l318808(const Vector3& a, const Vector3& b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
 // The angle between two vectors.
-static inline f32 AngleBetween_l318808(const Vector3& a, const Vector3& b) {
-    const f32 b_length_sq = Dot_l318808(b, b);
-    const f32 dot = Dot_l318808(a, b);
-    const f32 cosine = dot / (sqrtf(b_length_sq) * sqrtf(Dot_l318808(a, a)));
+inline f32 AngleBetween_l318808(const Vector3& a, const Vector3& b) {
+    const f32 cosine = Dot(a, b) / (Length(b) * Length(a));
     if (cosine >= 1.0f)
         return 0.0f;
     if (cosine <= -1.0f)

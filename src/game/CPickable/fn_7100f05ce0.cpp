@@ -69,9 +69,8 @@ static_assert(__builtin_offsetof(UnkPickable_lf05ce0, field_0x78) == 0x78, "UnkP
 static_assert(__builtin_offsetof(UnkPickable_lf05ce0, field_0xaa) == 0xaa, "UnkPickable_lf05ce0 layout");
 static_assert(__builtin_offsetof(UnkPickable_lf05ce0, target) == 0xe0, "UnkPickable_lf05ce0 layout");
 
-void fn_7100f05ce0(UnkPickable_lf05ce0* self, const UnkPickableKey* key, const UnkPickablePos* pos, f32 a,
-                   f32 b, f32 c, f32 d, UnkPickableTarget* target, u8 flag_a9, bool flag_aa,
-                   f32 e) {
+void fn_7100f05ce0(UnkPickable_lf05ce0* self, const UnkPickableKey* key, const UnkPickablePos* pos,
+                   UnkPickableTarget* target, u8 flag_a9, bool flag_aa, f32 a, f32 b, f32 c, f32 d, f32 e) {
     self->key = *key;
     self->field_0x34 = true;
     self->pos.x = pos->x;

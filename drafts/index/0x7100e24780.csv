@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e24780,14780,drafts/game/UnkTU2562/UnkTU2562_RelaxCurves_le24780.cpp,registers or order,99.9,3,lanec11,three fadd instructions (one per curve; 0x7100e259f4; 0x7100e26ccc; 0x7100e27e80) have their two source operan

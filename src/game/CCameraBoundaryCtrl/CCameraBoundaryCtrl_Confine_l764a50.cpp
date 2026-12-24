@@ -46,9 +46,7 @@ struct UnkArea_l764a50 {
 };
 
 struct UnkCameraObject_l764a50 {
-    u8 pad_0x0[0x20];
-    bool field_0x20;
-    u8 pad_0x21[0xc38 - 0x21];
+    u8 pad_0x0[0xc38];
     WeakHandle* area;  // 0xc38
 
     UnkArea_l764a50* Area() const { return area ? reinterpret_cast<UnkArea_l764a50*>(area->target) : nullptr; }
@@ -57,6 +55,24 @@ struct UnkCameraObject_l764a50 {
 struct UnkCameraOwner_l764a50 {
     u8 pad_0x0[0x10];
     UnkCameraObject_l764a50* object;  // 0x10
+};
+
+// The controller as its base class has it, with the component it drives.
+struct UnkComponent_l764a50 {
+    u8 pad_0x0[0x20];
+    bool enabled;  // 0x20
+};
+
+struct UnkComponentOwner_l764a50 {
+    u8 pad_0x0[0x10];
+    UnkComponent_l764a50* component;  // 0x10
+};
+
+struct UnkCtrlBase_l764a50 {
+    u8 pad_0x0[0xb0];
+    const UnkComponentOwner_l764a50* owner;  // 0xb0
+
+    bool IsEnabled() const { return owner->component->enabled; }
 };
 
 struct UnkPlacement_l764a50 {
@@ -70,14 +86,6 @@ struct UnkPush_l764a50 {
     f32 y;
 
     Vector3 ToVector3() const { return Vector3(x, y, 0.0f); }
-};
-
-// Which of the area's limits a point is past.
-struct UnkLimits_l764a50 {
-    bool bottom;
-    bool field_0x1;
-    bool field_0x2;
-    bool field_0x3;
 };
 
 struct UnkAreaManager_l764a50 {
@@ -144,16 +152,13 @@ struct UnkCtrl_l764a50 {
         return object ? object->Area() : nullptr;
     }
 
-    // Whether a point is outside the area, and past which limits.
-    bool IsOutside(const Vector3& point, UnkLimits_l764a50* limits) { return Call<bool>(0x1b0, &point, limits); }
+    // Whether a point is outside the area, and past which of its four limits (the first is the bottom).
+    bool IsOutside(const Vector3& point, bool* limits) { return Call<bool>(0x1b0, &point, limits); }
 
-    // Whether the placement may stay where it was a while longer: not while a change is due or an effect plays.
+    // Whether the placement may stay where it was a while longer: not while a change is due (0x28f asks for one) or an effect plays.
     bool CanHold() const {
-        if (pending)
-            return false;
-        if (fn_7101053a98(&g_unk_7101d47310->field_0x1040))
-            return false;
-        return !fn_7101053a7c(&g_unk_7101d47310->field_0x1040);
+        return !field_0x28f && !pending && !fn_7101053a98(&g_unk_7101d47310->field_0x1040) &&
+               !fn_7101053a7c(&g_unk_7101d47310->field_0x1040);
     }
 
     void Hold() {
@@ -196,16 +201,18 @@ static inline f32 ToDegrees(f32 radians) {
     return radians * 180.0f / 3.141592653589793;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, UnkCamVec3_b0101* to, bool reset) {
     UnkCtrl_l764a50* self = reinterpret_cast<UnkCtrl_l764a50*>(ctrl);
+    const UnkCtrlBase_l764a50* base = reinterpret_cast<const UnkCtrlBase_l764a50*>(ctrl);
     UnkCamTarget2_ovb5* target = reinterpret_cast<UnkCamTarget2_ovb5*>(ctrl);
 
-    UnkLimits_l764a50 limits;
+    bool limits[4];
     CStrId name(AreaName_l764a50(self));
     const f32 x = self->Call<f32>(0x150);
     const f32 y = self->Call<f32>(0x158);
     const f32 z = self->Call<f32>(0x160);
-    self->outside = self->IsOutside(Vector3(from->x - x, from->y - y, from->z - z), &limits);
+    self->outside = self->IsOutside(Vector3(from->x - x, from->y - y, from->z - z), limits);
     const bool ready = fn_7100eeb244(reinterpret_cast<UnkSubAreaManagerView_l7643c0*>(SubAreaManager()));
     if (self->owner && self->owner->object) {
         if (self->area != self->owner->object->Area() &&
@@ -218,15 +225,16 @@ void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, Un
         self->field_0x28f = false;
     }
 
-    const bool outside = self->outside;
-    if (outside) {
+    bool change = true;
+    if (self->outside) {
         if (self->CanHold()) {
             self->Hold();
             return;
         }
-        self->pending = true;
+    } else {
+        change = self->pending;
     }
-    if (self->pending) {
+    if (change) {
         self->pending = false;
         if (self->Call<bool>(0x198)) {
             fn_71010e6278(reinterpret_cast<UnkCamComp8_ovb5*>(self->Object()), target, 10.0f, -1.0f, 0.01f);
@@ -244,11 +252,11 @@ void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, Un
 
     if (!self->owner->object->Area())
         return;
-    if (limits.bottom && self->min_y < from->y) {
+    if (limits[0] && self->min_y < from->y) {
         from->y = self->min_y;
         self->current.pos.y = self->min_y;
     }
-    if (!self->owner->object->field_0x20) {
+    if (!base->IsEnabled()) {
         self->current.dir = self->saved.dir;
         self->current.pos = self->saved.pos;
         return;
@@ -308,9 +316,9 @@ void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, Un
     }
     pos.y += scroll;
     self->corners[0].y += scroll;
-    self->corners[3].y += scroll;
-    self->corners[1].y += scroll;
     self->corners[2].y += scroll;
+    self->corners[1].y += scroll;
+    self->corners[3].y += scroll;
 
     // Widens the box a little and clears the walls once more, up and down only.
     self->corners[0].x -= 1.0f;

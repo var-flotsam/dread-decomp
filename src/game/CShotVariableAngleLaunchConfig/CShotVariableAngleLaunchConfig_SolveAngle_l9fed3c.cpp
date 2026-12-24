@@ -63,10 +63,7 @@ inline f32 DistanceSqTo(const Vector3& target, const UnkHitVec_ld5b268& point) {
     return x * x + y * y + z * z;
 }
 
-bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::Vector3* origin, const base::math::Vector3* target,
-                   const base::math::Vector3* angles, void* out_angle, void* out_hit, bool clamps, bool must_hit_player,
-                   bool checks_radius, f32 gravity, f32 speed, f32 min_angle, f32 max_angle, f32 check_radius,
-                   f32 max_hit_vertical_speed) {
+bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::Vector3* origin, const base::math::Vector3* target, const base::math::Vector3* angles, f32 gravity, f32 speed, void* out_angle, f32 min_angle, f32 max_angle, void* out_hit, bool clamps, bool must_hit_player, bool checks_radius, f32 check_radius, f32 max_hit_vertical_speed) {
     CVector2D flat;
     {
         const CVector3D offset = Between(*origin, *target);

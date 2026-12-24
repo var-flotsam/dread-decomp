@@ -19,7 +19,6 @@ struct UnkBallMovement_l94ac7c;
 struct UnkInputComponent_l872690;
 struct UnkInputValueList_l872690;
 
-bool fn_71009438e8(UnkMorphBallDamp* self);
 void fn_710094ac7c(UnkBallMovement_l94ac7c* self);
 Vector3 fn_710094aab8(UnkMorphBall_aab8* self, Vector3 dir);
 void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const UnkInputValueList_l872690* values,
@@ -160,9 +159,6 @@ void fn_710094a6f4(UnkBallJump_l94a6f4* self) {
     fn_710094ac7c(reinterpret_cast<UnkBallMovement_l94ac7c*>(self));
 }
 
-// The nearest of the four axes to a direction, with the direction's sign along it. fn_710094a6f4 needs the
-// definition here: its last call is a tail call only when the compiler sees that this keeps no pointer.
-// NON_MATCHING(minor): the same instructions in another order.
 static inline f32 Sign(f32 v) {
     return static_cast<f32>((v > 0.0f) - (v < 0.0f));
 }
@@ -172,12 +168,14 @@ static inline f32 SnapNearAxis(f32 d) {
     return (d < 0.995f && d > -0.995f) ? 0.0f : d;
 }
 
+// The nearest of the four axes to a direction, with the direction's sign along it. fn_710094a6f4 needs the
+// definition here: its last call is a tail call only when the compiler sees that this keeps no pointer.
 Vector3 fn_710094aab8(UnkMorphBall_aab8* self, Vector3 dir) {
     const f32 kDiagonal = 0x1.6a0358p-1f;  // about 1/sqrt(2)
-    const base::math::Vector3 up(0.0f, 1.0f, 0.0f);
-    const base::math::Vector3 right(1.0f, 0.0f, 0.0f);
-    const base::math::Vector3 diagonal(kDiagonal, kDiagonal, 0.0f);
-    const base::math::Vector3 antidiagonal(-kDiagonal, kDiagonal, 0.0f);
+    const Vector3 up(0.0f, 1.0f, 0.0f);
+    const Vector3 right(1.0f, 0.0f, 0.0f);
+    const Vector3 diagonal(kDiagonal, kDiagonal, 0.0f);
+    const Vector3 antidiagonal(-kDiagonal, kDiagonal, 0.0f);
 
     f32 dot_up = SnapNearAxis(Dot(dir, up));
     f32 dot_right = SnapNearAxis(Dot(dir, right));
@@ -193,13 +191,34 @@ Vector3 fn_710094aab8(UnkMorphBall_aab8* self, Vector3 dir) {
     best = best < abs_diagonal ? abs_diagonal : best;
     best = best < abs_antidiagonal ? abs_antidiagonal : best;
 
-    if (abs_up == best)
-        return up * Sign(dot_up);
-    if (abs_right == best)
-        return right * Sign(dot_right);
-    if (abs_diagonal == best)
-        return diagonal * Sign(dot_diagonal);
-    if (abs_antidiagonal == best)
-        return antidiagonal * Sign(dot_antidiagonal);
-    return up;
+    Vector3 axis;
+    f32 z;
+    if (abs_up == best) {
+        f32 sign = Sign(dot_up);
+        axis.x = up.x * sign;
+        axis.y = up.y * sign;
+        z = up.z * sign;
+    } else if (abs_right == best) {
+        f32 sign = Sign(dot_right);
+        axis.x = right.x * sign;
+        axis.y = right.y * sign;
+        z = right.z * sign;
+    } else if (abs_diagonal == best) {
+        f32 sign = Sign(dot_diagonal);
+        axis.x = diagonal.x * sign;
+        axis.y = diagonal.y * sign;
+        z = diagonal.z * sign;
+    } else if (!(abs_antidiagonal == best)) {
+        // A direction that is not a number.
+        axis = up;
+        return axis;
+    } else {
+        f32 sign = Sign(dot_antidiagonal);
+        axis.x = antidiagonal.x * sign;
+        axis.y = antidiagonal.y * sign;
+        axis.z = antidiagonal.z * sign;
+        return axis;
+    }
+    axis.z = z;
+    return axis;
 }

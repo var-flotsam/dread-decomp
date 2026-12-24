@@ -88,7 +88,8 @@ static inline bool SeekTo_l1cd5dc(PropertyBag& bag, const u64& key, u32 kind) {
     RecordIter end{bag.records.end()};
     RecordIter found = FindKeyRecord(RecordIter{bag.records.begin()}, end, key);
     if (found != end && (*found).kind == kind) {
-        CRntFile_Seek(&bag.stream, (*found).position, 0);
+        const u64 position = (*found).position;
+        CRntFile_Seek(&bag.stream, position, 0);
         return true;
     }
     return false;

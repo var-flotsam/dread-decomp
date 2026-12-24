@@ -49,7 +49,6 @@ base::CountedRef* fn_7100daddec(base::CountedRef* self, const base::CountedRef* 
 void fn_71000fbed8(UnkSoundSystemATK* self, s32 index, f32 value);
 void fn_7100108b90(char* self, u32 id, const UnkSoundHandle_b46a1& handle, f32 value);
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
-s32 fn_7100108c24(UnkSoundMgr* self, u32 group);
 f32 fn_710054bc28(UnkEmmyAI2_b62a3* self);
 f32 fn_71005592ac(UnkRangeAI_b0193* self);
 bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id, bool walking);
@@ -271,7 +270,7 @@ struct UnkEmmyGroup_ldacd24 {
     base::snd::SoundHandle sound_0x20;
     base::snd::SoundHandle sound_0x30;
     s32 nearest_slot;                  // 0x40
-    bool chased;                       // 0x44
+    u8 chased;                         // 0x44: 1 while a chase lasts
     bool walking;                      // 0x45
     bool outside;                      // 0x46
 
@@ -307,9 +306,8 @@ struct UnkEmmyGroup_ldacd24 {
     s32 ResolveState(s32 state) {
         if (AllBarriersUp())
             return state;
-        const bool was_chased = chased;
-        if (state == 2 || was_chased) {
-            chased = true;
+        if ((state == 2) | (chased != 0)) {
+            chased = 1;
             return 2;
         }
         return state == 1 ? 0 : state;

@@ -44,6 +44,9 @@ extern const u64 g_unk_7101649020;
 struct UnkSwarmTunables_l748424;  // as CSwarmControllerComponent_Start_l748424.cpp spells it
 f32 fn_71007376d8(UnkSwarmTunables_l748424* tunables);
 
+struct UnkHitAbility_l136bb4;
+struct UnkHitInfo_l136bb4;
+
 struct UnkBounce_l33c500;
 void fn_710094b028(UnkBounce_l33c500* self, f32 value);
 void fn_710094ac50(UnkBounce_l33c500* self, f32 value);
@@ -80,19 +83,18 @@ struct UnkDamageRequest_l33c500 {
 
     void SetAmount(f32 value) { fn_71008c1538(reinterpret_cast<UnkRequest*>(this), value); }
 
-    // The directions as the other end has them; its blend runs the other way.
-    void SetDirections(f32 blend, Vector3 other, Vector3 own, u32 word) {
+    void SetDirections(Vector3 other, Vector3 own, f32 blend, u32 word) {
         field_0x94 = word;
         field_0x78 = own;
         direction = other;
-        field_0x90 = 1.0f - blend;
+        field_0x90 = blend;
     }
 
-    // Takes where `hit` struck, seen from its other end.
+    // Takes where `hit` struck, seen from its other end: the directions swapped, the blend run the other way.
     void Reverse(const UnkDamageRequest_l33c500& hit) {
         field_0x68 = hit.field_0x68;
         position = hit.position;
-        SetDirections(hit.field_0x90, hit.field_0x78, hit.direction, hit.field_0x94);
+        SetDirections(hit.field_0x78, hit.direction, 1.0f - hit.field_0x90, hit.field_0x94);
         field_0x60 = hit.field_0x98;
         field_0x98 = hit.field_0x60;
     }
@@ -199,27 +201,29 @@ static inline UnkInsertRequest_l33c500 DefaultRequest_l33c500() {
                                     base::global::timeline::AllLayers().bits);
 }
 
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then given the vtable of the state it asks for.
-typedef u64 UnkU64Align4_l33c500 __attribute__((aligned(4)));
+// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
 struct UnkParams_l33c500 {
     void* vtable;
     UnkInsertRequest_l33c500 request;  // 0x8
     u32 field_0x38;
-    UnkU64Align4_l33c500 field_0x3c;
-    u32 field_0x44;
+    Vector3 field_0x3c;
 
-    UnkParams_l33c500()
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_l33c500()) {}
-
-    // Makes them the params of the state whose class has `state_vtable`.
-    void SetState(void* state_vtable) {
+    explicit UnkParams_l33c500(void* state_vtable)
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10),
+          request(DefaultRequest_l33c500()),
+          field_0x38(3),
+          field_0x3c(0.0f, 0.0f, 0.0f) {
         vtable = state_vtable;
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
     }
 };
 static_assert(sizeof(UnkParams_l33c500) == 0x48, "layout");
+
+// The air state's params that ask for `request`.
+static inline UnkParams_l33c500 AirParams_l33c500(const UnkInsertRequest_l33c500& request) {
+    UnkParams_l33c500 params(g_unk_7101a22ce8 + 0x10);
+    params.request = request;
+    return params;
+}
 
 struct UnkMoveState_l33c500 {
     virtual void vf_0x0();
@@ -343,7 +347,9 @@ static inline void AddVelocity_l33c500(UnkMovement_71010d08d4* movement, const V
     fn_71010d08d4(movement, reinterpret_cast<const UnkMovementVec_71010d08d4*>(&velocity), true);
 }
 
-u32 fn_710033c500(UnkSpeedBooster_l33c500* self, const UnkDamageRequest_l33c500* hit) {
+s32 fn_710033c500(UnkHitAbility_l136bb4* ability, UnkHitInfo_l136bb4* hit_info) {
+    UnkSpeedBooster_l33c500* self = reinterpret_cast<UnkSpeedBooster_l33c500*>(ability);
+    const UnkDamageRequest_l33c500* hit = reinterpret_cast<const UnkDamageRequest_l33c500*>(hit_info);
     UnkActor_l33c500* actor = self->owner->actor;
     UnkDamageRequest_l33c500 request;
     request.Reverse(*hit);
@@ -421,9 +427,7 @@ u32 fn_710033c500(UnkSpeedBooster_l33c500* self, const UnkDamageRequest_l33c500*
                 CAnimationComponent_SendActionRequestRecordToTrack(
                     animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&action), 0xf4061ff25a2163d6);
             } else {
-                UnkParams_l33c500 params;
-                params.request = action;
-                params.SetState(g_unk_7101a22ce8 + 0x10);
+                UnkParams_l33c500 params = AirParams_l33c500(action);
                 RequestAir_l33c500(machine, &params);
             }
             AddVelocity_l33c500(movement, Vector3(0.0f, 1.0f, 0.0f) * tunable->air_speed);

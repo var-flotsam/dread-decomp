@@ -75,13 +75,13 @@ u64 fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
     do {
         fn_710014cfb4(first, 0, params);
         fn_710014cb98(first, 0, &id, 1, 1);
-        id = fn_710014d1a0(first);
+        id = RunPass_b0237(first);
         params[0] *= 0.8f;
         params[1] *= 0.0f;
         params[2] *= 0.6f;
         fn_710014cfb4(second, 0, params);
         fn_710014cb98(second, 0, &id, 1, 1);
-        id = fn_710014d1a0(second);
+        id = RunPass_b0237(second);
         params[0] *= 0.8f;
         params[1] *= 0.0f;
         params[2] *= 0.6f;
