@@ -36,7 +36,7 @@ public:
     bool field_0x230 = false;  // 0x230
     void* button_callback_context = nullptr;  // 0x238: Untyped by design
     GUI::ButtonActivatedCallback button_callback = nullptr;  // 0x240
-    bool scrolled = false;  // 0x248
+    bool scroll_update_pending = false;  // 0x248
     f32 scroll_step;  // 0x24c
     GUI::CList* list = nullptr;  // 0x250
     GUI::CButton* button_template = nullptr;  // 0x258
@@ -52,7 +52,7 @@ static_assert(sizeof(GUI::CBossRushReport) == 0x288, "GUI::CBossRushReport size"
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(GUI::CBossRushReport, button_callback_context) == 0x238, "GUI::CBossRushReport::button_callback_context");
 static_assert(offsetof(GUI::CBossRushReport, button_callback) == 0x240, "GUI::CBossRushReport::button_callback");
-static_assert(offsetof(GUI::CBossRushReport, scrolled) == 0x248, "GUI::CBossRushReport::scrolled");
+static_assert(offsetof(GUI::CBossRushReport, scroll_update_pending) == 0x248, "GUI::CBossRushReport::scroll_update_pending");
 static_assert(offsetof(GUI::CBossRushReport, scroll_step) == 0x24c, "GUI::CBossRushReport::scroll_step");
 static_assert(offsetof(GUI::CBossRushReport, list) == 0x250, "GUI::CBossRushReport::list");
 static_assert(offsetof(GUI::CBossRushReport, button_template) == 0x258, "GUI::CBossRushReport::button_template");

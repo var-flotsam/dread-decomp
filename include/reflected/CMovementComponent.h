@@ -55,7 +55,7 @@ public:
     base::math::CVector3D last_measured_velocity = {};  // 0x11c: measured_velocity as of the step before
     CollisionHit floor;  // 0x128: the floor under the owner
     bool on_45_slope = false;  // 0x170: whether the floor is a slope of 45 degrees
-    bool on_gentle_slope = false;  // 0x171
+    bool on_gentle_slope = false;  // 0x171: not cleared when the owner leaves the floor
     f32 floor_slope = 0.0f;  // 0x174: the slope of the floor, in radians
     CollisionHit last_valid_floor;  // 0x178
     bool last_valid_floor_on_45_slope = false;  // 0x1c0: whether last_valid_floor is a slope of 45 degrees

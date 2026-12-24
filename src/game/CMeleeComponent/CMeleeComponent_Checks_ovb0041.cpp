@@ -4,9 +4,11 @@
 // fn_7100929404 looks for a pending event of kind 1 with id 0x80 (0x1c-byte entries at +0x80, count at +0x7c),
 // tells the owner's helper (+0x208) or, without one, needs the pending flag (+0xa4); when fn_71009299bc agrees it
 // holds the owner's current track id, clears the flag and runs fn_7100929bbc and the game manager's hook, then
-// clears the events. fn_710092e4e8 is whether a victim can be meleed: its AI component (+0x240, then +0x10; a
-// CCharClassAIComponent) allows it outright (+0x199), else the owner's helper must accept (fn_71009e12d0) and not
-// refuse (fn_71009e6434), then the AI's second flag (+0x19a) or the victim's movement (+0x1f0, fn_71010d0e38) decides.
+// clears the events. fn_710092e4e8 is whether only points on the side the owner faces reach a victim (fn_710092e5c0):
+// when its AI component's definition (+0x240, then +0x10; a CCharClassAIComponent) says so (+0x199), else only while
+// the owner hangs (fn_71009e12d0), not in one state (fn_71009e6434), and the second flag (+0x19a) is set or the
+// victim's movement (+0x1f0, fn_71010d0e38) says no. fn_710092e0a8 can still take a victim that moves against the
+// owner's facing.
 // fn_7100931804 decides whether a hit message (kind at +0x1c, victim through +0x8 then +0x10) lands, from the
 // owner's melee tracks and the victim's tracks or weapon movement. fn_7100931d54 spawns the hit effect
 // (g_unk_71727385b0) at the message's position (+0x14) through the model manager. Names and layouts are
@@ -132,8 +134,8 @@ struct UnkMovement_71010d0e38;
 // An AI component as seen through the reflected object (vtable slot 0 gives its class).
 struct UnkMeleeAI_ovb0041 : ReflectedObject {
     u8 pad_0x8[0x191];
-    bool field_0x199;  // always meleeable
-    bool field_0x19a;  // meleeable while the owner's helper allows it
+    bool field_0x199;  // CCharClassAIComponent::melee_only_in_front_of_attacker
+    bool field_0x19a;  // CCharClassAIComponent::melee_only_in_front_of_hanging_attacker
 };
 
 struct UnkMeleeActorComps_ovb0041 {

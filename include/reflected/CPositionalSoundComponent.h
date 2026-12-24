@@ -33,7 +33,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPositionalSoundComponent() override;
     SoundListener sound_listener;  // 0x40
-    s32 sound_count;  // 0x48
+    s32 max_sounds;  // 0x48
     base::global::CFilePathStrId sSound1;  // 0x50
     base::global::CFilePathStrId sSound2;  // 0x58
     base::global::CFilePathStrId sSound3;  // 0x60
@@ -62,7 +62,7 @@ static_assert(sizeof(CPositionalSoundComponent) == 0xd8, "CPositionalSoundCompon
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CPositionalSoundComponent, sound_listener) == 0x40, "CPositionalSoundComponent::sound_listener");
-static_assert(offsetof(CPositionalSoundComponent, sound_count) == 0x48, "CPositionalSoundComponent::sound_count");
+static_assert(offsetof(CPositionalSoundComponent, max_sounds) == 0x48, "CPositionalSoundComponent::max_sounds");
 static_assert(offsetof(CPositionalSoundComponent, sSound1) == 0x50, "CPositionalSoundComponent::sSound1");
 static_assert(offsetof(CPositionalSoundComponent, sSound2) == 0x58, "CPositionalSoundComponent::sSound2");
 static_assert(offsetof(CPositionalSoundComponent, sSound3) == 0x60, "CPositionalSoundComponent::sSound3");
