@@ -43,7 +43,7 @@ public:
     base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
     base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)
     Transform last_owner_xform;  // 0x9c: the owner's transform as of the last update
-    bool cancel_motion_along_floor = true;  // 0xf8: whether a step on the floor drops the displacement along it
+    bool cancel_motion_along_floor = true;  // 0xf8: whether an enemy's step on the floor drops the displacement along it; the player's and the ball's do not ask it
     bool in_air = false;  // 0xf9: whether the component takes the owner to be off the ground (named after the key IsOnAir)
     bool was_in_air = false;  // 0xfa: in_air as of the step before
     f32 ghost_time_left = 0.0f;  // 0xfc: the time in_ghost_time stays set for (named after CCharClassGhostTimeTrack, which sets in_ghost_time otherwise)
@@ -55,9 +55,9 @@ public:
     base::math::CVector3D last_measured_velocity = {};  // 0x11c: measured_velocity as of the step before
     CollisionHit floor;  // 0x128: the floor under the owner
     bool on_45_slope = false;  // 0x170: whether the floor is a slope of 45 degrees
-    bool on_gentle_slope = false;  // 0x171: whether the floor is a slope between 11.25 and 45 degrees
+    bool on_gentle_slope = false;  // 0x171: whether the floor taken last was a slope between 11.25 and 45 degrees; leaving it does not clear this
     f32 floor_slope = 0.0f;  // 0x174: the slope of the floor, in radians
-    CollisionHit last_valid_floor;  // 0x178: the floor the owner was last on, kept while it is in the air (named after LastValidZDepth)
+    CollisionHit last_valid_floor;  // 0x178: the floor the owner was last on, or one found below an owner that flies before it was on any; kept in the air (named after LastValidZDepth)
     bool last_valid_floor_on_45_slope = false;  // 0x1c0: whether last_valid_floor is a slope of 45 degrees
     bool last_on_45_slope = false;  // 0x1c1: on_45_slope as it was when on_gentle_slope was last set
     f32 last_floor_slope = 0.0f;  // 0x1c4: floor_slope as it was before the last floor

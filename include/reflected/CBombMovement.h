@@ -35,10 +35,10 @@ public:
     ~CBombMovement() override;
     base::global::CFilePathStrId sCollisionFX;  // 0x480
     bool exploded = false;  // 0x488: set when the bomb has gone off; a power bomb never sets it
-    f32 explosion_radius = 0.0f;  // 0x48c: how far the explosion reaches now for enemies, props and breakable tiles; a power bomb leaves it at 0 and keeps a radius of its own (named after CTunableBombMovement's fExplosionRadius)
+    f32 explosion_radius = 0.0f;  // 0x48c: how far the explosion reaches now for enemies, props and breakable tiles, and the burst projection's for the player; a power bomb leaves it at 0 and keeps a radius of its own (named after CTunableBombMovement's fExplosionRadius)
     f32 explosion_radius_player = 0.0f;  // 0x490: how far the explosion reaches the player now; the burst projection and power bombs leave it at 0 (named after fExplosionRadiusPlayer)
-    f32 time_laid = 0.0f;  // 0x494: the time since the bomb was laid, counted up to fTimeToExplode
-    f32 explosion_time = 0.0f;  // 0x498: the time since the bomb's explosion started; a power bomb leaves it at 0
+    f32 time_laid = 0.0f;  // 0x494: the time since the bomb was laid, held at fTimeToExplode once it has gone off; a power bomb counts on, and the burst projection leaves it at 0
+    f32 explosion_time = 0.0f;  // 0x498: the time since the bomb's explosion started; the burst projection counts it before its first one too, and a power bomb leaves it at 0
     f32 spin = 0.0f;  // 0x49c: how fast the bomb spins; nothing was found that sets it
     WeakHandle* rotating_floor = nullptr;  // 0x4a0: the rotating floor the bomb was laid on, which carries it round as it turns
     f32 rotating_floor_angle = 0.0f;  // 0x4a8: rotating_floor's angle at the last update
