@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100311210,3320,drafts/game/CAbilityGhostAura/CAbilityGhostAura_WalkFromHit_l311210.cpp,registers or order,97.5,21,lanec11,21 instructions in another order: the zero store of the walk end's distance in both first steps; and the dista
+0x7100311210,3320,drafts/game/CAbilityGhostAura/CAbilityGhostAura_WalkFromHit_l311210.cpp,registers or order,98.4,13,lanec11,13 instructions: which register holds the summed distance in both loops; and one store in the back walk's loop

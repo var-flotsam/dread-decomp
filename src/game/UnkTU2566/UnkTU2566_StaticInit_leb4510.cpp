@@ -40,10 +40,10 @@ struct UnkQuadColor_leb4510 {
     f32 a;
 
     UnkQuadColor_leb4510(const UnkQuadColor_leb4510& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
+        reinterpret_cast<a_u32&>(r) = reinterpret_cast<const a_u32&>(o.r);
+        reinterpret_cast<a_u32&>(g) = reinterpret_cast<const a_u32&>(o.g);
+        reinterpret_cast<a_u32&>(b) = reinterpret_cast<const a_u32&>(o.b);
+        reinterpret_cast<a_u32&>(a) = reinterpret_cast<const a_u32&>(o.a);
     }
 };
 

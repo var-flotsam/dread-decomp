@@ -101,7 +101,7 @@ void fn_7100131370(const UnkPolygonShape* shape, CRntVector<Vector3>* vertices, 
     }
 
     for (u32 t = 0; t < triangles; ++t) {
-        u16 ear = fn_7100130c80(&polygon);
+        u32 ear = fn_7100130c80(&polygon);
         u16 prev = PrevCorner_l131370(ear, polygon.vertices.count);
         u16 next = NextCorner_l131370(ear, polygon.vertices.count);
         u16 ear_index = fn_7100130ab0(&polygon, ear)->field_0x0;

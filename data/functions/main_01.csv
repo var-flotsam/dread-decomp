@@ -1058,7 +1058,7 @@ address,size,name,name_source,subsystem,status
 0x7100130ab0,464,fn_7100130ab0,unknown,unknown,O
 0x7100130c80,928,fn_7100130c80,unknown,unknown,U
 0x7100131020,840,fn_7100131020,unknown,unknown,m
-0x7100131370,2776,fn_7100131370,unknown,engine/reflection?,U
+0x7100131370,2776,fn_7100131370,unknown,engine/reflection?,O
 0x7100131e48,256,fn_7100131e48,unknown,engine/base?,O
 0x7100131f48,324,fn_7100131f48,unknown,script/bindings?,O
 0x710013208c,336,fn_710013208c,unknown,unknown,O
@@ -3606,7 +3606,7 @@ address,size,name,name_source,subsystem,status
 0x71001accc8,20,fn_71001accc8,unknown,msapi?,O
 0x71001accdc,172,fn_71001accdc,unknown,msapi?,O
 0x71001acd88,1908,fn_71001acd88,unknown,msapi?,U
-0x71001ad4fc,3612,fn_71001ad4fc,unknown,msapi?,U
+0x71001ad4fc,3612,fn_71001ad4fc,unknown,msapi?,O
 0x71001ae318,92,fn_71001ae318,unknown,msapi?,O
 0x71001ae374,1120,fn_71001ae374,unknown,msapi?,U
 0x71001ae7d4,12,msapi::res::CModelResource::refl_Equals,reflection,msapi,O
@@ -3844,7 +3844,7 @@ address,size,name,name_source,subsystem,status
 0x71001c08d8,4,fn_71001c08d8,unknown,game?,O
 0x71001c08dc,140,fn_71001c08dc,unknown,unknown,O
 0x71001c0968,92,fn_71001c0968,unknown,game/components?,O
-0x71001c09c4,1628,fn_71001c09c4,unknown,engine/reflection?,U
+0x71001c09c4,1628,fn_71001c09c4,unknown,engine/reflection?,O
 0x71001c1020,16,fn_71001c1020,unknown,game/components?,O
 0x71001c1030,268,fn_71001c1030,unknown,unknown,O
 0x71001c113c,364,fn_71001c113c,unknown,unknown,m

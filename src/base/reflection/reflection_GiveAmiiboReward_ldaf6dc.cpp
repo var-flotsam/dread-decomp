@@ -92,6 +92,11 @@ struct UnkScanRecord_ldaf6dc {
     const void* Data() { return reinterpret_cast<const void*>(fn_710006bfa4(Handle())); }
 };
 
+// A record as the block holds it.
+struct UnkRecordBytes_ldaf6dc {
+    u8 bytes[0xd0];
+};
+
 // A custom-data block, released when it goes out of scope.
 struct UnkBlock_ldaf6dc {
     UnkBlob_u71 blob;
@@ -114,7 +119,8 @@ struct UnkBlock_ldaf6dc {
     }
     void Store(UnkScanRecord_ldaf6dc& record) {
         Allocate(0xd0);
-        __builtin_memcpy(blob.data, record.Data(), 0xd0);
+        auto* to = static_cast<UnkRecordBytes_ldaf6dc*>(blob.data);
+        *to = *static_cast<const UnkRecordBytes_ldaf6dc*>(record.Data());
     }
 };
 

@@ -162,10 +162,10 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
     fn_71002afea8(cell, &from.side, &segment);
     const CVector2D way = segment.end - segment.start;
     const CVector2D offset = {along * way.x, along * way.y};
+    end.distance = 0.0f;
     end.cell = from.cell;
     end.side = from.side;
     end.point = segment.start + offset;
-    end.distance = 0.0f;
     if (!TakeStep(step, cell, &edge->index))
         return end;
 

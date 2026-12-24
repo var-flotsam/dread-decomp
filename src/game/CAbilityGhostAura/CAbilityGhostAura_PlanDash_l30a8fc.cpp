@@ -251,7 +251,9 @@ static inline void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTr
         for (;;) {
         }
     UnkGhostAuraTrailPoint_l308a90* p;
-    if (cap < new_capacity) {
+    if (cap >= new_capacity) {
+        p = trail->data;
+    } else {
         p = static_cast<UnkGhostAuraTrailPoint_l308a90*>(
             trail->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l308a90), 8, trail->flags));
         if (trail->data) {
@@ -264,8 +266,6 @@ static inline void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTr
         n = trail->count;
         trail->data = p;
         trail->capacity = new_capacity;
-    } else {
-        p = trail->data;
     }
     new (&p[n]) UnkGhostAuraTrailPoint_l308a90(value);
     ++trail->count;
@@ -308,9 +308,9 @@ static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
     return qid;
 }
 
-// Whether the player's input has a steering axis: the function returns a bool, which its declaration calls a u8.
+// Whether the player's input has a steering axis.
 static inline bool IsSteering(char* input) {
-    return reinterpret_cast<bool (*)(char*)>(fn_7100f0e228)(input);
+    return fn_7100f0e228(input);
 }
 
 // Whether the player steers against the dash's direction.

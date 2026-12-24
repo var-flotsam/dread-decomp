@@ -44,7 +44,7 @@ void fn_7100e2dad4(void* manager, base::global::CStrId* item, base::math::Vector
                    UnkDropOwner_7c02dc owner, f32 g, f32 h, f32 field_0x490, f32 field_0x494, f32 amount,
                    f32 field_0x48c, UnkDropTable* table, void* linked, const void* velocity, bool a, bool b, bool e,
                    u8 mode, bool field_0x4e8, u32 field_0x498, void* i, const base::global::CStrId* j, bool f,
-                    base::core::CAssetLink* link0, base::core::CAssetLink* link1, base::core::CAssetLink* link2);
+                   base::core::CAssetLink* link0, base::core::CAssetLink* link1, base::core::CAssetLink* link2);
 
 // The header types these as words; here they are passed on as floats.
 inline f32 AsFloat_l7c02dc(const u32& bits) {
