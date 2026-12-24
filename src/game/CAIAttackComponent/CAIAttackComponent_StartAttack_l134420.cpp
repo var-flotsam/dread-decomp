@@ -8,6 +8,8 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
+#include <new>
+
 using base::global::CStrId;
 
 struct UnkAIAttackEntry_l134420 {
@@ -25,8 +27,21 @@ struct UnkAIAttackAI_l134420 {
     }
 };
 
+// The id an attack starts under: a given one, or the attack's own.
+struct UnkAIAttackId_l134420 : CStrId {
+    explicit UnkAIAttackId_l134420(const CStrId& given) : CStrId(BuiltOutOfLine()) {
+        data = given.data;
+        if (&g_string_pool->empty != data)
+            ++data->ref_count;
+    }
+    // Built in place by the call.
+    UnkAIAttackId_l134420(UnkGoliathXSlamAttack_b58a3* attack, UnkActor* owner) : CStrId(BuiltOutOfLine()) {
+        new (this) CStrId(CAttack_MakeIdWithAnimState(attack, owner));
+    }
+};
+
 // The component, as this function reads it (the header's placeholder name for it).
-struct UnkCommanderPlayer_b67a2 {
+struct UnkAttackPlayer_l134420 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkActor* owner;  // 0x30
@@ -36,20 +51,20 @@ struct UnkCommanderPlayer_b67a2 {
     UnkAIAttackEntry_l134420* field_0x1a0;
     bool field_0x1a8;
 
-    bool vf_0x168(const CStrId* id, bool flag, bool arg3, u32 arg4, f32 arg5) {
-        return reinterpret_cast<bool (*)(UnkCommanderPlayer_b67a2*, const CStrId*, bool, bool, u32, f32)>(
+    bool vf_0x168(const CStrId& id, bool flag, bool arg3, u32 arg4, f32 arg5) {
+        return reinterpret_cast<bool (*)(UnkAttackPlayer_l134420*, const CStrId&, bool, bool, u32, f32)>(
             vtable[0x168 / 8])(this, id, flag, arg3, arg4, arg5);
     }
-    bool vf_0x170(const CStrId* id, bool flag) {
-        return reinterpret_cast<bool (*)(UnkCommanderPlayer_b67a2*, const CStrId*, bool)>(vtable[0x170 / 8])(
+    bool vf_0x170(const CStrId& id, bool flag) {
+        return reinterpret_cast<bool (*)(UnkAttackPlayer_l134420*, const CStrId&, bool)>(vtable[0x170 / 8])(
             this, id, flag);
     }
-    void vf_0x1c0() { reinterpret_cast<void (*)(UnkCommanderPlayer_b67a2*)>(vtable[0x1c0 / 8])(this); }
+    void vf_0x1c0() { reinterpret_cast<void (*)(UnkAttackPlayer_l134420*)>(vtable[0x1c0 / 8])(this); }
 
     // Starts the attack by its id; the empty id starts it without one.
     bool StartWith(UnkAIAttackEntry_l134420* entry, const CStrId& id, bool flag, u32 arg3, f32 arg5) {
-        if (&g_string_pool->empty != id.data) {
-            if (!vf_0x168(&id, flag, false, arg3, arg5))
+        if (id.data != &g_string_pool->empty) {
+            if (!vf_0x168(id, flag, false, arg3, arg5))
                 return false;
             field_0x1a0 = entry;
             field_0x1a8 = false;
@@ -64,34 +79,20 @@ struct UnkCommanderPlayer_b67a2 {
     }
 };
 
-// The given id, or the attack's own.
-static inline CStrId IdOrOwn(const CStrId* name, UnkGoliathXSlamAttack_b58a3* attack, UnkActor* owner) {
-    if (name)
-        return *name;
-    return CAttack_MakeIdWithAnimState(attack, owner);
-}
-
-bool fn_7101134420(UnkCommanderPlayer_b67a2* player, void* entry, bool flag, u32 arg3, const CStrId* name,
+bool fn_7101134420(UnkCommanderPlayer_b67a2* component, void* entry, bool flag, u32 arg3, const CStrId* name,
                    f32 arg5) {
+    UnkAttackPlayer_l134420* player = reinterpret_cast<UnkAttackPlayer_l134420*>(component);
     if (!entry)
         return false;
     void* ai = player->owner->field_0x218;
     if (ai && fn_71010cc3a4(ai) == 2)
         return false;
     UnkGoliathXSlamAttack_b58a3* attack = static_cast<UnkGoliathXSlamAttack_b58a3*>(entry);
-    bool allowed;
-    {
-        CStrId id = CAttack_MakeIdWithAnimState(attack, player->owner);
-        allowed = player->vf_0x170(&id, flag);
-    }
-    if (!allowed)
+    if (!player->vf_0x170(CAttack_MakeIdWithAnimState(attack, player->owner), flag))
         return false;
-    bool started;
-    {
-        CStrId id = IdOrOwn(name, attack, player->owner);
-        started = player->StartWith(static_cast<UnkAIAttackEntry_l134420*>(entry), id, flag, arg3, arg5);
-    }
-    if (!started)
+    if (!player->StartWith(static_cast<UnkAIAttackEntry_l134420*>(entry),
+                           name ? UnkAIAttackId_l134420(*name) : UnkAIAttackId_l134420(attack, player->owner), flag,
+                           arg3, arg5))
         return false;
     if (auto* owner_ai = static_cast<UnkAIAttackAI_l134420*>(player->owner->field_0x240))
         owner_ai->vf_0x288(static_cast<UnkAIAttackEntry_l134420*>(entry));

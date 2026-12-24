@@ -274,7 +274,6 @@ static inline void SetMove(UnkMovement_l9e1714* self, const Vector3& wanted, con
     }
 }
 
-
 // Jumps, unless a track says to ignore it, and maybe to keep it for later.
 static inline void StartJump(UnkMovement_l9e1714* self) {
     UnkTrackQuery found = {fn_7100d0dbe8(), nullptr, -1.0f};
@@ -294,15 +293,15 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     UnkInputState_l9e1714& input = self->input;
 
     const UnkInput_l9e1714* pad = self->owner->input;
-    UnkStickDir_l9e1714 stick = pad ? pad->stick.dir : UnkStickDir_l9e1714(0.0f, 0.0f);
     f32 stick_length = pad ? pad->stick.length : 0.0f;
+    UnkStickDir_l9e1714 stick = pad ? pad->stick.dir : UnkStickDir_l9e1714(0.0f, 0.0f);
 
     if (self->push > 0.0f) {
-        bool centred = IsNear(stick.x, 0.0f);
+        const bool centred = IsNear(stick.x, 0.0f);
         if (stick.x < 0.0f || centred)
             self->push = 0.0f;
     } else if (self->push < 0.0f) {
-        bool centred = IsNear(stick.x, 0.0f);
+        const bool centred = IsNear(stick.x, 0.0f);
         if (stick.x > 0.0f || centred)
             self->push = 0.0f;
     }
@@ -324,7 +323,7 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     bool down = false;
     bool jump = false;
     bool turn = false;
-    for (u64 i = 0; i < self->event_count; ++i) {
+    for (u32 i = 0; i < self->event_count; ++i) {
         const UnkButtonEvent_l9e1714& event = self->events[i];
         turn = turn || StartsMove(self, event);
         switch (event.type) {
@@ -361,7 +360,10 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
 
     input.jump_released = released;
     f32& hold = input.hold;
-    hold = released ? hold + dt : 0.0f;
+    if (released)
+        hold += dt;
+    else
+        hold = 0.0f;
     if (input.buffered_jump > 0.0f && self->field_0x3a8 && !input.buffer_jump &&
         (!self->owner->input || !fn_71008723fc(self->owner->input, UnkButtonEvent_l9e1714::kJump))) {
         jump = true;
@@ -372,21 +374,24 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     if (!IsNear(stick_length, 0.0f))
         angle = atan2f(stick.y, fabsf(stick.x));
 
-    // The body moves when the angle is within the aim's own limits, or the tunable's.
-    bool moves = false;
+    // The body moves when the angle is within the aim's own limits, or the tunable's when it has none.
     f32 speed = 0.0f;
     f32 high = 0.0f;
     f32 low = 0.0f;
-    if (self->owner->gun && fn_7100345180(self->owner->gun, &high, &low)
-            ? angle <= high && angle >= low
-            : angle <= AimLimits().high && angle >= AimLimits().low) {
+    bool moves = false;
+    if (self->owner->gun && fn_7100345180(self->owner->gun, &high, &low)) {
+        if (angle <= high && angle >= low)
+            moves = true;
+    } else if (angle <= AimLimits().high && angle >= AimLimits().low) {
+        moves = true;
+    }
+    if (moves) {
         wanted = stick.x > 0.0f ? Vector3(1.0f, 0.0f, 0.0f) : Vector3(-1.0f, 0.0f, 0.0f);
         speed = 1.0f;
         if ((self->HasTrack(fn_7100cf3a18) && angle < AimLimits().crouch) ||
             (!self->on_ground && self->owner->gun &&
              self->owner->gun->last_shot + 0.04f > g_unk_7101d47310->field_0x2444))
             speed = 0.0f;
-        moves = true;
         turn = true;
     }
 

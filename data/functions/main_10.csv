@@ -4375,7 +4375,7 @@ address,size,name,name_source,subsystem,status
 0x71010da750,88,fn_71010da750,unknown,game/player?,O
 0x71010da7a8,64,fn_71010da7a8,unknown,game/player?,O
 0x71010da7e8,400,fn_71010da7e8,unknown,game/player?,O
-0x71010da978,1160,fn_71010da978,unknown,game/player?,U
+0x71010da978,1160,fn_71010da978,unknown,game/player?,O
 0x71010dae00,100,fn_71010dae00,unknown,game/player?,O
 0x71010dae64,16,fn_71010dae64,unknown,game/player?,O
 0x71010dae74,12,fn_71010dae74,unknown,game/player?,O
@@ -4858,7 +4858,7 @@ address,size,name,name_source,subsystem,status
 0x71010f7d90,380,CAIComponent_DescribeAddIdleLogicPath,inferred,game/ai?,O
 0x71010f7f0c,180,CAIComponent_DescribeAddBlackboardParam,inferred,game/ai?,O
 0x71010f7fc0,380,CAIComponent_DescribeSetter_m_bIgnoreAttack,inferred,game/ai?,O
-0x71010f813c,1736,fn_71010f813c,unknown,game/ai?,U
+0x71010f813c,1736,fn_71010f813c,unknown,game/ai?,O
 0x71010f8804,300,fn_71010f8804,unknown,unknown,O
 0x71010f8930,280,fn_71010f8930,unknown,unknown,O
 0x71010f8a48,336,fn_71010f8a48,unknown,unknown,O

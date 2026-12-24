@@ -3,6 +3,7 @@
 // owner's life component. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
+#include "base/reflection/UnkReflStatics.h"
 #include "game/CGrabComponent.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/UnkTU1370.h"
@@ -79,18 +80,21 @@ struct UnkRecover_l0da978 {
     u8 pad_0x3a9[0x417];
     UnkRecoverAnim_l0da978* anim;  // 0x7c0
     u8 pad_0x7c8[0x10e8];
-    bool active;          // 0x18b0
-    f32 progress;         // 0x18b4
-    f32 elapsed;          // 0x18b8
-    f32 duration;         // 0x18bc
+    bool active;   // 0x18b0
+    f32 progress;  // 0x18b4
+    f32 elapsed;   // 0x18b8
+    f32 duration;  // 0x18bc
     f32 field_0x18c0;
-    f32 damage_timer;     // 0x18c4
-    f32 damage;           // 0x18c8
-    f32 quiet_time;       // 0x18cc
+    f32 damage_timer;  // 0x18c4
+    f32 damage;        // 0x18c8
+    f32 quiet_time;    // 0x18cc
     bool field_0x18d0;
     u8 pad_0x18d1[0x3f];
     UnkRecoverEntry_l0da978 entries[120];  // 0x1910
-    s32 entry_count;                       // 0x2270
+    u32 entry_count;                       // 0x2270
+
+    bool IsAnimated() const { return field_0x3a8; }
+    const UnkRecoverEntry_l0da978& Entry(s32 index) const { return entries[index]; }
 };
 static_assert(__builtin_offsetof(UnkRecover_l0da978, anim) == 0x7c0, "UnkRecover_l0da978 layout");
 static_assert(__builtin_offsetof(UnkRecover_l0da978, active) == 0x18b0, "UnkRecover_l0da978 layout");
@@ -116,8 +120,17 @@ static inline bool IsQuietKind(s32 kind) {
     }
 }
 
+// Sends the owner's timeline the id of the current animation.
+static inline void SendStart_l0da978(UnkRecover_l0da978* self) {
+    if (UnkTimelineComponent* timeline = self->owner->timeline) {
+        u64 id = self->anim->inner->id;
+        base::reflection::UnkReflTypeIdArg mask;
+        mask.id = base::global::timeline::AllLayers().bits;
+        fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
+    }
+}
+
 void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
-    alignas(8) u32 layers;
     UnkPlayerMovementD_b0204* movement = reinterpret_cast<UnkPlayerMovementD_b0204*>(self);
     if (!self->active) {
         self->elapsed += dt;
@@ -127,23 +140,18 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
     if (!self->active)
         return;
 
-    if (self->field_0x3a8 || self->field_0x18d0) {
-        if (self->progress == 0.0f) {
-            UnkTimelineComponent* timeline;
-            if (self->field_0x3a8 && (timeline = self->owner->timeline)) {
-                u64 id = self->anim->inner->id;
-                layers = base::global::timeline::AllLayers().bits;
-                fn_7100a2cb7c(timeline, &id, &layers, false, -1.0f);
-            }
-        }
+    if (self->IsAnimated() || self->field_0x18d0) {
+        if (self->progress == 0.0f && self->IsAnimated())
+            SendStart_l0da978(self);
 
         self->quiet_time += dt;
-        for (s32 i = 0; i != self->entry_count; ++i) {
-            if (!IsQuietKind(self->entries[i].kind)) {
+        for (u32 i = 0; self->entry_count != i; ++i) {
+            if (!IsQuietKind(self->Entry(i).kind)) {
                 self->quiet_time = 0.0f;
                 if (UnkTimelineComponent* timeline = self->owner->timeline) {
-                    u32 mask = base::global::timeline::AllLayers().bits;
-                    fn_7100a2cb7c(timeline, &g_unk_710164cf18, &mask, false, -1.0f);
+                    base::reflection::UnkReflTypeIdArg mask;
+                    mask.id = base::global::timeline::AllLayers().bits;
+                    fn_7100a2cb7c(timeline, &g_unk_710164cf18, &mask.id, false, -1.0f);
                 }
                 break;
             }

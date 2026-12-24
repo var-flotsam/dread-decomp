@@ -159,8 +159,8 @@ struct UnkFaceParams_l631650 {
     u32 field_0x18;
     bool field_0x1c;
     u8 pad_0x1d[3];
-    void* context;   // 0x20
-    void* callback;  // 0x28
+    void* context;      // 0x20
+    void* callback;     // 0x28
     bool has_callback;  // 0x30
     u8 pad_0x31[3];
     u32 kind;  // 0x34
@@ -344,7 +344,8 @@ void fn_7100631650(UnkPoisonFlyDive_l6325d0* self) {
     CVector3D step = toTarget;
     u8* registry = DiveRegistry();
     const f32 radius = self->owner->field_0x37c;
-    const UnkPoisonFlyTunable_l631650& tunable = static_cast<const UnkPoisonFlyTunable_l631650&>(g_tunable_char_class_poison_fly_ai_component);
+    const UnkPoisonFlyTunable_l631650& tunable =
+        static_cast<const UnkPoisonFlyTunable_l631650&>(g_tunable_char_class_poison_fly_ai_component);
     const f32 distanceSq = LengthSq(toTarget);
     const f32 back = tunable.back_distance;
     const f32 near = tunable.near_distance;
@@ -360,53 +361,52 @@ void fn_7100631650(UnkPoisonFlyDive_l6325d0* self) {
     const bool isNear = distanceSq < near * near;
     const bool closing = isNear && sameSide;
     const f32 reach = radius * 2.0f;
-    const bool crowded = distanceSq < backSq || nearestSq < reach * reach;
-    if (!(taken || crowded || closing)) {
+    if (taken || distanceSq < backSq || nearestSq < reach * reach || closing) {
+        const CVector3D direction = toTarget * (1.0f / (sqrtf(distanceSq) + 0.0001f));
+        const f32 minMoveSq = tunable.min_move * tunable.min_move;
+        void* navigation = self->owner->field_0x298;
+        UnkGotoParams_l631650 params;
+        CVector3D point;
+        CVector2D from;
+        const CVector3D& side = direction.x > 0.0f ? g_unk_710164a35c : g_unk_710164a368;
+        {
+            const CVector3D position = Position(self->owner);
+            point = position - direction * back;
+            fn_710007b430(&from, &position);
+        }
+        step = point - To3D(from);
+        self->field_0x58 = false;
+
+        UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
+        UnkBvhTree* tree = sub ? static_cast<UnkBvhTree*>(sub->field_0x820) : nullptr;
+        UnkPoisonFlyMovement_l631650* movement =
+            static_cast<UnkPoisonFlyMovement_l631650*>(self->owner->field_0x218);
+        const u32 layers = movement->layers;
+        UnkSegmentQuery_l632aac query(Position(self->owner));
+        if (Sweep(tree, layers, fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)), step, &query)) {
+            CVector2D hit;
+            fn_710007b430(&hit, reinterpret_cast<const CVector3D*>(&query.hit.point));
+            if (LengthSq(hit - from) < backSq) {
+                Normalize(step);
+                point = To3D(hit) - step * self->owner->field_0x37c * 2.0f;
+            }
+        }
+
+        if (PlanarDistanceSq(from, point) >= minMoveSq) {
+            params.field_0x3d = false;
+            params.field_0x3e = true;
+            const UnkPointTarget_l631650 pointTarget(point);
+            params.field_0x18 = tunable.field_0x34;
+            params.field_0x1c = true;
+            params.SetSide(side);
+            params.field_0x88 = true;
+            params.SetValue(fn_7100701c54(), &pointTarget);
+            fn_71006f4b0c(navigation, &params, 1);
+        }
+    } else {
         const UnkActor* other = fn_7100d7c990(self->owner);
         const UnkActor* owner = self->owner;
         Face(owner->field_0x298,
              other->field_0x44 - owner->field_0x44 > 0.0f ? g_unk_710164a35c : g_unk_710164a368);
-        return;
-    }
-
-    const CVector3D direction = toTarget * (1.0f / (sqrtf(distanceSq) + 0.0001f));
-    const f32 minMoveSq = tunable.min_move * tunable.min_move;
-    void* navigation = self->owner->field_0x298;
-    UnkGotoParams_l631650 params;
-    CVector3D point;
-    CVector2D from;
-    const CVector3D& side = direction.x > 0.0f ? g_unk_710164a35c : g_unk_710164a368;
-    {
-        const CVector3D position = Position(self->owner);
-        point = position - direction * back;
-        fn_710007b430(&from, &position);
-    }
-    step = point - To3D(from);
-    self->field_0x58 = false;
-
-    UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
-    UnkBvhTree* tree = sub ? static_cast<UnkBvhTree*>(sub->field_0x820) : nullptr;
-    UnkPoisonFlyMovement_l631650* movement = static_cast<UnkPoisonFlyMovement_l631650*>(self->owner->field_0x218);
-    const u32 layers = movement->layers;
-    UnkSegmentQuery_l632aac query(Position(self->owner));
-    if (Sweep(tree, layers, fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)), step, &query)) {
-        CVector2D hit;
-        fn_710007b430(&hit, reinterpret_cast<const CVector3D*>(&query.hit.point));
-        if (LengthSq(hit - from) < backSq) {
-            Normalize(step);
-            point = To3D(hit) - step * self->owner->field_0x37c * 2.0f;
-        }
-    }
-
-    if (PlanarDistanceSq(from, point) >= minMoveSq) {
-        params.field_0x3d = false;
-        params.field_0x3e = true;
-        const UnkPointTarget_l631650 pointTarget(point);
-        params.field_0x18 = tunable.field_0x34;
-        params.field_0x1c = true;
-        params.SetSide(side);
-        params.field_0x88 = true;
-        params.SetValue(fn_7100701c54(), &pointTarget);
-        fn_71006f4b0c(navigation, &params, 1);
     }
 }

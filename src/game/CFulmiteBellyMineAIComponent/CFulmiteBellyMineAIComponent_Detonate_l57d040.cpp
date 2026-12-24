@@ -23,6 +23,7 @@
 #include "types.h"
 
 using base::global::CStrId;
+using base::math::CVector3D;
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726e4740;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726e4748;
@@ -40,11 +41,7 @@ struct UnkInfesterAI_l57d040 {
     bool field_0x146e1;
 };
 
-struct UnkInfester_l57d040 {
-    u8 pad_0x0[0x240];
-    UnkInfesterAI_l57d040* ai;  // 0x240
-};
-
+// The mine's tunables, seen through the members this function reads.
 struct UnkBellyMineTunable_l57d040 {
     u8 pad_0x0[0x510];
     f32 radius;  // 0x510
@@ -58,21 +55,43 @@ struct UnkAttackTunables_l57d040 {
     f32 explosion_damage;  // 0x438
 };
 
-struct UnkBellyMineAI_b60 {
+struct UnkBellyMineAI_b60;
+struct UnkBellyMineDef_l57c914;
+struct UnkMovement_71010d08d4;
+
+struct UnkBellyMineState_l57c914 {
+    UnkMovement_71010d08d4* movement;  // 0x146c8
+    UnkBellyMineDef_l57c914* def;      // 0x146d0
+    u8 sound[0x10];                    // 0x146d8
+    f32 fuse;                          // 0x146e8
+    f32 elapsed;                       // 0x146ec
+    UnkActor* carrier;                 // 0x146f0
+    bool done;                         // 0x146f8
+    bool field_0x146f9;
+    bool armed;      // 0x146fa
+    bool pending_b;  // 0x146fb
+    bool pending_c;  // 0x146fc
+    u8 pad_0x146fd[3];
+    u8 move[0xc];       // 0x14700
+    bool pending_move;  // 0x1470c
+    u8 pad_0x1470d[0x27];
+    f32 still_time;  // 0x14734
+    CVector3D home;  // 0x14738
+    u8 pad_0x14744[0xc];
+    bool warned;    // 0x14750
+    bool in_shape;  // 0x14751
+    f32 beep_time;  // 0x14754
+};
+static_assert(sizeof(UnkBellyMineState_l57c914) == 0x90, "layout");
+
+struct UnkBellyMineAI_l57c914 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x146d0 - 0x38];
-    UnkBellyMineTunable_l57d040* tunable;  // 0x146d0
-    u8 pad_0x146d8[0x146f0 - 0x146d8];
-    UnkInfester_l57d040* infester;  // 0x146f0
-    bool done;                      // 0x146f8
-    bool field_0x146f9;
+    u8 pad_0x38[0x146c8 - 0x38];
+    UnkBellyMineState_l57c914 state;  // 0x146c8
 };
-static_assert(__builtin_offsetof(UnkBellyMineAI_b60, infester) == 0x146f0, "layout");
 
 void fn_710057df04(UnkBellyMineAI_b60* self, bool flag);
-bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
-                   u32 mask, UnkObjB_b189* skip);
 
 struct UnkPoint_l57d040 {
     f32 x;
@@ -121,33 +140,18 @@ static inline UnkSubAreaMgr_b190* SubAreaManager_l57d040() {
     return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
-// Whether one of the sub-areas at the mine's position is the current one.
-static inline bool IsInCurrentSubArea_l57d040(UnkBellyMineAI_b60* self) {
-    if (!SubAreaManager_l57d040()->field_0x3f0)
-        return false;
-    base::global::CRntVector<UnkRecB_b189*> areas(0xf);
-    bool found = false;
-    UnkSubAreaMgr_b190* manager = SubAreaManager_l57d040();
-    UnkActor* actor = self->owner;
-    base::math::CVector2D flat;
-    {
-        const f32 x = actor->field_0x44;
-        const f32 y = actor->field_0x54;
-        const f32 z = actor->field_0x64;
-        base::math::CVector3D position = {x, y, z};
-        fn_710007b430(&flat, &position);
-    }
-    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &flat, 4, nullptr)) {
-        bool same = false;
-        for (auto it = areas.begin(), end = areas.end(); it != end && !same; ++it) {
-            auto* area = reinterpret_cast<UnkSubArea*>(*it);
-            same = area->field_0x0 == SubAreaManager_l57d040()->field_0x3f0->field_0x0;
-            if (same)
-                found = true;
-        }
-    }
-    areas.Free();
-    return found;
+static inline bool IsCurrent_l57d040(const UnkRecB_b189* area) {
+    return reinterpret_cast<const UnkSubArea*>(area)->field_0x0 == SubAreaManager_l57d040()->field_0x3f0->field_0x0;
+}
+
+static inline base::math::CVector3D PositionOf_l57d040(const UnkActor* actor) {
+    return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
+template <u32 N>
+static inline void Clear_l57d040(u8 (&bytes)[N]) {
+    for (u8& byte : bytes)
+        byte = 0;
 }
 
 // Sets the explosion's effect and returns the damage that goes with it.
@@ -162,22 +166,42 @@ static inline void SetAll_l57d040(UnkTimelineComponent* timeline, UnkBellyMineKe
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(key), &mask.id, false, -1.0f);
 }
 
-// CLEANUP(steering): fixed-store: the parameter block's zeroed runs written as single wide stores
-void fn_710057d040(UnkBellyMineAI_b60* self, bool keep) {
-    if (self->done)
+void fn_710057d040(UnkBellyMineAI_l57c914* self, bool keep) {
+    if (self->state.done)
         return;
-    UnkBellyMineTunable_l57d040* const& tunable = self->tunable;
+    UnkBellyMineDef_l57c914* const& def = self->state.def;
     if (!keep)
-        self->field_0x146f9 = true;
-    if (!IsInCurrentSubArea_l57d040(self)) {
-        fn_710057df04(self, true);
+        self->state.field_0x146f9 = true;
+
+    // Inside when one of the sub-areas at the mine's position is the current one.
+    bool inside = false;
+    if (SubAreaManager_l57d040()->field_0x3f0) {
+        base::global::CRntVector<UnkRecB_b189*> areas(0xf);
+        UnkSubAreaMgr_b190* manager = SubAreaManager_l57d040();
+        base::math::CVector2D flat;
+        {
+            base::math::CVector3D position = PositionOf_l57d040(self->owner);
+            fn_710007b430(&flat, &position);
+        }
+        if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &flat, 4, nullptr)) {
+            bool done = false;
+            for (UnkRecB_b189 **it = areas.data, **end = it + areas.count; !done && it != end; ++it) {
+                done = IsCurrent_l57d040(*it);
+                if (done)
+                    inside = true;
+            }
+        }
+        areas.Free();
+    }
+    if (!inside) {
+        fn_710057df04(reinterpret_cast<UnkBellyMineAI_b60*>(self), true);
         return;
     }
 
     UnkParams params;
     params.field_0x1c = 0;
-    __builtin_memset(params.field_0x8, 0, 13);
-    __builtin_memset(params.field_0x20, 0, 16);
+    Clear_l57d040(params.field_0x8);
+    Clear_l57d040(params.field_0x20);
     params.field_0x30 = 0;
     params.field_0x34 = 5;
     params.vtable = g_unk_7101a25b10 + 2;
@@ -186,7 +210,7 @@ void fn_710057d040(UnkBellyMineAI_b60* self, bool keep) {
     params.pad_0x3a = 1;
     params.field_0x3b = 1;
     fn_71006f4b0c(self->owner->field_0x298, &params, 0);
-    self->done = true;
+    self->state.done = true;
 
     UnkShockWaveDesc_l57d040 desc;
     AssignRef(&desc.owner, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
@@ -195,7 +219,7 @@ void fn_710057d040(UnkBellyMineAI_b60* self, bool keep) {
     UnkPoint_l57d040 position = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
     desc.position = position;
     desc.field_0x120 = false;
-    const UnkBellyMineTunable_l57d040* values = tunable;
+    const auto* values = reinterpret_cast<const UnkBellyMineTunable_l57d040*>(def);
     desc.radius = values->radius;
     desc.field_0x130 = values->field_0x514;
     desc.field_0x134 = values->field_0x518;
@@ -208,7 +232,7 @@ void fn_710057d040(UnkBellyMineAI_b60* self, bool keep) {
         SetAll_l57d040(timeline, &g_unk_7101649f78);
         fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(&g_unk_7101649f70));
     }
-    UnkInfesterAI_l57d040* ai = self->infester->ai;
+    auto* ai = static_cast<UnkInfesterAI_l57d040*>(self->state.carrier->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005ca678()))
         ai->field_0x146e1 = false;
 }

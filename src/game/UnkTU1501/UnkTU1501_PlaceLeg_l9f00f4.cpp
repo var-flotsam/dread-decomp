@@ -2,6 +2,9 @@
 // the leg control's offset and turn it to the floor's slope, and adds them, by the control's weight, to the hip's, the
 // knee's and the foot's matrices. Names and layouts are placeholders.
 #include "base/UnkMatrix44Words.h"
+#include "base/UnkNoArg.h"
+#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -14,6 +17,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
@@ -57,7 +61,7 @@ struct UnkLegControl_l9f00f4 {
     u8 pad_0x94[4];
     WeakHandle* floor;     // 0x98
     u8 pad_0xa0[0xc4 - 0xa0];
-    Vector3 normal;  // 0xc4
+    CVector3D normal;  // 0xc4
 };
 static_assert(__builtin_offsetof(UnkLegControl_l9f00f4, normal) == 0xc4, "layout");
 
@@ -122,14 +126,24 @@ static inline Matrix44 ToMatrix(const UnkQuat_7100079e70& q) {
     return m;
 }
 
-// The angle between two directions in the plane, positive when `b` is to the left of `a`.
-static inline f32 SignedAngle(const Vector3& a, const Vector3& b) {
-    f32 side = Cross(a, b).z >= 0.0f ? 1.0f : -1.0f;
-    return acosf(Clamp(Dot(a, b), -1.0f, 1.0f)) * side;
+// The angle from straight up to the floor's normal.
+inline f32 NormalAngle_l9f00f4(const CVector3D& normal) {
+    CVector3D up = {0.0f, 1.0f, 0.0f};
+    f32 side = base::math::Cross(normal, up).z >= 0.0f ? 1.0f : -1.0f;
+    f32 cosine = base::math::Dot(normal, up);
+    return acosf(Clamp(cosine, -1.0f, 1.0f)) * side;
 }
 
 static inline Matrix44 BoneMatrix(UnkBoneSet_b0261* bones, u64 id, void* matrices) {
     return fn_710019bb08(bones, &id, matrices);
+}
+
+// The angles that bring the end of a limb to `target`; the solver does not read its first argument.
+static inline void SolveLimb(Vector3* target, const Matrix44* root, const Matrix44* middle, const Matrix44* end,
+                             f32 twist, Vector3* root_angles, Vector3* middle_angles, Vector3* end_angles) {
+    reinterpret_cast<void (*)(UnkNoArg, Vector3*, const Matrix44*, const Matrix44*, const Matrix44*, f32, Vector3*,
+                              Vector3*, Vector3*)>(fn_71009ee6c0)(UnkNoArg(), target, root, middle, end, twist,
+                                                                  root_angles, middle_angles, end_angles);
 }
 
 // Turns a matrix by three angles, before what it does already.
@@ -175,13 +189,13 @@ void fn_71009f00f4(UnkLegMovement_l9f00f4* self, base::reflection::ReflectedObje
             Vector3 offset(leg->offset.x, height, leg->offset.z);
             if (!IsNear(height, 0.0f)) {
                 target = offset + Translation(foot_world);
-                fn_71009ee6c0(self, &target, &hip_world, &knee_world, &foot_world, leg->twist, &hip_angles,
-                              &knee_angles, &foot_angles);
+                SolveLimb(&target, &hip_world, &knee_world, &foot_world, leg->twist, &hip_angles, &knee_angles,
+                          &foot_angles);
             }
 
             f32 highest = leg->def->highest_slope;
             f32 lowest = -leg->def->lowest_slope;
-            f32 slope = Clamp(SignedAngle(leg->normal, Vector3(0.0f, 1.0f, 0.0f)), lowest, highest);
+            f32 slope = Clamp(NormalAngle_l9f00f4(leg->normal), lowest, highest);
             if (!IsNear(slope, 0.0f)) {
                 UnkQuat_7100079e70 lean =
                     fn_7100079e70(Rotate(Inverse(Rotation(foot_world)), g_unk_710164b4a0), slope);

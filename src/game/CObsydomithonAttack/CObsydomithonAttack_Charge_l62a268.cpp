@@ -16,11 +16,12 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkObsydomithonCheck_b0119;
+struct UnkObsydomithonAttack_l62a3e8;
 
 extern CStrId g_unk_71726f8e00 __attribute__((visibility("hidden")));
 
-const base::reflection::CClass* fn_7100c41d18();  // CCharClassObsydomithonChargePoseTrack::refl_GetClass
 bool fn_71006298d4(UnkObsydomithonCheck_b0119* self);
+void fn_710062a3e8(UnkObsydomithonAttack_l62a3e8* self, bool flag);
 
 struct UnkObsydomithonOwner_l62a268 {
     u8 pad_0x0[0x220];
@@ -37,22 +38,19 @@ struct UnkObsydomithonAttack_l62a268 {
     s32 field_0x54;
 };
 
-void fn_710062a3e8(UnkObsydomithonAttack_l62a268* self, bool restart);
-
 // The object when it is an Obsydomithon AI component, else null.
 static inline ReflectedObject* AsObsydomithon(ReflectedObject* object) {
     return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710062c51c()) ? object : nullptr;
 }
 
 // Has the AI, if there is one, play `action` on the full body, in mode 2.
-static inline bool Play_l62a268(ReflectedObject* ai, const CStrId* action) {
+static inline bool Play_l62a268(UnkInPathPatrolAI_l38ce9c* ai, const CStrId* action) {
     if (!ai)
         return false;
     u64 track = GameManagerIdTable().field_0x10c0.data->Key();  // "FullBody"
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
-    return fn_7101110964(reinterpret_cast<UnkInPathPatrolAI_l38ce9c*>(ai), action,
-                         reinterpret_cast<const UnkAnimKey_l38ce9c*>(&track),
+    return fn_7101110964(ai, action, reinterpret_cast<const UnkAnimKey_l38ce9c*>(&track),
                          reinterpret_cast<const UnkAnimFlags_l38ce9c*>(&mode), -1.0f, 0.0f);
 }
 
@@ -64,7 +62,7 @@ void fn_710062a268(void* attack, bool restart) {
         return;
     bool inReach = fn_71006298d4(reinterpret_cast<UnkObsydomithonCheck_b0119*>(self));
     if (fn_710117b348(charClass, fn_7100c41d18())) {
-        if (inReach && Play_l62a268(obsydomithon, &g_unk_71726f8e00)) {
+        if (inReach && Play_l62a268(reinterpret_cast<UnkInPathPatrolAI_l38ce9c*>(obsydomithon), &g_unk_71726f8e00)) {
             self->field_0x54 = 1;
             return;
         }
@@ -74,5 +72,5 @@ void fn_710062a268(void* attack, bool restart) {
         if (self->state == 1 && inReach)
             return;
     }
-    fn_710062a3e8(self, restart);
+    fn_710062a3e8(reinterpret_cast<UnkObsydomithonAttack_l62a3e8*>(self), restart);
 }

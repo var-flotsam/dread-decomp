@@ -3067,7 +3067,7 @@ address,size,name,name_source,subsystem,status
 0x71009a64cc,4240,fn_71009a64cc,unknown,game/player?,O
 0x71009a755c,304,fn_71009a755c,unknown,game/player?,O
 0x71009a768c,848,fn_71009a768c,unknown,game/player?,O
-0x71009a79dc,1536,fn_71009a79dc,unknown,game/player?,U
+0x71009a79dc,1536,fn_71009a79dc,unknown,game/player?,O
 0x71009a7fdc,924,fn_71009a7fdc,unknown,game/player?,O
 0x71009a8378,740,fn_71009a8378,unknown,game/player?,O
 0x71009a865c,128,fn_71009a865c,unknown,game/player?,O
@@ -4379,7 +4379,7 @@ address,size,name,name_source,subsystem,status
 0x71009ef0e4,44,fn_71009ef0e4,unknown,game/player?,O
 0x71009ef110,3724,fn_71009ef110,unknown,game/player?,O
 0x71009eff9c,344,fn_71009eff9c,unknown,game/player?,O
-0x71009f00f4,1764,fn_71009f00f4,unknown,game/player?,U
+0x71009f00f4,1764,fn_71009f00f4,unknown,game/player?,O
 0x71009f07d8,16,fn_71009f07d8,unknown,game/player?,O
 0x71009f07e8,768,fn_71009f07e8,unknown,game/player?,O
 0x71009f0ae8,28,CSamusMovement::refl_GetDynamicClass,reflection,game/player,O
