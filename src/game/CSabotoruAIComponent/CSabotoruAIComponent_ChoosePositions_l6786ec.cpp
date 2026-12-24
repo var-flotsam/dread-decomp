@@ -1,6 +1,6 @@
-// CSabotoruAIComponent's unit (tools/tu_map.py): chooses where the Sabotoru goes. Reads the lengths of two of its
-// motions, takes the door of its spawn point and the nearer end of its path to it, picks a home position (from the
-// path search, or the farther end) and writes them to the blackboard. Names and layouts are placeholders.
+// CSabotoruAIComponent's unit (tools/tu_map.py): fills in the positions the Sabotoru's blackboard holds. Keeps the
+// lengths of two of its motions, takes the door of its spawn point, the end of the polygon at +0x68 nearer to it and
+// a home position (from fn_710035e8d8, or the farther end). Names and layouts are placeholders.
 #include <math.h>
 #include <string.h>
 
@@ -92,27 +92,26 @@ static_assert(__builtin_offsetof(UnkSpawnPoint_l6786ec, home_link) == 0x3f8, "la
 
 struct UnkSpawner_l6786ec {
     u8 pad_0x0[0x10];
-    ReflectedObject* spawn_point;  // 0x10
+    ReflectedObject* field_0x10;
 };
 
 struct UnkSabotoruActor_l6786ec : UnkActor {
     u8 pad_0x380[0x398 - 0x380];
-    UnkSpawner_l6786ec* spawner;  // 0x398
+    UnkSpawner_l6786ec* field_0x398;
 };
-static_assert(__builtin_offsetof(UnkSabotoruActor_l6786ec, spawner) == 0x398, "layout");
+static_assert(__builtin_offsetof(UnkSabotoruActor_l6786ec, field_0x398) == 0x398, "layout");
 
-// The enemy movement: the direction it moves in and its path state (kind 1, at +0x8e8).
 struct UnkSabotoruMovement_l6786ec {
     u8 pad_0x0[0x58];
-    CVector3D dir;  // 0x58
+    CVector3D field_0x58;
     u8 pad_0x64[0x971 - 0x64];
     u8 field_0x971;
     u8 pad_0x972[0x2];
-    CVector2D path_pos;  // 0x974
+    CVector2D field_0x974;
     u8 pad_0x97c[0xa0c - 0x97c];
     u8 field_0xa0c;
 };
-static_assert(__builtin_offsetof(UnkSabotoruMovement_l6786ec, path_pos) == 0x974, "layout");
+static_assert(__builtin_offsetof(UnkSabotoruMovement_l6786ec, field_0x974) == 0x974, "layout");
 static_assert(__builtin_offsetof(UnkSabotoruMovement_l6786ec, field_0xa0c) == 0xa0c, "layout");
 
 struct UnkSabotoruConfig_l6786ec {
@@ -120,47 +119,53 @@ struct UnkSabotoruConfig_l6786ec {
     f32 back_to_normality_time;  // 0x48c
 };
 
+// The state at +0x146d8.
+struct UnkSabotoruState_l6786ec {
+    f32 door_life;
+    f32 length_a;            // 0x4
+    f32 length_b;            // 0x8
+    f32 time_to_stop_panic;  // 0xc
+    bool field_0x10;
+    UnkVec3_l6786ec door_pos;   // 0x14
+    UnkVec3_l6786ec go_to_pos;  // 0x20
+    UnkVec3_l6786ec home_pos;   // 0x2c
+    u8 pad_0x38[0x60];
+    UnkSabotoruConfig_l6786ec* field_0x98;
+};
+static_assert(__builtin_offsetof(UnkSabotoruState_l6786ec, field_0x98) == 0x98, "layout");
+
 struct UnkSabotoruAI_l6786ec {
     u8 pad_0x0[0x30];
     UnkSabotoruActor_l6786ec* actor;  // 0x30
     u8 pad_0x38[0x68 - 0x38];
-    UnkPolygon2D path;  // 0x68
+    UnkPolygon2D field_0x68;
     u8 pad_0xb0[0x1260 - 0xb0];
     CBlackboard blackboard;  // 0x1260
     u8 pad_0x1350[0x146d8 - 0x1260 - sizeof(CBlackboard)];
-    f32 field_0x146d8;
-    f32 length_a;  // 0x146dc
-    f32 length_b;  // 0x146e0
-    f32 field_0x146e4;
-    bool field_0x146e8;
-    UnkVec3_l6786ec door_pos;   // 0x146ec
-    UnkVec3_l6786ec go_to_pos;  // 0x146f8
-    UnkVec3_l6786ec home_pos;   // 0x14704
-    u8 pad_0x14710[0x14770 - 0x14710];
-    UnkSabotoruConfig_l6786ec* config;  // 0x14770
+    UnkSabotoruState_l6786ec state;  // 0x146d8
 };
-static_assert(__builtin_offsetof(UnkSabotoruAI_l6786ec, path) == 0x68, "layout");
-static_assert(__builtin_offsetof(UnkSabotoruAI_l6786ec, field_0x146d8) == 0x146d8, "layout");
-static_assert(__builtin_offsetof(UnkSabotoruAI_l6786ec, door_pos) == 0x146ec, "layout");
-static_assert(__builtin_offsetof(UnkSabotoruAI_l6786ec, config) == 0x14770, "layout");
+static_assert(__builtin_offsetof(UnkSabotoruAI_l6786ec, field_0x68) == 0x68, "layout");
+static_assert(__builtin_offsetof(UnkSabotoruAI_l6786ec, state) == 0x146d8, "layout");
 
-// What the path search fills here (0x14 bytes).
+// What fn_710035e8d8 fills here (0x14 bytes).
 struct UnkSearchOut_l6786ec {
     u32 field_0x0[4];
-    f32 distance;
+    f32 field_0x10;
 
-    UnkSearchOut_l6786ec() : field_0x0(), distance(-1.0f) {}
+    UnkSearchOut_l6786ec() : field_0x0(), field_0x10(-1.0f) {}
 };
 
-extern base::reflection::UnkTunable g_tunable_char_class_sabotoru_ai_component;
+extern UnkTunable g_tunable_char_class_sabotoru_ai_component;
 
-// The length of the translation of a timeline's motion over its whole duration.
-static inline f32 MotionLength(UnkTimeline* timeline) {
-    UnkStruct_71007142e8 motion;
-    fn_71007142e8(&motion);
+// Fills in a timeline's motion over its whole duration.
+static inline void EvaluateMotion(UnkTimeline* timeline, UnkStruct_71007142e8& motion) {
     UnkMotionTracks* tracks = timeline->tracks;
     UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
     fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
+}
+
+// The length of a motion's translation.
+static inline f32 TranslationLength(const UnkStruct_71007142e8& motion) {
     f32 x = motion.xform.m[0][3];
     f32 y = motion.xform.m[1][3];
     f32 z = motion.xform.m[2][3];
@@ -175,21 +180,17 @@ inline UnkVec3_l6786ec Flat_l6786ec(const CVector2D& pos) {
     return UnkVec3_l6786ec(pos.x, pos.y, 0.0f);
 }
 
-// The direction a transform faces.
 inline UnkVec3_l6786ec AxisZ_l6786ec(const Matrix44& m) {
     return UnkVec3_l6786ec(m.m[2], m.m[6], m.m[10]);
 }
 
-inline f32 DistanceSquared_l6786ec(const UnkVec3_l6786ec& a, const UnkVec3_l6786ec& b) {
-    f32 dx = a.x - b.x;
-    f32 dy = a.y - b.y;
-    f32 dz = a.z - b.z;
-    return dx * dx + dy * dy + dz * dz;
+inline f32 DistanceSq_l6786ec(const UnkVec3_l6786ec& a, const UnkVec3_l6786ec& b) {
+    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
 }
 
-// An open path has one edge fewer than vertices.
-inline u32 EdgeCount_l6786ec(const UnkPolygon2D& path) {
-    return path.count - (!path.closed & (path.count != 0));
+// An open polygon has one edge fewer than vertices.
+inline u32 EdgeCount_l6786ec(const UnkPolygon2D& polygon) {
+    return polygon.count - (!polygon.closed & (polygon.count != 0));
 }
 
 inline UnkLinkTarget_l6786ec* DoorLink_l6786ec(UnkSpawnPoint_l6786ec* spawn_point) {
@@ -216,18 +217,19 @@ inline void SetValue_l6786ec(CBlackboard* blackboard, const CStrId& name, const 
 
 void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* ai) {
     UnkSabotoruAI_l6786ec* self = reinterpret_cast<UnkSabotoruAI_l6786ec*>(ai);
+    UnkSabotoruState_l6786ec& state = self->state;
 
     if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(self))) {
         UnkParams params;
-        params.vtable = g_unk_7101a25b10 + 2;
-        memset(params.field_0x8, 0, sizeof(params.field_0x8));
         params.field_0x1c = 0;
         memset(params.field_0x20, 0, sizeof(params.field_0x20));
         params.field_0x30 = 0;
-        params.field_0x34 = 5;
+        params.vtable = g_unk_7101a25b10 + 2;
+        memset(params.field_0x8, 0, sizeof(params.field_0x8));
         params.field_0x39 = 0;
         params.field_0x3b = 0;
         params.field_0x3d = 0;
+        params.field_0x34 = 5;
         fn_71006f4b0c(navigation, &params, 0);
     }
 
@@ -241,18 +243,26 @@ void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* ai) {
         fn_710117662c(animation, 6, 0, false, false, -1.0f);
         if (UnkTimeline* timeline = static_cast<UnkTimeline*>(
                 fn_7101176e0c(static_cast<UnkStruct_7101176ea8*>(self->actor->field_0x220), 0x332385cc80908506ull,
-                              0x6d7373f5fd58146aull)))
-            self->length_a = MotionLength(timeline);
+                              0x6d7373f5fd58146aull))) {
+            UnkStruct_71007142e8 motion;
+            fn_71007142e8(&motion);
+            EvaluateMotion(timeline, motion);
+            state.length_a = TranslationLength(motion);
+        }
         if (UnkTimeline* timeline = static_cast<UnkTimeline*>(
                 fn_7101176e0c(static_cast<UnkStruct_7101176ea8*>(self->actor->field_0x220), 0x6b42bf44a9418b36ull,
-                              0x6d7373f5fd58146aull)))
-            self->length_b = MotionLength(timeline);
+                              0x6d7373f5fd58146aull))) {
+            UnkStruct_71007142e8 motion;
+            fn_71007142e8(&motion);
+            EvaluateMotion(timeline, motion);
+            state.length_b = TranslationLength(motion);
+        }
     }
 
     CBlackboard* blackboard = &self->blackboard;
     UnkVec3_l6786ec home(0.0f, 0.0f, 0.0f);
 
-    ReflectedObject* point = self->actor->spawner ? self->actor->spawner->spawn_point : nullptr;
+    ReflectedObject* point = self->actor->field_0x398 ? self->actor->field_0x398->field_0x10 : nullptr;
     if (point && fn_710009d50c(point->refl_GetDynamicClass(), fn_7100a1b7b4())) {
         UnkSpawnPoint_l6786ec* spawn_point = static_cast<UnkSpawnPoint_l6786ec*>(point);
         UnkLinkTarget_l6786ec* door_link = DoorLink_l6786ec(spawn_point);
@@ -260,19 +270,19 @@ void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* ai) {
             SetValue_l6786ec<CVector3D>(blackboard, CStrId("vDoorPos", true),
                                         Position_l6786ec(DoorLink_l6786ec(spawn_point)->actor));
         UnkVec3_l6786ec door = Position_l6786ec(DoorLink_l6786ec(spawn_point)->actor);
-        self->door_pos = door;
+        state.door_pos = door;
 
-        if (EdgeCount_l6786ec(self->path) != 0) {
-            UnkVec3_l6786ec first = Flat_l6786ec(self->path.vertices[0].pos);
-            UnkVec3_l6786ec last = Flat_l6786ec(self->path.vertices[self->path.count - 1].pos);
-            f32 to_first = DistanceSquared_l6786ec(door, first);
-            f32 to_last = DistanceSquared_l6786ec(door, last);
+        if (EdgeCount_l6786ec(self->field_0x68) != 0) {
+            UnkVec3_l6786ec first = Flat_l6786ec(self->field_0x68.vertices[0].pos);
+            UnkVec3_l6786ec last = Flat_l6786ec(self->field_0x68.vertices[self->field_0x68.count - 1].pos);
+            f32 to_first = DistanceSq_l6786ec(door, first);
+            f32 to_last = DistanceSq_l6786ec(door, last);
             if (to_first < to_last) {
                 SetValue_l6786ec<CVector3D>(blackboard, CStrId("vGoToPos", true), first);
-                self->go_to_pos = first;
+                state.go_to_pos = first;
             } else {
                 SetValue_l6786ec<CVector3D>(blackboard, CStrId("vGoToPos", true), last);
-                self->go_to_pos = last;
+                state.go_to_pos = last;
             }
 
             UnkLinkTarget_l6786ec* home_link = HomeLink_l6786ec(spawn_point);
@@ -281,21 +291,22 @@ void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* ai) {
                 if (fn_71010cc3a4(movement) == 1) {
                     bool flag = (movement->field_0xa0c != 0) != (movement->field_0x971 != 0);
                     CVector2D found = {0.0f, 0.0f};
-                    u32 forward;  // unset in the original (the search sets it)
-                    u32 blocked;  // unset in the original (the search sets it)
+                    u32 forward;  // unset in the original
+                    u32 blocked;  // unset in the original
                     s32 edge_from = -1;
                     s32 edge_to = -1;
                     f32 distance = -1.0f;
                     UnkSearchOut_l6786ec out;
+                    const CVector2D& from = movement->field_0x974;
                     CVector2D to;
                     CVector2D dir;
                     CVector2D facing;
                     fn_710007b430(&to, &home);
-                    fn_710007b430(&dir, &movement->dir);
+                    fn_710007b430(&dir, &movement->field_0x58);
                     UnkVec3_l6786ec axis =
                         AxisZ_l6786ec(fn_710002614c(reinterpret_cast<const Matrix44*>(self->actor->field_0x38)));
                     fn_710007b430(&facing, &axis);
-                    fn_710035e8d8(reinterpret_cast<UnkAIPathFollower*>(&self->path), &movement->path_pos, &to, &dir,
+                    fn_710035e8d8(reinterpret_cast<UnkAIPathFollower*>(&self->field_0x68), &from, &to, &dir,
                                   &facing, flag, &found, &forward, 0.0f, reinterpret_cast<bool*>(&blocked),
                                   reinterpret_cast<f32*>(&edge_from), reinterpret_cast<f32*>(&edge_to),
                                   reinterpret_cast<u32*>(&distance), reinterpret_cast<UnkAIPathSearchOut*>(&out),
@@ -308,11 +319,11 @@ void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* ai) {
                 home = first;
             }
         }
-    } else if (EdgeCount_l6786ec(self->path) != 0) {
-        UnkVec3_l6786ec first = Flat_l6786ec(self->path.vertices[0].pos);
-        UnkVec3_l6786ec last = Flat_l6786ec(self->path.vertices[self->path.count - 1].pos);
-        f32 to_first = DistanceSquared_l6786ec(Position_l6786ec(fn_7100d7c990(self->actor)), first);
-        f32 to_last = DistanceSquared_l6786ec(Position_l6786ec(fn_7100d7c990(self->actor)), last);
+    } else if (EdgeCount_l6786ec(self->field_0x68) != 0) {
+        UnkVec3_l6786ec first = Flat_l6786ec(self->field_0x68.vertices[0].pos);
+        UnkVec3_l6786ec last = Flat_l6786ec(self->field_0x68.vertices[self->field_0x68.count - 1].pos);
+        f32 to_first = DistanceSq_l6786ec(Position_l6786ec(fn_7100d7c990(self->actor)), first);
+        f32 to_last = DistanceSq_l6786ec(Position_l6786ec(fn_7100d7c990(self->actor)), last);
         if (to_first < to_last)
             home = last;
         else
@@ -322,11 +333,11 @@ void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* ai) {
     SetValue_l6786ec<CVector3D>(blackboard, CStrId("vHomePos", true), home);
     SetValue_l6786ec<CVector3D>(blackboard, CStrId("vPlayerPos", true),
                                 Position_l6786ec(fn_7100d7c990(self->actor)));
-    self->home_pos = home;
+    state.home_pos = home;
     SetValue_l6786ec<f32>(blackboard, CStrId("fBackToNormalityTime", true),
-                          f32(self->config->back_to_normality_time));
+                          f32(state.field_0x98->back_to_normality_time));
     const auto& tunable = reinterpret_cast<const CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent&>(
         g_tunable_char_class_sabotoru_ai_component);
-    self->field_0x146d8 = tunable.fDoorLife;
-    self->field_0x146e4 = tunable.fTimeToStopPanic;
+    state.door_life = tunable.fDoorLife;
+    state.time_to_stop_panic = tunable.fTimeToStopPanic;
 }

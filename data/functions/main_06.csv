@@ -3075,7 +3075,7 @@ address,size,name,name_source,subsystem,status
 0x71006783a8,164,CSabotoruAIComponent_Destroy,inferred,game/ai?,O
 0x710067844c,172,CSabotoruAIComponent_DeletingDestroy,inferred,game/ai?,O
 0x71006784f8,500,fn_71006784f8,unknown,game/ai?,O
-0x71006786ec,2844,fn_71006786ec,unknown,game/ai?,U
+0x71006786ec,2844,fn_71006786ec,unknown,game/ai?,O
 0x7100679208,72,fn_7100679208,unknown,game/ai?,O
 0x7100679250,152,fn_7100679250,unknown,game/ai?,O
 0x71006792e8,296,CSabotoruAIComponent_UpdateBlackboardPlayerPos,inferred,game/ai?,O

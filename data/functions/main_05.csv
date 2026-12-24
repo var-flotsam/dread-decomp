@@ -851,7 +851,7 @@ address,size,name,name_source,subsystem,status
 0x71005452b4,684,fn_71005452b4,unknown,game/ai?,O
 0x7100545560,16,fn_7100545560,unknown,game/components?,O
 0x7100545570,120,fn_7100545570,unknown,game/components?,O
-0x71005455e8,1292,fn_71005455e8,unknown,game/characters?,U
+0x71005455e8,1292,fn_71005455e8,unknown,game/characters?,m
 0x7100545af4,156,fn_7100545af4,unknown,game?,O
 0x7100545b90,48,fn_7100545b90,unknown,game/ai?,O
 0x7100545bc0,204,fn_7100545bc0,unknown,game/ai?,O
@@ -3956,7 +3956,7 @@ address,size,name,name_source,subsystem,status
 0x71005d080c,120,fn_71005d080c,unknown,game/ai?,O
 0x71005d0884,292,fn_71005d0884,unknown,game/ai?,O
 0x71005d09a8,324,CInfesterBallAIComponent_IsPointAheadInShape,inferred,game/ai?,O
-0x71005d0aec,1372,fn_71005d0aec,unknown,game/ai?,U
+0x71005d0aec,1372,fn_71005d0aec,unknown,game/ai?,m
 0x71005d1048,436,fn_71005d1048,unknown,game/ai?,O
 0x71005d11fc,508,fn_71005d11fc,unknown,game/ai?,O
 0x71005d13f8,704,fn_71005d13f8,unknown,game/ai?,O

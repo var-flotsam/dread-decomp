@@ -1,5 +1,5 @@
-// UnkTU811 (CEmmyAIComponent's unit): records the entity's transform with the name of its current
-// collision shape in a ring of 100 records (+0x27724). Names and layouts are placeholders.
+// UnkTU811 (CEmmyAIComponent's unit): adds the transform of the object at +0x30, with the id
+// fn_7100976588 gives for it, to a ring of 100 records (+0x27724). Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CStrId.h"
@@ -14,26 +14,26 @@ void fn_7100569e58(UnkMatrixRecord* self);
 
 namespace {
 
-constexpr u32 kPoseCount = 100;
+constexpr u32 kRecordCount = 100;
 
 // A transform, as the words it is copied by.
-struct PoseMatrix {
+struct UnkMatrix_l5455e8 {
     u32 words[16];
 };
 
 // A transform and a name. An empty one (an identity matrix and the empty id) is built in place out of
 // line, by fn_7100569e58.
-struct PoseRecord {
-    PoseMatrix matrix;
+struct UnkRecord_l5455e8 {
+    UnkMatrix_l5455e8 matrix;
     CStrId name;  // 0x40
 };
-static_assert(sizeof(PoseRecord) == 0x48, "PoseRecord");
+static_assert(sizeof(UnkRecord_l5455e8) == 0x48, "UnkRecord_l5455e8");
 
-struct PoseArray {
+struct UnkRecordArray_l5455e8 {
     u32 count;
-    PoseRecord data[kPoseCount];  // 0x4
+    UnkRecord_l5455e8 data[kRecordCount];  // 0x4
 
-    void SetMatrix(const u32& index, const PoseMatrix& value) {
+    void SetMatrix(const u32& index, const UnkMatrix_l5455e8& value) {
         data[index].matrix.words[0] = value.words[0];
         data[index].matrix.words[1] = value.words[1];
         data[index].matrix.words[2] = value.words[2];
@@ -54,86 +54,92 @@ struct PoseArray {
 
     void Clear() {
         for (u32 i = 0; i < count; ++i)
-            data[i].~PoseRecord();
+            data[i].~UnkRecord_l5455e8();
         count = 0;
     }
 
-    void PushBack(const PoseMatrix& matrix, const CStrId& name) {
+    void PushBack(const UnkMatrix_l5455e8& matrix, const CStrId& name) {
         u32 index = count;
         SetMatrix(index, matrix);
         new (&data[index].name) CStrId(name);
         ++count;
     }
 
-    // Builds empty records at the end until there are `new_count`.
+    // Builds empty records at the end until there are `new_count`, which is more than there are.
     void Grow(u32 new_count) {
-        PoseRecord* record = &data[count];
-        for (u32 left = new_count - count; left != 0; --left, ++record)
+        u32 i = count;
+        UnkRecord_l5455e8* record = &data[i];
+        do {
             fn_7100569e58(reinterpret_cast<UnkMatrixRecord*>(record));
+            ++i;
+            ++record;
+        } while (i != new_count);
         count = new_count;
     }
 
     // Sets the record at `index`, with empty ones built up to it when the array is shorter.
-    void Set(u32 index, const PoseMatrix& matrix, const CStrId& name) {
-        if (index >= kPoseCount)
+    void Set(u32 index, const UnkMatrix_l5455e8& matrix, const CStrId& name) {
+        if (index >= kRecordCount)
             Grow(index + 1);
         SetMatrix(index, matrix);
         data[index].name = name;
     }
 } __attribute__((packed, aligned(4)));
 
-struct PoseRing {
-    PoseArray poses;
+struct UnkRecordRing_l5455e8 {
+    UnkRecordArray_l5455e8 records;
     u32 last;  // 0x1c24
 
-    void Add(const PoseMatrix& matrix, const CStrId& name) {
+    void Add(const UnkMatrix_l5455e8& matrix, const CStrId& name) {
         if (last == ~0u) {
-            poses.Clear();
-            poses.PushBack(matrix, name);
+            records.Clear();
+            records.PushBack(matrix, name);
             last = 0;
-        } else if (poses.count == kPoseCount) {
+        } else if (records.count == kRecordCount) {
             u32 next = last + 1;
-            last = next < kPoseCount ? next : 0;
-            poses.Set(last, matrix, name);
+            last = next < kRecordCount ? next : 0;
+            records.Set(last, matrix, name);
         } else {
-            poses.PushBack(matrix, name);
-            last = poses.count - 1;
+            records.PushBack(matrix, name);
+            last = records.count - 1;
         }
     }
 };
 
-struct ShapeView {
+struct UnkShape_l5455e8 {
     u8 pad_0x0[0x20];
-    CStrId name;  // 0x20
+    CStrId field_0x20;
 };
 
-struct EntityView {
+struct UnkEntity_l5455e8 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
-    UnkFlagged* collision;  // 0x218
+    UnkFlagged* field_0x218;
 };
 
 }  // namespace
 
 struct UnkEmmyAI_l5455e8 {
     u8 pad_0x0[0x30];
-    EntityView* entity;  // 0x30
+    UnkEntity_l5455e8* field_0x30;
     u8 pad_0x38[0x27724 - 0x38];
-    PoseRing poses;  // 0x27724
+    UnkRecordRing_l5455e8 records;  // 0x27724
 };
-static_assert(__builtin_offsetof(UnkEmmyAI_l5455e8, poses.last) == 0x29348, "layout");
+static_assert(__builtin_offsetof(UnkEmmyAI_l5455e8, records.last) == 0x29348, "layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71005455e8(UnkEmmyAI_l5455e8* self) {
-    UnkFlagged* collision = self->entity->collision;
-    if (!collision)
+    UnkFlagged* source = self->field_0x30->field_0x218;
+    if (!source)
         return false;
-    ShapeView* shape = reinterpret_cast<ShapeView*>(fn_7100976588(collision));
+    UnkShape_l5455e8* shape = reinterpret_cast<UnkShape_l5455e8*>(fn_7100976588(source));
     if (!shape)
         return false;
-    PoseMatrix matrix;
-    base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(&matrix), fn_710002614c(&self->entity->transform));
-    CStrId name(shape->name);
-    self->poses.Add(matrix, name);
+    UnkMatrix_l5455e8 matrix;
+    base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(&matrix),
+                           fn_710002614c(&self->field_0x30->transform));
+    CStrId name(shape->field_0x20);
+    self->records.Add(matrix, name);
     return true;
 }
