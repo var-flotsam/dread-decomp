@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CBigFistAIComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -21,7 +22,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CBigFistAIComponent::refl_AddAttributes(CClass*) {}
 void CBigFistAIComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "timeForNextDig", offsetof(CBigFistAIComponent, timeForNextDig), (DefaultValue, 0.0f), (Description, "TODO DELETE! Kept just to avoid generate reflection schema validation. Use 'graze' tunables"), (EditorVisible, false), (Persistence, 0));
+    DREAD_REFLECTED_FIELD(f32, "timeForNextDig", offsetof(CBigFistAIComponent, timeForNextDig), (DefaultValue, 0.0f), (Description, "TODO DELETE! Kept just to avoid generate reflection schema validation. Use 'graze' tunables"), (EditorVisible, false), (Persistence, base::serialization::EPersistence::Transient));
 }
 bool CBigFistAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CBigFistAIComponent::refl_Hash() { return -1; }

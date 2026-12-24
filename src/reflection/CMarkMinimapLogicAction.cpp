@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CMarkMinimapLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CMarkMinimapLogicAction
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CMarkMinimapLogicAction::refl_AddAttributes(CClass*) {}
 void CMarkMinimapLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpVisibleLogicShape", true), &g_type_CGameLink_CActor, 0x10, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpVisitedLogicShape", true), &g_type_CGameLink_CActor, 0x50, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpVisibleLogicShape", offsetof(CMarkMinimapLogicAction, wpVisibleLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpVisitedLogicShape", offsetof(CMarkMinimapLogicAction, wpVisitedLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
 }
 bool CMarkMinimapLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CMarkMinimapLogicAction::refl_Hash() { return -1; }

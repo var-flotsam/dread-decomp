@@ -29,7 +29,7 @@ public:
     bool plans_patrol_route = true;  // 0x600: the patrol action plans a route to a random destination of the patrol graph
     bool target_always_reachable = false;  // 0x601: the target counts as reachable without a path query
     bool ignores_optic_camouflage = false;  // 0x602: the E.M.M.I.'s sense check does not ask about the player's optic camouflage
-    bool extended_min_chase_time = false;  // 0x603: while the E.M.M.I.'s sense is on, a chase in which it has not been in view must go on for 7.5 seconds instead of 5 before a timeout or losing the target may end it
+    bool extended_min_chase_time = false;  // 0x603: while the E.M.M.I.'s sense is on, a chase in which it has not been in view must usually go on for 7.5 seconds instead of 5 before a timeout or losing the target may end it
     base::global::CStrId ability_obtained_callback;  // 0x608: the name of the scenario's Lua function passed to Scenario.EmmyAbilityObtained_ShowMessage
     bool bControlsEmmyZoneLight = true;  // 0x610
     bool bCanUseTunnels = true;  // 0x611

@@ -63,7 +63,7 @@ DREAD_REFLECTED_CLASS(sound::CSoundEventsDef, base::core::CAsset);
 namespace sound::CSoundEventsDef::SSoundEventsSelector {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("strSelectorDesc", true), &base::reflection::PrimitiveType<base::global::TRntString128>::Get(), 0x8, -1, -1);
+    DREAD_REFLECTED_FIELD(base::global::TRntString128, "strSelectorDesc", 0x8);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

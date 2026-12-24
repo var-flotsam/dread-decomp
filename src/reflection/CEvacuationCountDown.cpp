@@ -25,9 +25,7 @@ base::reflection::CTypedValue CEvacuationCountDown_InvokeStopCountDown(void* dat
 void CEvacuationCountDown::refl_AddAttributes(CClass*) {}
 void CEvacuationCountDown::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vEntitiesToPowerOff", offsetof(CEvacuationCountDown, vEntitiesToPowerOff));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("StopCountDown", &g_type_void, ByValue, CEvacuationCountDown_InvokeStopCountDown);
-    }();
+    base::reflection::AddFunction(cls, "StopCountDown", &g_type_void, &CEvacuationCountDown_InvokeStopCountDown);
 }
 bool CEvacuationCountDown::refl_Equals(const void*, const void*) { return false; }
 s32 CEvacuationCountDown::refl_Hash() { return -1; }

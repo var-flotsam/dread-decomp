@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CMovementComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CMovementComponent
@@ -23,7 +24,7 @@ base::reflection::CTypedValue CMovementComponent_InvokeGetter_bIsFlying(void* da
 void CMovementComponent::refl_AddAttributes(CClass*) {}
 void CMovementComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsFlying_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CMovementComponent_InvokeGetter_bIsFlying);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsFlying", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsFlying", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
 }
 bool CMovementComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CMovementComponent::refl_Hash() { return -1; }

@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CTrainUsableComponentCutScene.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,12 +19,12 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CTrainUsableComponentCutScene
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CTrainUsableComponentCutScene::refl_AddAttributes(CClass*) {}
 void CTrainUsableComponentCutScene::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x570, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpCutScenePlayer", offsetof(CTrainUsableComponentCutScene, wpCutScenePlayer), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CTrainUsableComponentCutScene::refl_Equals(const void*, const void*) { return false; }
 s32 CTrainUsableComponentCutScene::refl_Hash() { return -1; }

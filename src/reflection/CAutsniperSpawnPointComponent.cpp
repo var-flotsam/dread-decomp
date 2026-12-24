@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/EAutsniperSpawnPointDir.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,7 +23,7 @@ using base::reflection::DestroyDestructorFirst;
 namespace CAutsniperSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("EAutsniperSpawnPointDir", "eSpawnDir", 0x3b8, (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("EAutsniperSpawnPointDir", "eSpawnDir", 0x3b8, (DefaultValue, EAutsniperSpawnPointDir::Clockwise));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

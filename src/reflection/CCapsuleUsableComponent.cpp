@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CCapsuleUsableComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCapsuleUsableComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CCapsuleUsableComponent::refl_AddAttributes(CClass*) {}
 void CCapsuleUsableComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCapsule", true), &g_type_CGameLink_CEntity, 0x5a8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpSkybase", true), &g_type_CGameLink_CEntity, 0x5e8, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpCapsule", offsetof(CCapsuleUsableComponent, wpCapsule), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpSkybase", offsetof(CCapsuleUsableComponent, wpSkybase), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CCapsuleUsableComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCapsuleUsableComponent::refl_Hash() { return -1; }

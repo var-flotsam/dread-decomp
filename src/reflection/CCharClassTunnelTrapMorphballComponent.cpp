@@ -57,9 +57,7 @@ base::reflection::CTypedValue CTunnelTrapMorphballComponent_InvokeSetOpenState(v
 void CTunnelTrapMorphballComponent::refl_AddAttributes(CClass*) {}
 void CTunnelTrapMorphballComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", offsetof(CTunnelTrapMorphballComponent, aVignettes));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("SetOpenState", &g_type_void, ByValue, CTunnelTrapMorphballComponent_InvokeSetOpenState);
-    }();
+    base::reflection::AddFunction(cls, "SetOpenState", &g_type_void, &CTunnelTrapMorphballComponent_InvokeSetOpenState);
     DREAD_REFLECTED_FIELD(bool, "bDisableCloseTrapSensor", offsetof(CTunnelTrapMorphballComponent, bDisableCloseTrapSensor));
 }
 bool CTunnelTrapMorphballComponent::refl_Equals(const void*, const void*) { return false; }

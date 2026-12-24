@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CAutoolAIComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,13 +19,12 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CAutoolAIComponent
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CAutoolAIComponent::refl_AddAttributes(CClass*) {}
 void CAutoolAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vAISmartObjects", true), &g_type_CRntVector_CGameLink_CActor, 0x146d8, -1, -1);
-    field0->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 7);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vAISmartObjects", offsetof(CAutoolAIComponent, vAISmartObjects), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::AI_SMART_OBJECT));
 }
 bool CAutoolAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CAutoolAIComponent::refl_Hash() { return -1; }

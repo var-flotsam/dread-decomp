@@ -17,6 +17,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCharClassDropItemOverwriteProbabilitiesEvent.h"
+#include "reflected/SDropProbabilities.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
@@ -60,7 +61,7 @@ void CCharClassDropItemOverwriteProbabilitiesEvent::refl_AddFields(CClass* cls) 
     DREAD_REFLECTED_FIELD(bool, "bForceAttract", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, bForceAttract), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bIgnoreAttractionRadius", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, bIgnoreAttractionRadius), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bDoNotDropWithNormalMelee", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, bDoNotDropWithNormalMelee), (DefaultValue, false));
-    DREAD_REFLECTED_FIELD_OF("SDropProbabilities::SType", "eType", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, eType), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD_OF("SDropProbabilities::SType", "eType", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, eType), (DefaultValue, SDropProbabilities::SType::Default));
     DREAD_REFLECTED_FUNCTION_OF("_sNodes_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassDropItemOverwriteProbabilitiesEvent_InvokeGetter_sNodes);
     DREAD_REFLECTED_FUNCTION("_sNodes_SetterFunction")
         CCharClassDropItemOverwriteProbabilitiesEvent_DescribeSetter_sNodes(fn, "_sNodes_SetterFunction");

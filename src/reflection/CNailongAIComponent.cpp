@@ -11,6 +11,8 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CNailongAIComponent.h"
+#include "reflected/IPath.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,15 +20,15 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CNailongAIComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CNailongAIComponent::refl_AddAttributes(CClass*) {}
 void CNailongAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpPatrolPath", true), &g_type_CGameLink_CActor, 0x147e8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePatrolPathType", offsetof(CNailongAIComponent, ePatrolPathType), (DefaultValue, 3));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpPatrolPath", offsetof(CNailongAIComponent, wpPatrolPath), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePatrolPathType", offsetof(CNailongAIComponent, ePatrolPathType), (DefaultValue, IPath::EType::Loop));
 }
 bool CNailongAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CNailongAIComponent::refl_Hash() { return -1; }

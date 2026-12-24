@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassHydrogigaZiplineComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -21,11 +23,11 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassHydrogigaZiplineComponent::refl_AddAttributes(CClass*) {}
 void CCharClassHydrogigaZiplineComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fMovementMultiplierUnderwater", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fMovementMultiplierUnderwater", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fWaterLevelToSlowDownBeforeUnderwater", offsetof(CCharClassHydrogigaZiplineComponent, fWaterLevelToSlowDownBeforeUnderwater), (DefaultValue, 0.8f));
     DREAD_REFLECTED_FIELD(f32, "fWaterLevelToConsiderUnderwater", offsetof(CCharClassHydrogigaZiplineComponent, fWaterLevelToConsiderUnderwater), (DefaultValue, 0.9f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToMatchMovementMultiplierGoingBackToStartUnderwater", offsetof(CCharClassHydrogigaZiplineComponent, fTimeToMatchMovementMultiplierGoingBackToStartUnderwater), (DefaultValue, 0.01f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToMatchMovementMultiplierSlowingDown", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToMatchMovementMultiplierSlowingDown", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
 }
 bool CCharClassHydrogigaZiplineComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassHydrogigaZiplineComponent::refl_Hash() { return -1; }

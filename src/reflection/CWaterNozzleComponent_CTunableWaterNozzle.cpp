@@ -13,6 +13,8 @@
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CWaterNozzleComponent.h"
 #include "reflected/CWaterNozzleComponent/CTunableWaterNozzle.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -58,12 +60,12 @@ const base::reflection::CClass* CWaterNozzleComponent::CTunableWaterNozzle::refl
 #pragma GCC diagnostic pop
 
 // CWaterNozzleComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CWaterNozzleComponent::refl_AddAttributes(CClass*) {}
 void CWaterNozzleComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpWaterPool", true), &g_type_CGameLink_CEntity, 0x2b0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpWaterPool", offsetof(CWaterNozzleComponent, wpWaterPool), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CWaterNozzleComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CWaterNozzleComponent::refl_Hash() { return -1; }

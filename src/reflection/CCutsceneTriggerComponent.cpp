@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCutsceneTriggerComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCutsceneTriggerComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCutsceneTriggerComponent::refl_AddAttributes(CClass*) {}
 void CCutsceneTriggerComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("lnkTargetCutsceneActor", true), &g_type_CGameLink_CActor, 0xac0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 5);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "lnkTargetCutsceneActor", offsetof(CCutsceneTriggerComponent, lnkTargetCutsceneActor), (eLinkTarget, SLinkType::ELinkType::CUTSCENE_ACTOR));
     DREAD_REFLECTED_FIELD(bool, "bOneShot", offsetof(CCutsceneTriggerComponent, bOneShot), (DefaultValue, true));
 }
 bool CCutsceneTriggerComponent::refl_Equals(const void*, const void*) { return false; }

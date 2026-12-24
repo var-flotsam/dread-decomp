@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CPickableItemComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -23,8 +25,8 @@ void CPickableItemComponent_DescribeOnItemEnd(CFunction* fn, const char* name);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPickableItemComponent::refl_AddAttributes(CClass*) {}
 void CPickableItemComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sBTType", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sBTHiddenSceneGroup", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sBTType", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sBTHiddenSceneGroup", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetCustomParams") {
         CPickableItemComponent_DescribeSetCustomParams(fn, "SetCustomParams");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Item Params"));

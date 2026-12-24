@@ -19,6 +19,7 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CComponent.h"
 #include "base/reflection/ValueOps.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CComponent
@@ -30,7 +31,7 @@ void CComponent_DescribeSetter_bUseDefaultValues(CFunction* fn, const char* name
 void CComponent::refl_AddAttributes(CClass*) {}
 void CComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CComponent_InvokeGetter_bEnabled);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bEnabled", (DefaultValue, true), (Persistence, 0), (EditorVisible, false), (Description, base::global::CRntString("Enabled?")));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bEnabled", (DefaultValue, true), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false), (Description, base::global::CRntString("Enabled?")));
     DREAD_REFLECTED_FUNCTION_OF("_bWantsEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CComponent_InvokeGetter_bWantsEnabled);
     DREAD_REFLECTED_FUNCTION("_bWantsEnabled_SetterFunction")
         CComponent_DescribeSetter_bWantsEnabled(fn, "_bWantsEnabled_SetterFunction");

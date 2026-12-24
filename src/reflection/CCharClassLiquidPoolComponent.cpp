@@ -20,6 +20,8 @@ using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCharClassLiquidPoolComponent.h"
+#include "reflected/base/snd/ELowPassFilter.h"
+#include "reflected/base/snd/EReverbIntensity.h"
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 
@@ -66,8 +68,8 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_sModelPath_SetterFunction")
         fn_71008fec3c(fn, "_m_sModelPath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sModelPath", (DefaultValue, base::global::CFilePathStrId("", true)));
-    DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eLowPassFilter", 0xc08, (DefaultValue, 14));
-    DREAD_REFLECTED_FIELD_OF("base::snd::EReverbIntensity", "eReverb", 0xc0c, (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eLowPassFilter", 0xc08, (DefaultValue, base::snd::ELowPassFilter::LPF_1600HZ));
+    DREAD_REFLECTED_FIELD_OF("base::snd::EReverbIntensity", "eReverb", 0xc0c, (DefaultValue, base::snd::EReverbIntensity::NONE));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

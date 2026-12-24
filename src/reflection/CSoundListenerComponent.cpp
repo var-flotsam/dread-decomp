@@ -16,6 +16,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CSoundListenerComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
@@ -27,7 +29,7 @@ void CSoundListenerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_vLookAt_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CSoundListenerComponent_InvokeGetter_vLookAt);
     DREAD_REFLECTED_FUNCTION("_vLookAt_SetterFunction")
         CSoundListenerComponent_DescribeSetter_vLookAt(fn, "_vLookAt_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vLookAt", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 3), (bSkipDataFlowOrder, true), (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vLookAt", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::BIDIRECTIONAL), (bSkipDataFlowOrder, true), (Persistence, base::serialization::EPersistence::Transient));
 }
 bool CSoundListenerComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CSoundListenerComponent::refl_Hash() { return -1; }

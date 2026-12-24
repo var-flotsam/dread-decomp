@@ -36,13 +36,11 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_ePipeGroup1_GetterFunction", &g_type_CThermalDeviceComponent_EPipeGroup, ByValue, fn_7100a94804);
     DREAD_REFLECTED_FUNCTION("_m_ePipeGroup1_SetterFunction")
         fn_7100a90798(fn, "_m_ePipeGroup1_SetterFunction");
-    CVariable* field6 = AddReflectedField(cls, CStrId("ePipeGroup1", true), &g_type_CThermalDeviceComponent_EPipeGroup, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field6->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CThermalDeviceComponent_EPipeGroup, 0);
+    DREAD_REFLECTED_PROPERTY_OF("CThermalDeviceComponent::EPipeGroup", "ePipeGroup1", (DefaultValue, 0));
     DREAD_REFLECTED_FUNCTION_OF("_m_ePipeGroup2_GetterFunction", &g_type_CThermalDeviceComponent_EPipeGroup, ByValue, fn_7100a94890);
     DREAD_REFLECTED_FUNCTION("_m_ePipeGroup2_SetterFunction")
         fn_7100a9090c(fn, "_m_ePipeGroup2_SetterFunction");
-    CVariable* field7 = AddReflectedField(cls, CStrId("ePipeGroup2", true), &g_type_CThermalDeviceComponent_EPipeGroup, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field7->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CThermalDeviceComponent_EPipeGroup, 0);
+    DREAD_REFLECTED_PROPERTY_OF("CThermalDeviceComponent::EPipeGroup", "ePipeGroup2", (DefaultValue, 0));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

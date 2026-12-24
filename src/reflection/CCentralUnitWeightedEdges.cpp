@@ -13,6 +13,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCentralUnitWeightedEdges.h"
 #include "base/reflection/ValueOps.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -20,15 +22,15 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCentralUnitWeightedEdges
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCentralUnitWeightedEdges::refl_AddAttributes(CClass*) {}
 void CCentralUnitWeightedEdges::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(CCentralUnitWeightedEdges, sId), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("pLogicShape", true), &g_type_CGameLink_CActor, 0x10, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "pLogicShape", offsetof(CCentralUnitWeightedEdges, pLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
     DREAD_REFLECTED_FIELD(f32, "fFactorToAdd", offsetof(CCentralUnitWeightedEdges, fFactorToAdd), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fFactorToMultiply", offsetof(CCentralUnitWeightedEdges, fFactorToMultiply), (DefaultValue, 1.0f));
 }

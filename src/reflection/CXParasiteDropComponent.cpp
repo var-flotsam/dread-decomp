@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CXParasiteDropComponent.h"
+#include "ReflectedTypes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,11 +18,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CXParasiteDropComponent
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CXParasiteBehavior;
 void CXParasiteDropComponent::refl_AddAttributes(CClass*) {}
 void CXParasiteDropComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vectBehaviors", true), &g_type_CRntVector_std_unique_ptr_CXParasiteBehavior, 0x48, -1, -1);
-    field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CXParasiteBehavior>>", "vectBehaviors", offsetof(CXParasiteDropComponent, vectBehaviors), (element::TypeSelectionEnabled, true));
 }
 bool CXParasiteDropComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CXParasiteDropComponent::refl_Hash() { return -1; }

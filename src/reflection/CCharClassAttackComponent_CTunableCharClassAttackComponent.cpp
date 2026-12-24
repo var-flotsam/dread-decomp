@@ -20,6 +20,7 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassAttackComponent.h"
 #include "reflected/CCharClassAttackComponent/CTunableCharClassAttackComponent.h"
+#include "reflected/EDamageStrength.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -346,7 +347,6 @@ base::reflection::CTypedValue CCharClassAttackComponent_InvokeGetter_m_eDamageSt
 void CCharClassAttackComponent_DescribeSetter_m_eDamageStrengthOnForcedReaction(CFunction* fn, const char* name);
 base::reflection::CTypedValue CCharClassAttackComponent_InvokeGetter_m_bIgnoreInmune(void* data, void* object, base::reflection::FunctionArguments* args);
 void CCharClassAttackComponent_DescribeSetter_m_bIgnoreInmune(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CStrId;
 base::reflection::CTypedValue CCharClassAttackComponent_InvokeGetter_sIgnoreBumpColliders(void* data, void* object, base::reflection::FunctionArguments* args);
 void CCharClassAttackComponent_DescribeSetter_sIgnoreBumpColliders(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
@@ -390,15 +390,12 @@ void CCharClassAttackComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_eDamageStrengthOnForcedReaction_GetterFunction", &g_type_EDamageStrength, ByValue, CCharClassAttackComponent_InvokeGetter_m_eDamageStrengthOnForcedReaction);
     DREAD_REFLECTED_FUNCTION("_m_eDamageStrengthOnForcedReaction_SetterFunction")
         CCharClassAttackComponent_DescribeSetter_m_eDamageStrengthOnForcedReaction(fn, "_m_eDamageStrengthOnForcedReaction_SetterFunction");
-    CVariable* field10 = AddReflectedField(cls, CStrId("eDamageStrengthOnForcedReaction", true), &g_type_EDamageStrength, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field10->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_EDamageStrength, 3);
-    field10->attrs.Add<const char*>(base::reflection::attr::Description(), "Override damage strength reaction when forcing reaction [DEFAULT]");
+    DREAD_REFLECTED_PROPERTY_OF("EDamageStrength", "eDamageStrengthOnForcedReaction", (DefaultValue, EDamageStrength::HARD_WITHOUT_SHAKE), (Description, "Override damage strength reaction when forcing reaction [DEFAULT]"));
     DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreInmune_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassAttackComponent_InvokeGetter_m_bIgnoreInmune);
     DREAD_REFLECTED_FUNCTION("_m_bIgnoreInmune_SetterFunction")
         CCharClassAttackComponent_DescribeSetter_m_bIgnoreInmune(fn, "_m_bIgnoreInmune_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIgnoreInmune", (DefaultValue, false), (Description, "Ignore Player Inmune [false]"));
-    CVariable* field12 = AddReflectedField(cls, CStrId("dictDamageIDOverrides", true), &g_type_CRntSmallDictionary_CStrId_CStrId, 0xa0, -1, -1);
-    field12->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>", "dictDamageIDOverrides", offsetof(CCharClassAttackComponent, dictDamageIDOverrides), (element::TypeSelectionEnabled, true));
     DREAD_REFLECTED_FUNCTION_OF("_sIgnoreBumpColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassAttackComponent_InvokeGetter_sIgnoreBumpColliders);
     DREAD_REFLECTED_FUNCTION("_sIgnoreBumpColliders_SetterFunction")
         CCharClassAttackComponent_DescribeSetter_sIgnoreBumpColliders(fn, "_sIgnoreBumpColliders_SetterFunction");

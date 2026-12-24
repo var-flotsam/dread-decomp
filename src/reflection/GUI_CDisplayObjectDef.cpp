@@ -23,7 +23,6 @@ namespace GUI { class CDisplayObjectStateDef; }
 extern template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get();
 
 // GUI::CDisplayObjectDef
-extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr;
 base::reflection::CTypedValue CDisplayObjectDef_InvokeAddNewDOStateDef(void* data, void* object, base::reflection::FunctionArguments* args);
 void CDisplayObjectDef_DescribeAfterStateDeserialization(CFunction* fn, const char* name);
 extern template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectDef*>::Get();
@@ -33,9 +32,7 @@ base::reflection::CTypedValue CDisplayObjectDef_InvokeAddNewChild(void* data, vo
 void GUI::CDisplayObjectDef::refl_AddAttributes(CClass*) {}
 void GUI::CDisplayObjectDef::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sID", offsetof(CDisplayObjectDef, sID));
-    CVariable* field1 = AddReflectedField(cls, CStrId("lstpStates", true), &g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr, 0x38, -1, -1);
-    field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewDOStateDef", true));
-    field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterStateDeserialization", true));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<GUI::CDisplayObjectStateDef*>", "lstpStates", offsetof(CDisplayObjectDef, lstpStates), (CreateElement, CStrId("AddNewDOStateDef", true)), (element::AfterElementDeserialization, CStrId("AfterStateDeserialization", true)));
     DREAD_REFLECTED_FUNCTION_OF("AddNewDOStateDef", base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get(), ByValue, CDisplayObjectDef_InvokeAddNewDOStateDef);
     DREAD_REFLECTED_FUNCTION("AfterStateDeserialization")
         CDisplayObjectDef_DescribeAfterStateDeserialization(fn, "AfterStateDeserialization");

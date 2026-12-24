@@ -17,6 +17,7 @@
 #include "reflected/CCharClassKraidBouncingCreaturesAttack.h"
 #include "reflected/CCharClassKraidBouncingCreaturesAttack/CTunableCharClassKraidBouncingCreaturesAttack.h"
 #include "base/reflection/ValueOps.h"
+#include "ReflectedTypes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -93,14 +94,12 @@ const base::reflection::CClass* CCharClassKraidBouncingCreaturesAttack::CTunable
 #pragma GCC diagnostic pop
 
 // CCharClassKraidBouncingCreaturesAttack
-extern base::reflection::CType g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassKraidBouncingCreaturesAttack::refl_AddAttributes(CClass*) {}
 void CCharClassKraidBouncingCreaturesAttack::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", offsetof(CCharClassKraidBouncingCreaturesAttack, sEndAttackAnim), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("tPatterns", true), &g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, 0xf8, -1, -1);
-    field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>", "tPatterns", offsetof(CCharClassKraidBouncingCreaturesAttack, tPatterns), (element::TypeSelectionEnabled, true));
 }
 bool CCharClassKraidBouncingCreaturesAttack::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassKraidBouncingCreaturesAttack::refl_Hash() { return -1; }

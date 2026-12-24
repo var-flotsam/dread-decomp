@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CFootstepPlatformComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,18 +19,17 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CFootstepPlatformComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue CFootstepPlatformComponent_InvokeCloseDoor(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CFootstepPlatformComponent::refl_AddAttributes(CClass*) {}
 void CFootstepPlatformComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpActivableEntity", true), &g_type_CGameLink_CEntity, 0x48, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPartnerFootStepPlatformEntity", true), &g_type_CGameLink_CEntity, 0x88, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpActivableEntity", offsetof(CFootstepPlatformComponent, wpActivableEntity), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPartnerFootStepPlatformEntity", offsetof(CFootstepPlatformComponent, wpPartnerFootStepPlatformEntity), (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FIELD(CStrId, "sCallbackOnOpened", offsetof(CFootstepPlatformComponent, sCallbackOnOpened), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sCallbackOnClosed", offsetof(CFootstepPlatformComponent, sCallbackOnClosed), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FUNCTION_OF("CloseDoor", &g_type_void, ByValue, CFootstepPlatformComponent_InvokeCloseDoor);

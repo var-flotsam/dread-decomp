@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CLockRoomLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CLockRoomLogicAction
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLockRoomLogicAction::refl_AddAttributes(CClass*) {}
 void CLockRoomLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpAccessPoint", true), &g_type_CGameLink_CEntity, 0x10, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpAccessPoint", offsetof(CLockRoomLogicAction, wpAccessPoint), (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FIELD(CStrId, "sDoorsLockedLiteralID", offsetof(CLockRoomLogicAction, sDoorsLockedLiteralID), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bInstantLock", offsetof(CLockRoomLogicAction, bInstantLock), (DefaultValue, false));
 }

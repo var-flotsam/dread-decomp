@@ -20,13 +20,17 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CDoorLifeComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 base::reflection::CTypedValue fn_71008dc010(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cca04(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71008dc0a8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -51,10 +55,8 @@ namespace CDoorLifeComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMaxDistanceOpened", 0x414, (DefaultValue, 400.0f), (Description, "Max distance to be opened"));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpLeftDoorShieldEntity", true), &g_type_CGameLink_CEntity, 0x388, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpRightDoorShieldEntity", true), &g_type_CGameLink_CEntity, 0x3c8, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpLeftDoorShieldEntity", 0x388, (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpRightDoorShieldEntity", 0x3c8, (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FUNCTION_OF("_m_fMinTimeOpened_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008dc010);
     DREAD_REFLECTED_FUNCTION("_m_fMinTimeOpened_SetterFunction")
         fn_71008cca04(fn, "_m_fMinTimeOpened_SetterFunction");
@@ -107,7 +109,7 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION_OF("OpenDoor", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008dcc08);
-    DREAD_REFLECTED_FIELD(CStrId, "sShieldEntity", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sShieldEntity", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

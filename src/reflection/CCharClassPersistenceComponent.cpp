@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCharClassPersistenceComponent.h"
+#include "ReflectedTypes.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
@@ -34,15 +35,15 @@ void CCharClassPersistenceComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sBoolProperty_GetterFunction", &g_type_CGameBBPropID, ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sBoolProperty);
     DREAD_REFLECTED_FUNCTION("_sBoolProperty_SetterFunction")
         CCharClassPersistenceComponent_DescribeSetter_sBoolProperty(fn, "_sBoolProperty_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("sBoolProperty", true), &g_type_CGameBBPropID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("CGameBBPropID", "sBoolProperty");
     DREAD_REFLECTED_FUNCTION_OF("_sIntProperty_GetterFunction", &g_type_CGameBBPropID, ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sIntProperty);
     DREAD_REFLECTED_FUNCTION("_sIntProperty_SetterFunction")
         CCharClassPersistenceComponent_DescribeSetter_sIntProperty(fn, "_sIntProperty_SetterFunction");
-    CVariable* field1 = AddReflectedField(cls, CStrId("sIntProperty", true), &g_type_CGameBBPropID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("CGameBBPropID", "sIntProperty");
     DREAD_REFLECTED_FUNCTION_OF("_sFloatProperty_GetterFunction", &g_type_CGameBBPropID, ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sFloatProperty);
     DREAD_REFLECTED_FUNCTION("_sFloatProperty_SetterFunction")
         CCharClassPersistenceComponent_DescribeSetter_sFloatProperty(fn, "_sFloatProperty_SetterFunction");
-    CVariable* field2 = AddReflectedField(cls, CStrId("sFloatProperty", true), &g_type_CGameBBPropID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("CGameBBPropID", "sFloatProperty");
     DREAD_REFLECTED_FUNCTION_OF("_sSection_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sSection);
     DREAD_REFLECTED_FUNCTION("_sSection_SetterFunction")
         CCharClassPersistenceComponent_DescribeSetter_sSection(fn, "_sSection_SetterFunction");

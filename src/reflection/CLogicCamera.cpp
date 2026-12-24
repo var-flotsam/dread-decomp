@@ -12,6 +12,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CLogicCamera.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -23,7 +25,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLogicCamera::refl_AddAttributes(CClass*) {}
 void CLogicCamera::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sID", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sID", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sControllerID", offsetof(CLogicCamera, sControllerID));
     DREAD_REFLECTED_FIELD(bool, "bStatic", offsetof(CLogicCamera, bStatic));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3Position", offsetof(CLogicCamera, v3Position));

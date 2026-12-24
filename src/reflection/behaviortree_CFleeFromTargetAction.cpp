@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/behaviortree/CFleeFromTargetAction.h"
+#include "reflected/CAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,8 +26,8 @@ void behaviortree::CFleeFromTargetAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fReachedDistance", offsetof(CFleeFromTargetAction, fReachedDistance), (DefaultValue, 5.0f), (Description, "Reach distance"));
     DREAD_REFLECTED_FIELD(bool, "bSuccessOnFinish", offsetof(CFleeFromTargetAction, bSuccessOnFinish), (DefaultValue, false), (Description, "Launch success on finish"));
     DREAD_REFLECTED_FIELD(bool, "bForceGotoSide", offsetof(CFleeFromTargetAction, bForceGotoSide), (DefaultValue, false), (Description, "Force GotoSide navigation"));
-    DREAD_REFLECTED_FIELD_OF("CAIComponent::PathLimitSelectionMode", "ePathLimitMode", offsetof(CFleeFromTargetAction, ePathLimitMode), (DefaultValue, 0), (Description, "How to select GotoSide target to flee"));
-    DREAD_REFLECTED_FIELD_OF("CAIComponent::PathLimitSelectionMode", "eAlternativePathLimitMode", offsetof(CFleeFromTargetAction, eAlternativePathLimitMode), (DefaultValue, 2147483647), (Description, "How to select GotoSide target when m_ePathLimitMode fails"));
+    DREAD_REFLECTED_FIELD_OF("CAIComponent::PathLimitSelectionMode", "ePathLimitMode", offsetof(CFleeFromTargetAction, ePathLimitMode), (DefaultValue, CAIComponent::PathLimitSelectionMode::FarthestFromTarget), (Description, "How to select GotoSide target to flee"));
+    DREAD_REFLECTED_FIELD_OF("CAIComponent::PathLimitSelectionMode", "eAlternativePathLimitMode", offsetof(CFleeFromTargetAction, eAlternativePathLimitMode), (DefaultValue, CAIComponent::PathLimitSelectionMode::Invalid), (Description, "How to select GotoSide target when m_ePathLimitMode fails"));
     DREAD_REFLECTED_FIELD(bool, "bLookAtDir", offsetof(CFleeFromTargetAction, bLookAtDir), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fMinDistance2NewFleePoint", offsetof(CFleeFromTargetAction, fMinDistance2NewFleePoint), (DefaultValue, -1.0f), (Description, "Min distance to desired flee point to start fleeing"));
     DREAD_REFLECTED_FIELD(bool, "bForceUseNavmeshPath", offsetof(CFleeFromTargetAction, bForceUseNavmeshPath), (DefaultValue, false), (Description, "Force use of Navmesh path even if it's given a path"));

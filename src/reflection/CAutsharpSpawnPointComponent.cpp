@@ -8,6 +8,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/EAutsharpSpawnPointDir.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -19,14 +21,14 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CAutsharpSpawnPointComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 namespace CAutsharpSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("EAutsharpSpawnPointDir", "eSpawnDir", 0x3b8, (DefaultValue, 2));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpSpawnShape", true), &g_type_CGameLink_CActor, 0x3c0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("EAutsharpSpawnPointDir", "eSpawnDir", 0x3b8, (DefaultValue, EAutsharpSpawnPointDir::Both));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpSpawnShape", 0x3c0, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

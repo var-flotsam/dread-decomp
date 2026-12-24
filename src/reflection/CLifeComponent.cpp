@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CLifeComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
@@ -41,7 +42,7 @@ void CFunction_AddParameters_bool_bool(CFunction* fn);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLifeComponent::refl_AddAttributes(CClass*) {}
 void CLifeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bWantsCameraFXPreset", offsetof(CLifeComponent, bWantsCameraFXPreset), (DefaultValue, true), (Description, "Wants Camera FX Preset"), (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bWantsCameraFXPreset", offsetof(CLifeComponent, bWantsCameraFXPreset), (DefaultValue, true), (Description, "Wants Camera FX Preset"), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetOnDamageCallback") {
         CLifeComponent_DescribeSetOnDamageCallback(fn, "SetOnDamageCallback");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set on damage lua callback"));
@@ -56,7 +57,7 @@ void CLifeComponent::refl_AddFields(CClass* cls) {
     field1->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("max life"));
     field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &g_type_CompleteInfo, base::reflection::UnkReflStringList(0x0, base::reflection::UnkReflList<base::global::CRntString>({""}, 0xa, nullptr, 0xf)));
     field1->attrs.Add<f32>(base::reflection::attr::DefaultValue(), -1.0f);
-    DREAD_REFLECTED_FIELD(f32, "fCurrentLife", offsetof(CLifeComponent, fCurrentLife), (Persistence, 0), (EditorVisible, false), (DefaultValue, -1.0f), (Description, "Current Life"));
+    DREAD_REFLECTED_FIELD(f32, "fCurrentLife", offsetof(CLifeComponent, fCurrentLife), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false), (DefaultValue, -1.0f), (Description, "Current Life"));
     DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CLifeComponent_InvokeGetter_m_fCurrentLife);
     CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentLife_SetterFunction")
@@ -65,7 +66,7 @@ void CLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bCurrentLifeLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CLifeComponent_InvokeGetter_m_bCurrentLifeLocked);
     DREAD_REFLECTED_FUNCTION("_m_bCurrentLifeLocked_SetterFunction")
         CLifeComponent_DescribeSetter_m_bCurrentLifeLocked(fn, "_m_bCurrentLifeLocked_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bCurrentLifeLocked", (DefaultValue, false), (ShowInConfig, true), (Description, "Player life locked"), (InternalTag, "General"), (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(bool, "bCurrentLifeLocked", (DefaultValue, false), (ShowInConfig, true), (Description, "Player life locked"), (InternalTag, "General"), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetInvulnerableWithReaction") {
         CLifeComponent_DescribeSetInvulnerableWithReaction(fn, "SetInvulnerableWithReaction");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set invulnerability"));

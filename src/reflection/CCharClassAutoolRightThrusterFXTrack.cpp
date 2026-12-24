@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassAutoolRightThrusterFXTrack.h"
+#include "reflected/CAutoolAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,7 +26,7 @@ void CCharClassAutoolRightThrusterFXTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Autool", true));
 }
 void CCharClassAutoolRightThrusterFXTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CAutoolAIComponent::EThrusterMode", "eThrusterMode", offsetof(CCharClassAutoolRightThrusterFXTrack, eThrusterMode), (Description, "Autool Right Thruster Mode"), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CAutoolAIComponent::EThrusterMode", "eThrusterMode", offsetof(CCharClassAutoolRightThrusterFXTrack, eThrusterMode), (Description, "Autool Right Thruster Mode"), (DefaultValue, CAutoolAIComponent::EThrusterMode::EPowerOff));
 }
 bool CCharClassAutoolRightThrusterFXTrack::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassAutoolRightThrusterFXTrack::refl_Hash() { return -1; }

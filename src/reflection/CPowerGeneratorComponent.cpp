@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CPowerGeneratorComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CPowerGeneratorComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CPowerGeneratorComponent::refl_AddAttributes(CClass*) {}
 void CPowerGeneratorComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpPowerGeneratorUsable", true), &g_type_CGameLink_CEntity, 0xb8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPowerGeneratorUsablePlatform", true), &g_type_CGameLink_CEntity, 0xf8, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPowerGeneratorUsable", offsetof(CPowerGeneratorComponent, wpPowerGeneratorUsable), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPowerGeneratorUsablePlatform", offsetof(CPowerGeneratorComponent, wpPowerGeneratorUsablePlatform), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CPowerGeneratorComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CPowerGeneratorComponent::refl_Hash() { return -1; }

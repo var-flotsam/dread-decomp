@@ -19,6 +19,8 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCameraComponent.h"
 #include "base/reflection/ValueOps.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
@@ -47,15 +49,15 @@ void CCameraComponent_DescribeGetCtrl(CFunction* fn, const char* name);
 void CCameraComponent::refl_AddAttributes(CClass*) {}
 void CCameraComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fCurrentInterp);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(f32, "fCurrentInterp", (Description, base::global::CRntString("Current interpolation speed")), (EditorModeDataFlow, 2), (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(f32, "fCurrentInterp", (Description, base::global::CRntString("Current interpolation speed")), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::GAME_TO_EDITOR), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_vCurrentPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CCameraComponent_InvokeGetter_vCurrentPos);
     DREAD_REFLECTED_FUNCTION("_vCurrentPos_SetterFunction")
         CCameraComponent_DescribeSetter_vCurrentPos(fn, "_vCurrentPos_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCurrentPos", (Description, base::global::CRntString("Current position")), (EditorModeDataFlow, 3));
+    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCurrentPos", (Description, base::global::CRntString("Current position")), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::BIDIRECTIONAL));
     DREAD_REFLECTED_FUNCTION_OF("_vCurrentDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CCameraComponent_InvokeGetter_vCurrentDir);
     DREAD_REFLECTED_FUNCTION("_vCurrentDir_SetterFunction")
         CCameraComponent_DescribeSetter_vCurrentDir(fn, "_vCurrentDir_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCurrentDir", (Description, base::global::CRntString("Current direction")), (EditorModeDataFlow, 3));
+    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCurrentDir", (Description, base::global::CRntString("Current direction")), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::BIDIRECTIONAL));
     DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fDefaultInterp);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultInterp_SetterFunction")
         CCameraComponent_DescribeSetter_m_fDefaultInterp(fn, "_m_fDefaultInterp_SetterFunction");
@@ -67,11 +69,11 @@ void CCameraComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultNear_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fDefaultNear);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultNear_SetterFunction")
         CCameraComponent_DescribeSetter_m_fDefaultNear(fn, "_m_fDefaultNear_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fDefaultNear", (Persistence, 0), (EditorVisible, false), (DefaultValue, 100.0f), (Description, "Default near plane dist"));
+    DREAD_REFLECTED_PROPERTY(f32, "fDefaultNear", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false), (DefaultValue, 100.0f), (Description, "Default near plane dist"));
     DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultFar_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fDefaultFar);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultFar_SetterFunction")
         CCameraComponent_DescribeSetter_m_fDefaultFar(fn, "_m_fDefaultFar_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fDefaultFar", (Persistence, 0), (EditorVisible, false), (DefaultValue, 60000.0f), (Description, "Default far plane dist"));
+    DREAD_REFLECTED_PROPERTY(f32, "fDefaultFar", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false), (DefaultValue, 60000.0f), (Description, "Default far plane dist"));
     DREAD_REFLECTED_FUNCTION("SetLogicCameraParams") {
         DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetLogicCameraParams", &g_type_void, ByValue, CCameraComponent_InvokeSetLogicCameraParams);
         CFunction_AddParameters_CRntString_bool(fn);

@@ -17,13 +17,17 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CHecathonAIComponent.h"
+#include "reflected/IPath.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CHecathonAIComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 base::reflection::CTypedValue CHecathonAIComponent_InvokeGetter_FixedFloat(void* data, void* object, base::reflection::FunctionArguments* args);
 void CHecathonAIComponent_DescribeSetter_FixedFloat(CFunction* fn, const char* name);
 base::reflection::CTypedValue CHecathonAIComponent_InvokeGetter_FixedBool(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -34,40 +38,38 @@ void CHecathonAIComponent_DescribeSetter_uMask(CFunction* fn, const char* name);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CHecathonAIComponent::refl_AddAttributes(CClass*) {}
 void CHecathonAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpPatrolPath", true), &g_type_CGameLink_CActor, 0x146d8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePatrolPathType", offsetof(CHecathonAIComponent, ePatrolPathType), (DefaultValue, 3));
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpHarassPath", true), &g_type_CGameLink_CActor, 0x14720, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    DREAD_REFLECTED_FIELD_OF("IPath::EType", "eHarassPathType", offsetof(CHecathonAIComponent, eHarassPathType), (DefaultValue, 3));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpPatrolPath", offsetof(CHecathonAIComponent, wpPatrolPath), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePatrolPathType", offsetof(CHecathonAIComponent, ePatrolPathType), (DefaultValue, IPath::EType::Loop));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpHarassPath", offsetof(CHecathonAIComponent, wpHarassPath), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("IPath::EType", "eHarassPathType", offsetof(CHecathonAIComponent, eHarassPathType), (DefaultValue, IPath::EType::Loop));
     DREAD_REFLECTED_FUNCTION_OF("_fTimeToGoPatrol_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_FixedFloat);
     DREAD_REFLECTED_FUNCTION("_fTimeToGoPatrol_SetterFunction")
         CHecathonAIComponent_DescribeSetter_FixedFloat(fn, "_fTimeToGoPatrol_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fTimeToGoPatrol", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(f32, "fTimeToGoPatrol", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_fSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_FixedFloat);
     DREAD_REFLECTED_FUNCTION("_fSpeed_SetterFunction")
         CHecathonAIComponent_DescribeSetter_FixedFloat(fn, "_fSpeed_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fSpeed", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(f32, "fSpeed", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_bIsEating_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_FixedBool);
     DREAD_REFLECTED_FUNCTION("_bIsEating_SetterFunction")
         CHecathonAIComponent_DescribeSetter_FixedBool(fn, "_bIsEating_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bIsEating", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(bool, "bIsEating", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_bCanEat_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_FixedBool);
     DREAD_REFLECTED_FUNCTION("_bCanEat_SetterFunction")
         CHecathonAIComponent_DescribeSetter_FixedBool(fn, "_bCanEat_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bCanEat", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(bool, "bCanEat", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_fPatrolEatDuration_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_FixedFloat);
     DREAD_REFLECTED_FUNCTION("_fPatrolEatDuration_SetterFunction")
         CHecathonAIComponent_DescribeSetter_FixedFloat(fn, "_fPatrolEatDuration_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fPatrolEatDuration", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(f32, "fPatrolEatDuration", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_fPatrolEatCooldown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_FixedFloat);
     DREAD_REFLECTED_FUNCTION("_fPatrolEatCooldown_SetterFunction")
         CHecathonAIComponent_DescribeSetter_FixedFloat(fn, "_fPatrolEatCooldown_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fPatrolEatCooldown", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(f32, "fPatrolEatCooldown", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_uMask_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByValue, CHecathonAIComponent_InvokeGetter_uMask);
     DREAD_REFLECTED_FUNCTION("_uMask_SetterFunction")
         CHecathonAIComponent_DescribeSetter_uMask(fn, "_uMask_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(u32, "uMask", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_PROPERTY(u32, "uMask", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
 }
 bool CHecathonAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CHecathonAIComponent::refl_Hash() { return -1; }

@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CBaseLightComponent.h"
+#include "ReflectedTypes.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 namespace base::math { class CVector4D; }
@@ -94,7 +95,7 @@ void CBaseLightComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_eLightPreset_GetterFunction", &g_type_engine_utils_ELightPreset, ByValue, CBaseLightComponent_InvokeGetter_eLightPreset);
     DREAD_REFLECTED_FUNCTION("_eLightPreset_SetterFunction")
         CBaseLightComponent_DescribeSetter_eLightPreset(fn, "_eLightPreset_SetterFunction");
-    CVariable* field9 = AddReflectedField(cls, CStrId("eLightPreset", true), &g_type_engine_utils_ELightPreset, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("engine::utils::ELightPreset", "eLightPreset");
     DREAD_REFLECTED_FUNCTION_OF("_vLightPresetParams_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CBaseLightComponent_InvokeGetter_vLightPresetParams);
     DREAD_REFLECTED_FUNCTION("_vLightPresetParams_SetterFunction")
         CBaseLightComponent_DescribeSetter_vLightPresetParams(fn, "_vLightPresetParams_SetterFunction");

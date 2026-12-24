@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CSpbSprActivator.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,21 +19,15 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CSpbSprActivator
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CSpbSprActivator::refl_AddAttributes(CClass*) {}
 void CSpbSprActivator::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpSpbSprpPlatform", true), &g_type_CGameLink_CEntity, 0xf8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("vTargetsToActivate", true), &g_type_CRntVector_CGameLink_CActor, 0x40, -1, -1);
-    field1->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 10);
-    CVariable* field2 = AddReflectedField(cls, CStrId("vTargetsToDeactivate", true), &g_type_CRntVector_CGameLink_CActor, 0x68, -1, -1);
-    field2->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field2->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 10);
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpPoolPlatform", true), &g_type_CGameLink_CEntity, 0x138, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpSpbSprpPlatform", offsetof(CSpbSprActivator, wpSpbSprpPlatform), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vTargetsToActivate", offsetof(CSpbSprActivator, vTargetsToActivate), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::ACTIVATABLE));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vTargetsToDeactivate", offsetof(CSpbSprActivator, vTargetsToDeactivate), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::ACTIVATABLE));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPoolPlatform", offsetof(CSpbSprActivator, wpPoolPlatform), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CSpbSprActivator::refl_Equals(const void*, const void*) { return false; }
 s32 CSpbSprActivator::refl_Hash() { return -1; }

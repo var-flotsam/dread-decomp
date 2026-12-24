@@ -19,6 +19,7 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "ReflectedTypes.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
@@ -31,7 +32,6 @@ base::reflection::CTypedValue fn_7100a646ec(void* data, void* object, base::refl
 void fn_7100a5cdfc(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100a64790(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a5cf78(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition;
 void fn_7100a5d0f4(CFunction* fn, const char* name);
 namespace CTriggerComponent {
 void refl_AddAttributes(CClass*) {}
@@ -61,8 +61,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_sSfxType_SetterFunction")
         fn_7100a5cf78(fn, "_sSfxType_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSfxType", (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field11 = AddReflectedField(cls, CStrId("lstActivationConditions", true), &g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition, 0x250, -1, -1);
-    field11->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterActivationConditionDeserialization", true));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CTriggerComponent::SActivationCondition>>", "lstActivationConditions", 0x250, (element::AfterElementDeserialization, CStrId("AfterActivationConditionDeserialization", true)));
     DREAD_REFLECTED_FUNCTION("AfterActivationConditionDeserialization")
         fn_7100a5d0f4(fn, "AfterActivationConditionDeserialization");
 }

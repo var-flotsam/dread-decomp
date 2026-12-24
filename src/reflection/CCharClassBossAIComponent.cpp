@@ -16,6 +16,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCharClassBossAIComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassBossAIComponent
@@ -55,7 +57,7 @@ void CCharClassBossAIComponent::refl_AddFields(CClass* cls) {
         CCharClassBossAIComponent_DescribeSetter_m_bSetPlayerInvulnerableWithReactionOnDeath(fn, "_m_bSetPlayerInvulnerableWithReactionOnDeath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSetPlayerInvulnerableWithReactionOnDeath", (DefaultValue, true), (Description, "Set Samus invulnerable with reaction on death?"));
     DREAD_REFLECTED_FIELD(bool, "bOpenDoorWhenDie", offsetof(CCharClassBossAIComponent, bOpenDoorWhenDie), (DefaultValue, true), (Description, "Opens door after death?"));
-    DREAD_REFLECTED_FIELD(CStrId, "sBossBattleLabel", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sBossBattleLabel", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sInventoryItemOnKilled", offsetof(CCharClassBossAIComponent, sInventoryItemOnKilled), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bCheckOrientationInGrab", offsetof(CCharClassBossAIComponent, bCheckOrientationInGrab), (DefaultValue, true), (Description, "Check orientation in grab?"));
     DREAD_REFLECTED_FIELD(bool, "bPersistenBossDefeatedPushSetup", offsetof(CCharClassBossAIComponent, bPersistenBossDefeatedPushSetup), (DefaultValue, false));

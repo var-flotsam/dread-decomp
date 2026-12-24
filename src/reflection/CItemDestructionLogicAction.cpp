@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CItemDestructionLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,15 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CItemDestructionLogicAction
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
-extern base::reflection::CType g_type_CGameLink_CActor;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CItemDestructionLogicAction::refl_AddAttributes(CClass*) {}
 void CItemDestructionLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpItemToDestroy", true), &g_type_CGameLink_CEntity, 0x10, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpObserver", true), &g_type_CGameLink_CActor, 0x50, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpItemToDestroy", offsetof(CItemDestructionLogicAction, wpItemToDestroy), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpObserver", offsetof(CItemDestructionLogicAction, wpObserver), (eLinkTarget, SLinkType::ELinkType::ACTOR));
 }
 bool CItemDestructionLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CItemDestructionLogicAction::refl_Hash() { return -1; }

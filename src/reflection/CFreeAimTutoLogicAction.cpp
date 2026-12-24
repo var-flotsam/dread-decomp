@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CFreeAimTutoLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,12 +19,12 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CFreeAimTutoLogicAction
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CFreeAimTutoLogicAction::refl_AddAttributes(CClass*) {}
 void CFreeAimTutoLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpItemToDestroy", true), &g_type_CGameLink_CEntity, 0x10, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpItemToDestroy", offsetof(CFreeAimTutoLogicAction, wpItemToDestroy), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CFreeAimTutoLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CFreeAimTutoLogicAction::refl_Hash() { return -1; }
