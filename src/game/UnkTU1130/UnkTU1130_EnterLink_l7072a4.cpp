@@ -137,7 +137,7 @@ struct UnkLinkEvent_l7072a4 {
     UnkObject_0x100* Object() { return reinterpret_cast<UnkObject_0x100*>(object); }
 };
 
-inline bool IsNear(const CVector2D& a, const CVector2D& b) {
+inline bool IsNearPoint(const CVector2D& a, const CVector2D& b) {
     return IsNear(a.x, b.x) && IsNear(a.y, b.y);
 }
 
@@ -191,7 +191,7 @@ bool fn_71007072a4(UnkPathWalker_l7072a4* self) {
             }
             CVector2D position;
             fn_710007b430(&position, reinterpret_cast<const CVector3D*>(node.GetPos()));
-            if (!IsNear(position, start.exit.position) || node.IsLink()) {
+            if (!IsNearPoint(position, start.exit.position) || node.IsLink()) {
                 CVector2D onward = position - start.exit.position;
                 if (node.IsLink()) {
                     Matrix44 enter_matrix;
