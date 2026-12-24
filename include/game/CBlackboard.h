@@ -6,8 +6,8 @@
 // manager embeds one at +0x968 (game/UnkGameManager.h) and the user data is another. The sections
 // and the ids that name them are two parallel arrays; a lookup is a linear search of the ids and
 // a section is created on first use. Which method does what is inferred from the code, so the
-// methods keep their addresses as names, and members and
-// inferred names, layouts and comments are unchecked unless marked.
+// methods keep their addresses as names.
+// Inferred names, layouts and comments are unchecked unless marked.
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

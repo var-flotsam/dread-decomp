@@ -5,9 +5,9 @@
 // delegate at its own +8, whose virtual slots 0x40..0x58 receive it (fn_71001eef58 and
 // fn_71001eef74 below, in engine::scene::CScene's unit). Setting the flag at 0xf9 also recopies
 // a style block (0x88, 0x98..0xcd) from the item's description at +0x108 and passes it to the
-// item's virtual slot 0x30. Inferred names, layouts and comments are unchecked unless marked
-// inferred from the callers
-// (src/game_s1/fn_71001f3224.cpp and its siblings); only the members they share are spelled out.
+// item's virtual slot 0x30. Inferred names, layouts and comments are unchecked unless marked.
+// The layouts come from the callers (src/game_s1/fn_71001f3224.cpp and its siblings); only the members they
+// share are spelled out.
 
 #include "types.h"
 

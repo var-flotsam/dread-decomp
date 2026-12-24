@@ -5,8 +5,8 @@
 // is a global reached through the GOT, built in place, with its destructor registered with
 // __cxa_atexit. A property is linked into the global list g_unk_71726db788 (game/UnkTUSymbols.h)
 // as it is built; then it is checked through its vtable (slots 2 and 3) and, if those allow it,
-// handed to the unit's own function. Layouts and slot
-// inferred names, layouts and comments are unchecked unless marked.
+// handed to the unit's own function.
+// Inferred names, layouts and comments are unchecked unless marked.
 //
 // The original links a property into the list and stores its vtable in either order, unit by unit:
 // the property and the list head are distinct globals, so the scheduler may, and the order in the
