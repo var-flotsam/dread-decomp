@@ -21,15 +21,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassAnimationComponent
-base::reflection::CTypedValue fn_7100711508(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710071108c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAnimationComponent_InvokeGetter_bOverrideDisableInEditor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAnimationComponent_DescribeSetter_bOverrideDisableInEditor(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAnimationComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAnimationComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100711508);
+    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassAnimationComponent_InvokeGetter_bOverrideDisableInEditor);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
-        fn_710071108c(fn, "_bOverrideDisableInEditor_SetterFunction");
+        CCharClassAnimationComponent_DescribeSetter_bOverrideDisableInEditor(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));
     DREAD_REFLECTED_FIELD(CStrId, "sInitialAction", offsetof(CCharClassAnimationComponent, sInitialAction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Initial Action"));
     DREAD_REFLECTED_FIELD(CStrId, "sDefaultLoop", offsetof(CCharClassAnimationComponent, sDefaultLoop), (DefaultValue, CStrId(GameManagerIdTable().field_0x1d78)), (Description, "Default Loop"));

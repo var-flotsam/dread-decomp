@@ -9,24 +9,20 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-class CAttackPreset;
-namespace base::global { template <class> class CRntVector; }
-#include <memory>
-#include "reflected/CCharClassAttack.h"
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAttackPreset>>>::object asm("g_unk_71726b28e0");
 
 // CCharClassAttack
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CAttackPreset;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAttack::refl_AddAttributes(CClass*) {}
 void CCharClassAttack::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("tPresets", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAttackPreset>>>::object, 0x8, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("tPresets", true), &g_type_CRntVector_std_unique_ptr_CAttackPreset, 0x8, -1, -1);
     field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FIELD(CStrId, "sAttackAnim", offsetof(CCharClassAttack, sAttackAnim), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CCharClassAttack, sName), (DefaultValue, ""));

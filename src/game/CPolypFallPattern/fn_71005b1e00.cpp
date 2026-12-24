@@ -36,7 +36,7 @@ void fn_71005aebf8(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726e9b30[];
 extern char g_unk_71726e9b31[];
 UnkEnumType* fn_71005aed7c();
-extern UnkEnumType g_unk_71726e9b38;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CPolypFallPattern;
 void fn_71005aee58(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726e9ca8[];
 extern TypeConverter g_unk_71726e9cb0;
@@ -67,10 +67,10 @@ void CPolypFallPattern_InitStatics() {
     fn_710009ec00(g_unk_71726e9b31, fn_71005aed7c());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>", true);
-        fn_71005aee58(&g_unk_71726e9b38, n, nullptr, nullptr);
+        fn_71005aee58(&g_type_CRntVector_std_unique_ptr_CPolypFallPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726e9b38, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726e9ca8, &g_unk_71726e9b38);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CPolypFallPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726e9ca8, &g_type_CRntVector_std_unique_ptr_CPolypFallPattern);
     InitConversion(&g_unk_71726e9cb0, fn_71005adffc, fn_71005adf20, fn_71005b0d08);
     fn_71005af03c();
     fn_710009ec00(g_unk_71726e9cd0, g_unk_71726ea338.field_0x160);

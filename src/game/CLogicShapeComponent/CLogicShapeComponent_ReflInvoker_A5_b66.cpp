@@ -33,7 +33,7 @@ struct UnkLogicShapeComponent_A5_b66 {
 };
 
 
-UnkReflValue fn_71009158dc(void*, char* obj, UnkReflValue* const*) {
+UnkReflValue CLogicShapeComponent_InvokeAfterShapeDeserialization(void*, char* obj, UnkReflValue* const*) {
     UnkLogicShapeComponent_A5_b66* self = *reinterpret_cast<UnkLogicShapeComponent_A5_b66**>(obj + 8);
     if (!fn_7100deabe4(g_unk_7101d47310)) {
         if (UnkLogicShape_A5_b66* shape = self->shape) {

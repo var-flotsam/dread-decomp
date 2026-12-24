@@ -77,7 +77,7 @@ void fn_710022beb4();
 extern char g_unk_717269adb8[];
 extern char g_unk_717269adb9[];
 UnkEnumType* fn_710022c3bc();
-extern UnkEnumType g_unk_717269adc0;
+extern UnkEnumType g_type_CRntVector_CWeakPtr_CActor;
 void fn_710022c498(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717269af30[];
 extern char g_unk_717269af31[];
@@ -96,7 +96,7 @@ void fn_710022ce24();
 extern char g_unk_717269b1b0[];
 extern char g_unk_717269b1b1[];
 UnkEnumType* fn_710022d32c();
-extern UnkEnumType g_unk_717269b1b8;
+extern UnkEnumType g_type_CRntDictionary_CStrId_CActor_ptr;
 void fn_710022d408(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717269b328[];
 extern char g_unk_717269b329[];
@@ -141,7 +141,7 @@ UnkEnumType* fn_710022f2b8();
 extern UnkEnumType g_unk_717269b9d0;
 void fn_710022f394(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717269bb40[];
-extern UnkEnumType g_unk_717269bb48;
+extern UnkEnumType g_type_CGameLink_CActor;
 void fn_710022f608(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 void fn_710022f568();
 extern char g_unk_717269bc80[];
@@ -161,7 +161,7 @@ void fn_71002300a4();
 extern char g_unk_717269bf00[];
 extern char g_unk_717269bf01[];
 UnkEnumType* fn_71002305ac();
-extern UnkEnumType g_unk_717269bf08;
+extern UnkEnumType g_type_CRntVector_CGameLink_CActor;
 void fn_7100230688(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717269c078[];
 extern char g_unk_717269c079[];
@@ -180,7 +180,7 @@ void fn_7100231018();
 extern char g_unk_717269c2f8[];
 extern char g_unk_717269c2f9[];
 UnkEnumType* fn_7100231520();
-extern UnkEnumType g_unk_717269c300;
+extern UnkEnumType g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor;
 void fn_71002315fc(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717269c470[];
 extern char g_unk_717269c471[];
@@ -271,10 +271,10 @@ void InitActorCollectionTypeStatics() {
     fn_710009ec00(g_unk_717269adb9, fn_710022c3bc());
     {
         CStrId n("base::global::CRntVector<base::global::CWeakPtr<CActor>>", true);
-        fn_710022c498(&g_unk_717269adc0, n, nullptr, nullptr);
+        fn_710022c498(&g_type_CRntVector_CWeakPtr_CActor, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717269adc0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717269af30, &g_unk_717269adc0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CWeakPtr_CActor, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717269af30, &g_type_CRntVector_CWeakPtr_CActor);
     fn_710009ec00(g_unk_717269af31, fn_710022c688());
     fn_710009ec00(g_unk_717269af32, fn_710022c764());
     {
@@ -293,10 +293,10 @@ void InitActorCollectionTypeStatics() {
     fn_710009ec00(g_unk_717269b1b1, fn_710022d32c());
     {
         CStrId n("base::global::CRntDictionary<base::global::CStrId, CActor*>", true);
-        fn_710022d408(&g_unk_717269b1b8, n, nullptr, nullptr);
+        fn_710022d408(&g_type_CRntDictionary_CStrId_CActor_ptr, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717269b1b8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717269b328, &g_unk_717269b1b8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntDictionary_CStrId_CActor_ptr, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717269b328, &g_type_CRntDictionary_CStrId_CActor_ptr);
     fn_710009ec00(g_unk_717269b329, fn_710022d5d8());
     InitConversion(&g_unk_717269b330, fn_71002295ac, fn_710022d5d8, fn_7100243298);
     fn_710009ec00(g_unk_717269b350, fn_710022d6b4());
@@ -345,10 +345,10 @@ void InitActorCollectionTypeStatics() {
     fn_710009ec00(g_unk_717269bb40, &g_unk_717269b9d0);
     {
         CStrId n("CGameLink<CActor>", true);
-        fn_710022f608(&g_unk_717269bb48, n, &g_unk_71727bbe68, nullptr, fn_710022f568, nullptr);
+        fn_710022f608(&g_type_CGameLink_CActor, n, &g_unk_71727bbe68, nullptr, fn_710022f568, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_717269bb48, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717269bc80, &g_unk_717269bb48);
+    __cxa_atexit(fn_7100096604, &g_type_CGameLink_CActor, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717269bc80, &g_type_CGameLink_CActor);
     fn_710009ec00(g_unk_717269bc81, fn_710022f908());
     fn_710009ec00(g_unk_717269bc82, fn_710022f9e4());
     {
@@ -367,10 +367,10 @@ void InitActorCollectionTypeStatics() {
     fn_710009ec00(g_unk_717269bf01, fn_71002305ac());
     {
         CStrId n("base::global::CRntVector<CGameLink<CActor>>", true);
-        fn_7100230688(&g_unk_717269bf08, n, nullptr, nullptr);
+        fn_7100230688(&g_type_CRntVector_CGameLink_CActor, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717269bf08, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717269c078, &g_unk_717269bf08);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CGameLink_CActor, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717269c078, &g_type_CRntVector_CGameLink_CActor);
     fn_710009ec00(g_unk_717269c079, fn_710023087c());
     fn_710009ec00(g_unk_717269c07a, fn_7100230958());
     {
@@ -389,17 +389,17 @@ void InitActorCollectionTypeStatics() {
     fn_710009ec00(g_unk_717269c2f9, fn_7100231520());
     {
         CStrId n("base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CActor>>>", true);
-        fn_71002315fc(&g_unk_717269c300, n, nullptr, nullptr);
+        fn_71002315fc(&g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717269c300, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717269c470, &g_unk_717269c300);
+    __cxa_atexit(fn_710009891c, &g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717269c470, &g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor);
     fn_710009ec00(g_unk_717269c471, fn_71002317d0());
     fn_710009ec00(g_unk_717269c472, fn_71002318ac());
     fn_710009ec00(g_unk_717269c473, fn_7100231988());
     fn_710009ec00(g_unk_717269c474, fn_7100231a64());
-    InitConversion(&g_unk_717269c478, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_unk_717269bb48, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7100248b38));
+    InitConversion(&g_unk_717269c478, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_type_CGameLink_CActor, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7100248b38));
     InitConversion(&g_unk_717269c498, fn_7100231b40, fn_71002295ac, fn_7100248cd4);
-    InitConversion(&g_unk_717269c4b8, fn_7100231c1c, &g_unk_717269bb48, fn_710023de90);
+    InitConversion(&g_unk_717269c4b8, fn_7100231c1c, &g_type_CGameLink_CActor, fn_710023de90);
     InitNamedValue(&g_unk_717269c4e0, "vPos", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
     InitNamedValue(&g_unk_717269c4f0, "sName", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
     InitNamedValue(&g_unk_717269c500, "pComponents", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);

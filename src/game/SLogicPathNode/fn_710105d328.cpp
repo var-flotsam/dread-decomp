@@ -113,7 +113,7 @@ static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* a
 
 struct UnkInsertTarget;
 
-UnkSetStatus fn_710105d328(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
+UnkSetStatus SLogicSubPath_InvokeInsertElement(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
     UnkInsertOwner* owner = reinterpret_cast<UnkInsertOwner*>(holder->owner);
     const UnkValueArg* args = *arg;
     u32 value = args[0].Get<u32>();

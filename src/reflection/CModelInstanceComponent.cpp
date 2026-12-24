@@ -22,19 +22,19 @@ namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CModelInstanceComponent
-base::reflection::CTypedValue fn_71009374ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009368f8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100937554(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100936a74(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModelInstanceComponent_InvokeGetter_m_sModelPath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModelInstanceComponent_DescribeSetter_m_sModelPath(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModelInstanceComponent_InvokeGetter_m_vScale(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModelInstanceComponent_DescribeSetter_m_vScale(CFunction* fn, const char* name);
 void CModelInstanceComponent::refl_AddAttributes(CClass*) {}
 void CModelInstanceComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_71009374ac);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CModelInstanceComponent_InvokeGetter_m_sModelPath);
     DREAD_REFLECTED_FUNCTION("_m_sModelPath_SetterFunction")
-        fn_71009368f8(fn, "_m_sModelPath_SetterFunction");
+        CModelInstanceComponent_DescribeSetter_m_sModelPath(fn, "_m_sModelPath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sModelPath", (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vScale_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100937554);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vScale_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CModelInstanceComponent_InvokeGetter_m_vScale);
     DREAD_REFLECTED_FUNCTION("_m_vScale_SetterFunction")
-        fn_7100936a74(fn, "_m_vScale_SetterFunction");
+        CModelInstanceComponent_DescribeSetter_m_vScale(fn, "_m_vScale_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vScale", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}));
 }
 bool CModelInstanceComponent::refl_Equals(const void*, const void*) { return false; }

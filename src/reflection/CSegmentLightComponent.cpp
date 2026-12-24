@@ -21,43 +21,43 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CSegmentLightComponent
-base::reflection::CTypedValue fn_71008f49e4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f36b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f4c34(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f3830(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f4db0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f39ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f4e60(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f3b28(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f4f34(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f3ca4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f4fdc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f3e20(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSegmentLightComponent_InvokeGetter_vDir(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSegmentLightComponent_DescribeSetter_vDir(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSegmentLightComponent_InvokeGetter_fSegmentLength(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSegmentLightComponent_DescribeSetter_fSegmentLength(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSegmentLightComponent_InvokeGetter_fAttMin(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSegmentLightComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSegmentLightComponent_InvokeGetter_fAttMax(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSegmentLightComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSegmentLightComponent_InvokeGetter_fAttConstantFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSegmentLightComponent_DescribeSetter_fAttConstantFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSegmentLightComponent_InvokeGetter_fAttQuadraticFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSegmentLightComponent_DescribeSetter_fAttQuadraticFactor(CFunction* fn, const char* name);
 void CSegmentLightComponent::refl_AddAttributes(CClass*) {}
 void CSegmentLightComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, fn_71008f49e4);
+    DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, CSegmentLightComponent_InvokeGetter_vDir);
     DREAD_REFLECTED_FUNCTION("_vDir_SetterFunction")
-        fn_71008f36b4(fn, "_vDir_SetterFunction");
+        CSegmentLightComponent_DescribeSetter_vDir(fn, "_vDir_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 1));
-    DREAD_REFLECTED_FUNCTION_OF("_fSegmentLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f4c34);
+    DREAD_REFLECTED_FUNCTION_OF("_fSegmentLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSegmentLightComponent_InvokeGetter_fSegmentLength);
     DREAD_REFLECTED_FUNCTION("_fSegmentLength_SetterFunction")
-        fn_71008f3830(fn, "_fSegmentLength_SetterFunction");
+        CSegmentLightComponent_DescribeSetter_fSegmentLength(fn, "_fSegmentLength_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSegmentLength", (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f4db0);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSegmentLightComponent_InvokeGetter_fAttMin);
     DREAD_REFLECTED_FUNCTION("_fAttMin_SetterFunction")
-        fn_71008f39ac(fn, "_fAttMin_SetterFunction");
+        CSegmentLightComponent_DescribeSetter_fAttMin(fn, "_fAttMin_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMin", (DefaultValue, 400.0f), (MaxValueProperty, CStrId("fAttMax", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f4e60);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSegmentLightComponent_InvokeGetter_fAttMax);
     DREAD_REFLECTED_FUNCTION("_fAttMax_SetterFunction")
-        fn_71008f3b28(fn, "_fAttMax_SetterFunction");
+        CSegmentLightComponent_DescribeSetter_fAttMax(fn, "_fAttMax_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMax", (DefaultValue, 500.0f), (MinValueProperty, CStrId("fAttMin", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttConstantFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f4f34);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttConstantFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSegmentLightComponent_InvokeGetter_fAttConstantFactor);
     DREAD_REFLECTED_FUNCTION("_fAttConstantFactor_SetterFunction")
-        fn_71008f3ca4(fn, "_fAttConstantFactor_SetterFunction");
+        CSegmentLightComponent_DescribeSetter_fAttConstantFactor(fn, "_fAttConstantFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttConstantFactor", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttQuadraticFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f4fdc);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttQuadraticFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSegmentLightComponent_InvokeGetter_fAttQuadraticFactor);
     DREAD_REFLECTED_FUNCTION("_fAttQuadraticFactor_SetterFunction")
-        fn_71008f3e20(fn, "_fAttQuadraticFactor_SetterFunction");
+        CSegmentLightComponent_DescribeSetter_fAttQuadraticFactor(fn, "_fAttQuadraticFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttQuadraticFactor", (DefaultValue, 0.0f), (MinValue, 0.0f));
 }
 bool CSegmentLightComponent::refl_Equals(const void*, const void*) { return false; }

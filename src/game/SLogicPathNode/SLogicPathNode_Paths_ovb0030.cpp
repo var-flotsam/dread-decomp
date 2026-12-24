@@ -234,7 +234,7 @@ ReflectedObject* fn_71010590dc(char* self, u32 index, void* arg) {
 
 UnkReflValue fn_710105d0d0(void* data, void* object, base::reflection::FunctionArguments* args);
 
-void fn_7101055b34(CFunction* fn, const char* name) {
+void SLogicSubPath_DescribeCreateElement(CFunction* fn, const char* name) {
     fn->name.ReleaseAndTake(base::global::CStrId(name, true));
     fn_7101054330();
     fn->return_type = reinterpret_cast<const CType*>(g_unk_71729ffb90);
@@ -257,7 +257,7 @@ struct base::UnkPushPairTraits<UnkPathNodeParams> {
     }
 };
 
-__attribute__((flatten)) void fn_710105d188(CFunction* fn) {
+__attribute__((flatten)) void CFunction_AddParameters_u32_SLogicPathNode(CFunction* fn) {
     base::refl_PushPair<UnkPathNodeParams>(reinterpret_cast<char*>(fn));
 }
 

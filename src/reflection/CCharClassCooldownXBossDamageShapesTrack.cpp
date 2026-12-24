@@ -21,8 +21,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassCooldownXBossDamageShapesTrack
-base::reflection::CTypedValue fn_7100c13308(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100c12908(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassCooldownXBossDamageShapesTrack_InvokeGetter_m_sLogicShapesEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassCooldownXBossDamageShapesTrack_DescribeSetter_m_sLogicShapesEnabled(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossDamageShapesTrack::refl_AddAttributes(CClass* cls) {
@@ -30,9 +30,9 @@ void CCharClassCooldownXBossDamageShapesTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("AI", true));
 }
 void CCharClassCooldownXBossDamageShapesTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLogicShapesEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c13308);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLogicShapesEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassCooldownXBossDamageShapesTrack_InvokeGetter_m_sLogicShapesEnabled);
     DREAD_REFLECTED_FUNCTION("_m_sLogicShapesEnabled_SetterFunction")
-        fn_7100c12908(fn, "_m_sLogicShapesEnabled_SetterFunction");
+        CCharClassCooldownXBossDamageShapesTrack_DescribeSetter_m_sLogicShapesEnabled(fn, "_m_sLogicShapesEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLogicShapesEnabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Logic Shapes Enabled"));
     DREAD_REFLECTED_FIELD(CStrId, "sDamageID", offsetof(CCharClassCooldownXBossDamageShapesTrack, sDamageID), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassCooldownXBossDamageShapesTrack, eDamageStrength), (DefaultValue, EDamageStrength::DEFAULT));

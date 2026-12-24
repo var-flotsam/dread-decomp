@@ -35,7 +35,7 @@ struct UnkPickableItem_l9d3128 {
 struct UnkScenarioListTag_l9d3128;
 template <>
 struct base::reflection::UnkFieldTraits<UnkScenarioListTag_l9d3128> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
 // A list of scenario ids; freed on destruction.
@@ -142,7 +142,7 @@ bool fn_71009d3128(UnkPickableItem_l9d3128* self) {
                     &scenarios);
         }
         Append(&scenarios, scenario);
-        SetValue(profile, ArchivesSectionId(), Qid(g_unk_717275adb0), &g_unk_7101d5c998, &scenarios);
+        SetValue(profile, ArchivesSectionId(), Qid(g_unk_717275adb0), &g_type_CRntVector_CStrId, &scenarios);
     }
     return false;
 }

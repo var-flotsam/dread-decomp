@@ -17,7 +17,7 @@ struct UnkStatics_71005a7870 {
 };
 extern UnkStatics_71005a7870 g_unk_71726e8d70 __attribute__((visibility("hidden")));
 namespace CCharClassHecathonAIComponent { enum class ESubspecies : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassHecathonAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_71726e8b98");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassHecathonAIComponent::ESubspecies, UnkEnumType>::object asm("g_type_CCharClassHecathonAIComponent_ESubspecies");
 void fn_71005a610c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005a5fc0();
 extern char g_unk_71726e8cb0[];

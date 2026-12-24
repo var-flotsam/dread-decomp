@@ -442,7 +442,7 @@ struct UnkUnit2186Object;
 struct UnkLightingComponent2;
 struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
+template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
 
 struct UnkDoorOwner7_b0251 {
     u8 pad_0x0[0x228];

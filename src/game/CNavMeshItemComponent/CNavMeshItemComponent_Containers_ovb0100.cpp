@@ -143,7 +143,7 @@ UnkReflValue fn_71009c2c2c(void*, char* obj, UnkReflValue* const* args) {
 
 // Passes the second argument (null when it has no type) to the first listed source with the id of the
 // descriptor the first one gives.
-UnkReflValue fn_71009c29f0(void*, char* obj, UnkReflValue* const* values) {
+UnkReflValue CNavMeshItemComponent_InvokeAddStageCollider(void*, char* obj, UnkReflValue* const* values) {
     UnkReflValue* args = *values;
     UnkNavOwner_ovb0100* self = *reinterpret_cast<UnkNavOwner_ovb0100**>(obj + 8);
     UnkNavSourceDesc_ovb0100* const* desc =
@@ -164,7 +164,7 @@ UnkReflValue fn_71009c29f0(void*, char* obj, UnkReflValue* const* values) {
 
 // Sets the side (CNavMeshItemStage::ESide, by name) of the first listed source with the id of the descriptor the
 // first argument gives.
-UnkReflValue fn_71009c2b04(void*, char* obj, UnkReflValue* const* values) {
+UnkReflValue CNavMeshItemComponent_InvokeSetStageSide(void*, char* obj, UnkReflValue* const* values) {
     UnkReflValue* args = *values;
     UnkNavOwner_ovb0100* self = *reinterpret_cast<UnkNavOwner_ovb0100**>(obj + 8);
     UnkNavSourceDesc_ovb0100* const* desc =

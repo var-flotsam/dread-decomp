@@ -5,7 +5,7 @@
 #include "game/UnkTUInit.h"
 
 extern UnkTUHeader g_unk_71726a2168 __attribute__((visibility("hidden")));
-extern UnkReflType g_unk_71726a1cd8;
+extern UnkReflType g_type_CActorSublayer;
 extern char g_unk_71726a1e10;
 extern char g_unk_71726a1e11;
 extern char g_unk_71726a1e12;
@@ -18,8 +18,8 @@ UnkReflType* fn_7100262a30();
 
 void InitCActorSublayerStatics() {
     InitHeader(g_unk_71726a2168);
-    InitClass(&g_unk_71726a1cd8, "CActorSublayer", fn_71002624c8, fn_7100261c94);
-    fn_710009ec00(&g_unk_71726a1e10, &g_unk_71726a1cd8);
+    InitClass(&g_type_CActorSublayer, "CActorSublayer", fn_71002624c8, fn_7100261c94);
+    fn_710009ec00(&g_unk_71726a1e10, &g_type_CActorSublayer);
     fn_710009ec00(&g_unk_71726a1e11, fn_7100262878());
     fn_710009ec00(&g_unk_71726a1e12, fn_7100262954());
     fn_710009ec00(&g_unk_71726a1e13, fn_7100262a30());

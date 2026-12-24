@@ -17,8 +17,8 @@ void fn_710010c2a0(UnkReflType* self, const CStrId& name, UnkReflType* base, voi
 void fn_710010c194();
 
 void RegisterCAABoxReflection() {
-    InitClass(reinterpret_cast<UnkReflType*>(&g_unk_7108b6d3d0), "base::spatial::CAABox", fn_710010c2a0, fn_710010c194);
-    fn_710009ec00(g_unk_7108b6d508, &g_unk_7108b6d3d0);
+    InitClass(reinterpret_cast<UnkReflType*>(&g_type_base_spatial_CAABox), "base::spatial::CAABox", fn_710010c2a0, fn_710010c194);
+    fn_710009ec00(g_unk_7108b6d508, &g_type_base_spatial_CAABox);
     InitNamedValue(&g_unk_7108b6d510, "Min", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
     InitNamedValue(&g_unk_7108b6d520, "Max", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
 }

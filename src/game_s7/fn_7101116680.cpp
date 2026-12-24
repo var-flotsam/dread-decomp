@@ -11,7 +11,7 @@
 using namespace unk_static_init;
 #include "base/reflection/TypeObject.h"
 enum class ELOSMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_unk_7172a05520");
+template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_type_ELOSMode");
 
 struct UnkStatics_7101116680 {
     HeaderIds ids;
@@ -55,7 +55,7 @@ extern TypeConverter g_unk_7172a057c0;
 void fn_7101112208(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7101112214(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class ELOSCheckLevel : s32;
-template <> UnkEnumType base::reflection::TypeObject<ELOSCheckLevel, UnkEnumType>::object asm("g_unk_7172a05680");
+template <> UnkEnumType base::reflection::TypeObject<ELOSCheckLevel, UnkEnumType>::object asm("g_type_ELOSCheckLevel");
 extern char g_unk_7172a05798[];
 void fn_71010f531c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71010f4f90();
@@ -64,7 +64,7 @@ extern TypeConverter g_unk_7172a05920;
 void fn_7101112220(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710111222c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CAIComponent { enum class PathLimitSelectionMode : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CAIComponent::PathLimitSelectionMode, UnkEnumType>::object asm("g_unk_7172a057e0");
+template <> UnkEnumType base::reflection::TypeObject<CAIComponent::PathLimitSelectionMode, UnkEnumType>::object asm("g_type_CAIComponent_PathLimitSelectionMode");
 extern char g_unk_7172a058f8[];
 void fn_71010f57c8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71010f549c();
@@ -84,10 +84,10 @@ void fn_71010f60e4();
 extern char g_unk_7172a05bc0[];
 extern char g_unk_7172a05bc1[];
 UnkEnumType* fn_71010f65ec();
-extern UnkEnumType g_unk_7172a05bc8;
+extern UnkEnumType g_type_CRntVector_SFallBackPath;
 void fn_71010f66c8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172a05d38[];
-extern UnkEnumType g_unk_7172a05d40;
+extern UnkEnumType g_type_SFallBackPath;
 void fn_71010f69c8(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_71010f68bc();
 extern char g_unk_7172a05e78[];
@@ -155,16 +155,16 @@ void fn_7101116680() {
     fn_710009ec00(g_unk_7172a05bc1, fn_71010f65ec());
     {
         CStrId n("base::global::CRntVector<SFallBackPath>", true);
-        fn_71010f66c8(&g_unk_7172a05bc8, n, nullptr, nullptr);
+        fn_71010f66c8(&g_type_CRntVector_SFallBackPath, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172a05bc8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a05d38, &g_unk_7172a05bc8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SFallBackPath, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a05d38, &g_type_CRntVector_SFallBackPath);
     {
         CStrId n("SFallBackPath", true);
-        fn_71010f69c8(&g_unk_7172a05d40, n, nullptr, nullptr, fn_71010f68bc, nullptr);
+        fn_71010f69c8(&g_type_SFallBackPath, n, nullptr, nullptr, fn_71010f68bc, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_7172a05d40, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a05e78, &g_unk_7172a05d40);
+    __cxa_atexit(fn_7100096604, &g_type_SFallBackPath, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a05e78, &g_type_SFallBackPath);
     fn_71010f6b50();
     fn_710009ec00(g_unk_7172a05e79, g_unk_7172a062c0.field_0x1e0);
 }

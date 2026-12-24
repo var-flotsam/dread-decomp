@@ -39,7 +39,7 @@ static_assert(__builtin_offsetof(UnkLavaPoolTU, component_type) == 0x178, "layou
 extern UnkLavaPoolTU g_unk_7172733538 __attribute__((visibility("hidden")));
 
 extern CStrId g_unk_7172733330;
-extern base::reflection::CType g_unk_71727333a8;  // CLavaPoolConfig
+extern base::reflection::CType g_type_CLavaPoolConfig;  // CLavaPoolConfig
 extern char g_unk_71727333a0[];
 extern char g_unk_71727334e0[];
 extern char g_unk_71727334e1[];
@@ -66,10 +66,10 @@ void CCharClassLavaPoolComponent_InitStatics() {
 
     {
         CStrId name("CLavaPoolConfig", true);
-        fn_71008fb614(&g_unk_71727333a8, name, nullptr, nullptr, fn_71008fb2b4, nullptr);
+        fn_71008fb614(&g_type_CLavaPoolConfig, name, nullptr, nullptr, fn_71008fb2b4, nullptr);
     }
-    fn_7100000250(fn_7100096604, &g_unk_71727333a8, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727334e0, &g_unk_71727333a8);
+    fn_7100000250(fn_7100096604, &g_type_CLavaPoolConfig, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727334e0, &g_type_CLavaPoolConfig);
 
     fn_71008fb79c();
     fn_710009ec00(g_unk_71727334e1, tu.component_type);

@@ -54,7 +54,7 @@ void fn_7100a5ae3c();
 extern char g_unk_717274dad0[];
 extern char g_unk_717274dad1[];
 UnkEnumType* fn_7100a5b344();
-extern UnkEnumType g_unk_717274dad8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition;
 void fn_7100a5b420(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717274dc48[];
 extern TypeConverter g_unk_717274dc50;
@@ -64,7 +64,7 @@ extern TypeConverter g_unk_717274ddb0;
 void fn_7100a62edc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a62ee8(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CTriggerComponent { enum class EEvent : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CTriggerComponent::EEvent, UnkEnumType>::object asm("g_unk_717274dc70");
+template <> UnkEnumType base::reflection::TypeObject<CTriggerComponent::EEvent, UnkEnumType>::object asm("g_type_CTriggerComponent_EEvent");
 extern char g_unk_717274dd88[];
 void fn_7100a5b92c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a5b600();
@@ -106,10 +106,10 @@ void CTriggerComponent_InitStatics() {
     fn_710009ec00(g_unk_717274dad1, fn_7100a5b344());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CTriggerComponent::SActivationCondition>>", true);
-        fn_7100a5b420(&g_unk_717274dad8, n, nullptr, nullptr);
+        fn_7100a5b420(&g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717274dad8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717274dc48, &g_unk_717274dad8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717274dc48, &g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition);
     InitConversion(&g_unk_717274dc50, fn_7100a5a3c0, fn_7100a5a5c4, fn_7100a62ed0);
     InitEnum(&base::reflection::TypeObject<CTriggerComponent::EEvent, UnkEnumType>::object, "CTriggerComponent::EEvent", fn_7100a5b92c, fn_7100a5b600, g_unk_717274dd88, &g_unk_717274dd90, fn_7100a62edc, &g_unk_717274ddb0, fn_7100a62ee8);
     fn_7100a5bab0();

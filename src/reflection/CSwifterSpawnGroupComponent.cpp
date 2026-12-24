@@ -10,28 +10,26 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CSwifterSpawnGroupComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CSwifterSpawnGroupComponent.h"
-enum class ESwifterSpawnGroupDirection : s32;
-template <> base::reflection::CType base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object asm("g_unk_7172743e90");
 
 // CSwifterSpawnGroupComponent
-base::reflection::CTypedValue fn_7100a13530(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a12648(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_ESwifterSpawnGroupDirection;
+base::reflection::CTypedValue CSwifterSpawnGroupComponent_InvokeGetter_m_eDirection(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSwifterSpawnGroupComponent_DescribeSetter_m_eDirection(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSwifterSpawnGroupComponent::refl_AddAttributes(CClass*) {}
 void CSwifterSpawnGroupComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_eDirection_GetterFunction", &base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object, ByValue, fn_7100a13530);
+    DREAD_REFLECTED_FUNCTION_OF("_m_eDirection_GetterFunction", &g_type_ESwifterSpawnGroupDirection, ByValue, CSwifterSpawnGroupComponent_InvokeGetter_m_eDirection);
     DREAD_REFLECTED_FUNCTION("_m_eDirection_SetterFunction")
-        fn_7100a12648(fn, "_m_eDirection_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("eDirection", true), &base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object, 1);
+        CSwifterSpawnGroupComponent_DescribeSetter_m_eDirection(fn, "_m_eDirection_SetterFunction");
+    CVariable* field0 = AddReflectedField(cls, CStrId("eDirection", true), &g_type_ESwifterSpawnGroupDirection, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_ESwifterSpawnGroupDirection, 1);
     DREAD_REFLECTED_FIELD_OF("ESwifterSpawnGroupSpawnMode", "eMode", offsetof(CSwifterSpawnGroupComponent, eMode), (DefaultValue, ESwifterSpawnGroupSpawnMode::Surface));
     DREAD_REFLECTED_FIELD(f32, "fTimeToSpawn", offsetof(CSwifterSpawnGroupComponent, fTimeToSpawn), (DefaultValue, 5.0f));
 }

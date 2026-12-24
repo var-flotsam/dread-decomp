@@ -7,22 +7,22 @@
 // virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
+#include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CShowPopUpCompositionLogicAction.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CShowPopUpCompositionLogicAction.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CShowPopUpCompositionLogicAction
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CShowPopUpCompositionLogicAction::refl_AddAttributes(CClass*) {}
 void CShowPopUpCompositionLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vtexts", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vtexts", offsetof(CShowPopUpCompositionLogicAction, vtexts));
 }
 bool CShowPopUpCompositionLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CShowPopUpCompositionLogicAction::refl_Hash() { return -1; }
@@ -38,3 +38,4 @@ struct CShowPopUpCompositionLogicAction::refl_Description : ClassDescription {
 };
 DREAD_REFLECTED_DECLARED_CLASS(CShowPopUpCompositionLogicAction, CTriggerLogicAction);
 const base::reflection::CClass* CShowPopUpCompositionLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop

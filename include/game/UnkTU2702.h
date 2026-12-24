@@ -138,7 +138,7 @@ void fn_710111094c(base::reflection::ReflectedObject* ai, u32 value);
 // Stores the reflected value `b` under the property name `a` in the AI's blackboard (+0x1260); returns false.
 bool fn_710110a82c(char* self, void* a, void* b);
 enum class ELOSMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_unk_7172a05520");
+template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_type_ELOSMode");
 extern UnkPropertyName g_unk_7172a06338 __attribute__((visibility("hidden")));
 void* fn_7101105970(UnkScorpiusAI_b69a4* ai);
 UnkNavGroupInfo* fn_710110c3d8(UnkNavComponent* component);

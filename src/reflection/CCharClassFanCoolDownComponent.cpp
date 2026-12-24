@@ -9,15 +9,13 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CCharClassFanCoolDownComponent.h"
+#include "reflected/CFanCoolDownComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassFanCoolDownComponent.h"
-#include "reflected/CFanCoolDownComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassFanCoolDownComponent
 void CCharClassFanCoolDownComponent::refl_AddAttributes(CClass*) {}
@@ -46,14 +44,15 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassFanCoolDownComponent, CCharClassCompone
 const base::reflection::CClass* CCharClassFanCoolDownComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CFanCoolDownComponent
-base::reflection::CTypedValue fn_7100880ea4(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_7100880ed8(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_7100880f0c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CFanCoolDownComponent_InvokeStartFan(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CFanCoolDownComponent_InvokeBlockFan(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CFanCoolDownComponent_InvokeStopFan(void* data, void* object, base::reflection::FunctionArguments* args);
 void CFanCoolDownComponent::refl_AddAttributes(CClass*) {}
 void CFanCoolDownComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("StartFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880ea4);
-    DREAD_REFLECTED_FUNCTION_OF("BlockFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880ed8);
-    DREAD_REFLECTED_FUNCTION_OF("StopFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880f0c);
+    DREAD_REFLECTED_FUNCTION_OF("StartFan", &g_type_void, ByValue, CFanCoolDownComponent_InvokeStartFan);
+    DREAD_REFLECTED_FUNCTION_OF("BlockFan", &g_type_void, ByValue, CFanCoolDownComponent_InvokeBlockFan);
+    DREAD_REFLECTED_FUNCTION_OF("StopFan", &g_type_void, ByValue, CFanCoolDownComponent_InvokeStopFan);
 }
 bool CFanCoolDownComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CFanCoolDownComponent::refl_Hash() { return -1; }

@@ -18,13 +18,13 @@ using base::reflection::UnkReflValue;
 struct UnkEntityBounds;
 UnkEntityBox fn_7100d7bcc8(const UnkEntityBounds* self);
 
-UnkReflValue fn_7100d823f4(void*, char* obj) {
+UnkReflValue CEntity_InvokeGetter_oBBox(void*, char* obj) {
     UnkEntityBox box = fn_7100d7bcc8(*reinterpret_cast<const UnkEntityBounds**>(obj + 8));
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    fn_71000a18d4(&r, &g_unk_7108b6d3d0, &box, false);
+    fn_71000a18d4(&r, &g_type_base_spatial_CAABox, &box, false);
     return r;
 }
 
@@ -36,7 +36,7 @@ struct alignas(16) UnkEntityPos_b41a3 {
     u32 x, y, z;
 };
 
-UnkReflValue fn_7100d82448(void*, char* obj) {
+UnkReflValue CEntity_InvokeGetter_bIsInFrustum(void*, char* obj) {
     char* self = *reinterpret_cast<char**>(obj + 8);
     void* component = *reinterpret_cast<void**>(self + 0x228);
     UnkEntityPos_b41a3 pos;

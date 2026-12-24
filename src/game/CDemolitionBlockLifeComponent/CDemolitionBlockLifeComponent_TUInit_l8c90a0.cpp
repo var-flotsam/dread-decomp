@@ -32,7 +32,7 @@ static_assert(__builtin_offsetof(UnkDemolitionBlockLifeTU, type) == 0xd0, "layou
 
 extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidden")));
 enum class EDemolitionPhase : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EDemolitionPhase>::object asm("g_unk_7172730b30");
+template <> base::reflection::CType base::reflection::TypeObject<EDemolitionPhase>::object asm("g_type_EDemolitionPhase");
 void fn_71008c448c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71008c4220();
 extern char g_unk_7172730c48;

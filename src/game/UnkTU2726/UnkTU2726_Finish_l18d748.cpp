@@ -60,7 +60,7 @@ struct UnkIngameMenu_l18d748;
 struct UnkRewardListTag_l18d748;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRewardListTag_l18d748> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
 // A reward's id: copies count a reference, moves leave the empty string behind.
@@ -299,7 +299,7 @@ void fn_710118d748(UnkIngameMenu_l18d748* self) {
     if (rewards.count != 0) {
         {
             const CStrId& section_id = GameManagerIdTable().field_0x1bf0;
-            SetValue(profile, section_id, Qid(g_unk_717275ae78), &g_unk_7101d5c998, &rewards);
+            SetValue(profile, section_id, Qid(g_unk_717275ae78), &g_type_CRntVector_CStrId, &rewards);
         }
         UnkProfileSaveArg arg = {nullptr, nullptr};
         fn_7100df99f8(g_unk_7101d47310, 0, &arg, false);

@@ -19,12 +19,6 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
-namespace base::core { class CAssetLink; }
-template <> base::reflection::CType base::reflection::TypeObject<base::core::CAssetLink>::object asm("g_unk_7101d4ec50");
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace CPlaythrough { class TDictCheckpointDatas; }
-template <> base::reflection::CType base::reflection::TypeObject<CPlaythrough::TDictCheckpointDatas>::object asm("g_unk_71726acd78");
 class CPlaythroughDef;
 extern template const base::reflection::CType* base::reflection::PointerType<CPlaythroughDef const*>::Get();
 namespace base::global { class CStrId; }
@@ -33,8 +27,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 // CPlaythrough
 base::reflection::CTypedValue fn_71002edffc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002ea054(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_base_core_CAssetLink;
 base::reflection::CTypedValue fn_71002ee0fc(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CPlaythrough_TDictCheckpointDatas;
 base::reflection::CTypedValue fn_71002ee124(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_71002ee14c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002ee510(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CPlaythrough {
@@ -47,11 +44,11 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_sPlaythroughName_SetterFunction")
         fn_71002ea054(fn, "_sPlaythroughName_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPlaythroughName", (XmlAttribute, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_oPlayDefLink_GetterFunction", &base::reflection::TypeObject<base::core::CAssetLink>::object, ByReference, fn_71002ee0fc);
-    CVariable* field1 = AddReflectedField(cls, CStrId("oPlayDefLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
-    DREAD_REFLECTED_FUNCTION_OF("_dctCheckpointDatas_GetterFunction", &base::reflection::TypeObject<CPlaythrough::TDictCheckpointDatas>::object, ByReference, fn_71002ee124);
-    CVariable* field2 = AddReflectedField(cls, CStrId("dctCheckpointDatas", true), &base::reflection::TypeObject<CPlaythrough::TDictCheckpointDatas>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
-    DREAD_REFLECTED_FUNCTION_OF("AfterDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_71002ee14c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_oPlayDefLink_GetterFunction", &g_type_base_core_CAssetLink, ByReference, fn_71002ee0fc);
+    CVariable* field1 = AddReflectedField(cls, CStrId("oPlayDefLink", true), &g_type_base_core_CAssetLink, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_dctCheckpointDatas_GetterFunction", &g_type_CPlaythrough_TDictCheckpointDatas, ByReference, fn_71002ee124);
+    CVariable* field2 = AddReflectedField(cls, CStrId("dctCheckpointDatas", true), &g_type_CPlaythrough_TDictCheckpointDatas, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("AfterDeserialize", &g_type_void, ByValue, fn_71002ee14c);
     DREAD_REFLECTED_FUNCTION_OF("GetDef", base::reflection::PointerType<CPlaythroughDef const*>::Get(), ByValue, fn_71002ee510);
 }
 bool refl_Equals(const void*, const void*) { return false; }

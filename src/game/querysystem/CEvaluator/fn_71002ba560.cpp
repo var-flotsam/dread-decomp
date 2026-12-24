@@ -33,7 +33,7 @@ void fn_71002b7734(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726a4ec0[];
 extern char g_unk_71726a4ec1[];
 UnkEnumType* fn_71002b78b8();
-extern UnkEnumType g_unk_71726a4ec8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_querysystem_CEvaluator;
 void fn_71002b7994(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726a5038[];
 extern TypeConverter g_unk_71726a5040;
@@ -63,10 +63,10 @@ void CEvaluator_InitStatics() {
     fn_710009ec00(g_unk_71726a4ec1, fn_71002b78b8());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<querysystem::CEvaluator>>", true);
-        fn_71002b7994(&g_unk_71726a4ec8, n, nullptr, nullptr);
+        fn_71002b7994(&g_type_CRntVector_std_unique_ptr_querysystem_CEvaluator, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726a4ec8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726a5038, &g_unk_71726a4ec8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_querysystem_CEvaluator, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726a5038, &g_type_CRntVector_std_unique_ptr_querysystem_CEvaluator);
     InitConversion(&g_unk_71726a5040, fn_71002b6b38, fn_71002b6a5c, fn_71002b93f4);
     fn_71002b7b78();
     fn_710009ec00(g_unk_71726a5060, g_unk_71726a56c8.field_0x20);

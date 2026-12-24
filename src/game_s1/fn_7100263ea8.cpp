@@ -15,14 +15,14 @@ struct UnkIdTypePair;
 template <>
 struct base::UnkPushPairTraits<UnkIdTypePair> {
     static void* first() { return const_cast<reflection::CType*>(base::reflection::ValueType<base::global::CStrId>()); }
-    static void* second() { return &g_unk_7101d4ec50; }
+    static void* second() { return &g_type_base_core_CAssetLink; }
 };
 
 struct UnkU32TypePair;
 template <>
 struct base::UnkPushPairTraits<UnkU32TypePair> {
     static void* first() { return const_cast<reflection::CType*>(base::reflection::ValueType<u32>()); }
-    static void* second() { return &g_unk_7108b6da30; }
+    static void* second() { return &g_type_base_spatial_SSegmentData; }
 };
 
 __attribute__((flatten)) void fn_7100263ea8(char* self) { base::refl_PushPair<UnkIdTypePair>(self); }

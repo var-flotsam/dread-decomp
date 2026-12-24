@@ -11,26 +11,23 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CTentacle.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CTentacle.h"
-#include "base/reflection/ValueOps.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CTentacle
+extern base::reflection::CType g_type_CRntVector_CStrId;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CTentacle::refl_AddAttributes(CClass*) {}
 void CTentacle::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CTentacle, sName), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(f32, "fExtraNodeLengthFactor", offsetof(CTentacle, fExtraNodeLengthFactor), (DefaultValue, -1.0f));
-    CVariable* field2 = AddReflectedField(cls, CStrId("tTentacleNodes", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("tTentacleNodes", true), &g_type_CRntVector_CStrId, 0x10, -1, -1);
     field2->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FIELD(bool, "bAllowTrail", offsetof(CTentacle, bAllowTrail), (DefaultValue, false));
 }

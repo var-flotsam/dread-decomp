@@ -25,8 +25,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassDamageTriggerComponent
-base::reflection::CTypedValue fn_7100a4b3d8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a4a448(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDamageTriggerComponent_InvokeGetter_m_sDamageSource(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDamageTriggerComponent_DescribeSetter_m_sDamageSource(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassDamageTriggerComponent::refl_AddAttributes(CClass*) {}
@@ -37,9 +37,9 @@ void CCharClassDamageTriggerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fInitTimeDamageIncrease", offsetof(CCharClassDamageTriggerComponent, fInitTimeDamageIncrease), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fDamageIncreaseAmount", offsetof(CCharClassDamageTriggerComponent, fDamageIncreaseAmount), (DefaultValue, 10.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxDamage", offsetof(CCharClassDamageTriggerComponent, fMaxDamage), (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a4b3d8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassDamageTriggerComponent_InvokeGetter_m_sDamageSource);
     DREAD_REFLECTED_FUNCTION("_m_sDamageSource_SetterFunction")
-        fn_7100a4a448(fn, "_m_sDamageSource_SetterFunction");
+        CCharClassDamageTriggerComponent_DescribeSetter_m_sDamageSource(fn, "_m_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDamageSource", (DefaultValue, CStrId("LAVA", true)), (Description, "Damage source"));
     DREAD_REFLECTED_FIELD(CStrId, "sDamageID", offsetof(CCharClassDamageTriggerComponent, sDamageID), (DefaultValue, CStrId("Lava Pool", true)));
     DREAD_REFLECTED_FIELD(bool, "bIgnoreReaction", offsetof(CCharClassDamageTriggerComponent, bIgnoreReaction), (DefaultValue, true));

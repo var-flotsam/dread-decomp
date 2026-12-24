@@ -47,7 +47,7 @@ extern CStrId g_unk_71729cdb00 __attribute__((visibility("hidden")));
 
 struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : u32; }
-template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
+template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
 
 struct UnkKeyOwner_b0200;
 struct UnkMinimapItem;
@@ -255,7 +255,7 @@ struct UnkRoomListTag_lea1d78;
 struct UnkDoorStateTag_lea1d78;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRoomListTag_lea1d78> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 template <>
 struct base::reflection::UnkFieldTraits<UnkDoorStateTag_lea1d78> {

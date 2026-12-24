@@ -35,9 +35,9 @@ template <> UnkReflType base::reflection::TypeObject<EThermalFreezeRoomType, Unk
 extern char g_unk_7172745d18;
 extern base::reflection::TypeConverter g_unk_7172745d20;
 extern base::reflection::TypeConverter g_unk_7172745d40;
-extern UnkReflType g_unk_7172745d60;  // CFreezeRoomConfig
+extern UnkReflType g_type_CFreezeRoomConfig;  // CFreezeRoomConfig
 extern char g_unk_7172745e98;
-extern UnkReflType g_unk_7172745ea0;  // CFreezeRoomCoolConfig
+extern UnkReflType g_type_CFreezeRoomCoolConfig;  // CFreezeRoomCoolConfig
 extern char g_unk_7172745fd8;
 extern char g_unk_7172745fd9;
 
@@ -57,14 +57,14 @@ void CFreezeRoomComponent_InitStatics() {
     tu.field_0x34 = -1.0f;
     tu.field_0x38 = true;
     InitPropertyEx(&g_unk_7172745bc0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc,
-                   "FREEZE_ROOMS", &g_unk_7101d5c998, fn_71004fd2cc, fn_71004fa3b8);
+                   "FREEZE_ROOMS", &g_type_CRntVector_CStrId, fn_71004fd2cc, fn_71004fa3b8);
     InitEnum(&base::reflection::TypeObject<EThermalFreezeRoomType, UnkReflType>::object, "EThermalFreezeRoomType", fn_7100a21a4c, fn_7100a21900);
     fn_710009ec00(&g_unk_7172745d18, &base::reflection::TypeObject<EThermalFreezeRoomType, UnkReflType>::object);
     InitEnumConverters(&base::reflection::TypeObject<EThermalFreezeRoomType, UnkReflType>::object, g_unk_7172745d20, fn_7100a2439c, g_unk_7172745d40, fn_7100a243a8);
-    InitClass(&g_unk_7172745d60, "CFreezeRoomConfig", fn_7100a21fc8, fn_7100a21bcc);
-    fn_710009ec00(&g_unk_7172745e98, &g_unk_7172745d60);
-    InitClass(&g_unk_7172745ea0, "CFreezeRoomCoolConfig", fn_7100a2253c, fn_7100a2214c);
-    fn_710009ec00(&g_unk_7172745fd8, &g_unk_7172745ea0);
+    InitClass(&g_type_CFreezeRoomConfig, "CFreezeRoomConfig", fn_7100a21fc8, fn_7100a21bcc);
+    fn_710009ec00(&g_unk_7172745e98, &g_type_CFreezeRoomConfig);
+    InitClass(&g_type_CFreezeRoomCoolConfig, "CFreezeRoomCoolConfig", fn_7100a2253c, fn_7100a2214c);
+    fn_710009ec00(&g_unk_7172745fd8, &g_type_CFreezeRoomCoolConfig);
     fn_7100a226c4();
     UnkFreezeRoomClassTU_la24610& cls = g_unk_7172746000;
     fn_710009ec00(&g_unk_7172745fd9, cls.type);

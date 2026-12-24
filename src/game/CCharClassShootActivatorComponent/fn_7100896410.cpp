@@ -47,7 +47,7 @@ void fn_710088d2c4(void* p);
 extern char g_unk_717272c448[];
 extern void* g_unk_7101a7c7c8[];
 extern char g_unk_717272c481[];
-extern UnkEnumType g_unk_717272c488;
+extern UnkEnumType g_type_SActivatabledOnEventInfo;
 void fn_710088e088(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_710088df40();
 extern char g_unk_717272c5c0[];
@@ -67,7 +67,7 @@ void fn_710088e9a8();
 extern char g_unk_717272c840[];
 extern char g_unk_717272c841[];
 const base::reflection::CType* fn_710088eeb0();
-extern UnkEnumType g_unk_717272c848;
+extern UnkEnumType g_type_CRntVector_SActivatabledOnEventInfo;
 void fn_710088ef8c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717272c9b8[];
 extern char g_unk_717272c9b9[];
@@ -97,10 +97,10 @@ void CCharClassShootActivatorComponent_InitStatics() {
     fn_710009ec00(g_unk_717272c481, tu.field_0x188);
     {
         CStrId n("SActivatabledOnEventInfo", true);
-        fn_710088e088(&g_unk_717272c488, n, nullptr, nullptr, fn_710088df40, nullptr);
+        fn_710088e088(&g_type_SActivatabledOnEventInfo, n, nullptr, nullptr, fn_710088df40, nullptr);
     }
-    fn_7100000250(fn_7100096604, &g_unk_717272c488, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717272c5c0, &g_unk_717272c488);
+    fn_7100000250(fn_7100096604, &g_type_SActivatabledOnEventInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717272c5c0, &g_type_SActivatabledOnEventInfo);
     fn_710009ec00(g_unk_717272c5c1, const_cast<base::reflection::CType*>(fn_710088e20c()));
     fn_710009ec00(g_unk_717272c5c2, const_cast<base::reflection::CType*>(fn_710088e2e8()));
     {
@@ -123,10 +123,10 @@ void CCharClassShootActivatorComponent_InitStatics() {
     fn_710009ec00(g_unk_717272c841, const_cast<base::reflection::CType*>(fn_710088eeb0()));
     {
         CStrId n("base::global::CRntVector<SActivatabledOnEventInfo>", true);
-        fn_710088ef8c(&g_unk_717272c848, n, nullptr, nullptr);
+        fn_710088ef8c(&g_type_CRntVector_SActivatabledOnEventInfo, n, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_717272c848, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717272c9b8, &g_unk_717272c848);
+    fn_7100000250(fn_710009891c, &g_type_CRntVector_SActivatabledOnEventInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717272c9b8, &g_type_CRntVector_SActivatabledOnEventInfo);
     fn_710088f184();
     fn_710009ec00(g_unk_717272c9b9, tu.field_0x2c0);
     {

@@ -20,19 +20,19 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // game::logic::collision::CCircleShape2D
-base::reflection::CTypedValue fn_7100d61b7c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d6136c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d61c30(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d614e8(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCircleShape2D_InvokeGetter_fRadius(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCircleShape2D_DescribeSetter_fRadius(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCircleShape2D_InvokeGetter_bOutwardsNormal(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCircleShape2D_DescribeSetter_bOutwardsNormal(CFunction* fn, const char* name);
 void game::logic::collision::CCircleShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CCircleShape2D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100d61b7c);
+    DREAD_REFLECTED_FUNCTION_OF("_fRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCircleShape2D_InvokeGetter_fRadius);
     DREAD_REFLECTED_FUNCTION("_fRadius_SetterFunction")
-        fn_7100d6136c(fn, "_fRadius_SetterFunction");
+        CCircleShape2D_DescribeSetter_fRadius(fn, "_fRadius_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRadius", (DefaultValue, 150.0f), (Description, base::global::CRntString("Radius")));
-    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d61c30);
+    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCircleShape2D_InvokeGetter_bOutwardsNormal);
     DREAD_REFLECTED_FUNCTION("_bOutwardsNormal_SetterFunction")
-        fn_7100d614e8(fn, "_bOutwardsNormal_SetterFunction");
+        CCircleShape2D_DescribeSetter_bOutwardsNormal(fn, "_bOutwardsNormal_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOutwardsNormal", (DefaultValue, false));
 }
 bool game::logic::collision::CCircleShape2D::refl_Equals(const void* a, const void* b) { return a == b; }

@@ -67,10 +67,10 @@ void CEndingRewardsComposition_ClearRewardsAndStoreHiddenFlags(UnkEndingRewards_
         const CStrId& section = RewardsSectionId();
         const CGameBBPropID& name = Qid(g_unk_717275ae78);
         UnkRewardList_lb1db14 none;
-        SetValue(profile, section, name, &g_unk_7101d5c998, &none);
+        SetValue(profile, section, name, &g_type_CRntVector_CStrId, &none);
     }
     SetValue(profile, RewardsSectionId(), Qid(g_unk_717275aeb8),
-             reinterpret_cast<const base::reflection::CType*>(&g_unk_7101d60e78), &self->hidden);
+             reinterpret_cast<const base::reflection::CType*>(&g_type_CRntVector_bool), &self->hidden);
     UnkProfileSaveArg arg = {nullptr, nullptr};
     fn_7100df99f8(g_unk_7101d47310, 0, &arg, 0);
 }

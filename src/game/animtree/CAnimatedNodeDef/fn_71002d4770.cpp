@@ -10,7 +10,7 @@ using namespace unk_static_init;
 extern UnkStatics_71002d4770 g_unk_71726a9100 __attribute__((visibility("hidden")));
 extern char g_unk_71726a8f98[];
 namespace animtree::CAnimatedNodeDef { enum class EAnimNodeType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<animtree::CAnimatedNodeDef::EAnimNodeType, UnkEnumType>::object asm("g_unk_71726a8fa0");
+template <> UnkEnumType base::reflection::TypeObject<animtree::CAnimatedNodeDef::EAnimNodeType, UnkEnumType>::object asm("g_type_animtree_CAnimatedNodeDef_EAnimNodeType");
 void fn_71002d3a24();
 extern char g_unk_71726a90b8[];
 extern TypeConverter g_unk_71726a90c0;

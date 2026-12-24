@@ -537,7 +537,7 @@ void fn_71001a69a0(UnkNoArg, CRntFile* file, void* dst) {
 
 extern UnkTUHeader g_unk_716e3528b0 __attribute__((visibility("hidden")));
 namespace msapi::material { enum class ETranslucencyType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<msapi::material::ETranslucencyType>::object asm("g_unk_716e352788");
+template <> base::reflection::CType base::reflection::TypeObject<msapi::material::ETranslucencyType>::object asm("g_type_msapi_material_ETranslucencyType");
 extern char g_unk_716e3528a0;
 extern char g_unk_716e3528a1;
 extern char g_unk_716e3528a2;

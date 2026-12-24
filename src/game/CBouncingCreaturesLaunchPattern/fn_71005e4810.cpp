@@ -40,7 +40,7 @@ void fn_71005ddddc(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726eee50[];
 extern char g_unk_71726eee51[];
 UnkEnumType* fn_71005ddf60();
-extern UnkEnumType g_unk_71726eee58;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern;
 void fn_71005de03c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726eefc8[];
 extern char g_unk_71726eefc9[];
@@ -59,7 +59,7 @@ void fn_71005ded3c(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726ef248[];
 extern char g_unk_71726ef249[];
 UnkEnumType* fn_71005deec0();
-extern UnkEnumType g_unk_71726ef250;
+extern UnkEnumType g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern;
 void fn_71005def9c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726ef3c0[];
 extern TypeConverter g_unk_71726ef3c8;
@@ -92,10 +92,10 @@ void CBouncingCreaturesLaunchPattern_InitStatics() {
     fn_710009ec00(g_unk_71726eee51, fn_71005ddf60());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>", true);
-        fn_71005de03c(&g_unk_71726eee58, n, nullptr, nullptr);
+        fn_71005de03c(&g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726eee58, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726eefc8, &g_unk_71726eee58);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726eefc8, &g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern);
     fn_710009ec00(g_unk_71726eefc9, fn_71005de21c());
     fn_710009ec00(g_unk_71726eefca, fn_71005de2f8());
     {
@@ -114,10 +114,10 @@ void CBouncingCreaturesLaunchPattern_InitStatics() {
     fn_710009ec00(g_unk_71726ef249, fn_71005deec0());
     {
         CStrId n("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>", true);
-        fn_71005def9c(&g_unk_71726ef250, n, nullptr, nullptr);
+        fn_71005def9c(&g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726ef250, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726ef3c0, &g_unk_71726ef250);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726ef3c0, &g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern);
     InitConversion(&g_unk_71726ef3c8, fn_71005dd1e0, fn_71005dd104, fn_71005e2034);
     fn_71005df184();
     fn_710009ec00(g_unk_71726ef3e8, g_unk_71726efec0.field_0x168);

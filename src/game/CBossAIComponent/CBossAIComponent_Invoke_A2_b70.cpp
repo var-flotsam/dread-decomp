@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 
 struct UnkStruct_71003ae428;
 
-UnkReflValue fn_71003b0e60(void* data, void* object, base::reflection::FunctionArguments* args) {
+UnkReflValue CBossAIComponent_InvokeSetBossCamera(void* data, void* object, base::reflection::FunctionArguments* args) {
     UnkReflValue* values = args->values;
     UnkStruct_71003ae428* target = *reinterpret_cast<UnkStruct_71003ae428**>(static_cast<char*>(object) + 8);
     bool a = *refl_ArgValue<u8>(&values[0]);

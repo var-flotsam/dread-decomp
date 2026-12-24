@@ -19,13 +19,13 @@ using base::reflection::CClass;
 using base::reflection::CType;
 #include "base/reflection/TypeObject.h"
 namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
+template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_type_CThermalDeviceComponent_EPipeGroup");
 
 extern UnkTUHeader g_unk_7172752700 __attribute__((visibility("hidden")));
 extern char g_unk_7172752730[] __attribute__((visibility("hidden")));  // the component's class
 
 // SDoorInfo.
-extern base::reflection::CType g_unk_7172751c28;
+extern base::reflection::CType g_type_SDoorInfo;
 void fn_7100a8fa54(CType* self, const CStrId& name, const CType* base, void* a, void (*init)(CClass*), void* b);
 void fn_7100a8f90c(CClass* cls);
 extern char g_unk_7172751d60[];
@@ -50,7 +50,7 @@ extern char g_unk_7172751fe0[];
 const CType* fn_7100a91724();
 extern char g_unk_7172751fe1[];
 // CRntVector<SDoorInfo>.
-extern base::reflection::CType g_unk_7172751fe8;
+extern base::reflection::CType g_type_CRntVector_SDoorInfo;
 void fn_7100a91800(CType* self, const CStrId& name, void* a, void* b);
 extern char g_unk_7172752158[];
 // CThermalDeviceComponent::EPipeGroup and its converters to and from int.
@@ -67,10 +67,10 @@ void InitThermalDeviceComponentStatics() {
 
     {
         CStrId name("SDoorInfo", true);
-        fn_7100a8fa54(&g_unk_7172751c28, name, nullptr, nullptr, fn_7100a8f90c, nullptr);
+        fn_7100a8fa54(&g_type_SDoorInfo, name, nullptr, nullptr, fn_7100a8f90c, nullptr);
     }
-    fn_7100000250(fn_7100096604, &g_unk_7172751c28, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172751d60, &g_unk_7172751c28);
+    fn_7100000250(fn_7100096604, &g_type_SDoorInfo, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172751d60, &g_type_SDoorInfo);
     fn_7100a8fbdc();
     fn_710009ec00(g_unk_7172751d61, g_unk_7172752730);
     fn_710009ec00(g_unk_7172751d62, const_cast<CType*>(fn_7100a90a80()));
@@ -98,10 +98,10 @@ void InitThermalDeviceComponentStatics() {
 
     {
         CStrId name("base::global::CRntVector<SDoorInfo>", true);
-        fn_7100a91800(&g_unk_7172751fe8, name, nullptr, nullptr);
+        fn_7100a91800(&g_type_CRntVector_SDoorInfo, name, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_7172751fe8, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172752158, &g_unk_7172751fe8);
+    fn_7100000250(fn_710009891c, &g_type_CRntVector_SDoorInfo, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172752158, &g_type_CRntVector_SDoorInfo);
 
     {
         CStrId name("CThermalDeviceComponent::EPipeGroup", true);

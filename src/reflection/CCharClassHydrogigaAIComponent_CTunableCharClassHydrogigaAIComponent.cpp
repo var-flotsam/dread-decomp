@@ -10,15 +10,6 @@
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
-using base::global::CStrId;
-using base::reflection::CClass;
-using base::reflection::CVariable;
-using base::reflection::CFunction;
-using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-class CTentacle;
-namespace base::global { template <class> class CRntVector; }
-#include <memory>
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassHydrogigaAIComponent.h"
 #include "reflected/CCharClassHydrogigaAIComponent/CTunableCharClassHydrogigaAIComponent.h"
@@ -28,7 +19,11 @@ namespace base::global { template <class> class CRntVector; }
 #include "reflected/CCharClassHydrogigaTentacleBashAttack.h"
 #include "reflected/CCharClassHydrogigaTongueSwirlAttack.h"
 #include "reflected/CDamageSourceFactor.h"
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
+using base::global::CStrId;
+using base::reflection::CClass;
+using base::reflection::CVariable;
+using base::reflection::CFunction;
+using base::reflection::ClassDescription;
 
 // CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent
 extern CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent g_tunable_char_class_hydrogiga_ai_component;
@@ -73,11 +68,12 @@ const base::reflection::CClass* CCharClassHydrogigaAIComponent::CTunableCharClas
 #pragma GCC diagnostic pop
 
 // CCharClassHydrogigaAIComponent
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTentacle;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassHydrogigaAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassHydrogigaAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("tTentacles", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object, 0x528, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("tTentacles", true), &g_type_CRntVector_std_unique_ptr_CTentacle, 0x528, -1, -1);
     field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_CLASS_FIELD(CCharClassHydrogigaBraidAttack, "oHydrogigaBraidAttackDef", offsetof(CCharClassHydrogigaAIComponent, oHydrogigaBraidAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassHydrogigaMaelstormAttack, "oHydrogigaMaelstormAttackDef", offsetof(CCharClassHydrogigaAIComponent, oHydrogigaMaelstormAttackDef));

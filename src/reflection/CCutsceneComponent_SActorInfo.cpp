@@ -10,6 +10,7 @@
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -17,43 +18,34 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CCutsceneComponent.h"
 #include "reflected/CCutsceneComponent/SActorInfo.h"
 #include "reflected/CCutsceneComponent/SSamusActorInfo.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<bool>>::object asm("g_unk_7101d60e78");
-class CompleteInfo;
-template <> base::reflection::CType base::reflection::TypeObject<CompleteInfo>::object asm("g_unk_7101d60ff0");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCutsceneComponent::SActorInfo
-base::reflection::CTypedValue fn_71007ad0ec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007a2ac8(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CGameLink_CActor;
+base::reflection::CTypedValue SActorInfo_InvokeGetter_m_lnkActor(void* data, void* object, base::reflection::FunctionArguments* args);
+void SActorInfo_DescribeSetter_m_lnkActor(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_CompleteInfo;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCutsceneComponent::SActorInfo::refl_AddAttributes(CClass*) {}
 void CCutsceneComponent::SActorInfo::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(SActorInfo, sId));
-    DREAD_REFLECTED_FUNCTION_OF("_m_lnkActor_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, ByConstReference, fn_71007ad0ec);
+    DREAD_REFLECTED_FUNCTION_OF("_m_lnkActor_GetterFunction", &g_type_CGameLink_CActor, ByConstReference, SActorInfo_InvokeGetter_m_lnkActor);
     DREAD_REFLECTED_FUNCTION("_m_lnkActor_SetterFunction")
-        fn_71007a2ac8(fn, "_m_lnkActor_SetterFunction");
-    CVariable* field1 = AddReflectedField(cls, CStrId("lnkActor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &base::reflection::TypeObject<CompleteInfo>::object, base::reflection::UnkReflStringList(0x1, base::reflection::UnkReflList<base::global::CRntString>({"sId"}, 0xa, nullptr, 0xf)));
+        SActorInfo_DescribeSetter_m_lnkActor(fn, "_m_lnkActor_SetterFunction");
+    CVariable* field1 = AddReflectedField(cls, CStrId("lnkActor", true), &g_type_CGameLink_CActor, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &g_type_CompleteInfo, base::reflection::UnkReflStringList(0x1, base::reflection::UnkReflList<base::global::CRntString>({"sId"}, 0xa, nullptr, 0xf)));
     DREAD_REFLECTED_FIELD(bool, "bStartingVisibleState", offsetof(SActorInfo, bStartingVisibleState), (EditorVisible, false), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bReceiveLogicUpdate", offsetof(SActorInfo, bReceiveLogicUpdate), (DefaultValue, true));
-    CVariable* field4 = AddReflectedField(cls, CStrId("vctVisibilityPerTake", true), &base::reflection::TypeObject<base::global::CRntVector<bool>>::object, 0x8, -1, -1);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<bool>", "vctVisibilityPerTake", offsetof(SActorInfo, vctVisibilityPerTake));
 }
 bool CCutsceneComponent::SActorInfo::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCutsceneComponent::SActorInfo::refl_Hash() { return -1; }
@@ -227,6 +219,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_71007abea0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71007abef0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007a13a4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71007abea0);
@@ -242,6 +235,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_71007ac010(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71007ac060(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007a1994(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71007ac010);

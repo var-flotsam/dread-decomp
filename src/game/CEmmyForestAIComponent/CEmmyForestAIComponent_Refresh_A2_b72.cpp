@@ -24,7 +24,7 @@ struct UnkEmmyForestLink_A2_b72 {
     UnkNamedList_7100772cb0* List() const { return holder ? holder->list : nullptr; }
 };
 
-UnkReflValue fn_71004f33b0(void*, char* obj) {
+UnkReflValue CEmmyForestAIComponent_InvokeStopWeightedEdges(void*, char* obj) {
     char* self = *reinterpret_cast<char**>(obj + 8);
     UnkEmmyForestLink_A2_b72& link = *reinterpret_cast<UnkEmmyForestLink_A2_b72*>(self + 0x29558);
     *reinterpret_cast<bool*>(self + 0x2a700) = false;

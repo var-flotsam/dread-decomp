@@ -33,7 +33,7 @@ void fn_71003654f8(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726b28d8[];
 extern char g_unk_71726b28d9[];
 UnkEnumType* fn_710036567c();
-extern UnkEnumType g_unk_71726b28e0;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CAttackPreset;
 void fn_7100365758(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726b2a50[];
 extern TypeConverter g_unk_71726b2a58;
@@ -63,10 +63,10 @@ void CAttackPreset_InitStatics() {
     fn_710009ec00(g_unk_71726b28d9, fn_710036567c());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CAttackPreset>>", true);
-        fn_7100365758(&g_unk_71726b28e0, n, nullptr, nullptr);
+        fn_7100365758(&g_type_CRntVector_std_unique_ptr_CAttackPreset, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726b28e0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726b2a50, &g_unk_71726b28e0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CAttackPreset, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726b2a50, &g_type_CRntVector_std_unique_ptr_CAttackPreset);
     InitConversion(&g_unk_71726b2a58, fn_71003648fc, fn_7100364820, fn_7100367d78);
     fn_710036593c();
     fn_710009ec00(g_unk_71726b2a78, g_unk_71726b30e0.field_0x20);

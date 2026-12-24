@@ -9,27 +9,20 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CBossAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CBossAIComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-class CEntity;
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object asm("g_unk_71727b6630");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CBossAIComponent
-base::reflection::CTypedValue fn_71003b0e60(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100302d14(CFunction* fn);
+extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CBossAIComponent_InvokeSetBossCamera(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_bool(CFunction* fn);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CBossAIComponent::refl_AddAttributes(CClass*) {}
@@ -37,25 +30,25 @@ void CBossAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sArenaLeftLandmark", offsetof(CBossAIComponent, sArenaLeftLandmark), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(CStrId, "sArenaRightLandmark", offsetof(CBossAIComponent, sArenaRightLandmark), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(f32, "fArenaLimitDist", offsetof(CBossAIComponent, fArenaLimitDist), (DefaultValue, 0.0f));
-    CVariable* field3 = AddReflectedField(cls, CStrId("tDoors", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x146c8, -1, -1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("tDoors", true), &g_type_CRntVector_CGameLink_CEntity, 0x146c8, -1, -1);
     field3->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Door to lock on emmy spawn"));
-    field3->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpBossCamera", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14728, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    CVariable* field5 = AddReflectedField(cls, CStrId("wpBossCameraFloorLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14768, -1, -1);
-    field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
-    CVariable* field6 = AddReflectedField(cls, CStrId("wpBossCameraCeilingLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x147a8, -1, -1);
-    field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
+    field3->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field4 = AddReflectedField(cls, CStrId("wpBossCamera", true), &g_type_CGameLink_CActor, 0x14728, -1, -1);
+    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    CVariable* field5 = AddReflectedField(cls, CStrId("wpBossCameraFloorLandmark", true), &g_type_CGameLink_CActor, 0x14768, -1, -1);
+    field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
+    CVariable* field6 = AddReflectedField(cls, CStrId("wpBossCameraCeilingLandmark", true), &g_type_CGameLink_CActor, 0x147a8, -1, -1);
+    field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
     DREAD_REFLECTED_FUNCTION("SetBossCamera") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetBossCamera", &base::reflection::TypeObject<void>::object, ByValue, fn_71003b0e60);
-        fn_7100302d14(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetBossCamera", &g_type_void, ByValue, CBossAIComponent_InvokeSetBossCamera);
+        CFunction_AddParameters_bool_bool(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Sets the Boss Camera");
     }
-    CVariable* field7 = AddReflectedField(cls, CStrId("wpStartCombatCheckpointStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14910, -1, -1);
-    field7->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
+    CVariable* field7 = AddReflectedField(cls, CStrId("wpStartCombatCheckpointStartPoint", true), &g_type_CGameLink_CActor, 0x14910, -1, -1);
+    field7->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
     DREAD_REFLECTED_FIELD(CStrId, "sStartCombatCheckpointSnapshotId", offsetof(CBossAIComponent, sStartCombatCheckpointSnapshotId), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field9 = AddReflectedField(cls, CStrId("wpDeadCheckpointStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14958, -1, -1);
-    field9->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
+    CVariable* field9 = AddReflectedField(cls, CStrId("wpDeadCheckpointStartPoint", true), &g_type_CGameLink_CActor, 0x14958, -1, -1);
+    field9->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
     DREAD_REFLECTED_FIELD(bool, "bSaveGameOnAfterDead", offsetof(CBossAIComponent, bSaveGameOnAfterDead), (DefaultValue, true));
 }
 bool CBossAIComponent::refl_Equals(const void*, const void*) { return false; }

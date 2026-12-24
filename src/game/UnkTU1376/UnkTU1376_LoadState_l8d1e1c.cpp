@@ -28,7 +28,7 @@ void fn_71008d2690(UnkDoorFlow_b0251* self);
 
 struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : u32; }
-template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
+template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
 
 // The state read from the section is converted to the door's state type.
 struct UnkStateTag_l8d1e1c;

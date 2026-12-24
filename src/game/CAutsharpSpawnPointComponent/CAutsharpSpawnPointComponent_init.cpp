@@ -13,7 +13,7 @@ struct UnkTUHeader_7172744418 {
 
 extern UnkTUHeader_7172744418 g_unk_7172744418 __attribute__((visibility("hidden")));
 enum class EAutsharpSpawnPointDir : s32;
-template <> UnkReflType base::reflection::TypeObject<EAutsharpSpawnPointDir, UnkReflType>::object asm("g_unk_71727442b0");
+template <> UnkReflType base::reflection::TypeObject<EAutsharpSpawnPointDir, UnkReflType>::object asm("g_type_EAutsharpSpawnPointDir");
 void fn_7100a138a0();
 void fn_7100a13a4c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 extern char g_unk_71727443c8;

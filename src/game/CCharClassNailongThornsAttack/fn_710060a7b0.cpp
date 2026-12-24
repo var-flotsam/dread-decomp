@@ -12,7 +12,7 @@ struct UnkStatics_710060a7b0 {
 };
 extern UnkStatics_710060a7b0 g_unk_71726f4a48 __attribute__((visibility("hidden")));
 namespace CCharClassNailongThornsAttack { enum class EDepthornAttackType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassNailongThornsAttack::EDepthornAttackType, UnkEnumType>::object asm("g_unk_71726f48e0");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassNailongThornsAttack::EDepthornAttackType, UnkEnumType>::object asm("g_type_CCharClassNailongThornsAttack_EDepthornAttackType");
 void fn_71006098b4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100609708();
 extern char g_unk_71726f49f8[];

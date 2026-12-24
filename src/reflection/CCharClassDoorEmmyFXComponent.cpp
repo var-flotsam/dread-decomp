@@ -20,13 +20,13 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassDoorEmmyFXComponent
-base::reflection::CTypedValue fn_71007b6f68(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007b5464(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorEmmyFXComponent_InvokeGetter_fLockedTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorEmmyFXComponent_DescribeSetter_fLockedTime(CFunction* fn, const char* name);
 void CCharClassDoorEmmyFXComponent::refl_AddAttributes(CClass*) {}
 void CCharClassDoorEmmyFXComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fLockedTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007b6f68);
+    DREAD_REFLECTED_FUNCTION_OF("_fLockedTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassDoorEmmyFXComponent_InvokeGetter_fLockedTime);
     DREAD_REFLECTED_FUNCTION("_fLockedTime_SetterFunction")
-        fn_71007b5464(fn, "_fLockedTime_SetterFunction");
+        CCharClassDoorEmmyFXComponent_DescribeSetter_fLockedTime(fn, "_fLockedTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fLockedTime", (DefaultValue, 5.0f));
 }
 bool CCharClassDoorEmmyFXComponent::refl_Equals(const void*, const void*) { return false; }

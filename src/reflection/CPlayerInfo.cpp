@@ -15,114 +15,113 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CPlayerInfo.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CPlayerInfo
-base::reflection::CTypedValue fn_7100f0ed90(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f07cf0(CFunction* fn, const char* name);
-void fn_7100f07da4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f0ef94(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f07e58(CFunction* fn, const char* name);
-void fn_7100f07f0c(CFunction* fn, const char* name);
-void fn_7100f07fc0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f0f0e0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f08074(CFunction* fn, const char* name);
-void fn_7100f08128(CFunction* fn, const char* name);
-void fn_7100f081dc(CFunction* fn, const char* name);
-void fn_7100f08290(CFunction* fn, const char* name);
-void fn_7100f08344(CFunction* fn, const char* name);
-void fn_7100f083f8(CFunction* fn, const char* name);
-void fn_7100f084ac(CFunction* fn, const char* name);
-void fn_7100f08560(CFunction* fn, const char* name);
-void fn_7100f08614(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f0f428(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71003540d8(CFunction* fn);
+base::reflection::CTypedValue CPlayerInfo_InvokeGetter_sInputPreset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CPlayerInfo_DescribeSetInputPreset(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeSwitchInputPreset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CPlayerInfo_InvokeGetter_iHazardousCount(void* data, void* object, base::reflection::FunctionArguments* args);
+void CPlayerInfo_DescribeIncrementHazardousCount(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeDecrementHazardousCount(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeResetHazardousCount(CFunction* fn, const char* name);
+base::reflection::CTypedValue CPlayerInfo_InvokeGetter_iHeatZoneCount(void* data, void* object, base::reflection::FunctionArguments* args);
+void CPlayerInfo_DescribeIncrementHeatZoneCount(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeDecrementHeatZoneCount(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeResetHeatZoneCount(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeIncrementNumberOfNonReachableTriggers(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeDecrementNumberOfNonReachableTriggers(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeResetNumberOfNonReachableTriggers(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeFillLifeReserveTank(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeFillSpecialEnergyReserveTank(CFunction* fn, const char* name);
+void CPlayerInfo_DescribeFillMissileReserveTank(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CPlayerInfo_InvokeIgnoreHang(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_CStrId(CFunction* fn);
 void CPlayerInfo::refl_AddAttributes(CClass*) {}
 void CPlayerInfo::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sInputPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100f0ed90);
+    DREAD_REFLECTED_FUNCTION_OF("_sInputPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CPlayerInfo_InvokeGetter_sInputPreset);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sInputPreset", (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("SetInputPreset") {
-        fn_7100f07cf0(fn, "SetInputPreset");
+        CPlayerInfo_DescribeSetInputPreset(fn, "SetInputPreset");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Input preset"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SwitchInputPreset") {
-        fn_7100f07da4(fn, "SwitchInputPreset");
+        CPlayerInfo_DescribeSwitchInputPreset(fn, "SwitchInputPreset");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("SwitchiInput preset"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_iHazardousCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100f0ef94);
+    DREAD_REFLECTED_FUNCTION_OF("_iHazardousCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CPlayerInfo_InvokeGetter_iHazardousCount);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHazardousCount", (Description, "Number of hazardous triggers active"), (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("IncrementHazardousCount") {
-        fn_7100f07e58(fn, "IncrementHazardousCount");
+        CPlayerInfo_DescribeIncrementHazardousCount(fn, "IncrementHazardousCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Increment the number of hazardous triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("DecrementHazardousCount") {
-        fn_7100f07f0c(fn, "DecrementHazardousCount");
+        CPlayerInfo_DescribeDecrementHazardousCount(fn, "DecrementHazardousCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Decrement the number of hazardous triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("ResetHazardousCount") {
-        fn_7100f07fc0(fn, "ResetHazardousCount");
+        CPlayerInfo_DescribeResetHazardousCount(fn, "ResetHazardousCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Reset the number of hazardous triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_iHeatZoneCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100f0f0e0);
+    DREAD_REFLECTED_FUNCTION_OF("_iHeatZoneCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CPlayerInfo_InvokeGetter_iHeatZoneCount);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHeatZoneCount", (Description, "Number of heat zone triggers active"), (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("IncrementHeatZoneCount") {
-        fn_7100f08074(fn, "IncrementHeatZoneCount");
+        CPlayerInfo_DescribeIncrementHeatZoneCount(fn, "IncrementHeatZoneCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Increment the number of heat zone triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("DecrementHeatZoneCount") {
-        fn_7100f08128(fn, "DecrementHeatZoneCount");
+        CPlayerInfo_DescribeDecrementHeatZoneCount(fn, "DecrementHeatZoneCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Decrement the number of heat zone triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("ResetHeatZoneCount") {
-        fn_7100f081dc(fn, "ResetHeatZoneCount");
+        CPlayerInfo_DescribeResetHeatZoneCount(fn, "ResetHeatZoneCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Reset the number of heat zone triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("IncrementNumberOfNonReachableTriggers") {
-        fn_7100f08290(fn, "IncrementNumberOfNonReachableTriggers");
+        CPlayerInfo_DescribeIncrementNumberOfNonReachableTriggers(fn, "IncrementNumberOfNonReachableTriggers");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("DecrementNumberOfNonReachableTriggers") {
-        fn_7100f08344(fn, "DecrementNumberOfNonReachableTriggers");
+        CPlayerInfo_DescribeDecrementNumberOfNonReachableTriggers(fn, "DecrementNumberOfNonReachableTriggers");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("ResetNumberOfNonReachableTriggers") {
-        fn_7100f083f8(fn, "ResetNumberOfNonReachableTriggers");
+        CPlayerInfo_DescribeResetNumberOfNonReachableTriggers(fn, "ResetNumberOfNonReachableTriggers");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("FillLifeReserveTank") {
-        fn_7100f084ac(fn, "FillLifeReserveTank");
+        CPlayerInfo_DescribeFillLifeReserveTank(fn, "FillLifeReserveTank");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Fills the life reserve tank"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("FillSpecialEnergyReserveTank") {
-        fn_7100f08560(fn, "FillSpecialEnergyReserveTank");
+        CPlayerInfo_DescribeFillSpecialEnergyReserveTank(fn, "FillSpecialEnergyReserveTank");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Fills the special energy reserve tank"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("FillMissileReserveTank") {
-        fn_7100f08614(fn, "FillMissileReserveTank");
+        CPlayerInfo_DescribeFillMissileReserveTank(fn, "FillMissileReserveTank");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Fills the missile reserve tank"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("IgnoreHang") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreHang", &base::reflection::TypeObject<void>::object, ByValue, fn_7100f0f428);
-        fn_71003540d8(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreHang", &g_type_void, ByValue, CPlayerInfo_InvokeIgnoreHang);
+        CFunction_AddParameters_bool_CStrId(fn);
     }
 }
 bool CPlayerInfo::refl_Equals(const void*, const void*) { return false; }

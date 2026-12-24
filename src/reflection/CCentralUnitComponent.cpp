@@ -17,24 +17,16 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object asm("g_unk_717269bf08");
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object asm("g_unk_71727b6630");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCentralUnitComponent
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_base_serialization_EPersistence;
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
 void fn_710076e66c(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_710077b704(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710077b740(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710077b774(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -48,50 +40,50 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CCentralUnitComponent::ECentralUnitMode", "eMode", 0x3f0, (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(bool, "bStartEnabled", 0x6d0, (DefaultValue, false));
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpBossSpawnPoint", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x3f8, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpCentralUnitAI", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x438, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpBossAlive", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x478, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpBossSpawnPoint", true), &g_type_CGameLink_CEntity, 0x3f8, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("wpCentralUnitAI", true), &g_type_CGameLink_CEntity, 0x438, -1, -1);
+    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field4 = AddReflectedField(cls, CStrId("wpBossAlive", true), &g_type_CGameLink_CEntity, 0x478, -1, -1);
+    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     field4->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
     field4->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
-    CVariable* field5 = AddReflectedField(cls, CStrId("wpBossDestroyed", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x4b8, -1, -1);
-    field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field5 = AddReflectedField(cls, CStrId("wpBossDestroyed", true), &g_type_CGameLink_CEntity, 0x4b8, -1, -1);
+    field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     field5->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
     field5->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
-    CVariable* field6 = AddReflectedField(cls, CStrId("wpBossDoor", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x4f8, -1, -1);
-    field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field6 = AddReflectedField(cls, CStrId("wpBossDoor", true), &g_type_CGameLink_CEntity, 0x4f8, -1, -1);
+    field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FIELD(CStrId, "sBossCollisionCameraID", 0x538, (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field8 = AddReflectedField(cls, CStrId("wpEmmySpawnPoint", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x540, -1, -1);
-    field8->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field8 = AddReflectedField(cls, CStrId("wpEmmySpawnPoint", true), &g_type_CGameLink_CEntity, 0x540, -1, -1);
+    field8->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CCentralUnitComponent::SStartPointInfo>", "tEmmyStartPointsInfo", 0x580);
-    CVariable* field10 = AddReflectedField(cls, CStrId("wpEmmyZoneShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x5a8, -1, -1);
-    field10->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
-    CVariable* field11 = AddReflectedField(cls, CStrId("wpDestroySearchLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x668, -1, -1);
-    field11->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    CVariable* field12 = AddReflectedField(cls, CStrId("tEmmyForbiddenShapes", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x5e8, -1, -1);
-    field12->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
+    CVariable* field10 = AddReflectedField(cls, CStrId("wpEmmyZoneShape", true), &g_type_CGameLink_CActor, 0x5a8, -1, -1);
+    field10->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    CVariable* field11 = AddReflectedField(cls, CStrId("wpDestroySearchLandmark", true), &g_type_CGameLink_CActor, 0x668, -1, -1);
+    field11->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    CVariable* field12 = AddReflectedField(cls, CStrId("tEmmyForbiddenShapes", true), &g_type_CRntVector_CGameLink_CActor, 0x5e8, -1, -1);
+    field12->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CCentralUnitWeightedEdges>>", "tEmmyWeightedShapes", 0x610);
     DREAD_REFLECTED_FIELD(bool, "bUnlockDoorsOnEmmyDead", 0x638, (DefaultValue, true));
-    CVariable* field15 = AddReflectedField(cls, CStrId("tEmmyLockedDoors", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x640, -1, -1);
+    CVariable* field15 = AddReflectedField(cls, CStrId("tEmmyLockedDoors", true), &g_type_CRntVector_CGameLink_CEntity, 0x640, -1, -1);
     field15->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Door to lock on emmy spawn"));
-    field15->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    field15->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tEmmyPhase2DeactivatedActors", 0x6a8);
-    CVariable* field17 = AddReflectedField(cls, CStrId("wpStartCombatCheckpointStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x970, -1, -1);
-    field17->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
+    CVariable* field17 = AddReflectedField(cls, CStrId("wpStartCombatCheckpointStartPoint", true), &g_type_CGameLink_CActor, 0x970, -1, -1);
+    field17->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
     DREAD_REFLECTED_FIELD(CStrId, "sStartCombatCheckpointSnapshotId", 0x9b0, (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field19 = AddReflectedField(cls, CStrId("wpDeadCheckpointStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x9b8, -1, -1);
-    field19->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
+    CVariable* field19 = AddReflectedField(cls, CStrId("wpDeadCheckpointStartPoint", true), &g_type_CGameLink_CActor, 0x9b8, -1, -1);
+    field19->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
     DREAD_REFLECTED_FUNCTION("AddEmmySpawnPoint")
         fn_710076e66c(fn, "AddEmmySpawnPoint");
-    DREAD_REFLECTED_FUNCTION_OF("Activate", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b704);
-    DREAD_REFLECTED_FUNCTION_OF("OnEnergyPickedUp", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b740);
-    DREAD_REFLECTED_FUNCTION_OF("LockDoors", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b774);
-    DREAD_REFLECTED_FUNCTION_OF("UnlockDoors", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b7a8);
-    DREAD_REFLECTED_FUNCTION_OF("StartCentralUnitCombat", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b7dc);
-    DREAD_REFLECTED_FUNCTION_OF("ForceEmmyDeadState", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b810);
-    DREAD_REFLECTED_FUNCTION_OF("OnEmmyAbilityObtainedFadeOutCompleted", &base::reflection::TypeObject<void>::object, ByValue, fn_710077b844);
+    DREAD_REFLECTED_FUNCTION_OF("Activate", &g_type_void, ByValue, fn_710077b704);
+    DREAD_REFLECTED_FUNCTION_OF("OnEnergyPickedUp", &g_type_void, ByValue, fn_710077b740);
+    DREAD_REFLECTED_FUNCTION_OF("LockDoors", &g_type_void, ByValue, fn_710077b774);
+    DREAD_REFLECTED_FUNCTION_OF("UnlockDoors", &g_type_void, ByValue, fn_710077b7a8);
+    DREAD_REFLECTED_FUNCTION_OF("StartCentralUnitCombat", &g_type_void, ByValue, fn_710077b7dc);
+    DREAD_REFLECTED_FUNCTION_OF("ForceEmmyDeadState", &g_type_void, ByValue, fn_710077b810);
+    DREAD_REFLECTED_FUNCTION_OF("OnEmmyAbilityObtainedFadeOutCompleted", &g_type_void, ByValue, fn_710077b844);
     DREAD_REFLECTED_FUNCTION("AllowAlarm")
         fn_710076e7e8(fn, "AllowAlarm");
 }

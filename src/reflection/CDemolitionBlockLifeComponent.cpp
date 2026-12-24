@@ -9,30 +9,26 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CDemolitionBlockLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CDemolitionBlockLifeComponent.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CDemolitionBlockLifeComponent
-void fn_71008c4ac0(CFunction* fn, const char* name);
+void CDemolitionBlockLifeComponent_DescribeAddDamageSource(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CDemolitionBlockLifeComponent::refl_AddAttributes(CClass*) {}
 void CDemolitionBlockLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDamageSource") {
-        fn_71008c4ac0(fn, "AddDamageSource");
+        CDemolitionBlockLifeComponent_DescribeAddDamageSource(fn, "AddDamageSource");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Damage source (POWER_BEAM, CHARGE_BEAM, ...)"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpOtherBlock", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x3a8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 12);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpOtherBlock", true), &g_type_CGameLink_CActor, 0x3a8, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 12);
 }
 bool CDemolitionBlockLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CDemolitionBlockLifeComponent::refl_Hash() { return -1; }

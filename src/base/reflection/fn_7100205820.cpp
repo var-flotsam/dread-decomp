@@ -21,7 +21,7 @@ extern char g_unk_716e5983b9;
 extern UnkReflType g_unk_716e5983c0;
 extern char g_unk_716e5984f8;
 extern char g_unk_716e5984f9;
-extern UnkReflType g_unk_716e598500;
+extern UnkReflType g_type_CRntVector_engine_scene_CSceneSlot_ptr;
 extern char g_unk_716e598670;
 extern char g_unk_716e598671;
 void fn_71001fe894(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
@@ -61,7 +61,7 @@ void fn_7100205820() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_716e5984f8, &g_unk_716e5983c0);
     fn_710009ec00(&g_unk_716e5984f9, fn_71001ff790());
-    InitVector(&g_unk_716e598500, "base::global::CRntVector<engine::scene::CSceneSlot*>", fn_71001ff86c);
-    fn_710009ec00(&g_unk_716e598670, &g_unk_716e598500);
+    InitVector(&g_type_CRntVector_engine_scene_CSceneSlot_ptr, "base::global::CRntVector<engine::scene::CSceneSlot*>", fn_71001ff86c);
+    fn_710009ec00(&g_unk_716e598670, &g_type_CRntVector_engine_scene_CSceneSlot_ptr);
     fn_710009ec00(&g_unk_716e598671, fn_71001ffa5c());
 }

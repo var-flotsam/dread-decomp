@@ -34,7 +34,7 @@ extern UnkBreakableTilePaths g_unk_7172795ef0 __attribute__((visibility("hidden"
 using UnkTileEventSet = base::DeferredSet<base::DeferredCallback<const void*>>;
 extern UnkTileEventSet g_unk_7172795e08;
 
-extern UnkEnumType g_unk_7172795ca8;
+extern UnkEnumType g_type_EBreakableTileType;
 extern char g_unk_7172795dc0[];
 extern TypeConverter g_unk_7172795dc8;
 extern TypeConverter g_unk_7172795de8;
@@ -64,7 +64,7 @@ void fn_7100c9d380() {
     g_unk_7172795e88.field_0x58 = -1.0f;
     g_unk_7172795e88.field_0x5c = -1.0f;
     g_unk_7172795e88.field_0x60 = true;
-    InitEnum(&g_unk_7172795ca8, "EBreakableTileType", fn_7100c9c5d0, fn_7100c9c184, g_unk_7172795dc0,
+    InitEnum(&g_type_EBreakableTileType, "EBreakableTileType", fn_7100c9c5d0, fn_7100c9c184, g_unk_7172795dc0,
              &g_unk_7172795dc8, fn_7100ca008c, &g_unk_7172795de8, fn_7100ca0098);
 
     UnkBreakableTilePaths& p = g_unk_7172795ef0;

@@ -16,50 +16,49 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CAimComponent.h"
 #include "reflected/CAimComponent/CTunableAim.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CAimComponent
-base::reflection::CTypedValue fn_7100353e98(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100340cac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100353f28(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100340e28(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100353fb8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100340fa4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100354048(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100341120(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100354274(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71003540d8(CFunction* fn);
+base::reflection::CTypedValue CAimComponent_InvokeGetter_m_bAutoAimActive(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAimComponent_DescribeSetter_m_bAutoAimActive(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAimComponent_InvokeGetter_m_bLockOnSoundAllowed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAimComponent_DescribeSetter_m_bLockOnSoundAllowed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAimComponent_InvokeGetter_m_fCurrentAutoAimWidth(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAimComponent_DescribeSetter_m_fCurrentAutoAimWidth(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAimComponent_InvokeGetter_m_fCurrentAutoAimConeLength(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAimComponent_DescribeSetter_m_fCurrentAutoAimConeLength(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CAimComponent_InvokeForceAimPressed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_CStrId(CFunction* fn);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAimComponent::refl_AddAttributes(CClass*) {}
 void CAimComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sLaserFX", offsetof(CAimComponent, sLaserFX), (DefaultValue, "lasertarget"), (Description, "Laser target ID"));
     DREAD_REFLECTED_FIELD(CStrId, "sAutoAimLaserFX", offsetof(CAimComponent, sAutoAimLaserFX), (DefaultValue, "lasertargeautoaim"), (Description, "Autoaim laser target ID"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoAimActive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100353e98);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoAimActive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAimComponent_InvokeGetter_m_bAutoAimActive);
     DREAD_REFLECTED_FUNCTION("_m_bAutoAimActive_SetterFunction")
-        fn_7100340cac(fn, "_m_bAutoAimActive_SetterFunction");
+        CAimComponent_DescribeSetter_m_bAutoAimActive(fn, "_m_bAutoAimActive_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoAimActive", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bLockOnSoundAllowed_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100353f28);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bLockOnSoundAllowed_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAimComponent_InvokeGetter_m_bLockOnSoundAllowed);
     DREAD_REFLECTED_FUNCTION("_m_bLockOnSoundAllowed_SetterFunction")
-        fn_7100340e28(fn, "_m_bLockOnSoundAllowed_SetterFunction");
+        CAimComponent_DescribeSetter_m_bLockOnSoundAllowed(fn, "_m_bLockOnSoundAllowed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bLockOnSoundAllowed", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100353fb8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAimComponent_InvokeGetter_m_fCurrentAutoAimWidth);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentAutoAimWidth_SetterFunction")
-        fn_7100340fa4(fn, "_m_fCurrentAutoAimWidth_SetterFunction");
+        CAimComponent_DescribeSetter_m_fCurrentAutoAimWidth(fn, "_m_fCurrentAutoAimWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCurrentAutoAimWidth", (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimConeLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100354048);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimConeLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAimComponent_InvokeGetter_m_fCurrentAutoAimConeLength);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentAutoAimConeLength_SetterFunction")
-        fn_7100341120(fn, "_m_fCurrentAutoAimConeLength_SetterFunction");
+        CAimComponent_DescribeSetter_m_fCurrentAutoAimConeLength(fn, "_m_fCurrentAutoAimConeLength_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCurrentAutoAimConeLength", (DefaultValue, 0.0f));
     DREAD_REFLECTED_FUNCTION("ForceAimPressed") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceAimPressed", &base::reflection::TypeObject<void>::object, ByValue, fn_7100354274);
-        fn_71003540d8(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceAimPressed", &g_type_void, ByValue, CAimComponent_InvokeForceAimPressed);
+        CFunction_AddParameters_bool_CStrId(fn);
     }
 }
 bool CAimComponent::refl_Equals(const void*, const void*) { return false; }

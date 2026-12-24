@@ -20,13 +20,13 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CSceneModelAnimationComponent
-base::reflection::CTypedValue fn_71009f3394(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009f2f60(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSceneModelAnimationComponent_InvokeGetter_sModelAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSceneModelAnimationComponent_DescribeSetter_sModelAnim(CFunction* fn, const char* name);
 void CSceneModelAnimationComponent::refl_AddAttributes(CClass*) {}
 void CSceneModelAnimationComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sModelAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009f3394);
+    DREAD_REFLECTED_FUNCTION_OF("_sModelAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSceneModelAnimationComponent_InvokeGetter_sModelAnim);
     DREAD_REFLECTED_FUNCTION("_sModelAnim_SetterFunction")
-        fn_71009f2f60(fn, "_sModelAnim_SetterFunction");
+        CSceneModelAnimationComponent_DescribeSetter_sModelAnim(fn, "_sModelAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sModelAnim", (DefaultValue, CStrId("default", true)), (Description, base::global::CRntString("Sets the animation for all the scene models")));
 }
 bool CSceneModelAnimationComponent::refl_Equals(const void*, const void*) { return false; }

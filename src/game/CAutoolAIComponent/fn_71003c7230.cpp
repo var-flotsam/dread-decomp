@@ -16,7 +16,7 @@ struct UnkStatics_71003c7230 {
 extern UnkStatics_71003c7230 g_unk_71726be9a0 __attribute__((visibility("hidden")));
 extern char g_unk_71726be828[];
 namespace CAutoolAIComponent { enum class EThrusterMode : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CAutoolAIComponent::EThrusterMode, UnkEnumType>::object asm("g_unk_71726be830");
+template <> UnkEnumType base::reflection::TypeObject<CAutoolAIComponent::EThrusterMode, UnkEnumType>::object asm("g_type_CAutoolAIComponent_EThrusterMode");
 void fn_71003c2f9c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003c2df0();
 extern char g_unk_71726be948[];

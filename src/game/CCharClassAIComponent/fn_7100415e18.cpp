@@ -9,7 +9,7 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 #include "base/reflection/TypeObject.h"
 enum class EInFrustumMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_unk_71727952a8");
+template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_type_EInFrustumMode");
 
 struct UnkSource_415e18 {
     u8 pad_0x0[0xc8];

@@ -24,7 +24,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 #include "base/reflection/TypeObject.h"
 enum class EBreakableTileType : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EBreakableTileType>::object asm("g_unk_7172795ca8");
+template <> base::reflection::CType base::reflection::TypeObject<EBreakableTileType>::object asm("g_type_EBreakableTileType");
 
 // ---- CRntVector<STileInfo> ----
 

@@ -25,10 +25,10 @@ static inline UnkReflValue GetValueName_b41a3(char* obj) {
     return r;
 }
 
-UnkReflValue fn_71011efe68(void*, char* obj) {
+UnkReflValue CLabel_InvokeGetter_TextAlignment(void*, char* obj) {
     return GetValueName_b41a3<0x2b4, fn_7100b87ac0>(obj);
 }
 
-UnkReflValue fn_71011effbc(void*, char* obj) {
+UnkReflValue CLabel_InvokeGetter_TextVerticalAlignment(void*, char* obj) {
     return GetValueName_b41a3<0x328, fn_7100b87b10>(obj);
 }

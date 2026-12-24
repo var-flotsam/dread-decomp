@@ -23,15 +23,15 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CMorphBallMovement
-base::reflection::CTypedValue fn_710094fe70(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_710094feb8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CMorphBallMovement_InvokeGetter_bIsMorphBall(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CMorphBallMovement_InvokeGetter_bIsSamus(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMorphBallMovement::refl_AddAttributes(CClass*) {}
 void CMorphBallMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710094fe70);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CMorphBallMovement_InvokeGetter_bIsMorphBall);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710094feb8);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CMorphBallMovement_InvokeGetter_bIsSamus);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, 0));
     DREAD_REFLECTED_FIELD(f32, "fRunningSpeedX", offsetof(CMorphBallMovement, fRunningSpeedX), (DefaultValue, 700.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpiderRunningSpeedX", offsetof(CMorphBallMovement, fSpiderRunningSpeedX), (DefaultValue, 350.0f));
@@ -74,8 +74,8 @@ const base::reflection::CClass* CMorphBallMovement::refl_GetDynamicClass() const
 #pragma GCC diagnostic pop
 
 // CMorphBallMovement::CTunableMorphBallMovement
-base::reflection::CTypedValue fn_710094ff98(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710093d6cc(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMorphBallMovement_InvokeGetter_fWalkingSpeedFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMorphBallMovement_DescribeSetter_fWalkingSpeedFactor(CFunction* fn, const char* name);
 extern CMorphBallMovement::CTunableMorphBallMovement g_tunable_morph_ball_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -94,9 +94,9 @@ void CMorphBallMovement::CTunableMorphBallMovement::refl_AddFields(CClass* cls) 
     DREAD_REFLECTED_FIELD(f32, "fSqrDistanceToMakeSpiderJumpWithBomb", offsetof(CTunableMorphBallMovement, fSqrDistanceToMakeSpiderJumpWithBomb), (DefaultValue, 625.0f));
     DREAD_REFLECTED_FIELD(s32, "iForceSpiderBallAvailableMode", offsetof(CTunableMorphBallMovement, iForceSpiderBallAvailableMode), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(bool, "bForceSpringBallAvailable", offsetof(CTunableMorphBallMovement, bForceSpringBallAvailable), (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_fWalkingSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710094ff98);
+    DREAD_REFLECTED_FUNCTION_OF("_fWalkingSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMorphBallMovement_InvokeGetter_fWalkingSpeedFactor);
     DREAD_REFLECTED_FUNCTION("_fWalkingSpeedFactor_SetterFunction")
-        fn_710093d6cc(fn, "_fWalkingSpeedFactor_SetterFunction");
+        CTunableMorphBallMovement_DescribeSetter_fWalkingSpeedFactor(fn, "_fWalkingSpeedFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fWalkingSpeedFactor", (DefaultValue, 0.6f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToIgnoreJumpAfterLandingOnSlope", offsetof(CTunableMorphBallMovement, fTimeToIgnoreJumpAfterLandingOnSlope), (DefaultValue, 0.15f));
     DREAD_REFLECTED_FIELD(f32, "fCornerAssistStoppedMaxOverlapFactor", offsetof(CTunableMorphBallMovement, fCornerAssistStoppedMaxOverlapFactor), (DefaultValue, 0.0f), (Description, "When stationary, multiplier to MorphBall's radius when checking distance to corner"));

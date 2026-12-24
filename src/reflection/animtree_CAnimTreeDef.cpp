@@ -21,22 +21,16 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-namespace animtree { class CAnimTreeElementDef; }
-namespace base::global { template <class> class CRntVector; }
-#include <memory>
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>>::object asm("g_unk_71726aa3a0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // animtree::CAnimTreeDef
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef;
 void fn_71002d69a4(CFunction* fn, const char* name);
 namespace animtree::CAnimTreeDef {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sRootNode", 0x10);
-    CVariable* field1 = AddReflectedField(cls, CStrId("aNodes", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>>::object, 0x18, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("aNodes", true), &g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef, 0x18, -1, -1);
     field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterNodeDefDeserialization", true));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>", "aControls", 0x48);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>", "aLinks", 0x78);
@@ -231,6 +225,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_71002d9b8c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71002d9bdc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002d6cd8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002d9b8c);
@@ -246,6 +241,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_71002d9e00(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71002d9e50(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002d72c8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002d9e00);

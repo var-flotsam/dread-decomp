@@ -9,7 +9,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::CFunction;
 #include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 
 // The invoker (reached through the GOT).
 base::reflection::CTypedValue fn_7100a199a0(void* data, void* object, base::reflection::FunctionArguments* args);

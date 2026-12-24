@@ -149,7 +149,7 @@ struct UnkEmmyPerceptionOwner_A3_b65 {
     UnkEmmyPerceptionComponent_A3_b65* target;
 };
 
-UnkResult_0x18_A3_b65 fn_7100565b44(void* unused, UnkEmmyPerceptionOwner_A3_b65* owner,
+UnkResult_0x18_A3_b65 CEmmyAIComponent_InvokeAddLastTargetPerception(void* unused, UnkEmmyPerceptionOwner_A3_b65* owner,
                                     UnkValueSource_A3_b65** source) {
     UnkValueSource_A3_b65* args = *source;
     UnkEmmyPerceptionComponent_A3_b65* target = owner->target;

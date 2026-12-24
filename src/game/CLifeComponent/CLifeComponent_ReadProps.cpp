@@ -112,7 +112,7 @@ static inline T ArgValue_lcr(UnkValueSource_lcr* src) {
     return *reinterpret_cast<T*>(src);
 }
 
-UnkResult_0x18_lcr fn_7101161700(void*, UnkLifeComponentVOwner_lcr* owner, UnkValueSource_lcr** source) {
+UnkResult_0x18_lcr CLifeComponent_InvokeForceDead(void*, UnkLifeComponentVOwner_lcr* owner, UnkValueSource_lcr** source) {
     UnkLifeComponentV_lcr* target = owner->target;
     UnkValueSource_lcr* args = *source;
     UnkLifeComponentV_lcr::Fn fn = target->vf_0x180();

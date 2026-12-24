@@ -17,11 +17,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CTriggerNavMeshItemComponent
-void fn_71009c6d90(CFunction* fn, const char* name);
+void CTriggerNavMeshItemComponent_DescribeCreateTriggerStage(CFunction* fn, const char* name);
 void CTriggerNavMeshItemComponent::refl_AddAttributes(CClass*) {}
 void CTriggerNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateTriggerStage")
-        fn_71009c6d90(fn, "CreateTriggerStage");
+        CTriggerNavMeshItemComponent_DescribeCreateTriggerStage(fn, "CreateTriggerStage");
 }
 bool CTriggerNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CTriggerNavMeshItemComponent::refl_Hash() { return -1; }

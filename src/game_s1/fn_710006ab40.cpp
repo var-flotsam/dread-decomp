@@ -24,7 +24,7 @@ static inline UnkEnumInfo* TypeOf() {
 namespace base::global::timeline { enum class ELayer : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object asm("g_unk_7101d57f90");
 namespace base::global::timeline { struct TLayers; }
-template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object asm("g_unk_7101d580f0");
+template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object asm("g_type_timeline_TLayers");
 extern base::reflection::TypeConverter g_unk_7101d580b0;
 extern base::reflection::TypeConverter g_unk_7101d580d0;
 extern base::reflection::TypeConverter g_unk_7101d581e8;

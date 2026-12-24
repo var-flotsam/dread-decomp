@@ -19,10 +19,10 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CMovementComponent
-base::reflection::CTypedValue fn_71010d499c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CMovementComponent_InvokeGetter_bIsFlying(void* data, void* object, base::reflection::FunctionArguments* args);
 void CMovementComponent::refl_AddAttributes(CClass*) {}
 void CMovementComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bIsFlying_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010d499c);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsFlying_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CMovementComponent_InvokeGetter_bIsFlying);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsFlying", (Persistence, 0), (EditorVisible, false));
 }
 bool CMovementComponent::refl_Equals(const void*, const void*) { return false; }

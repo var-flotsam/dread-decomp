@@ -20,15 +20,15 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // GUI::CPowerDescriptionButton
-base::reflection::CTypedValue fn_7100b631e8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b62574(CFunction* fn, const char* name);
+base::reflection::CTypedValue CPowerDescriptionButton_InvokeGetter_m_sLabelName(void* data, void* object, base::reflection::FunctionArguments* args);
+void CPowerDescriptionButton_DescribeSetter_m_sLabelName(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void GUI::CPowerDescriptionButton::refl_AddAttributes(CClass*) {}
 void GUI::CPowerDescriptionButton::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLabelName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b631e8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLabelName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CPowerDescriptionButton_InvokeGetter_m_sLabelName);
     DREAD_REFLECTED_FUNCTION("_m_sLabelName_SetterFunction")
-        fn_7100b62574(fn, "_m_sLabelName_SetterFunction");
+        CPowerDescriptionButton_DescribeSetter_m_sLabelName(fn, "_m_sLabelName_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLabelName");
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sPowerName", offsetof(CPowerDescriptionButton, sPowerName));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sPowerDescription", offsetof(CPowerDescriptionButton, sPowerDescription));

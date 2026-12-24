@@ -19,7 +19,7 @@ struct UnkStatics_7100c0c3b0 {
     u8 field_0x2a0[8];
 };
 extern UnkStatics_7100c0c3b0 g_unk_717277cb38 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_717277b150;
+extern UnkEnumType g_type_CEditorRailSegment;
 void fn_7100bfe508(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100bfe300();
 extern char g_unk_717277b288[];
@@ -42,7 +42,7 @@ void fn_7100c01184();
 extern char g_unk_717277b508[];
 extern char g_unk_717277b509[];
 UnkEnumType* fn_7100c01698();
-extern UnkEnumType g_unk_717277b510;
+extern UnkEnumType g_type_CRntVector_SCameraRailNode;
 void fn_7100c01774(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717277b680[];
 extern char g_unk_717277b681[];
@@ -61,7 +61,7 @@ void fn_7100c02114();
 extern char g_unk_717277b900[];
 extern char g_unk_717277b901[];
 UnkEnumType* fn_7100c02628();
-extern UnkEnumType g_unk_717277b908;
+extern UnkEnumType g_type_CRntVector_SCameraSubRail;
 void fn_7100c02704(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717277ba78[];
 extern char g_unk_717277ba79[];
@@ -88,10 +88,10 @@ void fn_7100c0c3b0() {
     InitHeaderIds(&g_unk_717277cb38.ids);
     {
         CStrId n("CEditorRailSegment", true);
-        fn_7100bfe508(&g_unk_717277b150, n, nullptr, nullptr, fn_7100bfe300, nullptr);
+        fn_7100bfe508(&g_type_CEditorRailSegment, n, nullptr, nullptr, fn_7100bfe300, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_717277b150, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717277b288, &g_unk_717277b150);
+    __cxa_atexit(fn_7100096604, &g_type_CEditorRailSegment, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717277b288, &g_type_CEditorRailSegment);
     fn_7100bfe80c();
     fn_710009ec00(g_unk_717277b289, g_unk_717277cb38.field_0x30);
     fn_7100bff09c();
@@ -116,10 +116,10 @@ void fn_7100c0c3b0() {
     fn_710009ec00(g_unk_717277b509, fn_7100c01698());
     {
         CStrId n("base::global::CRntVector<SCameraRailNode>", true);
-        fn_7100c01774(&g_unk_717277b510, n, nullptr, nullptr);
+        fn_7100c01774(&g_type_CRntVector_SCameraRailNode, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717277b510, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717277b680, &g_unk_717277b510);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SCameraRailNode, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717277b680, &g_type_CRntVector_SCameraRailNode);
     fn_710009ec00(g_unk_717277b681, fn_7100c0196c());
     fn_710009ec00(g_unk_717277b682, fn_7100c01a48());
     {
@@ -138,10 +138,10 @@ void fn_7100c0c3b0() {
     fn_710009ec00(g_unk_717277b901, fn_7100c02628());
     {
         CStrId n("base::global::CRntVector<SCameraSubRail>", true);
-        fn_7100c02704(&g_unk_717277b908, n, nullptr, nullptr);
+        fn_7100c02704(&g_type_CRntVector_SCameraSubRail, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717277b908, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717277ba78, &g_unk_717277b908);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SCameraSubRail, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717277ba78, &g_type_CRntVector_SCameraSubRail);
     fn_710009ec00(g_unk_717277ba79, fn_7100c028ec());
     fn_710009ec00(g_unk_717277ba7a, fn_7100c029c8());
     {

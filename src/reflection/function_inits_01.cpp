@@ -8,21 +8,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/reflection/ReflectedFields.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::math { class CVector3D; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::math::CVector3D>>::object asm("g_unk_7101d5c078");
-namespace engine::utils { enum class ELightPreset : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<engine::utils::ELightPreset>::object asm("g_unk_716e5992a0");
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-class SFXInstanceData;
-template <> base::reflection::CType base::reflection::TypeObject<SFXInstanceData>::object asm("g_unk_7172722928");
-enum class EDamageStrength : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EDamageStrength>::object asm("g_unk_7172730858");
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 namespace base::global { class CRntString; }
@@ -40,9 +26,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_710078dde0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710078dee8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710078df78(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_EDamageStrength;
 base::reflection::CTypedValue fn_710078e004(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710078e094(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710078e11c(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -58,8 +46,10 @@ base::reflection::CTypedValue fn_71007a0c2c(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71007a0cf4(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71007a0da0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71007a0e04(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CGameLink_CActor;
 base::reflection::CTypedValue fn_71007ad114(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71007ad584(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_base_math_CVector3D;
 base::reflection::CTypedValue fn_71007ad6c0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71007ad7a0(void* data, void* object, base::reflection::FunctionArguments* args);
 const base::reflection::CType* fn_71002295ac();
@@ -78,6 +68,7 @@ base::reflection::CTypedValue fn_710081525c(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_7100815304(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710081541c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100815534(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_SFXInstanceData;
 base::reflection::CTypedValue fn_71008156ec(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100816d80(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710083165c(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -141,6 +132,7 @@ base::reflection::CTypedValue fn_71008ef4b8(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71008ef574(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71008ef630(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71008ef6f4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_engine_utils_ELightPreset;
 base::reflection::CTypedValue fn_71008ef7ac(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71008ef860(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71008ef924(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -244,393 +236,393 @@ base::reflection::CTypedValue fn_7100967de8(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_7100967e78(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710097b3bc(void* data, void* object, base::reflection::FunctionArguments* args);
 
-void fn_710078c730(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078dde0);
+void CCharClassAttackComponent_DescribeSetter_m_sSuccessBackDefaultAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078dde0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710078c8ac(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078dee8);
+void CCharClassAttackComponent_DescribeSetter_m_bIgnoreReaction(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078dee8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710078ca28(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078df78);
+void CCharClassAttackComponent_DescribeSetter_m_bForceReaction(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078df78);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710078cba4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078e004);
-    fn->params.PushBack(&base::reflection::TypeObject<EDamageStrength>::object);
+void CCharClassAttackComponent_DescribeSetter_m_eDamageStrengthOnForcedReaction(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078e004);
+    fn->params.PushBack(&g_type_EDamageStrength);
 }
 
-void fn_710078cd18(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078e094);
+void CCharClassAttackComponent_DescribeSetter_m_bIgnoreInmune(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078e094);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710078ce94(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078e11c);
+void CCharClassAttackComponent_DescribeSetter_sIgnoreBumpColliders(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078e11c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710078ed14(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710078efac);
+void CCharClassDummyMovement_DescribeSetter_m_bCanFall(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710078efac);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100792280(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100792570);
+void CCharClassModelUpdaterComponent_DescribeSetter_bOverrideDisableInEditor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100792570);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100795238(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007954cc);
+void CCharClassPositionalSoundComponent_DescribeSetter_bOverrideDisableInEditor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007954cc);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710079e864(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0804);
+void CCubeMapComponent_DescribeSetter_vCubePos(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0804);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_710079e9e0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a08e0);
+void CCubeMapComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a08e0);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710079eb5c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a098c);
+void CCubeMapComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a098c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710079ecd8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0aa0);
+void CCubeMapComponent_DescribeSetter_m_vBoxBounds(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0aa0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_710079ee54(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0b7c);
+void CCubeMapComponent_DescribeSetter_fIntensity(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0b7c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710079efd0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0c2c);
+void CCubeMapComponent_DescribeSetter_bEnableCulling(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0c2c);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710079f14c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0cf4);
+void CCubeMapComponent_DescribeSetter_sTexturePathSpecular(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0cf4);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get());
 }
 
-void fn_710079f2c8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0da0);
+void CCubeMapComponent_DescribeSetter_sTexturePathDiffuse(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0da0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get());
 }
 
-void fn_710079f444(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0e04);
+void CCubeMapComponent_DescribeCalculateCubemap(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007a0e04);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71007a2ac8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007ad114);
-    fn->params.PushBack(&base::reflection::TypeObject<CGameLink<CActor>>::object);
+void SActorInfo_DescribeSetter_m_lnkActor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007ad114);
+    fn->params.PushBack(&g_type_CGameLink_CActor);
 }
 
 void fn_71007a515c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007ad584);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007ad584);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
 void fn_71007a52d8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007ad6c0);
-    fn->params.PushBack(&base::reflection::TypeObject<base::global::CRntVector<base::math::CVector3D>>::object);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007ad6c0);
+    fn->params.PushBack(&g_type_CRntVector_base_math_CVector3D);
 }
 
 void fn_71007a544c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007ad7a0);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007ad7a0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
 void fn_71007a55c8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007adc38);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007adc38);
     fn->params.PushBack(fn_71002295ac());
 }
 
 void fn_71007a5744(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007adea8);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007adea8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71007aecb8(CFunction* fn, const char* name) {
+void CDamageComponent_DescribeDamageValues(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71007af1f0);
     fn_7100601f24(fn);
 }
 
-void fn_71007b5464(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007b6fb4);
+void CCharClassDoorEmmyFXComponent_DescribeSetter_fLockedTime(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007b6fb4);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71007bc318(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007bca34);
+void CDroppableMissileComponent_DescribeSetter_sItemMax(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007bca34);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71007bc494(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007bcbb4);
+void CDroppableMissileComponent_DescribeSetter_sItemCurrent(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007bcbb4);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71007bd3e8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007bdb04);
+void CDroppablePowerBombComponent_DescribeSetter_sItemMax(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007bdb04);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71007bd564(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007bdc84);
+void CDroppablePowerBombComponent_DescribeSetter_sItemCurrent(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007bdc84);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71007dd7fc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007dde48);
+void CProfessorDoorComponent_DescribeChangeNavMeshStage(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007dde48);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71007fc518(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71007fd3d8);
+void CCharClassFrozenAsPlatformComponent_DescribeSetter_m_sCollisionTagsExcludedFromFreezing(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71007fd3d8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
 void fn_7100811828(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710081525c);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710081525c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get());
 }
 
 void fn_71008119a4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100815304);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100815304);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
 void fn_7100811b20(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710081541c);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710081541c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
 void fn_7100811c9c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100815534);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100815534);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
 void fn_7100812860(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<SFXInstanceData>::object, ByReference, fn_71008156ec);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_SFXInstanceData, ByReference, fn_71008156ec);
     fn->params.PushBack(&base::reflection::PrimitiveType<unsigned int>::Get());
 }
 
-void fn_71008169ac(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100816d80);
+void CCharClassGrapplePointComponent_DescribeSetter_m_bAutoEnableGlow(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100816d80);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008308dc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710083165c);
+void CTunableBomb_DescribeSetter_sDamageSource(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710083165c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CRntString>::Get());
 }
 
-void fn_71008388f8(CFunction* fn, const char* name) {
+void CGunComponent_DescribeAddPrimaryGun(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100840b38);
     fn_7100601f24(fn);
 }
 
-void fn_71008389ac(CFunction* fn, const char* name) {
+void CGunComponent_DescribeAddSecondaryGun(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100840bb8);
     fn_7100601f24(fn);
 }
 
-void fn_7100838a60(CFunction* fn, const char* name) {
+void CGunComponent_DescribeSelectGun(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100840c38);
     fn_7100601f24(fn);
 }
 
-void fn_7100838b14(CFunction* fn, const char* name) {
+void CGunComponent_DescribeSetGunChargeParams(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100840cb8);
     fn_7100601f24(fn);
 }
 
-void fn_7100838bc8(CFunction* fn, const char* name) {
+void CGunComponent_DescribeSetBillBoardGroupParams(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100840d38);
     fn_7100601f24(fn);
 }
 
-void fn_710084ac1c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710084b9a8);
+void CTunableLineBomb_DescribeSetter_sDamageSource(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710084b9a8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CRntString>::Get());
 }
 
-void fn_710084c724(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710084dbc4);
+void CTunableLockOnMissile_DescribeSetter_sDamageSource(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710084dbc4);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71008560b4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100856f28);
+void CTunablePowerBomb_DescribeSetter_sDamageSource(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100856f28);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CRntString>::Get());
 }
 
-void fn_710085fff4(CFunction* fn, const char* name) {
+void CCollisionComponent_DescribeCreateCollider(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71008668fc);
     fn_7100601f24(fn);
 }
 
-void fn_7100870a5c(CFunction* fn, const char* name) {
+void CInputComponent_DescribeIgnoreInputFor(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100874214);
     fn_7100601f24(fn);
 }
 
-void fn_710087d4b0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710087f8b4);
+void CFanComponent_DescribeSetter_m_fWindLength(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710087f8b4);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710087d62c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710087f960);
+void CFanComponent_DescribeSetter_m_fHurricaneLength(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710087f960);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710087d7a8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710087f9f0);
+void CFanComponent_DescribeSetter_m_fBarrierLength(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710087f9f0);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710087d924(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710087fa80);
+void CFanComponent_DescribeSetter_m_fWidth(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710087fa80);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710087daa0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710087fb24);
+void CFanComponent_DescribeSetter_m_fParticleScale(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710087fb24);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
 void fn_710089d17c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710089fd00);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710089fd00);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
 void fn_710089d2f8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710089fdb8);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710089fdb8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
 void fn_710089d474(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710089fe60);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710089fe60);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
 void fn_710089d5f0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710089ff24);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710089ff24);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
 void fn_710089d76c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710089fff0);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710089fff0);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
 void fn_710089d8e8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008a0090);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008a0090);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
 void fn_710089da64(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008a0118);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008a0118);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector2D>::Get());
 }
 
-void fn_71008a3a04(CFunction* fn, const char* name) {
+void CBasicLifeComponent_DescribeAddDamageSource(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71008a4690);
     fn_7100601f24(fn);
 }
 
-void fn_71008b1b68(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b2db0);
+void CCharClassDoorLifeComponent_DescribeSetter_fMinTimeClosed(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b2db0);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008b1ce4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b2e40);
+void CCharClassDoorLifeComponent_DescribeSetter_fMaxDistanceOpened(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b2e40);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008b1e60(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b2ed0);
+void CCharClassDoorLifeComponent_DescribeSetter_bUsesPresenceDetection(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b2ed0);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008b1fdc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b2f60);
+void CCharClassDoorLifeComponent_DescribeSetter_bPresenceOpenEnabled(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b2f60);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008b2158(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b2ff0);
+void CCharClassDoorLifeComponent_DescribeSetter_bUseDoorLockOnLocked(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b2ff0);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008b22d4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b309c);
+void CCharClassDoorLifeComponent_DescribeSetter_m_vDefaultLightColor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b309c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008b2450(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b3184);
+void CCharClassDoorLifeComponent_DescribeSetter_m_vBlockLightColor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b3184);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008b25cc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b3250);
+void CCharClassDoorLifeComponent_DescribeSetter_bVerticalDimensionInFrustum(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b3250);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008b2748(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b32e0);
+void CCharClassDoorLifeComponent_DescribeSetter_bHorizontalDimensionInFrustum(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b32e0);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008b28c4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b3370);
+void CCharClassDoorLifeComponent_DescribeSetter_bUseHeatDeviceActivation(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b3370);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008b2a40(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008b3400);
+void CCharClassDoorLifeComponent_DescribeSetter_m_bStartOpened(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008b3400);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008c4ac0(CFunction* fn, const char* name) {
+void CDemolitionBlockLifeComponent_DescribeAddDamageSource(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71008c8fa8);
     fn_7100601f24(fn);
 }
 
 void fn_71008cca04(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008dc05c);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008dc05c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
 void fn_71008ccb80(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008dc0f4);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008dc0f4);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
 void fn_71008cccfc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008dc19c);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008dc19c);
     fn->params.PushBack(&base::reflection::PrimitiveType<int>::Get());
 }
 
 void fn_71008cce78(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008dc22c);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008dc22c);
     fn->params.PushBack(&base::reflection::PrimitiveType<int>::Get());
 }
 
@@ -655,282 +647,282 @@ void fn_71008cd210(CFunction* fn, const char* name) {
 }
 
 void fn_71008cda44(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008dcd38);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008dcd38);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008e0328(CFunction* fn, const char* name) {
+void CItemLifeComponent_DescribeAddDamageSource(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71008e29cc);
     fn_7100601f24(fn);
 }
 
-void fn_71008e4a70(CFunction* fn, const char* name) {
+void CPowerUpLifeComponent_DescribeSetCustomParams(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71008e54f0);
     fn_7100601f24(fn);
 }
 
-void fn_71008e70f4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008e86d8);
+void CCharClassLightingComponent_DescribeSetter_bOverrideDisableInEditor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008e86d8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008eabb0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ebab0);
+void CDirLightComponent_DescribeSetter_vDir(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ebab0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_71008ead2c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ebb88);
+void CDirLightComponent_DescribeSetter_fAnimFrame(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ebb88);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008eaea8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ebc44);
+void CDirLightComponent_DescribeSetter_bCastShadows(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ebc44);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008edb54(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef118);
+void CBaseLightComponent_DescribeSetter_vLightPos(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef118);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_71008edcd0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef1d8);
+void CBaseLightComponent_DescribeSetter_fIntensity(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef1d8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008ede4c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef290);
+void CBaseLightComponent_DescribeSetter_fVIntensity(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef290);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008edfc8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef348);
+void CBaseLightComponent_DescribeSetter_fFIntensity(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef348);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008ee144(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef3fc);
+void CBaseLightComponent_DescribeSetter_vAmbient(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef3fc);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008ee2c0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef4b8);
+void CBaseLightComponent_DescribeSetter_vDiffuse(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef4b8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008ee43c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef574);
+void CBaseLightComponent_DescribeSetter_vSpecular0(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef574);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008ee5b8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef630);
+void CBaseLightComponent_DescribeSetter_vSpecular1(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef630);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008ee734(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef6f4);
+void CBaseLightComponent_DescribeSetter_bVertexLight(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef6f4);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008ee8b0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef7ac);
-    fn->params.PushBack(&base::reflection::TypeObject<engine::utils::ELightPreset>::object);
+void CBaseLightComponent_DescribeSetter_eLightPreset(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef7ac);
+    fn->params.PushBack(&g_type_engine_utils_ELightPreset);
 }
 
-void fn_71008eea24(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef860);
+void CBaseLightComponent_DescribeSetter_vLightPresetParams(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef860);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
-void fn_71008eeba0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef924);
+void CBaseLightComponent_DescribeSetter_bSubstractive(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef924);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008eed1c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008ef9e0);
+void CBaseLightComponent_DescribeSetter_bUseFaceCull(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008ef9e0);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008eee98(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008efa9c);
+void CBaseLightComponent_DescribeSetter_bUseSpecular(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008efa9c);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008f0d98(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f1fb4);
+void COmniLightComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f1fb4);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f0f14(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f2074);
+void COmniLightComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f2074);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f1090(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f2130);
+void COmniLightComponent_DescribeSetter_fAttConstantFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f2130);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f120c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f21d8);
+void COmniLightComponent_DescribeSetter_fAttQuadraticFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f21d8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f1388(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f2280);
+void COmniLightComponent_DescribeSetter_bCastShadows(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f2280);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008f1504(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f233c);
+void COmniLightComponent_DescribeSetter_bStaticShadows(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f233c);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008f1680(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f23e4);
+void COmniLightComponent_DescribeSetter_fShadowScl(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f23e4);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f36b4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f4c28);
+void CSegmentLightComponent_DescribeSetter_vDir(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f4c28);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_71008f3830(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f4cb8);
+void CSegmentLightComponent_DescribeSetter_fSegmentLength(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f4cb8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f39ac(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f4e10);
+void CSegmentLightComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f4e10);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f3b28(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f4ed0);
+void CSegmentLightComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f4ed0);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f3ca4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f4f8c);
+void CSegmentLightComponent_DescribeSetter_fAttConstantFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f4f8c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f3e20(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f5034);
+void CSegmentLightComponent_DescribeSetter_fAttQuadraticFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f5034);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f76e8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f9c9c);
+void CSpotLightComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f9c9c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f7864(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f9d5c);
+void CSpotLightComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f9d5c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f79e0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f9e20);
+void CSpotLightComponent_DescribeSetter_fAttIn(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f9e20);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f7b5c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008f9f50);
+void CSpotLightComponent_DescribeSetter_fAttOut(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008f9f50);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f7cd8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa070);
+void CSpotLightComponent_DescribeSetter_fAttConstantFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa070);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f7e54(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa118);
+void CSpotLightComponent_DescribeSetter_fAttQuadraticFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa118);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f7fd0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa1b8);
+void CSpotLightComponent_DescribeSetter_vDir(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa1b8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_71008f814c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa290);
+void CSpotLightComponent_DescribeSetter_fAnimFrame(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa290);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f82c8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa34c);
+void CSpotLightComponent_DescribeSetter_bCastShadows(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa34c);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008f8444(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa400);
+void CSpotLightComponent_DescribeSetter_vShadowNearFar(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa400);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector2D>::Get());
 }
 
-void fn_71008f85c0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa4b0);
+void CSpotLightComponent_DescribeSetter_fShadowBias(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa4b0);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f873c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa558);
+void CSpotLightComponent_DescribeSetter_bStaticShadows(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa558);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008f88b8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa600);
+void CSpotLightComponent_DescribeSetter_fShadowScl(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa600);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71008f8a34(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa6b8);
+void CSpotLightComponent_DescribeSetter_bHasProjectorTexture(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa6b8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71008f8bb0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa7d0);
+void CSpotLightComponent_DescribeSetter_sTexturePath(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa7d0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get());
 }
 
-void fn_71008f8d2c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71008fa884);
+void CSpotLightComponent_DescribeSetter_vProjectorUVScroll(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71008fa884);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector4D>::Get());
 }
 
 void fn_71008fec3c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710090396c);
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710090396c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get());
 }
 
-void fn_710090e924(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710090eeb0);
+void CSoundListenerComponent_DescribeSetter_vLookAt(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710090eeb0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
-void fn_7100913144(CFunction* fn, const char* name) {
+void CLogicShapeComponent_DescribeIsActorInside(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100915970);
     fn->params.PushBack(fn_71002295ac());
 }
 
-void fn_710092816c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009284f0);
+void CCharClassMeleeComponent_DescribeSetter_m_bAutoLockOnMelee(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009284f0);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71009368f8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009374f0);
+void CModelInstanceComponent_DescribeSetter_m_sModelPath(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009374f0);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get());
 }
 
-void fn_7100936a74(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100937598);
+void CModelInstanceComponent_DescribeSetter_m_vScale(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100937598);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::math::CVector3D>::Get());
 }
 
@@ -949,297 +941,297 @@ void fn_7100939ea4(CFunction* fn, const char* name) {
     fn_7100601f24(fn);
 }
 
-void fn_710093d6cc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710094ffe4);
+void CTunableMorphBallMovement_DescribeSetter_fWalkingSpeedFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710094ffe4);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710095f1d4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965170);
+void CCharClassEnemyMovement_DescribeSetter_m_bCanFall(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965170);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710095f350(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009651f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sIdleAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009651f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095f4cc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009652f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingRelaxAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009652f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095f648(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009653f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009653f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095f7c4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009654f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009654f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095f940(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009655f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009655f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095fabc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009656f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009656f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095fc38(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009657f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontEndAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009657f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095fdb4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009658f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackEndAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009658f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710095ff30(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009659f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingRelaxAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009659f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71009600ac(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965af8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965af8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960228(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965bf8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965bf8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71009603a4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965cf8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965cf8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960520(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965df8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965df8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710096069c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965ef8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965ef8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960818(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100965ff8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100965ff8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960994(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009660f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009660f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960b10(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009661f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009661f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960c8c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009662f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontEndAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009662f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960e08(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009663f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackEndAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009663f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100960f84(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009664f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpEndAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009664f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100961100(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009665f8);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownEndAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009665f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710096127c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966700);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingStateChangeBlendTime(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966700);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009613f8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009667bc);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingUpStartAng(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009667bc);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100961574(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009668a8);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingDownStartAng(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009668a8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009616f0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966960);
+void CCharClassEnemyMovement_DescribeSetter_m_sSideRelaxAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966960);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710096186c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966a60);
+void CCharClassEnemyMovement_DescribeSetter_m_sSideWalkAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966a60);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71009619e8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966b60);
+void CCharClassEnemyMovement_DescribeSetter_m_sSideWalkInitAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966b60);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100961b64(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966c68);
+void CCharClassEnemyMovement_DescribeSetter_m_iNumScenarioCollisionSteps(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966c68);
     fn->params.PushBack(&base::reflection::PrimitiveType<int>::Get());
 }
 
-void fn_7100961ce0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966cf8);
+void CCharClassEnemyMovement_DescribeSetter_m_bOnLastCollisionStepHitResetTickVelocities(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966cf8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100961e5c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966d88);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseCurrentScenarioCollisionScene(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966d88);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100961fd8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966e18);
+void CCharClassEnemyMovement_DescribeSetter_m_bRotateWhenMoving(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966e18);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100962154(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966ea8);
+void CCharClassEnemyMovement_DescribeSetter_m_fMinSpeedToRotate(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966ea8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009622d0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966f38);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxSpeedToRotate(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966f38);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_710096244c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100966ff4);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxAngleRotationY(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100966ff4);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009625c8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009670e0);
+void CCharClassEnemyMovement_DescribeSetter_m_fDefaultAngleRotationY(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009670e0);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100962744(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009671cc);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxAngleRotationZ(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009671cc);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009628c0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009672b8);
+void CCharClassEnemyMovement_DescribeSetter_m_fDefaultAngleRotationZ(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009672b8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100962a3c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967378);
+void CCharClassEnemyMovement_DescribeSetter_m_fSpeedToRotateFallingFromPath(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967378);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100962bb8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967400);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkUpAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967400);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_7100962d34(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967508);
+void CCharClassEnemyMovement_DescribeSetter_m_fWalkUpExitBlend(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967508);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100962eb0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967590);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkDownAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967590);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_710096302c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967698);
+void CCharClassEnemyMovement_DescribeSetter_m_fWalkDownExitBlend(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967698);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009631a8(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967728);
+void CCharClassEnemyMovement_DescribeSetter_m_fStickyDistanceToAnticipateCornerAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967728);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100963324(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009677b8);
+void CCharClassEnemyMovement_DescribeSetter_m_fStickyDistanceToQuitCornerAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009677b8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009634a0(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967848);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseDistanceModeToChangeCornerAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967848);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710096361c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009678d8);
+void CCharClassEnemyMovement_DescribeSetter_m_bSynchronizeUpAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009678d8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100963798(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967968);
+void CCharClassEnemyMovement_DescribeSetter_m_bSynchronizeDownAnim(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967968);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100963914(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71009679f8);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingAngleAccumulativeInterpolationSpeedFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71009679f8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100963a90(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967a88);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967a88);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100963c0c(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967b18);
+void CCharClassEnemyMovement_DescribeSetter_m_bInPathMode(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967b18);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100963d88(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967ba8);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxDistanceToExecuteRule(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967ba8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_7100963f04(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967c38);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseBreakableTileBlockerCollidersOnSmartLink(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967c38);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100964080(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967cc8);
+void CCharClassEnemyMovement_DescribeSetter_m_fSupportedOnFloorTolerance(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967cc8);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71009641fc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967d58);
+void CCharClassEnemyMovement_DescribeSetter_m_bBipedMode(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967d58);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_7100964378(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967de8);
+void CCharClassEnemyMovement_DescribeSetter_m_bRelocateOnFrozen(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967de8);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_71009644f4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_7100967e78);
+void CCharClassEnemyMovement_DescribeSetter_m_bForceNextTransformCharClassScale(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_7100967e78);
     fn->params.PushBack(&base::reflection::PrimitiveType<bool>::Get());
 }
 
-void fn_710097b0d4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_710097b3bc);
+void CCharClassMovementComponent_DescribeSetter_m_fPhysicsVelocityFriction(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_710097b3bc);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }

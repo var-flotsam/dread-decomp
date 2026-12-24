@@ -17,7 +17,7 @@ static inline void* ArgPtr_b67a4(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7100639afc(void*, char*, UnkReflValue* const* args) {
+UnkReflValue CPoisonFlyAIComponent_InvokeAddAttackOffset(void*, char*, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     f32 x = *static_cast<const f32*>(ArgPtr_b67a4(&a[0]));
     f32 y = *static_cast<const f32*>(ArgPtr_b67a4(&a[1]));

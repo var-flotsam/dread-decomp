@@ -6,7 +6,7 @@
 
 extern UnkTUHeader g_unk_7172729e40 __attribute__((visibility("hidden")));
 enum class EInputAction : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EInputAction>::object asm("g_unk_7172729bc0");
+template <> base::reflection::CType base::reflection::TypeObject<EInputAction>::object asm("g_type_EInputAction");
 enum class EWalkInputMode : s32;
 template <> UnkReflType base::reflection::TypeObject<EWalkInputMode, UnkReflType>::object asm("g_unk_7172729ce0");
 void fn_71008751e4(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);

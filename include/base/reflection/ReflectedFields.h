@@ -13,8 +13,8 @@
 
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "game/UnkTU36.h"  // base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object, EditorModeDataFlow's enum type
-#include "game/UnkTU89.h"  // base::reflection::TypeObject<base::serialization::EPersistence>::object, Persistence's enum type
+#include "game/UnkTU36.h"  // g_type_gameeditor_EEditorModeDataFlow, EditorModeDataFlow's enum type
+#include "game/UnkTU89.h"  // g_type_base_serialization_EPersistence, Persistence's enum type
 #include "types.h"
 
 #include <type_traits>
@@ -146,6 +146,6 @@ inline void AddAttribute(Attributes& attrs, const CType*, const TypedAttrKey& ke
 // Two keys whose values are of an enum type, with that type (TypedAttrKey); the other keys are
 // declared by name in base/reflection/ReflectedAttributes.h.
 namespace base::reflection::attr {
-inline TypedAttrKey Persistence() { return {PersistenceKey(), &base::reflection::TypeObject<base::serialization::EPersistence>::object}; }
-inline TypedAttrKey EditorModeDataFlow() { return {EditorModeDataFlowKey(), &base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object}; }
+inline TypedAttrKey Persistence() { return {PersistenceKey(), &g_type_base_serialization_EPersistence}; }
+inline TypedAttrKey EditorModeDataFlow() { return {EditorModeDataFlowKey(), &g_type_gameeditor_EEditorModeDataFlow}; }
 }  // namespace base::reflection::attr

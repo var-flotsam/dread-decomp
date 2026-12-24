@@ -20,7 +20,7 @@ extern char g_unk_7172747611;
 extern UnkReflType g_unk_7172747618;
 extern char g_unk_7172747750;
 extern char g_unk_7172747751;
-extern UnkReflType g_unk_7172747758;
+extern UnkReflType g_type_CRntVector_EShinesparkTravellingDirection;
 extern char g_unk_71727478c8;
 extern char g_unk_71727478c9;
 extern char g_unk_71727478ca;
@@ -30,7 +30,7 @@ extern char g_unk_7172747a09;
 extern UnkReflType g_unk_7172747a10;
 extern char g_unk_7172747b48;
 extern char g_unk_7172747b49;
-extern UnkReflType g_unk_7172747b50;
+extern UnkReflType g_type_CRntVector_ECoolShinesparkSituation;
 extern char g_unk_7172747cc0;
 
 UnkReflType* fn_7100a31378();  // refl_GetType<...CRntVector<EShinesparkTravellingDirection>>::TElementIterator>
@@ -71,8 +71,8 @@ void CAllowCoolShinesparkLogicAction_InitStatics() {
               fn_7100a31e98, fn_7100a31b14, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172747750, &g_unk_7172747618);
     fn_710009ec00(&g_unk_7172747751, fn_7100a3201c());
-    InitVector(&g_unk_7172747758, "base::global::CRntVector<EShinesparkTravellingDirection>", fn_7100a320f8);
-    fn_710009ec00(&g_unk_71727478c8, &g_unk_7172747758);
+    InitVector(&g_type_CRntVector_EShinesparkTravellingDirection, "base::global::CRntVector<EShinesparkTravellingDirection>", fn_7100a320f8);
+    fn_710009ec00(&g_unk_71727478c8, &g_type_CRntVector_EShinesparkTravellingDirection);
 
     fn_710009ec00(&g_unk_71727478c9, fn_7100a322ec());
     fn_710009ec00(&g_unk_71727478ca, fn_7100a323c8());
@@ -88,6 +88,6 @@ void CAllowCoolShinesparkLogicAction_InitStatics() {
               fn_7100a32e0c, fn_7100a32a88, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172747b48, &g_unk_7172747a10);
     fn_710009ec00(&g_unk_7172747b49, fn_7100a32f90());
-    InitVector(&g_unk_7172747b50, "base::global::CRntVector<ECoolShinesparkSituation>", fn_7100a3306c);
-    fn_710009ec00(&g_unk_7172747cc0, &g_unk_7172747b50);
+    InitVector(&g_type_CRntVector_ECoolShinesparkSituation, "base::global::CRntVector<ECoolShinesparkSituation>", fn_7100a3306c);
+    fn_710009ec00(&g_unk_7172747cc0, &g_type_CRntVector_ECoolShinesparkSituation);
 }

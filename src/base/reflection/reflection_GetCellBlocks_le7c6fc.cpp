@@ -11,7 +11,7 @@ namespace base::reflection {
 struct FunctionArguments;
 }
 
-extern char g_unk_7101d5d978[];  // the type object of CRntVector<unsigned int>
+extern char g_type_CRntVector_unsigned[];  // the type object of CRntVector<unsigned int>
 
 struct UnkGridCells_le7c6fc {
     u8 pad_0x0[0x20];
@@ -42,7 +42,7 @@ base::reflection::CTypedValue fn_7100e7c6fc(void* data, void* object, base::refl
     value.data = nullptr;
     value.type = nullptr;
     value.kind = 2;
-    fn_71000a18d4(&value, reinterpret_cast<const base::reflection::CType*>(g_unk_7101d5d978), &blocks, false);
+    fn_71000a18d4(&value, reinterpret_cast<const base::reflection::CType*>(g_type_CRntVector_unsigned), &blocks, false);
     blocks.Free();
     return value;
 }

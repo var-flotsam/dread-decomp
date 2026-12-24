@@ -22,97 +22,97 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // GUI::CModel3D
-base::reflection::CTypedValue fn_71011f4e1c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2608(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f4ee0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2784(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5000(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2900(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5120(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2a7c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f52c4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2bf8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5388(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2d74(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f544c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f2ef0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5510(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f306c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f55d4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f31e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5698(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f3364(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5728(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f34e0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f57b8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f365c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5848(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f37d8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f58d8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f3954(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f5968(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f3ad0(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_ApplyScaleToEntities(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_ApplyScaleToEntities(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_InlineDefModelPath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_InlineDefModelPath(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_InlineDefAnimPath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_InlineDefAnimPath(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_EntityDefCharClass(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_EntityDefCharClass(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_PosOffsetX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_PosOffsetX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_PosOffsetY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_PosOffsetY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_PosOffsetZ(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_PosOffsetZ(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_MinModelDistance(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_MinModelDistance(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_MaxModelDistance(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_MaxModelDistance(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_CurrentModelDistance(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_CurrentModelDistance(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_HeightInterpSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_HeightInterpSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_DistanceInterpSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_DistanceInterpSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_RotationInterpSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_RotationInterpSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_AutorotateVelocity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_AutorotateVelocity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CModel3D_InvokeGetter_DefaultCenterToFloorDist(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModel3D_DescribeSetter_DefaultCenterToFloorDist(CFunction* fn, const char* name);
 void GUI::CModel3D::refl_AddAttributes(CClass*) {}
 void GUI::CModel3D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_ApplyScaleToEntities_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011f4e1c);
+    DREAD_REFLECTED_FUNCTION_OF("_ApplyScaleToEntities_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CModel3D_InvokeGetter_ApplyScaleToEntities);
     DREAD_REFLECTED_FUNCTION("_ApplyScaleToEntities_SetterFunction")
-        fn_71011f2608(fn, "_ApplyScaleToEntities_SetterFunction");
+        CModel3D_DescribeSetter_ApplyScaleToEntities(fn, "_ApplyScaleToEntities_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "ApplyScaleToEntities");
-    DREAD_REFLECTED_FUNCTION_OF("_InlineDefModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011f4ee0);
+    DREAD_REFLECTED_FUNCTION_OF("_InlineDefModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CModel3D_InvokeGetter_InlineDefModelPath);
     DREAD_REFLECTED_FUNCTION("_InlineDefModelPath_SetterFunction")
-        fn_71011f2784(fn, "_InlineDefModelPath_SetterFunction");
+        CModel3D_DescribeSetter_InlineDefModelPath(fn, "_InlineDefModelPath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "InlineDefModelPath");
-    DREAD_REFLECTED_FUNCTION_OF("_InlineDefAnimPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011f5000);
+    DREAD_REFLECTED_FUNCTION_OF("_InlineDefAnimPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CModel3D_InvokeGetter_InlineDefAnimPath);
     DREAD_REFLECTED_FUNCTION("_InlineDefAnimPath_SetterFunction")
-        fn_71011f2900(fn, "_InlineDefAnimPath_SetterFunction");
+        CModel3D_DescribeSetter_InlineDefAnimPath(fn, "_InlineDefAnimPath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "InlineDefAnimPath");
-    DREAD_REFLECTED_FUNCTION_OF("_EntityDefCharClass_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011f5120);
+    DREAD_REFLECTED_FUNCTION_OF("_EntityDefCharClass_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CModel3D_InvokeGetter_EntityDefCharClass);
     DREAD_REFLECTED_FUNCTION("_EntityDefCharClass_SetterFunction")
-        fn_71011f2a7c(fn, "_EntityDefCharClass_SetterFunction");
+        CModel3D_DescribeSetter_EntityDefCharClass(fn, "_EntityDefCharClass_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "EntityDefCharClass");
-    DREAD_REFLECTED_FUNCTION_OF("_PosOffsetX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f52c4);
+    DREAD_REFLECTED_FUNCTION_OF("_PosOffsetX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_PosOffsetX);
     DREAD_REFLECTED_FUNCTION("_PosOffsetX_SetterFunction")
-        fn_71011f2bf8(fn, "_PosOffsetX_SetterFunction");
+        CModel3D_DescribeSetter_PosOffsetX(fn, "_PosOffsetX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "PosOffsetX");
-    DREAD_REFLECTED_FUNCTION_OF("_PosOffsetY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f5388);
+    DREAD_REFLECTED_FUNCTION_OF("_PosOffsetY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_PosOffsetY);
     DREAD_REFLECTED_FUNCTION("_PosOffsetY_SetterFunction")
-        fn_71011f2d74(fn, "_PosOffsetY_SetterFunction");
+        CModel3D_DescribeSetter_PosOffsetY(fn, "_PosOffsetY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "PosOffsetY");
-    DREAD_REFLECTED_FUNCTION_OF("_PosOffsetZ_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f544c);
+    DREAD_REFLECTED_FUNCTION_OF("_PosOffsetZ_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_PosOffsetZ);
     DREAD_REFLECTED_FUNCTION("_PosOffsetZ_SetterFunction")
-        fn_71011f2ef0(fn, "_PosOffsetZ_SetterFunction");
+        CModel3D_DescribeSetter_PosOffsetZ(fn, "_PosOffsetZ_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "PosOffsetZ");
-    DREAD_REFLECTED_FUNCTION_OF("_MinModelDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f5510);
+    DREAD_REFLECTED_FUNCTION_OF("_MinModelDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_MinModelDistance);
     DREAD_REFLECTED_FUNCTION("_MinModelDistance_SetterFunction")
-        fn_71011f306c(fn, "_MinModelDistance_SetterFunction");
+        CModel3D_DescribeSetter_MinModelDistance(fn, "_MinModelDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "MinModelDistance");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxModelDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f55d4);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxModelDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_MaxModelDistance);
     DREAD_REFLECTED_FUNCTION("_MaxModelDistance_SetterFunction")
-        fn_71011f31e8(fn, "_MaxModelDistance_SetterFunction");
+        CModel3D_DescribeSetter_MaxModelDistance(fn, "_MaxModelDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "MaxModelDistance");
-    DREAD_REFLECTED_FUNCTION_OF("_CurrentModelDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f5698);
+    DREAD_REFLECTED_FUNCTION_OF("_CurrentModelDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_CurrentModelDistance);
     DREAD_REFLECTED_FUNCTION("_CurrentModelDistance_SetterFunction")
-        fn_71011f3364(fn, "_CurrentModelDistance_SetterFunction");
+        CModel3D_DescribeSetter_CurrentModelDistance(fn, "_CurrentModelDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CurrentModelDistance");
-    DREAD_REFLECTED_FUNCTION_OF("_HeightInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f5728);
+    DREAD_REFLECTED_FUNCTION_OF("_HeightInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_HeightInterpSpeed);
     DREAD_REFLECTED_FUNCTION("_HeightInterpSpeed_SetterFunction")
-        fn_71011f34e0(fn, "_HeightInterpSpeed_SetterFunction");
+        CModel3D_DescribeSetter_HeightInterpSpeed(fn, "_HeightInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "HeightInterpSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_DistanceInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f57b8);
+    DREAD_REFLECTED_FUNCTION_OF("_DistanceInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_DistanceInterpSpeed);
     DREAD_REFLECTED_FUNCTION("_DistanceInterpSpeed_SetterFunction")
-        fn_71011f365c(fn, "_DistanceInterpSpeed_SetterFunction");
+        CModel3D_DescribeSetter_DistanceInterpSpeed(fn, "_DistanceInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "DistanceInterpSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_RotationInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f5848);
+    DREAD_REFLECTED_FUNCTION_OF("_RotationInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_RotationInterpSpeed);
     DREAD_REFLECTED_FUNCTION("_RotationInterpSpeed_SetterFunction")
-        fn_71011f37d8(fn, "_RotationInterpSpeed_SetterFunction");
+        CModel3D_DescribeSetter_RotationInterpSpeed(fn, "_RotationInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "RotationInterpSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_AutorotateVelocity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f58d8);
+    DREAD_REFLECTED_FUNCTION_OF("_AutorotateVelocity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_AutorotateVelocity);
     DREAD_REFLECTED_FUNCTION("_AutorotateVelocity_SetterFunction")
-        fn_71011f3954(fn, "_AutorotateVelocity_SetterFunction");
+        CModel3D_DescribeSetter_AutorotateVelocity(fn, "_AutorotateVelocity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "AutorotateVelocity");
-    DREAD_REFLECTED_FUNCTION_OF("_DefaultCenterToFloorDist_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f5968);
+    DREAD_REFLECTED_FUNCTION_OF("_DefaultCenterToFloorDist_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CModel3D_InvokeGetter_DefaultCenterToFloorDist);
     DREAD_REFLECTED_FUNCTION("_DefaultCenterToFloorDist_SetterFunction")
-        fn_71011f3ad0(fn, "_DefaultCenterToFloorDist_SetterFunction");
+        CModel3D_DescribeSetter_DefaultCenterToFloorDist(fn, "_DefaultCenterToFloorDist_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "DefaultCenterToFloorDist");
 }
 bool GUI::CModel3D::refl_Equals(const void*, const void*) { return false; }

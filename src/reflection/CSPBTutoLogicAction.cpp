@@ -16,23 +16,19 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSPBTutoLogicAction
-extern base::reflection::CType g_unk_717274caa0;
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerLogicAction;
 namespace CSPBTutoLogicAction {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCentralUnitDoor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x20, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpCentralUnit", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x60, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    CVariable* field2 = AddReflectedField(cls, CStrId("oSPRTuto.m_vAfterTutoLogicActions", true), &g_unk_717274caa0, 0x130, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpCentralUnitDoor", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpCentralUnit", true), &g_type_CGameLink_CActor, 0x60, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    CVariable* field2 = AddReflectedField(cls, CStrId("oSPRTuto.m_vAfterTutoLogicActions", true), &g_type_CRntVector_std_unique_ptr_CTriggerLogicAction, 0x130, -1, -1);
     field2->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }

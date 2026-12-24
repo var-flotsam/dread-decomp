@@ -28,103 +28,103 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CSpotLightComponent
-base::reflection::CTypedValue fn_71008f9c3c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f76e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f9cec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f7864(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f9dc0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f79e0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f9ee0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f7b5c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa018(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f7cd8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa0c0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f7e54(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa168(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f7fd0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa23c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f814c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa2f4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f82c8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa3b0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f8444(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa458(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f85c0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa500(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f873c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa5a8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f88b8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa660(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f8a34(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa708(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f8bb0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008fa834(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f8d2c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAttMin(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAttMax(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAttIn(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAttIn(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAttOut(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAttOut(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAttConstantFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAttConstantFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAttQuadraticFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAttQuadraticFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_vDir(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_vDir(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fAnimFrame(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fAnimFrame(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_bCastShadows(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_bCastShadows(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_vShadowNearFar(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_vShadowNearFar(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fShadowBias(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fShadowBias(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_bStaticShadows(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_bStaticShadows(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_fShadowScl(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_fShadowScl(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_bHasProjectorTexture(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_bHasProjectorTexture(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_sTexturePath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_sTexturePath(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpotLightComponent_InvokeGetter_vProjectorUVScroll(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpotLightComponent_DescribeSetter_vProjectorUVScroll(CFunction* fn, const char* name);
 void CSpotLightComponent::refl_AddAttributes(CClass*) {}
 void CSpotLightComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f9c3c);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAttMin);
     DREAD_REFLECTED_FUNCTION("_fAttMin_SetterFunction")
-        fn_71008f76e8(fn, "_fAttMin_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAttMin(fn, "_fAttMin_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMin", (DefaultValue, 400.0f), (MaxValueProperty, CStrId("fAttMax", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f9cec);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAttMax);
     DREAD_REFLECTED_FUNCTION("_fAttMax_SetterFunction")
-        fn_71008f7864(fn, "_fAttMax_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAttMax(fn, "_fAttMax_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMax", (DefaultValue, 500.0f), (MinValueProperty, CStrId("fAttMin", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttIn_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f9dc0);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttIn_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAttIn);
     DREAD_REFLECTED_FUNCTION("_fAttIn_SetterFunction")
-        fn_71008f79e0(fn, "_fAttIn_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAttIn(fn, "_fAttIn_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttIn", (DefaultValue, 90.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttOut_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f9ee0);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttOut_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAttOut);
     DREAD_REFLECTED_FUNCTION("_fAttOut_SetterFunction")
-        fn_71008f7b5c(fn, "_fAttOut_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAttOut(fn, "_fAttOut_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttOut", (DefaultValue, 120.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttConstantFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008fa018);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttConstantFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAttConstantFactor);
     DREAD_REFLECTED_FUNCTION("_fAttConstantFactor_SetterFunction")
-        fn_71008f7cd8(fn, "_fAttConstantFactor_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAttConstantFactor(fn, "_fAttConstantFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttConstantFactor", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttQuadraticFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008fa0c0);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttQuadraticFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAttQuadraticFactor);
     DREAD_REFLECTED_FUNCTION("_fAttQuadraticFactor_SetterFunction")
-        fn_71008f7e54(fn, "_fAttQuadraticFactor_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAttQuadraticFactor(fn, "_fAttQuadraticFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttQuadraticFactor", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_71008fa168);
+    DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CSpotLightComponent_InvokeGetter_vDir);
     DREAD_REFLECTED_FUNCTION("_vDir_SetterFunction")
-        fn_71008f7fd0(fn, "_vDir_SetterFunction");
+        CSpotLightComponent_DescribeSetter_vDir(fn, "_vDir_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 1), (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fAnimFrame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008fa23c);
+    DREAD_REFLECTED_FUNCTION_OF("_fAnimFrame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fAnimFrame);
     DREAD_REFLECTED_FUNCTION("_fAnimFrame_SetterFunction")
-        fn_71008f814c(fn, "_fAnimFrame_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fAnimFrame(fn, "_fAnimFrame_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAnimFrame");
-    DREAD_REFLECTED_FUNCTION_OF("_bCastShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008fa2f4);
+    DREAD_REFLECTED_FUNCTION_OF("_bCastShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSpotLightComponent_InvokeGetter_bCastShadows);
     DREAD_REFLECTED_FUNCTION("_bCastShadows_SetterFunction")
-        fn_71008f82c8(fn, "_bCastShadows_SetterFunction");
+        CSpotLightComponent_DescribeSetter_bCastShadows(fn, "_bCastShadows_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCastShadows");
-    DREAD_REFLECTED_FUNCTION_OF("_vShadowNearFar_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByConstReference, fn_71008fa3b0);
+    DREAD_REFLECTED_FUNCTION_OF("_vShadowNearFar_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByConstReference, CSpotLightComponent_InvokeGetter_vShadowNearFar);
     DREAD_REFLECTED_FUNCTION("_vShadowNearFar_SetterFunction")
-        fn_71008f8444(fn, "_vShadowNearFar_SetterFunction");
+        CSpotLightComponent_DescribeSetter_vShadowNearFar(fn, "_vShadowNearFar_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector2D, "vShadowNearFar", (DefaultValue, base::math::CVector2D{0.0f, 0.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_fShadowBias_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008fa458);
+    DREAD_REFLECTED_FUNCTION_OF("_fShadowBias_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fShadowBias);
     DREAD_REFLECTED_FUNCTION("_fShadowBias_SetterFunction")
-        fn_71008f85c0(fn, "_fShadowBias_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fShadowBias(fn, "_fShadowBias_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fShadowBias", (DefaultValue, 0.001f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_bStaticShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008fa500);
+    DREAD_REFLECTED_FUNCTION_OF("_bStaticShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSpotLightComponent_InvokeGetter_bStaticShadows);
     DREAD_REFLECTED_FUNCTION("_bStaticShadows_SetterFunction")
-        fn_71008f873c(fn, "_bStaticShadows_SetterFunction");
+        CSpotLightComponent_DescribeSetter_bStaticShadows(fn, "_bStaticShadows_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStaticShadows");
-    DREAD_REFLECTED_FUNCTION_OF("_fShadowScl_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008fa5a8);
+    DREAD_REFLECTED_FUNCTION_OF("_fShadowScl_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpotLightComponent_InvokeGetter_fShadowScl);
     DREAD_REFLECTED_FUNCTION("_fShadowScl_SetterFunction")
-        fn_71008f88b8(fn, "_fShadowScl_SetterFunction");
+        CSpotLightComponent_DescribeSetter_fShadowScl(fn, "_fShadowScl_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fShadowScl", (DefaultValue, 1.0f), (MinValue, 0.01f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_bHasProjectorTexture_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008fa660);
+    DREAD_REFLECTED_FUNCTION_OF("_bHasProjectorTexture_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSpotLightComponent_InvokeGetter_bHasProjectorTexture);
     DREAD_REFLECTED_FUNCTION("_bHasProjectorTexture_SetterFunction")
-        fn_71008f8a34(fn, "_bHasProjectorTexture_SetterFunction");
+        CSpotLightComponent_DescribeSetter_bHasProjectorTexture(fn, "_bHasProjectorTexture_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bHasProjectorTexture");
-    DREAD_REFLECTED_FUNCTION_OF("_sTexturePath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_71008fa708);
+    DREAD_REFLECTED_FUNCTION_OF("_sTexturePath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CSpotLightComponent_InvokeGetter_sTexturePath);
     DREAD_REFLECTED_FUNCTION("_sTexturePath_SetterFunction")
-        fn_71008f8bb0(fn, "_sTexturePath_SetterFunction");
+        CSpotLightComponent_DescribeSetter_sTexturePath(fn, "_sTexturePath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sTexturePath");
-    DREAD_REFLECTED_FUNCTION_OF("_vProjectorUVScroll_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008fa834);
+    DREAD_REFLECTED_FUNCTION_OF("_vProjectorUVScroll_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CSpotLightComponent_InvokeGetter_vProjectorUVScroll);
     DREAD_REFLECTED_FUNCTION("_vProjectorUVScroll_SetterFunction")
-        fn_71008f8d2c(fn, "_vProjectorUVScroll_SetterFunction");
+        CSpotLightComponent_DescribeSetter_vProjectorUVScroll(fn, "_vProjectorUVScroll_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vProjectorUVScroll", (DefaultValue, base::math::CVector4D{1.0f, 1.0f, 0.0f, 0.0f}));
 }
 bool CSpotLightComponent::refl_Equals(const void*, const void*) { return false; }

@@ -10,15 +10,13 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassTunnelTrapMorphballComponent.h"
+#include "reflected/CTunnelTrapMorphballComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassTunnelTrapMorphballComponent.h"
-#include "reflected/CTunnelTrapMorphballComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassTunnelTrapMorphballComponent
 #pragma GCC diagnostic push
@@ -52,14 +50,15 @@ const base::reflection::CClass* CCharClassTunnelTrapMorphballComponent::refl_Get
 #pragma GCC diagnostic pop
 
 // CTunnelTrapMorphballComponent
-base::reflection::CTypedValue fn_7100a44fc0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CTunnelTrapMorphballComponent_InvokeSetOpenState(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CTunnelTrapMorphballComponent::refl_AddAttributes(CClass*) {}
 void CTunnelTrapMorphballComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", offsetof(CTunnelTrapMorphballComponent, aVignettes));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("SetOpenState", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a44fc0);
+        DREAD_REFLECTED_FUNCTION_OF("SetOpenState", &g_type_void, ByValue, CTunnelTrapMorphballComponent_InvokeSetOpenState);
     }();
     DREAD_REFLECTED_FIELD(bool, "bDisableCloseTrapSensor", offsetof(CTunnelTrapMorphballComponent, bDisableCloseTrapSensor));
 }

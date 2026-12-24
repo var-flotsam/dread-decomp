@@ -21,8 +21,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CAreaMusicComponent
-base::reflection::CTypedValue fn_71007161c4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100715c7c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAreaMusicComponent_InvokeGetter_sPreset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAreaMusicComponent_DescribeSetter_sPreset(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAreaMusicComponent::refl_AddAttributes(CClass*) {}
@@ -31,9 +31,9 @@ void CAreaMusicComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fEnterFadeOut", offsetof(CAreaMusicComponent, fEnterFadeOut), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fExitFadeIn", offsetof(CAreaMusicComponent, fExitFadeIn), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fExitFadeOut", offsetof(CAreaMusicComponent, fExitFadeOut), (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_sPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007161c4);
+    DREAD_REFLECTED_FUNCTION_OF("_sPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CAreaMusicComponent_InvokeGetter_sPreset);
     DREAD_REFLECTED_FUNCTION("_sPreset_SetterFunction")
-        fn_7100715c7c(fn, "_sPreset_SetterFunction");
+        CAreaMusicComponent_DescribeSetter_sPreset(fn, "_sPreset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPreset");
     DREAD_REFLECTED_FIELD_OF("EMusicFadeType", "eEnterFadeType", offsetof(CAreaMusicComponent, eEnterFadeType), (DefaultValue, EMusicFadeType::DEFAULT), (Description, base::global::CRntString("")));
     DREAD_REFLECTED_FIELD_OF("EMusicFadeType", "eExitFadeType", offsetof(CAreaMusicComponent, eExitFadeType), (DefaultValue, EMusicFadeType::DEFAULT), (Description, base::global::CRntString("")));

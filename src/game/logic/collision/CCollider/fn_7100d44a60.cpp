@@ -43,7 +43,7 @@ void fn_7100d37dc8();
 extern char g_unk_71727b06e0[];
 extern char g_unk_71727b06e1[];
 UnkEnumType* fn_7100d382d0();
-extern UnkEnumType g_unk_71727b06e8;
+extern UnkEnumType g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider;
 void fn_7100d383ac(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727b0858[];
 extern char g_unk_71727b0859[];
@@ -83,7 +83,7 @@ void fn_7100d39d64();
 extern char g_unk_71727b0ed0[];
 extern char g_unk_71727b0ed1[];
 UnkEnumType* fn_7100d3a26c();
-extern UnkEnumType g_unk_71727b0ed8;
+extern UnkEnumType g_type_CRntVector_game_logic_collision_CCollider_ptr;
 void fn_7100d3a348(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727b1048[];
 extern char g_unk_71727b1049[];
@@ -132,10 +132,10 @@ void CCollider_InitStatics() {
     fn_710009ec00(g_unk_71727b06e1, fn_7100d382d0());
     {
         CStrId n("base::global::CRntVector<base::global::CWeakPtr<game::logic::collision::CCollider>>", true);
-        fn_7100d383ac(&g_unk_71727b06e8, n, nullptr, nullptr);
+        fn_7100d383ac(&g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727b06e8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727b0858, &g_unk_71727b06e8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727b0858, &g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider);
     fn_710009ec00(g_unk_71727b0859, fn_7100d3859c());
     fn_710009ec00(g_unk_71727b085a, fn_7100d38678());
     {
@@ -177,10 +177,10 @@ void CCollider_InitStatics() {
     fn_710009ec00(g_unk_71727b0ed1, fn_7100d3a26c());
     {
         CStrId n("base::global::CRntVector<game::logic::collision::CCollider*>", true);
-        fn_7100d3a348(&g_unk_71727b0ed8, n, nullptr, nullptr);
+        fn_7100d3a348(&g_type_CRntVector_game_logic_collision_CCollider_ptr, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727b0ed8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727b1048, &g_unk_71727b0ed8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_game_logic_collision_CCollider_ptr, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727b1048, &g_type_CRntVector_game_logic_collision_CCollider_ptr);
     fn_710009ec00(g_unk_71727b1049, fn_7100d3a538());
     fn_710009ec00(g_unk_71727b104a, fn_7100d3a614());
     {

@@ -12,7 +12,7 @@ struct UnkStatics_71003a8a80 {
 };
 extern UnkStatics_71003a8a80 g_unk_71726bbd18 __attribute__((visibility("hidden")));
 namespace behaviortree::CParallel { enum class EPolicy : s32; }
-template <> UnkEnumType base::reflection::TypeObject<behaviortree::CParallel::EPolicy, UnkEnumType>::object asm("g_unk_71726bbbb0");
+template <> UnkEnumType base::reflection::TypeObject<behaviortree::CParallel::EPolicy, UnkEnumType>::object asm("g_type_behaviortree_CParallel_EPolicy");
 void fn_71003a76bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003a7570();
 extern char g_unk_71726bbcc8[];

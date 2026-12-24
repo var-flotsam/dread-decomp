@@ -70,9 +70,9 @@ void fn_7100a57af0() {
     fn_710009ec00(g_unk_717274ca99, fn_7100a557e8());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>", true);
-        fn_7100a558c4(&reinterpret_cast<UnkEnumType&>(g_unk_717274caa0), n, nullptr, nullptr);
+        fn_7100a558c4(&reinterpret_cast<UnkEnumType&>(g_type_CRntVector_std_unique_ptr_CTriggerLogicAction), n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &reinterpret_cast<UnkEnumType&>(g_unk_717274caa0), g_unk_7101a19000);
-    fn_710009ec00(g_unk_717274cc10, &reinterpret_cast<UnkEnumType&>(g_unk_717274caa0));
+    __cxa_atexit(fn_710009891c, &reinterpret_cast<UnkEnumType&>(g_type_CRntVector_std_unique_ptr_CTriggerLogicAction), g_unk_7101a19000);
+    fn_710009ec00(g_unk_717274cc10, &reinterpret_cast<UnkEnumType&>(g_type_CRntVector_std_unique_ptr_CTriggerLogicAction));
     InitConversion(&g_unk_717274cc18, fn_7100a54a68, fn_7100a5498c, fn_7100a56d5c);
 }

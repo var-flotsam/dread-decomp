@@ -59,7 +59,7 @@ static inline void StoreNames(CBlackboard* profile, const CStrId& section_id, co
                               UnkNameList_l080ef0& names) {
     CBlackboard::CSection* section = fn_71010472e0(profile, section_id);
     if (section && !profile->field_0xe8) {
-        UnkTypedValue value{&g_unk_7101d5c998, &names};
+        UnkTypedValue value{&g_type_CRntVector_CStrId, &names};
         fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CStrId*>(&name.id)), &value);
     }
 }

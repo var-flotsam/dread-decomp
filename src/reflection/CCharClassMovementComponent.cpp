@@ -19,15 +19,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassMovementComponent
-base::reflection::CTypedValue fn_710097b370(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710097b0d4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassMovementComponent_InvokeGetter_m_fPhysicsVelocityFriction(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassMovementComponent_DescribeSetter_m_fPhysicsVelocityFriction(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassMovementComponent::refl_AddAttributes(CClass*) {}
 void CCharClassMovementComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fPhysicsVelocityFriction_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710097b370);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fPhysicsVelocityFriction_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassMovementComponent_InvokeGetter_m_fPhysicsVelocityFriction);
     DREAD_REFLECTED_FUNCTION("_m_fPhysicsVelocityFriction_SetterFunction")
-        fn_710097b0d4(fn, "_m_fPhysicsVelocityFriction_SetterFunction");
+        CCharClassMovementComponent_DescribeSetter_m_fPhysicsVelocityFriction(fn, "_m_fPhysicsVelocityFriction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPhysicsVelocityFriction", (DefaultValue, 0.0f), (Description, "Physics Velocity Friction"));
     DREAD_REFLECTED_FIELD(f32, "fGravityScalar", offsetof(CCharClassMovementComponent, fGravityScalar), (DefaultValue, 2200.0f), (Description, "Gravity Scalar"));
     DREAD_REFLECTED_FIELD(bool, "bWantsCheckViewDirInComputeKinematicRotationDelta", offsetof(CCharClassMovementComponent, bWantsCheckViewDirInComputeKinematicRotationDelta), (DefaultValue, true));
