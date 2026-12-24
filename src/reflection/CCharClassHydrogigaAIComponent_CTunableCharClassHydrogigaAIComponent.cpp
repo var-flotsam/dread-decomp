@@ -19,6 +19,7 @@
 #include "reflected/CCharClassHydrogigaTentacleBashAttack.h"
 #include "reflected/CCharClassHydrogigaTongueSwirlAttack.h"
 #include "reflected/CDamageSourceFactor.h"
+#include "ReflectedTypes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -68,13 +69,11 @@ const base::reflection::CClass* CCharClassHydrogigaAIComponent::CTunableCharClas
 #pragma GCC diagnostic pop
 
 // CCharClassHydrogigaAIComponent
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTentacle;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassHydrogigaAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassHydrogigaAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("tTentacles", true), &g_type_CRntVector_std_unique_ptr_CTentacle, 0x528, -1, -1);
-    field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CTentacle>>", "tTentacles", offsetof(CCharClassHydrogigaAIComponent, tTentacles), (element::TypeSelectionEnabled, true));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassHydrogigaBraidAttack, "oHydrogigaBraidAttackDef", offsetof(CCharClassHydrogigaAIComponent, oHydrogigaBraidAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassHydrogigaMaelstormAttack, "oHydrogigaMaelstormAttackDef", offsetof(CCharClassHydrogigaAIComponent, oHydrogigaMaelstormAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassHydrogigaPolypsAttack, "oHydrogigaPolypsAttackDef", offsetof(CCharClassHydrogigaAIComponent, oHydrogigaPolypsAttackDef));

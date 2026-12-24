@@ -11,6 +11,8 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CQuetzoaAIComponent.h"
+#include "reflected/IPath.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,18 +20,17 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CQuetzoaAIComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CQuetzoaAIComponent::refl_AddAttributes(CClass*) {}
 void CQuetzoaAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpShortRangePath", true), &g_type_CGameLink_CActor, 0x14a30, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    DREAD_REFLECTED_FIELD_OF("IPath::EType", "eShortRangePathType", offsetof(CQuetzoaAIComponent, eShortRangePathType), (DefaultValue, 3));
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpLongRangePath", true), &g_type_CGameLink_CActor, 0x14a78, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    DREAD_REFLECTED_FIELD_OF("IPath::EType", "eLongRangePathType", offsetof(CQuetzoaAIComponent, eLongRangePathType), (DefaultValue, 3));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpShortRangePath", offsetof(CQuetzoaAIComponent, wpShortRangePath), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("IPath::EType", "eShortRangePathType", offsetof(CQuetzoaAIComponent, eShortRangePathType), (DefaultValue, IPath::EType::Loop));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpLongRangePath", offsetof(CQuetzoaAIComponent, wpLongRangePath), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("IPath::EType", "eLongRangePathType", offsetof(CQuetzoaAIComponent, eLongRangePathType), (DefaultValue, IPath::EType::Loop));
 }
 bool CQuetzoaAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CQuetzoaAIComponent::refl_Hash() { return -1; }

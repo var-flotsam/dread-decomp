@@ -8,6 +8,9 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/ECaterzillaSpawnPointDir.h"
+#include "reflected/ECaterzillaSpawnPointOrder.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -19,17 +22,17 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCaterzillaSpawnPointComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 namespace CCaterzillaSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ECaterzillaSpawnPointDir", "eSpawnDir", 0x3b8, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("ECaterzillaSpawnPointOrder", "eSpawnOrder", 0x3bc, (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD_OF("ECaterzillaSpawnPointDir", "eSpawnDir", 0x3b8, (DefaultValue, ECaterzillaSpawnPointDir::Front));
+    DREAD_REFLECTED_FIELD_OF("ECaterzillaSpawnPointOrder", "eSpawnOrder", 0x3bc, (DefaultValue, ECaterzillaSpawnPointOrder::InFrustrum));
     DREAD_REFLECTED_FIELD(u32, "NumCaterzillas", 0x3c8, (DefaultValue, 5));
     DREAD_REFLECTED_FIELD(f32, "fTimeToGenerateNextWave", 0x3d4, (DefaultValue, 10.0f));
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpSpawnPointLinked", true), &g_type_CGameLink_CActor, 0x3e0, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpSpawnPointLinked", 0x3e0, (eLinkTarget, SLinkType::ELinkType::SPAWN_POINT_ACTOR));
     DREAD_REFLECTED_FIELD(f32, "fTimeToRespawnAllCaterzillas", 0x428, (DefaultValue, 30.0f));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aHomeLandmarks", 0x438);
     DREAD_REFLECTED_FIELD(bool, "bInOutSpawnPoint", 0x3d1, (DefaultValue, false));

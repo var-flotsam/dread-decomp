@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CStartCentralUnitCombatLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,12 +19,12 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CStartCentralUnitCombatLogicAction
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CStartCentralUnitCombatLogicAction::refl_AddAttributes(CClass*) {}
 void CStartCentralUnitCombatLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCentralUnit", true), &g_type_CGameLink_CActor, 0x10, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpCentralUnit", offsetof(CStartCentralUnitCombatLogicAction, wpCentralUnit), (eLinkTarget, SLinkType::ELinkType::ACTOR));
 }
 bool CStartCentralUnitCombatLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CStartCentralUnitCombatLogicAction::refl_Hash() { return -1; }

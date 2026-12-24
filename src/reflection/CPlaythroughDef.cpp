@@ -67,14 +67,12 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sScenarioID", 0x8, (XmlAttribute, true));
     DREAD_REFLECTED_FIELD(CStrId, "sCheckpointID", 0x10, (XmlAttribute, true));
-    CVariable* field2 = AddReflectedField(cls, CStrId("strDesc", true), &base::reflection::PrimitiveType<base::global::TRntString64>::Get(), 0x18, -1, -1);
-    field2->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
+    DREAD_REFLECTED_FIELD(base::global::TRntString64, "strDesc", 0x18, (XmlAttribute, true));
     DREAD_REFLECTED_FIELD(CStrId, "sStartPoint", 0xa0, (XmlAttribute, true));
     DREAD_REFLECTED_FUNCTION_OF("_strTags_GetterFunction", &base::reflection::PrimitiveType<base::global::TRntString128>::Get(), ByValue, fn_71002f4f44);
     DREAD_REFLECTED_FUNCTION("_strTags_SetterFunction")
         fn_71002f0f90(fn, "_strTags_SetterFunction");
-    CVariable* field4 = AddReflectedField(cls, CStrId("strTags", true), &base::reflection::PrimitiveType<base::global::TRntString128>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field4->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
+    DREAD_REFLECTED_PROPERTY(base::global::TRntString128, "strTags", (XmlAttribute, true));
     DREAD_REFLECTED_FUNCTION("HasTag")
         fn_71002f110c(fn, "HasTag");
 }

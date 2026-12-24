@@ -20,6 +20,7 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CActor.h"
 #include "base/reflection/ValueOps.h"
+#include "reflected/base/serialization/EPersistence.h"
 class CActorComponent;
 namespace base::global { class CStrId; }
 namespace base::global { template <class, class> class CRntSmallDictionary; }
@@ -57,7 +58,7 @@ void CActor::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_PROPERTY(CStrId, "sName", (Description, base::global::CRntString("Actor Name")), (DisplayName, CStrId("Name", true)), (WidgetReadOnly, true));
     DREAD_REFLECTED_FIELD_OF("base::core::CAssetLink", "oActorDefLink", offsetof(CActor, oActorDefLink), (EditorVisible, true));
     DREAD_REFLECTED_FUNCTION_OF("_sActorDefName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CActor_InvokeGetter_sActorDefName);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sActorDefName", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sActorDefName", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CActor_InvokeGetter_vPos);
     DREAD_REFLECTED_FUNCTION("_vPos_SetterFunction")
         CActor_DescribeSetter_vPos(fn, "_vPos_SetterFunction");

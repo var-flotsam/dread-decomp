@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,19 +20,17 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CScorpiusAIComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7100698300(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CScorpiusAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpPhase2CutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14d90, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPhase3CutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14dd0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14e10, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPhase2CutScenePlayer", 0x14d90, (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPhase3CutScenePlayer", 0x14dd0, (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDeadCutScenePlayer", 0x14e10, (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FUNCTION_OF("NotifyAfterPresentation", &g_type_void, ByValue, fn_7100698300);
 }
 bool refl_Equals(const void*, const void*) { return false; }

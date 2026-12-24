@@ -1,7 +1,7 @@
 #pragma once
 
-// Reflection attributes: (key, typed value) pairs attached to a type (CType+0x80) or to a
-// member field. The keys are guarded static objects named by their own strings
+// Reflection attributes: (key, typed value) pairs attached to a type (CType+0x80), a member field, a function or
+// a function's parameter. The keys are guarded static objects named by their own strings
 // ("Description", "TrackGroup", ...); their getters are declared here under those names
 // (base::reflection::attr::Description()); two of the keys whose values are of an enum type,
 // PersistenceKey() and EditorModeDataFlowKey(), are paired with that type in ReflectedFields.h. A value is passed type-erased, as its type descriptor
@@ -12,6 +12,7 @@
 // base/reflection/CTypedValue.h).
 
 #include <initializer_list>
+#include <type_traits>
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -93,9 +94,14 @@ base::reflection::Attributes* TypeAttributes(base::reflection::CType* type);
 void SetAttribute(base::reflection::Attributes* attrs, const base::reflection::AttributeKey& key,
                    const base::reflection::TypedValueRef& value);
 
-// Register a member field: name, type, offset in the object (0xffffffff for a property, which has
-// none), and for a property the indices of its getter and setter among the class's functions (-1 for
-// a field, and for the setter of a read-only property).
+// The offset a field with no place in the object registers: a property, which is reached through its accessors,
+// and a field registered with neither (nearly all of those are marked DeprecatedVar).
+namespace base::reflection {
+inline constexpr u64 NoOffset = 0xffffffff;
+}  // namespace base::reflection
+
+// Register a member field: name, type, offset in the object (or NoOffset), and for a property the indices of its
+// getter and setter among the class's functions (-1 for a field, and for the setter of a read-only property).
 base::reflection::CVariable* AddReflectedField(base::reflection::CClass* cls, base::global::CStrId name,
                                               const base::reflection::CType* type, u64 offset, s64 getter_index,
                                               s64 setter_index);
@@ -294,11 +300,10 @@ namespace base::reflection {
 // The descriptor of a value's type T.
 template <class T>
 inline const CType* ValueType() {
-    return &PrimitiveType<T>::Get();
-}
-template <>
-inline const CType* ValueType<const char*>() {
-    return PointerType<const char*>::Get();
+    if constexpr (std::is_pointer_v<T>)
+        return PointerType<T>::Get();
+    else
+        return &PrimitiveType<T>::Get();
 }
 
 // An attribute key whose values are enum values of the key's own enum type.
@@ -361,7 +366,7 @@ static_assert(sizeof(InlineValue) == 0x10, "InlineValue layout");
 struct CVariable {
     // The field's name (AddReflectedField stores it; the dictionary's key is its hash).
     global::CStrId name;
-    // Where the field is in the object, or 0xffffffff for a property, which is reached through its accessors
+    // Where the field is in the object, or NoOffset: a property is reached through its accessors
     // (the field walk and the value read and write, src/game/UnkTU85/, src/base/reflection/UnkUnit85/).
     u32 offset;
     const CType* type;
@@ -473,9 +478,9 @@ struct CFunction {  // vtable g_unk_7101a1b460
     // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Three functions of the binary read them one by one: the
     // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference
     // (slot 7: the first and not the second), and the copy constructor (fn_710009a6e0), which copies both.
-    // returns_reference: of the 1,117 registrations that set it, 1,116 have an invoker that ends by wrapping a
-    // pointer to the result in place (the result constructor called with 1 as its last argument), and every
-    // registration of a non-void function that leaves it clear has one that wraps a copy (0 there).
+    // returns_reference: set by the registrations whose invoker ends by wrapping a pointer to the result in place
+    // (the result constructor called with 1 as its last argument; one registration that sets it has another
+    // invoker), and clear in those of a function that returns nothing or whose invoker wraps a copy (0 there).
     // returns_const: a dictionary's TKeyElementIterator registers its element getter with the first flag
     // alone and its TKeyElementConstIterator registers the same getter with both (matched
     // src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp; 205 element getters each way across the binary).

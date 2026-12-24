@@ -11,6 +11,8 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassPlayTimelineTrack.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "game/CLiquidPoolBaseComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -26,9 +28,9 @@ void CCharClassPlayTimelineTrack::refl_AddAttributes(CClass* cls) {
 }
 void CCharClassPlayTimelineTrack::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sOnStartTimeline", offsetof(CCharClassPlayTimelineTrack, sOnStartTimeline), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Main Timeline"));
-    DREAD_REFLECTED_FIELD(CStrId, "sLoopTimeline", offsetof(CCharClassPlayTimelineTrack, sLoopTimeline), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Main Timeline"), (Persistence, 0));
+    DREAD_REFLECTED_FIELD(CStrId, "sLoopTimeline", offsetof(CCharClassPlayTimelineTrack, sLoopTimeline), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Main Timeline"), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FIELD(CStrId, "sOnEndTimeline", offsetof(CCharClassPlayTimelineTrack, sOnEndTimeline), (DefaultValue, CStrId(CStrId::Empty())), (Description, "On End Timeline"));
-    DREAD_REFLECTED_FIELD_OF("CLiquidPoolBaseComponent::ELiquidType", "ePlayOnly", offsetof(CCharClassPlayTimelineTrack, ePlayOnly), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CLiquidPoolBaseComponent::ELiquidType", "ePlayOnly", offsetof(CCharClassPlayTimelineTrack, ePlayOnly), (DefaultValue, CLiquidPoolBaseComponent::ELiquidType::None));
 }
 bool CCharClassPlayTimelineTrack::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassPlayTimelineTrack::refl_Hash() { return -1; }

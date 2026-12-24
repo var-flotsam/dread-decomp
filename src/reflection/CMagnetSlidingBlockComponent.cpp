@@ -7,6 +7,10 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,8 +22,9 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CMagnetSlidingBlockComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 namespace CMagnetSlidingBlockComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -27,13 +32,11 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeToCompleteMovementTowardsEnd", 0x334, (DefaultValue, 0.0f), (Description, "Seconds it takes to complete movement through the path"));
     DREAD_REFLECTED_FIELD(f32, "fTimeToCompleteMovementTowardsStart", 0x338, (DefaultValue, 0.0f), (Description, "Seconds it takes to complete movement from the end to the start of the path"));
     DREAD_REFLECTED_FIELD(bool, "bContinueMovingOnStopHang", 0x340, (DefaultValue, false), (Description, "Whether movement should continue regardless of having an entity hanging, after the initial hang"));
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpRail", true), &g_type_CGameLink_CEntity, 0x428, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field5 = AddReflectedField(cls, CStrId("wpDoorOpeningOnAnimatedCamera", true), &g_type_CGameLink_CEntity, 0x4a0, -1, -1);
-    field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    DREAD_REFLECTED_FIELD(f32, "fTotalMetersToMoveY", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToOpen", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(bool, "bAutoOpenAfterPreparing", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpRail", 0x428, (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDoorOpeningOnAnimatedCamera", 0x4a0, (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD(f32, "fTotalMetersToMoveY", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToOpen", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bAutoOpenAfterPreparing", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

@@ -19,6 +19,7 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CInputComponent.h"
 #include "reflected/CInputComponent/CTunableInputComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CInputComponent
@@ -39,7 +40,7 @@ void CInputComponent::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION_OF("_bInputIgnored_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CInputComponent_InvokeGetter_bInputIgnored);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bInputIgnored", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bInputIgnored", (Persistence, base::serialization::EPersistence::Transient));
 }
 bool CInputComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CInputComponent::refl_Hash() { return -1; }

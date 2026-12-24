@@ -15,6 +15,8 @@
 #include "reflected/CGameManager/CTunableGameManager.h"
 #include "reflected/CGameManager/CTunableGraphicSettings.h"
 #include "reflected/CGameManager/CTunableMusicVolume.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -36,7 +38,7 @@ void CGameManager::CTunableGameManager::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bPlayerPosDebug", offsetof(CTunableGameManager, bPlayerPosDebug), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bSamusCenterPointDebug", offsetof(CTunableGameManager, bSamusCenterPointDebug), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bCheatDetectedDebug", offsetof(CTunableGameManager, bCheatDetectedDebug), (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bForceHardMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bForceHardMode", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_game_manager, "");
 }
 bool CGameManager::CTunableGameManager::refl_Equals(const void*, const void*) { return false; }

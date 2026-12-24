@@ -19,6 +19,7 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/sound/CAudioPreset.h"
 #include "base/reflection/ValueOps.h"
+#include "ReflectedTypes.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -108,23 +109,23 @@ void sound::CAudioPreset::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_arrMatFiles_GetterFunction", &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial, ByConstReference, CAudioPreset_InvokeGetter_arrMatFiles);
     DREAD_REFLECTED_FUNCTION("_arrMatFiles_SetterFunction")
         CAudioPreset_DescribeSetter_arrMatFiles(fn, "_arrMatFiles_SetterFunction");
-    CVariable* field2 = AddReflectedField(cls, CStrId("arrMatFiles", true), &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("base::global::CArray<sound::CAudioMaterial, EnumClass<base::snd::EMaterial>::Count, base::snd::EMaterial>", "arrMatFiles");
     DREAD_REFLECTED_FUNCTION_OF("_ePlayerId_GetterFunction", &g_type_base_snd_ESndPlayerId, ByValue, CAudioPreset_InvokeGetter_ePlayerId);
     DREAD_REFLECTED_FUNCTION("_ePlayerId_SetterFunction")
         CAudioPreset_DescribeSetter_ePlayerId(fn, "_ePlayerId_SetterFunction");
-    CVariable* field3 = AddReflectedField(cls, CStrId("ePlayerId", true), &g_type_base_snd_ESndPlayerId, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("base::snd::ESndPlayerId", "ePlayerId");
     DREAD_REFLECTED_FUNCTION_OF("_eLogicId_GetterFunction", &g_type_base_snd_ESndLogicId, ByValue, CAudioPreset_InvokeGetter_eLogicId);
     DREAD_REFLECTED_FUNCTION("_eLogicId_SetterFunction")
         CAudioPreset_DescribeSetter_eLogicId(fn, "_eLogicId_SetterFunction");
-    CVariable* field4 = AddReflectedField(cls, CStrId("eLogicId", true), &g_type_base_snd_ESndLogicId, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("base::snd::ESndLogicId", "eLogicId");
     DREAD_REFLECTED_FUNCTION_OF("_eAttCurve_GetterFunction", &g_type_base_snd_EAttenuationCurve, ByValue, CAudioPreset_InvokeGetter_eAttCurve);
     DREAD_REFLECTED_FUNCTION("_eAttCurve_SetterFunction")
         CAudioPreset_DescribeSetter_eAttCurve(fn, "_eAttCurve_SetterFunction");
-    CVariable* field5 = AddReflectedField(cls, CStrId("eAttCurve", true), &g_type_base_snd_EAttenuationCurve, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("base::snd::EAttenuationCurve", "eAttCurve");
     DREAD_REFLECTED_FUNCTION_OF("_ePositional_GetterFunction", &g_type_base_snd_EPositionalType, ByValue, CAudioPreset_InvokeGetter_ePositional);
     DREAD_REFLECTED_FUNCTION("_ePositional_SetterFunction")
         CAudioPreset_DescribeSetter_ePositional(fn, "_ePositional_SetterFunction");
-    CVariable* field6 = AddReflectedField(cls, CStrId("ePositional", true), &g_type_base_snd_EPositionalType, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY_OF("base::snd::EPositionalType", "ePositional");
     DREAD_REFLECTED_FUNCTION_OF("_iInstanceLimit_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CAudioPreset_InvokeGetter_iInstanceLimit);
     DREAD_REFLECTED_FUNCTION("_iInstanceLimit_SetterFunction")
         CAudioPreset_DescribeSetter_iInstanceLimit(fn, "_iInstanceLimit_SetterFunction");

@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassDoorShieldLifeComponent.h"
+#include "reflected/CDoorShieldLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -24,7 +25,7 @@ void CCharClassDoorShieldLifeComponent::refl_AddAttributes(CClass*) {}
 void CCharClassDoorShieldLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bDisolveByMaterial", offsetof(CCharClassDoorShieldLifeComponent, bDisolveByMaterial), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartDisolve", offsetof(CCharClassDoorShieldLifeComponent, fTimeToStartDisolve), (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD_OF("CDoorShieldLifeComponent::EDoorsShieldType", "eDoorShieldType", offsetof(CCharClassDoorShieldLifeComponent, eDoorShieldType), (DefaultValue, 2147483647));
+    DREAD_REFLECTED_FIELD_OF("CDoorShieldLifeComponent::EDoorsShieldType", "eDoorShieldType", offsetof(CCharClassDoorShieldLifeComponent, eDoorShieldType), (DefaultValue, CDoorShieldLifeComponent::EDoorsShieldType::Invalid));
 }
 bool CCharClassDoorShieldLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassDoorShieldLifeComponent::refl_Hash() { return -1; }

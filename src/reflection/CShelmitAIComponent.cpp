@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CShelmitAIComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/EShellState.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,8 +27,7 @@ void CShelmitAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_eShellState_GetterFunction", &g_type_EShellState, ByValue, CShelmitAIComponent_InvokeGetter_m_eShellState);
     DREAD_REFLECTED_FUNCTION("_m_eShellState_SetterFunction")
         CShelmitAIComponent_DescribeSetter_m_eShellState(fn, "_m_eShellState_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("eShellState", true), &g_type_EShellState, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_EShellState, 0);
+    DREAD_REFLECTED_PROPERTY_OF("EShellState", "eShellState", (DefaultValue, EShellState::SHELTERED));
 }
 bool CShelmitAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CShelmitAIComponent::refl_Hash() { return -1; }

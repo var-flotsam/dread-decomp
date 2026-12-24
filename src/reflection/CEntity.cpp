@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CEntity.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CEntity
@@ -42,7 +43,7 @@ void CEntity::refl_AddFields(CClass* cls) {
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "Entity BBox");
     field0->attrs.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Bounding Box", true));
     field0->attrs.Add<bool>(base::reflection::attr::WidgetReadOnly(), true);
-    DREAD_REFLECTED_FIELD(bool, "bIsInFrustum", 0xffffffff, (DisplayName, CStrId("Inside Frustum", true)), (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bIsInFrustum", base::reflection::NoOffset, (DisplayName, CStrId("Inside Frustum", true)), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_bIsInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEntity_InvokeGetter_bIsInFrustum);
     CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("bIsInFrustum")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("PlayEntityLoop") {

@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CRotationalPlatformComponent.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,14 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CRotationalPlatformComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CRotationalPlatformComponent::refl_AddAttributes(CClass*) {}
 void CRotationalPlatformComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpDestructibleBlock", true), &g_type_CGameLink_CEntity, 0x48, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDestructibleBlock", offsetof(CRotationalPlatformComponent, wpDestructibleBlock), (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FIELD_OF("ERotationDirection", "eRotationDirection", offsetof(CRotationalPlatformComponent, eRotationDirection), (DefaultValue, ERotationDirection::RIGHT));
 }
 bool CRotationalPlatformComponent::refl_Equals(const void*, const void*) { return false; }

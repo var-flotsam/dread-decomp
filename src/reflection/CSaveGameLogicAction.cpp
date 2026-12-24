@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CSaveGameLogicAction.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,16 +19,16 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CSaveGameLogicAction
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSaveGameLogicAction::refl_AddAttributes(CClass*) {}
 void CSaveGameLogicAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CSaveGameLogicAction::EDestination", "eDestination", offsetof(CSaveGameLogicAction, eDestination), (DefaultValue, CSaveGameLogicAction::EDestination::checkpoint));
     DREAD_REFLECTED_FIELD(CStrId, "sCheckpointKey", offsetof(CSaveGameLogicAction, sCheckpointKey), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpStartPoint", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpStartPoint", offsetof(CSaveGameLogicAction, wpStartPoint), (eLinkTarget, SLinkType::ELinkType::ACTOR));
     DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CSaveGameLogicAction, bForce), (DefaultValue, false));
 }
 bool CSaveGameLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }

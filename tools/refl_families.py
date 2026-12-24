@@ -29,7 +29,8 @@ classes of different shapes and a class's `refl_AddFields` can register function
                          name). A pointer member is a typed member only when the binary names its pointee; an
                          erasure by design ("Untyped by design") does not count.
   reflection-functions   nothing above applies, and the function's own text registers a reflected function or a
-                         property (DREAD_REFLECTED_FUNCTION..., DREAD_REFLECTED_...PROPERTY, AddReflectedFunction).
+                         property (DREAD_REFLECTED_FUNCTION..., DREAD_REFLECTED_...PROPERTY..., AddReflectedFunction,
+                         base::reflection::AddFunction or AddAccessors).
                          Until 2026-12-23 this rule came before the two above, so registrations with a placeholder
                          in reach were read with the others (the owner: "Review the 127").
   reflection-declared    the rest: the class is declared, nothing in reach is a placeholder, and every pointer in
@@ -71,8 +72,8 @@ that brings, to any depth):
     names, so the alias leads to the type it stands for.
 Not followed: a function's body in the source itself (the generated source's other functions are read on their
 own text), a member function's name in a block (only the functions code names), and the statements inside a
-function's body in its declaration (a body is followed only as above). A string DREAD_REFLECTED_FIELD_OF names a
-type by is looked up as the source does, in src/reflection/ReflectedTypes.h (the statement after the comparison
+function's body in its declaration (a body is followed only as above). A string DREAD_REFLECTED_FIELD_OF or
+DREAD_REFLECTED_PROPERTY_OF names a type by is looked up as the source does, in src/reflection/ReflectedTypes.h (the statement after the comparison
 with that name).
 
 A name is looked up for what the text means by it, as far as the text shows without a compiler (reach()'s pick()):
@@ -158,7 +159,8 @@ OPEN = re.compile("|".join(f"(?:{p})" for p in [progress.PLACEHOLDER.pattern, _A
                                                 r"\b[A-Za-z_]\w*_0x[0-9a-fA-F]+\w*",
                                                 r"\b(?:asm|__asm__)\s*(?:(?:volatile|__volatile__)\s*)?\("]
                                   + _STEERING))
-_REGISTERS = re.compile(r"\bDREAD_REFLECTED_FUNCTION\w*|\bDREAD_REFLECTED_\w*PROPERTY\b|\bAddReflectedFunction\b")
+_REGISTERS = re.compile(r"\bDREAD_REFLECTED_FUNCTION\w*|\bDREAD_REFLECTED_\w*PROPERTY\w*|\bAddReflectedFunction\b"
+                        r"|\bbase::reflection::Add(?:Function|Accessors)\b")
 _CLASS_MACRO = re.compile(r"^(DREAD_REFLECTED_\w+)\(\s*([^,()]+?)\s*[,)]", re.M)
 _DECLARED = ("DREAD_REFLECTED_DECLARED_CLASS", "DREAD_REFLECTED_DECLARED_ROOT_CLASS")
 _COMMENT_OR_STRING = re.compile(r"//[^\n]*|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
@@ -176,7 +178,7 @@ _SPECIFIERS = re.compile(r"template\s*<[^{}()]*>|\b(?:public|private|protected)\
 _SCOPE = re.compile(r"(?:template\s*<[^{}]*>\s*)?(?:(?:inline\s+)?namespace\b|extern\b[^()]*$"
                     r"|(?:typedef\s+)?(?:struct|class|union|enum)\b[^()]*$)", re.S)
 _LABEL = re.compile(r"\b(?:asm|__asm__|__attribute__)\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)")
-_FIELD_OF = re.compile(r"\bDREAD_REFLECTED_FIELD_OF\s*\(\s*\"((?:\\.|[^\"\\\n])*)\"")
+_FIELD_OF = re.compile(r"\bDREAD_REFLECTED_(?:FIELD|PROPERTY)_OF\s*\(\s*\"((?:\\.|[^\"\\\n])*)\"")
 _ACCESS = re.compile(r"^\s*(?:(?:public|private|protected)\s*:(?!:)\s*)+")
 _OWNER = re.compile(r"(\w+)\s*(?:<[^()<>]*>)?\s*::\s*~?\s*$")
 _BRACE_INIT = re.compile(r"\)\s*(?:const\s*)?:(?!:).*[\w>]\s*$", re.S)   # `: member{...}` among a constructor's initializers

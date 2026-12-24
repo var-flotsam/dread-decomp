@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassPlayRandomTimelineEvent.h"
+#include "game/CLiquidPoolBaseComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -28,7 +29,7 @@ void CCharClassPlayRandomTimelineEvent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(u32, "uTimelineCount", offsetof(CCharClassPlayRandomTimelineEvent, uTimelineCount), (DefaultValue, u32(0x1u)));
     DREAD_REFLECTED_FIELD(f32, "fMinDelay", offsetof(CCharClassPlayRandomTimelineEvent, fMinDelay), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxDelay", offsetof(CCharClassPlayRandomTimelineEvent, fMaxDelay), (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD_OF("CLiquidPoolBaseComponent::ELiquidType", "ePlayOnly", offsetof(CCharClassPlayRandomTimelineEvent, ePlayOnly), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CLiquidPoolBaseComponent::ELiquidType", "ePlayOnly", offsetof(CCharClassPlayRandomTimelineEvent, ePlayOnly), (DefaultValue, CLiquidPoolBaseComponent::ELiquidType::None));
     DREAD_REFLECTED_FIELD(CStrId, "sName0", offsetof(CCharClassPlayRandomTimelineEvent, sName0), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sName1", offsetof(CCharClassPlayRandomTimelineEvent, sName1), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sName2", offsetof(CCharClassPlayRandomTimelineEvent, sName2), (DefaultValue, CStrId(CStrId::Empty())));

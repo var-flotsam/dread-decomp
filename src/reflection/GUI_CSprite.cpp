@@ -16,6 +16,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/GUI/CSprite.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -38,9 +40,9 @@ base::reflection::CTypedValue CSprite_InvokeGetter_VSelMode(void* data, void* ob
 void CSprite_DescribeSetter_VSelMode(CFunction* fn, const char* name);
 void GUI::CSprite::refl_AddAttributes(CClass*) {}
 void GUI::CSprite::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(u32, "ProgramPreset", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(s32, "GenericConstID", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(base::math::CVector4D, "GenericConstValue", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(u32, "ProgramPreset", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(s32, "GenericConstID", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(base::math::CVector4D, "GenericConstValue", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetAutoRotateVelocity")
         CSprite_DescribeSetAutoRotateVelocity(fn, "SetAutoRotateVelocity");
     DREAD_REFLECTED_FUNCTION_OF("_FlipX_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSprite_InvokeGetter_FlipX);

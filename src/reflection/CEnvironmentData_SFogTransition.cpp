@@ -88,11 +88,7 @@ void SAmbientTransition_DescribeSetter_fColorInterp(CFunction* fn, const char* n
 void CEnvironmentData::SAmbientTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SAmbientTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SAmbientTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SAmbientTransition_InvokeGetter_fColorInterp);
-        DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-            SAmbientTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fColorInterp_GetterFunction", &SAmbientTransition_InvokeGetter_fColorInterp, "_fColorInterp_SetterFunction", &SAmbientTransition_DescribeSetter_fColorInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
 }
 bool CEnvironmentData::SAmbientTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -122,11 +118,7 @@ void SDepthTintTransition_DescribeSetter_fTintInterp(CFunction* fn, const char* 
 void CEnvironmentData::SDepthTintTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SDepthTintTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SDepthTintTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fTintInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SDepthTintTransition_InvokeGetter_fTintInterp);
-        DREAD_REFLECTED_FUNCTION("_fTintInterp_SetterFunction")
-            SDepthTintTransition_DescribeSetter_fTintInterp(fn, "_fTintInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fTintInterp_GetterFunction", &SDepthTintTransition_InvokeGetter_fTintInterp, "_fTintInterp_SetterFunction", &SDepthTintTransition_DescribeSetter_fTintInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fTintInterp");
 }
 bool CEnvironmentData::SDepthTintTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -158,17 +150,9 @@ void SMaterialTintTransition_DescribeSetter_fBlendInterp(CFunction* fn, const ch
 void CEnvironmentData::SMaterialTintTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SMaterialTintTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SMaterialTintTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SMaterialTintTransition_InvokeGetter_fColorInterp);
-        DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-            SMaterialTintTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fColorInterp_GetterFunction", &SMaterialTintTransition_InvokeGetter_fColorInterp, "_fColorInterp_SetterFunction", &SMaterialTintTransition_DescribeSetter_fColorInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fBlendInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SMaterialTintTransition_InvokeGetter_fBlendInterp);
-        DREAD_REFLECTED_FUNCTION("_fBlendInterp_SetterFunction")
-            SMaterialTintTransition_DescribeSetter_fBlendInterp(fn, "_fBlendInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fBlendInterp_GetterFunction", &SMaterialTintTransition_InvokeGetter_fBlendInterp, "_fBlendInterp_SetterFunction", &SMaterialTintTransition_DescribeSetter_fBlendInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fBlendInterp");
 }
 bool CEnvironmentData::SMaterialTintTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -200,17 +184,9 @@ void SPlayerLightTransition_DescribeSetter_fAttenuationInterp(CFunction* fn, con
 void CEnvironmentData::SPlayerLightTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SPlayerLightTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SPlayerLightTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SPlayerLightTransition_InvokeGetter_fColorInterp);
-        DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-            SPlayerLightTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fColorInterp_GetterFunction", &SPlayerLightTransition_InvokeGetter_fColorInterp, "_fColorInterp_SetterFunction", &SPlayerLightTransition_DescribeSetter_fColorInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fAttenuationInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SPlayerLightTransition_InvokeGetter_fAttenuationInterp);
-        DREAD_REFLECTED_FUNCTION("_fAttenuationInterp_SetterFunction")
-            SPlayerLightTransition_DescribeSetter_fAttenuationInterp(fn, "_fAttenuationInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fAttenuationInterp_GetterFunction", &SPlayerLightTransition_InvokeGetter_fAttenuationInterp, "_fAttenuationInterp_SetterFunction", &SPlayerLightTransition_DescribeSetter_fAttenuationInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fAttenuationInterp");
 }
 bool CEnvironmentData::SPlayerLightTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -242,17 +218,9 @@ void SHemisphericalLightTransition_DescribeSetter_fColorDownInterp(CFunction* fn
 void CEnvironmentData::SHemisphericalLightTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SHemisphericalLightTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SHemisphericalLightTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorUpInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SHemisphericalLightTransition_InvokeGetter_fColorUpInterp);
-        DREAD_REFLECTED_FUNCTION("_fColorUpInterp_SetterFunction")
-            SHemisphericalLightTransition_DescribeSetter_fColorUpInterp(fn, "_fColorUpInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fColorUpInterp_GetterFunction", &SHemisphericalLightTransition_InvokeGetter_fColorUpInterp, "_fColorUpInterp_SetterFunction", &SHemisphericalLightTransition_DescribeSetter_fColorUpInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fColorUpInterp");
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorDownInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SHemisphericalLightTransition_InvokeGetter_fColorDownInterp);
-        DREAD_REFLECTED_FUNCTION("_fColorDownInterp_SetterFunction")
-            SHemisphericalLightTransition_DescribeSetter_fColorDownInterp(fn, "_fColorDownInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fColorDownInterp_GetterFunction", &SHemisphericalLightTransition_InvokeGetter_fColorDownInterp, "_fColorDownInterp_SetterFunction", &SHemisphericalLightTransition_DescribeSetter_fColorDownInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fColorDownInterp");
 }
 bool CEnvironmentData::SHemisphericalLightTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -282,11 +250,7 @@ void SBloomTransition_DescribeSetter_fBloomInterp(CFunction* fn, const char* nam
 void CEnvironmentData::SBloomTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SBloomTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SBloomTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fBloomInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SBloomTransition_InvokeGetter_fBloomInterp);
-        DREAD_REFLECTED_FUNCTION("_fBloomInterp_SetterFunction")
-            SBloomTransition_DescribeSetter_fBloomInterp(fn, "_fBloomInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fBloomInterp_GetterFunction", &SBloomTransition_InvokeGetter_fBloomInterp, "_fBloomInterp_SetterFunction", &SBloomTransition_DescribeSetter_fBloomInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fBloomInterp");
 }
 bool CEnvironmentData::SBloomTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -373,11 +337,7 @@ void SCubeMapTransition_DescribeSetter_fCubeMapInterp(CFunction* fn, const char*
 void CEnvironmentData::SCubeMapTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SCubeMapTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SCubeMapTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fCubeMapInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SCubeMapTransition_InvokeGetter_fCubeMapInterp);
-        DREAD_REFLECTED_FUNCTION("_fCubeMapInterp_SetterFunction")
-            SCubeMapTransition_DescribeSetter_fCubeMapInterp(fn, "_fCubeMapInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fCubeMapInterp_GetterFunction", &SCubeMapTransition_InvokeGetter_fCubeMapInterp, "_fCubeMapInterp_SetterFunction", &SCubeMapTransition_DescribeSetter_fCubeMapInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fCubeMapInterp");
 }
 bool CEnvironmentData::SCubeMapTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -407,11 +367,7 @@ void SSSAOTransition_DescribeSetter_fInterp(CFunction* fn, const char* name);
 void CEnvironmentData::SSSAOTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SSSAOTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SSSAOTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SSSAOTransition_InvokeGetter_fInterp);
-        DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
-            SSSAOTransition_DescribeSetter_fInterp(fn, "_fInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fInterp_GetterFunction", &SSSAOTransition_InvokeGetter_fInterp, "_fInterp_SetterFunction", &SSSAOTransition_DescribeSetter_fInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
 bool CEnvironmentData::SSSAOTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -441,11 +397,7 @@ void SToneMappingTransition_DescribeSetter_fInterp(CFunction* fn, const char* na
 void CEnvironmentData::SToneMappingTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SToneMappingTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SToneMappingTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SToneMappingTransition_InvokeGetter_fInterp);
-        DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
-            SToneMappingTransition_DescribeSetter_fInterp(fn, "_fInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fInterp_GetterFunction", &SToneMappingTransition_InvokeGetter_fInterp, "_fInterp_SetterFunction", &SToneMappingTransition_DescribeSetter_fInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
 bool CEnvironmentData::SToneMappingTransition::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -475,11 +427,7 @@ void SIBLAttenuationTransition_DescribeSetter_fInterp(CFunction* fn, const char*
 void CEnvironmentData::SIBLAttenuationTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SIBLAttenuationTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SIBLAttenuationTransition, sPreset));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SIBLAttenuationTransition_InvokeGetter_fInterp);
-        DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
-            SIBLAttenuationTransition_DescribeSetter_fInterp(fn, "_fInterp_SetterFunction");
-    }();
+    base::reflection::AddAccessors<f32>(cls, "_fInterp_GetterFunction", &SIBLAttenuationTransition_InvokeGetter_fInterp, "_fInterp_SetterFunction", &SIBLAttenuationTransition_DescribeSetter_fInterp);
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
 bool CEnvironmentData::SIBLAttenuationTransition::refl_Equals(const void* a, const void* b) { return a == b; }

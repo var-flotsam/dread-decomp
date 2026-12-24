@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CXParasiteGoTransformBehavior.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,16 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CXParasiteGoTransformBehavior
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CXParasiteGoTransformBehavior::refl_AddAttributes(CClass*) {}
 void CXParasiteGoTransformBehavior::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpFromSpawnPoint", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
-    CVariable* field1 = AddReflectedField(cls, CStrId("tToSpawnPoints", true), &g_type_CRntVector_CGameLink_CActor, 0x60, -1, -1);
-    field1->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpFromSpawnPoint", offsetof(CXParasiteGoTransformBehavior, wpFromSpawnPoint), (eLinkTarget, SLinkType::ELinkType::SPAWN_POINT_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tToSpawnPoints", offsetof(CXParasiteGoTransformBehavior, tToSpawnPoints), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::SPAWN_POINT_ACTOR));
 }
 bool CXParasiteGoTransformBehavior::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CXParasiteGoTransformBehavior::refl_Hash() { return -1; }

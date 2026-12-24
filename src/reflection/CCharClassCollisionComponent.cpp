@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/game/logic/collision/EColMat.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -19,16 +20,14 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCollisionComponent
-extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat;
 namespace CCharClassCollisionComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3SpawnPointCollisionSizeInc", 0x8c, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}), (Description, "Life of the enemy"));
-    DREAD_REFLECTED_FIELD_OF("game::logic::collision::EColMat", "eDefaultCollisionMaterial", 0x98, (DefaultValue, 0), (Description, "General Collision Material"));
+    DREAD_REFLECTED_FIELD_OF("game::logic::collision::EColMat", "eDefaultCollisionMaterial", 0x98, (DefaultValue, game::logic::collision::EColMat::DEFAULT), (Description, "General Collision Material"));
     DREAD_REFLECTED_FIELD(bool, "bShouldIgnoreSlopeSupport", 0xc8, (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bForceSlopeDirectionOnFloorHit", 0xc9, (DefaultValue, false));
-    CVariable* field4 = AddReflectedField(cls, CStrId("mExplicitCollisionMaterials", true), &g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat, 0xa0, -1, -1);
-    field4->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, game::logic::collision::EColMat>", "mExplicitCollisionMaterials", 0xa0, (element::TypeSelectionEnabled, true));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

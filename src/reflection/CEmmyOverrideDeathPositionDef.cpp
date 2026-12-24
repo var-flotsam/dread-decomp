@@ -16,6 +16,7 @@
 #include "reflected/CEmmyAutoGlobalSmartLinkDef.h"
 #include "reflected/CEmmyOverrideDeathPositionDef.h"
 #include "base/reflection/ValueOps.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -23,14 +24,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CEmmyOverrideDeathPositionDef
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CEmmyOverrideDeathPositionDef::refl_AddAttributes(CClass*) {}
 void CEmmyOverrideDeathPositionDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpLandmark", true), &g_type_CGameLink_CActor, 0x8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpLogicShape", true), &g_type_CGameLink_CActor, 0x48, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpLandmark", offsetof(CEmmyOverrideDeathPositionDef, wpLandmark), (eLinkTarget, SLinkType::ELinkType::LANDMARK));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpLogicShape", offsetof(CEmmyOverrideDeathPositionDef, wpLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
 }
 bool CEmmyOverrideDeathPositionDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CEmmyOverrideDeathPositionDef::refl_Hash() { return -1; }
@@ -52,17 +52,13 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyOverrideDeathPositionDef);
 const base::reflection::CClass* CEmmyOverrideDeathPositionDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEmmyAutoForbiddenEdgesDef
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEmmyAutoForbiddenEdgesDef::refl_AddAttributes(CClass*) {}
 void CEmmyAutoForbiddenEdgesDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckSamusLogicShape", true), &g_type_CGameLink_CActor, 0x8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpCheckEmmyLogicShape", true), &g_type_CGameLink_CActor, 0x48, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field2 = AddReflectedField(cls, CStrId("tForbiddenLogicShapes", true), &g_type_CRntVector_CGameLink_CActor, 0x88, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpCheckSamusLogicShape", offsetof(CEmmyAutoForbiddenEdgesDef, wpCheckSamusLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpCheckEmmyLogicShape", offsetof(CEmmyAutoForbiddenEdgesDef, wpCheckEmmyLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tForbiddenLogicShapes", offsetof(CEmmyAutoForbiddenEdgesDef, tForbiddenLogicShapes), (eLinkTarget, SLinkType::ELinkType::ACTOR));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "tWeightedLogicShapeIDs", offsetof(CEmmyAutoForbiddenEdgesDef, tWeightedLogicShapeIDs));
 }
 bool CEmmyAutoForbiddenEdgesDef::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -88,12 +84,9 @@ const base::reflection::CClass* CEmmyAutoForbiddenEdgesDef::refl_GetDynamicClass
 // CEmmyAutoGlobalSmartLinkDef
 void CEmmyAutoGlobalSmartLinkDef::refl_AddAttributes(CClass*) {}
 void CEmmyAutoGlobalSmartLinkDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpStartLandmark", true), &g_type_CGameLink_CActor, 0x8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
-    CVariable* field1 = AddReflectedField(cls, CStrId("tEndLandmarks", true), &g_type_CRntVector_CGameLink_CActor, 0x48, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpActivateLogicShape", true), &g_type_CGameLink_CActor, 0x70, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpStartLandmark", offsetof(CEmmyAutoGlobalSmartLinkDef, wpStartLandmark), (eLinkTarget, SLinkType::ELinkType::LANDMARK));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tEndLandmarks", offsetof(CEmmyAutoGlobalSmartLinkDef, tEndLandmarks), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpActivateLogicShape", offsetof(CEmmyAutoGlobalSmartLinkDef, wpActivateLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
 }
 bool CEmmyAutoGlobalSmartLinkDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CEmmyAutoGlobalSmartLinkDef::refl_Hash() { return -1; }

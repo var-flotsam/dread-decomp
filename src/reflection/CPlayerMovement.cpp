@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CPlayerMovement.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CPlayerMovement
@@ -28,7 +29,7 @@ void CPlayerMovement_DescribeStopForcedAnalogInput(CFunction* fn, const char* na
 void CPlayerMovement::refl_AddAttributes(CClass*) {}
 void CPlayerMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bForcedAnalogInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CPlayerMovement_InvokeGetter_m_bForcedAnalogInput);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bForcedAnalogInput", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bForcedAnalogInput", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FIELD(f32, "fImpactImpulseX", offsetof(CPlayerMovement, fImpactImpulseX), (DefaultValue, 700.0f), (Description, "Impact impulse X"));
     DREAD_REFLECTED_FIELD(f32, "fImpactImpulseY", offsetof(CPlayerMovement, fImpactImpulseY), (DefaultValue, 1700.0f), (Description, "Impact impulse Y"));
     DREAD_REFLECTED_FIELD(f32, "fImpactAirImpulseY", offsetof(CPlayerMovement, fImpactAirImpulseY), (DefaultValue, 1200.0f), (Description, "Impact impulse Y (on air)"));

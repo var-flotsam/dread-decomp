@@ -20,6 +20,7 @@
 #include "reflected/CCharClassCooldownXBossStrongWhipAttack.h"
 #include "reflected/CCharClassCooldownXBossWindTunnelAttack.h"
 #include "reflected/CDamageSourceFactor.h"
+#include "ReflectedTypes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -80,7 +81,6 @@ const base::reflection::CClass* CCharClassCooldownXBossAIComponent::CTunableChar
 #pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossAIComponent
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTentacle;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossAIComponent::refl_AddAttributes(CClass*) {}
@@ -91,8 +91,7 @@ void CCharClassCooldownXBossAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossStrongWhipAttack, "oCooldownXBossStrongWhipAttackDef", offsetof(CCharClassCooldownXBossAIComponent, oCooldownXBossStrongWhipAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossWindTunnelAttack, "oCooldownXBossWindTunnelAttackDef", offsetof(CCharClassCooldownXBossAIComponent, oCooldownXBossWindTunnelAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossLaserBiteAttack, "oCooldownXBossLaserBiteAttackDef", offsetof(CCharClassCooldownXBossAIComponent, oCooldownXBossLaserBiteAttackDef));
-    CVariable* field6 = AddReflectedField(cls, CStrId("tTentacles", true), &g_type_CRntVector_std_unique_ptr_CTentacle, 0xc40, -1, -1);
-    field6->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CTentacle>>", "tTentacles", offsetof(CCharClassCooldownXBossAIComponent, tTentacles), (element::TypeSelectionEnabled, true));
     DREAD_REFLECTED_FIELD(f32, "fMinTimeToRelaxAction", offsetof(CCharClassCooldownXBossAIComponent, fMinTimeToRelaxAction), (DefaultValue, 30.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxTimeToRelaxAction", offsetof(CCharClassCooldownXBossAIComponent, fMaxTimeToRelaxAction), (DefaultValue, 50.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToGoToPhase3After4WPDestroyed", offsetof(CCharClassCooldownXBossAIComponent, fTimeToGoToPhase3After4WPDestroyed), (DefaultValue, 1.3f));

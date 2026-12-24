@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CMorphBallLauncherComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CMorphBallLauncherComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMorphBallLauncherComponent::refl_AddAttributes(CClass*) {}
 void CMorphBallLauncherComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpLauncherExit", true), &g_type_CGameLink_CEntity, 0x2b8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 11);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpLauncherExit", offsetof(CMorphBallLauncherComponent, wpLauncherExit), (eLinkTarget, SLinkType::ELinkType::MORPH_BALL_LAUNCHER_EXIT));
     DREAD_REFLECTED_FIELD(CStrId, "sTravellingAction", offsetof(CMorphBallLauncherComponent, sTravellingAction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Action to play on the morphball to travel towards the exit"));
     DREAD_REFLECTED_FIELD(bool, "bManualActivation", offsetof(CMorphBallLauncherComponent, bManualActivation), (DefaultValue, true), (Description, "Whether we require a bomb to start launch sequence"));
 }

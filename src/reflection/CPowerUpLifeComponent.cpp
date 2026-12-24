@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CPowerUpLifeComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,15 +19,15 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CPowerUpLifeComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CPowerUpLifeComponent_DescribeSetCustomParams(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPowerUpLifeComponent::refl_AddAttributes(CClass*) {}
 void CPowerUpLifeComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckPointEntity", true), &g_type_CGameLink_CEntity, 0x388, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpCheckPointEntity", offsetof(CPowerUpLifeComponent, wpCheckPointEntity), (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FIELD(CStrId, "sPowerupNameLabelID", offsetof(CPowerUpLifeComponent, sPowerupNameLabelID));
     DREAD_REFLECTED_FUNCTION("SetCustomParams") {
         CPowerUpLifeComponent_DescribeSetCustomParams(fn, "SetCustomParams");

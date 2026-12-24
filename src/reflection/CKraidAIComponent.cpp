@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CKraidAIComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,27 +19,22 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CKraidAIComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CKraidAIComponent_DescribeChangeKraidAnimToStage2(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CGameLink_CEntity;
 void CKraidAIComponent::refl_AddAttributes(CClass*) {}
 void CKraidAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpStage1ArenaShape", true), &g_type_CGameLink_CActor, 0x14ca0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpStage2ArenaShape", true), &g_type_CGameLink_CActor, 0x14cf0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpStage1ArenaShape", offsetof(CKraidAIComponent, wpStage1ArenaShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpStage2ArenaShape", offsetof(CKraidAIComponent, wpStage2ArenaShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
     DREAD_REFLECTED_FUNCTION("ChangeKraidAnimToStage2") {
         CKraidAIComponent_DescribeChangeKraidAnimToStage2(fn, "ChangeKraidAnimToStage2");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Change Anim Kraid to Stage2"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpPhase2CutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14d40, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14d80, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpDeadFromZiplineOrMBCutscenePlayer", true), &g_type_CGameLink_CEntity, 0x14dc0, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPhase2CutScenePlayer", offsetof(CKraidAIComponent, wpPhase2CutScenePlayer), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDeadCutScenePlayer", offsetof(CKraidAIComponent, wpDeadCutScenePlayer), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDeadFromZiplineOrMBCutscenePlayer", offsetof(CKraidAIComponent, wpDeadFromZiplineOrMBCutscenePlayer), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CKraidAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CKraidAIComponent::refl_Hash() { return -1; }

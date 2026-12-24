@@ -51,7 +51,7 @@ public:
     s32 FocusIdx;  // 0x138: the constructor leaves it unset
     s32 sort_key = 0;  // 0x13c: the place the object was given in the drawing order
     s32 sort_key_override;  // 0x140: the drawing order the object was given in place of sort_key, INT32_MAX when none (named after the reflected function SetSortKeyOverride); the constructor leaves it unset
-    u32 change_flags = 0xffffffffu;  // 0x144: what changed since vf_0x90 last ran, which clears it, a bit per kind; composing the derived state adds the parent's bits to it
+    u32 change_flags = 0xffffffffu;  // 0x144: what changed since vf_0x90 last ran, which clears it, a bit per kind; composing the derived state adds all the parent's bits but the size's, and also sets the position's in some cases
     base::spatial::CPolygon2D* clickable_area_shape = nullptr;  // 0x148: the shape the object is clicked in, when it has one (its class is the value type of GUI::CGUIManager::ShapeContainer's reflected mapShapes)
     base::global::CRntString ClickableAreaShapeID;  // 0x150
     bool initialized = false;  // 0x180: whether Init has run and Release has not

@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CTutoEnterLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,8 +19,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CTutoEnterLogicAction
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CTutoEnterLogicAction::refl_AddAttributes(CClass*) {}
@@ -26,8 +29,7 @@ void CTutoEnterLogicAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sLiteralID", offsetof(CTutoEnterLogicAction, sLiteralID), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bShowMessage", offsetof(CTutoEnterLogicAction, bShowMessage), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bWaitForInput", offsetof(CTutoEnterLogicAction, bWaitForInput), (DefaultValue, false));
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpObserver", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpObserver", offsetof(CTutoEnterLogicAction, wpObserver), (eLinkTarget, SLinkType::ELinkType::ACTOR));
     DREAD_REFLECTED_FIELD(CStrId, "sLuaCallbackOnMessageClosed", offsetof(CTutoEnterLogicAction, sLuaCallbackOnMessageClosed), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sMissionLogTutoId", offsetof(CTutoEnterLogicAction, sMissionLogTutoId), (DefaultValue, CStrId(CStrId::Empty())));
 }

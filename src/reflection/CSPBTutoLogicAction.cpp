@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,16 +20,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CSPBTutoLogicAction
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerLogicAction;
 namespace CSPBTutoLogicAction {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCentralUnitDoor", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpCentralUnit", true), &g_type_CGameLink_CActor, 0x60, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpCentralUnitDoor", 0x20, (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpCentralUnit", 0x60, (eLinkTarget, SLinkType::ELinkType::ACTOR));
     CVariable* field2 = AddReflectedField(cls, CStrId("oSPRTuto.m_vAfterTutoLogicActions", true), &g_type_CRntVector_std_unique_ptr_CTriggerLogicAction, 0x130, -1, -1);
     field2->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }

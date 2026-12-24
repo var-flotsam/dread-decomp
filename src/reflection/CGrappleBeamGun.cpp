@@ -49,7 +49,11 @@ const base::reflection::CClass* CGrappleBeamGun::refl_GetDynamicClass() const { 
 
 // CGrappleBeamGun::CTunableGrappleBeamGun
 extern base::reflection::CType g_type_CGrappleBeamGun_ESelectionMode;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<CGrappleBeamGun::ESelectionMode> = &g_type_CGrappleBeamGun_ESelectionMode;
 extern base::reflection::CType g_type_CGrappleBeamGun_ESelectionInput;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<CGrappleBeamGun::ESelectionInput> = &g_type_CGrappleBeamGun_ESelectionInput;
 extern CGrappleBeamGun::CTunableGrappleBeamGun g_tunable_grapple_beam_gun;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -62,22 +66,8 @@ void CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddFields(CClass* cls) {
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableGrappleBeamGun, fDamageAmount), (DefaultValue, 25.0f), (Description, "Single shot damage amount"));
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunableGrappleBeamGun, fHeat), (DefaultValue, 0.3f), (Description, "Maximun damage to the shield"));
-    CVariable* field2 = AddReflectedField(cls, CStrId("iSelectionMode", true), &base::reflection::PrimitiveType<int>::Get(), 0x2c, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CGrappleBeamGun_ESelectionMode, 0);
-    field2->attrs.Add<bool>(base::reflection::attr::ShowInConfig(), true);
-    field2->attrs.Add<const char*>(base::reflection::attr::Description(), "Grapple Beam selection mode");
-    field2->attrs.Add<s32>(base::reflection::attr::MinValueI(), 0);
-    field2->attrs.Add<s32>(base::reflection::attr::MaxValueI(), 3);
-    field2->attrs.Add<s32>(base::reflection::attr::ControlIntStep(), 1);
-    field2->attrs.Add<const char*>(base::reflection::attr::InternalTag(), "General");
-    CVariable* field3 = AddReflectedField(cls, CStrId("iSelectionInput", true), &base::reflection::PrimitiveType<int>::Get(), 0x30, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CGrappleBeamGun_ESelectionInput, 0);
-    field3->attrs.Add<bool>(base::reflection::attr::ShowInConfig(), true);
-    field3->attrs.Add<const char*>(base::reflection::attr::Description(), "Grapple Beam selection input");
-    field3->attrs.Add<s32>(base::reflection::attr::MinValueI(), 0);
-    field3->attrs.Add<s32>(base::reflection::attr::MaxValueI(), 2);
-    field3->attrs.Add<s32>(base::reflection::attr::ControlIntStep(), 1);
-    field3->attrs.Add<const char*>(base::reflection::attr::InternalTag(), "General");
+    DREAD_REFLECTED_FIELD(s32, "iSelectionMode", offsetof(CTunableGrappleBeamGun, iSelectionMode), (DefaultValue, CGrappleBeamGun::ESelectionMode::AIM_AUTOMATIC), (ShowInConfig, true), (Description, "Grapple Beam selection mode"), (MinValueI, 0), (MaxValueI, 3), (ControlIntStep, 1), (InternalTag, "General"));
+    DREAD_REFLECTED_FIELD(s32, "iSelectionInput", offsetof(CTunableGrappleBeamGun, iSelectionInput), (DefaultValue, CGrappleBeamGun::ESelectionInput::LS), (ShowInConfig, true), (Description, "Grapple Beam selection input"), (MinValueI, 0), (MaxValueI, 2), (ControlIntStep, 1), (InternalTag, "General"));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_grapple_beam_gun, "");
 }
 bool CGrappleBeamGun::CTunableGrappleBeamGun::refl_Equals(const void*, const void*) { return false; }

@@ -20,6 +20,9 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CEmmyAIComponent.h"
 #include "reflected/CEmmyAIComponent/CTunableEmmyAIComponent.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -39,9 +42,9 @@ void CEmmyAIComponent::CTunableEmmyAIComponent::refl_AddFields(CClass* cls) {
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eEmmyOutsideRoomLPF", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD_OF("EMinimapMode", "eMinimapMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD_OF("EIceMode", "eIceMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eEmmyOutsideRoomLPF", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("EMinimapMode", "eMinimapMode", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("EIceMode", "eIceMode", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fChaseUnspawnEnemyDistance", offsetof(CTunableEmmyAIComponent, fChaseUnspawnEnemyDistance), (DefaultValue, 800.0f), (ShowInConfig, true));
     DREAD_REFLECTED_FIELD(bool, "bCloseEmmyDoorsDuringChase", offsetof(CTunableEmmyAIComponent, bCloseEmmyDoorsDuringChase), (DefaultValue, true), (ShowInConfig, true));
     DREAD_REFLECTED_FIELD(f32, "fEmmyAutoFocusStartTime", offsetof(CTunableEmmyAIComponent, fEmmyAutoFocusStartTime), (DefaultValue, 0.8f), (ShowInConfig, true));
@@ -161,8 +164,9 @@ base::reflection::CTypedValue CEmmyAIComponent_InvokeAddLastTargetPerception(voi
 void CFunction_AddParameters_CStrId_CVector3D(CFunction* fn);
 base::reflection::CTypedValue CEmmyAIComponent_InvokeForceStartChase(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue CEmmyAIComponent_InvokeForceStopStagger(void* data, void* object, base::reflection::FunctionArguments* args);
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEmmyAIComponent::refl_AddAttributes(CClass*) {}
@@ -170,45 +174,45 @@ void CEmmyAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sCurrentPatrol_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CEmmyAIComponent_InvokeGetter_sCurrentPatrol);
     DREAD_REFLECTED_FUNCTION("_sCurrentPatrol_SetterFunction")
         CEmmyAIComponent_DescribeSetter_sCurrentPatrol(fn, "_sCurrentPatrol_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(CStrId, "sCurrentPatrol", (Description, "Current patrol"), (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(CStrId, "sCurrentPatrol", (Description, "Current patrol"), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_bPerceptionFeedbackEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_bPerceptionFeedbackEnabled);
     DREAD_REFLECTED_FUNCTION("_bPerceptionFeedbackEnabled_SetterFunction")
         CEmmyAIComponent_DescribeSetter_bPerceptionFeedbackEnabled(fn, "_bPerceptionFeedbackEnabled_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bPerceptionFeedbackEnabled", (Description, "Perception feedback enabled"), (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(bool, "bPerceptionFeedbackEnabled", (Description, "Perception feedback enabled"), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_bShowBehaviorDebug_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_bShowBehaviorDebug);
     DREAD_REFLECTED_FUNCTION("_bShowBehaviorDebug_SetterFunction")
         CEmmyAIComponent_DescribeSetter_bShowBehaviorDebug(fn, "_bShowBehaviorDebug_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bShowBehaviorDebug", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(bool, "bShowBehaviorDebug", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_fPhaseDisplacementFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_fPhaseDisplacementFactor);
     DREAD_REFLECTED_FUNCTION("_fPhaseDisplacementFactor_SetterFunction")
         CEmmyAIComponent_DescribeSetter_fPhaseDisplacementFactor(fn, "_fPhaseDisplacementFactor_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fPhaseDisplacementFactor", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(f32, "fPhaseDisplacementFactor", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_fGrabQTEFailTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_fGrabQTEFailTime);
     DREAD_REFLECTED_FUNCTION("_fGrabQTEFailTime_SetterFunction")
         CEmmyAIComponent_DescribeSetter_fGrabQTEFailTime(fn, "_fGrabQTEFailTime_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fGrabQTEFailTime", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(f32, "fGrabQTEFailTime", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_bPlayerNoiseEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_bPlayerNoiseEnabled);
     DREAD_REFLECTED_FUNCTION("_bPlayerNoiseEnabled_SetterFunction")
         CEmmyAIComponent_DescribeSetter_bPlayerNoiseEnabled(fn, "_bPlayerNoiseEnabled_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bPlayerNoiseEnabled", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(bool, "bPlayerNoiseEnabled", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_fPatrolSearchMaxTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_fPatrolSearchMaxTime);
     DREAD_REFLECTED_FUNCTION("_fPatrolSearchMaxTime_SetterFunction")
         CEmmyAIComponent_DescribeSetter_fPatrolSearchMaxTime(fn, "_fPatrolSearchMaxTime_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fPatrolSearchMaxTime", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(f32, "fPatrolSearchMaxTime", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_fGrabZoomOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_fGrabZoomOffset);
     DREAD_REFLECTED_FUNCTION("_fGrabZoomOffset_SetterFunction")
         CEmmyAIComponent_DescribeSetter_fGrabZoomOffset(fn, "_fGrabZoomOffset_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fGrabZoomOffset", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(f32, "fGrabZoomOffset", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_fGrabZoomTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_fGrabZoomTime);
     DREAD_REFLECTED_FUNCTION("_fGrabZoomTime_SetterFunction")
         CEmmyAIComponent_DescribeSetter_fGrabZoomTime(fn, "_fGrabZoomTime_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(f32, "fGrabZoomTime", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(f32, "fGrabZoomTime", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_bTargetDetectionEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_bTargetDetectionEnabled);
     DREAD_REFLECTED_FUNCTION("_bTargetDetectionEnabled_SetterFunction")
         CEmmyAIComponent_DescribeSetter_bTargetDetectionEnabled(fn, "_bTargetDetectionEnabled_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(bool, "bTargetDetectionEnabled", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(bool, "bTargetDetectionEnabled", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_bTargetInsideEmmyZone_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEmmyAIComponent_InvokeGetter_bTargetInsideEmmyZone);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bTargetInsideEmmyZone", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bTargetInsideEmmyZone", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>", "tOverrideGrabPosition", offsetof(CEmmyAIComponent, tOverrideGrabPosition));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>", "tOverrideDeathPosition", offsetof(CEmmyAIComponent, tOverrideDeathPosition));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>", "tAutoForbiddenEdges", offsetof(CEmmyAIComponent, tAutoForbiddenEdges));
@@ -219,9 +223,7 @@ void CEmmyAIComponent::refl_AddFields(CClass* cls) {
     }
     DREAD_REFLECTED_FUNCTION_OF("ForceStartChase", &g_type_void, ByValue, CEmmyAIComponent_InvokeForceStartChase);
     DREAD_REFLECTED_FUNCTION_OF("ForceStopStagger", &g_type_void, ByValue, CEmmyAIComponent_InvokeForceStopStagger);
-    CVariable* field15 = AddReflectedField(cls, CStrId("tLogicShapesToAvoidCornerReposition", true), &g_type_CRntVector_CGameLink_CActor, 0x2a6c8, -1, -1);
-    field15->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field15->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tLogicShapesToAvoidCornerReposition", offsetof(CEmmyAIComponent, tLogicShapesToAvoidCornerReposition), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
 }
 bool CEmmyAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyAIComponent::refl_Hash() { return -1; }

@@ -12,6 +12,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CBreakableScenarioComponent.h"
 #include "reflected/CCharClassBreakableScenarioComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -21,7 +23,7 @@ using base::reflection::ClassDescription;
 // CCharClassBreakableScenarioComponent
 void CCharClassBreakableScenarioComponent::refl_AddAttributes(CClass*) {}
 void CCharClassBreakableScenarioComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vColliderIds", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vColliderIds", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
 }
 bool CCharClassBreakableScenarioComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassBreakableScenarioComponent::refl_Hash() { return -1; }

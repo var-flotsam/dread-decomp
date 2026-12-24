@@ -16,6 +16,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/GUI/CLabel.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::global { class CRntString; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CRntString>::Get();
 namespace base::global { class CStrId; }
@@ -53,8 +55,8 @@ base::reflection::CTypedValue CLabel_InvokeGetter_LineHeightOverride(void* data,
 void CLabel_DescribeSetter_LineHeightOverride(CFunction* fn, const char* name);
 void GUI::CLabel::refl_AddAttributes(CClass*) {}
 void GUI::CLabel::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bApplyVerticalAlignment", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(bool, "bSequentialTyping", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bApplyVerticalAlignment", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bSequentialTyping", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_Outline_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CLabel_InvokeGetter_Outline);
     DREAD_REFLECTED_FUNCTION("_Outline_SetterFunction")
         CLabel_DescribeSetter_Outline(fn, "_Outline_SetterFunction");

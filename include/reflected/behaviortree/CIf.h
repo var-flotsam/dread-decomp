@@ -42,7 +42,7 @@ public:
     bool branch_running = false;  // 0x7d: whether the tree is running the branch
     bool aborting = false;  // 0x7e: whether the node is being aborted
     bool branch_aborting = false;  // 0x7f: whether the update is waiting for the branch to be aborted
-    bool condition_aborting = false;  // 0x80: whether the update is waiting for the condition to be aborted
+    bool condition_aborting = false;  // 0x80: set when the update has to wait for the condition to be aborted; the next start clears it
     bool condition_confirmed = false;  // 0x81: whether the condition has just given the same result again
 };
 }  // namespace behaviortree

@@ -37,7 +37,7 @@ public:
     base::global::CStrId on_picked_up_callback;  // 0x40: the script function called when the owner is picked up
     // Documented unknown: a second id from the file, which nothing found reads (data/documented_unknowns.csv)
     base::global::CStrId field_0x48;  // 0x48
-    f32 living_time = -1.0f;  // 0x50: how long the owner stays, negative for ever (the name is the property key's)
+    f32 living_time = -1.0f;  // 0x50: how long the owner stays; set to zero or less, for ever (the name is the property key's)
     base::global::CFilePathStrId sOnPickFX;  // 0x58
     base::snd::SoundHandle sound;  // 0x60: the sound the owner makes while it waits
     ActorQuery can_be_picked = {};  // 0x70: who else decides whether an actor may pick the owner up

@@ -18,6 +18,8 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/game/logic/collision/EColMat.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CBreakableTileGroupComponent
@@ -38,15 +40,13 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_uGroupId_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByValue, fn_710075d2e4);
     DREAD_REFLECTED_FUNCTION("_uGroupId_SetterFunction")
         fn_71007542cc(fn, "_uGroupId_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(u32, "uGroupId", (EditorModeDataFlow, 1), (DefaultPasteValue, u32(0x0u)));
+    DREAD_REFLECTED_PROPERTY(u32, "uGroupId", (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (DefaultPasteValue, u32(0x0u)));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CBreakableTileGroupComponent::STileInfo>", "aGridTiles", 0x50, (CreateElement, CStrId("CreateNewTile", true)), (DeleteElement, "DeleteTileAt"), (AfterElementDeserialization, "AfterGridDeserialization"));
     DREAD_REFLECTED_FIELD(bool, "bFakeHusks", 0x4c, (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION_OF("_m_eCollisionMaterial_GetterFunction", &g_type_game_logic_collision_EColMat, ByValue, fn_710075d374);
     DREAD_REFLECTED_FUNCTION("_m_eCollisionMaterial_SetterFunction")
         fn_7100754448(fn, "_m_eCollisionMaterial_SetterFunction");
-    CVariable* field3 = AddReflectedField(cls, CStrId("eCollisionMaterial", true), &g_type_game_logic_collision_EColMat, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field3->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_game_logic_collision_EColMat, 0);
-    field3->attrs.Add<const char*>(base::reflection::attr::Description(), "Collision Material");
+    DREAD_REFLECTED_PROPERTY_OF("game::logic::collision::EColMat", "eCollisionMaterial", (DefaultValue, game::logic::collision::EColMat::DEFAULT), (Description, "Collision Material"));
     DREAD_REFLECTED_FUNCTION("CreateNewTile") {
         DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateNewTile", &g_type_CBreakableTileGroupComponent_STileInfo, ByConstReference, fn_710075d73c);
         fn_710075d430(fn);

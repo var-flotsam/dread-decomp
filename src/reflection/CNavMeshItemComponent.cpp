@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CNavMeshItemComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -26,8 +28,9 @@ base::reflection::CTypedValue CNavMeshItemComponent_InvokeSetStageSide(void* dat
 void CNavMeshItemComponent_DescribeChangeStage(CFunction* fn, const char* name);
 void CNavMeshItemComponent_DescribeOverrideInitialStage(CFunction* fn, const char* name);
 void CNavMeshItemComponent_DescribeSetStage(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CNavMeshItemComponent::refl_AddAttributes(CClass*) {}
 void CNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDefaultCollider")
@@ -48,9 +51,7 @@ void CNavMeshItemComponent::refl_AddFields(CClass* cls) {
         CNavMeshItemComponent_DescribeOverrideInitialStage(fn, "OverrideInitialStage");
     DREAD_REFLECTED_FUNCTION("SetStage")
         CNavMeshItemComponent_DescribeSetStage(fn, "SetStage");
-    CVariable* field0 = AddReflectedField(cls, CStrId("tForbiddenEdgesSpawnPoints", true), &g_type_CRntVector_CGameLink_CEntity, 0x188, -1, -1);
-    field0->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Spawn points to set forbidden edges"));
-    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "tForbiddenEdgesSpawnPoints", offsetof(CNavMeshItemComponent, tForbiddenEdgesSpawnPoints), (Description, base::global::CRntString("Spawn points to set forbidden edges")), (element::eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CNavMeshItemComponent::refl_Hash() { return -1; }

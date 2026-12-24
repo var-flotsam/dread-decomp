@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassPlayPlayerTimelineEvent.h"
+#include "game/CLiquidPoolBaseComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -26,7 +27,7 @@ void CCharClassPlayPlayerTimelineEvent::refl_AddAttributes(CClass* cls) {
 }
 void CCharClassPlayPlayerTimelineEvent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CCharClassPlayPlayerTimelineEvent, sName), (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("CLiquidPoolBaseComponent::ELiquidType", "ePlayOnly", offsetof(CCharClassPlayPlayerTimelineEvent, ePlayOnly), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CLiquidPoolBaseComponent::ELiquidType", "ePlayOnly", offsetof(CCharClassPlayPlayerTimelineEvent, ePlayOnly), (DefaultValue, CLiquidPoolBaseComponent::ELiquidType::None));
 }
 bool CCharClassPlayPlayerTimelineEvent::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassPlayPlayerTimelineEvent::refl_Hash() { return -1; }

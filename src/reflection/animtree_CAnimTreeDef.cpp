@@ -24,14 +24,12 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // animtree::CAnimTreeDef
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef;
 void fn_71002d69a4(CFunction* fn, const char* name);
 namespace animtree::CAnimTreeDef {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sRootNode", 0x10);
-    CVariable* field1 = AddReflectedField(cls, CStrId("aNodes", true), &g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef, 0x18, -1, -1);
-    field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterNodeDefDeserialization", true));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>", "aNodes", 0x18, (element::AfterElementDeserialization, CStrId("AfterNodeDefDeserialization", true)));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>", "aControls", 0x48);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>", "aLinks", 0x78);
     DREAD_REFLECTED_FUNCTION("AfterNodeDefDeserialization")

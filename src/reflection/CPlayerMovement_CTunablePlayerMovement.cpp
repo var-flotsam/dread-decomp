@@ -18,6 +18,8 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CPlayerMovement/CTunablePlayerMovement.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CPlayerMovement::CTunablePlayerMovement
@@ -61,7 +63,7 @@ void CPlayerMovement::CTunablePlayerMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_iFocusMode_SetterFunction")
         CTunablePlayerMovement_DescribeSetter_iFocusMode(fn, "_iFocusMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iFocusMode", (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(f32, "fParkourMinAdaptiveAnticipationFactor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fParkourMinAdaptiveAnticipationFactor", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_player_movement, "Player");
 }
 bool CPlayerMovement::CTunablePlayerMovement::refl_Equals(const void*, const void*) { return false; }

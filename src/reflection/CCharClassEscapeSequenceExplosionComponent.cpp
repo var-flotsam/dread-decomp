@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassEscapeSequenceExplosionComponent.h"
+#include "reflected/CEscapeSequenceExplosionComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,7 +23,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEscapeSequenceExplosionComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEscapeSequenceExplosionComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CEscapeSequenceExplosionComponent::EExplosionType", "eExplosionType", offsetof(CCharClassEscapeSequenceExplosionComponent, eExplosionType), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CEscapeSequenceExplosionComponent::EExplosionType", "eExplosionType", offsetof(CCharClassEscapeSequenceExplosionComponent, eExplosionType), (DefaultValue, CEscapeSequenceExplosionComponent::EExplosionType::SMALL));
 }
 bool CCharClassEscapeSequenceExplosionComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEscapeSequenceExplosionComponent::refl_Hash() { return -1; }

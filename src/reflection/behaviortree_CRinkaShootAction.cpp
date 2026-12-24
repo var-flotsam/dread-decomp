@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/behaviortree/CRinkaShootAction.h"
+#include "reflected/CRinkaUnitComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -23,7 +24,7 @@ using base::reflection::ClassDescription;
 void behaviortree::CRinkaShootAction::refl_AddAttributes(CClass*) {}
 void behaviortree::CRinkaShootAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(s32, "iSpawnPointIndex", offsetof(CRinkaShootAction, iSpawnPointIndex), (DefaultValue, -1), (Description, "Spawn Point Actor Index"));
-    DREAD_REFLECTED_FIELD_OF("CRinkaUnitComponent::ERinkaType", "eRinkaType", offsetof(CRinkaShootAction, eRinkaType), (DefaultValue, 2147483647), (Description, "Rinka type to spawn"));
+    DREAD_REFLECTED_FIELD_OF("CRinkaUnitComponent::ERinkaType", "eRinkaType", offsetof(CRinkaShootAction, eRinkaType), (DefaultValue, CRinkaUnitComponent::ERinkaType::Invalid), (Description, "Rinka type to spawn"));
 }
 bool behaviortree::CRinkaShootAction::refl_Equals(const void*, const void*) { return false; }
 s32 behaviortree::CRinkaShootAction::refl_Hash() { return -1; }

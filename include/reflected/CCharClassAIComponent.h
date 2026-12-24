@@ -104,7 +104,7 @@ public:
     base::math::CVector3D vCrazyFXRotationOffset = {};  // 0x18c
     bool bWantsRotateOnMeleeCrazy = true;  // 0x198
     bool melee_only_from_front = false;  // 0x199: narrows the area in which a melee attack reaches the AI to the side the attacker faces; nothing was found that sets it
-    bool hanging_melee_only_from_front = false;  // 0x19a: the same as melee_only_from_front for an AI that flies, when the attacker is in a CCharClassHangTrack; nothing was found that sets it
+    bool hanging_melee_only_from_front = false;  // 0x19a: as melee_only_from_front, for an AI that flies and an attacker in a CCharClassHangTrack (but for one state of the attacker's, whose name was not found); nothing was found that sets it
     bool bMeleeBigAIReaction = false;  // 0x19b
     bool bAllowMultipleMeleeHits;  // 0x19c
     f32 hanging_target_extra_path_distance = 0.0f;  // 0x1a0: extra distance from its path at which a hanging target still counts as reachable
@@ -167,7 +167,7 @@ public:
     f32 field_0x39c = 2.0f;  // 0x39c
     // Documented unknown: gates the AI component's lookup of its spawn point's navigable shape in a table of the navigation mesh that has no name (data/documented_unknowns.csv)
     bool field_0x3a0 = true;  // 0x3a0
-    bool splits_navmesh_edges = false;  // 0x3a1: whether the navigation mesh's generator splits the edges that touch the navigable shape of this actor's spawn point every 100 units
+    bool splits_navmesh_edges = false;  // 0x3a1: whether the navigation mesh's generator adds a point every 100 units to some of the edges that touch the navigable shape of this actor's spawn point
     base::math::CVector2D vNavMeshAStarExtraSize = {};  // 0x3a4
     f32 aim_angle_range = 6.2831855f;  // 0x3ac: the angle span the aim animation covers, in radians
     bool bAllowsTrespass;  // 0x3b0

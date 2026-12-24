@@ -20,6 +20,8 @@ using base::reflection::ClassOf;
 using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCharClassSteamJetComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 namespace base::math { class CVector2D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector2D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -78,8 +80,9 @@ base::reflection::CTypedValue fn_71008a0044(void* data, void* object, base::refl
 void fn_710089d8e8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71008a00d4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089da64(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 namespace CSteamJetComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -115,8 +118,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_vReactionDirection_SetterFunction")
         fn_710089da64(fn, "_m_vReactionDirection_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector2D, "vReactionDirection", (DefaultValue, base::math::CVector2D{1.0f, 0.0f}));
-    CVariable* field11 = AddReflectedField(cls, CStrId("wpNextSteamJet", true), &g_type_CGameLink_CActor, 0xc10, -1, -1);
-    field11->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 10);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpNextSteamJet", 0xc10, (eLinkTarget, SLinkType::ELinkType::ACTIVATABLE));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

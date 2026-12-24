@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CLandmarkComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
@@ -24,7 +25,7 @@ base::reflection::CTypedValue CLandmarkComponent_InvokeGetter_sLandmarkID(void* 
 void CLandmarkComponent::refl_AddAttributes(CClass*) {}
 void CLandmarkComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sLandmarkID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CLandmarkComponent_InvokeGetter_sLandmarkID);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sLandmarkID", (Persistence, 0), (Description, base::global::CRntString("Landmark ID")));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sLandmarkID", (Persistence, base::serialization::EPersistence::Transient), (Description, base::global::CRntString("Landmark ID")));
 }
 bool CLandmarkComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CLandmarkComponent::refl_Hash() { return -1; }

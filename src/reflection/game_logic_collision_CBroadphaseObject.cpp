@@ -23,8 +23,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<u
 namespace game::logic::collision::CBroadphaseObject {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("sId", true), &base::reflection::PrimitiveType<unsigned long>::Get(), 0x18, -1, -1);
-    field0->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
+    DREAD_REFLECTED_FIELD(unsigned long, "sId", 0x18, (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sStrId", 0x20);
 }
 bool refl_Equals(const void*, const void*) { return false; }
