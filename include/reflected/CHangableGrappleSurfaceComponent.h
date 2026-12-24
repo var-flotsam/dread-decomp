@@ -31,9 +31,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHangableGrappleSurfaceComponent() override;
-    base::math::CVector3D hang_point = {};  // 0x88: the point the grapple holds on to
-    bool grapple_allowed = true;  // 0x94: whether the surface can be grappled now
-    CCharClassHangableGrappleSurfaceComponent* hangable_grapple_surface_def;  // 0x98: the component's definition, or null when it is of another class
+    base::math::CVector3D hang_point = {};  // 0x88
+    bool grapple_allowed = true;  // 0x94
+    CCharClassHangableGrappleSurfaceComponent* hangable_grapple_surface_def;  // 0x98
 };
 static_assert(sizeof(CHangableGrappleSurfaceComponent) == 0xa0, "CHangableGrappleSurfaceComponent size");
 #pragma GCC diagnostic push

@@ -33,12 +33,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDropComponent() override;
-    SDropProbabilities oDropProbabilities;  // 0x40: what the owner drops now (the name is the definition's member's)
-    SDropProbabilities oMeleeChargeShotDropProbabilities;  // 0xd0: what the owner drops now to a melee or charged shot (the name is the definition's member's)
-    f32 radius = 0.0f;  // 0x160: the radius of the owner, which its drops start from
-    u32 crazy_drop_count = 0;  // 0x164: how often the owner has dropped for its crazy event
-    bool force_x_parasite_drop;  // 0x168: makes the owner leave an X parasite though no attacker is known or the draw gives none (named after the tunable bForceXParasiteDrop)
-    CCharClassDropComponent* drop_def;  // 0x170: the component's definition, or null when it is of another class
+    SDropProbabilities oDropProbabilities;  // 0x40
+    SDropProbabilities oMeleeChargeShotDropProbabilities;  // 0xd0
+    f32 radius = 0.0f;  // 0x160
+    u32 crazy_drop_count = 0;  // 0x164
+    bool force_x_parasite_drop;  // 0x168
+    CCharClassDropComponent* drop_def;  // 0x170
 };
 static_assert(sizeof(CDropComponent) == 0x178, "CDropComponent size");
 #pragma GCC diagnostic push

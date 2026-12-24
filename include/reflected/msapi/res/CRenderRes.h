@@ -24,10 +24,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRenderRes() override;
-    void* object;  // 0x70: Untyped by design: the object the resource's file is built into, of the class object_kind names; the nine kinds share no base
-    s32 object_kind;  // 0x78: which kind of object `object` is, from the file's magic
-    u8* unpacked;  // 0x80: the texture file's contents unpacked from gzip, while the load builds the texture from them
-    u64 unpacked_size;  // 0x88: the size in bytes of `unpacked`
+    void* object;  // 0x70: Untyped by design
+    s32 object_kind;  // 0x78
+    u8* unpacked;  // 0x80
+    u64 unpacked_size;  // 0x88
 };
 }  // namespace msapi::res
 static_assert(sizeof(msapi::res::CRenderRes) == 0x90, "msapi::res::CRenderRes size");

@@ -35,84 +35,84 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScene3D() override;
-    bool entity_stale = true;  // 0x189: GUI::CModel3D's: the entity must be made again
-    f32 AutorotateVelocity;  // 0x18c: GUI::CModel3D's reflected property
-    f32 DefaultCenterToFloorDist;  // 0x190: GUI::CModel3D's reflected property
-    bool ApplyScaleToEntities;  // 0x194: GUI::CModel3D's reflected property
-    u32 pending_entity = 3;  // 0x198: GUI::CModel3D's: which entity slot 0x230 is to make: 0 EntityDefCharClass's, 1 one with the inline model (nothing found asks for that), 3 none
-    base::global::CStrId EntityDefCharClass;  // 0x1a0: GUI::CModel3D's reflected property
-    // Documented unknown: set by the constructor, and nothing found reads it (data/documented_unknowns.csv)
+    bool entity_stale = true;  // 0x189
+    f32 AutorotateVelocity;  // 0x18c
+    f32 DefaultCenterToFloorDist;  // 0x190
+    bool ApplyScaleToEntities;  // 0x194
+    u32 pending_entity = 3;  // 0x198
+    base::global::CStrId EntityDefCharClass;  // 0x1a0
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x1a8 = true;  // 0x1a8
-    base::global::CRntString InlineDefModelPath;  // 0x1b0: GUI::CModel3D's reflected property
-    base::global::CRntString InlineDefAnimPath;  // 0x1e0: GUI::CModel3D's reflected property
-    bool inline_def_set = false;  // 0x210: GUI::CModel3D's: InlineDefModelPath or InlineDefAnimPath was set
-    CCharClass* custom_char_class = nullptr;  // 0x218: GUI::CModel3D's: the character class Model3DCustomCC, a counted reference
-    f32 DistanceInterpSpeed;  // 0x220: GUI::CModel3D's reflected property
-    f32 model_distance;  // 0x224: GUI::CModel3D's: how far back the model stands now
-    f32 CurrentModelDistance;  // 0x228: GUI::CModel3D's reflected property
-    f32 MinModelDistance;  // 0x22c: GUI::CModel3D's reflected property
-    f32 MaxModelDistance;  // 0x230: GUI::CModel3D's reflected property
-    f32 HeightInterpSpeed;  // 0x234: GUI::CModel3D's reflected property
-    f32 RotationInterpSpeed;  // 0x238: GUI::CModel3D's reflected property
-    f32 model_rotation;  // 0x23c: GUI::CModel3D's: the angle the model is turned to now, -10000 before the first one
-    f32 PosOffsetX;  // 0x240: GUI::CModel3D's reflected property
-    f32 PosOffsetY;  // 0x244: GUI::CModel3D's reflected property
-    f32 PosOffsetZ;  // 0x248: GUI::CModel3D's reflected property
-    base::math::CVector3D entity_offset;  // 0x24c: GUI::CModel3D's: a second offset of the entity's place, zeroed for each entity
-    bool snap_entity;  // 0x258: GUI::CModel3D's: the entity is to be put in its place at once
-    CEntity* entity = nullptr;  // 0x260: GUI::CModel3D's: the entity shown
-    base::global::CStrId idle_action;  // 0x268: GUI::CModel3D's: the action the entity is to play now and then; nothing found sets it
-    f32 idle_action_delay = -1.0f;  // 0x270: GUI::CModel3D's: how long the entity waits before idle_action
-    f32 idle_action_time = -1.0f;  // 0x274: GUI::CModel3D's: how long the entity has waited
-    // Documented unknown: nothing found reads or writes it (data/documented_unknowns.csv)
+    base::global::CRntString InlineDefModelPath;  // 0x1b0
+    base::global::CRntString InlineDefAnimPath;  // 0x1e0
+    bool inline_def_set = false;  // 0x210
+    CCharClass* custom_char_class = nullptr;  // 0x218
+    f32 DistanceInterpSpeed;  // 0x220
+    f32 model_distance;  // 0x224
+    f32 CurrentModelDistance;  // 0x228
+    f32 MinModelDistance;  // 0x22c
+    f32 MaxModelDistance;  // 0x230
+    f32 HeightInterpSpeed;  // 0x234
+    f32 RotationInterpSpeed;  // 0x238
+    f32 model_rotation;  // 0x23c
+    f32 PosOffsetX;  // 0x240
+    f32 PosOffsetY;  // 0x244
+    f32 PosOffsetZ;  // 0x248
+    base::math::CVector3D entity_offset;  // 0x24c
+    bool snap_entity;  // 0x258
+    CEntity* entity = nullptr;  // 0x260
+    base::global::CStrId idle_action;  // 0x268
+    f32 idle_action_delay = -1.0f;  // 0x270
+    f32 idle_action_time = -1.0f;  // 0x274
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x278;  // 0x278
-    f32 center_to_floor_dist;  // 0x27c: how high scene_entity's centre is above its floor (named after GUI::CModel3D's DefaultCenterToFloorDist)
-    bool scale_scene_entity;  // 0x280: scene_entity takes the object's scale (named after GUI::CModel3D's ApplyScaleToEntities)
+    f32 center_to_floor_dist;  // 0x27c
+    bool scale_scene_entity;  // 0x280
     base::global::CRntString GUIScene;  // 0x288
-    s32 scene_stage_key = 0x7fffffff;  // 0x2b8: the stage the scene was loaded into, 0x7fffffff for none
-    f32 camera_height;  // 0x2bc: how high the camera looks from now
+    s32 scene_stage_key = 0x7fffffff;  // 0x2b8
+    f32 camera_height;  // 0x2bc
     f32 PitchInterpSpeed;  // 0x2c0
-    f32 camera_height_target;  // 0x2c4: the height camera_height moves to
-    f32 camera_pitch_target;  // 0x2c8: the angle camera_pitch moves to
-    f32 camera_pitch;  // 0x2cc: how far the camera looks up or down now
+    f32 camera_height_target;  // 0x2c4
+    f32 camera_pitch_target;  // 0x2c8
+    f32 camera_pitch;  // 0x2cc
     f32 DepthInterpSpeed;  // 0x2d0
-    f32 camera_distance_target;  // 0x2d4: the distance camera_distance moves to
-    f32 camera_distance;  // 0x2d8: how far what the camera looks at is now
+    f32 camera_distance_target;  // 0x2d4
+    f32 camera_distance;  // 0x2d8
     f32 CameraDepthOffset;  // 0x2dc
     base::global::CRntString CameraTargetNode;  // 0x2e0
-    f32 camera_fov;  // 0x310: the camera's field of view, in degrees
-    base::math::CVector3D scene_entity_offset = {0.0f, 0.0f, 0.0f};  // 0x314: an offset of scene_entity's place
-    base::math::CVector3D scene_entity_offset_2 = {0.0f, 0.0f, 0.0f};  // 0x320: a second offset of scene_entity's place
-    bool snap_scene_entity;  // 0x32c: scene_entity is to be put in its place at once (named after snap_entity)
-    CEntity* scene_entity;  // 0x330: an entity slot 0x238 shows as GUI::CModel3D does entity; its class is entity's, whose members the same code uses; nothing found sets it
-    // Documented unknown: built and destroyed with the object; nothing else found uses it (data/documented_unknowns.csv)
+    f32 camera_fov;  // 0x310
+    base::math::CVector3D scene_entity_offset = {0.0f, 0.0f, 0.0f};  // 0x314
+    base::math::CVector3D scene_entity_offset_2 = {0.0f, 0.0f, 0.0f};  // 0x320
+    bool snap_scene_entity;  // 0x32c
+    CEntity* scene_entity;  // 0x330
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntString field_0x338;  // 0x338
-    // Documented unknown: nothing found reads or writes it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x368;  // 0x368
-    base::LinkedList<GUI::SceneProp*> props;  // 0x370: the entities the scene shows beside its own
-    f32 fixed_camera_near;  // 0x3a0: the near distance of the fixed camera
-    f32 fixed_camera_far;  // 0x3a4: the far distance of the fixed camera
-    f32 fixed_camera_fov;  // 0x3a8: the field of view of the fixed camera, in degrees
-    base::math::CVector3D fixed_camera_eye = {0.0f, 0.0f, 0.0f};  // 0x3ac: where the fixed camera is
-    base::math::CVector3D fixed_camera_back = {0.0f, 0.0f, -1.0f};  // 0x3b8: the opposite of the direction the fixed camera looks in
-    f32 fixed_camera_distance = -500.0f;  // 0x3c4: how far what the fixed camera looks at is
-    bool use_fixed_camera;  // 0x3c8: the scene is seen through the fixed camera
-    // Documented unknown: a dictionary by string id that nothing found adds to or looks in (data/documented_unknowns.csv)
+    base::LinkedList<GUI::SceneProp*> props;  // 0x370
+    f32 fixed_camera_near;  // 0x3a0
+    f32 fixed_camera_far;  // 0x3a4
+    f32 fixed_camera_fov;  // 0x3a8
+    base::math::CVector3D fixed_camera_eye = {0.0f, 0.0f, 0.0f};  // 0x3ac
+    base::math::CVector3D fixed_camera_back = {0.0f, 0.0f, -1.0f};  // 0x3b8
+    f32 fixed_camera_distance = -500.0f;  // 0x3c4
+    bool use_fixed_camera;  // 0x3c8
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntDictionary<base::global::CStrId, u64> field_0x3d0;  // 0x3d0
-    // Documented unknown: a dictionary by string id that nothing found adds to or looks in (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntDictionary<base::global::CStrId, u64> field_0x418;  // 0x418
     f32 ManualRotationSpeed;  // 0x460
     f32 ManualZoomSpeed;  // 0x464
     bool ProcessInput;  // 0x468
-    bool listening = false;  // 0x469: input_listener is in the input system's list
-    base::input::InputListener input_listener;  // 0x470: what the input system hands the scene's events to
-    SceneCameraAnimation* camera_animation = nullptr;  // 0xe10: the scene object that plays CameraPathAnimation (its class's name is inferred too)
+    bool listening = false;  // 0x469
+    base::input::InputListener input_listener;  // 0x470
+    SceneCameraAnimation* camera_animation = nullptr;  // 0xe10
     base::global::CRntString CameraPathAnimation;  // 0xe18
-    f32 camera_animation_time = 0.0f;  // 0xe48: where in camera_animation the camera is
+    f32 camera_animation_time = 0.0f;  // 0xe48
     f32 CameraPathAnimationSpeed = 1.0f;  // 0xe4c
-    // Documented unknown: while it is set the update looks its stage up and does nothing with it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0xe50 = false;  // 0xe50
-    bool own_viewport = true;  // 0xe51: the scene is drawn only in the object's rectangle
+    bool own_viewport = true;  // 0xe51
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CScene3D) == 0xe58, "GUI::CScene3D size");

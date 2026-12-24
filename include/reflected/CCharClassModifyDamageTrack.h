@@ -30,7 +30,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassModifyDamageTrack() override;
     base::global::CStrId sColliders;  // 0x18
-    base::global::CRntVector<base::global::CStrId> colliders;  // 0x20: the ids of the colliders, split from sColliders
+    base::global::CRntVector<base::global::CStrId> colliders;  // 0x20
     base::global::CStrId sDamageID;  // 0x48
     EDamageStrength eDamageStrength;  // 0x50
 };

@@ -39,7 +39,7 @@ public:
     f32 blend_duration;  // 0x40: the length of the current blend
     bool blending;  // 0x44: whether a blend in or out is running
     f32 time_left;  // 0x48: the time before the control switches itself off; negative for never
-    bool stopping;  // 0x4c: whether the control was switched off with a blend out; it stays set after the blend has ended, until the control is switched on again
+    bool stopping;  // 0x4c
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CAnimTreeControl) == 0x50, "animtree::CAnimTreeControl size");

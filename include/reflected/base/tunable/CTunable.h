@@ -32,7 +32,7 @@ public:
     base::global::CStrId category;  // 0x8: the category it is registered under, set with sName when the manager files it
     base::global::CStrId sName;  // 0x10
     base::global::CStrId key;  // 0x18: the key it is filed under in the tunable manager: "<category>|<sName>", or sName when it has no category
-    bool reset_by_registry;  // 0x20: set by the tunable registry once it has reset the tunable to its defaults; nothing found reads it
+    bool reset_by_registry;  // 0x20
 };
 }  // namespace base::tunable
 static_assert(sizeof(base::tunable::CTunable) == 0x28, "base::tunable::CTunable size");

@@ -38,10 +38,10 @@ public:
     bool bWaitIfFrozen;  // 0x43
     s32 iMinRandSuffix;  // 0x44
     s32 iMaxRandSuffix;  // 0x48
-    s32 anim_suffix = -1;  // 0x4c: the number drawn for the animation name's suffix, or -1 for none
+    s32 anim_suffix = -1;  // 0x4c
     base::global::CStrId sTimelineStart;  // 0x50
     base::global::CStrId sTimelineEnd;  // 0x58
-    bool anim_started = false;  // 0x60: whether the start got the animation playing
+    bool anim_started = false;  // 0x60
     bool bSyncWithCurrent;  // 0x61
 };
 }  // namespace behaviortree

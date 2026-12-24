@@ -29,9 +29,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuetzoaFollowInPathAction() override;
-    f32 time_facing_side;  // 0x2c: the time since facing_side last changed, the largest float at the start; unset in the original until the first start
-    f32 facing_side;  // 0x30: the side the owner faces: -1, 0 or 1 along x; unset in the original until the first start
-    bool entered_path;  // 0x34: whether the owner has got to the path and follows it; unset in the original until the first start
+    f32 time_facing_side;  // 0x2c
+    f32 facing_side;  // 0x30
+    bool entered_path;  // 0x34
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CQuetzoaFollowInPathAction) == 0x38, "behaviortree::CQuetzoaFollowInPathAction size");

@@ -25,7 +25,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSlotOptionsComposition() override;
-    s32 slot;  // 0x230: the save slot the options are for
+    s32 slot;  // 0x230
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CSlotOptionsComposition) == 0x238, "GUI::CSlotOptionsComposition size");

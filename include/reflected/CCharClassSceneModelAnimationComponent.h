@@ -26,8 +26,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSceneModelAnimationComponent() override;
-    base::global::CStrId model_anim;  // 0x58: the animation last set as the component's sModelAnim
-    base::global::CRntVector<SceneModelAnimation> animations;  // 0x60: the scene models' animations
+    base::global::CStrId model_anim;  // 0x58
+    base::global::CRntVector<SceneModelAnimation> animations;  // 0x60
 };
 static_assert(sizeof(CCharClassSceneModelAnimationComponent) == 0x88, "CCharClassSceneModelAnimationComponent size");
 #pragma GCC diagnostic push

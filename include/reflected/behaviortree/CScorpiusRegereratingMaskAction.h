@@ -30,10 +30,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusRegereratingMaskAction() override;
-    s32 stage = 0;  // 0x2c: the stage the regeneration is in, 0 to 3
-    f32 fast_movement_time = 0.0f;  // 0x30: the time spent in the fast movement stage
-    f32 slow_movement_time = -1.0f;  // 0x34: the time spent in the slow movement stage, or -1 to stop counting
-    AnimationListener animation_listener;  // 0x38: listens to the owner's animation component during the regeneration
+    s32 stage = 0;  // 0x2c
+    f32 fast_movement_time = 0.0f;  // 0x30
+    f32 slow_movement_time = -1.0f;  // 0x34
+    AnimationListener animation_listener;  // 0x38
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CScorpiusRegereratingMaskAction) == 0x58, "behaviortree::CScorpiusRegereratingMaskAction size");

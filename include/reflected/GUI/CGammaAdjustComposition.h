@@ -28,13 +28,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGammaAdjustComposition() override;
-    f32 previous_gamma;  // 0x230: the gamma put back when the composition is left without accepting
-    f32 gamma = 2.2f;  // 0x234: the gamma chosen
-    s32 slider_step;  // 0x238: the step of the slider the handle is at
-    s32 step_count;  // 0x23c: how many steps the slider has
-    GUI::CDisplayObjectContainer* content = nullptr;  // 0x240: the child Content
-    GUI::CSprite* slider_bar = nullptr;  // 0x248: the child SliderBar
-    GUI::CSprite* slider_handle = nullptr;  // 0x250: the child SliderHandle
+    f32 previous_gamma;  // 0x230
+    f32 gamma = 2.2f;  // 0x234
+    s32 slider_step;  // 0x238
+    s32 step_count;  // 0x23c
+    GUI::CDisplayObjectContainer* content = nullptr;  // 0x240
+    GUI::CSprite* slider_bar = nullptr;  // 0x248
+    GUI::CSprite* slider_handle = nullptr;  // 0x250
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CGammaAdjustComposition) == 0x258, "GUI::CGammaAdjustComposition size");

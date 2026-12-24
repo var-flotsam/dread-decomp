@@ -34,7 +34,7 @@ public:
     ~CCharClassFrozenAsPlatformComponent() override;
     base::global::CRntString sCollisionMaskToFreeze;  // 0xa0
     base::global::CStrId sCollisionTagsExcludedFromFreezing;  // 0xd0
-    base::global::CRntVector<base::global::CStrId> collision_tags_excluded_from_freezing;  // 0xd8: the tags of sCollisionTagsExcludedFromFreezing, one by one; the read adds "electrify"
+    base::global::CRntVector<base::global::CStrId> collision_tags_excluded_from_freezing;  // 0xd8
     f32 fPlatformDepth;  // 0x100
     base::global::CStrId sIceCubeCharClass;  // 0x108
     base::math::CVector2D vIceCubeSize;  // 0x110

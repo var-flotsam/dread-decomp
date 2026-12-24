@@ -27,7 +27,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDoorEmmyFXComponent() override;
     u8 pad_0x3d[0xf3];
-    CCharClassDoorEmmyFXComponent* door_emmy_fx_def;  // 0x130: the component's definition, or null when it is of another class
+    CCharClassDoorEmmyFXComponent* door_emmy_fx_def;  // 0x130
 };
 static_assert(sizeof(CDoorEmmyFXComponent) == 0x138, "CDoorEmmyFXComponent size");
 #pragma GCC diagnostic push

@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAIGrapplePointComponent() override;
-    CCharClassAIGrapplePointComponent* ai_grapple_point_def;  // 0x90: the component's definition, or null when it is of another class
+    CCharClassAIGrapplePointComponent* ai_grapple_point_def;  // 0x90
 };
 static_assert(sizeof(CAIGrapplePointComponent) == 0x98, "CAIGrapplePointComponent size");
 #pragma GCC diagnostic push

@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CVideoManagerComponent() override;
-    base::global::CStrId video_1;  // 0x40: the video opened on the player's channel 0x19
-    base::global::CStrId video_2;  // 0x48: the video opened on the player's channel 0x1a, along with video_1
+    base::global::CStrId video_1;  // 0x40
+    base::global::CStrId video_2;  // 0x48
     base::global::CFilePathStrId sVideoAux_1_Path;  // 0x50
     base::global::CFilePathStrId sVideoAux_2_Path;  // 0x58
 };

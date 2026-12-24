@@ -29,7 +29,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassForceBumpFXTrack() override;
     base::global::CStrId sColliders;  // 0x18
-    base::global::CRntVector<base::global::CStrId> colliders;  // 0x20: the ids of the colliders, split from sColliders
+    base::global::CRntVector<base::global::CStrId> colliders;  // 0x20
 };
 static_assert(sizeof(CCharClassForceBumpFXTrack) == 0x48, "CCharClassForceBumpFXTrack size");
 #pragma GCC diagnostic push

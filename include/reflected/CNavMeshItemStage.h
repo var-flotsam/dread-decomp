@@ -43,12 +43,12 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CNavMeshItemStage();
-    CNavMeshItemComponent* component = nullptr;  // 0x8: the component the stage belongs to
-    base::global::CRntVector<NavMeshRegion*> regions;  // 0x10: the parts of the navigation mesh the stage covers
-    u32 index = 0xffffffff;  // 0x38: the stage's place among the component's stages
-    base::global::CStrId name;  // 0x40: the stage's name
-    ESide side;  // 0x48: the side SetStageSide gave the stage (the name is the function's)
-    base::FixedVector<NavMeshStageCollider, 12> colliders;  // 0x4c: the owner's colliders added to the stage (the name is AddStageCollider's)
+    CNavMeshItemComponent* component = nullptr;  // 0x8
+    base::global::CRntVector<NavMeshRegion*> regions;  // 0x10
+    u32 index = 0xffffffff;  // 0x38
+    base::global::CStrId name;  // 0x40
+    ESide side;  // 0x48
+    base::FixedVector<NavMeshStageCollider, 12> colliders;  // 0x4c
 };
 static_assert(sizeof(CNavMeshItemStage) == 0x110, "CNavMeshItemStage size");
 #pragma GCC diagnostic push

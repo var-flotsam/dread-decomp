@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDebugTunableButton() override;
-    GUI::CLabel* tunable_label;  // 0x2a8: the label TunableLabel, which shows the value
+    GUI::CLabel* tunable_label;  // 0x2a8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDebugTunableButton) == 0x2b0, "GUI::CDebugTunableButton size");

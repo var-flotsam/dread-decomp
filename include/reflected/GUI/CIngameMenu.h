@@ -34,45 +34,45 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIngameMenu() override;
-    base::DeferredCallback<GUI::Event*> item_pop_up_closed;  // 0x230: opens the Samus menu after the pop-up of an item has closed
-    base::DeferredCallback<bool> hide_finished;  // 0x248: called once the menu left has been hidden
-    base::DeferredCallback<bool> show_finished;  // 0x260: called once the menu entered has been shown
-    bool hiding_menu = false;  // 0x278: the state change waits for the menu left to be hidden
-    bool from_or_to_game;  // 0x279: the state change is between the game and a menu
-    GUI::CDisplayObject* current_menu = nullptr;  // 0x280: the composition of the state
-    GUI::CDisplayObject* menu_to_hide = nullptr;  // 0x288: the composition of the state left
-    GUI::CDisplayObject* config_menu = nullptr;  // 0x290: the composition ConfigMenuComposition
-    GUI::CDisplayObject* gamma_adjust = nullptr;  // 0x298: the composition GammaAdjustComposition
-    GUI::CDisplayObject* system_menu = nullptr;  // 0x2a0: the composition SystemMenuComposition
-    GUI::CDisplayObject* amiibo_menu = nullptr;  // 0x2a8: the composition AmiiboComposition
-    GUI::CDisplayObject* controls_menu = nullptr;  // 0x2b0: the composition ControlsMenuComposition
-    // Documented unknown: the constructor clears it and nothing found uses it (data/documented_unknowns.csv)
+    base::DeferredCallback<GUI::Event*> item_pop_up_closed;  // 0x230
+    base::DeferredCallback<bool> hide_finished;  // 0x248
+    base::DeferredCallback<bool> show_finished;  // 0x260
+    bool hiding_menu = false;  // 0x278
+    bool from_or_to_game;  // 0x279
+    GUI::CDisplayObject* current_menu = nullptr;  // 0x280
+    GUI::CDisplayObject* menu_to_hide = nullptr;  // 0x288
+    GUI::CDisplayObject* config_menu = nullptr;  // 0x290
+    GUI::CDisplayObject* gamma_adjust = nullptr;  // 0x298
+    GUI::CDisplayObject* system_menu = nullptr;  // 0x2a0
+    GUI::CDisplayObject* amiibo_menu = nullptr;  // 0x2a8
+    GUI::CDisplayObject* controls_menu = nullptr;  // 0x2b0
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x2b8 = 0;  // 0x2b8
-    GUI::CDisplayObject* samus_menu = nullptr;  // 0x2c0: the composition SamusMenuComposition
-    GUI::CDisplayObject* boss_rush_config_menu = nullptr;  // 0x2c8: the composition ConfigMenuBossRush
-    GUI::CDisplayObject* icons_hud = nullptr;  // 0x2d0: the composition IconsHudComposition
-    f32 input_hold_time = -1.0f;  // 0x2d8: how much longer the input is held, -1 for not at all
-    bool mute_closing_sounds = false;  // 0x2dc: the config and system menus are left without the sound OnClosed
-    bool hid_pop_up;  // 0x2dd: the menu hid the pop-up and is to show it again
-    bool hid_tutorial;  // 0x2de: the menu hid the tutorial message and is to show it again
-    s32 state;  // 0x2e0: the index of the state the menu is in
-    s32 previous_state;  // 0x2e4: the index of the state to go back to
-    s32 next_state;  // 0x2e8: the index of the state the menu is to enter
-    base::core::CAssetLink open_sound;  // 0x2f0: the sound preset system/snd/presets/hud/hud_bigwindow_open
-    base::core::CAssetLink close_sound;  // 0x308: the sound preset system/snd/presets/hud/hud_bigwindow_close
-    base::core::CAssetLink back_sound;  // 0x320: the sound preset system/snd/presets/hud/hud_back
-    // Documented unknown: nothing found points it at an asset (data/documented_unknowns.csv)
+    GUI::CDisplayObject* samus_menu = nullptr;  // 0x2c0
+    GUI::CDisplayObject* boss_rush_config_menu = nullptr;  // 0x2c8
+    GUI::CDisplayObject* icons_hud = nullptr;  // 0x2d0
+    f32 input_hold_time = -1.0f;  // 0x2d8
+    bool mute_closing_sounds = false;  // 0x2dc
+    bool hid_pop_up;  // 0x2dd
+    bool hid_tutorial;  // 0x2de
+    s32 state;  // 0x2e0
+    s32 previous_state;  // 0x2e4
+    s32 next_state;  // 0x2e8
+    base::core::CAssetLink open_sound;  // 0x2f0
+    base::core::CAssetLink close_sound;  // 0x308
+    base::core::CAssetLink back_sound;  // 0x320
+    // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x338;  // 0x338
-    // Documented unknown: nothing found points it at an asset (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x350;  // 0x350
-    base::core::CAssetLink accept_sound;  // 0x368: the sound preset system/snd/presets/hud/hud_ok
-    base::global::CRntVector<GUI::IngameMenuState> states;  // 0x380: what the menu does in each of its states
-    base::DeferredCallback<bool> death_screen_shown;  // 0x3a8: told when the player's death screen shows or goes
-    base::DeferredCallback<const GUI::MissionLogEntry&> mission_log_entry_added;  // 0x3c0: told of each new entry of the mission log
-    // Documented unknown: nothing found adds a name to it or asks it (data/documented_unknowns.csv)
+    base::core::CAssetLink accept_sound;  // 0x368
+    base::global::CRntVector<GUI::IngameMenuState> states;  // 0x380
+    base::DeferredCallback<bool> death_screen_shown;  // 0x3a8
+    base::DeferredCallback<const GUI::MissionLogEntry&> mission_log_entry_added;  // 0x3c0
+    // Documented unknown (data/documented_unknowns.csv)
     base::NamedHolds field_0x3d8;  // 0x3d8
-    WeakHandle* power_description = nullptr;  // 0x488: a weak handle to the composition PowerDescComposition
-    WeakHandle* mission_menu = nullptr;  // 0x490: a weak handle to the composition MissionMenuComposition
+    WeakHandle* power_description = nullptr;  // 0x488
+    WeakHandle* mission_menu = nullptr;  // 0x490
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CIngameMenu) == 0x498, "GUI::CIngameMenu size");

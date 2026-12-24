@@ -30,11 +30,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuetzoaFollowPathAction() override;
-    bool turning_to_path;  // 0x2c: whether the owner is slowing down to turn towards the path; unset in the original until the first start
-    f32 speed_factor;  // 0x30: the speed the update last asked the navigation for; unset in the original until the first start
+    bool turning_to_path;  // 0x2c
+    f32 speed_factor;  // 0x30
     bool bFlee;  // 0x34
     f32 fSpeedMultiplier;  // 0x38
-    base::math::CVector3D last_velocity = {};  // 0x3c: the owner's measured velocity as of the last update
+    base::math::CVector3D last_velocity = {};  // 0x3c
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CQuetzoaFollowPathAction) == 0x48, "behaviortree::CQuetzoaFollowPathAction size");

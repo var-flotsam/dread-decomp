@@ -33,17 +33,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCubeMapComponent() override;
-    base::math::CVector3D position = {};  // 0x40: where the cube maps are
-    SceneCubeMap* diffuse;  // 0x50: the diffuse cube map
-    base::core::CAsset* diffuse_texture = nullptr;  // 0x58: the texture of diffuse
-    SceneCubeMap* specular;  // 0x60: the specular cube map
-    base::core::CAsset* specular_texture = nullptr;  // 0x68: the texture of specular
-    f32 intensity = 0.0f;  // 0x70: how strong the cube maps are now
-    f32 fade_from = 0.0f;  // 0x74: intensity when the fade started
-    f32 fade_to = 0.0f;  // 0x78: intensity when the fade is over
-    f32 fade_duration = 0.0f;  // 0x7c: how long the fade takes
-    f32 fade_time = 0.0f;  // 0x80: how long the fade has run
-    base::global::CStrId calculated_cubemap;  // 0x88: the name CalculateCubemap was last given, from which the names of the calculated textures are built
+    base::math::CVector3D position = {};  // 0x40
+    SceneCubeMap* diffuse;  // 0x50
+    base::core::CAsset* diffuse_texture = nullptr;  // 0x58
+    SceneCubeMap* specular;  // 0x60
+    base::core::CAsset* specular_texture = nullptr;  // 0x68
+    f32 intensity = 0.0f;  // 0x70
+    f32 fade_from = 0.0f;  // 0x74
+    f32 fade_to = 0.0f;  // 0x78
+    f32 fade_duration = 0.0f;  // 0x7c
+    f32 fade_time = 0.0f;  // 0x80
+    base::global::CStrId calculated_cubemap;  // 0x88
 };
 static_assert(sizeof(CCubeMapComponent) == 0x90, "CCubeMapComponent size");
 #pragma GCC diagnostic push

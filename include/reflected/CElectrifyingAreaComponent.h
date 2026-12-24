@@ -33,7 +33,7 @@ public:
     u8 pad_0x3d[0x1];
     bool bShouldUpdateAreaOnStart;  // 0x3e
     u8 pad_0x3f[0xe1];
-    CCharClassElectrifyingAreaComponent* electrifying_area_def;  // 0x120: the component's definition, or null when it is of another class
+    CCharClassElectrifyingAreaComponent* electrifying_area_def;  // 0x120
 };
 static_assert(sizeof(CElectrifyingAreaComponent) == 0x128, "CElectrifyingAreaComponent size");
 #pragma GCC diagnostic push

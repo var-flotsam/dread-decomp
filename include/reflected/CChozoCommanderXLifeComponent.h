@@ -33,7 +33,7 @@ public:
     AnimationListener animation_listener;  // 0x248: its registration with an animation component
     bool was_impacted = false;  // 0x268: whether a hit struck at the update before
     bool impacted = false;  // 0x269: whether a hit struck since the last update
-    f32 impacted_time = 0.0f;  // 0x26c: for how long hits have struck; the player wins if it has reached fTimeToWin when that is checked and hits still strike
+    f32 impacted_time = 0.0f;  // 0x26c
     bool won = false;  // 0x270: whether the player has won (named after fTimeToWin)
     f32 impact_weight = 0.0f;  // 0x274: how strongly the owner's animation shows the hits
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x278: what the blackboard keeps of the owner

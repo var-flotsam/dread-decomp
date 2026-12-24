@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CXParasiteDropComponent() override;
-    CCharClassXParasiteDropComponent* x_parasite_drop_def;  // 0x40: the component's definition as its own class
+    CCharClassXParasiteDropComponent* x_parasite_drop_def;  // 0x40
     base::global::CRntVector<std::unique_ptr<CXParasiteBehavior>> vectBehaviors;  // 0x48
 };
 static_assert(sizeof(CXParasiteDropComponent) == 0x70, "CXParasiteDropComponent size");

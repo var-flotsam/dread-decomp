@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTriggerNavMeshItemComponent() override;
-    CCharClassTriggerNavMeshItemComponent* trigger_nav_mesh_item_def;  // 0x1c0: the component's definition, or null when it is of another class
+    CCharClassTriggerNavMeshItemComponent* trigger_nav_mesh_item_def;  // 0x1c0
 };
 static_assert(sizeof(CTriggerNavMeshItemComponent) == 0x1c8, "CTriggerNavMeshItemComponent size");
 #pragma GCC diagnostic push

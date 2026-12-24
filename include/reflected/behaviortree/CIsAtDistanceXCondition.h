@@ -32,9 +32,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIsAtDistanceXCondition() override;
     base::global::CStrId sFirstPos;  // 0x38
-    base::math::CVector3D first_pos = {};  // 0x40: the position sFirstPos named at the last test
+    base::math::CVector3D first_pos = {};  // 0x40
     base::global::CStrId sSecondPos;  // 0x50
-    base::math::CVector3D second_pos = {};  // 0x58: the position sSecondPos named at the last test
+    base::math::CVector3D second_pos = {};  // 0x58
     f32 fDistance;  // 0x64
     f32 fHightDistance;  // 0x68
 };

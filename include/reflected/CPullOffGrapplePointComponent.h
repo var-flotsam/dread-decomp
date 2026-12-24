@@ -33,10 +33,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPullOffGrapplePointComponent() override;
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x90: what the blackboard keeps of the point
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x90
     CGameLink<CEntity> oActivatableObj;  // 0xc8
-    CCharClassPullableGrapplePointComponent* pullable_grapple_point_def;  // 0x108: the component's definition, or null when it is of another class
-    TimelineListener timeline_listener;  // 0x110: its registration with the owner's timeline component
+    CCharClassPullableGrapplePointComponent* pullable_grapple_point_def;  // 0x108
+    TimelineListener timeline_listener;  // 0x110
 };
 static_assert(sizeof(CPullOffGrapplePointComponent) == 0x130, "CPullOffGrapplePointComponent size");
 #pragma GCC diagnostic push

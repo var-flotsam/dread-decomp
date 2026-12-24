@@ -34,17 +34,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAINavigationComponent() override;
-    base::math::CVector3D navigation_target = {};  // 0x40: the point the current navigation state heads for, or the owner's position while navigation is ignored or there is no state
-    bool state_requested = false;  // 0x4c: whether a navigation state has been asked for yet
-    bool was_ignored = false;  // 0x4d: whether navigation was ignored at the last update
-    bool ignored = false;  // 0x4e: whether navigation is ignored (named after CCharClassIgnoreAINavigationTrack)
-    base::global::CStrId ignore_node;  // 0x50: the model's node that carries the owner while navigation is ignored
-    base::math::CVector3D ignore_node_start;  // 0x58: where ignore_node was when the track started
-    f32 ignore_time;  // 0x64: how long ignore_node has carried the owner
-    MovementListener movement_listener;  // 0x68: the registration told of the owner's movement
-    NavigationListener navigation_listener;  // 0x88: the registration told of the hits of the owner's attack component
-    CCharClassAINavigationComponent* ai_navigation_def;  // 0xa8: the component's definition, or null when it is of another class
-    NavigationSlot* navigation_slot = nullptr;  // 0xb0: the component's navigation states, as the manager keeps them
+    base::math::CVector3D navigation_target = {};  // 0x40
+    bool state_requested = false;  // 0x4c
+    bool was_ignored = false;  // 0x4d
+    bool ignored = false;  // 0x4e
+    base::global::CStrId ignore_node;  // 0x50
+    base::math::CVector3D ignore_node_start;  // 0x58
+    f32 ignore_time;  // 0x64
+    MovementListener movement_listener;  // 0x68
+    NavigationListener navigation_listener;  // 0x88
+    CCharClassAINavigationComponent* ai_navigation_def;  // 0xa8
+    NavigationSlot* navigation_slot = nullptr;  // 0xb0
 };
 static_assert(sizeof(CAINavigationComponent) == 0xb8, "CAINavigationComponent size");
 #pragma GCC diagnostic push

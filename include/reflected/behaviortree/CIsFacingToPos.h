@@ -32,7 +32,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIsFacingToPos() override;
     base::global::CStrId sPos;  // 0x38
-    base::math::CVector3D pos = {};  // 0x40: the position sPos named at the last test
+    base::math::CVector3D pos = {};  // 0x40
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CIsFacingToPos) == 0x50, "behaviortree::CIsFacingToPos size");

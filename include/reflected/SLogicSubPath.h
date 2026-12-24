@@ -31,9 +31,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SLogicSubPath() override;
     base::global::CRntVector<SLogicPathNode> tNodes;  // 0x8
-    bool bounds_dirty;  // 0x30: whether the bounds must be worked out again
-    base::math::CVector3D bounds_min;  // 0x34: the least corner of the box around its nodes
-    base::math::CVector3D bounds_max;  // 0x40: the greatest corner of that box
+    bool bounds_dirty;  // 0x30
+    base::math::CVector3D bounds_min;  // 0x34
+    base::math::CVector3D bounds_max;  // 0x40
 };
 static_assert(sizeof(SLogicSubPath) == 0x50, "SLogicSubPath size");
 #pragma GCC diagnostic push

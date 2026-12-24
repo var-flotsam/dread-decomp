@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimationNavMeshItemComponent() override;
-    CCharClassAnimationNavMeshItemComponent* animation_nav_mesh_item_def;  // 0x1c0: the component's definition, or null when it is of another class
-    bool refreshed_at_end = false;  // 0x1c8: whether the occluders have been refreshed for the end of the animation
+    CCharClassAnimationNavMeshItemComponent* animation_nav_mesh_item_def;  // 0x1c0
+    bool refreshed_at_end = false;  // 0x1c8
 };
 static_assert(sizeof(CAnimationNavMeshItemComponent) == 0x1d0, "CAnimationNavMeshItemComponent size");
 #pragma GCC diagnostic push

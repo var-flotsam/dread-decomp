@@ -37,9 +37,9 @@ public:
     base::global::CStrId sLevelName;  // 0x540
     base::global::CStrId sScenarioName;  // 0x548
     base::global::CStrId sTargetSpawnPoint;  // 0x550
-    base::global::CStrId target_scenario;  // 0x558: the scenario the teleporter goes to
-    base::global::CStrId target_spawn_point;  // 0x560: the spawn point of target_scenario where the player appears (named after sTargetSpawnPoint)
-    AnimationListener animation_listener;  // 0x568: its registration with the player's animation component
+    base::global::CStrId target_scenario;  // 0x558
+    base::global::CStrId target_spawn_point;  // 0x560
+    AnimationListener animation_listener;  // 0x568
     ETeleporterColorSphere eTeleporterColorSphere;  // 0x588
     CGameLink<CEntity> wpFrozenPlatform;  // 0x590
 };

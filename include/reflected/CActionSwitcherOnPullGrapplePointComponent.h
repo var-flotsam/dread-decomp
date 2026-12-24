@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActionSwitcherOnPullGrapplePointComponent() override;
-    CCharClassActionSwitcherOnPullGrapplePointComponent* action_switcher_on_pull_grapple_point_def;  // 0x90: the component's definition, or null when it is of another class
-    bool action_switched = false;  // 0x98: whether sActionOnPull has been sent
+    CCharClassActionSwitcherOnPullGrapplePointComponent* action_switcher_on_pull_grapple_point_def;  // 0x90
+    bool action_switched = false;  // 0x98
     base::global::CStrId sActionOnPull;  // 0xa0
 };
 static_assert(sizeof(CActionSwitcherOnPullGrapplePointComponent) == 0xa8, "CActionSwitcherOnPullGrapplePointComponent size");

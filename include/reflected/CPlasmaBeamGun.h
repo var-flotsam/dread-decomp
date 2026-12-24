@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlasmaBeamGun() override;
-    bool blast_damages_hit_actor;  // 0x1880: whether the blast of a diffusion shot also damages the actor the shot itself hit: a shot clears it, and slots 0x170 and 0x178 set it when they report a hit
+    bool blast_damages_hit_actor;  // 0x1880
 };
 static_assert(sizeof(CPlasmaBeamGun) == 0x1888, "CPlasmaBeamGun size");
 #pragma GCC diagnostic push

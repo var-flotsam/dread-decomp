@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CModelInstanceComponent() override;
     base::global::CFilePathStrId sModelPath;  // 0x48
-    u64 instance_id = 0xffffffff;  // 0x50: the id of the model's instance in the render manager, or 0xffffffff
+    u64 instance_id = 0xffffffff;  // 0x50
     base::math::CVector3D vScale;  // 0x58
 };
 static_assert(sizeof(CModelInstanceComponent) == 0x68, "CModelInstanceComponent size");

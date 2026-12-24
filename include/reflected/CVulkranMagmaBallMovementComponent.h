@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CVulkranMagmaBallMovementComponent() override;
-    CCharClassVulkranMagmaBallMovementComponent* vulkran_magma_ball_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
+    CCharClassVulkranMagmaBallMovementComponent* vulkran_magma_ball_movement_def;  // 0x5d0
 };
 static_assert(sizeof(CVulkranMagmaBallMovementComponent) == 0x5d8, "CVulkranMagmaBallMovementComponent size");
 #pragma GCC diagnostic push

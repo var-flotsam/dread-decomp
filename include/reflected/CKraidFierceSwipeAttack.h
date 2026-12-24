@@ -29,9 +29,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidFierceSwipeAttack() override;
-    // Documented unknown: zeroed and copied; nothing found uses it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x30;  // 0x30
-    AnimationListener animation_listener;  // 0x38: listens to the owner's animation component while the attack runs
+    AnimationListener animation_listener;  // 0x38
 };
 static_assert(sizeof(CKraidFierceSwipeAttack) == 0x58, "CKraidFierceSwipeAttack size");
 #pragma GCC diagnostic push

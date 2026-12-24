@@ -29,11 +29,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScrollMenuEntryItemRenderer() override;
-    GUI::CButton* button = nullptr;  // 0x230: the child that shows the entry
-    base::LinkedList<GUI::CLabel*> value_labels;  // 0x238: the labels that show the entry's value
-    GUI::CSprite* left_sprite = nullptr;  // 0x268: the first of the two sprites beside the value
-    GUI::CSprite* right_sprite = nullptr;  // 0x270: the second of the two sprites beside the value
-    bool entry_enabled = true;  // 0x278: the entry can be used
+    GUI::CButton* button = nullptr;  // 0x230
+    base::LinkedList<GUI::CLabel*> value_labels;  // 0x238
+    GUI::CSprite* left_sprite = nullptr;  // 0x268
+    GUI::CSprite* right_sprite = nullptr;  // 0x270
+    bool entry_enabled = true;  // 0x278
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CScrollMenuEntryItemRenderer) == 0x280, "GUI::CScrollMenuEntryItemRenderer size");

@@ -30,11 +30,11 @@ public:
     f32 fMaxEnergy;  // 0x40
     f32 fEnergy;  // 0x44
     bool bSpecialEnergyLocked;  // 0x48
-    bool recovering = true;  // 0x49: whether the energy comes back by itself
-    f32 time_since_use = 0.0f;  // 0x4c: the time counted since energy was last spent, towards fTimeToStartEnergyRecover
-    f32 recover_time_moving;  // 0x50: how long all the energy takes to come back while the owner moves or makes noise (named after fTimeToRecoverAllEnergy)
-    f32 recover_time_still;  // 0x54: how long all the energy takes to come back while the owner neither moves nor makes noise (named after fTimeToRecoverAllEnergyOpticalCamuflageNotMoving)
-    base::DeferredSet<SpecialEnergyCallback> on_energy_changed;  // 0x58: who is told when the energy or its maximum changes
+    bool recovering = true;  // 0x49
+    f32 time_since_use = 0.0f;  // 0x4c
+    f32 recover_time_moving;  // 0x50
+    f32 recover_time_still;  // 0x54
+    base::DeferredSet<SpecialEnergyCallback> on_energy_changed;  // 0x58
 };
 static_assert(sizeof(CSpecialEnergyComponent) == 0xd8, "CSpecialEnergyComponent size");
 #pragma GCC diagnostic push

@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAreaSoundComponent() override;
-    SoundListener sound_listener;  // 0xad0: hears that the sounds are over
-    base::snd::SoundHandle enter_sound;  // 0xad8: the playing sOnEnterSound
-    base::snd::SoundHandle loop_sound;  // 0xae8: the playing sLoopSound
-    base::snd::SoundHandle exit_sound;  // 0xaf8: the playing sOnExitSound
+    SoundListener sound_listener;  // 0xad0
+    base::snd::SoundHandle enter_sound;  // 0xad8
+    base::snd::SoundHandle loop_sound;  // 0xae8
+    base::snd::SoundHandle exit_sound;  // 0xaf8
     base::global::CFilePathStrId sOnEnterSound;  // 0xb08
     base::global::CFilePathStrId sLoopSound;  // 0xb10
     base::global::CFilePathStrId sOnExitSound;  // 0xb18

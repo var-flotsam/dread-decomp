@@ -44,22 +44,22 @@ public:
     GUI::DisplayState derived_state;  // 0x38: the display state composed with the parent's
     GUI::DisplayState local_state;  // 0x78: the object's own display state
     base::global::CRntDictionary<u32, GUI::EventHandlerList*> event_handlers;  // 0xb8: the Lua event handlers by event kind, each a pointer to the list of that kind's handlers (the list's class's name is inferred too: the 0x30-byte list has no reflection, RTTI or string)
-    base::FixedVector<GUI::DisplayObjectEffect*, 3> effects;  // 0x100: the display object's blink and fade effects, which it owns (their base class's name is inferred too: neither kind's class has reflection, RTTI or a string)
+    base::FixedVector<GUI::DisplayObjectEffect*, 3> effects;  // 0x100
     GUI::CDisplayObject* parent = nullptr;  // 0x120: the container the object is a child of, a GUI::CDisplayObjectContainer, declared through its base (data/class_member_types.csv says why)
     GUI::DisplayObjectStateMachine* state_object = nullptr;  // 0x128: the state machine whose current state the State property names and sets (its class's name is inferred too: the class has no reflection, RTTI or string)
     base::global::CStrId sID;  // 0x130
-    s32 FocusIdx;  // 0x138: the constructor leaves it unset
+    s32 FocusIdx;  // 0x138
     s32 sort_key = 0;  // 0x13c: the place the object was given in the drawing order
     s32 sort_key_override;  // 0x140: the drawing order the object was given in place of sort_key, INT32_MAX when none (named after the reflected function SetSortKeyOverride); the constructor leaves it unset
-    u32 change_flags = 0xffffffffu;  // 0x144: what changed since vf_0x90 last ran, which clears it, a bit per kind; composing the derived state adds all the parent's bits but the size's, and also sets the position's in some cases
-    base::spatial::CPolygon2D* clickable_area_shape = nullptr;  // 0x148: the shape the object is clicked in, when it has one (its class is the value type of GUI::CGUIManager::ShapeContainer's reflected mapShapes)
+    u32 change_flags = 0xffffffffu;  // 0x144
+    base::spatial::CPolygon2D* clickable_area_shape = nullptr;  // 0x148
     base::global::CRntString ClickableAreaShapeID;  // 0x150
     bool initialized = false;  // 0x180: whether Init has run and Release has not
     bool Focusable = false;  // 0x181
     bool DragDropEnabled = false;  // 0x182
     bool derived_state_stale = true;  // 0x183: derived_state must be composed again
     bool dirty = true;  // 0x184: the object changed since vf_0x60 last ran
-    bool Autosize;  // 0x185: the constructor leaves it unset
+    bool Autosize;  // 0x185
     bool sort_key_changed = true;  // 0x186: sort_key or sort_key_override was set since vf_0x68 last ran
     bool queued_for_update = false;  // 0x187: the object is in the GUI root's list of objects to update
     bool keep_updating = false;  // 0x188: while set, the GUI root updates the object every frame even when nothing changed

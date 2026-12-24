@@ -31,19 +31,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerDescriptionComposition() override;
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x230: the callbacks of those who wait for the composition to close
-    bool changing = false;  // 0x2b0: the composition is being shown or hidden
-    WeakHandle* previous_focus = nullptr;  // 0x2b8: a weak handle to the object that had the focus before
-    GUI::CDisplayObject* scroll_bar = nullptr;  // 0x2c0: the object PopUpComposition.Content.ScrollBarComposition
-    GUI::CDisplayObject* scroll_bar_track = nullptr;  // 0x2c8: the object Bar of scroll_bar
-    GUI::CDisplayObject* scroll_bar_handle = nullptr;  // 0x2d0: the object Handle of scroll_bar
-    GUI::CLabel* description_label = nullptr;  // 0x2d8: the object PopUpComposition.Content.DescriptionLabel
-    f32 scroll_step;  // 0x2e0: how far the handle moves for one line
-    GUI::CLabel* continue_down_label;  // 0x2e8: the object PopUpComposition.Content.ContinueDown
-    GUI::CLabel* continue_up_label;  // 0x2f0: the object PopUpComposition.Content.ContinueUp
-    base::DeferredCallback<bool> hide_finished;  // 0x2f8: called once the state OnHide has played
-    base::DeferredCallback<bool> show_finished;  // 0x310: called once the state OnShow has played
-    s32 music_preset = 0x4f;  // 0x328: what the music plays while the composition is shown, 0x4f for nothing
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x230
+    bool changing = false;  // 0x2b0
+    WeakHandle* previous_focus = nullptr;  // 0x2b8
+    GUI::CDisplayObject* scroll_bar = nullptr;  // 0x2c0
+    GUI::CDisplayObject* scroll_bar_track = nullptr;  // 0x2c8
+    GUI::CDisplayObject* scroll_bar_handle = nullptr;  // 0x2d0
+    GUI::CLabel* description_label = nullptr;  // 0x2d8
+    f32 scroll_step;  // 0x2e0
+    GUI::CLabel* continue_down_label;  // 0x2e8
+    GUI::CLabel* continue_up_label;  // 0x2f0
+    base::DeferredCallback<bool> hide_finished;  // 0x2f8
+    base::DeferredCallback<bool> show_finished;  // 0x310
+    s32 music_preset = 0x4f;  // 0x328
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CPowerDescriptionComposition) == 0x330, "GUI::CPowerDescriptionComposition size");

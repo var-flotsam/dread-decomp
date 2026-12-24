@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSluggerGoToPlatformEdgeAction() override;
-    base::math::CVector3D goal = {};  // 0x2c: the end of the platform the owner is sent to
-    base::math::CVector3D goal_facing = {};  // 0x38: the direction the owner is to face at goal
-    NavigationCallback arrival_callback = {};  // 0x48: called by the navigation when the owner has got to goal
-    base::math::CVector3D lost_target_offset = {};  // 0x58: the offset from a position the AI component keeps to the target, once the path to it is not clear; zero while clear
+    base::math::CVector3D goal = {};  // 0x2c
+    base::math::CVector3D goal_facing = {};  // 0x38
+    NavigationCallback arrival_callback = {};  // 0x48
+    base::math::CVector3D lost_target_offset = {};  // 0x58
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSluggerGoToPlatformEdgeAction) == 0x68, "behaviortree::CSluggerGoToPlatformEdgeAction size");

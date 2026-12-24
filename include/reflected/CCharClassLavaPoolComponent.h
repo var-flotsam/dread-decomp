@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassLavaPoolComponent() override;
-    // Documented unknown: a file path that nothing found sets or reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CFilePathStrId field_0x80;  // 0x80
     f32 fDamagePerTime;  // 0x88
     f32 fInBetweenDamageTime;  // 0x8c

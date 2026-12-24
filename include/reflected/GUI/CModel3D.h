@@ -31,35 +31,35 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CModel3D() override;
-    bool entity_stale = true;  // 0x189: the entity must be made again
+    bool entity_stale = true;  // 0x189
     f32 AutorotateVelocity;  // 0x18c
     f32 DefaultCenterToFloorDist;  // 0x190
     bool ApplyScaleToEntities;  // 0x194
-    u32 pending_entity = 3;  // 0x198: which entity slot 0x230 is to make: 0 EntityDefCharClass's, 1 one with the inline model (nothing found asks for that), 3 none
+    u32 pending_entity = 3;  // 0x198
     base::global::CStrId EntityDefCharClass;  // 0x1a0
-    // Documented unknown: set by the constructor, and nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x1a8 = true;  // 0x1a8
     base::global::CRntString InlineDefModelPath;  // 0x1b0
     base::global::CRntString InlineDefAnimPath;  // 0x1e0
-    bool inline_def_set = false;  // 0x210: InlineDefModelPath or InlineDefAnimPath was set
-    CCharClass* custom_char_class = nullptr;  // 0x218: the character class Model3DCustomCC, a counted reference
+    bool inline_def_set = false;  // 0x210
+    CCharClass* custom_char_class = nullptr;  // 0x218
     f32 DistanceInterpSpeed;  // 0x220
-    f32 model_distance;  // 0x224: how far back the model stands now
+    f32 model_distance;  // 0x224
     f32 CurrentModelDistance;  // 0x228
     f32 MinModelDistance;  // 0x22c
     f32 MaxModelDistance;  // 0x230
     f32 HeightInterpSpeed;  // 0x234
     f32 RotationInterpSpeed;  // 0x238
-    f32 model_rotation;  // 0x23c: the angle the model is turned to now, -10000 before the first one
+    f32 model_rotation;  // 0x23c
     f32 PosOffsetX;  // 0x240
     f32 PosOffsetY;  // 0x244
     f32 PosOffsetZ;  // 0x248
-    base::math::CVector3D entity_offset;  // 0x24c: a second offset of the entity's place, zeroed for each entity
-    bool snap_entity;  // 0x258: the entity is to be put in its place at once
-    CEntity* entity = nullptr;  // 0x260: the entity shown
-    base::global::CStrId idle_action;  // 0x268: the action the entity is to play now and then; nothing found sets it
-    f32 idle_action_delay = -1.0f;  // 0x270: how long the entity waits before idle_action
-    f32 idle_action_time = -1.0f;  // 0x274: how long the entity has waited
+    base::math::CVector3D entity_offset;  // 0x24c
+    bool snap_entity;  // 0x258
+    CEntity* entity = nullptr;  // 0x260
+    base::global::CStrId idle_action;  // 0x268
+    f32 idle_action_delay = -1.0f;  // 0x270
+    f32 idle_action_time = -1.0f;  // 0x274
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CModel3D) == 0x278, "GUI::CModel3D size");

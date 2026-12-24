@@ -33,10 +33,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBigFistChangeToCombatAction() override;
-    CAIComponent* ai;  // 0x30: the owner's AI component; unset in the original until the first start
-    CAnimationComponent* animation = nullptr;  // 0x38: the owner's animation component
-    AnimationListener animation_listener;  // 0x40: listens to the owner's animation component for the end of the animation sent
-    bool animation_ended;  // 0x60: whether the animation that changes the behaviour to combat has ended; unset in the original until the first start
+    CAIComponent* ai;  // 0x30
+    CAnimationComponent* animation = nullptr;  // 0x38
+    AnimationListener animation_listener;  // 0x40
+    bool animation_ended;  // 0x60
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CBigFistChangeToCombatAction) == 0x68, "behaviortree::CBigFistChangeToCombatAction size");

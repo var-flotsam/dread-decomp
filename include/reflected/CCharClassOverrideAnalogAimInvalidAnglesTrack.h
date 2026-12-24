@@ -27,9 +27,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassOverrideAnalogAimInvalidAnglesTrack() override;
     f32 fMinInvaligAngle;  // 0x18
-    f32 min_invalid_angle;  // 0x1c: fMinInvaligAngle in radians
+    f32 min_invalid_angle;  // 0x1c
     f32 fMaxInvaligAngle;  // 0x20
-    f32 max_invalid_angle;  // 0x24: fMaxInvaligAngle in radians
+    f32 max_invalid_angle;  // 0x24
 };
 static_assert(sizeof(CCharClassOverrideAnalogAimInvalidAnglesTrack) == 0x28, "CCharClassOverrideAnalogAimInvalidAnglesTrack size");
 #pragma GCC diagnostic push

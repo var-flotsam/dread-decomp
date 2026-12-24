@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMorphBallMovement() override;
-    f32 max_y_collision_normal_to_be_floor_as_ball = 1.0f;  // 0x98: fMaxYCollisionNormalToBeFloor as it is for the ball
+    f32 max_y_collision_normal_to_be_floor_as_ball = 1.0f;  // 0x98
     f32 fSlopeExitFrictionFactorTime;  // 0x9c
     f32 fSlopeExitFrictionFactor;  // 0xa0
     base::global::CStrId sSlopeAccelerationFunction;  // 0xa8

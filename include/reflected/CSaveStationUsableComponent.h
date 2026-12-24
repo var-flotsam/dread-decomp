@@ -31,15 +31,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSaveStationUsableComponent() override;
-    base::snd::SoundHandle save_sound;  // 0x540: the save sound while it plays
-    bool game_saved = false;  // 0x550: whether the save asked for has been written
-    f32 level_music_wait_time = 0.0f;  // 0x554: the time spent waiting to start the level music
-    f32 save_time = 0.0f;  // 0x558: the time since the save began
-    // Documented unknown: a number the constructor sets to 0.5; nothing else found touches it (data/documented_unknowns.csv)
+    base::snd::SoundHandle save_sound;  // 0x540
+    bool game_saved = false;  // 0x550
+    f32 level_music_wait_time = 0.0f;  // 0x554
+    f32 save_time = 0.0f;  // 0x558
+    // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x55c = 0.5f;  // 0x55c
-    bool can_use = true;  // 0x560: whether the station can be used now
-    f32 cube_map_intensity = 1.0f;  // 0x564: the cube map's intensity as it was when the station was enabled, given back when it is disabled (named after CCubeMapComponent's intensity)
-    bool use_started = false;  // 0x568: whether the use has begun
+    bool can_use = true;  // 0x560
+    f32 cube_map_intensity = 1.0f;  // 0x564
+    bool use_started = false;  // 0x568
 };
 static_assert(sizeof(CSaveStationUsableComponent) == 0x570, "CSaveStationUsableComponent size");
 #pragma GCC diagnostic push

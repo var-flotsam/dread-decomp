@@ -31,11 +31,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerGeneratorComponent() override;
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80: what the blackboard keeps of the generator
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80
     CGameLink<CEntity> wpPowerGeneratorUsable;  // 0xb8
     CGameLink<CEntity> wpPowerGeneratorUsablePlatform;  // 0xf8
-    bool used;  // 0x138: whether the generator has been used
-    AnimationListener animation_listener;  // 0x140: its registration with an animation component
+    bool used;  // 0x138
+    AnimationListener animation_listener;  // 0x140
 };
 static_assert(sizeof(CPowerGeneratorComponent) == 0x160, "CPowerGeneratorComponent size");
 #pragma GCC diagnostic push

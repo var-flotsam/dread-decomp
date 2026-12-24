@@ -30,12 +30,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidAcidBlobsAttack() override;
-    CCharClassKraidAcidBlobsAttack* kraid_acid_blobs_char_class;  // 0x30: char_class as the attack's own type
-    bool launching;  // 0x38: whether the blobs are being launched
-    f32 time_since_launch;  // 0x3c: the time since the last blob; negative before the first
-    f32 launching_time;  // 0x40: how long blobs have been launched
-    s32 pattern;  // 0x44: the index of the launch pattern in use
-    s32 next_blob;  // 0x48: the index of the next blob in that pattern
+    CCharClassKraidAcidBlobsAttack* kraid_acid_blobs_char_class;  // 0x30
+    bool launching;  // 0x38
+    f32 time_since_launch;  // 0x3c
+    f32 launching_time;  // 0x40
+    s32 pattern;  // 0x44
+    s32 next_blob;  // 0x48
 };
 static_assert(sizeof(CKraidAcidBlobsAttack) == 0x50, "CKraidAcidBlobsAttack size");
 #pragma GCC diagnostic push

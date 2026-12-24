@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassShootActivatorHidrogigaComponent() override;
-    // Documented unknown: the last bytes of the class, their type unknown (u64 stands for them); nothing found touches them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x128;  // 0x128
 };
 static_assert(sizeof(CCharClassShootActivatorHidrogigaComponent) == 0x130, "CCharClassShootActivatorHidrogigaComponent size");

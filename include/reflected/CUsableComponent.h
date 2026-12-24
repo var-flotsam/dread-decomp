@@ -48,7 +48,7 @@ public:
     WeakHandle* user;  // 0xe8: a weak reference to the actor using the usable
     bool use_timed;  // 0xf0: whether the use lasts fUseTime
     f32 use_time_left;  // 0xf4: the time left before a timed use is done (named after fUseTime)
-    bool discovered;  // 0xf8: whether the usable counts as discovered, saved to the blackboard as "Discovered"
+    bool discovered;  // 0xf8
     bool finds_cube_map;  // 0xf9: whether the usable looks up the cube map component linked with its owner
     bool activated;  // 0xfa: whether the usable has been activated, the state the reflected function Activate sets
     bool enabled;  // 0xfb: cleared to keep the usable from being used (named after the blackboard property Disabled)
@@ -58,7 +58,7 @@ public:
     std::array<base::CallbackState, 7> states;  // 0x1b0: the states of state_machine
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x4c0: the blackboard ids of the unit's registered properties, as in CActivatableComponent
     bool deactivate_abilities;  // 0x4f8: whether the player's abilities are still to be deactivated for the use (named after the reflected function DeactivateAllAbilities)
-    CCharClassUsableComponent* usable_def;  // 0x500: the component's definition, or null when it is of another class
+    CCharClassUsableComponent* usable_def;  // 0x500
     bool facing_right;  // 0x508: whether the player faces right while they discover the usable, for the use that follows to pick its animation by
     WeakHandle* cube_map;  // 0x510: a weak reference to the cube map component linked with the owner, found when finds_cube_map is set
     TimelineListener timeline_listener;  // 0x518: listens to the owner's timeline component for the end of the "discover" timeline, after which the usable is discovered
