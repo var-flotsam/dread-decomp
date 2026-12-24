@@ -60,8 +60,6 @@ struct UnkListB_l291390 : base::UnkVtableList<UnkNode30_l291390> {
     }
 };
 
-void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, UnkListA_l291390* list, void* extra,
-                   f32 value);
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {

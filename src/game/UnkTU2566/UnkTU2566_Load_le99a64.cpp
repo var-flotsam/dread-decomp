@@ -81,7 +81,7 @@ void fn_7100e99a64(UnkMinimapOwner_le99a64* self) {
                 table)) {
             for (UnkRecordIter_le99a64 it(table->keys, table->values); it.ref.index != table->keys + table->count;
                  ++it.ref.index, ++it.ref.element) {
-                fn_7100ea09a0(reinterpret_cast<UnkMinimapOwner*>(self), Element(it), 1);
+                fn_7100ea09a0(reinterpret_cast<UnkMinimapManager_e9336c*>(self), Element(it), 1);
                 s32 next = *Key(it) + 1;
                 table->next_key = table->next_key > next ? table->next_key : next;
             }

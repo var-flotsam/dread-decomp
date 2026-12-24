@@ -52,6 +52,61 @@ struct UnkColor4 {
     f32 a;
 };
 
+// Sixteen words (a matrix by their number), a point and a flag, all zero when built.
+struct UnkBillboardFrame {
+    f32 field_0x0[16];
+    f32 field_0x40[3];
+    bool field_0x4c;
+
+    UnkBillboardFrame() {
+        for (f32& f : field_0x0)
+            f = 0.0f;
+        for (f32& f : field_0x40)
+            f = 0.0f;
+        field_0x4c = false;
+    }
+};
+
+// The state at +0x22c: a flag, the frame and three pairs of which the second starts at 1.
+struct UnkBillboardState {
+    bool field_0x0;
+    UnkBillboardFrame frame;  // 0x4
+    u32 field_0x54;
+    f32 field_0x58[6];
+};
+static_assert(sizeof(UnkBillboardState) == 0x70, "UnkBillboardState placeholder layout");
+
+// The parameters at +0x2a0: a scale pair of 1, five zero floats and a count of 1.
+struct UnkBillboardParams {
+    u64 field_0x0;
+    u32 field_0x8;
+    f32 field_0xc[7];
+    u32 field_0x28;
+    u32 field_0x2c[5];
+
+    void Reset() {
+        field_0x0 = 0;
+        field_0x8 = 0;
+        field_0xc[0] = 1.0f;
+        field_0xc[1] = 1.0f;
+        field_0xc[2] = 0.0f;
+        field_0xc[3] = 0.0f;
+        field_0xc[4] = 0.0f;
+        field_0xc[5] = 0.0f;
+        field_0xc[6] = 0.0f;
+        field_0x28 = 1;
+        for (u32& w : field_0x2c)
+            w = 0;
+    }
+};
+static_assert(sizeof(UnkBillboardParams) == 0x40, "UnkBillboardParams placeholder layout");
+
+// Two floats set together.
+struct UnkBillboardPair {
+    f32 a;
+    f32 b;
+};
+
 struct UnkBillboard {
     u32 field_0x0;  // 0x800 once built
     u32 field_0x4;  // 1 once built
@@ -66,19 +121,9 @@ struct UnkBillboard {
     UnkBillboardDrawable drawable;  // +0x80
     UnkBillboardMaterial* material;  // +0x1a8
     UnkBillboardPart part;           // +0x1b0
-    u8 block_0x1d0[0x5d];  // zeroed as a block (fn_71001b7550 sets the word at +0x1dc)
-    u8 pad_0x22d[0x3];
-    u64 field_0x230[8];
-    u8 block_0x270[0xd];  // zeroed as a block
-    u8 pad_0x27d[0x3];
-    u32 field_0x280;
-    f32 field_0x284[6];
-    u8 pad_0x29c[0x4];
-    u64 field_0x2a0;
-    u32 field_0x2a8;
-    f32 field_0x2ac[7];
-    u32 field_0x2c8;
-    u32 field_0x2cc[5];
+    u8 block_0x1d0[0x5c];  // zeroed as a block (fn_71001b7550 sets the word at +0x1dc)
+    UnkBillboardState state;    // +0x22c
+    UnkBillboardParams params;  // +0x2a0
     u64 field_0x2e0;  // the material's +0x390
     CStrId field_0x2e8;  // the material's id
     u64 field_0x2f0;
@@ -87,7 +132,9 @@ struct UnkBillboard {
     UnkColor4 field_0x30c;
     UnkColor4 field_0x31c;
     f32 field_0x32c[6];
-    f32 field_0x344[5];
+    UnkBillboardPair field_0x344;
+    UnkBillboardPair field_0x34c;
+    f32 field_0x354;
     u64 field_0x358;
     u64 field_0x360;
     u64 field_0x368;
@@ -108,8 +155,8 @@ struct UnkBillboard {
     }
 };
 static_assert(__builtin_offsetof(UnkBillboard, material) == 0x1a8, "UnkBillboard placeholder layout");
-static_assert(__builtin_offsetof(UnkBillboard, field_0x230) == 0x230, "UnkBillboard placeholder layout");
-static_assert(__builtin_offsetof(UnkBillboard, field_0x2a0) == 0x2a0, "UnkBillboard placeholder layout");
+static_assert(__builtin_offsetof(UnkBillboard, state) == 0x22c, "UnkBillboard placeholder layout");
+static_assert(__builtin_offsetof(UnkBillboard, params) == 0x2a0, "UnkBillboard placeholder layout");
 static_assert(__builtin_offsetof(UnkBillboard, field_0x2e8) == 0x2e8, "UnkBillboard placeholder layout");
 static_assert(__builtin_offsetof(UnkBillboard, field_0x358) == 0x358, "UnkBillboard placeholder layout");
 static_assert(sizeof(UnkBillboard) == 0x378, "UnkBillboard placeholder layout");
@@ -149,11 +196,6 @@ static inline void InitEmpty(CStrId* id) {
 
 // The constructor: the header words, the sphere, the drawable and its part, zeroed state with a few
 // scales of 1, the empty material id, default colours, then the shared values on first use.
-// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with
-// full coverage (2026-12-04); owes a match. The stores between +0x1d0 and +0x2ef (after the part is built) and those
-// after the empty id come in another order and are paired and merged differently (for example
-// +0x2ac..+0x2ef from one base register in the original); between each pair of calls the same
-// bytes get the same values (660 B original, 664 B here).
 void fn_71001b4aac(UnkBillboard* self) {
     self->field_0x0 = 0;
     self->field_0x4 = 0;
@@ -167,28 +209,17 @@ void fn_71001b4aac(UnkBillboard* self) {
     self->material = nullptr;
     fn_7100196e64(&self->part, &self->drawable, nullptr, nullptr);
     memset(self->block_0x1d0, 0, sizeof(self->block_0x1d0));
-    for (u64& w : self->field_0x230)
-        w = 0;
-    memset(self->block_0x270, 0, sizeof(self->block_0x270));
-    self->field_0x280 = 0;
-    self->field_0x284[0] = 0.0f;
-    self->field_0x284[1] = 0.0f;
-    self->field_0x284[2] = 1.0f;
-    self->field_0x284[3] = 0.0f;
-    self->field_0x284[4] = 0.0f;
-    self->field_0x284[5] = 0.0f;
-    self->field_0x2a0 = 0;
-    self->field_0x2a8 = 0;
-    self->field_0x2ac[0] = 1.0f;
-    self->field_0x2ac[1] = 1.0f;
-    self->field_0x2ac[2] = 0.0f;
-    self->field_0x2ac[3] = 0.0f;
-    self->field_0x2ac[4] = 0.0f;
-    self->field_0x2ac[5] = 0.0f;
-    self->field_0x2ac[6] = 0.0f;
-    self->field_0x2c8 = 1;
-    for (u32& w : self->field_0x2cc)
-        w = 0;
+    UnkBillboardState& state = self->state;
+    state.field_0x0 = false;
+    state.frame = UnkBillboardFrame();
+    state.field_0x54 = 0;
+    state.field_0x58[0] = 0.0f;
+    state.field_0x58[1] = 0.0f;
+    state.field_0x58[2] = 1.0f;
+    state.field_0x58[3] = 0.0f;
+    state.field_0x58[4] = 0.0f;
+    state.field_0x58[5] = 0.0f;
+    self->params.Reset();
     self->field_0x2e0 = 0;
     InitEmpty(&self->field_0x2e8);
     self->field_0x2f0 = 0;
@@ -196,13 +227,15 @@ void fn_71001b4aac(UnkBillboard* self) {
     self->field_0x2fc = {1.0f, 1.0f, 1.0f, 1.0f};
     self->field_0x30c = {0.5f, 0.5f, 0.5f, 0.8f};
     self->field_0x31c = {1.0f, 1.0f, 1.0f, 1.0f};
-    for (f32& f : self->field_0x32c)
-        f = 0.0f;
-    self->field_0x344[0] = 1.0f;
-    self->field_0x344[1] = 0.0f;
-    self->field_0x344[2] = 1.0f;
-    self->field_0x344[3] = 0.0f;
-    self->field_0x344[4] = 1.0f;
+    self->field_0x32c[0] = 0.0f;
+    self->field_0x32c[1] = 0.0f;
+    self->field_0x32c[2] = 0.0f;
+    self->field_0x32c[3] = 0.0f;
+    self->field_0x32c[4] = 0.0f;
+    self->field_0x32c[5] = 0.0f;
+    self->field_0x344 = {1.0f, 0.0f};
+    self->field_0x34c = {1.0f, 0.0f};
+    self->field_0x354 = 1.0f;
     self->field_0x358 = 0;
     self->field_0x360 = 0;
     self->field_0x368 = 0;

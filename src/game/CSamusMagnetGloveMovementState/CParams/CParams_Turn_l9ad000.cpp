@@ -55,7 +55,8 @@ struct UnkMagnetUpdate_l9ad000 {
     Transform placement;  // 0x4
 };
 
-bool fn_71009ae460(UnkMagnetState_l9ad000* self, void* a, ActionInsertRequest* request, void* b);
+struct UnkMagnetState_l9ae460;
+bool fn_71009ae460(UnkMagnetState_l9ae460* self, const CVector2D* dir, ActionInsertRequest* request, u32* outHandle);
 
 // Lets the track of class `getter` fill the request in while the animation has a force-default track; a request left
 // without an action gets `fallback`.
@@ -147,7 +148,9 @@ bool fn_71009ad000(UnkMagnetState_l9ad000* self, const CVector2D* direction, con
                 return true;
             }
         }
-        *turned = fn_71009ae460(self, self->field_0x260, request, self->field_0x250);
+        *turned = fn_71009ae460(reinterpret_cast<UnkMagnetState_l9ae460*>(self),
+                                reinterpret_cast<const CVector2D*>(self->field_0x260), request,
+                                reinterpret_cast<u32*>(self->field_0x250));
     } else {
         request->action = up ? 0x60f368725a6a95a6 : 0xad5f5713df805081;
     }

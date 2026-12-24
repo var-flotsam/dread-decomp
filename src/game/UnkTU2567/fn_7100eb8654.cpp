@@ -4,6 +4,7 @@
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2566.h"
 #include "types.h"
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
@@ -56,7 +57,6 @@ static_assert(__builtin_offsetof(UnkModifier_eb8654, mode) == 0xc8, "UnkModifier
 static_assert(sizeof(UnkModifier_eb8654) == 0xd8, "UnkModifier_eb8654 layout");
 
 struct UnkMinimapModifiers;
-void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size);
 
 // Up to three modifiers, the count first.
 struct UnkModifiers_eb8654 {

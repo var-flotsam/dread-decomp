@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006f4668,968,drafts/game/CAINavigationComponent/fn_71006f4668.cpp,registers or order,95.0,12,lean-fam0a,registers only: owner pointer kept in x0 vs x8 at the track query; and the owner reload after the movement sto

@@ -13,6 +13,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CCharClassCollisionComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -762,7 +763,6 @@ struct UnkCharClassCollision_ovb0107 : ReflectedObject {
     bool field_0x89;
 };
 static_assert(__builtin_offsetof(UnkCharClassCollision_ovb0107, active) == 0x88, "layout");
-u32 fn_710079a8b8(UnkCharClassCollision_ovb0107* self, void* key);
 
 struct UnkLoadedShapeOwner_ovb0107 {
     virtual void vf_0x0();

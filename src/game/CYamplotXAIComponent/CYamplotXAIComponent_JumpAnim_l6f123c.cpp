@@ -79,8 +79,9 @@ struct UnkJumpInfo_l6f123c {
 };
 static_assert(__builtin_offsetof(UnkJumpInfo_l6f123c, anim) == 0x38, "layout");
 
-// Lowers `distance` to that of what is to one side of `place`.
-void fn_71006f19fc(UnkYamplotXAI_l6f123c* self, bool right, UnkVec2Result place, f32* distance);
+// Lowers `distance` by the length of the ground's sides from `place`, one way (0) or the other (1).
+struct UnkYamplotXAI_l6f19fc;
+bool fn_71006f19fc(UnkYamplotXAI_l6f19fc* self, u32 direction, UnkVec2Result place, f32* distance);
 
 // A box shape on the stack.
 struct UnkBoxShape_l6f123c {
@@ -212,9 +213,11 @@ void fn_71006f123c(UnkYamplotXAI_l6f123c* self, UnkJumpInfo_l6f123c* info, CStrI
                         {
                             f32 distance = 400.0f;
                             if (info->to.x > info->from.x)
-                                fn_71006f19fc(self, false, UnkVec2Result(x, y), &distance);
+                                fn_71006f19fc(reinterpret_cast<UnkYamplotXAI_l6f19fc*>(self), 0, UnkVec2Result(x, y),
+                                              &distance);
                             else
-                                fn_71006f19fc(self, true, UnkVec2Result(x, y), &distance);
+                                fn_71006f19fc(reinterpret_cast<UnkYamplotXAI_l6f19fc*>(self), 1, UnkVec2Result(x, y),
+                                              &distance);
                             by_wall = distance < 250.0f;
                         }
                         if (by_wall) {

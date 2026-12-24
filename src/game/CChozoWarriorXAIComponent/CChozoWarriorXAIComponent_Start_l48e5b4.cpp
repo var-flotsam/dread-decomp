@@ -33,8 +33,6 @@ struct UnkChozoXOwner_l48e5b4 {
     UnkShakernautCtrl_b53* ctrl;  // 0x220
 };
 
-void fn_71006e9778(UnkXParasiteAI* self, const s32* state, f32 time);
-
 // Puts the parasite into `state` for `time` seconds.
 inline void SetParasiteState(UnkXParasiteAI* parasite, s32 state, f32 time) {
     fn_71006e9778(parasite, &state, time);

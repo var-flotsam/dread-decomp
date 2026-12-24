@@ -1,0 +1,367 @@
+// CMorphBallMovement's unit: a bomb's explosion pushes the ball. The ball is thrown away from the surface it
+// holds on to (up when it holds on to none), sideways when the bomb is off its centre; in slow motion the
+// pushes in a row are scaled one by one, and the first counts for more the further the ground is below.
+// Names and layouts are placeholders.
+#include <math.h>
+
+
+#include "base/global/CStrId.h"
+#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
+#include "game/CAbilityShinespark.h"
+#include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkSlomoFlags.h"
+#include "game/UnkTU1428.h"
+#include "game/UnkTU2689.h"
+#include "game/UnkTU365.h"
+#include "game/UnkTU54.h"
+#include "game/UnkTimelineComponent.h"
+#include "game/UnkVec3fOps.h"
+#include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkBvhTree.h"
+#include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game_s2/WeakHandle.h"
+#include "types.h"
+
+using base::math::CVector2D;
+using base::math::CVector3D;
+using base::math::Vector3;
+
+struct UnkBallTunable_l9459b8;
+struct UnkInputComponent_l872690;
+struct UnkInputValueList_l872690;
+
+extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;
+__attribute__((visibility("hidden"))) extern char g_unk_71727394b8[];
+
+struct UnkMorphBall_aab8;
+struct UnkBombPush_l94b8b0;
+bool fn_710094b7c4(UnkBombPush_l94b8b0* self);
+base::math::Vector3 fn_710094aab8(UnkMorphBall_aab8* self, base::math::Vector3 dir);
+void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const UnkInputValueList_l872690* values,
+                   bool a, bool b, bool reset, bool clear);
+
+// A counted reference to a weak handle, released through the handle's virtual 0x10.
+struct UnkHitRef_l94b8b0 {
+    WeakHandle* ptr;
+
+    UnkHitRef_l94b8b0() : ptr(nullptr) {}
+    ~UnkHitRef_l94b8b0() {
+        if (WeakHandle* p = ptr) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+        }
+    }
+    bool IsAlive() const { return ptr && ptr->target; }
+};
+
+// The collision hit (0x48 bytes).
+struct UnkHit_l94b8b0 {
+    UnkHitRef_l94b8b0 object;
+    UnkHitRef_l94b8b0 field_0x8;
+    s32 id;
+    Vector3 point;
+    Vector3 direction;  // 0x20
+    Vector3 normal;     // 0x2c
+    u32 field_0x38;
+    u32 field_0x3c;
+    u32 field_0x40;
+
+    UnkHit_l94b8b0()
+        : id(-1), point(0.0f, 0.0f, 0.0f), direction(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
+          field_0x3c(0), field_0x40(0) {}
+};
+static_assert(sizeof(UnkHit_l94b8b0) == 0x48, "layout");
+
+// The hit query a sweep fills.
+struct UnkSweepQuery_l94b8b0 {
+    void** vtable;
+    UnkHit_l94b8b0 hit;
+    bool field_0x50;
+
+    UnkSweepQuery_l94b8b0() {
+        vtable = g_unk_7101a23590 + 2;
+        field_0x50 = false;
+    }
+    ~UnkSweepQuery_l94b8b0() { vtable = g_unk_7101a20ed8 + 2; }
+};
+
+struct UnkCollider_l94b8b0 {
+    u8 pad_0x0[0x158];
+    UnkShape* shape;  // 0x158
+};
+
+struct UnkBallActor_l94b8b0 {
+    u8 pad_0x0[0x38];
+    Transform xform;  // 0x38
+    u8 pad_0x94[0x1d8 - 0x94];
+    UnkInputComponent_l872690* input;  // 0x1d8
+    u8 pad_0x1e0[0x37c - 0x1e0];
+    f32 width;  // 0x37c
+};
+
+// How hard a bomb pushes: sideways and away from the surface.
+struct UnkPushForce_l94b8b0 {
+    f32 side;
+    f32 away;
+};
+
+struct UnkBombPush_l94b8b0 {
+    void** vtable;
+    u8 pad_0x8[0x30 - 0x8];
+    UnkBallActor_l94b8b0* actor;  // 0x30
+    u8 pad_0x38[0xf9 - 0x38];
+    bool airborne;  // 0xf9
+    u8 pad_0xfa[0x128 - 0xfa];
+    UnkHit_l94b8b0 contact;  // 0x128
+    u8 pad_0x170[0x1d8 - 0x170];
+    CVector3D velocity;  // 0x1d8
+    u8 pad_0x1e4[0x3b8 - 0x1e4];
+    UnkCollider_l94b8b0* collider;           // 0x3b8
+    UnkCollider_l94b8b0* override_collider;  // 0x3c0
+    u32 mask;                                // 0x3c8
+    u8 pad_0x3cc[0x2288 - 0x3cc];
+    u32 mode;  // 0x2288
+    u8 pad_0x228c[0x229c - 0x228c];
+    f32 jump_speed;  // 0x229c
+    u8 pad_0x22a0[0x23b1 - 0x22a0];
+    bool field_0x23b1;
+    u8 pad_0x23b2[0x23d6 - 0x23b2];
+    bool field_0x23d6;
+    bool field_0x23d7;
+    bool field_0x23d8;
+    u8 pad_0x23d9[0x23e0 - 0x23d9];
+    u8 input_values[8];  // 0x23e0
+    u8 pad_0x23e8[0x2538 - 0x23e8];
+    bool rolling;  // 0x2538
+    u8 pad_0x2539[0x255c - 0x2539];
+    bool pushed;  // 0x255c
+    u8 pad_0x255d[0x25f0 - 0x255d];
+    u32 push_count;  // 0x25f0
+
+    void vf_0x260() { reinterpret_cast<void (*)(UnkBombPush_l94b8b0*)>(vtable[0x260 / 8])(this); }
+
+    bool HoldsSurface() const { return mode == 2 || mode == 4 || mode == 5; }
+    void LeaveGround() {
+        field_0x23d6 = false;
+        field_0x23d7 = true;
+        field_0x23d8 = true;
+    }
+};
+static_assert(__builtin_offsetof(UnkBombPush_l94b8b0, rolling) == 0x2538, "layout");
+static_assert(__builtin_offsetof(UnkBombPush_l94b8b0, push_count) == 0x25f0, "layout");
+
+// CPlayerMovement's tunable.
+struct UnkPlayerTunable_l94b8b0 {
+    u8 pad_0x0[0x2c];
+    f32 slow_jump_scale;  // 0x2c
+};
+
+// CMorphBallMovement's tunable.
+struct UnkBallTunable_l94b8b0 {
+    void** vtable;
+    u8 pad_0x8[0x24 - 0x8];
+    f32 slow_push_1;     // 0x24
+    f32 slow_push_2;     // 0x28
+    f32 slow_push_3;     // 0x2c
+    f32 slow_push_4;     // 0x30
+    f32 slow_push_more;  // 0x34
+    f32 max_distance;    // 0x38, squared
+};
+
+static inline const UnkBallTunable_l94b8b0& BallTunable() {
+    return reinterpret_cast<const UnkBallTunable_l94b8b0&>(g_tunable_morph_ball_movement);
+}
+
+static inline f32 SlowJumpScale() {
+    return reinterpret_cast<const UnkPlayerTunable_l94b8b0&>(g_tunable_player_movement).slow_jump_scale;
+}
+
+static inline bool IsSlowMotion() {
+    UnkGameManager* manager = g_unk_7101d47310;
+    UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
+    return (manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused;
+}
+
+
+
+static inline void PlayTimeline(UnkBallActor_l94b8b0* actor, const u64& key) {
+    fn_7100d7c828(reinterpret_cast<UnkActor*>(actor), &key, false);
+}
+
+static inline Vector3 PositionOf(const UnkBallActor_l94b8b0* actor) {
+    Vector3 position;
+    position = actor->xform.GetTranslation();
+    return position;
+}
+
+// Whether the shape placed by `xform` and swept by `step` hits anything in `tree` on the layers of `mask`.
+static inline bool Sweep(UnkTree* tree, u32 mask, UnkShape* shape, const UnkMatrix44_7100078c9c& xform,
+                         const CVector2D& step, UnkSweepQuery_l94b8b0* query) {
+    return SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xform),
+                                          reinterpret_cast<const Vec2*>(&step), query, false);
+}
+
+static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
+    return v <= lo ? lo : (v >= hi ? hi : v);
+}
+
+void fn_710094b8b0(UnkBombPush_l94b8b0* self, const CVector2D* bomb, const UnkPushForce_l94b8b0* force,
+                   f32 max_speed) {
+    if (!fn_710094b7c4(self))
+        return;
+    self->push_count++;
+    PlayTimeline(self->actor, StringCrc64("onbombexplosionpushed", 21));
+
+    Vector3 away = self->contact.object.IsAlive()
+                       ? fn_710094aab8(reinterpret_cast<UnkMorphBall_aab8*>(self), -self->contact.direction)
+                       : Vector3(0.0f, 1.0f, 0.0f);
+    CVector2D position = {self->actor->xform.m[0][3], self->actor->xform.m[1][3]};
+    Vector3 offset(position.x - bomb->x, position.y - bomb->y, 0.0f);
+    if (self->HoldsSurface()) {
+        if (LengthSq(offset) > BallTunable().max_distance)
+            return;
+        fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 1, 0, 0);
+        self->rolling = false;
+    }
+    if (self->airborne != true) {
+        self->push_count = 1;
+        self->airborne = true;
+        self->vf_0x260();
+    }
+
+    f32 along = Dot(self->velocity, reinterpret_cast<const CVector3D&>(away));
+    f32 speed = self->jump_speed * force->away;
+    f32 scale = 1.0f;
+    if (IsSlowMotion()) {
+        scale = SlowJumpScale();
+        if (!self->contact.object.IsAlive() && self->push_count == 1) {
+            // One push more for every 66 units down to the ground.
+            UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
+            UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
+            UnkCollider_l94b8b0* collider = self->override_collider ? self->override_collider : self->collider;
+            UnkShape* shape = collider ? collider->shape : nullptr;
+            CVector2D step = {0.0f, -200.0f};
+            UnkSweepQuery_l94b8b0 query;
+            if (tree && shape &&
+                Sweep(tree, self->mask, shape, BuildTranslationMatrixFromVec3(PositionOf(self->actor)), step, &query))
+                self->push_count +=
+                    static_cast<s32>(Distance(query.hit.point, self->actor->xform.GetTranslation()) / 66.0f);
+            else
+                self->push_count = 5;
+        }
+        speed = speed * scale;
+        switch (self->push_count) {
+        default:
+            speed = speed * BallTunable().slow_push_more;
+            break;
+        case 0:
+        case 1:
+            speed = speed * BallTunable().slow_push_1;
+            break;
+        case 2:
+            speed = speed * BallTunable().slow_push_2;
+            break;
+        case 3:
+            speed = speed * BallTunable().slow_push_3;
+            break;
+        case 4:
+            speed = speed * BallTunable().slow_push_4;
+            break;
+        }
+    }
+
+    Vector3 velocity(0.0f, 0.0f, 0.0f);
+    if (along > speed * speed) {
+        velocity = away * along;
+    } else {
+        velocity = away * speed;
+        if (!(away.y > 0.0f))
+            velocity = velocity * 0.5f;
+    }
+    self->LeaveGround();
+    if (velocity.y < 0.7f)
+        fn_7100872690(self->actor->input, 0.2f, g_unk_71727394b8,
+                      reinterpret_cast<const UnkInputValueList_l872690*>(self->input_values), true, true, false, false);
+
+    Vector3 side = Cross(away, Vector3(0.0f, 0.0f, 1.0f));
+    velocity = velocity + side * Dot(self->velocity, reinterpret_cast<const CVector3D&>(side));
+    f32 half_width = self->actor->width * 0.5f;
+    f32 distance = Dot(offset, side);
+    if (distance > half_width) {
+        Vector3 nudge = side * 600.0f * force->side;
+        velocity = velocity + nudge;
+        if (side.y > 0.9f)
+            velocity = velocity + nudge;
+        self->LeaveGround();
+    } else if (distance < -half_width) {
+        Vector3 nudge = side * 600.0f * force->side;
+        velocity = velocity - nudge;
+        if (side.y < -0.9f)
+            velocity = velocity - nudge;
+        self->LeaveGround();
+    }
+
+    velocity.x = Clamp(velocity.x, -max_speed, max_speed);
+    f32 rise = fabsf(velocity.y);
+    velocity.y = self->velocity.y > rise ? self->velocity.y : rise;
+    if (velocity.y < -880.0f) {
+        velocity.y = -880.0f;
+        velocity = Normalized(velocity) * 880.0f;
+    }
+    reinterpret_cast<Vector3&>(self->velocity) = velocity;
+    self->pushed = true;
+    self->field_0x23b1 = false;
+}
+
+static inline f32 Sign(f32 v) {
+    return static_cast<f32>((v > 0.0f) - (v < 0.0f));
+}
+
+// Dots within this of zero snap to zero.
+static inline f32 SnapNearAxis(f32 d) {
+    return (d < 0.995f && d > -0.995f) ? 0.0f : d;
+}
+
+// `axis` scaled, written component by component.
+inline Vector3 Scaled_l94aab8(const Vector3& axis, f32 scale) {
+    Vector3 out;
+    out.x = axis.x * scale;
+    out.y = axis.y * scale;
+    out.z = axis.z * scale;
+    return out;
+}
+
+// The nearest of the four axes to a direction, with the direction's sign along it.
+base::math::Vector3 fn_710094aab8(UnkMorphBall_aab8* self, base::math::Vector3 dir) {
+    const f32 kDiagonal = 0x1.6a0358p-1f;  // about 1/sqrt(2)
+    const Vector3 up(0.0f, 1.0f, 0.0f);
+    const Vector3 right(1.0f, 0.0f, 0.0f);
+    const Vector3 diagonal(kDiagonal, kDiagonal, 0.0f);
+    const Vector3 antidiagonal(-kDiagonal, kDiagonal, 0.0f);
+
+    f32 dot_up = SnapNearAxis(Dot(dir, up));
+    f32 dot_right = SnapNearAxis(Dot(dir, right));
+    f32 dot_diagonal = Dot(dir, diagonal);
+    f32 dot_antidiagonal = Dot(dir, antidiagonal);
+
+    f32 abs_up = __builtin_fabsf(dot_up);
+    f32 abs_right = __builtin_fabsf(dot_right);
+    f32 abs_diagonal = __builtin_fabsf(dot_diagonal);
+    f32 abs_antidiagonal = __builtin_fabsf(dot_antidiagonal);
+
+    f32 best = abs_up < abs_right ? abs_right : abs_up;
+    best = best < abs_diagonal ? abs_diagonal : best;
+    best = best < abs_antidiagonal ? abs_antidiagonal : best;
+
+    if (abs_up == best)
+        return Scaled_l94aab8(up, Sign(dot_up));
+    if (abs_right == best)
+        return Scaled_l94aab8(right, Sign(dot_right));
+    if (abs_diagonal == best)
+        return Scaled_l94aab8(diagonal, Sign(dot_diagonal));
+    if (abs_antidiagonal == best)
+        return Scaled_l94aab8(antidiagonal, Sign(dot_antidiagonal));
+    return up;
+}

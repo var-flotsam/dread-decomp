@@ -46,7 +46,6 @@ struct UnkKeyIter_b0200 {
 
 // As src/game/CMinimapManager.cpp defines it: resizes a fixed vector of modifiers.
 struct UnkMinimapModifiers;
-void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size);
 
 // A minimap part (0x578 bytes) with two vectors of modifiers.
 struct UnkMinimapPart_leb39f0 {

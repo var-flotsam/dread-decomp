@@ -1,6 +1,7 @@
 // Unit 221: the billboard drawable's constructor: a table of `slotCount` entries, each given one 3x4
 // matrix and one source slot, an identity matrix and a grey colour. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkBillboardDrawable.h"
 #include "game/UnkTU221.h"
 #include "types.h"
@@ -31,25 +32,33 @@ struct UnkBillboardDrawableFields {
     f32 offset[3];  // 0x20
     f32 field_0x2c[11];
     f32 field_0x58[3];
-    f32 matrix[16];  // 0x64: starts as the identity
+    base::math::Matrix44 transform;  // 0x64
     f32 field_0xa4[24];
     f32 color[4];  // 0x104
-    f32 field_0x114[4];
+    u32 field_0x114[4];
     u32 flags;  // 0x124
 };
 static_assert(sizeof(UnkBillboardDrawableFields) == 0x128, "UnkBillboardDrawableFields placeholder layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_710019a4e8(UnkBillboardDrawable* drawable, u32 a, u32 slotCount) {
-    UnkBillboardDrawableFields* self = reinterpret_cast<UnkBillboardDrawableFields*>(drawable);
+// The identity: all zero, then the diagonal.
+static inline void SetIdentity(base::math::Matrix44* matrix) {
+    for (f32& value : matrix->m)
+        value = 0.0f;
+    matrix->m[15] = 1.0f;
+    matrix->m[10] = 1.0f;
+    matrix->m[5] = 1.0f;
+    matrix->m[0] = 1.0f;
+}
+
+// The constructor, under the name and signature game/UnkTU221.h declares it with (with the full layout here).
+void fn_710019a4e8_l19a4e8(UnkBillboardDrawableFields* self, u32 a, u32 slotCount) asm("_Z13fn_710019a4e8P20UnkBillboardDrawablejj");
+void fn_710019a4e8_l19a4e8(UnkBillboardDrawableFields* self, u32 a, u32 slotCount) {
     self->field_0x0 = 0;
     self->field_0x8 = 0;
     self->field_0x10 = 0;
     self->count = slotCount;
-    UnkBillboardDrawableSlot* entries = static_cast<UnkBillboardDrawableSlot*>(
-        AllocateArray(slotCount * sizeof(UnkBillboardDrawableSlot), 0x1e));
-    new (entries) UnkBillboardDrawableSlot[slotCount];
-    self->entries = entries;
+    self->entries =
+        new (AllocateArray(slotCount * sizeof(UnkBillboardDrawableSlot), 0x1e)) UnkBillboardDrawableSlot[slotCount];
 
     for (u32 i = 0; i < 3; i++)
         self->offset[i] = 0.0f;
@@ -57,16 +66,17 @@ void fn_710019a4e8(UnkBillboardDrawable* drawable, u32 a, u32 slotCount) {
         self->field_0x2c[i] = 0.0f;
     for (u32 i = 0; i < 3; i++)
         self->field_0x58[i] = 0.0f;
-    for (u32 row = 0; row < 4; row++)
-        for (u32 col = 0; col < 4; col++)
-            self->matrix[row * 4 + col] = row == col ? 1.0f : 0.0f;
-    __builtin_memset(self->field_0xa4, 0, sizeof(self->field_0xa4));
+    SetIdentity(&self->transform);
+    for (int i = 0; i < 24; i++) {
+        self->field_0xa4[i] = 0.0f;
+    }
     self->color[0] = 0.25f;
     self->color[1] = 0.25f;
     self->color[2] = 0.25f;
     self->color[3] = 1.0f;
-    for (u32 i = 0; i < 4; i++)
-        self->field_0x114[i] = 0.0f;
+    for (int i = 0; i < 4; i++) {
+        self->field_0x114[i] = 0;
+    }
     self->flags = 0;
 
     for (u32 i = 0; i < self->count; i++) {

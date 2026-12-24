@@ -92,8 +92,6 @@ struct UnkNavMesh_l274b48 {
 static_assert(__builtin_offsetof(UnkNavMesh_l274b48, field_0x2e8) == 0x2e8, "UnkNavMesh_l274b48 layout");
 static_assert(__builtin_offsetof(UnkNavMesh_l274b48, tree) == 0x400, "UnkNavMesh_l274b48 layout");
 
-void fn_7100274df0(UnkNavMesh_l274b48* self);
-
 void fn_7100274b48(UnkNavMesh_l274b48* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101a20e58 + 0x10);
     fn_7100274df0(self);

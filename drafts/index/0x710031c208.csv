@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710031c208,808,drafts/game/CAbilityMultiLockon/CAbilityMultiLockon_FollowTargets_l31c208.cpp,operations,4.5,191,lanec10,the loop over the pairs: the original keeps a byte offset and adds self on each pass; ours walks a pointer

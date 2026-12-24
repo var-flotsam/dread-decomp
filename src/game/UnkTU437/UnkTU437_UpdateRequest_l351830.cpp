@@ -62,8 +62,6 @@ struct UnkAimUpdate_l351830 {
     u8 pending;  // 0x6a2
 };
 
-ActionInsertRequest fn_7100346c38(UnkAimUpdate_l351830* self, u32* first, u32 mode, u32* second);
-
 // How long the gun is held before it is released: its own time when it has one, else the tunable's.
 static inline f32 ReleaseTime(const UnkAimUpdate_l351830* self) {
     f32 time = reinterpret_cast<const UnkAimTunable_l351830&>(g_tunable_aim).release_time;

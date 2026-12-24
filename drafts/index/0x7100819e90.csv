@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100819e90,2156,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_CastLine_l819e90.cpp,operations,43.5,304,lanea5,98.6% of the opcodes line up; the original's frame has 0x18 unused bytes between the query and the segment; and it does not fold the give-way flag to false after the (give-way or floor) test

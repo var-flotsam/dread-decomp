@@ -29,7 +29,7 @@ extern UnkPropertyEx<> g_unk_7172711588;  // "MINIMAP_TILES"
 extern UnkEnumType g_unk_71727122c0;      // the type of the tile states below
 extern const f32 g_unk_710164ba70;        // the tile size
 
-void fn_7100eb7700(void* item, bool shown, bool a, bool b);
+void fn_7100eb7700(void* item, bool shown, bool a, u32 b);
 
 // The text of an id, counting the read.
 static inline const base::global::CRntString& TextOf(const CStrId& id) {

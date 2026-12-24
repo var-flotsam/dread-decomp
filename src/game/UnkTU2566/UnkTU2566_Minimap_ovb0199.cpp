@@ -228,7 +228,7 @@ void fn_7100ea5960(UnkMmOwner2_b0199* self, u32 key, u32 value) {
     UnkMmRecord_b0199* it = self->table.Find(key);
     if (it != self->table.values + self->table.count) {
         it->field_0x0 = value;
-        fn_7100ea09a0((UnkMinimapOwner*)self, it, 0);
+        fn_7100ea09a0((UnkMinimapManager_e9336c*)self, it, 0);
         fn_7100ea585c((UnkMmOwner_b0199*)self);
     }
 }

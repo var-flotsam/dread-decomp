@@ -8,7 +8,7 @@
 #include "types.h"
 
 void fn_71001336c4(UnkTunableMenuValues* values);
-void fn_710013d6bc(base::tunable::CTunableManager* self, UnkTunableMenuTable* table);
+bool fn_710013d6bc(base::tunable::CTunableManager* self, UnkTunableMenuTable* table);
 
 // The menu read from Lua (0x58 bytes).
 struct UnkMenu_l0949c0 {

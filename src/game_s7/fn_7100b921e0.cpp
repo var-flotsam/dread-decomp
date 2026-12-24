@@ -84,7 +84,8 @@ void fn_7100b921e0(UnkPractice_7100b921e0* self) {
     fn_71011ec424(self->title, CRntString(dread ? "#GUI_BOSSRUSH_DREADRUSH_PRACTICE_TITLE"
                                                 : "#GUI_BOSSRUSH_BOSSRUSH_PRACTICE_TITLE"));
     s32 boss = stats->field_0x100;
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->times_defeated), fn_7100af4650(boss, 0));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->times_defeated),
+                  reinterpret_cast<const char32_t*>(&fn_7100af4650(boss, false)));
     fn_71011ed084(self->times_defeated, 0);
     {
         UnkVec2f offset = {0.035f, -0.3f};

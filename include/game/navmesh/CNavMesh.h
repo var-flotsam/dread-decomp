@@ -10,6 +10,7 @@
 #include "game/navmesh/UnkNavMeshIdList.h"
 #include "types.h"
 
+struct UnkNavMesh_l274b48;
 struct UnkNavTablesE93c;
 struct UnkNavWidthsCd40;
 struct UnkNode_71002b5698;
@@ -51,3 +52,5 @@ f32 fn_710027d34c(UnkNavMesh* self, const u16* cell, const u8* side, u32 flags, 
 void fn_710027e93c(UnkNavTablesE93c* self);
 void fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, u32, u32, UnkNavMeshIdList<1024>* out);
 bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkNavWidthsCd40* widths, f32 limit, u32 flags, u16* out_cell, u8* out_side, bool* out_forward);
+void fn_7100274df0(UnkNavMesh_l274b48* self);
+void fn_710027a24c(UnkNavMesh* navmesh);

@@ -70,7 +70,6 @@ void fn_71008c0e30(UnkStruct_71008c0c74* object);
 void fn_71008c16e0(UnkBlend_b44a2* self);
 void fn_710092b738(UnkMelee_l92b738* self, UnkMeleeHit_l92b738* hit);
 void fn_7100ec6a24(UnkCounters2571* self, u32 index, u32 amount);
-void fn_7101160f9c(UnkLifeDamaged_ovb0000* self, UnkDamageInfo_ovb0000* info, bool silent);
 
 extern char g_unk_7172a0a1a8[] __attribute__((visibility("hidden")));
 
@@ -226,17 +225,6 @@ struct UnkReply_l165f30 : UnkDamageRequest_l165f30 {
 
 void fn_710092a394(UnkMelee_l165f30* self, UnkDamageRequest_l165f30* request);
 void fn_710116a4bc(void* self, UnkDamageRequest_l165f30* request);
-
-struct UnkDebugColor_l165f30 {
-    f32 r;
-    f32 g;
-    f32 b;
-
-    UnkDebugColor_l165f30(f32 red, f32 green, f32 blue) : r(red), g(green), b(blue) {}
-};
-
-void fn_7100dab61c(UnkManager_71726af468* self, const CVector3D* position, f32 amount,
-                   const UnkDebugColor_l165f30& color);
 
 struct UnkLifeClass_l165f30 {
     u8 pad_0x0[0xa4];

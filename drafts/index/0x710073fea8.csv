@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710073fea8,2040,drafts/game/CFlockingSwarmControllerComponent/fn_710073fea8.cpp,calls,0.6,297,lean-r2kh,calls now line up; frame 0x10 smaller; the vector data pointer kept in more stack slots in the original; eleme
+0x710073fea8,2040,drafts/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_NearestNode_l73fea8.cpp,control flow,4.1,469,lanea5,89% of the opcodes line up; the original keeps about eight separate copies of the vector's data pointer where ours has two or three; GrowAt needs no inlining attribute

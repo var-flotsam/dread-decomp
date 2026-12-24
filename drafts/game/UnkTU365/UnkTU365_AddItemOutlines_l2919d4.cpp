@@ -39,7 +39,6 @@ extern const f32 g_unk_7101648c88;  // The grid's step.
 
 void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out);
 void fn_7100ca2ec4(UnkQueryObj* self, UnkTileEdges* out);
-UnkWaterPlatformSource_laa55a4* fn_71009c0bbc(UnkWaterPlatformNavItem_laa55a4* self, u32 index);
 bool fn_71009c5c5c(char* p0, u32 p1);
 
 struct UnkTileGroup_l2919d4 {

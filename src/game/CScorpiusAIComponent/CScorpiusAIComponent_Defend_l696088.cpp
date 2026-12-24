@@ -74,9 +74,8 @@ struct UnkScorpiusAI_l696088 {
 };
 static_assert(__builtin_offsetof(UnkScorpiusAI_l696088, defense) == 0x14ab8, "layout");
 
-// The caller passes three floats it has at hand (still in s0-s2); this function does not read them.
 struct UnkScorpiusAI;
-bool fn_7100696088(UnkScorpiusAI* ai, f32, f32, f32) {
+bool fn_7100696088(UnkScorpiusAI* ai) {
     UnkScorpiusAI_l696088* self = reinterpret_cast<UnkScorpiusAI_l696088*>(ai);
     UnkAnimationComponent* charClass = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
     if (!charClass)

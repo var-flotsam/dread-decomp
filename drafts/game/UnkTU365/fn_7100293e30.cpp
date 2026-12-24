@@ -16,7 +16,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkVec4fE;
-bool fn_7100125b70(const UnkVec4fE* a, const UnkVec4fE* b);
 
 // A copy of a segment with its cached length cleared.
 static inline void CopySegment(UnkSegment2D& dst, const UnkSegment2D& src) {
