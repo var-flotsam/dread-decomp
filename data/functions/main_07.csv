@@ -2676,7 +2676,7 @@ address,size,name,name_source,subsystem,status
 0x71007901f8,572,CCharClassGrabComponent::refl_AddFields,reflection,game/characters,O
 0x7100790434,388,CCharClassGrabComponent::refl_InitClass,reflection,game/characters,O
 0x71007905b8,276,fn_71007905b8,unknown,game/characters?,O
-0x71007906cc,1520,fn_71007906cc,unknown,game/characters?,U
+0x71007906cc,1520,fn_71007906cc,unknown,game/characters?,O
 0x7100790cbc,208,fn_7100790cbc,unknown,game/characters?,O
 0x7100790d8c,28,CCharClassGrabComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100790da8,208,CCharClassGrabComponent_Destroy,inferred,game/characters?,O

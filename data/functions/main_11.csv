@@ -3526,7 +3526,7 @@ address,size,name,name_source,subsystem,status
 0x71011e3204,420,fn_71011e3204,unknown,unknown,U
 0x71011e33a8,188,fn_71011e33a8,unknown,game/components?,m
 0x71011e3464,1728,fn_71011e3464,unknown,game/player?,U
-0x71011e3b24,1228,fn_71011e3b24,unknown,gui?,U
+0x71011e3b24,1228,fn_71011e3b24,unknown,gui?,O
 0x71011e3ff0,732,fn_71011e3ff0,unknown,game/components?,O
 0x71011e42cc,880,fn_71011e42cc,unknown,unknown,O
 0x71011e463c,404,CHUD_ResetAeionGaugeOnItemChange,inferred,unknown,O

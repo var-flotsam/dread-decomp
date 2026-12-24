@@ -172,9 +172,15 @@ inline CColor4F NonNegative_l451000(const CVector4D& v) {
     return out;
 }
 
+// A part of the effect, as far as this file reads it.
+struct UnkAuraPart_l451000 {
+    u8 pad_0x0[0xb];
+    u8 field_0xb;  // what fn_710114e668 checks
+};
+
 inline void SetPartColor_l451000(UnkWorld* world, u64 name, const CVector4D& color) {
     UnkPart* part = fn_7101152b90(world, name);
-    if (part && fn_710114e668(reinterpret_cast<UnkObject*>(world), reinterpret_cast<u8*>(part)[0xb])) {
+    if (part && fn_710114e668(reinterpret_cast<UnkObject*>(world), reinterpret_cast<const UnkAuraPart_l451000*>(part)->field_0xb)) {
         CColor4F c = NonNegative_l451000(color);
         fn_7100146c50(reinterpret_cast<UnkMissilePart*>(part), 3, &c, 1);
     }

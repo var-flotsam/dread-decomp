@@ -119,6 +119,7 @@ static inline UnkGuiDisplayObject* StartRow(UnkResults_ldd6ba8* self, const UnkR
 }
 
 // Sets the row's caption, which finishes it.
+// CLEANUP(steering): inlining: each row has its own inlined copy of the finish (always_inline)
 __attribute__((always_inline)) static inline void FinishRow(UnkResults_ldd6ba8* self,
                                                             const char32_t* const& text) {
     UnkGuiDisplayObject* caption = self->rows[self->rowCount].caption;
@@ -131,6 +132,7 @@ __attribute__((always_inline)) static inline void FinishRow(UnkResults_ldd6ba8* 
     self->rowCount++;
 }
 
+// CLEANUP(steering): inlining: each row has its own inlined copy of the finish (always_inline)
 void fn_7100dd6ba8(UnkResults_ldd6ba8* self) {
     self->time = 0.0f;
     self->rowCount = 0;
