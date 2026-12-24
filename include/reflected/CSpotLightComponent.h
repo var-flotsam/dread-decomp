@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSpotLightComponent() override;
-    SceneLight* light = nullptr;  // 0x58: the scene object that is the light (the class name is inferred: no RTTI or string names it)
-    base::core::CAsset* projector_texture = nullptr;  // 0x60: the texture the light projects (named after bHasProjectorTexture)
+    SceneLight* light = nullptr;  // 0x58
+    base::core::CAsset* projector_texture = nullptr;  // 0x60
 };
 static_assert(sizeof(CSpotLightComponent) == 0x68, "CSpotLightComponent size");
 #pragma GCC diagnostic push

@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoWarriorXSpitMovementComponent() override;
-    CCharClassChozoWarriorXSpitMovementComponent* chozo_warrior_x_spit_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    SceneEffect* effect = nullptr;  // 0x5d8: the effect that follows the spit
+    CCharClassChozoWarriorXSpitMovementComponent* chozo_warrior_x_spit_movement_def;  // 0x5d0
+    SceneEffect* effect = nullptr;  // 0x5d8
 };
 static_assert(sizeof(CChozoWarriorXSpitMovementComponent) == 0x5e0, "CChozoWarriorXSpitMovementComponent size");
 #pragma GCC diagnostic push

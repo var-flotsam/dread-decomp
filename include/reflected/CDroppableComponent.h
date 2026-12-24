@@ -35,12 +35,12 @@ public:
     f32 fMaxTimeAlive;  // 0x40
     f32 time_alive = 0.0f;  // 0x44: the time since the component was reset
     f32 expired_hidden_time = 0.0f;  // 0x48: how long the drop has been out of view since it outlived fMaxTimeAlive; at 3 seconds it is removed
-    bool inside_collision = false;  // 0x4c: flipped on each step whose move hits collision, to tell whether the drop is inside it
-    f32 attraction_speed = 0.0f;  // 0x50: the drop's speed towards the player; while it coasts it goes on at this speed, which decays outside collision
+    bool inside_collision = false;  // 0x4c
+    f32 attraction_speed = 0.0f;  // 0x50
     base::math::CVector3D attraction_direction = {};  // 0x54: the direction of the drop's last attracted step
     bool spawning = false;  // 0x60: whether the drop is still being pushed out by its spawn; the update reads it, and nothing was found that sets it
-    base::math::CVector3D spawn_direction = {};  // 0x64: the direction of the spawn push; nothing was found that sets it to other than zero
-    f32 spawn_distance_left = 0.0f;  // 0x70: the distance the spawn push has still to cover; nothing was found that sets it to other than zero
+    base::math::CVector3D spawn_direction = {};  // 0x64
+    f32 spawn_distance_left = 0.0f;  // 0x70
     base::snd::SoundHandle move_sound;  // 0x78: the sound played while the drop moves
     base::core::CAssetLink move_sound_path;  // 0x88: the id and file path of move_sound, with the resource it resolves to
     WeakHandle* pickable;  // 0xa0: a weak handle on the owner's pickable component

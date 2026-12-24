@@ -32,10 +32,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDummyMovement() override;
-    WeakHandle* target = nullptr;  // 0x230: the object the owner follows
-    base::math::CVector3D target_offset = {};  // 0x238: how far from target the owner stays
-    CCharClassDummyMovement* dummy_movement_def;  // 0x248: the component's definition, or null when it is of another class
-    base::math::CVector3D start_position = {};  // 0x250: where the owner started
+    WeakHandle* target = nullptr;  // 0x230
+    base::math::CVector3D target_offset = {};  // 0x238
+    CCharClassDummyMovement* dummy_movement_def;  // 0x248
+    base::math::CVector3D start_position = {};  // 0x250
 };
 static_assert(sizeof(CDummyMovement) == 0x260, "CDummyMovement size");
 #pragma GCC diagnostic push

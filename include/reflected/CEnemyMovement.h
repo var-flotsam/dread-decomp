@@ -27,7 +27,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEnemyMovement() override;
     u8 pad_0x6e8[0x1530];
-    CCharClassEnemyMovement* enemy_movement_def;  // 0x1c18: the component's definition, or null when it is of another class
+    CCharClassEnemyMovement* enemy_movement_def;  // 0x1c18
 };
 static_assert(sizeof(CEnemyMovement) == 0x1c20, "CEnemyMovement size");
 #pragma GCC diagnostic push

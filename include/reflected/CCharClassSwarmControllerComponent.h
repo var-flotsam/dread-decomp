@@ -61,7 +61,7 @@ public:
     f32 fMissileMaxRepelDistance;  // 0xc4
     f32 fMinStunTime;  // 0xc8
     f32 fMaxStunTime;  // 0xcc
-    // Documented unknown: zeroed by the constructor; nothing else found reads or writes it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0xd0 = 0;  // 0xd0
     bool bWantsMigration;  // 0xd4
     f32 fMaxDistToMigrate;  // 0xd8
@@ -86,18 +86,18 @@ public:
     base::global::CRntString sMoveSoundSmallGroup;  // 0x210
     base::global::CRntString sMoveSoundMediumGroup;  // 0x240
     base::global::CRntString sMoveSoundLargeGroup;  // 0x270
-    base::core::CAssetLink impact_sound_small;  // 0x2a0: the asset sImpactSoundSmallGroup names, or sImpactSoundMediumGroup's when it is empty, resolved when the definition is loaded
+    base::core::CAssetLink impact_sound_small;  // 0x2a0
     base::core::CAssetLink impact_sound_medium;  // 0x2b8: the asset sImpactSoundMediumGroup names, resolved when the definition is loaded
-    base::core::CAssetLink impact_sound_large;  // 0x2d0: the asset sImpactSoundLargeGroup names, or sImpactSoundMediumGroup's when it is empty, resolved when the definition is loaded
-    base::core::CAssetLink move_sound_small;  // 0x2e8: the asset sMoveSoundSmallGroup names, or sMoveSoundMediumGroup's when it is empty, resolved when the definition is loaded
+    base::core::CAssetLink impact_sound_large;  // 0x2d0
+    base::core::CAssetLink move_sound_small;  // 0x2e8
     base::core::CAssetLink move_sound_medium;  // 0x300: the asset sMoveSoundMediumGroup names, resolved when the definition is loaded
-    base::core::CAssetLink move_sound_large;  // 0x318: the asset sMoveSoundLargeGroup names, or sMoveSoundMediumGroup's when it is empty, resolved when the definition is loaded
+    base::core::CAssetLink move_sound_large;  // 0x318
     s32 iTotalDrops;  // 0x330
-    // Documented unknown: a list of string ids read from the actor definition; nothing found reads it after that (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::FixedVector<base::global::CStrId, 10> field_0x334;  // 0x334
-    // Documented unknown: a list of string ids read from the actor definition; nothing found reads it after that (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::FixedVector<base::global::CStrId, 10> field_0x388;  // 0x388
-    // Documented unknown: a list of string ids read from the actor definition; nothing found reads it after that (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::FixedVector<base::global::CStrId, 10> field_0x3dc;  // 0x3dc
 };
 static_assert(sizeof(CCharClassSwarmControllerComponent) == 0x430, "CCharClassSwarmControllerComponent size");

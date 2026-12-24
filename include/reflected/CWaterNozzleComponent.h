@@ -34,13 +34,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWaterNozzleComponent() override;
-    base::StateMachine state_machine;  // 0x40: the nozzle's state machine; its states' ids are 1 to 4
-    std::array<base::CallbackState, 4> states;  // 0xf0: the states of state_machine
+    base::StateMachine state_machine;  // 0x40
+    std::array<base::CallbackState, 4> states;  // 0xf0
     CGameLink<CEntity> wpWaterPool;  // 0x2b0
-    CCharClassWaterNozzleComponent* water_nozzle_def;  // 0x2f0: the component's definition, or null when it is of another class
-    bool waiting_for_water = false;  // 0x2f8: whether the nozzle has still to meet the water
-    bool aiming = false;  // 0x2f9: whether the nozzle turns to the water
-    f32 aim_time = 0.0f;  // 0x2fc: how long the nozzle has turned to the water
+    CCharClassWaterNozzleComponent* water_nozzle_def;  // 0x2f0
+    bool waiting_for_water = false;  // 0x2f8
+    bool aiming = false;  // 0x2f9
+    f32 aim_time = 0.0f;  // 0x2fc
 };
 static_assert(sizeof(CWaterNozzleComponent) == 0x300, "CWaterNozzleComponent size");
 #pragma GCC diagnostic push

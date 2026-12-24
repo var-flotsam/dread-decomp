@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSubtitleComposition() override;
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x230: the callbacks of those who wait for the composition to close
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x230
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CSubtitleComposition) == 0x2b0, "GUI::CSubtitleComposition size");

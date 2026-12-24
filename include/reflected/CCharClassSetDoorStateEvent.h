@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSetDoorStateEvent() override;
-    base::global::CRntVector<CEntity*> door_entities;  // 0x10: the entities the event was last applied to
+    base::global::CRntVector<CEntity*> door_entities;  // 0x10
     base::global::CName sEntityName;  // 0x38
     f32 fSpeed;  // 0x40
     bool bState;  // 0x44

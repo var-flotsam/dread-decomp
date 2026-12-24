@@ -32,7 +32,7 @@ public:
     ~CBigFistChaseAction() override;
     f32 fReachedDistance;  // 0x2c
     f32 fDesiredChaseDistance;  // 0x30
-    base::math::CVector3D goal = {};  // 0x34: the point the chase last sent the owner to
+    base::math::CVector3D goal = {};  // 0x34
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CBigFistChaseAction) == 0x40, "behaviortree::CBigFistChaseAction size");

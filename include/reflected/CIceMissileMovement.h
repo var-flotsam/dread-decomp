@@ -24,7 +24,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIceMissileMovement() override;
-    bool has_ice = true;  // 0x620: whether the missile still has its ice, which lava melts (named after its timelines onlaunchnoice and onimpactnoicesucceed)
+    bool has_ice = true;  // 0x620
 };
 static_assert(sizeof(CIceMissileMovement) == 0x628, "CIceMissileMovement size");
 #pragma GCC diagnostic push

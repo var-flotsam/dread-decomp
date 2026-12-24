@@ -35,20 +35,20 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMapAcquisitionComponent() override;
     base::global::CStrId sLiteralID;  // 0x540
-    base::StateMachine map_state_machine;  // 0x548: the map station's state machine; its states' ids are 1 to 4
-    std::array<base::CallbackState, 4> map_states;  // 0x5f8: the states of map_state_machine
-    bool can_end_use;  // 0x7b8: whether the use may end
-    bool plain_end_action;  // 0x7b9: whether the use ends with sUseEndAction, not sUseEndUseAfterDownLoadMapAction
-    base::reflection::PropertyBlackboardIds map_blackboard_ids;  // 0x7c0: the qualified blackboard ids of the station's own properties
-    CCharClassMapAcquisitionComponent* map_acquisition_def;  // 0x7f8: the component's definition, or null when it is of another class
-    f32 step_time;  // 0x800: how long the current step of the use has lasted
-    f32 question_delay;  // 0x804: the time left before the station asks whether to save
-    f32 min_step_time;  // 0x808: how long a step of the use lasts at least
-    f32 step_started;  // 0x80c: 1 once the step's animation was sent, 0 before
-    f32 music_time;  // 0x810: the time since the level's music was started
-    f32 game_saved;  // 0x814: 1 once the save asked for has been written, 0 before
-    f32 cube_map_intensity;  // 0x818: the cube map's intensity as it was when the station was enabled, given back when it is disabled
-    TimelineListener map_timeline_listener;  // 0x820: its registration with the owner's timeline component
+    base::StateMachine map_state_machine;  // 0x548
+    std::array<base::CallbackState, 4> map_states;  // 0x5f8
+    bool can_end_use;  // 0x7b8
+    bool plain_end_action;  // 0x7b9
+    base::reflection::PropertyBlackboardIds map_blackboard_ids;  // 0x7c0
+    CCharClassMapAcquisitionComponent* map_acquisition_def;  // 0x7f8
+    f32 step_time;  // 0x800
+    f32 question_delay;  // 0x804
+    f32 min_step_time;  // 0x808
+    f32 step_started;  // 0x80c
+    f32 music_time;  // 0x810
+    f32 game_saved;  // 0x814
+    f32 cube_map_intensity;  // 0x818
+    TimelineListener map_timeline_listener;  // 0x820
 };
 static_assert(sizeof(CMapAcquisitionComponent) == 0x840, "CMapAcquisitionComponent size");
 #pragma GCC diagnostic push

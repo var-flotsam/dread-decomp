@@ -32,7 +32,7 @@ public:
     ~CComponent() override;
     CEntity* entity;  // 0x30: the owner as an entity, or null when the owner is not one
     f32 last_update_time;  // 0x38: the game time of the component's last update
-    bool draw_debug;  // 0x3c: the property DrawDebug; nothing was found that draws by it (the name is the key's)
+    bool draw_debug;  // 0x3c
 };
 static_assert(sizeof(CComponent) == 0x40, "CComponent size");
 #pragma GCC diagnostic push

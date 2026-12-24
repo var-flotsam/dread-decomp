@@ -27,10 +27,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidAcidBlobsMovementComponent() override;
-    CCharClassKraidAcidBlobsMovementComponent* kraid_acid_blobs_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    // Documented unknown: a sound handle that nothing found fills (data/documented_unknowns.csv)
+    CCharClassKraidAcidBlobsMovementComponent* kraid_acid_blobs_movement_def;  // 0x5d0
+    // Documented unknown (data/documented_unknowns.csv)
     base::snd::SoundHandle field_0x5d8;  // 0x5d8
-    s32 launch_distance = 0;  // 0x5e8: the launch pattern's iDistance, kept between 0 and 13; the higher, the faster the update turns the blob
+    s32 launch_distance = 0;  // 0x5e8
 };
 static_assert(sizeof(CKraidAcidBlobsMovementComponent) == 0x5f0, "CKraidAcidBlobsMovementComponent size");
 #pragma GCC diagnostic push

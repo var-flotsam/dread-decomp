@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEndingRewardsComposition() override;
-    GUI::HiddenFlags hidden_memories;  // 0x2b8: which memories are hidden, the secret one last
+    GUI::HiddenFlags hidden_memories;  // 0x2b8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CEndingRewardsComposition) == 0x2e0, "GUI::CEndingRewardsComposition size");

@@ -33,14 +33,14 @@ public:
     ~CThermalRoomConnectionFX() override;
     CGameLink<CActor> vTargetToLink;  // 0x80
     CGameLink<CActor> vHidderLink;  // 0xc0
-    WeakHandle* target_door = nullptr;  // 0x100: the door of vTargetToLink, null when it is none
-    WeakHandle* target_block = nullptr;  // 0x108: the demolition block of vTargetToLink, null when it is none
-    WeakHandle* hidder_block = nullptr;  // 0x110: the demolition block of vHidderLink, null when it is none
-    WeakHandle* timeline = nullptr;  // 0x118: the owner's timeline component
-    bool target_fx_on = false;  // 0x120: whether the effect of the open target shows
-    bool target_fx_started = false;  // 0x121: whether the target's state has been shown since the component was turned on
-    bool hidder_fx_on = false;  // 0x122: whether the effect of the broken hider shows
-    bool hidder_fx_started = false;  // 0x123: whether the hider's state has been shown since the component was turned on
+    WeakHandle* target_door = nullptr;  // 0x100
+    WeakHandle* target_block = nullptr;  // 0x108
+    WeakHandle* hidder_block = nullptr;  // 0x110
+    WeakHandle* timeline = nullptr;  // 0x118
+    bool target_fx_on = false;  // 0x120
+    bool target_fx_started = false;  // 0x121
+    bool hidder_fx_on = false;  // 0x122
+    bool hidder_fx_started = false;  // 0x123
 };
 static_assert(sizeof(CThermalRoomConnectionFX) == 0x128, "CThermalRoomConnectionFX size");
 #pragma GCC diagnostic push

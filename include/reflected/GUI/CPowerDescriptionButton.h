@@ -32,11 +32,11 @@ public:
     ~CPowerDescriptionButton() override;
     base::global::CRntString sPowerName;  // 0x2a8
     base::global::CRntString sPowerDescription;  // 0x2d8
-    base::global::CStrId sLabelName;  // 0x308: the text of the button's label
+    base::global::CStrId sLabelName;  // 0x308
     base::global::CStrId sPowerImage;  // 0x310
-    GUI::CLabel* power_name_label = nullptr;  // 0x318: the object PopUpComposition.Content.PowerNameLabel of the composition
-    GUI::CLabel* description_label = nullptr;  // 0x320: the object PopUpComposition.Content.DescriptionLabel of the composition
-    GUI::CSprite* power_sprite = nullptr;  // 0x328: the object PopUpComposition.Content.ImgSprite of the composition
+    GUI::CLabel* power_name_label = nullptr;  // 0x318
+    GUI::CLabel* description_label = nullptr;  // 0x320
+    GUI::CSprite* power_sprite = nullptr;  // 0x328
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CPowerDescriptionButton) == 0x330, "GUI::CPowerDescriptionButton size");

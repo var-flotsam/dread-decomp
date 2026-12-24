@@ -33,7 +33,7 @@ public:
     base::global::CStrId sName;  // 0x38
     f32 fMinDistance;  // 0x40
     f32 fMaxDistance;  // 0x44
-    s32 owner_flying_condition = 0;  // 0x48: whether the owner must be flying: 0 either way, 1 only an owner not playing a flying track, 2 only one playing it
+    s32 owner_flying_condition = 0;  // 0x48
     bool bCheckInFrustum;  // 0x4c
     f32 min_time_in_frustum = 0.4f;  // 0x50: how long the owner must have been in the frustum, when bCheckInFrustum is set
     bool skip_frustum_check_in_melee_camera = false;  // 0x54: the frustum time is not required while the melee camera is active
@@ -62,7 +62,7 @@ public:
     s32 iMaxWithoutLaunch;  // 0xa8
     bool bCheckViewDirection;  // 0xac
     bool bCheckNotViewDirection;  // 0xad
-    u32 required_player_states = 0;  // 0xb0: what the player's movement has to be for the attack to start, a bit each: on the ground (on a floor that faces up, when it has a floor), in the air; nothing was found that sets it
+    u32 required_player_states = 0;  // 0xb0
     bool check_straight_line_distance = false;  // 0xb4: fMinDistance and fMaxDistance are also checked against the straight-line distance to the target
     f32 min_time_near_arena_limit = -1.0f;  // 0xb8: how long the boss must have been near the arena limit on its target's side (negative: no minimum)
     f32 max_time_near_arena_limit = -1.0f;  // 0xbc: how long the boss may have been near the arena limit on its target's side (negative: no maximum)

@@ -32,12 +32,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagnetSurfaceHuskComponent() override;
-    f32 respawn_time = 0.0f;  // 0x40: zeroed when the husk breaks, set to fTimeToRespawn less fTimeToRespawnAfterMagnet when it is let go; nothing found counts it
-    CActor* attached_actor = nullptr;  // 0x48: the actor that holds on to the surface
-    bool intact = true;  // 0x50: whether the husk has not broken yet (named after its timelines onregenerate and onbreak)
-    bool breakable = false;  // 0x51: whether the surface can be broken, which its broken husk shows (the name is the blackboard property's, Breakable)
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x58: the blackboard ids of the component's properties
-    CCharClassMagnetSurfaceHuskComponent* magnet_surface_husk_def;  // 0x90: the component's definition, or null when it is of another class
+    f32 respawn_time = 0.0f;  // 0x40
+    CActor* attached_actor = nullptr;  // 0x48
+    bool intact = true;  // 0x50
+    bool breakable = false;  // 0x51
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x58
+    CCharClassMagnetSurfaceHuskComponent* magnet_surface_husk_def;  // 0x90
 };
 static_assert(sizeof(CMagnetSurfaceHuskComponent) == 0x98, "CMagnetSurfaceHuskComponent size");
 #pragma GCC diagnostic push

@@ -38,7 +38,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableBomb() override;
     f32 fDamageAmount;  // 0x24
-    u32 damage_source_mask;  // 0x28: the damage kinds of sDamageSource, as bits
+    u32 damage_source_mask;  // 0x28
     base::global::CRntString sDamageSource;  // 0x30
     f32 fHeat;  // 0x60
 };

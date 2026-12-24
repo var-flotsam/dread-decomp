@@ -33,7 +33,7 @@ public:
     bool bDisableWhenEmmyNearby;  // 0x558
     bool bDisableWhenUsed;  // 0x559
     u8 pad_0x55a[0x3e];
-    CCharClassWeightActivatedPlatformSmartObjectComponent* weight_activated_platform_smart_object_def;  // 0x598: the component's definition, or null when it is of another class
+    CCharClassWeightActivatedPlatformSmartObjectComponent* weight_activated_platform_smart_object_def;  // 0x598
     u8 pad_0x5a0[0x10];
 };
 static_assert(sizeof(CWeightActivatedPlatformSmartObjectComponent) == 0x5b0, "CWeightActivatedPlatformSmartObjectComponent size");

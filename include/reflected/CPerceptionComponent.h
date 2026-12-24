@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPerceptionComponent() override;
-    CCharClassPerceptionComponent* perception_def;  // 0x40: the component's definition, or null when it is of another class
-    base::global::CRntSmallDictionary<base::global::CStrId, std::unique_ptr<Perceiver>> perceivers;  // 0x48: the component's perceivers, by name
+    CCharClassPerceptionComponent* perception_def;  // 0x40
+    base::global::CRntSmallDictionary<base::global::CStrId, std::unique_ptr<Perceiver>> perceivers;  // 0x48
 };
 static_assert(sizeof(CPerceptionComponent) == 0x70, "CPerceptionComponent size");
 #pragma GCC diagnostic push

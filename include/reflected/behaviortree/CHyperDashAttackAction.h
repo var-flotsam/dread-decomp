@@ -36,17 +36,17 @@ public:
     base::global::CRntString sAttack;  // 0x30
     base::global::CStrId sAttackBlc;  // 0x60
     bool bWaitOnAbort;  // 0x68
-    bool attack_started = false;  // 0x69: whether the attack the dash leads to has been started
-    s32 stage;  // 0x6c: the stage of the dash: along the ground 0, taking off 1, rising 2, coming down 3, stopping 4; unset in the original until the first dash
-    bool dashing;  // 0x70: whether a dash was launched, at the start or on coming down from one; unset in the original until the first start
-    base::math::CVector3D goal = {};  // 0x74: the point the owner dashes to
-    s32 goal_side = 0;  // 0x80: the side in x the owner dashes to, 1 or -1
-    AnimationListener animation_listener;  // 0x88: listens to the owner's animation component for the ends of the dash's animations
-    f32 low_y;  // 0xa8: the height the owner comes down to; unset in the original until the first dash through the air
-    f32 high_y;  // 0xac: the height the owner rises to; unset in the original until the first dash through the air
-    base::math::CVector3D dive_goal = {};  // 0xb0: the point the owner comes down at
-    f32 stop_displacement_ahead = 0.0f;  // 0xbc: how far the animation that stops a dash ahead moves the owner
-    f32 stop_displacement_behind = 0.0f;  // 0xc0: how far the animation that stops a dash behind moves the owner
+    bool attack_started = false;  // 0x69
+    s32 stage;  // 0x6c
+    bool dashing;  // 0x70
+    base::math::CVector3D goal = {};  // 0x74
+    s32 goal_side = 0;  // 0x80
+    AnimationListener animation_listener;  // 0x88
+    f32 low_y;  // 0xa8
+    f32 high_y;  // 0xac
+    base::math::CVector3D dive_goal = {};  // 0xb0
+    f32 stop_displacement_ahead = 0.0f;  // 0xbc
+    f32 stop_displacement_behind = 0.0f;  // 0xc0
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CHyperDashAttackAction) == 0xc8, "behaviortree::CHyperDashAttackAction size");

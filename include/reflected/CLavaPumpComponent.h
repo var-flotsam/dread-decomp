@@ -33,11 +33,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLavaPumpComponent() override;
-    CCharClassLavaPumpComponent* lava_pump_def;  // 0x80: the component's definition, or null when it is of another class
-    CAnimationComponent* animation;  // 0x88: the owner's animation component, found by its "ANIMATION" name
-    bool started = false;  // 0x90: whether the pump has been started and not yet run down to a stop
-    bool running_down = false;  // 0x91: whether the pump is slowing to a stop under the update's control
-    f32 run_down_time = 0.0f;  // 0x94: the time left before the run-down reaches a stop; its share of fActivationTime is the level
+    CCharClassLavaPumpComponent* lava_pump_def;  // 0x80
+    CAnimationComponent* animation;  // 0x88
+    bool started = false;  // 0x90
+    bool running_down = false;  // 0x91
+    f32 run_down_time = 0.0f;  // 0x94
 };
 static_assert(sizeof(CLavaPumpComponent) == 0x98, "CLavaPumpComponent size");
 #pragma GCC diagnostic push

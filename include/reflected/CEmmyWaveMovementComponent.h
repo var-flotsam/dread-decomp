@@ -27,14 +27,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyWaveMovementComponent() override;
-    CCharClassEmmyWaveMovementComponent* emmy_wave_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    u32 impact_kind = 0;  // 0x5d8: why the wave ends, 0 while it goes on
-    f32 size = -1.0f;  // 0x5dc: the wave's size now
-    f32 collider_radius = 0.0f;  // 0x5e0: the radius the collider was made with
-    bool impact_done = false;  // 0x5e4: whether the end of the wave has been started
-    base::math::CVector2D start_pos = {};  // 0x5e8: where the wave starts
-    base::math::CVector2D end_pos = {};  // 0x5f0: where the wave ends
-    f32 speed_factor = 1.0f;  // 0x5f8: what the wave's speed is multiplied by
+    CCharClassEmmyWaveMovementComponent* emmy_wave_movement_def;  // 0x5d0
+    u32 impact_kind = 0;  // 0x5d8
+    f32 size = -1.0f;  // 0x5dc
+    f32 collider_radius = 0.0f;  // 0x5e0
+    bool impact_done = false;  // 0x5e4
+    base::math::CVector2D start_pos = {};  // 0x5e8
+    base::math::CVector2D end_pos = {};  // 0x5f0
+    f32 speed_factor = 1.0f;  // 0x5f8
 };
 static_assert(sizeof(CEmmyWaveMovementComponent) == 0x600, "CEmmyWaveMovementComponent size");
 #pragma GCC diagnostic push

@@ -30,17 +30,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CShakernautChaseTargetAction() override;
-    f32 speed_factor = 0.0f;  // 0x2c: the share of its speed the last request asked for, 0 or 1
-    base::math::CVector3D view_dir = {};  // 0x30: the direction the last request had the owner look in
-    base::math::CVector3D goal = {};  // 0x3c: the point the last request sent the owner to
+    f32 speed_factor = 0.0f;  // 0x2c
+    base::math::CVector3D view_dir = {};  // 0x30
+    base::math::CVector3D goal = {};  // 0x3c
     bool bMaintainViewDirOnReached;  // 0x48
     bool bIgnoreTargetAccesible;  // 0x49
     bool bGotoMovingIfNotInFrustum;  // 0x4a
-    f32 state_time = 0.0f;  // 0x4c: how long the owner has been in state
-    s32 state = 0;  // 0x50: what the owner does: 1 moves, the reflected members' Moving, 2 stands, their Idle, 3 turns
-    f32 reached_distance = 0.0f;  // 0x54: how near its place the owner counts as there: the definition's fChaseReachedDistance
-    f32 min_distance = -1.0f;  // 0x58: the least distance to keep to the target
-    f32 max_distance = -1.0f;  // 0x5c: the greatest distance to keep to the target
+    f32 state_time = 0.0f;  // 0x4c
+    s32 state = 0;  // 0x50
+    f32 reached_distance = 0.0f;  // 0x54
+    f32 min_distance = -1.0f;  // 0x58
+    f32 max_distance = -1.0f;  // 0x5c
     bool bAllowTargetToJumpOver;  // 0x60
     f32 fMovingToIdleLimitsOffset;  // 0x64
     bool bIgnoreNextAttackTimeOnIdle;  // 0x68

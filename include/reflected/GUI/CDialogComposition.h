@@ -31,15 +31,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDialogComposition() override;
-    base::DeferredCallback<bool> page_text_finished;  // 0x230: called once the text of the page is out
-    base::DeferredCallback<bool> close_finished;  // 0x248: called once the state OnPageClose has played
-    base::global::CStrId page_state;  // 0x260: a skin state played when the page closes, or none
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x268: the callbacks of those who wait for the dialog to close
-    base::global::CStrId accept_script;  // 0x2e8: the script function to run when the page is accepted, or none
-    GUI::ObjectCallback on_accept = {};  // 0x2f0: what to call when the page is accepted
-    base::global::CStrId cancel_script;  // 0x300: the script function to run when the page is cancelled, or none
-    GUI::ObjectCallback on_cancel = {};  // 0x308: what to call when the page is cancelled
-    WeakHandle* previous_focus = nullptr;  // 0x318: a weak handle to the object that had the focus before
+    base::DeferredCallback<bool> page_text_finished;  // 0x230
+    base::DeferredCallback<bool> close_finished;  // 0x248
+    base::global::CStrId page_state;  // 0x260
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x268
+    base::global::CStrId accept_script;  // 0x2e8
+    GUI::ObjectCallback on_accept = {};  // 0x2f0
+    base::global::CStrId cancel_script;  // 0x300
+    GUI::ObjectCallback on_cancel = {};  // 0x308
+    WeakHandle* previous_focus = nullptr;  // 0x318
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDialogComposition) == 0x320, "GUI::CDialogComposition size");

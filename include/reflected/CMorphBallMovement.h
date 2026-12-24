@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMorphBallMovement() override;
     u8 pad_0x2278[0x8];
-    CCharClassMorphBallMovement* morph_ball_movement_def;  // 0x2280: the component's definition, or null when it is of another class
+    CCharClassMorphBallMovement* morph_ball_movement_def;  // 0x2280
     u8 pad_0x2288[0x4];
     f32 fRunningSpeedX;  // 0x228c
     f32 fSpiderRunningSpeedX;  // 0x2290

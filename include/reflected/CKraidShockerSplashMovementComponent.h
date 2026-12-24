@@ -27,11 +27,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidShockerSplashMovementComponent() override;
-    CCharClassKraidShockerSplashMovementComponent* kraid_shocker_splash_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    WeakHandle* second_splash = nullptr;  // 0x5d8: one of the two splashes that run apart
-    WeakHandle* first_splash = nullptr;  // 0x5e0: the other of the two splashes
-    f32 splash_time;  // 0x5e8: the time since the splash began
-    f32 splash_duration;  // 0x5ec: how long the splash takes
+    CCharClassKraidShockerSplashMovementComponent* kraid_shocker_splash_movement_def;  // 0x5d0
+    WeakHandle* second_splash = nullptr;  // 0x5d8
+    WeakHandle* first_splash = nullptr;  // 0x5e0
+    f32 splash_time;  // 0x5e8
+    f32 splash_duration;  // 0x5ec
 };
 static_assert(sizeof(CKraidShockerSplashMovementComponent) == 0x5f0, "CKraidShockerSplashMovementComponent size");
 #pragma GCC diagnostic push

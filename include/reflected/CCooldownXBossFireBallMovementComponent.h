@@ -27,14 +27,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCooldownXBossFireBallMovementComponent() override;
-    CCharClassCooldownXBossFireBallMovementComponent* cooldown_x_boss_fire_ball_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    u32 state = 0;  // 0x5d8: 0 while the ball is being prepared, 1 once it moves
-    f32 preparation_time = 0.0f;  // 0x5dc: the time the ball has been prepared for (named after fPreparationTime)
-    f32 preparation_time_offset = 0.0f;  // 0x5e0: what this ball waits beyond fPreparationTime (CCooldownXBossFireBallDef's fPreparationTimeOffset)
-    bool breakable = false;  // 0x5e4: whether the ball can be broken (CCooldownXBossFireBallDef's bBreakable)
-    bool spawn_wall_damage = false;  // 0x5e5: whether the ball's fire wall hurts as it appears (CCooldownXBossFireWallDef's bSpawnWallDamage)
-    WeakHandle* previous_ball = nullptr;  // 0x5e8: the ball thrown before this one
-    WeakHandle* next_ball = nullptr;  // 0x5f0: the ball thrown after this one
+    CCharClassCooldownXBossFireBallMovementComponent* cooldown_x_boss_fire_ball_movement_def;  // 0x5d0
+    u32 state = 0;  // 0x5d8
+    f32 preparation_time = 0.0f;  // 0x5dc
+    f32 preparation_time_offset = 0.0f;  // 0x5e0
+    bool breakable = false;  // 0x5e4
+    bool spawn_wall_damage = false;  // 0x5e5
+    WeakHandle* previous_ball = nullptr;  // 0x5e8
+    WeakHandle* next_ball = nullptr;  // 0x5f0
 };
 static_assert(sizeof(CCooldownXBossFireBallMovementComponent) == 0x5f8, "CCooldownXBossFireBallMovementComponent size");
 #pragma GCC diagnostic push

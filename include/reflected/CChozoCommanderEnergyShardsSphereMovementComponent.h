@@ -27,15 +27,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderEnergyShardsSphereMovementComponent() override;
-    CCharClassChozoCommanderEnergyShardsSphereMovementComponent* chozo_commander_energy_shards_sphere_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    base::math::CVector3D target_position = {};  // 0x5d8: where the sphere flies to
-    // Documented unknown: twelve bytes the constructor zeroes, typed as a vector by their size; nothing else found touches them (data/documented_unknowns.csv)
+    CCharClassChozoCommanderEnergyShardsSphereMovementComponent* chozo_commander_energy_shards_sphere_movement_def;  // 0x5d0
+    base::math::CVector3D target_position = {};  // 0x5d8
+    // Documented unknown (data/documented_unknowns.csv)
     base::math::CVector3D field_0x5e4 = {};  // 0x5e4
-    f32 radius;  // 0x5f0: the sphere's radius
-    f32 time_to_shards = 0.0f;  // 0x5f4: the time until the next shards
-    s32 shard_waves;  // 0x5f8: how often shards have gone
-    f32 shard_angle;  // 0x5fc: the angle of the first shard
-    u32 state;  // 0x600: 0 while the commander holds the sphere, 1 once it has let it go
+    f32 radius;  // 0x5f0
+    f32 time_to_shards = 0.0f;  // 0x5f4
+    s32 shard_waves;  // 0x5f8
+    f32 shard_angle;  // 0x5fc
+    u32 state;  // 0x600
 };
 static_assert(sizeof(CChozoCommanderEnergyShardsSphereMovementComponent) == 0x608, "CChozoCommanderEnergyShardsSphereMovementComponent size");
 #pragma GCC diagnostic push

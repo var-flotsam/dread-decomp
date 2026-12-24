@@ -33,8 +33,8 @@ public:
     base::global::CStrId sFunction = {"", true};  // 0x58
     f32 fDistance = 0.0f;  // 0x60
     f32 fTwist = 0.0f;  // 0x64
-    base::math::CVector3D field_0x68 = {};  // 0x68: the rolled position offset
-    f32 field_0x74 = 0.0f;  // 0x74: the rolled offset of the value fn_71010f2918 adds it to
+    base::math::CVector3D field_0x68 = {};  // 0x68
+    f32 field_0x74 = 0.0f;  // 0x74
 };
 inline CCameraFX_RandShake::CCameraFX_RandShake() = default;
 static_assert(sizeof(CCameraFX_RandShake) == 0x78, "CCameraFX_RandShake size");

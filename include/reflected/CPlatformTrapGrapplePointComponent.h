@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlatformTrapGrapplePointComponent() override;
-    CCharClassPlatformTrapGrapplePointComponent* platform_trap_grapple_point_def;  // 0x90: the component's definition, or null when it is of another class
+    CCharClassPlatformTrapGrapplePointComponent* platform_trap_grapple_point_def;  // 0x90
 };
 static_assert(sizeof(CPlatformTrapGrapplePointComponent) == 0x98, "CPlatformTrapGrapplePointComponent size");
 #pragma GCC diagnostic push

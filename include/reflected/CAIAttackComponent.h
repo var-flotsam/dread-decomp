@@ -37,13 +37,13 @@ public:
     base::global::CRntString field_0x168;  // 0x168
     f32 blocked_wait_time = 0.0f;  // 0x198: how long the component waits after a melee has blocked its attack
     CAttack* attack = nullptr;  // 0x1a0: the attack being made
-    bool attack_hit = false;  // 0x1a8: set when the life component of what attack hit has taken the hit
+    bool attack_hit = false;  // 0x1a8
     f32 blocked_wait = -1.0f;  // 0x1ac: the time still to wait after a melee has blocked the attack
-    // Documented unknown: a second time the update counts down, during which CAttack's start check refuses an attack as during blocked_wait; nothing found starts it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x1b0 = -1.0f;  // 0x1b0
-    // Documented unknown: data that is built, emptied and destroyed; nothing found puts anything in it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     AIAttackData field_0x1b8;  // 0x1b8
-    // Documented unknown: four flags that four functions of the owner's AI component set and the update clears; nothing found reads them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x2c8 = 0;  // 0x2c8
     u32 blocked_count = 0;  // 0x2cc: how often a melee has blocked the owner's attack while a CCharClassAttackFailActionTrack played
     bool hit_landed = false;  // 0x2d0: whether a hit of the owner's has landed since the last update
@@ -51,7 +51,7 @@ public:
     base::global::CRntString field_0x2d8;  // 0x2d8
     MovementListener movement_listener;  // 0x308: its registration with the owner's movement component
     FrostbiteCallback frostbite_callback;  // 0x328: its registration with the owner's frostbite component
-    CCharClassAIAttackComponent* ai_attack_def;  // 0x340: the component's definition, or null when it is of another class
+    CCharClassAIAttackComponent* ai_attack_def;  // 0x340
 };
 static_assert(sizeof(CAIAttackComponent) == 0x348, "CAIAttackComponent size");
 #pragma GCC diagnostic push

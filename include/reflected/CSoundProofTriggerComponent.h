@@ -32,7 +32,7 @@ public:
     base::snd::ELowPassFilter eLowPassFilterToApply;  // 0xae8
     f32 fFadeInTime;  // 0xaec
     f32 fFadeOutTime;  // 0xaf0
-    bool player_came_in = false;  // 0xaf4: whether the filter has still to be put on for who came in
+    bool player_came_in = false;  // 0xaf4
     bool bFilterSpecificActors;  // 0xaf5
     bool bMuteActors;  // 0xaf6
 };

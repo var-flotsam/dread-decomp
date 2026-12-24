@@ -34,7 +34,7 @@ public:
     ~CGrapplePointComponent() override;
     WeakHandle* attached;  // 0x40: a weak reference to the object whose grapple beam is attached to the point, null while none is
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x48: the blackboard ids of the unit's registered properties, as in CActivatableComponent
-    CCharClassGrapplePointComponent* grapple_point_def;  // 0x80: the component's definition, or null when it is of another class
+    CCharClassGrapplePointComponent* grapple_point_def;  // 0x80
 };
 static_assert(sizeof(CGrapplePointComponent) == 0x88, "CGrapplePointComponent size");
 #pragma GCC diagnostic push

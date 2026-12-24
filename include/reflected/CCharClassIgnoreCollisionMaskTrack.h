@@ -29,8 +29,8 @@ public:
     ~CCharClassIgnoreCollisionMaskTrack() override;
     base::global::CStrId sMasksToIgnore;  // 0x18
     base::global::CStrId sMasksToEnforce;  // 0x20
-    u32 masks_to_ignore;  // 0x28: the collision layers sMasksToIgnore names, as a mask
-    u32 masks_to_enforce;  // 0x2c: the collision layers sMasksToEnforce names, as a mask
+    u32 masks_to_ignore;  // 0x28
+    u32 masks_to_enforce;  // 0x2c
 };
 static_assert(sizeof(CCharClassIgnoreCollisionMaskTrack) == 0x30, "CCharClassIgnoreCollisionMaskTrack size");
 #pragma GCC diagnostic push
