@@ -483,7 +483,7 @@ void fn_710029a3c0(UnkNoArg, UnkNavMesh* navmesh) {
         }
         UnkNavMeshBox box = {{center.x - 1000.0f, center.y - 1000.0f}, {center.x + 1000.0f, center.y + 1000.0f}};
         UnkNavMeshIdList<1024> cells;
-        fn_710027a92c(navmesh, &box, 1, 0, 1, &cells);
+        fn_710027a92c(navmesh, &box, 1, false, true, &cells);
 
         UnkStageRecords_l29a3c0 stages(0xf);
         for (u32 stage = 0; stage < item->stage_count; ++stage) {

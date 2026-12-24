@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710115649c,876,drafts/game/CFXComponent/CFXComponent_Refresh_l15649c.cpp,operations,58.9,89,lean-nt1k,kind test is lsl+cmp 0x4000000 in original (ours ldrb cmp #4); inlined CRntVector push keeps one more stack sl
+0x710115649c,876,drafts/game/CFXComponent/CFXComponent_Refresh_l15649c.cpp,operations,67.7,70,lanea7,one extra spill: the inlined CRntVector push/free keeps five copies of data across the loop; the original four

@@ -54,6 +54,9 @@ struct UnkGunWeaponList_l83a034 {
 };
 
 struct UnkGun_l83a034 {
+    void Lower(UnkGunWeapon_l83a034* weapon) { vtable->vf_0x1b0(this, weapon, true); }
+    void Raise(UnkGunWeapon_l83a034* weapon, bool flag) { vtable->vf_0x1a8(this, weapon, true, flag); }
+
     const UnkGunVtable_l83a034* vtable;
     u8 pad_0x8[0x28];
     UnkActor* actor;  // 0x30
@@ -81,6 +84,13 @@ static inline const CGameBBPropID& ItemId_l83a034(UnkPropertyEx<>& item) {
     return qid;
 }
 
+// Whether the actor has missiles left; one without an inventory always does.
+static inline bool HasMissiles_l83a034(UnkActor* actor) {
+    UnkInventory* inventory = actor->field_0x270;
+    return !inventory ||
+        fn_7101142928(inventory, ItemId_l83a034(g_unk_717275a1d8)) != 0.0f;  // ITEM_WEAPON_MISSILE_CURRENT
+}
+
 void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag) {
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310));
     if (self->actor != player) {
@@ -94,14 +104,12 @@ void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag) {
             return;
     }
 
-    bool has_ammo = true;
-    if (UnkInventory* inventory = self->actor->field_0x270)
-        has_ammo = fn_7101142928(inventory, ItemId_l83a034(g_unk_717275a1d8)) != 0.0f;  // ITEM_WEAPON_MISSILE_CURRENT
+    const bool has_ammo = HasMissiles_l83a034(self->actor);
 
     auto* ammo = static_cast<UnkGunAmmo_l83a034*>(self->actor->field_0x2b0);
     if (ammo) {
-        const bool idle = ammo->field_0x688 == 0.0f;
-        if (!(has_ammo || (idle || !on)))
+        const bool busy = on & (ammo->field_0x688 != 0.0f);
+        if (!(has_ammo | !busy))
             return;
     }
 
@@ -116,21 +124,20 @@ void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag) {
     self->field_0x129 = !on;
     const u8 alt_flag = alt->field_0x1871;
     const bool usable = main->vtable->vf_0x30(main);
-    UnkGunWeapon_l83a034* secondary = self->main;
-    if (!secondary || self->field_0x218 || (alt_flag != 0) != on || !self->alt || !usable)
+    if (!self->main || self->field_0x218 || (alt_flag != 0) != on || !self->alt || !usable)
         return;
 
     if (on) {
-        self->vtable->vf_0x1b0(self, self->alt, true);
+        self->Lower(self->alt);
         self->use_alt = false;
         UnkGunWeapon_l83a034* weapon = self->main;
         if (weapon && weapon->vtable->vf_0x1e0(weapon) <= 0.0f && self->main != self->secondary_data->data[0])
             fn_710083f7b0(self);
-        self->vtable->vf_0x1a8(self, self->main, true, flag);
+        self->Raise(self->main, flag);
     } else {
-        self->vtable->vf_0x1b0(self, secondary, true);
+        self->Lower(self->main);
         self->use_alt = true;
-        self->vtable->vf_0x1a8(self, self->alt, true, flag);
+        self->Raise(self->alt, flag);
     }
     self->vtable->vf_0x1a0(self, on);
 }

@@ -3,23 +3,24 @@
 // navigation probe (fn_7100652df0) decides. Names and layouts are placeholders.
 #include <math.h>
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3Result.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 
 struct UnkObject_71002ad0dc;
 struct UnkParent_71007455dc;
 struct UnkNavPoint_l652df0;
-
-extern f32 g_unk_7101a5aee0;
 
 bool fn_7100652df0(const UnkNavPoint_l652df0* pos, const UnkNavPoint_l652df0* target, f32 scale, u32 count,
                    const UnkNavPoint_l652df0* dir, u32* steps);
@@ -36,7 +37,7 @@ struct UnkRedenkiPathPoint_l652f9c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const CVector3D* Position();  // 0x18
+    virtual const Vector3* Position();  // 0x18
 };
 
 // The route as the query fills it: its point count (vf_0x28) and points (vf_0x30).
@@ -81,14 +82,37 @@ struct UnkGameManagerFlags_l652f9c {
     bool field_0xc5;
 };
 
-bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, u32 count, CVector3D* pos,
-                   CVector3D* dir, f32* scale, u32* steps) {
-    CVector2D goal2;
+static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
+    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+static inline Vector3 operator-(const Vector3& a, const Vector3& b) {
+    return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+static inline Vector3 operator*(const Vector3& a, f32 s) {
+    return Vector3(a.x * s, a.y * s, a.z * s);
+}
+static inline Vector3 operator-(const Vector3& a) {
+    return Vector3(-a.x, -a.y, -a.z);
+}
+static inline f32 Length_l652f9c(const Vector3& a) {
+    return sqrtf(a.x * a.x + a.y * a.y + a.z * a.z);
+}
+
+// Whether the swarm's rings, `rings` of them from `pos` along `dir` to `end`, stand on the navigation mesh.
+static inline bool Fits_l652f9c(const Vector3* pos, const Vector3& end, f32 scale, u32 rings, const Vector3* dir, u32* steps) {
+    return fn_7100652df0(reinterpret_cast<const UnkNavPoint_l652df0*>(pos), reinterpret_cast<const UnkNavPoint_l652df0*>(&end),
+                         scale, rings, reinterpret_cast<const UnkNavPoint_l652df0*>(dir), steps);
+}
+
+
+bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, u32 count, Vector3* pos,
+                   Vector3* dir, f32* scale, u32* steps) {
     UnkRedenkiScratch_ovb0084 scratch;
     UnkVec3Result start = fn_7100745e24(target);
+    CVector2D goal;
     {
-        UnkVec3Result goal = fn_710064fef8(reinterpret_cast<UnkSwarmHold_b66a4*>(self));
-        fn_710007b430(&goal2, reinterpret_cast<const CVector3D*>(&goal));
+        UnkVec3Result goal3 = fn_710064fef8(reinterpret_cast<UnkSwarmHold_b66a4*>(self));
+        fn_710007b430(&goal, reinterpret_cast<const CVector3D*>(&goal3));
     }
 
     bool flag = false;
@@ -104,8 +128,8 @@ bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, 
     {
         CVector2D from;
         fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&start));
-        CVector2D to = goal2;
-        if (!fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), &from, &to, &scratch, flag))
+        Vec2 to = reinterpret_cast<const Vec2&>(goal);
+        if (!fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), &from, reinterpret_cast<CVector2D*>(&to), &scratch, flag))
             return false;
     }
 
@@ -121,77 +145,43 @@ bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, 
     if (count != 0) {
         rings = 1;
         u32 total = 1;
-        u32 odd = 3;
         while (total < count) {
-            total += odd;
-            rings++;
-            odd += 2;
+            total = 2 * rings + 1 + total;
+            ++rings;
         }
     }
 
     f32 reach = step * rings;
-    const CVector3D* a = route->Point(0)->Position();
+    const Vector3 a = *route->Point(0)->Position();
     f32 far = reach + 100.0f;
-    f32 ax = a->x;
-    f32 ay = a->y;
-    f32 az = a->z;
-    const CVector3D* b = route->Point(1)->Position();
-    f32 dx = b->x - ax;
-    f32 dy = b->y - ay;
-    f32 dz = b->z - az;
-    f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
+    const Vector3 leg = *route->Point(1)->Position() - a;
+    f32 length = Length_l652f9c(leg);
 
     bool along = false;
-    f32 px = 0.0f;
-    f32 py = 0.0f;
-    f32 pz = 0.0f;
-    if (far <= len && reach <= len) {
-        f32 inv = 1.0f / len;
-        f32 nx = dx * inv;
-        f32 ny = dy * inv;
-        f32 nz = dz * inv;
-        dir->x = -nx;
-        dir->y = -ny;
-        dir->z = -nz;
-        px = ax + far * nx;
-        py = ay + far * ny;
-        pz = az + far * nz;
+    Vector3 point(0.0f, 0.0f, 0.0f);
+    if (far <= length && reach <= length) {
+        Vector3 n = leg * (1.0f / length);
+        *dir = -n;
+        point = a + n * far;
         along = true;
     }
 
-    CVector3D end = {0.0f, 0.0f, 0.0f};
+    Vector3 end(0.0f, 0.0f, 0.0f);
     if (along) {
-        pos->x = px;
-        pos->y = py;
-        pos->z = pz;
-        end.x = reach * dir->x + px;
-        end.y = reach * dir->y + py;
-        end.z = reach * dir->z + pz;
-        if (fn_7100652df0(reinterpret_cast<const UnkNavPoint_l652df0*>(pos),
-                          reinterpret_cast<const UnkNavPoint_l652df0*>(&end), *scale, rings,
-                          reinterpret_cast<const UnkNavPoint_l652df0*>(dir), steps))
+        *pos = point;
+        end = *dir * reach + *pos;
+        if (Fits_l652f9c(pos, end, *scale, rings, dir, steps))
             return true;
     }
 
-    pos->x = start.x;
-    pos->y = start.y;
-    pos->z = start.z;
-    const CVector3D* first = route->Point(0)->Position();
-    const CVector3D* second = route->Point(1)->Position();
-    f32 bx = first->x - second->x;
-    f32 by = first->y - second->y;
-    f32 bz = first->z - second->z;
-    dir->x = bx;
-    dir->y = by;
-    dir->z = bz;
-    f32 blen = sqrtf(bx * bx + by * by + bz * bz);
-    dir->x /= blen;
-    dir->y /= blen;
-    dir->z /= blen;
-    end.x = reach * dir->x + pos->x;
-    end.y = reach * dir->y + pos->y;
-    end.z = reach * dir->z + pos->z;
-    return fn_7100652df0(reinterpret_cast<const UnkNavPoint_l652df0*>(pos),
-                         reinterpret_cast<const UnkNavPoint_l652df0*>(&end), *scale, rings,
-                         reinterpret_cast<const UnkNavPoint_l652df0*>(dir), steps);
+    *pos = reinterpret_cast<const Vector3&>(start);
+    const Vector3* first = route->Point(0)->Position();
+    const Vector3* second = route->Point(1)->Position();
+    *dir = Vector3(first->x - second->x, first->y - second->y, first->z - second->z);
+    f32 back = Length_l652f9c(*dir);
+    dir->x /= back;
+    dir->y /= back;
+    dir->z /= back;
+    end = *dir * reach + *pos;
+    return Fits_l652f9c(pos, end, *scale, rings, dir, steps);
 }

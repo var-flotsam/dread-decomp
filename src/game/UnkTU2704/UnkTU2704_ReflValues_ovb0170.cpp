@@ -173,8 +173,6 @@ base::global::CRntVector<CSpawnerActorBlueprint>* fn_710112fd34(base::global::CR
     return self;
 }
 
-void fn_710024fb64(CSpawnPointComponent* self);
-
 // Destroys the last of the component's actor blueprints; while the game manager is up, the component is
 // then told of the change.
 bool fn_710112c3dc(CSpawnPointComponent* self) {
@@ -185,8 +183,7 @@ bool fn_710112c3dc(CSpawnPointComponent* self) {
     blueprints.data[last].~CSpawnerActorBlueprint();
     blueprints.count = last;
     if (fn_7100deabe4(g_unk_7101d47310)) {
-        fn_7100253ad4(self->field_0x10);
-        fn_710024fb64(self);
+        fn_710024fb64(self, fn_7100253ad4(self->field_0x10));
     }
     return true;
 }

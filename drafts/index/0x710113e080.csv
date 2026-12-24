@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710113e080,668,drafts/game/CGrabComponent/CGrabComponent_MoveGrabbed_l13e080.cpp,registers or order,79.6,34,lanea7,the draft is the last graded text (79.6%; 34 insns; opcodes 97.6% in order; the 80.2% was an earlier push form

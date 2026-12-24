@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007c21e8,700,drafts/game/CDropComponent/CDropComponent_Drop_l7c21e8.cpp,control flow,40.6,102,anyu1222n,ours saves d9 as well as d8 (probably the 1/32767 constant hoisted out of the loop); so frame is 0xd0 not 0xc0

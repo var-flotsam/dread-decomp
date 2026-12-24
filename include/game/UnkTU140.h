@@ -8,6 +8,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
+struct UnkSceneSpan;
 struct UnkTrailColor_ovb0137;
 struct UnkRenderPool;
 struct UnkColorArg_710050f26c;
@@ -20,3 +21,6 @@ void fn_7100149460(UnkSceneObject* object, const base::math::Vector3* position);
 void fn_71001494f8(void* slot, u32 kind, u32 mode, base::global::CFilePathStrId* path, u32 flags);
 bool fn_7100148190(UnkSceneObject* self, u32 kind, UnkTrailColor_ovb0137 color, u32 mode, f32 sizeX, f32 sizeY,
                    f32 sizeZ);
+// Restarts a scene object with a mode, a count and three lists.
+void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan& positions, const UnkSceneSpan& colors, const UnkSceneSpan& indices);
+void fn_71001494e4(UnkSceneObject* self, bool flag);

@@ -7,14 +7,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/CQuetzoaFollowInPathAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
-
-extern void* g_unk_7101a59f90[];
 
 // An optional value: the value, then whether it is set.
 template <class T>

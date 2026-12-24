@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkCutscene_l0694f4;
+struct UnkCutscene_l06a57c;
 struct UnkAccessPointTarget_ovb0085;
 struct UnkSlotOwner_b0181;
 struct UnkCutsceneEntry_b0181;
@@ -24,3 +26,5 @@ extern void* g_unk_7101cac9b0[];
 void fn_71010661a0(UnkSlotOwner_b0181* self, u8* a, u8* b);
 void* fn_7101066438(UnkCutsceneEntry_b0181* entry);
 bool fn_71010692a0(UnkAccessPointTarget_ovb0085* self, bool flag);
+void fn_7101069a6c(UnkCutscene_l0694f4* self, f32 frame, bool a, bool b);
+void fn_710106a57c(UnkCutscene_l06a57c* self);

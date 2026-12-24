@@ -2,6 +2,7 @@
 // callbacks over the game manager, then flushes both pending release lists.
 // Names and layouts are placeholders.
 #include "base/UnkSList.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2506.h"
 #include "types.h"
@@ -64,7 +65,6 @@ struct UnkMemberFunction_ld4787c {
     }
 };
 
-void fn_7100978f18(void* source, void* target);
 void fn_7100dec73c(UnkGameManager* manager, UnkMemberFunction_ld4787c&& f, bool flag, f32 dt);
 void fn_7100d47a40(UnkTU2506World_ld4787c* self);
 

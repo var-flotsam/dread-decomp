@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008d0c24,400,drafts/game/UnkTU1376/UnkTU1376_Tint_l8d0c24.cpp,operations,67.0,32,anyu1222l,entry test order (null test of current vs float tests); one instruction short; fmul register s0/s1; mov w4 pla
+0x71008d0c24,400,drafts/game/UnkTU1376/UnkTU1376_Tint_l8d0c24.cpp,registers or order,94.0,6,lanea7,the entry tests speed == 0 before target != 0; ours swaps the two compares; one multiply lands in s1 for s0 (t

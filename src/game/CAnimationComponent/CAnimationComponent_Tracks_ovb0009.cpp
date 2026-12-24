@@ -487,7 +487,7 @@ bool fn_7101179de0(UnkAnimActionSetsOwner* self, void* id, u64 key, f32 seconds,
     if (!entry)
         return false;
     f32 frames = fn_7100b8aff0(seconds, static_cast<const UnkAnimTiming*>(entry));
-    return fn_7101179878(self, entry, 0, key, out, b, frames);
+    return fn_7101179878(self, entry, 0, key, frames, out, b);
 }
 
 // ---- Updates --------------------------------------------------------------------------------

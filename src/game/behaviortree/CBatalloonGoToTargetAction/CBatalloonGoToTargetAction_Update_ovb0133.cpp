@@ -66,7 +66,8 @@ struct UnkBatalloonGoToTarget_ovb0133 {
 };
 static_assert(__builtin_offsetof(UnkBatalloonGoToTarget_ovb0133, timers) == 0x12ae8, "layout");
 
-bool fn_71003dc89c(UnkBatalloonGoToTarget_ovb0133* self);
+struct UnkBatalloonGoToTarget_l3dc89c;
+bool fn_71003dc89c(UnkBatalloonGoToTarget_l3dc89c* self);
 
 static inline bool Passed(f32 limit, f32 time) {
     return limit > 0.001f && time > limit;
@@ -89,7 +90,7 @@ s32 fn_71003dcf14(UnkBatalloonGoToTarget_ovb0133* self, f32 dt) {
     if ((UseAlt(*self, ai) && Passed(ai->alt_limit, time)) || Passed(ai->limit, time))
         self->vf_0x78();
     if (self->check_nav) {
-        bool ok = fn_71003dc89c(self);
+        bool ok = fn_71003dc89c(reinterpret_cast<UnkBatalloonGoToTarget_l3dc89c*>(self));
         if (!nav || !ok)
             return 6;
     } else if (!nav) {

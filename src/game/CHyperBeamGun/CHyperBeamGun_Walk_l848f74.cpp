@@ -6,12 +6,12 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
 struct UnkCachedSegment2D;
-f32 fn_7100126238(UnkCachedSegment2D* self);  // the squared length
 
 // A leg of the beam's path; its length is measured later (-1 until then), and a copy is unmeasured.
 struct UnkBeamLeg_l848f74 {

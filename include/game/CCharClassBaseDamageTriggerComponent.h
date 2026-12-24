@@ -6,6 +6,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkCharClassDamageTrigger_b0119;
 struct UnkHeatActor_ovb0083;
 struct UnkHeatRoom_ovb0083;
 struct UnkBaseDamageTrigger3;
@@ -18,3 +19,4 @@ void fn_7100a45a84(UnkLiquidPoolDtor_ovb0075* self);
 void fn_7100a45f08(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const base::math::Vector3* pos);
 void fn_7100a45a30(UnkBaseDamageTrigger3* self);
 void fn_7100a45f04(UnkHeatRoom_ovb0083* self, UnkHeatActor_ovb0083* actor);
+void fn_7100a45ac4(UnkCharClassDamageTrigger_b0119* self, f32 dt);

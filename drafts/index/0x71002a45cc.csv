@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a45cc,584,drafts/game/UnkTU365/UnkTU365_Trace_l2a45cc.cpp,control flow,52.7,66,anyu1222m,one jump short in the link search (ours 572 B vs 584); edge index/polygon loaded in the other order with regis
+0x71002a45cc,584,drafts/game/UnkTU365/UnkTU365_TraceEdges_l2a45cc.cpp,registers or order,92.5,11,lanea7,loop end: the polygon compare has its operands the other way round and sits after the crossed test; the two sa

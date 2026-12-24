@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100719894,604,drafts/game/CAudioComponent/fn_7100719894.cpp,control flow,5.3,141,lean-o2,our build unswitches the search loop on time < 0 (two loop copies); original keeps the fade-time select inside
+0x7100719894,604,drafts/game/CAudioComponent/CAudioComponent_StopSound_l719894.cpp,operations,7.9,137,lanea7,2 instructions short; opcodes 98% in order: the original keeps the slot iterator in a second register beside data+offset (x20 beside x21) and scales the count after loading the data

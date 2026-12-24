@@ -55,8 +55,8 @@ struct UnkAreaFXHitList_l8008b0 {
 #pragma pack(pop)
 static_assert(sizeof(UnkAreaFXHitList_l8008b0) == 0x2410, "list");
 
-static inline f32 Min(f32 a, f32 b) { return b < a ? b : a; }
-static inline f32 Max(f32 a, f32 b) { return a < b ? b : a; }
+static inline f32 Min(const f32& a, const f32& b) { return b < a ? b : a; }
+static inline f32 Max(const f32& a, const f32& b) { return a < b ? b : a; }
 
 // The span two hits cover (returned in memory).
 struct UnkAreaFXSpan_l8008b0 {
@@ -66,6 +66,10 @@ struct UnkAreaFXSpan_l8008b0 {
     f32 y1;
 
     UnkAreaFXSpan_l8008b0(const UnkAreaFXSpan_l8008b0& other);
+    f32 MinX() const { return x1 < x0 ? x1 : x0; }
+    f32 MinY() const { return y1 < y0 ? y1 : y0; }
+    f32 MaxX() const { return x0 < x1 ? x1 : x0; }
+    f32 MaxY() const { return y0 < y1 ? y1 : y0; }
 };
 
 typedef UnkAreaFXSpan_l8008b0 (*UnkAreaFXSpanFn_l8008b0)(UnkAreaFXRecord_A5_b66 rect, void* tree, void* first,
@@ -74,9 +78,9 @@ typedef UnkAreaFXSpan_l8008b0 (*UnkAreaFXSpanFn_l8008b0)(UnkAreaFXRecord_A5_b66 
 void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, UnkTree* tree) {
     for (u32 side = 0; side < 4; side++) {
         f32 x0 = 0.0f;
-        f32 y0 = 0.0f;
         f32 x1 = 0.0f;
         f32 y1 = 0.0f;
+        f32 y0 = 0.0f;
         switch (side) {
         case 0:
             x0 = rect->field_0x0;
@@ -86,20 +90,20 @@ void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, U
             break;
         case 1:
             x1 = rect->field_0x0;
-            y0 = rect->field_0x4;
             x0 = x1 + -90.0f;
+            y0 = rect->field_0x4;
             y1 = rect->field_0xc;
             break;
         case 2:
-            x1 = rect->field_0x8;
-            x0 = rect->field_0x0;
             y1 = rect->field_0x4;
             y0 = y1 + -90.0f;
+            x0 = rect->field_0x0;
+            x1 = rect->field_0x8;
             break;
         case 3:
-            y0 = rect->field_0x4;
             x0 = rect->field_0x8;
             x1 = x0 + 90.0f;
+            y0 = rect->field_0x4;
             y1 = rect->field_0xc;
             break;
         }
@@ -118,64 +122,71 @@ void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, U
         if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 1, reinterpret_cast<UnkShape*>(&shape),
                                                           reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
                                                           &hits, 0)) {
-            UnkAreaFXSpanFn_l8008b0 span_of = side == 0 || side == 2
-                                                  ? reinterpret_cast<UnkAreaFXSpanFn_l8008b0>(fn_71007fdff0)
-                                                  : reinterpret_cast<UnkAreaFXSpanFn_l8008b0>(fn_71007fe090);
+            UnkAreaFXSpanFn_l8008b0 span_of = reinterpret_cast<UnkAreaFXSpanFn_l8008b0>(fn_71007fe090);
+            switch (side) {
+            case 0:
+            case 2:
+                span_of = reinterpret_cast<UnkAreaFXSpanFn_l8008b0>(fn_71007fdff0);
+                break;
+            }
             f32 mid_y = y0 + (y1 - y0) / 3.0f;
             f32 mid_x = x0 + (x1 - x0) * 0.5f;
             UnkAreaFXHit_l8008b0* first = nullptr;
-            for (UnkAreaFXHit_l8008b0 *it = hits.items(), *end = it + hits.count; it != end; ++it) {
+            UnkAreaFXHit_l8008b0* begin = hits.items();
+            UnkAreaFXHit_l8008b0* end = begin + hits.count;
+            for (UnkAreaFXHit_l8008b0* it = begin; it != end; ++it) {
                 if (!first) {
                     first = it;
                     continue;
                 }
                 bool hit = false;
                 UnkAreaFXSpan_l8008b0 span = span_of(*rect, tree, first, it, &hit);
-                UnkBox2D out;
-                out.x0 = 0.0f;
-                out.y0 = 0.0f;
-                out.x1 = 0.0f;
-                out.y1 = 0.0f;
+                f32 top = 0.0f;
+                f32 right = 0.0f;
+                f32 left = 0.0f;
+                f32 bottom = 0.0f;
                 switch (side) {
                 case 0:
-                    out.x0 = Min(span.x0, span.x1);
-                    out.x1 = Max(span.x0, span.x1);
-                    out.y1 = Max(span.y0, span.y1);
-                    out.y0 = y0;
+                    left = span.MinX();
+                    right = span.MaxX();
+                    top = span.MaxY();
+                    bottom = y0;
                     break;
                 case 1:
                     if (hit) {
-                        out.y0 = y0;
-                        out.y1 = Max(Max(span.y0, span.y1), mid_y);
-                        out.x0 = mid_x;
+                        bottom = y0;
+                        top = Max(span.MaxY(), mid_y);
+                        left = mid_x;
                     } else {
-                        out.x0 = Min(span.x0, span.x1);
-                        out.y0 = Max(Min(span.y0, span.y1), y0);
-                        out.y1 = Min(Max(span.y0, span.y1), y1);
+                        left = span.MinX();
+                        bottom = Max(span.MinY(), y0);
+                        top = Min(span.MaxY(), y1);
                     }
-                    out.x1 = x1;
+                    right = x1;
                     break;
                 case 2:
-                    out.x0 = Min(span.x0, span.x1);
-                    out.y0 = Min(span.y0, span.y1);
-                    out.x1 = Max(span.x0, span.x1);
-                    out.y1 = y1;
+                    left = span.MinX();
+                    bottom = span.MinY();
+                    right = span.MaxX();
+                    top = y1;
                     break;
                 case 3:
                     if (hit) {
-                        out.y0 = y0;
-                        out.y1 = Max(Max(span.y0, span.y1), mid_y);
-                        out.x1 = mid_x;
+                        bottom = y0;
+                        top = Max(span.MaxY(), mid_y);
+                        right = mid_x;
                     } else {
-                        out.y0 = Max(Min(span.y0, span.y1), y0);
-                        out.x1 = Max(span.x0, span.x1);
-                        out.y1 = Min(Max(span.y0, span.y1), y1);
+                        bottom = Max(span.MinY(), y0);
+                        right = span.MaxX();
+                        top = Min(span.MaxY(), y1);
                     }
-                    out.x0 = x0;
+                    left = x0;
                     break;
                 }
-                if (out.x0 <= out.x1 && out.y0 <= out.y1)
-                    fn_7100801344(self, &out.x0, hit);
+                if (left <= right && bottom <= top) {
+                    UnkBox2D area = {left, bottom, right, top};
+                    fn_7100801344(self, &area.x0, hit);
+                }
             }
         }
         }

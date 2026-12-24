@@ -37,7 +37,7 @@ void fn_71005cafa4(UnkInfesterAI_b46a2* self) {
         mtx.m[10] = 1;
         mtx.m[5] = 1;
         mtx.m[0] = 1;
-        fn_7101179878(anim, entry, 0, 0xf5a5aba2ac513c70, &mtx, 2, 25.0f);
+        fn_7101179878(anim, entry, 0, 0xf5a5aba2ac513c70, 25.0f, &mtx, 2);
         f32 x = mtx.m[3];
         f32 z = mtx.m[11];
         f32 y = mtx.m[7];
