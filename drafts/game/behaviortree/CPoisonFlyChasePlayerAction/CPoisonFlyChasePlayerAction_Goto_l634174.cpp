@@ -292,7 +292,8 @@ void fn_7100634174(UnkPoisonFlyChase_b57a4* action) {
     fn_710007b430(&from, reinterpret_cast<const CVector3D*>(first->Position()));
     CVector2D to;
     fn_710007b430(&to, reinterpret_cast<const CVector3D*>(&goal));
-    CVector2D dir = to - from;
+    f32 dir_x = to.x - from.x;
+    f32 dir_y = to.y - from.y;
     const UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     f32 side = Normalized(CVector3D{target->field_0x44, target->field_0x54, target->field_0x64} - self->owner->Pos()).x;
 
@@ -300,12 +301,18 @@ void fn_7100634174(UnkPoisonFlyChase_b57a4* action) {
     for (u32 i = 1; i < count && left > 0.0f; ++i) {
         fn_710007b444(&from, reinterpret_cast<const UnkVec3*>(path->Point(i - 1)->Position()));
         fn_710007b444(&to, reinterpret_cast<const UnkVec3*>(path->Point(i)->Position()));
-        Normalize(dir);
+        {
+            const f32 l = sqrtf(dir_x * dir_x + dir_y * dir_y);
+            if (l != 0.0f) {
+                dir_x /= l;
+                dir_y /= l;
+            }
+        }
         new (&segment) UnkSegment2D(from, to);
         CVector2D way = to - from;
         Normalize(way);
         f32 length = fn_7100125fbc(&segment);
-        if (!(Dot(dir, way) > 0.7f)) {
+        if (!(Dot(CVector2D{dir_x, dir_y}, way) > 0.7f)) {
             goal = Vector3(to.x, to.y, 0.0f);
             break;
         }
@@ -313,7 +320,7 @@ void fn_7100634174(UnkPoisonFlyChase_b57a4* action) {
             left += 100.0f;
         f32 rest = left - length;
         if (rest < 0.0f) {
-            goal = To3D_l634174(dir * left + from);
+            goal = To3D_l634174(CVector2D{dir_x, dir_y} * left + from);
             CVector3D home = TargetOf_l634174(AsPoisonFlyAI_l634174(self->owner->ai));
             if (DistanceSq(reinterpret_cast<const CVector3D&>(goal), home) > near_sq) {
                 f32 aside = Random_l634174(-spread, spread);

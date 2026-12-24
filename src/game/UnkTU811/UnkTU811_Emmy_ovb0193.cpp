@@ -18,6 +18,7 @@
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU811.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkDoorList_b0193.h"
 #include "game/UnkEmmyAI_b0193.h"
@@ -50,7 +51,6 @@ struct UnkEmmyOther_b0193 {
 };
 
 void fn_710110fbc4(UnkEmmyAI_b0193* self, UnkEmmyOther_b0193* other);
-void fn_71005455e8(UnkEmmyAI_b0193* self);
 
 void fn_7100545570(UnkEmmyAI_b0193* self, UnkEmmyOther_b0193* other) {
     fn_710110fbc4(self, other);
@@ -64,7 +64,7 @@ void fn_7100545570(UnkEmmyAI_b0193* self, UnkEmmyOther_b0193* other) {
         if (obj)
             self->field_0x30->field_0x218->vtbl->vf_0x2b0(self->field_0x30->field_0x218, obj);
     }
-    fn_71005455e8(self);
+    fn_71005455e8(reinterpret_cast<UnkEmmyAI_l5455e8*>(self));
 }
 
 struct UnkAII_b0144;

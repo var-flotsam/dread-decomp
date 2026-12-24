@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006cee2c,492,drafts/game/CTakumakuDashAttack/CTakumakuDashAttack_Update_l6cee2c.cpp,control flow,11.4,101,laneb1,draft is attempt 5 (test in an inline helper with a bool parameter): the original keeps `ends | !alive` and `e
+0x71006cee2c,492,drafts/game/CTakumakuDashAttack/CTakumakuDashAttack_Update_l6cee2c.cpp,operations,11.3,109,laneb15,control flow: opcodes 90.6% in order at attempt 9. Solved: +0x64 is a u8 tested != 0; `life && !ends` in a hel

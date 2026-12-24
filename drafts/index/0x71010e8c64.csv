@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010e8c64,916,drafts/game/CAnimatedCameraCtrl/fn_71010e8c64.cpp,control flow,27.1,164,sib-cloud-1,block layout: original puts the flag(+0x2c0)==0 animation block out of line after the state check; ours inline
+0x71010e8c64,916,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Step_l0e8c64.cpp,calls,28.4,163,lanec15,block layout of the state-0 part (two small blocks are copied in ours) and the clock test

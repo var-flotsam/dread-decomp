@@ -3,6 +3,7 @@
 // pair is already there. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkTU108.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTU365_Corners.h"
 #include "game/UnkTU365_EdgePairs.h"
 #include "game/UnkTileOutline.h"
@@ -13,7 +14,6 @@ struct UnkNavGenerator_ovb0229;
 struct UnkPolygon2D;
 
 struct UnkNavPortal_l2a554c;
-bool fn_71002a554c(const UnkNavPortal_l2a554c* a, const UnkNavPortal_l2a554c* b);
 
 // What a pair is looked up by: its edges, with no points.
 struct UnkPairKey_l2978c8 {

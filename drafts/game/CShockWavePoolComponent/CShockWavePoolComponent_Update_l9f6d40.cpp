@@ -186,8 +186,7 @@ struct UnkWaveSegment_l9f6d40 {
         const f32 length = Length_l9f6d40(d);
         if (length != 0.0f) {
             const f32 inverse = 1.0f / length;
-            d.x *= inverse;
-            d.y *= inverse;
+            return Scale_l9f6d40(d, inverse);
         }
         return d;
     }

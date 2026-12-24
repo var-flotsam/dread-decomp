@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100aaf2e8,1172,drafts/game/CPowerBombMovement/fn_7100aaf2e8.cpp,control flow,45.4,152,lean-sib3,block merging of the found-normal paths (original sinks the velocity-hit and ground loads into one block; ours
+0x7100aaf2e8,1172,drafts/game/CPowerBombMovement/CPowerBombMovement_Place_laaf2e8.cpp,operations,50.5,142,lanec15,only the join of the two contact normals differs: the original has one pointer per component

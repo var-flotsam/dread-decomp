@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100c959bc,172,drafts/game/UnkTU2205/fn_7100c959bc.cpp,control flow,18.6,25,lean-callee1,second search: original checks first then walks count-1 entries with a mul-recomputed byte counter; first loop
+0x7100c959bc,172,drafts/game/UnkTU2205/UnkTU2205_FindSegment_lc959bc.cpp,operations,62.8,13,lanec15,only the last loop differs: the original keeps the entry and the next entry in two registers
