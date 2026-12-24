@@ -93,8 +93,6 @@ struct UnkMorphBallQuery_d75c {
     }
 };
 
-struct UnkMorphBall_d75c;
-
 struct UnkMorphBall_d75c {
     u8 pad_0x0[0x128];
     UnkMorphBallHit_d75c current;  // 0x128
