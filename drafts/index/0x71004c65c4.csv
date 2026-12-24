@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c65c4,1408,drafts/game/CCooldownXBossLavaDropsAttack/CCooldownXBossLavaDropsAttack_Start_l4c65c4.cpp,operations,40.1,210,laneb2,matches up to instruction 127 (state machine; cast csel; listener); SendTrack must read the hash by value (u64
+0x71004c65c4,1408,drafts/game/CCooldownXBossLavaDropsAttack/CCooldownXBossLavaDropsAttack_Start_l4c65c4.cpp,operations,6.8,324,laneb14,all calls; control flow and order agree (opcodes 97%); only register allocation of the action id across the gu

@@ -102,10 +102,9 @@ struct UnkWaveOwner_l9f6d40 {
         moved = true;
     }
     f32 GetX() const { return transform.m[0][3]; }
-    // Moves `offset` along x from `from`; the new x.
-    f32 MoveX(f32 from, f32 offset) {
+    void SetX(f32 x) {
+        transform.m[0][3] = x;
         moved = true;
-        return transform.m[0][3] = from + offset;
     }
     void SetAngle(const Vector3& angle) {
         transform.SetAngle(angle);
@@ -284,105 +283,12 @@ static inline bool Reaches_l9f6d40(f32 end, f32 limit) {
     return end > limit || (end + 1.0f >= limit && end - 1.0f <= limit);
 }
 
-// The model fades out over its time, then it and the owner go.
-static inline void Fade_l9f6d40(UnkShockWavePool_l9f6d40* self, f32 dt, CVector4D& color) {
-    if (!(self->fade_left >= 0.0f))
-        return;
-    self->model->Material(0)->GetSecond(3, color);
-    color.w = self->fade_left / self->fade_time;
-    self->model->Material(0)->SetSecond(3, color);
-    self->model->Material(0)->SetFirst(3, color);
-    self->fade_left -= dt;
-    if (self->fade_left <= 0.0f) {
-        self->RemoveModel();
-        self->fade_left = 0.0f;
-        fn_7100232c68(self->owner);
-    }
-}
 
-static inline void Grow_l9f6d40(UnkShockWavePool_l9f6d40* self, CVector4D& shape) {
-    const f32 size = self->time * self->speed;
-    self->size = size < self->max_size ? size : self->max_size;
-    const UnkWavePoint_l9f6d40 direction = Normalized_l9f6d40(self->line.Direction());
-    const UnkWavePoint_l9f6d40 offset = Scale_l9f6d40(direction, self->size * 0.5f);
-    UnkWavePoint_l9f6d40 left = Sub_l9f6d40(self->center, offset);
-    UnkWavePoint_l9f6d40 right = Add_l9f6d40(self->center, offset);
-    f32 left_scale = self->size / self->max_size;
-    f32 right_scale = left_scale;
-    if (self->has_right_limit) {
-        const f32 end = LengthSq_l9f6d40(Sub_l9f6d40(self->center, right));
-        if (Reaches_l9f6d40(end, LimitDistanceSq_l9f6d40(self->center, self->right_limit))) {
-            right_scale = DistanceToLimit_l9f6d40(self->center, self->right_limit) /
-                          (self->max_size * 0.5f);
-            fn_710007b444(&right, reinterpret_cast<const UnkVec3*>(&self->right_limit));
-        }
-    }
-    if (self->has_left_limit) {
-        const f32 end = LengthSq_l9f6d40(Sub_l9f6d40(self->center, left));
-        if (Reaches_l9f6d40(end, LimitDistanceSq_l9f6d40(self->center, self->left_limit))) {
-            left_scale = LimitDistance_l9f6d40(self->center, self->left_limit) /
-                         (self->max_size * 0.5f);
-            fn_710007b444(&left, reinterpret_cast<const UnkVec3*>(&self->left_limit));
-        }
-    }
 
-    RemovePoint_l9f6d40(self->outline, 1);
-    RemovePoint_l9f6d40(self->outline, 0);
-    AddPoint_l9f6d40(self->outline, left);
-    AddPoint_l9f6d40(self->outline, right);
 
-    if (!self->model)
-        return;
-    self->model->Material(0)->GetSecond(0, shape);
-    shape.x = Length_l9f6d40(Sub_l9f6d40(right, self->center));
-    shape.y = -Length_l9f6d40(Sub_l9f6d40(left, self->center));
-    shape.z = right_scale;
-    shape.w = left_scale;
-    CVector4D color;
-    self->model->Material(0)->GetSecond(3, color);
-    color.w = 1.0f;
-    self->model->Material(0)->SetFirst(0, shape);
-    self->model->Material(0)->SetSecond(0, shape);
-    self->model->Material(0)->SetSecond(3, color);
-    self->model->Material(0)->SetFirst(3, color);
-}
-
-static inline void UpdateModel_l9f6d40(UnkShockWavePool_l9f6d40* self, f32 dt) {
-    CVector4D param;
-    if (self->size < self->max_size && !(self->hit && self->stops_on_hit))
-        Grow_l9f6d40(self, param);
-    else
-        Fade_l9f6d40(self, dt, param);
-}
-
-// Puts the owner at the node of the source's model.
-static inline void FollowNode_l9f6d40(UnkShockWavePool_l9f6d40* self) {
-    if (self->node.data == &g_string_pool->empty || !(self->follows_position || self->follows_rotation))
-        return;
-    UnkWaveOwner_l9f6d40* source = self->source ? self->source->target : nullptr;
-    if (!source || !source->shape)
-        return;
-    Matrix44 m = {};
-    m.m[15] = 1.0f;
-    m.m[10] = 1.0f;
-    m.m[5] = 1.0f;
-    m.m[0] = 1.0f;
-    {
-        u64 key = self->node.data->Key();
-        fn_71011735e8(source->shape, &key, &m, 0);
-    }
-    if (self->follows_position) {
-        const Vector3 position(m.m[3], m.m[7], m.m[11]);
-        self->owner->SetPosition(position);
-    }
-    if (self->follows_rotation) {
-        const Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
-        self->owner->SetAngle(angle);
-    }
-}
 
 // Puts the effect at `place`, turned by `rotation`.
-static inline void PlaceEffect_l9f6d40(char* fx, char* effect, Vector3 rotation, Vector3 place) {
+static inline void PlaceEffect_l9f6d40(char* fx, char* effect, Vector3 place, Vector3 rotation) {
     fn_710115217c(fx, effect, 0, 0, &g_empty_str_id, reinterpret_cast<const CVector3D&>(place),
                   reinterpret_cast<const CVector3D&>(rotation), nullptr);
 }
@@ -398,12 +304,92 @@ static inline char* EffectSource_l9f6d40(const UnkShockWavePool_l9f6d40* self) {
 void fn_71009f6d40(UnkShockWavePool_l9f6d40* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
     self->time += dt;
-    UpdateModel_l9f6d40(self, dt);
-    FollowNode_l9f6d40(self);
+    if (self->size < self->max_size && !(self->hit && self->stops_on_hit)) {
+        const f32 size = self->time * self->speed;
+        self->size = size < self->max_size ? size : self->max_size;
+        const UnkWavePoint_l9f6d40 direction = Normalized_l9f6d40(self->line.Direction());
+        const UnkWavePoint_l9f6d40 offset = Scale_l9f6d40(direction, self->size * 0.5f);
+        UnkWavePoint_l9f6d40 left = Sub_l9f6d40(self->center, offset);
+        UnkWavePoint_l9f6d40 right = Add_l9f6d40(self->center, offset);
+        f32 left_scale = self->size / self->max_size;
+        f32 right_scale = left_scale;
+        if (self->has_right_limit) {
+            const f32 end = LengthSq_l9f6d40(Sub_l9f6d40(self->center, right));
+            if (Reaches_l9f6d40(end, LimitDistanceSq_l9f6d40(self->center, self->right_limit))) {
+                right_scale = DistanceToLimit_l9f6d40(self->center, self->right_limit) /
+                              (self->max_size * 0.5f);
+                fn_710007b444(&right, reinterpret_cast<const UnkVec3*>(&self->right_limit));
+            }
+        }
+        if (self->has_left_limit) {
+            const f32 end = LengthSq_l9f6d40(Sub_l9f6d40(self->center, left));
+            if (Reaches_l9f6d40(end, LimitDistanceSq_l9f6d40(self->center, self->left_limit))) {
+                left_scale = LimitDistance_l9f6d40(self->center, self->left_limit) /
+                             (self->max_size * 0.5f);
+                fn_710007b444(&left, reinterpret_cast<const UnkVec3*>(&self->left_limit));
+            }
+        }
+
+        RemovePoint_l9f6d40(self->outline, 1);
+        RemovePoint_l9f6d40(self->outline, 0);
+        AddPoint_l9f6d40(self->outline, left);
+        AddPoint_l9f6d40(self->outline, right);
+
+        if (self->model) {
+            CVector4D shape;
+            self->model->Material(0)->GetSecond(0, shape);
+            shape.x = Length_l9f6d40(Sub_l9f6d40(right, self->center));
+            shape.y = -Length_l9f6d40(Sub_l9f6d40(left, self->center));
+            shape.z = right_scale;
+            shape.w = left_scale;
+            CVector4D color;
+            self->model->Material(0)->GetSecond(3, color);
+            color.w = 1.0f;
+            self->model->Material(0)->SetFirst(0, shape);
+            self->model->Material(0)->SetSecond(0, shape);
+            self->model->Material(0)->SetSecond(3, color);
+            self->model->Material(0)->SetFirst(3, color);
+        }
+    } else if (self->fade_left >= 0.0f) {
+        CVector4D color;
+        self->model->Material(0)->GetSecond(3, color);
+        color.w = self->fade_left / self->fade_time;
+        self->model->Material(0)->SetSecond(3, color);
+        self->model->Material(0)->SetFirst(3, color);
+        self->fade_left -= dt;
+        if (self->fade_left <= 0.0f) {
+            self->RemoveModel();
+            self->fade_left = 0.0f;
+            fn_7100232c68(self->owner);
+        }
+    }
+    if (self->node.data != &g_string_pool->empty && (self->follows_position || self->follows_rotation)) {
+        UnkWaveOwner_l9f6d40* source = self->source ? self->source->target : nullptr;
+        if (source && source->shape) {
+            Matrix44 m = {};
+            m.m[15] = 1.0f;
+            m.m[10] = 1.0f;
+            m.m[5] = 1.0f;
+            m.m[0] = 1.0f;
+            {
+                u64 key = self->node.data->Key();
+                fn_71011735e8(source->shape, &key, &m, 0);
+            }
+            if (self->follows_position) {
+                const Vector3 position(m.m[3], m.m[7], m.m[11]);
+                self->owner->SetPosition(position);
+            }
+            if (self->follows_rotation) {
+                const Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+                self->owner->SetAngle(angle);
+            }
+        }
+    }
     const f32 drift = self->drift;
     if (drift > 0.0f && self->size >= self->max_size) {
-        const f32 step = self->drift_speed * dt;
-        const f32 x = self->owner->MoveX(self->owner->GetX(), drift * step);
+        f32 x = self->owner->GetX();
+        x += drift * (self->drift_speed * dt);
+        self->owner->SetX(x);
         if (x < self->min_x || x > self->max_x) {
             self->RemoveModel();
             fn_7100232c68(self->owner);
@@ -421,8 +407,9 @@ void fn_71009f6d40(UnkShockWavePool_l9f6d40* self, f32 dt) {
             char* effect = fn_71011520a8(fx, 0, reinterpret_cast<char*>(&self->effect), 1);
             if (!effect)
                 continue;
-            PlaceEffect_l9f6d40(fx, effect, Vector3(0.0f, 0.0f, 0.0f),
-                                Vector3(position.x + offset.x, position.y + offset.y, position.z + offset.z));
+            PlaceEffect_l9f6d40(fx, effect,
+                                Vector3(position.x + offset.x, position.y + offset.y, position.z + offset.z),
+                                Vector3(0.0f, 0.0f, 0.0f));
             fn_710115596c(reinterpret_cast<UnkRinkaControl_ruc*>(fx), effect);
             auto* spawned = reinterpret_cast<UnkWaveEffect_l9f6d40*>(effect);
             spawned->SetRotation(&self->effect_rotation);

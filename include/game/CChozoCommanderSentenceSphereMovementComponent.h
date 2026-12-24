@@ -15,9 +15,9 @@ struct UnkSentenceSphereMovement_b46a1 {
     f32 field_0x5dc;  // the effect's scale, by +0x5e0
     f32 field_0x5e0;
     u8 pad_0x5e4[0x4];
-    bool activated;  // 0x5e8
+    bool end_started;  // 0x5e8
 };
-static_assert(__builtin_offsetof(UnkSentenceSphereMovement_b46a1, activated) == 0x5e8, "layout");
+static_assert(__builtin_offsetof(UnkSentenceSphereMovement_b46a1, end_started) == 0x5e8, "layout");
 
 void fn_710045c5e8(UnkSentenceSphereMovement_b46a1*, u32);
 

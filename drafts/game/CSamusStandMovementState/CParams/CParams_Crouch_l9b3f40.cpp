@@ -82,8 +82,10 @@ static inline void RequestState(UnkMachine_l9b3f40* machine, UnkParamsBase_l9b3f
             state->SetParams(params);
     }
     machine->pending = id;
-    if (!machine->busy && machine->pending <= 14) {
-        machine->SwitchState(machine->pending);
+    if (machine->busy)
+        return;
+    if (id <= 14) {
+        machine->SwitchState(id);
         machine->pending = 15;
     }
 }
@@ -135,15 +137,19 @@ static inline bool OwnerHasTrack(UnkCrouchState_l9b3f40* self) {
     return false;
 }
 
-static inline bool IsNearZero(f32 value) {
-    return value - 0.001f <= 0.0f && value + 0.001f >= 0.0f;
+static inline bool NearZero(f32 value, f32 eps) {
+    return value - eps <= 0.0f && value + eps >= 0.0f;
 }
 
 // The stick's elevation; straight down when the stick is let go.
 static inline f32 StickAngle_l9b3f40(f32 x, f32 y, f32 length) {
-    if (IsNearZero(length))
+    if (NearZero(length, 0.001f))
         return -3.1415927f;
     return atan2f(y, fabsf(x));
+}
+
+static inline bool IsInFirstMode(const UnkMode_l9b3f40* mode) {
+    return mode && mode->state && mode->state->mode == 1;
 }
 
 void fn_71009b3f40(UnkCrouchState_l9b3f40* self) {
@@ -153,19 +159,16 @@ void fn_71009b3f40(UnkCrouchState_l9b3f40* self) {
         return;
     }
     UnkCrouchMovement_l9b3f40* movement = self->movement;
-    if (!(movement->stick_length > 0.9238795f))
+    const f32 stick_x = movement->stick_x;
+    const f32 stick_y = movement->stick_y;
+    const f32 stick_length = movement->stick_length;
+    if (!(movement->speed <= 0.0f) || !(stick_length > 0.9238795f))
         return;
-    if (!(movement->speed <= 0.0f))
+    if (self->field_0x18c || !(stick_y < 0.0f))
         return;
-    if (!(movement->stick_y < 0.0f))
+    if (!(StickAngle_l9b3f40(stick_x, stick_y, stick_length) <= g_tunable_aim.field_0xb8))
         return;
-    if (self->field_0x18c)
-        return;
-    if (!(StickAngle_l9b3f40(movement->stick_x, movement->stick_y, movement->stick_length) <=
-          g_tunable_aim.field_0xb8))
-        return;
-    UnkMode_l9b3f40* mode = self->owner->mode;
-    if (!mode || !mode->state || mode->state->mode != 1) {
+    if (!IsInFirstMode(self->owner->mode)) {
         self->field_0x18c = true;
         return;
     }
@@ -178,9 +181,9 @@ void fn_71009b3f40(UnkCrouchState_l9b3f40* self) {
         CSamusMovementState_CopyBlockUnlessIdUnset(reinterpret_cast<UnkParamHolder_b42*>(&params),
                                                    reinterpret_cast<const UnkParamBlock_b42*>(&request));
     } else {
-        // The id table's string id at +0x1d80, which UnkGameManagerIdTable does not name yet.
+        // The table's "relax2crouch" id, which UnkGameManagerIdTable has no member for yet.
         const base::global::CStrId& id =
-            *reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0x1d80);
+            *reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x1d80);
         params.request.action = id.data->Key();
     }
     RequestState(self->machine, reinterpret_cast<UnkParamsBase_l9b3f40*>(&params));

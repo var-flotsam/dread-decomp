@@ -60,7 +60,7 @@ struct UnkIdHolder_b0188;
 struct UnkStrVector;
 
 void fn_7100ec6a24(UnkCounters2571* self, u32 index, u32 amount);
-void fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
+bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
 void fn_71011990e8(UnkIdHolder_b0188* self);
 s32 fn_7100dfde4c(UnkGameManager* manager);
 

@@ -65,7 +65,7 @@ struct UnkQuetzoaXAI_l63f6e8 {
 
 struct UnkQuetzoaAI_l646760;
 struct UnkQuetzoaAI_l64a8cc;
-void fn_710064ac98(UnkQuetzoaAI_l646760* ai);
+bool fn_710064ac98(UnkQuetzoaAI_l646760* ai);
 void fn_710064a8cc(UnkQuetzoaAI_l64a8cc* self, f32 dt);
 
 // Moves `value` toward `target` by at most `step`.

@@ -2,20 +2,19 @@
 // goes to state 1, the animation component gets the attack's listener, and the drop pattern is picked and its
 // four tracks sent, each in the variant its flag selects.
 // Inferred names, layouts and comments are unchecked unless marked.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-using base::reflection::UnkReflTypeIdArg;
 
 extern u64 g_unk_7101649ad0;  // reached through the GOT
 extern u64 g_unk_7101649ad8;  // reached through the GOT
@@ -109,10 +108,13 @@ struct UnkDropPattern_l4c65c4 {
     UnkDropPatternInfo_l4c65c4* info;  // 0x18
 };
 
-UnkDropPattern_l4c65c4* fn_71004ae918(void* patterns, u32 id);
+struct UnkDropValues_l4d0cf4;
+struct UnkLavaDropsAttack_l4d0cf4;
+// The pattern of a phase.
+UnkDropValues_l4d0cf4* fn_71004ae918(UnkLavaDropsAttack_l4d0cf4* attack, u32 phase);
 
 struct UnkDropSetup_l4c65c4 {
-    u32 pattern;
+    u32 phase;
     u8 pad_0x4[0xd0 - 0x4];
     base::math::Vector3 position;  // 0xd0
 };
@@ -127,8 +129,8 @@ struct UnkLavaDropsAttack_l4c65c4 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
     u8 pad_0x10[0x68 - 0x10];
-    UnkMachine_l4c65c4 machine;  // 0x68
-    void* patterns;              // 0x118
+    UnkMachine_l4c65c4 machine;            // 0x68
+    UnkLavaDropsAttack_l4d0cf4* patterns;  // 0x118
     u8 pad_0x120[0x2f0 - 0x120];
     base::math::Vector3 position;  // 0x2f0
     u32 field_0x2fc;
@@ -155,12 +157,18 @@ static inline void UnhookListener(UnkLavaDropsAttack_l4c65c4* self, UnkDropListe
     }
 }
 
-// Sends the drop track `kind` in the variant `flag` selects.
-static inline void SendTrack(void* animation, u64 kind, u32 flag, UnkReflTypeIdArg& mode, UnkReflTypeIdArg& mask) {
-    mode.id = 0;
-    const u64& hash = flag == 0 ? g_unk_7101649ad0 : g_unk_7101649ad8;
-    mask.id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
+// The action a track gets for its flag.
+static inline const u64& VariantAction(u32 flag) {
+    return flag ? g_unk_7101649ad8 : g_unk_7101649ad0;
+}
+
+// Sends the action `action` to the track `track`; the flags and the layers go by value (game/UnkActionSend.h).
+static inline void SendVariant(void* animation, u64 track, UnkFlags_7101176ea8 flags, u64 action,
+                               UnkFlags_7101176ea8 layers) {
+    CAnimationComponent_SendActionToTrack(animation, action, track,
+                                          reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&flags),
+                                          &g_action_blend_time_default, &g_anim_time_ref_start,
+                                          reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&layers));
 }
 
 void fn_71004c65c4(UnkLavaDropsAttack_l4c65c4* self) {
@@ -184,16 +192,19 @@ void fn_71004c65c4(UnkLavaDropsAttack_l4c65c4* self) {
     fn_7100316018(static_cast<UnkWeakTarget*>(animation), &self->handle);
     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, listener);
     self->field_0x2fc = 0;
-    self->pattern = fn_71004ae918(self->patterns, setup.pattern);
+    self->pattern = reinterpret_cast<UnkDropPattern_l4c65c4*>(fn_71004ae918(self->patterns, setup.phase));
     self->field_0x300 = self->pattern->info->field_0xc;
 
-    UnkReflTypeIdArg mode1, mask1, mode2, mask2, mode3, mask3, mode4, mask4;
     self->flags[0] = self->pattern->flags[0];
-    SendTrack(animation, 0x913c5999cc2002f8, self->flags[0], mode1, mask1);
+    SendVariant(animation, 0x913c5999cc2002f8, 0, VariantAction(self->flags[0]),
+                base::global::timeline::AllLayers().bits);
     self->flags[1] = self->pattern->flags[1];
-    SendTrack(animation, 0xfc0afa18dd48957d, self->flags[1], mode2, mask2);
+    SendVariant(animation, 0xfc0afa18dd48957d, 0, VariantAction(self->flags[1]),
+                base::global::timeline::AllLayers().bits);
     self->flags[2] = self->pattern->flags[2];
-    SendTrack(animation, 0x8b59361142c681d2, self->flags[2], mode3, mask3);
+    SendVariant(animation, 0x8b59361142c681d2, 0, VariantAction(self->flags[2]),
+                base::global::timeline::AllLayers().bits);
     self->flags[3] = self->pattern->flags[3];
-    SendTrack(animation, 0x8bb4f4733ec20d8c, self->flags[3], mode4, mask4);
+    SendVariant(animation, 0x8bb4f4733ec20d8c, 0, VariantAction(self->flags[3]),
+                base::global::timeline::AllLayers().bits);
 }

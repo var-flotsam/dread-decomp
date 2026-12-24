@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010f813c,1736,drafts/game/UnkTU2702/UnkTU2702_Ctor_l0f813c.cpp,operations,20.5,343,laneb5,432 vs 434 instructions; 98.4% of opcodes in order; only the three zero pairs at 0x1204; 0x120c and 0x1214 dif

@@ -37,7 +37,7 @@ struct UnkDemolitionBlock_l7b0948 {
     u8 pad_0x38[0x90 - 0x38];
     UnkStrIdTable properties;  // 0x90
     u8 pad_0xb8[0x1];
-    bool shaking;  // 0xb9
+    bool unused_at_restore;  // 0xb9
     u8 pad_0xba[0xe0 - 0xba];
     UnkLinkList_71007b0e04 enabled_list;  // 0xe0
     u8 pad_0xec[0x108 - 0xec];
@@ -99,7 +99,7 @@ bool fn_71007b0948(UnkDemolitionBlock_l7b0948* self) {
         fn_7100232864(static_cast<UnkEntityState*>(LinkObject(&self->disabled_list, i)), false);
     }
 
-    if (self->shaking) {
+    if (self->unused_at_restore) {
         UnkGameManager* dispatcher = g_unk_7101d47310;
         CStrId event("QUEEN_SHAKING_JUMP", true);
         UnkVec params;

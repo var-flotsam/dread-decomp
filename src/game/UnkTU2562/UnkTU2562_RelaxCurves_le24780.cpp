@@ -10,6 +10,7 @@
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"
+#include "game/UnkSmoothPath.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU2561.h"
 #include "game/UnkTU83.h"
@@ -41,22 +42,6 @@ struct UnkRecord_e24780 {
 };
 static_assert(sizeof(UnkRecord_e24780) == 0xb0, "record layout");
 
-// A curve through points: what fn_7100e2afe8 works out from them, in three arrays (their elements are not known).
-struct UnkCurve_e24780 {
-    u64 field_0x0;
-    CRntVector<f32> field_0x8;
-    CRntVector<f32> field_0x30;
-    CRntVector<f32> field_0x58;
-
-    UnkCurve_e24780() : field_0x8(0xf), field_0x30(0xf), field_0x58(0xf) {}
-    ~UnkCurve_e24780() {
-        field_0x58.Free();
-        field_0x30.Free();
-        field_0x8.Free();
-    }
-};
-static_assert(sizeof(UnkCurve_e24780) == 0x80, "curve layout");
-
 // The points a curve goes through.
 struct UnkCurvePoints_e24780 {
     CRntVector<Vector3> points;
@@ -65,9 +50,8 @@ struct UnkCurvePoints_e24780 {
     ~UnkCurvePoints_e24780() { points.Free(); }
 };
 
-// Builds the curve through the points; the position on it at `t` (0 to 1).
-void fn_7100e2afe8(UnkCurve_e24780* self, const CRntVector<Vector3>* points, f32 tension);
-Vector3 fn_7100e2be9c(const UnkCurve_e24780* self, f32 t);
+// The position on the curve at `t` (0 to 1).
+Vector3 fn_7100e2be9c(const UnkSmoothPath* self, f32 t);
 
 static inline void* Singleton() {
     void* p = g_unk_71726da048;
@@ -113,7 +97,7 @@ void fn_7100e24780() {
         path.points.PushBackCopy(Vector3(-2.0f, -6.0f, 0.0f));
         path.points.PushBackCopy(Vector3(-5.0f, -2.0f, 0.0f));
         path.points.PushBackCopy(Vector3(0.0f, 0.0f, 0.0f));
-        UnkCurve_e24780 curve;
+        UnkSmoothPath curve;
         fn_7100e2afe8(&curve, &path.points, 0.25f);
 
         for (u32 i = 0; i < 300; ++i) {
@@ -146,7 +130,7 @@ void fn_7100e24780() {
         path.points.PushBackCopy(Vector3(7.0f, 3.0f, 0.0f));
         path.points.PushBackCopy(Vector3(2.0f, 2.0f, 0.0f));
         path.points.PushBackCopy(Vector3(0.0f, 0.0f, 0.0f));
-        UnkCurve_e24780 curve;
+        UnkSmoothPath curve;
         fn_7100e2afe8(&curve, &path.points, 0.23f);
 
         for (u32 i = 0; i < 300; ++i) {
@@ -178,7 +162,7 @@ void fn_7100e24780() {
         path.points.PushBackCopy(Vector3(-5.0f, -6.0f, 0.0f));
         path.points.PushBackCopy(Vector3(5.0f, -6.0f, 0.0f));
         path.points.PushBackCopy(Vector3(0.0f, 0.0f, 0.0f));
-        UnkCurve_e24780 curve;
+        UnkSmoothPath curve;
         fn_7100e2afe8(&curve, &path.points, 0.25f);
 
         for (u32 i = 0; i < 400; ++i) {

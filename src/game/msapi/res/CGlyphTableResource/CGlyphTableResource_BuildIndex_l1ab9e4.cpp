@@ -44,7 +44,7 @@ inline void Add(base::global::CRntSmallDictionary<u32, u32>& dict, u32 key, cons
     ++dict.count;
 }
 
-void fn_71001ab9e4(UnkGlyphIndex_l1ab9e4* self) {
+void fn_71001ab9e4(UnkGlyphIndex_l1ab9e4* self, void*) {
     if (!self->table || self->built)
         return;
     self->table->Relocate();

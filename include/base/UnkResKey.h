@@ -76,7 +76,7 @@ struct UnkResRef {
 
 // The registered key for `key` (its parts empty when there is none), and the resource it names.
 UnkResKey fn_71000ea448(UnkResRegistry* registry, const UnkResKey* key, void* a);
-UnkResRef fn_71000ead80(UnkResRegistry* registry, const UnkResKey* key, u8 flag, void* a);
+UnkResRef fn_71000ead80(UnkResRegistry* registry, const UnkResKey* key, u32 flag, void* a);
 
 // An object that keeps one resource in two holders (+0x10 and +0xa0) and tells the object at +0x28
 // when it changes: the sonar ability (src/game/CAbilitySonar.cpp) and the components that copy its

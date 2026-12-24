@@ -59,7 +59,7 @@ struct UnkGunComponent_l839b00 {
     u8 pad_0x132[0x2];
     s32 mode;  // 0x134
     u8 pad_0x138[0x38];
-    f32 charge_full;  // 0x170
+    f32 charge_min_time;  // 0x170
     u8 pad_0x174[0x4];
     bool charging;  // 0x178
     u8 pad_0x179[0x3];
@@ -87,7 +87,7 @@ void fn_7100839b00(char* self_, bool value) {
             return;
         self->field_0x131 = false;
         bool cancelled = false;
-        if (value && self->mode == 1 && self->charge >= self->charge_full) {
+        if (value && self->mode == 1 && self->charge >= self->charge_min_time) {
             if (!self->grab || self->grab->field_0x18) {
                 fn_710083d27c(reinterpret_cast<UnkSamusGunComponent_b50*>(self), self->use_alt);
                 self->field_0x188 = self->grab ? self->grab->field_0x18 : false;
@@ -108,7 +108,7 @@ void fn_7100839b00(char* self_, bool value) {
         }
         if (self->field_0x188)
             return;
-        if (self->charge >= self->charge_full) {
+        if (self->charge >= self->charge_min_time) {
             if (UnkGunWeapon_l839b00* weapon = self->Weapon())
                 weapon->vf_0xd8(self->mode, cancelled);
         }

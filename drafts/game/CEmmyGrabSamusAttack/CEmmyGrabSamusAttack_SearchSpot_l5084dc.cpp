@@ -39,25 +39,29 @@ using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 struct UnkNavQuery_ovb0014;
-struct UnkMeshPath_l5084dc;
+struct UnkComponent_7100286798;
 
 f32 fn_71009e5114(void* component);
 bool fn_71005091d4(UnkNavQuery_ovb0014* query, UnkNavMeshCell* cell, const UnkNavMeshEdge* side);
 
 // Whether a side can be stood on: what fn_71005091d4 asks with.
-struct UnkStandQuery_l5084dc {
-    ReflectedObject* component;
+struct UnkNavQuery_l5093d4 {
+    UnkComponent_7100286798* component;
     UnkNavMesh* mesh;
-
-    bool operator()(UnkNavMeshCell* cell, const UnkNavMeshEdge* side) {
-        return fn_71005091d4(reinterpret_cast<UnkNavQuery_ovb0014*>(this), cell, side);
-    }
 };
 
-// Walks from a point of a side along the mesh while it can be stood on; the length is how far it got.
+// Where a walk along the mesh ends: the cell and side, the point, and how far it got.
+struct UnkNavPoint_l5093d4 {
+    u16 cell;
+    u8 side;
+    CVector2D pos;
+    f32 distance;
+};
+
+// Walks from a point of a side along the mesh while it can be stood on.
 // The original's unit defines it, so the compiler knows it keeps no pointer to the cell; noescape says so here.
-void fn_71005093d4(UnkMeshPath_l5084dc* self, UnkNavMesh* mesh, const u16* __attribute__((noescape)) cell, const u8* side,
-                   bool forward, const CVector2D* widths, UnkStandQuery_l5084dc query, f32 fraction);
+void fn_71005093d4(UnkNavPoint_l5093d4* out, UnkNavMesh* mesh, const u16* __attribute__((noescape)) cell, const u8* side,
+                   f32 t, bool forward, const CVector2D* widths, UnkNavQuery_l5093d4 query);
 
 namespace {
 
@@ -234,15 +238,10 @@ struct WalkResult {
     f32 distance = 0.0f;
 };
 
-struct MeshPath {
-    u16 cell;
-    u8 side;
-    CVector2D point;
-    f32 length;  // 0xc
-
-    MeshPath(UnkNavMesh* mesh, const u16& cell, const u8& side, bool forward, const CVector2D& widths,
-             UnkStandQuery_l5084dc query, f32 fraction) {
-        fn_71005093d4(reinterpret_cast<UnkMeshPath_l5084dc*>(this), mesh, &cell, &side, forward, &widths, query, fraction);
+struct MeshPath : UnkNavPoint_l5093d4 {
+    MeshPath(UnkNavMesh* mesh, const u16& cell, const u8& side, f32 fraction, bool forward, const CVector2D& widths,
+             UnkNavQuery_l5093d4 query) {
+        fn_71005093d4(this, mesh, &cell, &side, fraction, forward, &widths, query);
     }
     ~MeshPath() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 };
@@ -267,46 +266,46 @@ inline bool Near(f32 a, f32 b, f32 tolerance) { return a - tolerance <= b && a +
 // The side's normal crossed with straight up.
 inline f32 Upness(const UnkNavMeshEdge* side) { return side->field_0xc * 1.0f - side->field_0x10 * 0.0f; }
 
-// Tile kinds 5, 6 and 9.
-inline bool IsClimbableKind(u32 kind) {
+inline bool CanStand(UnkNavQuery_l5093d4* query, UnkNavMeshCell* cell, const UnkNavMeshEdge* side) {
+    return fn_71005091d4(reinterpret_cast<UnkNavQuery_ovb0014*>(query), cell, side);
+}
+
+// The crossing flags for a tile kind: 5, 6 and 9 can be climbed.
+inline u32 CrossingOfKind(u32 kind) {
     switch (kind) {
     case 5:
     case 6:
     case 9:
-        return true;
+        return 4;
     default:
-        return false;
+        return 0;
     }
 }
 
-inline bool IsClimbableTile(UnkNavMeshCell* cell) {
-    UnkQueryObj* query = fn_71002b37d8(reinterpret_cast<CellView*>(cell)->tile);
-    if (!query)
-        return true;
-    return IsClimbableKind(fn_7100c9e960(query));
-}
-
-// Whether what is on the other side of the edge can be stood on.
-inline bool IsNextClimbable(UnkNavMesh* mesh, const UnkNavMeshEdge* side) {
+// The flags the walk crosses from side to side with: what is on the other side of the edge decides.
+inline u32 CrossingFlags(UnkNavMesh* mesh, const UnkNavMeshEdge* side) {
     u16 next = side->field_0x2;
-    if (next == 0xffff || !(Upness(side) > 0.98f))
-        return true;
-    UnkNavMeshCell* other = fn_710027a328(mesh, next);
-    return !fn_71002b007c(other) || IsClimbableTile(other);
+    if (next != 0xffff && Upness(side) > 0.98f) {
+        UnkNavMeshCell* other = fn_710027a328(mesh, next);
+        if (fn_71002b007c(other)) {
+            if (UnkQueryObj* query = fn_71002b37d8(reinterpret_cast<CellView*>(other)->tile))
+                return CrossingOfKind(fn_7100c9e960(query));
+        }
+    }
+    return 4;
 }
 
 // Walks from side to side until one can be stood on, no further than `limit`.
-inline void Walk(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool forward, f32 limit, f32 width, u32 flags,
-                 UnkStandQuery_l5084dc can_stand, u16* found_cell, u8* found_side, UnkNavMeshSideSegment* segment,
-                 WalkResult* result) {
+inline bool FindSide(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool forward, f32 limit, f32 width,
+                     u32 flags, UnkNavQuery_l5093d4 query, u16* found_cell, u8* found_side, f32* found_distance) {
     if (cell == 0xffff || side == 0xff)
-        return;
+        return false;
     UnkNavMeshCell* at = CellAt(mesh, cell);
     const UnkNavMeshEdge* edge = fn_71002afbe4(at, &side);
     f32 distance = (forward ? 1.0f - fraction : fraction) * LengthOf(edge);
     u8 current = side;
-    bool found = can_stand(at, edge);
-    while ((distance < limit) & !found) {
+    bool found = CanStand(&query, at, edge);
+    while (!found && distance < limit) {
         CVector2D widths = {width, width};
         if (fn_71002b005c(CellAt(mesh, cell)))
             widths = CVector2D{45.0f, 45.0f};
@@ -319,19 +318,29 @@ inline void Walk(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool 
         distance += LengthOf(edge);
         cell = next_cell;
         current = next_side;
-        found = can_stand(at, edge);
+        found = CanStand(&query, at, edge);
     }
-    if (found) {
-        result->cell = cell;
-        result->side = current;
-        result->distance = distance;
-        *found_cell = cell;
-        *found_side = current;
+    if (!found)
+        return false;
+    *found_cell = cell;
+    *found_side = current;
+    *found_distance = distance;
+    return true;
+}
+
+// The same, noting the point where that side is entered.
+inline void Walk(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool forward, f32 limit, f32 width, u32 flags,
+                 UnkNavQuery_l5093d4 query, u16* at_cell, u8* at_side, UnkNavMeshSideSegment* segment,
+                 WalkResult* result) {
+    if (FindSide(mesh, cell, side, fraction, forward, limit, width, flags, query, &result->cell, &result->side,
+                 &result->distance)) {
+        *at_cell = result->cell;
+        *at_side = result->side;
         result->fraction = forward ? 0.0f : 1.0f;
-        fn_71002afea8(fn_710027a328(mesh, cell), found_side, segment);
+        fn_71002afea8(fn_710027a328(mesh, *at_cell), at_side, segment);
         const CVector2D& point = forward ? segment->start : segment->end;
-        result->found = true;
         result->point = Vector3(point.x, point.y, 0.0f);
+        result->found = true;
     }
 }
 
@@ -414,10 +423,10 @@ void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_s
     f32 fraction;
     {
         const Point2 ground(spot->ground);
-        at_cell = hit.cell;
-        at_side = hit.side;
         fraction = ((ground.x - segment.start.x) * edge->field_0xc + (ground.y - segment.start.y) * edge->field_0x10) /
                    LengthOf(edge);
+        at_cell = hit.cell;
+        at_side = hit.side;
     }
     spot->edge = spot->ground;
 
@@ -433,53 +442,56 @@ void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_s
         along = flat.x * edge->field_0xc + flat.y * edge->field_0x10;
     }
     bool forward = along >= 0.0f;
-    ReflectedObject* component = static_cast<ReflectedObject*>(owner->field_0x240);
-    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
+    ReflectedObject* object = static_cast<ReflectedObject*>(owner->field_0x240);
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710053b934()))
         return;
     if (extra && !Near(*extra, facing, 0.001f))
         forward = !forward;
 
+    UnkComponent_7100286798* component = reinterpret_cast<UnkComponent_7100286798*>(object);
+    UnkNavQuery_l5093d4 can_stand = {component, mesh};
     f32 widest = first_height > second_height ? first_height : second_height;
-    UnkStandQuery_l5084dc can_stand = {component, mesh};
-    if (!can_stand(cell, edge)) {
-        u32 flags = IsNextClimbable(mesh, edge) ? 4 : 0;
+    if (!CanStand(&can_stand, cell, edge)) {
+        u32 flags = CrossingFlags(mesh, edge);
         WalkResult ahead;
         WalkResult behind;
-        for (s32 way = 0; way < 2; ++way) {
-            u16 hit_cell = hit.cell;
-            u8 hit_side = hit.side;
-            Walk(mesh, hit_cell, hit_side, fraction, way == 0 ? forward : !forward, range, widest, flags,
-                 UnkStandQuery_l5084dc{component, mesh}, &at_cell, &at_side, &segment, way == 0 ? &ahead : &behind);
+        for (s32 tries = 0; tries < 1; ++tries) {
+            for (s32 way = 0; way < 2; ++way) {
+                u16 hit_cell = hit.cell;
+                u8 hit_side = hit.side;
+                Walk(mesh, hit_cell, hit_side, fraction, way == 0 ? forward : !forward, range, widest, flags,
+                     UnkNavQuery_l5093d4{component, mesh}, &at_cell, &at_side, &segment, way == 0 ? &ahead : &behind);
+            }
+            if (ahead.found || behind.found) {
+                if (!ahead.found || (behind.found && behind.distance < ahead.distance))
+                    ahead = behind;
+                at_side = ahead.side;
+                at_cell = ahead.cell;
+                spot->edge = ahead.point;
+                fraction = ahead.fraction;
+            }
         }
-        if (!ahead.found && !behind.found)
-            return;
-        if (!ahead.found || (behind.distance < ahead.distance && behind.found))
-            ahead = behind;
-        at_side = ahead.side;
-        at_cell = ahead.cell;
-        spot->edge = ahead.point;
-        fraction = ahead.fraction;
         if (!ahead.found)
             return;
     }
 
     f32 needed = before + after;
-    MeshPath ahead(mesh, at_cell, at_side, along >= 0.0f, CVector2D{widest, widest},
-                   UnkStandQuery_l5084dc{component, mesh}, fraction);
-    MeshPath behind(mesh, at_cell, at_side, !(along >= 0.0f), CVector2D{widest, widest},
-                    UnkStandQuery_l5084dc{component, mesh}, fraction);
+    MeshPath ahead(mesh, at_cell, at_side, fraction, along >= 0.0f, CVector2D{widest, widest},
+                   UnkNavQuery_l5093d4{component, mesh});
+    MeshPath behind(mesh, at_cell, at_side, fraction, !(along >= 0.0f), CVector2D{widest, widest},
+                    UnkNavQuery_l5093d4{component, mesh});
     first->position = spot->edge + Vector3(0.0f, first_height, 0.0f);
-    if (ahead.length + behind.length + 0.001f >= needed) {
-        if (ahead.length < before)
-            first->position = first->position - direction * (before - ahead.length);
-        else if (behind.length < after)
-            first->position = direction * (after - behind.length) + first->position;
+    if (ahead.distance + behind.distance + 0.001f >= needed) {
+        if (ahead.distance < before)
+            first->position = first->position - direction * (before - ahead.distance);
+        else if (behind.distance < after)
+            first->position = direction * (after - behind.distance) + first->position;
+        f32 sign = (f32)((direction.x > 0.0f) - (direction.x < 0.0f));
         second->position = spot->edge + Vector3(0.0f, second_height, 0.0f);
         second->position.x = first->position.x - direction.x * gap;
-        f32 sign = (f32)((direction.x > 0.0f) - (direction.x < 0.0f));
 
-        f32 back = behind.length + (spot->side_b.position.x - spot->edge.x) * sign - 100.0f;
-        f32 front = ahead.length - (spot->side_a.position.x - spot->edge.x) * sign - 50.0f;
+        f32 back = behind.distance + (spot->side_b.position.x - spot->edge.x) * sign - 100.0f;
+        f32 front = ahead.distance - (spot->side_a.position.x - spot->edge.x) * sign - 50.0f;
         f32 over = back - (f32)(s32)(back / 100.0f) * 100.0f;
         f32 under = 100.0f - over;
         f32 step = under;
@@ -493,15 +505,13 @@ void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_s
         spot->side_b.position.x += shift;
         spot->front = front - shift * sign;
         spot->back = back + shift * sign;
-        Vector3 low(spot->side_a.position.x + sign * 50.0f, spot->edge.y, 0.0f);
-        Vector3 high(spot->side_a.position.x + sign * -350.0f, spot->edge.y + 300.0f, 0.0f);
-        if (high.x < low.x) {
-            f32 x = low.x;
-            low.x = high.x;
-            high.x = x;
+        spot->box_min = Vector3(spot->side_a.position.x + sign * 50.0f, spot->edge.y, 0.0f);
+        spot->box_max = Vector3(spot->side_a.position.x + sign * -350.0f, spot->edge.y + 300.0f, 0.0f);
+        if (spot->box_max.x < spot->box_min.x) {
+            f32 x = spot->box_min.x;
+            spot->box_min.x = spot->box_max.x;
+            spot->box_max.x = x;
         }
-        spot->box_min = low;
-        spot->box_max = high;
         spot->found = true;
     }
 }

@@ -39,12 +39,12 @@ public:
     base::math::CVector3D view_dir = {1.0f, 0.0f, 0.0f};  // 0x58: the direction the owner looks in (the name is the key's, ViewDirX)
     base::math::CVector3D last_view_dir = {1.0f, 0.0f, 0.0f};  // 0x64: view_dir as of the step before
     base::math::CVector3D desired_view_dir = {1.0f, 0.0f, 0.0f};  // 0x70: the direction the owner is to turn to (the name is the event's, SetDesiredViewDirToPlayer)
-    f32 speed = 0.0f;  // 0x7c
+    f32 speed = 0.0f;  // 0x7c: for a projectile, a factor of its definition's fSpeed (of initial_speed for Kraid's nails)
     f32 last_speed = 0.0f;  // 0x80: speed as of the step before
     base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
     base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)
     Transform last_owner_xform;  // 0x9c: the owner's transform as of the last update
-    bool cancel_motion_along_floor = true;  // 0xf8
+    bool cancel_motion_along_floor = true;  // 0xf8: read only by the enemies' ground step
     bool in_air = false;  // 0xf9
     bool was_in_air = false;  // 0xfa: in_air as of the step before
     f32 ghost_time_left = 0.0f;  // 0xfc: the time in_ghost_time stays set for (named after CCharClassGhostTimeTrack, which sets in_ghost_time otherwise)
@@ -67,7 +67,7 @@ public:
     bool in_ghost_time = false;  // 0x1d4: whether the owner is in ghost time (named after CCharClassGhostTimeTrack)
     base::math::CVector3D velocity = {};  // 0x1d8: the component's velocity
     base::math::CVector3D external_velocity = {};  // 0x1e4: the velocity a floor that turns under the owner gives it for this update
-    bool ignore_collision = false;  // 0x1f0
+    bool ignore_collision = false;  // 0x1f0: counts only when the owner has an animation; nothing was found that sets it
     CCharClassMovementComponent* movement_def;  // 0x1f8: the component's definition as its character class
     f32 time_in_air = 0.0f;  // 0x200: the time since the owner left the ground; the player's jumps and some falls move it on past the limit for a late jump
     f32 time_on_ground = 0.0f;  // 0x204: the time since the owner landed

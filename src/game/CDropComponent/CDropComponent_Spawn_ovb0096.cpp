@@ -312,10 +312,10 @@ void fn_71007c3874(UnkDropComp3_ovb0096* self, const UnkDropVec3_b44a2* pos, voi
     dir.x = 0;
     dir.y = 0;
     dir.z = 0;
-    f32 speed;
-    fn_71007c4a54(self, params, &dir, &speed, slots);
+    f32 distance;
+    fn_71007c4a54(self, params, &dir, &distance, slots);
     f32 time = fn_71007c7e4c(static_cast<UnkDropOwner_b45a2*>(params));
-    f32 s = speed;
+    f32 s = distance;
     bool flag = self->flags ? (self->flags->flags >> 2) & 1 : false;
     fn_71007c0284(drop, self, pos, &dir, false, flag, s, time);
 }

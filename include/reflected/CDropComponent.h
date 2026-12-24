@@ -36,7 +36,7 @@ public:
     ~CDropComponent() override;
     SDropProbabilities oDropProbabilities;  // 0x40
     SDropProbabilities oMeleeChargeShotDropProbabilities;  // 0xd0
-    f32 radius = 0.0f;  // 0x160
+    f32 owner_radius = 0.0f;  // 0x160
     u32 crazy_drop_count = 0;  // 0x164
     bool field_0x168;  // 0x168
     CCharClassDropComponent* drop_def;  // 0x170
@@ -46,7 +46,7 @@ static_assert(sizeof(CDropComponent) == 0x178, "CDropComponent size");
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CDropComponent, oDropProbabilities) == 0x40, "CDropComponent::oDropProbabilities");
 static_assert(offsetof(CDropComponent, oMeleeChargeShotDropProbabilities) == 0xd0, "CDropComponent::oMeleeChargeShotDropProbabilities");
-static_assert(offsetof(CDropComponent, radius) == 0x160, "CDropComponent::radius");
+static_assert(offsetof(CDropComponent, owner_radius) == 0x160, "CDropComponent::owner_radius");
 static_assert(offsetof(CDropComponent, crazy_drop_count) == 0x164, "CDropComponent::crazy_drop_count");
 static_assert(offsetof(CDropComponent, field_0x168) == 0x168, "CDropComponent::field_0x168");
 static_assert(offsetof(CDropComponent, drop_def) == 0x170, "CDropComponent::drop_def");

@@ -116,11 +116,6 @@ static inline CVector3D Right_l65634c(CVector3D v) {
     return CVector3D{v.y, -v.x, 0.0f};
 }
 
-// Whether the node at `index` is not its area's last.
-static inline bool HasNext_l65634c(UnkRedenkiPathArea_l65634c* area, u32 index) {
-    return area && index < area->Count() - 1;
-}
-
 static inline CVector3D Left_l65634c(const CVector3D& v) {
     return CVector3D{-v.y, v.x, 0.0f};
 }
@@ -168,7 +163,7 @@ bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
                 bool advanced;
                 UnkRedenkiPathArea_l65634c* area = self->Area(pathPos.area);
                 bool many = area->Count() >= 2;
-                if (!many || !HasNext_l65634c(area, pathPos.index)) {
+                if (!many || !area || pathPos.index >= area->Count() - 1) {
                     advanced = false;
                     ended = true;
                 } else {
@@ -233,7 +228,8 @@ bool fn_710065634c(UnkDaivoSwarm_b0012* swarm) {
         if (!prev)
             continue;
         const Vector3* prevPosition = prev->Position();
-        CVector3D toTarget = {target.x - prevPosition->x, target.y - prevPosition->y, target.z - prevPosition->z};
+        const Vector3 back = *prevPosition;
+        CVector3D toTarget = {target.x - back.x, target.y - back.y, target.z - back.z};
         f32 offset = group->sideOffset;
         if (NotNearZero_l65634c(toTarget.x + toTarget.y)) {
             f32 cosine = Dot(dir, toTarget) / (Length(dir) *

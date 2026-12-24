@@ -83,11 +83,13 @@ void fn_7100f15e30(u32 mode) {
         fn_71011cd5a0(slot);
         base::math::CVector2D position{info.position.x, info.position.y};
         switch (info.anchor) {
-        case 2:
+        case 2: {
             position.y = info.position.y;
-            position.x += slot->field_0x78.width * -0.5f;
+            f32 offset = slot->field_0x78.width * -0.5f;
+            position.x = info.position.x + offset;
             fn_71011cde64(slot, &position, 2, 0);
             break;
+        }
         case 1:
             fn_71011cde64(slot, &position, 3, 0);
             break;

@@ -1,5 +1,5 @@
-// CChozoCommanderSentenceSphereMovementComponent's unit: activates the sphere once (+0x5e8): sets one of two
-// timeline ids on the owner, resets its collision and spawns an effect (one of two paths) at the owner's
+// CChozoCommanderSentenceSphereMovementComponent's unit: starts the sphere's end once (+0x5e8): sets one of two
+// timeline ids on the owner, takes its colliders out and spawns an effect (one of two paths) at the owner's
 // position, scaled by +0x5dc / +0x5e0. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
@@ -45,9 +45,9 @@ static inline UnkModelManager* ModelManager() {
 }
 
 void fn_710045c5e8(UnkSentenceSphereMovement_b46a1* self, u32 hit) {
-    if (self->activated)
+    if (self->end_started)
         return;
-    self->activated = true;
+    self->end_started = true;
     UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     UnkStruct_7100861148* collision = reinterpret_cast<UnkStruct_7100861148*>(self->owner->field_0x2a0);
     if (!timeline || !collision)

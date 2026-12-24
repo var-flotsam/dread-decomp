@@ -110,18 +110,9 @@ static inline f32 AimAngle(f32 x, f32 y, f32 z) {
     return atan2f(y, fabsf(x));
 }
 
-// Whether the movement's state lets the dash start: pose 3 only while its time is negative.
-static inline s32 PoseAllows(UnkStartMovement_l309204* movement) {
-    UnkStartPose_l309204* pose = base::FindState(movement->poses, 3);
-    if (pose && movement->current == pose)
-        return !(pose->field_0x1b4 >= 0.0f);
-    return true;
-}
-
-static inline s32 OwnerPoseAllows(UnkStart_l309204* self) {
-    if (self->link && self->link->actor && self->link->actor->movement)
-        return PoseAllows(self->link->actor->movement);
-    return true;
+// Whether the owner aims up, or to the side while it moves fast.
+static inline bool Allows(bool up, bool side, bool fast) {
+    return up || (side && fast);
 }
 
 bool fn_7100309204(UnkGhostAura_b0040* aura) {
@@ -150,21 +141,25 @@ bool fn_7100309204(UnkGhostAura_b0040* aura) {
     bool side = !IsNearZero(x) && side_angle <= angles->side_max && side_angle >= angles->side_min;
     const UnkStartMotion_l309204* motion = actor->motion;
     bool fast = motion && motion->speed > 200.0f;
-    bool allowed = up | (side & fast);
+    bool allowed = Allows(up, side, fast);
 
     if (UnkAnimationComponent* animation = actor->animation) {
         UnkTrackQuery query = {fn_7100d0b788(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);
-        allowed = allowed & (query.result == nullptr);
-    }
-    if (!allowed)
+        if (!(allowed && query.result == nullptr))
+            return false;
+    } else if (!allowed) {
         return false;
+    }
 
-    s32 pose_allows = OwnerPoseAllows(self);
-    if (pose_allows == 0)
-        return pose_allows != 0;
-
-    if (self->delay > 0.0f) {
+    int can_start = true;
+    if (self->link && self->link->actor && self->link->actor->movement) {
+        UnkStartMovement_l309204* movement = self->link->actor->movement;
+        UnkStartPose_l309204* pose = base::FindState(movement->poses, 3);
+        if (pose && movement->current == pose)
+            can_start = !(pose->field_0x1b4 >= 0.0f);
+    }
+    if (can_start && self->delay > 0.0f) {
         if (fn_7101053a0c(g_unk_7101d47310->field_0x1040))
             return false;
         if (fn_7101053a74(g_unk_7101d47310->field_0x1040))
@@ -172,5 +167,5 @@ bool fn_7100309204(UnkGhostAura_b0040* aura) {
         if (fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.06f))
             return false;
     }
-    return true;
+    return can_start;
 }

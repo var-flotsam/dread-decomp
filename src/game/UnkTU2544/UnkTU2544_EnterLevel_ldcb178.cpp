@@ -226,7 +226,7 @@ void fn_7100dcb178(UnkRush_b0195* rush, u32 level, bool flag) {
         fn_7100deac9c(g_unk_7101d47310, CRntString("INGAME"));
     if (flag)
         reinterpret_cast<UnkManagerLoad_ldcb178*>(g_unk_7101d47310)->field_0x578 = true;
-    fn_7100fdb9e0(MusicManager(), 1, 1, -1.0f, 0.0f);
+    fn_7100fdb9e0(MusicManager(), 1, true, -1.0f, 0.0f);
 
     const UnkLevel_ldcb178& next = self->levels[level];
     UnkGameManager* loader = g_unk_7101d47310;

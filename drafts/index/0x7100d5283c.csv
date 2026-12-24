@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d5283c,916,drafts/game/UnkTU2509/UnkTU2509_CircleVsPolygons_ld5283c.cpp,registers or order,92.6,17,cloud5,circle's radius stored after x;y (original before); strh of the query flags later; 17 insns in another order (

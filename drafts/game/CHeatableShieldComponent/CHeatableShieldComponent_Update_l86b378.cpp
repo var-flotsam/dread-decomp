@@ -36,9 +36,8 @@ extern template void base::refl_DeferredInvoke<UnkClone_fn_710086d6b8, u64>(UnkS
 
 extern CHeatableShieldComponent::CTunableHeatableShield g_tunable_heatable_shield;
 
-struct UnkShieldSoundName_l86b2bc;
-__attribute__((visibility("hidden"))) extern UnkShieldSoundName_l86b2bc g_unk_7172729398;
-__attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_7172729390;  // the breaking sound's file
+static CFilePathStrId g_unk_7172729390;  // the breaking sound's file
+static CFilePathStrId g_unk_7172729398;  // the heat sound's file
 extern const u64 g_unk_710164ade0;  // the heat particles' stop action
 extern const u64 g_unk_710164ade8;  // their start action
 
@@ -46,6 +45,22 @@ bool fn_71001a8ae4(void* target, const u64* name, const f32* value);
 void fn_710013c78c(UnkTunableRegistry* registry, const char* group, const char* name, bool* value);
 void fn_710013c7e0(UnkTunableRegistry* registry, const char* group, const char* name, f32* value);
 void fn_710086bd4c(CHeatableShieldComponent* self, HeatableShield* shield);
+
+// Statics of this TU that aren't reconstructed: padding that puts the descriptors at
+// their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
+namespace {
+alignas(8) char unk_statics_0[0x8];
+alignas(8) char unk_statics_1[0x8];
+alignas(8) char unk_statics_2[0x8];
+char unk_statics_anchor;
+}  // namespace
+// CLEANUP(steering): padding: the unit's other 8-byte statics
+void refl_UnkStaticsUse_710086b378(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = unk_statics_1;
+    out[2] = unk_statics_2;
+    out[3] = &unk_statics_anchor;
+}
 
 struct UnkShieldMaterials_l86b378 {
     u8 pad_0x0[0x48];
@@ -154,7 +169,7 @@ f32 Lerp(f32 from, f32 to, f32 t) {
     return to * t + from * rest;
 }
 
-bool IsNone(const CStrId& id) { return id.data == &g_string_pool->empty; }
+bool IsNone(const CStrId& id) { return &g_string_pool->empty == id.data; }
 
 // How strongly the shield shows its heat (the tunable's function of it).
 f32 HeatShown(const HeatableShield& shield) {
@@ -305,6 +320,7 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
 
 }  // namespace
 
+// CLEANUP(steering): padding: the unit's other 8-byte statics
 void fn_710086b378(CHeatableShieldComponent* self, f32 dt) {
     for (HeatableShield *it = self->shields.values, *end = it + self->shields.count; it != end; ++it) {
         if (it->enabled && IsEnabled(*it))

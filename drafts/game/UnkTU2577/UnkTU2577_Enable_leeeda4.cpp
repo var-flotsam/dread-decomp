@@ -11,8 +11,9 @@
 #include "game/UnkTU2611.h"
 #include "types.h"
 
-struct UnkGeneratorRecord_ovb0120;
-struct UnkSubAreaRecord_0x188;
+using base::global::CRntVector;
+using base::global::CStrId;
+
 struct UnkSubAreaRecord_0x188 {
     u8 data[0x188];
     UnkSubAreaRecord_0x188() { fn_7100fa99bc(reinterpret_cast<UnkGeneratorRecord_ovb0120*>(this)); }
@@ -26,39 +27,39 @@ struct UnkSubAreaRecord_0x188 {
     UnkSubArea* Area() { return reinterpret_cast<UnkSubArea*>(this); }
 };
 
-using UnkSubAreaRecords_leeeda4 = base::global::CRntVector<UnkSubAreaRecord_0x188>;
-
-void fn_7100ef1d24(base::global::CRntVector<UnkSubAreaRecord_0x188>* self, u32 n);
+void fn_7100ef1d24(CRntVector<UnkSubAreaRecord_0x188>* self, u32 n);
 
 struct UnkSubAreaMgr_leeeda4 {
     u8 pad_0x0[0x3f0];
     UnkSubAreaRecord_0x188* current;  // 0x3f0: the current sub-area
-    u8 pad_0x3f8[0x468];
-    UnkSubAreaRecords_leeeda4 records;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leeeda4, records) == 0x860, "records");
+    u8 pad_0x3f8[0x860 - 0x3f8];
+    CRntVector<UnkSubAreaRecord_0x188> records;  // 0x860
 
-// The record at `index`, growing the array to it first when it grows on access.
-inline UnkSubAreaRecord_0x188* RecordAt_leeeda4(UnkSubAreaRecords_leeeda4& records, u32 index) {
+    CRntVector<UnkSubAreaRecord_0x188>& Records() { return records; }
+};
+static_assert(__builtin_offsetof(UnkSubAreaMgr_leeeda4, records) == 0x860, "layout");
+
+// The record at `index`, the array grown to hold it (CRntVector::GrowAt with the new records made out of line).
+static inline UnkSubAreaRecord_0x188& RecordAt(CRntVector<UnkSubAreaRecord_0x188>& records, u32 index) {
     if (records.grow_on_access && records.count <= index) {
         if (records.capacity <= index && records.step != 0)
             records.Reserve(records.GrownCapacity(index));
         fn_7100ef1d24(&records, index + 1);
     }
-    return &records.data[index];
+    return records.data[index];
 }
 
-void fn_7100eeeda4(void* manager, const base::global::CStrId* setup, bool enable, const u32* mask) {
+void fn_7100eeeda4(void* manager, const CStrId* setup, bool enable, const u32* mask) {
     UnkSubAreaMgr_leeeda4* self = static_cast<UnkSubAreaMgr_leeeda4*>(manager);
-    UnkSubAreaRecords_leeeda4& records = self->records;
-    for (u32 i = 0; i < records.count; ++i) {
+    CRntVector<UnkSubAreaRecord_0x188>& records = self->Records();
+    for (u64 i = 0; i < records.count; ++i) {
         if (records.data[i].Area()->field_0x0 == *setup) {
-            fn_7100facf04(RecordAt_leeeda4(records, i)->Area(), UnkMask(*mask), false);
+            fn_7100facf04(RecordAt(records, i).Area(), UnkMask(*mask), false);
             UnkSubAreaRecord_0x188* current = self->current;
-            UnkSubAreaRecord_0x188* other = RecordAt_leeeda4(records, i) == current ? nullptr : current;
-            fn_7100fac120(RecordAt_leeeda4(records, i)->Area(), UnkMask(*mask), enable, true, other, false);
+            UnkSubAreaRecord_0x188* other = &RecordAt(records, i) == current ? nullptr : current;
+            fn_7100fac120(RecordAt(records, i).Area(), UnkMask(*mask), enable, true, other, false);
             if (enable)
-                SubArea_ApplyEnvironmentSettings(UnkSubAreaTag(), RecordAt_leeeda4(records, i)->Area(), true, true,
+                SubArea_ApplyEnvironmentSettings(UnkSubAreaTag(), RecordAt(records, i).Area(), true, true,
                                                  *reinterpret_cast<const UnkMask*>(mask));
             else
                 SubArea_ApplyEnvironmentSettings(UnkSubAreaTag(), self->current->Area(), true, true, UnkMask(0x1c0));

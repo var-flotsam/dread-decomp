@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710045a2fc,1112,drafts/game/CChozoCommanderEnergyShardsSphereMovementComponent/fn_710045a2fc.cpp,registers or order,98.9,3,lean-r2ki,scheduling: pos.z load placed before the first fadd of the random offset (one register)
+0x710045a2fc,1112,drafts/game/CChozoCommanderEnergyShardsSphereMovementComponent/fn_710045a2fc.cpp,registers or order,98.9,3,lanea9-guards,equiv_test.py proves this text; held: it names a shared inline static's guard by address so that the prover can place it; and one such name in src/ makes check.py stop verifying that static in every function (about 1270 go over their ceiling). Lands once the prover reads guards from data/inline_statics.csv; or by a byte match

@@ -1,5 +1,5 @@
-// CEmmyWaveMovementComponent's unit: starts a pending wave once (kind 1 or 2): sets the kind's timeline id on the
-// owner, spawns the kind's effect at the owner's position scaled by +0x5dc / +0x5e0, resets the owner's collision
+// CEmmyWaveMovementComponent's unit: starts the wave's end once (kind 1 or 2): sets the kind's timeline id on the
+// owner, spawns the kind's effect at the owner's position scaled by +0x5dc / +0x5e0, takes the owner's colliders out
 // and clears the pending kind. Inferred names, layouts and comments are unchecked unless marked.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
@@ -65,13 +65,13 @@ struct UnkEmmyWaveMovement_l502a30 {
     u32 pending_kind;  // 0x5d8
     f32 field_0x5dc;
     f32 field_0x5e0;
-    bool started;  // 0x5e4
+    bool end_started;  // 0x5e4
 };
 
 void fn_7100502a30(UnkEmmyWaveMovement_l502a30* self) {
-    if (self->pending_kind == 0 || self->started)
+    if (self->pending_kind == 0 || self->end_started)
         return;
-    self->started = true;
+    self->end_started = true;
     UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     UnkStruct_7100861148* collision;
     if (timeline &&

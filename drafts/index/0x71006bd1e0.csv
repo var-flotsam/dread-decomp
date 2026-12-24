@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006bd1e0,784,drafts/game/UnkTU1055/UnkTU1055_TrackActor_l6bd1e0.cpp,control flow,52.0,91,laneb2,control flow: 772 B vs 784 B; opcodes 93.1% in the same order; equal up to instruction 88. Left: the final tes
+0x71006bd1e0,784,drafts/game/UnkTU1055/UnkTU1055_TrackActor_l6bd1e0.cpp,operations,43.4,108,laneb13,The draft is attempt 8 (43.4%; but opcodes 99.2% in the same order; the 52.0% was attempt 5; further off in sh

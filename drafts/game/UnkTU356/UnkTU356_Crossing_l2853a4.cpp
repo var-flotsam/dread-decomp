@@ -1,7 +1,6 @@
 // Unit 356: where the way from a search node to the next one crosses the side between their cells: the side
 // drawn in by the agent's size at a corner that isn't free, and the spans before, at and after the crossing.
 // Inferred names, layouts and comments are unchecked unless marked.
-#include "game/InitNavQueryFromActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavPathNode.h"
 #include "game/UnkTU356.h"
@@ -18,7 +17,13 @@ struct UnkSize2f {
     UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
 };
 
+// The size as two halves of one word.
+struct alignas(8) UnkExtent_l2853a4 {
+    f32 x, y;
+};
+
 // The agent's size.
+UnkSize2f fn_7100286a0c(UnkUnit357Object* self, u32 arg);
 // Whether the way round the corner after a side (forwards or backwards) meets something other than the cell on
 // its other side: a corner the agent has to keep clear of.
 bool fn_710027d180(UnkNavMesh_l27d180* mesh, const u16* cell, const u8* side, bool forward, u32 flags);
@@ -111,23 +116,8 @@ inline bool IsCorner_l2853a4(UnkNavMesh* mesh, const u16& cell, const u8& side, 
 }
 
 // Half of the agent's size along an edge: its width along a steep one, its height along a flat one.
-inline f32 HalfSize_l2853a4(const UnkPoint_l2853a4& direction, const UnkSize2f* size) {
-    const f32* extents = &size->x;
-    const u32 axis = direction.y < -0.70710677f || direction.y > 0.70710677f ? 0 : 1;
-    return extents[axis] * 0.5f;
-}
-
 inline f32 Clamp_l2853a4(f32 v, f32 low, f32 high) {
     return !(v <= low) ? (!(v >= high) ? v : high) : low;
-}
-
-// The way along the normals of the two edges at a corner that clears the agent, at most half its size.
-inline UnkPoint_l2853a4 Clearance_l2853a4(const UnkEdge_l2853a4* a, const UnkEdge_l2853a4* b, const UnkSize2f& size) {
-    const UnkPoint_l2853a4 off_a = HalfSize_l2853a4(a->direction, &size) * Perp_l2853a4(a->direction);
-    const UnkPoint_l2853a4 off_b = HalfSize_l2853a4(b->direction, &size) * Perp_l2853a4(b->direction);
-    const UnkPoint_l2853a4 way = off_b + off_a;
-    return UnkPoint_l2853a4(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
-                            Clamp_l2853a4(way.y, size.y * -0.5f, size.y * 0.5f));
 }
 
 // A side of a cell as a line: its two ends and its normal.
@@ -158,6 +148,7 @@ void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPat
         size.x = edge->length;
     if (size.y > edge->length)
         size.y = edge->length;
+    const auto& extent = reinterpret_cast<const UnkExtent_l2853a4&>(size);
 
     const UnkEdge_l2853a4* own_before = EdgeOf_l2853a4(cell, Before_l2853a4(node->side, cell->field_0x10));
     const UnkEdge_l2853a4* own_after = EdgeOf_l2853a4(cell, After_l2853a4(node->side, cell->field_0x10));
@@ -166,19 +157,53 @@ void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPat
 
     UnkPoint_l2853a4 left_way(0.0f, 0.0f);
     UnkPoint_l2853a4 right_way(0.0f, 0.0f);
-    if (left_corner)
-        left_way = Clearance_l2853a4(own_after, other_before, size);
-    if (right_corner)
-        right_way = Clearance_l2853a4(own_before, other_after, size);
+    if (left_corner) {
+        const UnkPoint_l2853a4 dir_a = own_after->direction;
+        f32 half_a = extent.y;
+        if (dir_a.y < -0.70710677f || dir_a.y > 0.70710677f)
+            half_a = extent.x;
+        half_a *= 0.5f;
+        const UnkPoint_l2853a4 dir_b = other_before->direction;
+        f32 half_b = size.y;
+        if (dir_b.y < -0.70710677f || dir_b.y > 0.70710677f)
+            half_b = size.x;
+        half_b *= 0.5f;
+        const UnkPoint_l2853a4 off_a = half_a * Perp_l2853a4(dir_a);
+        const UnkPoint_l2853a4 off_b = half_b * Perp_l2853a4(dir_b);
+        const UnkPoint_l2853a4 way = off_b + off_a;
+        left_way = UnkPoint_l2853a4(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
+                                  Clamp_l2853a4(way.y, size.y * -0.5f, size.y * 0.5f));
+    }
+    if (right_corner) {
+        const UnkPoint_l2853a4 dir_a = own_before->direction;
+        f32 half_a = extent.y;
+        if (dir_a.y < -0.70710677f || dir_a.y > 0.70710677f)
+            half_a = extent.x;
+        half_a *= 0.5f;
+        const UnkPoint_l2853a4 dir_b = other_after->direction;
+        f32 half_b = size.y;
+        if (dir_b.y < -0.70710677f || dir_b.y > 0.70710677f)
+            half_b = size.x;
+        half_b *= 0.5f;
+        const UnkPoint_l2853a4 off_a = half_a * Perp_l2853a4(dir_a);
+        const UnkPoint_l2853a4 off_b = half_b * Perp_l2853a4(dir_b);
+        const UnkPoint_l2853a4 way = off_b + off_a;
+        right_way = UnkPoint_l2853a4(Clamp_l2853a4(way.x, size.x * -0.5f, size.x * 0.5f),
+                                  Clamp_l2853a4(way.y, size.y * -0.5f, size.y * 0.5f));
+    }
 
     // Draw the side in at the corners.
     const UnkPoint_l2853a4 moved_left = left_way + spans->before_left;
     const UnkPoint_l2853a4 moved_right = right_way + spans->before_right;
-    const f32 half = HalfSize_l2853a4(edge->direction, &size);
+    const UnkPoint_l2853a4 dir_m = edge->direction;
+    f32 half_m = extent.y;
+    if (dir_m.y < -0.70710677f || dir_m.y > 0.70710677f)
+        half_m = extent.x;
+    half_m *= 0.5f;
     if (left_corner)
-        spans->before_left = spans->before_left - half * edge->direction;
+        spans->before_left = spans->before_left - half_m * edge->direction;
     if (right_corner)
-        spans->before_right = spans->before_right + half * edge->direction;
+        spans->before_right = spans->before_right + half_m * edge->direction;
 
     // A way that leads back over the side is blocked before the crossing, the other after it.
     const f32 left_side = Dot_l2853a4(left_way, Perp_l2853a4(edge->direction));
@@ -198,7 +223,7 @@ void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPat
         if (!spans->right_blocked)
             keep_right = Dot_l2853a4(right_way, line.normal) >= 0.0f;
     }
-    if (previous && (spans->left_blocked || spans->right_blocked) && previous->side != 0xff) {
+    if (previous && (spans->left_blocked | spans->right_blocked) && previous->side != 0xff) {
         UnkNavMeshCell* line_cell = fn_710027a33c(state->mesh, previous->cell);
         const UnkEdge_l2853a4* line_edge = EdgeOf_l2853a4(line_cell, SideOf_l2853a4(previous));
         UnkNavMeshSidePair line_ids = VerticesOf_l2853a4(line_cell, SideOf_l2853a4(previous));

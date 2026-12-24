@@ -137,18 +137,13 @@ struct UnkTrailHitRef_l3098b0 {
     }
 };
 
-struct UnkTrailHitVec_l3098b0 {
-    f32 x, y, z;
-    UnkTrailHitVec_l3098b0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkTrailHit_l3098b0 {
     UnkTrailHitRef_l3098b0 object;
     UnkTrailHitRef_l3098b0 field_0x8;
     s32 id;
-    UnkTrailHitVec_l3098b0 point;
-    UnkTrailHitVec_l3098b0 field_0x20;
-    UnkTrailHitVec_l3098b0 normal;
+    Vector3 point;
+    Vector3 field_0x20;
+    Vector3 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -168,17 +163,23 @@ struct UnkTrailRay_l3098b0 {
     UnkTrailRay_l3098b0(const Vector3& o, const Vector3* d) : field_0x0(false), origin(o), dir(d), mask(0x20000000) {}
 };
 
-// The query's nearest hit, and the ray it is cast along.
-struct UnkTrailQuery_l3098b0 {
+// A query's nearest hit along a ray; the vtable is the derived query's.
+struct UnkTrailRayHit_l3098b0 {
     void** vtable;
     UnkTrailHit_l3098b0 hit;  // 0x8
-    UnkTrailRay_l3098b0 ray;    // 0x50
-    UnkTrailRay_l3098b0 field_0x78;
+    UnkTrailRay_l3098b0 ray;  // 0x50
 
-    UnkTrailQuery_l3098b0(const Vector3& from, const Vector3* dir) : ray(from, dir), field_0x78(from, dir) {
+    UnkTrailRayHit_l3098b0(const Vector3& from, const Vector3* dir) : ray(from, dir) {
         vtable = g_unk_7101a22d68 + 2;
     }
-    ~UnkTrailQuery_l3098b0() { vtable = g_unk_7101a20ed8 + 2; }
+    ~UnkTrailRayHit_l3098b0() { vtable = g_unk_7101a20ed8 + 2; }
+};
+
+// The query, with a second copy of the ray.
+struct UnkTrailQuery_l3098b0 : UnkTrailRayHit_l3098b0 {
+    UnkTrailRay_l3098b0 field_0x78;
+
+    UnkTrailQuery_l3098b0(Vector3 from, const Vector3* dir) : UnkTrailRayHit_l3098b0(from, dir), field_0x78(from, dir) {}
 };
 
 struct UnkTrailSegment_l3098b0 {
@@ -337,8 +338,8 @@ void fn_71003098b0(UnkTrailAura_l3098b0* self, f32 dt) {
                     self->door_open = false;
                 }
             } else {
-                UnkTrailSegment_l3098b0 segment(Flat(self->last), Flat(pos));
                 const Vector3 back = -(moved * (1.0f / (distance + 0.0001f)));
+                UnkTrailSegment_l3098b0 segment(Flat(self->last), Flat(pos));
                 UnkTrailQuery_l3098b0 query(self->last, &back);
                 if (tree && fn_7100d5c518(tree, 0x409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
                     if (UnkTrailCollider_l3098b0* collider = Target(query.hit.object.ptr)) {

@@ -415,7 +415,7 @@ void fn_7100dacd24(UnkEmmyGroup_ldacd24* self) {
         if (player && IsActive(player)) {
             const CStrId& id = g_unk_7101d47310->field_0x2238;
             if (id.data != &g_string_pool->empty && (id == s_barrier || id == s_no_barrier))
-                fn_7100fdb9e0(MusicManager(), kind, 0, -1.0f, fade);
+                fn_7100fdb9e0(MusicManager(), kind, false, -1.0f, fade);
         }
     }
     reinterpret_cast<UnkSoundView_ldacd24*>(g_unk_7101d4d820)

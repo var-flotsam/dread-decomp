@@ -62,7 +62,7 @@ struct UnkSpecialEnergy_ovb0017 {
     f32 max;
     f32 value;
     u8 unk_0x48;
-    bool recovering;
+    bool recovery_enabled;
     u8 unk_0x4a[0x6];
     f32 fast_time;
     f32 slow_time;
@@ -157,7 +157,7 @@ u32 CHUD_ResetAeionGaugeOnItemChange(UnkHud_ovb0017* self, UnkHudEvent_ovb0017 e
     if (!energy)
         return false;
     fn_7100a1fa98(reinterpret_cast<UnkLifeComponent*>(energy), false, true, 0.0f);
-    energy->recovering = false;
+    energy->recovery_enabled = false;
     return true;
 }
 
@@ -181,7 +181,7 @@ static inline UnkPopUpEntry_ovb0017* PopUpEntry(UnkGameManager* manager) {
     return entry;
 }
 
-// Aeion acquired: the pop-up, a full gauge recovering at the default speeds and the
+// Aeion acquired: the pop-up, an empty gauge whose recovery is turned on at the default speeds and the
 // "AfterNewAbilityAcquired" event.
 bool fn_71011e4b4c(UnkHud_ovb0017* self) {
     CStrId text("#GUI_ITEM_ACQUIRED_AEION", true);
@@ -193,7 +193,7 @@ bool fn_71011e4b4c(UnkHud_ovb0017* self) {
         fn_7100a1fa98(reinterpret_cast<UnkLifeComponent*>(energy), false, true, 0.0f);
         energy->fast_time = 2.0f;
         energy->slow_time = 3.0f;
-        energy->recovering = true;
+        energy->recovery_enabled = true;
     }
     UnkGameManager* manager = g_unk_7101d47310;
     CRntString name("AfterNewAbilityAcquired");

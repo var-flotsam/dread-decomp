@@ -10,6 +10,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAbilitySpeedBooster.h"
+#include "game/CCoreXAIComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -36,13 +37,12 @@ struct UnkAbilitySet;
 struct UnkObjMgrB_b189;
 struct UnkObjB_b189;
 struct UnkRecB_b189;
+struct UnkDropterSelf_l4ec714;
 
 ReflectedObject* fn_71004ee92c(void* owner);
-ReflectedObject* fn_71004daf78(void* owner);
 ReflectedObject* fn_71004eea08(void* owner);
-f32 fn_71004ebbf0();
-bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const CVector2D* pos, u32 mask,
-                   UnkObjB_b189* skip);
+struct UnkDropterTunable_l4eddc8;
+f32 fn_71004ebbf0(UnkDropterTunable_l4eddc8* tunable);
 
 struct UnkImpactRegion_l4eddc8;
 bool fn_7100d635b8(UnkImpactRegion_l4eddc8* region, const CVector2D* point);
@@ -60,7 +60,7 @@ struct UnkActorManager_l4eddc8 {
 
 // A sub-area as this function reads one: its id.
 struct UnkSubAreaId_l4eddc8 {
-    u64 id;
+    CStrId id;
 };
 
 struct UnkSubAreaManager_l4eddc8 {
@@ -192,15 +192,13 @@ static inline bool TouchesCurrentSubArea(const UnkActor* actor) {
     bool found = false;
     if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &point, 4, nullptr)) {
         for (UnkRecB_b189 **it = areas.data, **end = it + areas.count; !found && it != end; ++it) {
-            auto* area = reinterpret_cast<UnkSubAreaId_l4eddc8*>(*it);
-            if (area->id == CurrentSubArea()->id)
+            if (reinterpret_cast<UnkSubAreaId_l4eddc8*>(*it)->id == CurrentSubArea()->id)
                 found = true;
         }
     }
     areas.Free();
     return found;
 }
-
 
 static inline bool InRegion(UnkImpactRegion_l4eddc8* region, const UnkActor* actor) {
     CVector2D point;
@@ -238,25 +236,24 @@ static inline bool IsBoosting(UnkActor* player) {
     return InState6(boost) || InState6(spark);
 }
 
-void fn_71004eddc8(UnkDropterAI_l4eddc8* self) {
+void fn_71004eddc8(UnkDropterSelf_l4ec714* dropter) {
+    UnkDropterAI_l4eddc8* self = reinterpret_cast<UnkDropterAI_l4eddc8*>(dropter);
     for (auto* node = reinterpret_cast<UnkActorManager_l4eddc8*>(ActorManager())->first; node; node = node->next) {
         UnkActor* actor = node->actor;
         ReflectedObject* ai = fn_71004ee92c(actor);
-        ReflectedObject* other = fn_71004daf78(actor);
+        UnkXParasiteAI* parasite = fn_71004daf78(actor);
         bool spared = false;  // a Dropter whose class has the flag set
         if (auto* component = reinterpret_cast<UnkDropterComponent_l4eddc8*>(fn_71004eea08(actor)))
             spared = CharClass(component)->field_0x50c;
         bool here = false;
         if (CurrentSubArea())
             here = TouchesCurrentSubArea(actor);
-        if (ai || other || spared || !here)
-            continue;
-        if (!InRegion(self->Region(), actor))
-            continue;
-        if (actor->field_0x2c8)
-            fn_71007f9428(static_cast<UnkFrostbiteComponent*>(actor->field_0x2c8), 2);
-        else if (actor->field_0x1d0)
-            static_cast<UnkImpactTarget_l4eddc8*>(actor->field_0x1d0)->vf_0x180(true, false);
+        if (!ai && !parasite && !spared && here && InRegion(self->Region(), actor)) {
+            if (actor->field_0x2c8)
+                fn_71007f9428(static_cast<UnkFrostbiteComponent*>(actor->field_0x2c8), 2);
+            else if (actor->field_0x1d0)
+                static_cast<UnkImpactTarget_l4eddc8*>(actor->field_0x1d0)->vf_0x180(true, false);
+        }
     }
 
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
@@ -278,6 +275,7 @@ void fn_71004eddc8(UnkDropterAI_l4eddc8* self) {
     static const CStrId s_frozen_impact("frozen_impact", true);
     request.Impact() = s_frozen_impact;
     static_cast<UnkImpactTarget_l4eddc8*>(player->field_0x1b8)->vf_0x188(&request);
-    fn_71010da220(reinterpret_cast<UnkPlayerMovementD_b0204*>(player->field_0x200), self->tunable->field_0x510,
-                  self->tunable->field_0x514, fn_71004ebbf0());
+    UnkDropterTunable_l4eddc8* tunable = self->tunable;
+    fn_71010da220(reinterpret_cast<UnkPlayerMovementD_b0204*>(player->field_0x200), tunable->field_0x510,
+                  tunable->field_0x514, fn_71004ebbf0(tunable));
 }

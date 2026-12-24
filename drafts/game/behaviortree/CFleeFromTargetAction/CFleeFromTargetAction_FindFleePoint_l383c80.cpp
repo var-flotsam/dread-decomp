@@ -145,6 +145,22 @@ struct UnkMoveParams_l383c80 {
     u8 field_0x52;
 };
 
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+extern UnkFlags_71007142e8 g_unk_71726a4330;  // every motion part, built on first use
+extern u64 g_unk_71726a4338;                  // its guard
+
+// UnkFlagsAll_71007142e8() with its guard named, so that it can be told from the empty set's.
+inline const UnkFlags_71007142e8& AllParts_l383c80() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4338), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_71726a4338)) {
+            g_unk_71726a4330.bits = ~UnkFlagsNone_71007142e8().bits & 7;
+            __cxa_guard_release(&g_unk_71726a4338);
+        }
+    }
+    return g_unk_71726a4330;
+}
+
 static inline void Project(CVector2D* out, const Vector3& v) {
     fn_710007b430(out, reinterpret_cast<const CVector3D*>(&v));
 }
@@ -212,7 +228,7 @@ static inline bool HasAnimation(UnkFleeAction_l383c80* self) {
 static inline f32 MotionDistance(UnkTimeline* timeline, UnkStruct_71007142e8& motion) {
     fn_71007142e8(&motion);
     UnkMotionTracks* tracks = timeline->tracks;
-    UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
+    UnkFlags_71007142e8 flags = AllParts_l383c80();
     fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
     return motion.xform.m[2][3];
 }
@@ -348,6 +364,7 @@ static inline void Flee(UnkFleeAction_l383c80* self, Vector3* pos, bool* out, bo
     }
 }
 
+// NON_MATCHING(minor): two float registers are swapped in the y and z range compares.
 bool fn_7100383c80(UnkFleeFromTarget_l3849ec* action, CVector3D* position, bool* out, bool* in) {
     UnkFleeAction_l383c80* self = reinterpret_cast<UnkFleeAction_l383c80*>(action);
     Vector3* pos = reinterpret_cast<Vector3*>(position);

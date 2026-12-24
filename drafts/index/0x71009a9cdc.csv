@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009a9cdc,3516,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Enter_l9a9cdc.cpp,registers or order,99.4,5,laneb10,budget spent: 5 of 879 instructions differ; all in the non-aiming arm of the facing dot product (0x71009aa0d4-
+0x71009a9cdc,3516,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Enter_l9a9cdc.cpp,registers or order,99.4,5,laneb13,5 instructions of one dot product (0x71009aa0d4-0x71009aa0e4): the original multiplies +0x40 by the direction

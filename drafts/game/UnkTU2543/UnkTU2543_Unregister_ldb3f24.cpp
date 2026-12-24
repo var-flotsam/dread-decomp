@@ -47,10 +47,8 @@ typedef base::UnkVtableList<UnkPathNode_ldb3f24> UnkPathList_ldb3f24;
 // The list's node for `key`, or null.
 static inline UnkPathNode_ldb3f24* Find(UnkPathList_ldb3f24* list, const CFilePathStrId& key) {
     UnkPathNode_ldb3f24* node = list->head;
-    for (; node; node = node->next) {
-        if (node->key.data == key.data)
-            break;
-    }
+    while (node && node->key.data != key.data)
+        node = node->next;
     return node;
 }
 
@@ -75,28 +73,32 @@ static inline void DestroyNode(UnkPathList_ldb3f24* list, UnkPathNode_ldb3f24* n
 
 // Unlinks `node` from the list and destroys it.
 static inline void Remove(UnkPathList_ldb3f24* list, UnkPathNode_ldb3f24* node) {
-    UnkPathNode_ldb3f24* last = nullptr;
+    UnkPathNode_ldb3f24* prev = nullptr;
     UnkPathNode_ldb3f24* it = list->head;
-    while (it) {
-        UnkPathNode_ldb3f24* prev = last;
+    UnkPathNode_ldb3f24* next;
+    UnkPathNode_ldb3f24* last = nullptr;
+    for (;;) {
+        if (!it)
+            return;
+        prev = last;
+        next = it->next;
+        if (it == node)
+            break;
         last = it;
-        it = it->next;
-        if (last != node)
-            continue;
-        if (prev) {
-            prev->next = it;
-            if (list->tail == node)
-                list->tail = prev;
-        } else {
-            list->head = it;
-        }
-        if (--list->count == 0) {
-            list->head = nullptr;
-            list->tail = nullptr;
-        }
-        DestroyNode(list, node);
-        break;
+        it = next;
     }
+    if (prev) {
+        prev->next = next;
+        if (list->tail == node)
+            list->tail = prev;
+    } else {
+        list->head = next;
+    }
+    if (--list->count == 0) {
+        list->head = nullptr;
+        list->tail = nullptr;
+    }
+    DestroyNode(list, node);
 }
 
 void fn_7100db3f24(UnkPathRegistry* self, CFilePathStrId* id) {

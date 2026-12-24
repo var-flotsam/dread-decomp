@@ -241,24 +241,27 @@ static inline UnkMeshEdge_l9e35a4* EdgeOf(UnkCell_l9e35a4* cell, const u8* side)
     return reinterpret_cast<UnkMeshEdge_l9e35a4*>(fn_71002afbe4(reinterpret_cast<UnkNavMeshCell*>(cell), side));
 }
 
-// The segment of one side of a cell.
-struct UnkSide_l9e35a4 : UnkNavMeshSideSegment {
-    UnkSide_l9e35a4(const UnkCell_l9e35a4* cell, const u8* side) {
-        start.x = 0.0f;
-        start.y = 0.0f;
-        end.x = 0.0f;
-        end.y = 0.0f;
-        field_0x10 = -1.0f;
-        fn_71002afea8(reinterpret_cast<const UnkNavMeshCell*>(cell), side, this);
-    }
-    const CVector2D& Far(bool forward) const { return forward ? end : start; }
-    // Moving either end makes the cached length (field_0x10) unknown again.
-    void Move(CVector2D* point, f32 x, f32 y) {
-        field_0x10 = -1.0f;
-        point->x = x;
-        point->y = y;
-    }
-};
+// Reads one side of a cell.
+static inline void ReadSide(UnkNavMeshSideSegment* segment, const UnkCell_l9e35a4* cell, const u8* side) {
+    segment->start.x = 0.0f;
+    segment->start.y = 0.0f;
+    segment->end.x = 0.0f;
+    segment->end.y = 0.0f;
+    segment->field_0x10 = -1.0f;
+    fn_71002afea8(reinterpret_cast<const UnkNavMeshCell*>(cell), side, segment);
+}
+
+// The end of a side that the walk reaches.
+static inline const CVector2D& FarEnd(const UnkNavMeshSideSegment& segment, bool forward) {
+    return forward ? segment.end : segment.start;
+}
+
+// Moving either end of a side makes its cached length (field_0x10) unknown again.
+static inline void MoveEnd(UnkNavMeshSideSegment* segment, CVector2D* point, f32 x, f32 y) {
+    segment->field_0x10 = -1.0f;
+    point->x = x;
+    point->y = y;
+}
 
 static inline void CopyPoint(CVector2D* to, const CVector2D& from) {
     to->x = from.x;
@@ -269,18 +272,21 @@ static inline bool IsTooSteep(const UnkMeshEdge_l9e35a4* edge, f32 limit) {
     return !(Dot(edge->normal, CVector2D{-1.0f, -0.0f}) <= limit);
 }
 
-// Adds a side to the path, from the point the walk starts at when it is that point's side.
-static inline void AddSide(UnkMeshPath_l9e35a4& path, const UnkNavMeshHit& from, UnkCell_l9e35a4* cell,
-                           UnkMeshEdge_l9e35a4* edge, bool forward) {
-    UnkSide_l9e35a4 side(cell, &edge->index);
-    if (from.cell == cell->id && from.side == edge->index) {
+// Reads a side into `leg` and adds it to the path, from the point the walk starts at when it is that point's side.
+static inline void AddSide(UnkMeshPath_l9e35a4& path, UnkNavMeshSideSegment* leg, const UnkNavMeshHit& from,
+                           UnkCell_l9e35a4* cell, UnkMeshEdge_l9e35a4* edge, bool forward) {
+    ReadSide(leg, cell, &edge->index);
+    const bool starts_here = from.cell == cell->id && from.side == edge->index;
+    const u16 id = cell->id;
+    const u8 side = edge->index;
+    if (starts_here) {
         if (forward)
-            side.Move(&side.start, from.point.x, from.point.y);
+            MoveEnd(leg, &leg->start, from.point.x, from.point.y);
         else
-            side.Move(&side.end, from.point.x, from.point.y);
+            MoveEnd(leg, &leg->end, from.point.x, from.point.y);
     }
-    UnkIdKindKey key(cell->id, edge->index);
-    fn_710035debc(reinterpret_cast<UnkPath_b0151*>(&path), forward, reinterpret_cast<UnkSegment2D*>(&side),
+    UnkIdKindKey key(id, side);
+    fn_710035debc(reinterpret_cast<UnkPath_b0151*>(&path), forward, reinterpret_cast<UnkSegment2D*>(leg),
                   reinterpret_cast<UnkElem*>(&key));
 }
 
@@ -292,37 +298,40 @@ static inline UnkWalkEnd_l9e35a4 Walk(UnkNavMesh* mesh, const UnkNavMeshHit& fro
         return end;
     UnkCell_l9e35a4* first_cell = Cell(mesh, from.cell);
     UnkMeshEdge_l9e35a4* first_edge = EdgeOf(first_cell, &from.side);
-    UnkSide_l9e35a4 first_side(first_cell, &from.side);
+    UnkNavMeshSideSegment leg;
+    UnkNavMeshSideSegment first_side;
+    ReadSide(&first_side, first_cell, &from.side);
     end.distance = 0.0f;
     end.cell = from.cell;
     end.side = from.side;
     end.point = first_side.start + (first_side.end - first_side.start) * along;
     if (IsTooSteep(first_edge, steepest))
         return end;
-    AddSide(path, from, first_cell, first_edge, forward);
+    AddSide(path, &leg, from, first_cell, first_edge, forward);
     f32 left = forward ? 1.0f - along : along;
     end.distance = left * first_edge->length;
-    CopyPoint(&end.point, first_side.Far(forward));
-    // The side the walk is at: the first, then the last one it ended on.
-    const u16* at_cell = &from.cell;
-    const u8* at_side = &from.side;
+    CopyPoint(&end.point, FarEnd(first_side, forward));
+    const CVector2D& leg_end = FarEnd(leg, forward);
+    // The side the walk is at.
+    u16 at_cell = from.cell;
+    u8 at_side = from.side;
     for (;;) {
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        if (!fn_710027c460(mesh, *at_cell, *at_side, forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, at_cell, at_side,forward, &widths, flags, &next_cell, &next_side))
             return end;
         UnkCell_l9e35a4* cell = Cell(mesh, next_cell);
         UnkMeshEdge_l9e35a4* edge = EdgeOf(cell, &next_side);
         if (IsTooSteep(edge, steepest))
             return end;
-        AddSide(path, from, cell, edge, forward);
-        UnkSide_l9e35a4 side(cell, &next_side);
+        AddSide(path, &leg, from, cell, edge, forward);
+        ReadSide(&leg, cell, &next_side);
         end.distance = edge->length + end.distance;
-        end.cell = next_cell;
-        end.side = next_side;
-        CopyPoint(&end.point, side.Far(forward));
-        at_cell = &end.cell;
-        at_side = &end.side;
+        CopyPoint(&end.point, leg_end);
+        at_cell = next_cell;
+        at_side = next_side;
+        end.cell = at_cell;
+        end.side = at_side;
     }
 }
 
@@ -343,15 +352,23 @@ static inline UnkAIDefinition_l9e35a4* DefinitionOf(UnkAIHolder_l9e35a4* ai) {
                                                                                                      : nullptr;
 }
 
-// Whether an enemy has all that a melee limit needs, and is alive.
-static inline bool CanBeLimited(const UnkAIDefinition_l9e35a4* definition, const UnkLife_l9e35a4* life,
-                                const UnkEnemyMovement_l9e35a4* movement, const UnkCollisionContainer* collision) {
-    return definition && life && movement && collision && life->state != 2;
+// What the limits look at in an enemy.
+struct UnkEnemyParts_l9e35a4 {
+    UnkAIDefinition_l9e35a4* definition;
+    UnkLife_l9e35a4* life;
+    UnkCollisionContainer* collision;
+    UnkEnemyMovement_l9e35a4* movement;
+    UnkAnimationComponent* animation;
+};
+
+static inline base::math::Vector3 Turned(const Transform& motion, base::math::Vector3 angle) {
+    return fn_7100714d78(&motion, reinterpret_cast<const base::math::Matrix44*>(&angle));
 }
 
-// Whether an enemy the melee is after is left alone: one with a reaction for big enemies, or outside its limits.
-static inline bool IsLeftAlone(const UnkAIDefinition_l9e35a4* definition, bool limited) {
-    return definition->Settings()->bMeleeBigAIReaction || !limited;
+// The movement of an animation as the actor playing it is turned.
+static inline base::math::Vector3 MovementOf(const Transform& motion, UnkActor* actor) {
+    const base::math::Vector3 angle = reinterpret_cast<Transform*>(actor->field_0x38)->GetAngle();
+    return Turned(motion, angle);
 }
 
 void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
@@ -393,17 +410,20 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
             if (!enemy)
                 continue;
             UnkAIHolder_l9e35a4* ai = static_cast<UnkAIHolder_l9e35a4*>(enemy->field_0x240);
-            UnkAIDefinition_l9e35a4* definition = ai ? DefinitionOf(ai) : nullptr;
-            UnkLife_l9e35a4* life = static_cast<UnkLife_l9e35a4*>(enemy->field_0x1b8);
-            UnkCollisionContainer* collision = enemy->field_0x2a0;
-            UnkEnemyMovement_l9e35a4* movement = static_cast<UnkEnemyMovement_l9e35a4*>(enemy->field_0x218);
-            UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(enemy->field_0x220);
-            if (movement)
-                movement->melee_limits = false;
-            if (!CanBeLimited(definition, life, movement, collision))
+            UnkEnemyParts_l9e35a4 parts;
+            parts.definition = ai ? DefinitionOf(ai) : nullptr;
+            parts.life = static_cast<UnkLife_l9e35a4*>(enemy->field_0x1b8);
+            parts.movement = static_cast<UnkEnemyMovement_l9e35a4*>(enemy->field_0x218);
+            parts.animation = static_cast<UnkAnimationComponent*>(enemy->field_0x220);
+            parts.collision = enemy->field_0x2a0;
+            if (parts.movement)
+                parts.movement->melee_limits = false;
+            // Only an enemy that is alive and has all that a limit needs.
+            if (!parts.definition || !parts.life || !parts.movement || !parts.collision || parts.life->state == 2)
                 continue;
+            UnkAIDefinition_l9e35a4* definition = parts.definition;
 
-            UnkSonarBounds_la0fbd8 bounds = fn_71008653c0(collision, 0x100, 0);
+            UnkSonarBounds_la0fbd8 bounds = fn_71008653c0(parts.collision, 0x100, 0);
             f32 distance = 3.4028235e38f;
             CVector2D top = {(bounds.min_x + bounds.max_x) * 0.5f, bounds.max_y};
             if (!fn_71001176e8(reinterpret_cast<UnkShakernautArea_b65a4*>(&path), &top, reinterpret_cast<u32*>(&distance),
@@ -414,14 +434,7 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
             UnkActor** target = std::find(melee->targets.items(), targets_end, enemy);
             if (!(distance <= height))
                 continue;
-            if (target != targets_end) {
-                UnkActor* first = melee->targets.items()[0];
-                UnkRobotSoldierAI_A2_b69* state = reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(ai);
-                bool limited = fn_71011057fc(state) || fn_710110583c(state) ||
-                               fn_710117b348(animation, CCharClassAllowMeleeLimitsTrack::refl_GetClass());
-                if (first == enemy && IsLeftAlone(definition, limited))
-                    continue;
-            } else {
+            if (target == targets_end) {
                 // Whether the enemy would let the player's melee hit it.
                 u32 answer;
                 {
@@ -434,11 +447,18 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
                     request.collider = collider;
                     answer = definition->vf_0x70(enemy, self->owner, &request);
                 }
-                switch (answer) {
-                case 1:
-                case 2:
+                const bool accepted = answer != 1 && answer != 2;
+                if (!accepted)
                     continue;
-                }
+            } else {
+                // The first one is left alone when it has a reaction for big enemies, or is outside its limits.
+                UnkActor* first = melee->targets.items()[0];
+                UnkRobotSoldierAI_A2_b69* state = reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(ai);
+                const bool limited = fn_71011057fc(state) || fn_710110583c(state) ||
+                                     fn_710117b348(parts.animation, CCharClassAllowMeleeLimitsTrack::refl_GetClass());
+                const bool left_alone = definition->Settings()->bMeleeBigAIReaction | !limited;
+                if (first == enemy && left_alone)
+                    continue;
             }
 
             if (UnkAnimationComponent* moving = static_cast<UnkAnimationComponent*>(enemy->field_0x220)) {
@@ -446,9 +466,7 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
                 UnkStruct_71007142e8 motion;
                 fn_71007142e8(&motion);
                 fn_7101179d08(moving, &motion, &g_unk_717270ec54);
-                base::math::Vector3 angle = reinterpret_cast<Transform*>(enemy->field_0x38)->GetAngle();
-                base::math::Vector3 moved =
-                    fn_7100714d78(&motion.xform, reinterpret_cast<const base::math::Matrix44*>(&angle));
+                const base::math::Vector3 moved = MovementOf(motion.xform, enemy);
                 const CVector3D& way = reinterpret_cast<const CVector3D&>(moved);
                 if (LengthSq(way) > 0.1f && Dot(Normalized(way), self->view_dir) < -0.1f)
                     continue;
@@ -464,7 +482,7 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
                 step->applied.x -= excess * applied_sign;
                 step->velocity.x -= excess * speed_sign;
             }
-            movement->melee_limits = true;
+            parts.movement->melee_limits = true;
         }
     }
 }

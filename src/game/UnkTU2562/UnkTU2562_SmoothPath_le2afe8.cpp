@@ -1,0 +1,81 @@
+// Unit 2562 of tools/tu_map.py: builds a smooth path through at least three points: control points along the tangent
+// between each point's neighbours (scaled by `tension`), and the path's length.
+// Inferred names, layouts and comments are unchecked unless marked.
+#include <math.h>
+
+#include "base/global/CRntVector.h"
+#include "game/UnkSmoothPath.h"
+#include "game/UnkTU83.h"
+#include "game/UnkVec3fOps.h"
+#include "game/UnkXformNode.h"
+#include "types.h"
+
+using base::global::CRntVector;
+
+inline void Append(CRntVector<base::math::Vector3>& array, const base::math::Vector3& value) {
+    u32 n = array.count;
+    u32 capacity = array.capacity;
+    u32 grown = capacity;
+    if (capacity <= n && array.step != 0)
+        grown = (n / array.step + 1) * array.step;
+    if ((s32)n >= (s32)grown)
+        for (;;) {
+        }
+    array.Reserve(grown);
+    new (&array.data[array.count]) base::math::Vector3(value);
+    ++array.count;
+}
+
+bool fn_7100e2afe8(UnkSmoothPath* self, const CRntVector<base::math::Vector3>* input, f32 tension) {
+    if (input->count < 3)
+        return false;
+
+    self->points.Clear();
+    self->points.Reserve(input->count * 3);
+    self->source.Clear();
+    self->controls.Clear();
+    self->controls.Reserve(input->count * 3);
+    fn_71000cbcf0(reinterpret_cast<UnkCopiedVector<UnkThreeWords>*>(&self->source),
+                  reinterpret_cast<const UnkCopiedVector<UnkThreeWords>*>(input));
+    self->tension = tension;
+    self->length = 0.0f;
+
+    const base::math::Vector3& first = input->data[0];
+    base::math::Vector3 prev = first;
+    Append(self->points, first);
+
+    {
+        const base::math::Vector3& a = input->data[1];
+        const base::math::Vector3& b = input->data[2];
+        base::math::Vector3 start(a.x + (a.x - b.x) * tension, a.y + (a.y - b.y) * tension, a.z + (a.z - b.z) * tension);
+        Append(self->controls, start);
+        Append(self->points, start);
+    }
+
+    u32 n = input->count;
+    for (u32 i = 1; i < n - 1; ++i) {
+        const base::math::Vector3& cur = input->data[i];
+        self->length += Distance(cur, prev);
+        prev = cur;
+
+        const base::math::Vector3& before = input->data[i - 1];
+        const base::math::Vector3& after = input->data[i + 1];
+        base::math::Vector3 out = cur + (after - before) * tension * 0.5f;
+        base::math::Vector3 in = cur + (cur - out);
+        Append(self->controls, in);
+        Append(self->controls, out);
+        Append(self->points, in);
+        Append(self->points, cur);
+        Append(self->points, out);
+    }
+
+    const base::math::Vector3& a = (*input)[n - 2];
+    const base::math::Vector3& b = (*input)[n - 3];
+    const base::math::Vector3& last = (*input)[n - 1];
+    base::math::Vector3 end(a.x + (a.x - b.x) * tension, a.y + (a.y - b.y) * tension, a.z + (a.z - b.z) * tension);
+    Append(self->controls, end);
+    Append(self->points, end);
+    Append(self->points, last);
+    self->length += Distance(last, a);
+    return true;
+}

@@ -57,3 +57,4 @@ bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkN
 void fn_7100274df0(UnkNavMesh_l274b48* self);
 void fn_710027a24c(UnkNavMesh* navmesh);
 bool fn_710027a710(UnkNavMesh* navmesh, const UnkNavBoxA710* box, UnkNavMeshCell* cell, bool all);
+void fn_7100274b48(UnkNavMesh_l274b48* self);
