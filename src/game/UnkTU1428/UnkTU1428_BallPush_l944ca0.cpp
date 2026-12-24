@@ -124,7 +124,7 @@ static inline bool IsNear(f32 a, f32 b) {
     return a - eps <= b && a + eps >= b;
 }
 
-inline bool IsNear(const CVector2D& a, const CVector2D& b) {
+inline bool IsNear_l944ca0(const CVector2D& a, const CVector2D& b) {
     return IsNear(a.x, b.x) && IsNear(a.y, b.y);
 }
 
@@ -177,7 +177,7 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
                         To2D(&offset,
                              Translation(fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.Collider()))));
                         edge = Moved(edge, offset);
-                        if (edge.start.y > edge.end.y ? IsNear(edge.start, point) : IsNear(edge.end, point))
+                        if (edge.start.y > edge.end.y ? IsNear_l944ca0(edge.start, point) : IsNear_l944ca0(edge.end, point))
                             push.x = fabsf(push.x) * Sign(fn_710002614c(&actor->transform).m[2]);
                     }
                 }
