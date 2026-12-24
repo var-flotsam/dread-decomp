@@ -855,7 +855,7 @@ address,size,name,name_source,subsystem,status
 0x7100727ee4,384,CBillboardComponent_UpdateGroupsAndSwitchOnEntries,inferred,game/components?,O
 0x7100728064,2488,fn_7100728064,unknown,game/components?,U
 0x7100728a1c,24,fn_7100728a1c,unknown,game/components?,O
-0x7100728a34,956,fn_7100728a34,unknown,game/components?,U
+0x7100728a34,956,fn_7100728a34,unknown,game/components?,O
 0x7100728df0,1764,fn_7100728df0,unknown,game/components?,U
 0x71007294d4,384,fn_71007294d4,unknown,game/components?,O
 0x7100729654,636,fn_7100729654,unknown,game/components?,O
@@ -2017,7 +2017,7 @@ address,size,name,name_source,subsystem,status
 0x710076e50c,352,CCentralUnitComponent::refl_InitClass,reflection,game/components,O
 0x710076e66c,380,fn_710076e66c,unknown,game/components?,O
 0x710076e7e8,380,fn_710076e7e8,unknown,game/components?,O
-0x710076e964,2528,fn_710076e964,unknown,game/components?,U
+0x710076e964,2528,fn_710076e964,unknown,game/components?,O
 0x710076f344,3404,fn_710076f344,unknown,game/components?,O
 0x7100770090,44,fn_7100770090,unknown,engine/reflection?,O
 0x71007700bc,28,fn_71007700bc,unknown,unknown,O
@@ -3484,7 +3484,7 @@ address,size,name,name_source,subsystem,status
 0x71007b01a8,152,fn_71007b01a8,unknown,game/components?,O
 0x71007b0240,456,fn_71007b0240,unknown,game/components?,O
 0x71007b0408,100,fn_71007b0408,unknown,game/components?,O
-0x71007b046c,1244,fn_71007b046c,unknown,game/components?,U
+0x71007b046c,1244,fn_71007b046c,unknown,game/components?,O
 0x71007b0948,1212,fn_71007b0948,unknown,game/components?,O
 0x71007b0e04,592,fn_71007b0e04,unknown,game/components?,O
 0x71007b1054,60,fn_71007b1054,unknown,game/components?,O

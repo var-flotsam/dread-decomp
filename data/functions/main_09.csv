@@ -510,7 +510,7 @@ address,size,name,name_source,subsystem,status
 0x71009119e8,36,fn_71009119e8,unknown,game/components?,O
 0x7100911a0c,112,fn_7100911a0c,unknown,game/components?,O
 0x7100911a7c,68,fn_7100911a7c,unknown,game/components?,O
-0x7100911ac0,1012,fn_7100911ac0,unknown,game/components?,U
+0x7100911ac0,1012,fn_7100911ac0,unknown,game/components?,O
 0x7100911eb4,28,CLogicLookAtPlayerComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100911ed0,132,fn_7100911ed0,unknown,game/components?,O
 0x7100911f54,8,CLogicLookAtPlayerComponent::refl_Equals,reflection,game/components,O
