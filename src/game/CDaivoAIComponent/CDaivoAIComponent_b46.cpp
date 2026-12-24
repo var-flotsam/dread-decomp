@@ -22,7 +22,7 @@ struct UnkDaivoAIComponent_b46a1 {
 void fn_71004e10dc(UnkDaivoController_b46a1* controller);
 
 bool fn_71004df7fc(UnkDaivoAIComponent_b46a1* self, UnkDaivoArg_b46a1* arg) {
-    bool result = fn_7101108c9c(self, arg);
+    bool result = fn_7101108c9c(reinterpret_cast<UnkReactAI_l108c9c*>(self), arg);
     if (result) {
         if (UnkDaivoLink_b46a1* link = self->field_0x14890) {
             if (link->field_0x10) {

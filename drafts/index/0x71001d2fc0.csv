@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001d2fc0,864,drafts/game/UnkTU259/UnkTU259_UvXform_l1d2fc0.cpp,operations,1.1,213,lean-o,calls now right; original hoists &uv/&locations to the prologue; keeps layer ptr via pre-index ldr; reset stor
+0x71001d2fc0,864,drafts/game/UnkTU259/UnkTU259_UploadUvTransforms_l1d2fc0.cpp,registers or order,93.5,14,lanec5,registers of the rotation compare only (s1/s2 swapped; both layers); needs fn_71001d2fc0's declaration in UnkT

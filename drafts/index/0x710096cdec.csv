@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710096cdec,2460,drafts/game/UnkTU1442/UnkTU1442_GatherLinkSteps_l96cdec.cpp,calls,55.1,268,lanec4,near: opcodes 98.6%; frame and slots equal; draft is attempt 8 (55.1%; structurally the closest; the 59.3% one
+0x710096cdec,2460,drafts/game/UnkTU1442/UnkTU1442_GatherLinkSteps_l96cdec.cpp,control flow,60.3,243,lanec7,draft is attempt 3 (60.3%; opcodes 99.8%; 617 vs 615 instructions). Left: the second search's exhausted exit g

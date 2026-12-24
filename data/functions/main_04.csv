@@ -5900,7 +5900,7 @@ address,size,name,name_source,subsystem,status
 0x71004f35bc,8,fn_71004f35bc,unknown,unknown,O
 0x71004f35c4,80,fn_71004f35c4,unknown,unknown,O
 0x71004f3614,424,fn_71004f3614,unknown,game/components?,O
-0x71004f37bc,740,fn_71004f37bc,unknown,unknown,U
+0x71004f37bc,740,fn_71004f37bc,unknown,unknown,O
 0x71004f3aa0,4,fn_71004f3aa0,unknown,unknown,O
 0x71004f3aa4,560,fn_71004f3aa4,unknown,engine/reflection?,O
 0x71004f3cd4,28,fn_71004f3cd4,unknown,unknown,O

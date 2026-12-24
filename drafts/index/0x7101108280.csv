@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101108280,1636,drafts/game/UnkTU2702/UnkTU2702_Leap_l108280.cpp,registers or order,96.1,16,lanec2,s0/s1 of the lift and the x distance swapped; the permuter came to 2 instructions with IsWithin written as range + center and Position's x copied last

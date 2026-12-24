@@ -91,7 +91,8 @@ struct UnkMinimapOwner_u;
 void fn_7100e931b0(UnkMinimapOwner_u* self);
 struct UnkMinimapManager_e9336c;
 void fn_7100e9336c(UnkMinimapManager_e9336c* self);
-void fn_7100e98a38(UnkMinimapOwner* self);
+struct UnkMinimapOwner_le98a38;
+void fn_7100e98a38(UnkMinimapOwner_le98a38* self);
 void fn_7100e91d68(UnkMinimapOwner* self);
 void fn_7100e91f18(UnkMinimapManager_e9336c* self);
 struct UnkMinimapManager_le93848;
@@ -280,7 +281,7 @@ void fn_7100e96c60(UnkMinimapOwner_le96c60* self, const CStrId* scenario) {
                           reinterpret_cast<UnkMapData_le96c60*>(self->map.ptr)->cells));
         fn_7100e95480(reinterpret_cast<UnkMinimapOwner_e*>(self));
     }
-    fn_7100e98a38(reinterpret_cast<UnkMinimapOwner*>(self));
+    fn_7100e98a38(reinterpret_cast<UnkMinimapOwner_le98a38*>(self));
     fn_7100e993a0(reinterpret_cast<UnkMinimap_le993a0*>(self));
     fn_7100e996b4(reinterpret_cast<UnkMarkersOwner_996b4*>(self));
     fn_7100e9748c(reinterpret_cast<UnkMinimapOwner_le9748c*>(self));

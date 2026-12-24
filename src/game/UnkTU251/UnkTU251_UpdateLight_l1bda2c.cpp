@@ -63,7 +63,7 @@ static inline f32 RandomRange(f32 low, f32 high) {
 
 void fn_71001bda2c(UnkLightOwner_l1bda2c* self) {
     if (self->source && self->time_step > 0.0f) {
-        fn_710019f4c4(reinterpret_cast<UnkLight*>(self->source), self->time_step + self->time);
+        fn_710019f4c4(reinterpret_cast<UnkAnimatedLight*>(self->source), self->time_step + self->time);
         self->time = self->source->time;
         base::math::Vector3 center(0.0f, 0.0f, 0.0f);
         f32 radius = -1.0f;

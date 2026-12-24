@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU221.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkBillboardSourceData {
@@ -57,10 +58,10 @@ struct UnkBillboardSetup {
     UnkBillboardSetupEntry* entries;  // 0x18
     base::math::Vector3 direction;  // 0x20
     f32 length;  // 0x2c
-    f32 position[3];  // 0x30
+    base::math::Vector3 position;  // 0x30
     base::math::Vector3 size;  // 0x3c
     f32 field_0x48[3];
-    f32 halfSize[3];  // 0x54
+    base::math::Vector3 halfSize;  // 0x54
     f32 field_0x60;
     base::math::Matrix44 transform;  // 0x64
     f32 field_0xa4[24];
@@ -71,40 +72,17 @@ struct UnkBillboardSetup {
 static_assert(__builtin_offsetof(UnkBillboardSetup, transform) == 0x64, "UnkBillboardSetup layout");
 static_assert(__builtin_offsetof(UnkBillboardSetup, flags) == 0x124, "UnkBillboardSetup layout");
 
-static inline bool IsAwayFromZero(f32 v) {
-    return v - 0.001f > 0.0f || v + 0.001f < 0.0f;
-}
-
 void fn_710019a684(UnkBillboardSetup* self, const UnkBillboardDesc* desc) {
     self->field_0x0 = 0;
     self->field_0x8 = 0;
     u32 count = desc->count;
     self->count = count;
-    UnkBillboardSetupEntry* entries =
-        static_cast<UnkBillboardSetupEntry*>(AllocateArray(count * sizeof(UnkBillboardSetupEntry), 0x1e));
-    if (count != 0) {
-        UnkBillboardSetupEntry* end = entries + count;
-        for (UnkBillboardSetupEntry* e = entries; e != end; ++e) {
-            new (e) UnkBillboardSetupEntry();
-        }
-    }
-    self->entries = entries;
+    self->entries =
+        new (AllocateArray(count * sizeof(UnkBillboardSetupEntry), 0x1e)) UnkBillboardSetupEntry[count];
 
     self->direction = desc->direction;
     self->length = sqrtf(self->direction.x * self->direction.x + self->direction.y * self->direction.y +
                          self->direction.z * self->direction.z);
-    self->position[0] = 0.0f;
-    self->position[1] = 0.0f;
-    self->position[2] = 0.0f;
-    self->size.x = 0.0f;
-    self->size.y = 0.0f;
-    self->size.z = 0.0f;
-    self->field_0x48[0] = 0.0f;
-    self->field_0x48[1] = 0.0f;
-    self->field_0x48[2] = 0.0f;
-    self->halfSize[0] = 0.0f;
-    self->halfSize[1] = 0.0f;
-    self->halfSize[2] = 0.0f;
     self->field_0x60 = 0.0f;
     for (int i = 0; i < 16; i++) {
         self->transform.m[i] = 0.0f;
@@ -113,6 +91,18 @@ void fn_710019a684(UnkBillboardSetup* self, const UnkBillboardDesc* desc) {
     self->transform.m[5] = 1.0f;
     self->transform.m[10] = 1.0f;
     self->transform.m[15] = 1.0f;
+    self->position.x = 0.0f;
+    self->position.y = 0.0f;
+    self->position.z = 0.0f;
+    self->size.x = 0.0f;
+    self->size.y = 0.0f;
+    self->size.z = 0.0f;
+    self->field_0x48[0] = 0.0f;
+    self->field_0x48[1] = 0.0f;
+    self->field_0x48[2] = 0.0f;
+    self->halfSize.x = 0.0f;
+    self->halfSize.y = 0.0f;
+    self->halfSize.z = 0.0f;
     for (int i = 0; i < 24; i++) {
         self->field_0xa4[i] = 0.0f;
     }
@@ -125,8 +115,8 @@ void fn_710019a684(UnkBillboardSetup* self, const UnkBillboardDesc* desc) {
     }
     self->flags = 0;
 
-    if (IsAwayFromZero(self->direction.x) || IsAwayFromZero(self->direction.y) ||
-        IsAwayFromZero(self->direction.z)) {
+    if (UNK_CHANGED(self->direction.x, 0.0f) || UNK_CHANGED(self->direction.y, 0.0f) ||
+        UNK_CHANGED(self->direction.z, 0.0f)) {
         self->flags |= 4;
     } else {
         self->flags &= ~4u;
@@ -157,12 +147,8 @@ void fn_710019a684(UnkBillboardSetup* self, const UnkBillboardDesc* desc) {
         node = node->next;
     }
 
-    self->position[0] = desc->transform.m[3];
-    self->position[1] = desc->transform.m[7];
-    self->position[2] = desc->transform.m[11];
+    self->position = base::math::Vector3(desc->transform.m[3], desc->transform.m[7], desc->transform.m[11]);
     base::math::CopyMatrix(&self->transform, desc->transform);
     self->size = desc->size;
-    self->halfSize[0] = self->size.x * 0.5f;
-    self->halfSize[1] = self->size.y * 0.5f;
-    self->halfSize[2] = self->size.z * 0.5f;
+    self->halfSize = base::math::Vector3(self->size.x * 0.5f, self->size.y * 0.5f, self->size.z * 0.5f);
 }

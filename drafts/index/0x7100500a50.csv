@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100500a50,2152,drafts/game/UnkTU794/UnkTU794_ChargeWave_l500a50.cpp,registers or order,98.3,9,lanec5,float registers of the eye's x and y swapped; needs include/game/UnkTU794.h; steering form in the draft: tag U

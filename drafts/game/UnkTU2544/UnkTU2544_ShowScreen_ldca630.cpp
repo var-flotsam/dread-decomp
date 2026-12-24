@@ -121,6 +121,12 @@ static_assert(__builtin_offsetof(UnkRush_ldca630, shown_time) == 0x13e8, "layout
 
 void fn_7100dcbf64(UnkRush_ldca630* self, u32 level, f32* life, f32* max_life);
 
+// How far a run got.
+struct UnkRushResult_ldca630 {
+    f32 time = 0.0f;
+    s32 wins = 0;
+};
+
 // What the player carries.
 struct UnkSupplies_ldca630 {
     f32 life;
@@ -140,11 +146,6 @@ struct UnkSupplies_ldca630 {
     }
 };
 
-// How far a run got.
-struct UnkRushResult_ldca630 {
-    f32 time = 0.0f;
-    s32 wins = 0;
-};
 
 struct UnkScreenSettings_ldca630 {
     s32 runs = 0;
@@ -208,6 +209,21 @@ static inline void SetMissiles(UnkSupplies_ldca630& supplies, UnkRush_ldca630* s
     }
 }
 
+// What the player carries, as the items of a run say.
+static inline void ReadSupplies(const UnkRushItems_ldca630& items, f32* missiles, f32* max_missiles, f32* life,
+                                f32* max_life) {
+    for (UnkRushItem_ldca630 *it = items.data, *end = items.data + items.count; it != end; ++it) {
+        if (it->item->GetName().data == NameOf(g_unk_717275a1d8).data)
+            *missiles = it->amount;
+        else if (it->item->GetName().data == NameOf(g_unk_717275a218).data)
+            *max_missiles = it->amount;
+        else if (it->item->GetName().data == NameOf(g_unk_717275a118).data)
+            *life = it->amount;
+        else if (it->item->GetName().data == NameOf(g_unk_717275a058).data)
+            *max_life = it->amount;
+    }
+}
+
 // The property's qualified id, built on first use.
 static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
@@ -242,16 +258,8 @@ void fn_7100dca630(UnkRush_ldca630* self, bool starting) {
                 settings.first = false;
             settings.current.bombs = 0.0f;
             settings.current.max_bombs = 0.0f;
-            for (UnkRushItem_ldca630 *it = self->items.data, *end = it + self->items.count; it != end; ++it) {
-                if (it->item->GetName().data == NameOf(g_unk_717275a1d8).data)
-                    settings.current.missiles = it->amount;
-                else if (it->item->GetName().data == NameOf(g_unk_717275a218).data)
-                    settings.current.max_missiles = it->amount;
-                else if (it->item->GetName().data == NameOf(g_unk_717275a118).data)
-                    settings.current.life = it->amount;
-                else if (it->item->GetName().data == NameOf(g_unk_717275a058).data)
-                    settings.current.max_life = it->amount;
-            }
+            ReadSupplies(self->items, &settings.current.missiles, &settings.current.max_missiles,
+                         &settings.current.life, &settings.current.max_life);
         } else {
             u32 level = (s32)self->level > 1 ? self->level : 1;
             SetBombs(settings.current, self->levels[level]);
@@ -308,7 +316,7 @@ void fn_7100dca630(UnkRush_ldca630* self, bool starting) {
 
     self->shown_time = settings.result.time;
     if (self->IsFullRush() && self->failed) {
-        settings.result.time -= Tunables().penalty;
+        settings.result.time = self->shown_time - Tunables().penalty;
         settings.penalty = Tunables().penalty;
     }
     fn_7100dd3394(reinterpret_cast<UnkOwner_ldd3394*>(self->screen),

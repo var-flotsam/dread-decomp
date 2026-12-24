@@ -63,7 +63,8 @@ void fn_7100161654(UnkGfxObject* obj) {
 }
 
 bool fn_710015bd80();
-s32 fn_710015e9fc(s32* state);
+struct UnkSamplerDesc;
+u32 fn_710015e9fc(UnkSamplerDesc* desc);
 extern void* (*g_unk_716e29ac90)(void* device, u32 a, u32 b);
 
 struct UnkSlotBound_ovb0224 {
@@ -91,7 +92,7 @@ static inline void RefreshGroup_ovb0224(u32 group) {
         UnkSlotBound_ovb0224& slot = slots[i];
         if (!slot.dirty)
             continue;
-        slot.field_0x8 = fn_710015e9fc(&slot.state);
+        slot.field_0x8 = fn_710015e9fc(reinterpret_cast<UnkSamplerDesc*>(&slot.state));
         UnkBoundObject_ovb0224* object = static_cast<UnkBoundObject_ovb0224*>(slot.ptr);
         if (!object)
             continue;
@@ -128,7 +129,7 @@ void fn_71001606f0(u32 index, bool enable, u32 group) {
     Slot_l1606f0(group, index).field_0x71 = enable;
     UnkSlotBound_ovb0224& slot = Slot_l1606f0(group, index);
     slot.dirty = true;
-    slot.field_0x8 = fn_710015e9fc(&slot.state);
+    slot.field_0x8 = fn_710015e9fc(reinterpret_cast<UnkSamplerDesc*>(&slot.state));
     UnkBoundObject_ovb0224* object = static_cast<UnkBoundObject_ovb0224*>(slot.ptr);
     if (object && enable) {
         void* device = fn_7100153cd0();

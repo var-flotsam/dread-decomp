@@ -37,7 +37,8 @@ using base::math::CVector2D;
 extern const CVector2D g_unk_7101ca9e98 __attribute__((visibility("hidden")));  // the viewport's scale
 
 // Creates a draw object of the minimap in `slot`, with room for `size` shapes.
-void fn_7100e99d0c(UnkMinimapOwner* self, UnkSceneObject** slot, u32 size, u32 mode, bool flag);
+struct UnkMinimapOwner_le98a38;
+void fn_7100e99d0c(UnkMinimapOwner_le98a38* self, UnkSceneObject** slot, u32 size, u32 mode, bool flag);
 struct UnkMapMenu_lb3d2c8;
 void fn_7100b3d2c8(UnkMapMenu_lb3d2c8* self, const CStrId* id, bool refresh);
 struct UnkMinimapScene_le90c28;
@@ -129,7 +130,7 @@ struct UnkMinimapDef_le98a38 {
 };
 
 // This function's own view of the owner.
-struct UnkMinimapOwner {
+struct UnkMinimapOwner_le98a38 {
     u8 pad_0x0[0x60];
     UnkMinimapDef_le98a38* def;  // 0x60
     u8 pad_0x68[0x110 - 0x68];
@@ -156,11 +157,11 @@ struct UnkMinimapOwner {
     u8 pad_0xd64620[0x50];
     UnkFade_le98a38 fade_c;  // 0xd64670
 };
-static_assert(__builtin_offsetof(UnkMinimapOwner, offset) == 0xd63d50, "layout");
-static_assert(__builtin_offsetof(UnkMinimapOwner, viewport) == 0xd63f50, "layout");
-static_assert(__builtin_offsetof(UnkMinimapOwner, object_0xd63fb8) == 0xd63fb8, "layout");
-static_assert(__builtin_offsetof(UnkMinimapOwner, fade_a) == 0xd64470, "layout");
-static_assert(__builtin_offsetof(UnkMinimapOwner, fade_c) == 0xd64670, "layout");
+static_assert(__builtin_offsetof(UnkMinimapOwner_le98a38, offset) == 0xd63d50, "layout");
+static_assert(__builtin_offsetof(UnkMinimapOwner_le98a38, viewport) == 0xd63f50, "layout");
+static_assert(__builtin_offsetof(UnkMinimapOwner_le98a38, object_0xd63fb8) == 0xd63fb8, "layout");
+static_assert(__builtin_offsetof(UnkMinimapOwner_le98a38, fade_a) == 0xd64470, "layout");
+static_assert(__builtin_offsetof(UnkMinimapOwner_le98a38, fade_c) == 0xd64670, "layout");
 
 // The object as the map menu, or null when it is of another class.
 static inline UnkGuiDisplayObject* AsMapMenu(UnkGuiDisplayObject* object) {
@@ -183,7 +184,7 @@ static inline void SetDepth(UnkSceneObject* object, f32 z) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_7100e98a38(UnkMinimapOwner* self) {
+void fn_7100e98a38(UnkMinimapOwner_le98a38* self) {
     fn_710020ac34(reinterpret_cast<UnkToggle*>(self->viewport->node), false);
     fn_710020a4c4(self->viewport->node, UnkMinimapVec3(0.79f, -0.4f, 0.0f));
     fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(self->viewport->node), &g_unk_7101ca9e98);

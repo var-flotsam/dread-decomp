@@ -422,7 +422,8 @@ void fn_7100ea5f30(UnkMinimapOwner_p* self) {
 
 // As src/game/CMinimapManager.cpp declares the owner (struct UnkMinimapOwner) and fn_7100ea3f7c.
 struct UnkMinimapOwner;
-void fn_7100ea39a4(UnkMinimapOwner* self, CBlackboard* blackboard, CBlackboard::CSection* section);
+struct UnkMinimapOwner_lea39a4;
+void fn_7100ea39a4(UnkMinimapOwner_lea39a4* self, CBlackboard* blackboard, CBlackboard::CSection* section);
 void fn_7100ea3f7c(UnkMinimapOwner* self);
 struct UnkMinimapView_ea40b4;
 struct UnkProperties_ea40b4;
@@ -464,7 +465,7 @@ void fn_7100e931b0(UnkMinimapOwner_u* self) {
     CStrId id = fn_7100dfbda4(g_unk_7101d47310, self->field_0x110);
     CBlackboard::CSection* section = fn_7101047414(blackboard, id);
     UnkMinimapOwner* owner = reinterpret_cast<UnkMinimapOwner*>(self);
-    fn_7100ea39a4(owner, blackboard, section);
+    fn_7100ea39a4(reinterpret_cast<UnkMinimapOwner_lea39a4*>(owner), blackboard, section);
     fn_7100ea3f7c(owner);
     fn_7100ea40b4(reinterpret_cast<UnkMinimapView_ea40b4*>(owner), blackboard,
                   reinterpret_cast<UnkProperties_ea40b4*>(section));

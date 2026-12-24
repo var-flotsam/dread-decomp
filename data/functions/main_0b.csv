@@ -1511,7 +1511,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4333c,124,fn_7100b4333c,unknown,script/bindings?,O
 0x7100b433b8,92,fn_7100b433b8,unknown,game/components?,O
 0x7100b43414,1820,fn_7100b43414,unknown,engine/reflection?,U
-0x7100b43b30,2068,fn_7100b43b30,unknown,unknown,U
+0x7100b43b30,2068,fn_7100b43b30,unknown,unknown,O
 0x7100b44344,424,UpdateMapMenuTeleportButtonLabels,inferred,gui?,O
 0x7100b444ec,1360,fn_7100b444ec,unknown,audio?,U
 0x7100b44a3c,40,fn_7100b44a3c,unknown,gui?,O
@@ -1804,7 +1804,7 @@ address,size,name,name_source,subsystem,status
 0x7100b57fe8,108,fn_7100b57fe8,unknown,gui?,O
 0x7100b58054,980,fn_7100b58054,unknown,gui?,O
 0x7100b58428,640,CMissionLog_UpdatePageArrowsAndCloseLabel,inferred,gui?,O
-0x7100b586a8,2116,fn_7100b586a8,unknown,unknown,U
+0x7100b586a8,2116,fn_7100b586a8,unknown,unknown,O
 0x7100b58eec,56,fn_7100b58eec,unknown,gui?,O
 0x7100b58f24,1196,fn_7100b58f24,unknown,gui?,m
 0x7100b593d0,420,fn_7100b593d0,unknown,unknown,O
@@ -3015,7 +3015,7 @@ address,size,name,name_source,subsystem,status
 0x7100b92e74,40,fn_7100b92e74,unknown,unknown,O
 0x7100b92e9c,3796,fn_7100b92e9c,unknown,gui?,U
 0x7100b93d70,484,AddButtonFromTemplateToList,inferred,gui?,O
-0x7100b93f54,880,fn_7100b93f54,unknown,unknown,U
+0x7100b93f54,880,fn_7100b93f54,unknown,unknown,O
 0x7100b942c4,52,fn_7100b942c4,unknown,unknown,O
 0x7100b942f8,40,fn_7100b942f8,unknown,unknown,O
 0x7100b94320,2252,fn_7100b94320,unknown,gui?,m

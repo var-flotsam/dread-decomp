@@ -5025,7 +5025,7 @@ address,size,name,name_source,subsystem,status
 0x7100dca1bc,92,fn_7100dca1bc,unknown,unknown,O
 0x7100dca218,340,fn_7100dca218,unknown,unknown,O
 0x7100dca36c,412,fn_7100dca36c,unknown,unknown,m
-0x7100dca508,296,fn_7100dca508,unknown,unknown,U
+0x7100dca508,296,fn_7100dca508,unknown,unknown,O
 0x7100dca630,2444,fn_7100dca630,unknown,unknown,U
 0x7100dcafbc,444,fn_7100dcafbc,unknown,unknown,O
 0x7100dcb178,3088,fn_7100dcb178,unknown,unknown,O
@@ -5406,7 +5406,7 @@ address,size,name,name_source,subsystem,status
 0x7100dde5d0,328,fn_7100dde5d0,unknown,unknown,O
 0x7100dde718,132,fn_7100dde718,unknown,unknown,O
 0x7100dde79c,4,fn_7100dde79c,unknown,unknown,O
-0x7100dde7a0,900,fn_7100dde7a0,unknown,unknown,U
+0x7100dde7a0,900,fn_7100dde7a0,unknown,unknown,O
 0x7100ddeb30,140,fn_7100ddeb30,unknown,unknown,O
 0x7100ddebbc,148,fn_7100ddebbc,unknown,unknown,O
 0x7100ddec50,24,fn_7100ddec50,unknown,unknown,O
@@ -5579,7 +5579,7 @@ address,size,name,name_source,subsystem,status
 0x7100decc8c,368,fn_7100decc8c,unknown,unknown,O
 0x7100decdfc,2868,fn_7100decdfc,unknown,unknown,O
 0x7100ded930,12,fn_7100ded930,unknown,unknown,O
-0x7100ded93c,1732,fn_7100ded93c,unknown,unknown,U
+0x7100ded93c,1732,fn_7100ded93c,unknown,unknown,O
 0x7100dee000,624,fn_7100dee000,unknown,unknown,O
 0x7100dee270,268,fn_7100dee270,unknown,unknown,O
 0x7100dee37c,240,fn_7100dee37c,unknown,unknown,O

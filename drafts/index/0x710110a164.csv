@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710110a164,1368,drafts/game/UnkTU2702/fn_710110a164.cpp,operations,38.3,207,lean-sib3,4 fewer instructions in the side loop; cell-list address kept in a register in the original; scheduling of box
+0x710110a164,1368,drafts/game/UnkTU2702/UnkTU2702_FindLedge_l10a164.cpp,registers or order,99.1,3,lanec5,w8/w9 swapped in the copy of the closest point (ldp/stp/stp); all else equal; same for every load and store or

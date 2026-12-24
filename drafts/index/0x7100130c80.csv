@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100130c80,928,drafts/game/malloc/malloc_FindEar_l130c80.cpp,control flow,31.2,159,lanec3,order of the three index compares (original: next; cur; prev) and the push/free tail layout; making IsInTriang
+0x7100130c80,928,drafts/game/malloc/malloc_FindEar_l130c80.cpp,control flow,32.6,156,lanec7,97.2% of opcodes in order; 1 insn long: only the order of the three index compares differs (original next; cur

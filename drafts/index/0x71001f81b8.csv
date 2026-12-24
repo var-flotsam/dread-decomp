@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001f81b8,672,drafts/game/UnkTU275/UnkTU275_TransformsEqual_l1f81b8.cpp,control flow,10.1,145,anyu1222h,control flow: original keeps a separate return false after each translation check (6 returns vs 3); inlined he

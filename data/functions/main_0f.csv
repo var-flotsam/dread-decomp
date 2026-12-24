@@ -4919,7 +4919,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbde70,96,fn_7100fbde70,unknown,script/bindings?,O
 0x7100fbded0,72,fn_7100fbded0,unknown,engine/reflection?,O
 0x7100fbdf20,176,fn_7100fbdf20,unknown,engine/reflection?,O
-0x7100fbdfd0,1448,fn_7100fbdfd0,unknown,unknown,U
+0x7100fbdfd0,1448,fn_7100fbdfd0,unknown,unknown,O
 0x7100fbe580,556,fn_7100fbe580,unknown,engine/reflection?,O
 0x7100fbe7b0,1080,fn_7100fbe7b0,unknown,engine/reflection?,O
 0x7100fbebf0,1664,fn_7100fbebf0,unknown,engine/reflection?,U

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100023d2c,1004,drafts/base/core/CBaseObject/fn_7100023d2c.cpp,operations,46.2,132,lean-r2kf,stack slot assignment (scalar value at sp vs sp+0x30; objects shifted) and 3 instructions short somewhere past
+0x7100023d2c,1004,drafts/base/core/CBaseObject/CBaseObject_ReadField_l023d2c.cpp,registers or order,97.6,6,lanec5,only the stp of the value ref against the two address adds: in the vec4 case and in the shared tail its place

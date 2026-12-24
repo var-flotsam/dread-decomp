@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012caa0,976,drafts/game/malloc/malloc_SweepCapsule_l12caa0.cpp,control flow,49.4,116,lanec3,hit flag of the end-circle loop is kept in a register; filling the contact after the loop fixed the return blo
+0x710012caa0,976,drafts/game/malloc/malloc_SweepCapsule_l12caa0.cpp,registers or order,88.1,29,lanec7,same instructions: order of two argument copies; operand order of four fadds (offset + end); registers of the

@@ -84,8 +84,8 @@ void fn_71002b1c7c(UnkObjectTracker* self, u64 object);
 void fn_71002b1de0(void* group, void* entry);
 void fn_71002b2638(void* object);
 void fn_71002b26fc(UnkHashTable* self, u16 id, u8 kind);
-struct UnkTimer_l54d16c;
-void fn_71004f37bc(UnkTimer_l54d16c* self, f32 dt);
+struct UnkMarkerUpdater_4f37bc;
+void fn_71004f37bc(UnkMarkerUpdater_4f37bc* self, f32 dt);
 void fn_71005006c0(UnkUnit794_A3_b70* self, f32 value);
 void fn_7100540ad4(UnkEmmyAI_l540ad4* self);
 bool fn_71005416bc(UnkStepper* self, bool flag);
@@ -858,7 +858,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
         self->field_0x2a258 = !fn_710054ead0(reinterpret_cast<UnkEmmyAI_b0193*>(self));
     self->field_0x2a250 += dt;
     fn_71005006c0(reinterpret_cast<UnkUnit794_A3_b70*>(self->field_0x2a1d0), step);
-    fn_71004f37bc(reinterpret_cast<UnkTimer_l54d16c*>(self->field_0x2a218), step);
+    fn_71004f37bc(reinterpret_cast<UnkMarkerUpdater_4f37bc*>(self->field_0x2a218), step);
     fn_710054b5f4(reinterpret_cast<UnkEmmyAI_l54b5f4*>(self), dt);
     if (self->staggering) {
         UnkEnemyMovement_l54d16c* movement = self->actor->movement;

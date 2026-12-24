@@ -2,6 +2,7 @@
 // from the side where the one before it ended, and each with its own parts in turn.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/navmesh/UnkShape_l26f790.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -10,14 +11,6 @@ struct UnkRule_l26f790;
 struct UnkNavMesh;
 struct UnkCells_l26f790;
 struct UnkSides_l26f790;
-
-struct UnkShape_l26f790 {
-    u8 pad_0x0[0x10];
-    UnkShape_l26f790* children;  // 0x10
-    u32 child_count;             // 0x18
-    u8 pad_0x1c[0x34];
-};
-static_assert(sizeof(UnkShape_l26f790) == 0x50, "UnkShape_l26f790 layout");
 
 bool fn_71002707c0(UnkRule_l26f790* self, UnkNavMesh* mesh, u32 flags, bool backwards, bool* forward, bool reverse,
                    u16 cell, u8 side, UnkShape_l26f790* shape, void* used, u32 cell_flags, u32 neighbour_flags,

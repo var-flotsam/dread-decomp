@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001244ac,796,drafts/base/spatial/CPolygonCollection2D/CPolygonCollection2D_PointsIntoCorner_l1244ac.cpp,operations,56.8,81,lanec3,operations: only the load of the following edge's second y: the original loads it after the branches join; thr
+0x71001244ac,796,drafts/base/spatial/CPolygonCollection2D/CPolygonCollection2D_PointsIntoCorner_l1244ac.cpp,registers or order,92.5,15,lanec7,registers; 15 differ; all in two untried places: the edge built in FollowingEdge (likely polygon_edges::EdgeAt

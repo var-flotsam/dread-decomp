@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710007cb4c,920,drafts/game/UnkTU56/fn_710007cb4c.cpp,operations,13.9,197,lean-oc1,same blocks and instructions per case; block placement differs (the i case va_arg check is out of line in the
+0x710007cb4c,920,drafts/base/global/CRntFile/CRntFile_WriteFormat_l07cb4c.cpp,operations,20.9,181,lanec5,one instruction: the format loop's step stays a separate add + ldrb in the original; ours folds it into ldrb [

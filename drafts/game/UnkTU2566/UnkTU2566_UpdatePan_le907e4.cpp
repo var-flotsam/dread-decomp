@@ -5,6 +5,7 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
@@ -114,18 +115,6 @@ static inline f32 Blend(f32 current, f32 target) {
     return current * keep + target * (1.0f - keep);
 }
 
-static inline f32 Length(const base::math::CVector2D& v) {
-    return sqrtf(v.x * v.x + v.y * v.y);
-}
-
-static inline void Normalize(base::math::CVector2D& v) {
-    f32 len = Length(v);
-    if (len != 0.0f) {
-        v.x /= len;
-        v.y /= len;
-    }
-}
-
 static inline bool CanPan(UnkMinimapManager_le907e4* self) {
     UnkMinimapPan_le907e4* pan = &self->pan;
     if (!fn_710002fb70(pan->open_timer) && fn_710002fb70(pan->zoom_timer))
@@ -138,9 +127,8 @@ static inline bool CanPan(UnkMinimapManager_le907e4* self) {
     return zoom > 0.0f && !fn_7101196fd8(g_unk_7101d47330);
 }
 
-// While gliding, the stick pushes the map: the pan target, or false when the stick does not move it.
-static inline bool GlideTarget(UnkMinimapManager_le907e4* self, UnkPlayer* player,
-                               base::math::CVector2D* target) {
+// While gliding, the stick pushes the map. False when it does not, and the glide ends when the player moves.
+static inline bool Glide(UnkMinimapManager_le907e4* self, UnkPlayer* player) {
     UnkMinimapPan_le907e4* pan = &self->pan;
     if (!pan->gliding)
         return false;
@@ -155,17 +143,30 @@ static inline bool GlideTarget(UnkMinimapManager_le907e4* self, UnkPlayer* playe
     base::math::CVector2D dir;
     dir.x = axes->GetAxis(0x1000000, 0xfd);
     dir.y = axes->GetAxis(0x2000000, 0xfd);
-    f32 len = Length(dir);
-    Normalize(dir);
+    const f32 len = base::math::Length(dir);
+    base::math::Normalize(dir);
     if (!(len > 0.1f))
         return false;
-    f32 ease = len * len * (2.0f - len);
+    const f32 ease = len * len * (2.0f - len);
     const UnkMinimapTunableView_le907e4& tunable =
         reinterpret_cast<const UnkMinimapTunableView_le907e4&>(g_tunable_minimap_manager);
-    f32 scale = tunable.glide_scale * self->glide_speed;
-    target->x = ease * dir.x * scale + pan->velocity.x;
-    target->y = ease * dir.y * scale + pan->velocity.y;
+    const f32 scale = tunable.glide_scale * self->glide_speed;
+    const base::math::CVector2D target = pan->velocity + dir * ease * scale;
+    fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
     return true;
+}
+
+// Slows the pan down, and stops it once it is slow enough.
+static inline void Decay(UnkMinimapManager_le907e4* self, f32 dt) {
+    base::math::CVector2D& velocity = self->pan.velocity;
+    if (base::math::LengthSq(velocity) > 1.0f) {
+        const f32 decay = powf(0.3f, dt * 10.0f);
+        const base::math::CVector2D target = velocity * decay;
+        fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
+    } else {
+        velocity.x = g_unk_7101647780.x;
+        velocity.y = g_unk_7101647780.y;
+    }
 }
 
 void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt) {
@@ -178,41 +179,27 @@ void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt) {
     }
     pan->Frame()->mode = 3;
 
-    bool active;
-    if (!CanPan(self)) {
-        g_unk_71727cc998 = false;
-        pan->gliding = false;
-        active = false;
-    } else {
+    if (CanPan(self)) {
         UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
         if (player) {
-            base::math::CVector2D target;
-            if (GlideTarget(self, player, &target)) {
-                fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
-            } else {
-                base::math::CVector2D& v = pan->velocity;
-                if (v.x * v.x + v.y * v.y > 1.0f) {
-                    f32 decay = powf(0.3f, dt * 10.0f);
-                    target.x = decay * v.x;
-                    target.y = decay * v.y;
-                    fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
-                } else {
-                    pan->velocity = g_unk_7101647780;
-                }
-            }
+            if (!Glide(self, player))
+                Decay(self, dt);
             g_unk_71727cc998 = pan->gliding;
         }
-        active = pan->gliding;
+    } else {
+        g_unk_71727cc998 = false;
+        pan->gliding = false;
     }
 
-    f32 offset_scale = active ? 2.0f : 1.0f;
+    const bool active = pan->gliding;
+    const f32 offset_scale = active ? 2.0f : 1.0f;
+    self->view.z = Blend(self->view.z, pan->offset_x * offset_scale);
+    self->view.w = Blend(self->view.w, pan->offset_y * offset_scale);
     self->view.x = Blend(self->view.x, active ? 0.7f : 0.83f);
     self->view.y = Blend(self->view.y, active ? -0.62f : -0.761f);
-    self->view.z = Blend(self->view.z, pan->offset_x * offset_scale);
-    self->view.w = Blend(self->view.w, offset_scale * pan->offset_y);
 
-    base::math::CVector4D fill = {0.0f, 0.0f, 1.0f, 1.0f};
-    base::math::CVector4D edge = {0.7f, 0.0f, 0.0f, 0.0f};
+    base::math::UnkVector4D fill(0.0f, 0.0f, 1.0f, 1.0f);
+    base::math::UnkVector4D edge(0.7f, 0.0f, 0.0f, 0.0f);
     if (active) {
         fill.x = 0.408f;
         fill.y = 0.4f;
