@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71011b3990,5824,drafts/game/UnkTU2744/UnkTU2744_ReadInput_l1b3990.cpp,calls,28.8,991,lanec4,calls 130 vs 124: the original has separate null and non-null copies of the second stick's sends (0xb; 0xc; 0x
+0x71011b3990,5824,drafts/game/UnkTU2744/UnkTU2744_ReadInput_l1b3990.cpp,control flow,13.9,1227,lanec8,attempt 7's text: calls (130) and frame match; opcodes 93% in order; left: the loop's guard is one or of 'no events' and 'no focus' where the original branches twice (a u32 held keeps the two apart; attempt 8; next try: that with count tested first); then registers of the loop's flags

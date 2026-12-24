@@ -45,3 +45,6 @@ extern void (*g_unk_716e29b068)(void* block, void* builder);
 extern u64 (*g_unk_716e29b088)(void*);
 extern void (*g_unk_716e29b108)(void* builder, s32 width, s32 height, s32 depth);
 extern void (*g_unk_716e29b110)(void* builder, s32 levels);
+extern void (*g_unk_716e29b800)(void* context, u32 count, void* block);
+extern void (*g_unk_716e29b808)(void* context, u32 count, void* block);
+extern void (*g_unk_716e29b818)(void* context, u32 binding, u64 address, u64 size);

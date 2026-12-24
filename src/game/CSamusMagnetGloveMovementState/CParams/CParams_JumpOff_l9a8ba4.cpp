@@ -38,7 +38,6 @@ struct UnkMagnetDirOut_ovb0082;
 struct UnkGloveParams_l9a9784;
 struct UnkGloveInput_l9a9784;
 
-bool fn_71009e9fe0(UnkMagnetMovement_l9a8ba4* movement);
 void fn_71009ebdfc(UnkMagnetMovement_l9a8ba4* movement, f32 delay);
 void fn_71009a9434(UnkMagnetFallState_ovb0082* self);
 // The original's unit defines it, so the compiler knows it doesn't keep `dir`; noescape says so here.

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fbd670,1964,drafts/base/reflection/reflection_PushMember_lfbd670.cpp,calls,25.4,366,lanec3,block layout: the field value's destructor call is duplicated for the empty case in the original; ours keeps a
+0x7100fbd670,1964,drafts/base/reflection/reflection_PushMember_lfbd670.cpp,control flow,35.4,309,lanec8,draft is attempt 7 (35.4% by position; 98.6% of opcodes in order; everything else equal): the original loads g

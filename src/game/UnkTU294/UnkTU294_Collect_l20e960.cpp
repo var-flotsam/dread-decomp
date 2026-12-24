@@ -32,28 +32,6 @@ struct UnkPlaneSet_l20e960 {
     UnkPlane_l20e960 planes[6];  // 0x1d8
 };
 
-// Whether the bounds lie inside all six planes, starting from the one that rejected them last.
-static inline bool PlanesContain(const UnkPlaneSet_l20e960* set, UnkCullBounds_l20e960* b) {
-    // The point and the limit are read once; the plane index is stored back as it advances.
-    const s32 x = b->x;
-    const s32 y = b->y;
-    const s32 z = b->z;
-    const s64 limit = b->limit;
-    u8 plane = b->plane;
-    for (u32 i = 0; i < 6; ++i) {
-        const UnkPlane_l20e960& p = set->planes[plane];
-        s32 dot = x * p.nx + y * p.ny + z * p.nz;
-        if (p.d + dot > limit)
-            return false;
-        u8 next = plane + 1;
-        if (next == 6)
-            next = 0;
-        plane = next;
-        b->plane = plane;
-    }
-    return true;
-}
-
 struct UnkPlaneOwner_l20e960 {
     u8 pad_0x0[0x108];
     UnkPlaneSet_l20e960* planes;  // 0x108
@@ -116,7 +94,7 @@ struct UnkCullSource_l20e960 {
 static inline void Show(UnkCullNode_l20e960* node, bool visible, base::global::CRntVector<void*>* out) {
     node->SetVisible(visible);
     if (visible && !node->hidden)
-        out->PushBack(node->GetValue());
+        out->EmplaceBack(node->GetValue());
 }
 
 void fn_710020e960(UnkCuller_l20e960* self, UnkCullSource_l20e960* source, base::global::CRntVector<void*>* out,
@@ -129,17 +107,40 @@ void fn_710020e960(UnkCuller_l20e960* self, UnkCullSource_l20e960* source, base:
     if (all) {
         for (u32 i = 0; i < count; ++i) {
             if (nodes[i]->collect)
-                out->PushBack(nodes[i]->GetValue());
+                out->EmplaceBack(nodes[i]->GetValue());
         }
     } else {
         const UnkPlaneSet_l20e960* set = self->owner->planes;
         for (u32 left = count; left != 0; --left, ++nodes) {
             UnkCullNode_l20e960* node = *nodes;
             if (node->cullable) {
-                if (node->bounds.always_inside)
+                if (node->bounds.always_inside) {
                     Show(node, true, out);
-                else
-                    Show(node, PlanesContain(set, &node->bounds), out);
+                } else {
+                    // Visible when the bounds lie inside all six planes, starting from the one that rejected
+                    // them last. The point and the limit are read once; the plane index is stored back as it
+                    // advances.
+                    const s32 x = node->bounds.x;
+                    const s32 y = node->bounds.y;
+                    const s32 z = node->bounds.z;
+                    const s64 limit = node->bounds.limit;
+                    u8 plane = node->bounds.plane;
+                    bool visible = true;
+                    for (u32 i = 0; i < 6; ++i) {
+                        const UnkPlane_l20e960& p = set->planes[plane];
+                        s32 dot = x * p.nx + y * p.ny + z * p.nz;
+                        if (p.d + dot > limit) {
+                            visible = false;
+                            break;
+                        }
+                        u8 next = plane + 1;
+                        if (next == 6)
+                            next = 0;
+                        plane = next;
+                        node->bounds.plane = plane;
+                    }
+                    Show(node, visible, out);
+                }
             } else {
                 Show(node, true, out);
             }

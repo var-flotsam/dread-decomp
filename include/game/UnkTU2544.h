@@ -53,3 +53,6 @@ extern void* g_unk_7101aa9608[];
 void fn_7100dcf890(void* self, u32 a, u32 flags);
 extern void* g_unk_7101aa9660[];
 void fn_7100dccd90(UnkBossRush_dccd90* self);
+struct UnkSurvivalConfiguration_b46a3;
+void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* self);
+extern f32 g_unk_71727bca30;

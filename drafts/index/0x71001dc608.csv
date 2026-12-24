@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001dc608,3488,drafts/game/UnkTU260/UnkTU260_FinalCombine_l1dc608.cpp,registers or order,96.0,35,lanec7,order only
+0x71001dc608,3488,drafts/game/UnkTU260/UnkTU260_FinalCombine_l1dc608.cpp,registers or order,99.1,8,lanec8,8 instructions at the wave (phase step; amount * 0.052f; sinf): s0/s1 of three products swapped by the FP regi

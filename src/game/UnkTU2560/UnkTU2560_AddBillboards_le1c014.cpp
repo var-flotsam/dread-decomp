@@ -9,7 +9,10 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkBBElement_b218.h"
+#include "game/UnkBillboardItem_l72fe60.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU243.h"
 #include "game/UnkTU272.h"
 #include "game/UnkTU39.h"
 #include "types.h"
@@ -24,7 +27,6 @@ extern "C" int rand();
 struct UnkDropTarget_ovb0208;
 struct UnkDropRequest2_ovb0208;
 struct UnkUnit2560_b65a6;
-struct UnkCharClassBillboardLists_ovb0020;
 struct UnkBillboardFlags;
 struct UnkBillboardObject_ovb0113;
 struct UnkWidgetArg;
@@ -32,9 +34,6 @@ using UnkBillboardSet_ovb0113 = base::global::CRntDictionary<u64, u64>;
 
 UnkBillboardObject_ovb0113* fn_7100729eac(UnkBillboardSet_ovb0113* set, const UnkResKey* key,
                                           UnkBillboardObject_ovb0113** out, UnkWidgetArg* arg);
-UnkBillboardFlags* fn_71001b7100(UnkBillboardFlags* self, bool value);
-void fn_71001b7584(char* self, u32 mode);
-void fn_71001b7550(char* self, u32 value);
 bool fn_7100e1d234(UnkUnit2560_b65a6* self, void* a, void* b);
 bool fn_7100e1d24c(UnkUnit2560_b65a6* self, void* a, void* b);
 
@@ -55,39 +54,38 @@ struct UnkSettings_le1c014 {
     bool field_0x372;
 };
 
-struct UnkItem_le1c014 {
-    u8 pad_0x0[0x18];
-    u8 toggle[0xfb];  // 0x18
-    bool dirty;       // 0x113
-    u8 pad_0x114[0x14];
-    UnkSettings_le1c014* settings;  // 0x128
+static inline UnkSettings_le1c014* Settings(UnkBillboardItem_l72fe60* item) {
+    return reinterpret_cast<UnkSettings_le1c014*>(item->settings);
+}
+// The toggle's last flag (+0x113) tells that the settings changed.
+static inline void MarkDirty(UnkBillboardItem_l72fe60* item) { item->toggle[0xfb] = true; }
+// The picture's grid of cells.
+static inline void SetGrid(UnkBillboardItem_l72fe60* item, u32 columns, u32 rows) {
+    UnkSettings_le1c014* s = Settings(item);
+    s->cell_width = 1.0f / (f32)columns;
+    s->cell_height = 1.0f / (f32)rows;
+    MarkDirty(item);
+}
+static inline void SetCapacity(UnkBillboardItem_l72fe60* item, u32 a, u32 capacity) {
+    Settings(item)->field_0x2f4 = a;
+    char* raw = reinterpret_cast<char*>(Settings(item));
+    MarkDirty(item);
+    fn_71001b7550(raw, capacity);
+}
+static inline void SetMode(UnkBillboardItem_l72fe60* item, u32 mode) {
+    fn_71001b7584(reinterpret_cast<char*>(Settings(item)), mode);
+}
+static inline void SetVisible(UnkBillboardItem_l72fe60* item, bool visible) {
+    fn_71001b7100(reinterpret_cast<UnkBillboardFlags*>(Settings(item)), visible);
+}
+static inline void SetDrawOrder(UnkBillboardItem_l72fe60* item, u8 order) { Settings(item)->draw_order = order; }
+static inline void SetField372(UnkBillboardItem_l72fe60* item, bool value) {
+    Settings(item)->field_0x372 = value;
+    MarkDirty(item);
+}
 
-    char* Raw() { return reinterpret_cast<char*>(settings); }
-    void MarkDirty() { dirty = true; }
-    // The picture's grid of cells.
-    void SetGrid(u32 columns, u32 rows) {
-        UnkSettings_le1c014* s = settings;
-        s->cell_width = 1.0f / (f32)columns;
-        s->cell_height = 1.0f / (f32)rows;
-        MarkDirty();
-    }
-    void SetCapacity(u32 a, u32 capacity) {
-        settings->field_0x2f4 = a;
-        char* raw = Raw();
-        MarkDirty();
-        fn_71001b7550(raw, capacity);
-    }
-    void SetMode(u32 mode) { fn_71001b7584(Raw(), mode); }
-    void SetVisible(bool visible) { fn_71001b7100(reinterpret_cast<UnkBillboardFlags*>(settings), visible); }
-    void SetDrawOrder(u8 order) { settings->draw_order = order; }
-    void SetField372(bool value) {
-        settings->field_0x372 = value;
-        MarkDirty();
-    }
-};
-static_assert(__builtin_offsetof(UnkItem_le1c014, settings) == 0x128, "layout");
-
-UnkItem_le1c014* fn_710072fe60(UnkCharClassBillboardLists_ovb0020* pool, u32 level, const CFilePathStrId* path);
+struct UnkFadeElement_l744c80;
+void fn_7100744c80(UnkFadeElement_l744c80* self);  // builds a set's element
 
 // What one billboard draws.
 struct UnkRender_le1c014 {
@@ -131,8 +129,8 @@ struct UnkElement_le1c014 {
     f32 blend_remaining;  // 0x12c
     u8 pad_0x130[0x60];
 
-    UnkElement_le1c014() asm("fn_7100744c80");
-    ~UnkElement_le1c014() asm("fn_7100744d48");
+    UnkElement_le1c014() { fn_7100744c80(reinterpret_cast<UnkFadeElement_l744c80*>(this)); }
+    ~UnkElement_le1c014() { reinterpret_cast<UnkBBElement_b218*>(this)->~UnkBBElement_b218(); }
 
     void SetGrid(u32 c, u32 r) {
         columns = c;
@@ -151,10 +149,10 @@ struct UnkSet_le1c014 {
     s32 id;
     u32 count;
     UnkElement_le1c014* elements;
-    UnkItem_le1c014* item;
+    UnkBillboardItem_l72fe60* item;
     UnkRender_le1c014* renders;
     bool enabled;
-    UnkCharClassBillboardLists_ovb0020* pool;  // where the item goes back to
+    UnkBillboardComponent_l72fe60* pool;  // where the item goes back to
     void* first_context;  // the callbacks its elements' own ones pass on to
     void* first_function;
     void* second_context;
@@ -198,7 +196,7 @@ struct UnkRequest_le1c014 {
     bool enabled;       // 0x42
     bool set_mode;      // 0x43
     bool set_visible;   // 0x44
-    UnkCharClassBillboardLists_ovb0020* pool;  // 0x48
+    UnkBillboardComponent_l72fe60* pool;  // 0x48
 };
 static_assert(sizeof(UnkRequest_le1c014) == 0x50, "layout");
 
@@ -215,17 +213,15 @@ static inline f32 Clamp01(f32 v) {
     return v <= 0.0f ? 0.0f : v >= 1.0f ? 1.0f : v;
 }
 
-// The path's string, counting the read.
-static inline const CRntString& PathString(const CFilePathStrId& path) {
+// Whether a path's text contains `text`, counting the read; never for the empty path.
+static inline bool Contains(const CFilePathStrId& path, const char* text) {
     ++path.data->reads;
-    return path.data->string;
-}
-
-// What the path names: a material when it is a ".bsmat" file, else a texture.
-static inline const UnkResType& TypeOf(const CFilePathStrId& path) {
-    const CRntString& text = PathString(path);
-    return path.data != &g_file_path_pool->empty && CRntString_Contains(&text, ".bsmat") ? g_unk_716e453f78
-                                                                                         : g_unk_716e4540f8;
+    if (path.data == &g_file_path_pool->empty) {
+        // Keeps the empty path's case a branch of its own.
+        asm volatile("" : : : "memory");
+        return false;
+    }
+    return CRntString_Contains(&path.data->String(), text);
 }
 
 static inline u8 NextDrawOrder() {
@@ -234,6 +230,7 @@ static inline u8 NextDrawOrder() {
     return ++g_unk_7101aa9cc0;
 }
 
+// CLEANUP(steering): barrier: keeps the empty path's case, which picks the texture type, a branch of its own
 int fn_7100e1c014(void* manager, UnkDropTarget_ovb0208* target, UnkDropRequest2_ovb0208* drop_request) {
     auto* self = static_cast<UnkManager_le1c014*>(manager);
     const CFilePathStrId& path = *reinterpret_cast<const CFilePathStrId*>(target);
@@ -276,7 +273,8 @@ int fn_7100e1c014(void* manager, UnkDropTarget_ovb0208* target, UnkDropRequest2_
     if (!set.item) {
         // Loads the picture into a new render item on layer 0.
         UnkBillboardObject_ovb0113* object;
-        UnkResKey key(TypeOf(path).name, path);
+        // A ".bsmat" path names a material, any other a texture.
+        UnkResKey key((Contains(path, ".bsmat") ? g_unk_716e453f78 : g_unk_716e4540f8).name, path);
         UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
         if (found.type.data == &g_string_pool->empty || found.path.data == &g_file_path_pool->empty)
             return -1;
@@ -285,21 +283,21 @@ int fn_7100e1c014(void* manager, UnkDropTarget_ovb0208* target, UnkDropRequest2_
         fn_7100729eac(reinterpret_cast<UnkBillboardSet_ovb0113*>(renderer->field_0x218), &found, &object,
                       reinterpret_cast<UnkWidgetArg*>(&g_empty_str_id));
         fn_7100219ae0(renderer, reinterpret_cast<UnkSceneNode*>(object), 0);
-        set.item = reinterpret_cast<UnkItem_le1c014*>(object);
+        set.item = reinterpret_cast<UnkBillboardItem_l72fe60*>(object);
     }
 
-    if (set.item->settings->capacity == 0) {
-        set.item->SetGrid(request->columns, request->rows);
-        set.item->SetCapacity(request->field_0x34, request->count);
+    if (Settings(set.item)->capacity == 0) {
+        SetGrid(set.item, request->columns, request->rows);
+        SetCapacity(set.item, request->field_0x34, request->count);
     }
     if (request->set_mode)
-        set.item->SetMode(request->mode);
+        SetMode(set.item, request->mode);
     if (request->set_visible)
-        set.item->SetVisible(request->field_0x40);
-    set.item->SetField372(request->field_0x41);
+        SetVisible(set.item, request->field_0x40);
+    SetField372(set.item, request->field_0x41);
     fn_71001f3224(set.item->toggle, false);
     u8 order = NextDrawOrder();
-    set.item->SetDrawOrder(order);
+    SetDrawOrder(set.item, order);
 
     CColor4F color(1.0f, 1.0f, 1.0f, 1.0f);
     for (u64 i = 0; i < request->count; ++i) {

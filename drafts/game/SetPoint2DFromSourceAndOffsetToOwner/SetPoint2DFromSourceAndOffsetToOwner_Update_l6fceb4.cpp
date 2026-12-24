@@ -38,9 +38,16 @@ struct UnkOpt_l6fceb4 {
             *out = value;
         return has;
     }
-    // The value, or `fallback` when it is not set.
-    const T& Or(const T& fallback) const { return has ? value : fallback; }
 };
+
+// The value, or `fallback` when it is not set.
+template <class T>
+static inline const T& ValueOr(const UnkOpt_l6fceb4<T>& option, const T& fallback) {
+    const T* value = &fallback;
+    if (option.has)
+        value = &option.value;
+    return *value;
+}
 
 // A path: its parts are paths too, and the last ones give their point.
 struct UnkPath_l6fceb4 {
@@ -134,8 +141,7 @@ struct UnkFollowState_l6fceb4 {
     bool field_0x193;
     bool field_0x194;
     u8 pad_0x195[0x201 - 0x195];
-    bool field_0x201;
-    bool field_0x202;
+    UnkOpt_l6fceb4<u8> straight;  // 0x201
     u8 pad_0x203[2];
     bool field_0x205;
     bool field_0x206;
@@ -151,6 +157,7 @@ struct UnkFollowState_l6fceb4 {
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, wanted_speed) == 0x118, "layout");
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, path) == 0x138, "layout");
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, mode) == 0x164, "layout");
+static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, straight) == 0x201, "layout");
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, own_path) == 0x218, "layout");
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, nearest) == 0x12ca0, "layout");
 
@@ -162,13 +169,19 @@ static inline CVector3D PositionOf(const UnkActor* owner) {
     return position;
 }
 
-static inline bool IsNearZero(const Vector3& v) {
-    const f32 epsilon = 0.001f;
-    return v.x + epsilon >= 0.0f && v.x - epsilon <= 0.0f && v.y + epsilon >= 0.0f && v.y - epsilon <= 0.0f &&
-           v.z + epsilon >= 0.0f && v.z - epsilon <= 0.0f;
+static inline bool IsNearZero(f32 v) {
+    return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
 
-static inline f32 Dot(const Vector3& a, const Vector3& b) {
+static inline bool IsNearZero(const Vector3& v) {
+    if (!IsNearZero(v.x))
+        return false;
+    if (!IsNearZero(v.y))
+        return false;
+    return IsNearZero(v.z);
+}
+
+inline f32 Dot_l6fceb4(const Vector3& a, const Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -215,7 +228,7 @@ static inline void PickDirection(UnkFollowState_l6fceb4* self, const CVector2D& 
     self->target.x = self->point.x;
     self->target.y = self->point.y;
     self->target.z = 0.0f;
-    bool straight = self->field_0x202 && self->field_0x201;
+    u8 straight = self->straight.has ? self->straight.value : 0;
     Vector3 given(0.0f, 0.0f, 0.0f);
     self->given_direction.Get(&given);
     if (IsNearZero(given)) {
@@ -225,21 +238,31 @@ static inline void PickDirection(UnkFollowState_l6fceb4* self, const CVector2D& 
             Normalize(self->direction);
         } else if (position.x < self->point.x) {
             self->direction = Vector3(1.0f, 0.0f, 0.0f);
-        } else if (position.x > self->point.x) {
+        } else if (self->point.x < position.x) {
             self->direction = Vector3(-1.0f, 0.0f, 0.0f);
         }
     } else {
         self->direction = given;
     }
     if (UnkSettings_l6fceb4* settings = self->settings) {
-        s32 mode = self->mode.Or(settings->mode);
+        s32 mode = ValueOr(self->mode, settings->mode);
         if (mode != 0) {
             f32 height = self->point.y - position.y;
-            f32 value = mode == 4 ? -fabsf(height) : mode == 3 ? fabsf(height) : mode == 2 ? -height : height;
-            f32 range = self->range.Or(settings->range);
-            f32 strength = self->strength.Or(settings->strength);
-            f32 limited = value >= range ? range : value;
-            limited = value <= -range ? -range : limited;
+            f32 value = height;
+            switch (mode) {
+            case 2:
+                value = -height;
+                break;
+            case 3:
+                value = fabsf(height);
+                break;
+            case 4:
+                value = -fabsf(height);
+                break;
+            }
+            f32 range = ValueOr(self->range, settings->range);
+            f32 strength = ValueOr(self->strength, settings->strength);
+            f32 limited = value <= -range ? -range : (value >= range ? range : value);
             self->direction.y = strength * (limited / range);
             Normalize(self->direction);
         }
@@ -250,7 +273,7 @@ static inline void PickDirection(UnkFollowState_l6fceb4* self, const CVector2D& 
 // the way it goes.
 static inline bool TakesNewDirection(UnkFollowState_l6fceb4* self) {
     return !self->field_0x206 || self->field_0x205 ||
-           Dot(self->direction, static_cast<UnkSink_l6fceb4*>(self->owner->field_0x218)->GetDirection()) > 0.0f;
+           Dot_l6fceb4(self->direction, static_cast<UnkSink_l6fceb4*>(self->owner->field_0x218)->GetDirection()) > 0.0f;
 }
 
 void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
@@ -350,8 +373,8 @@ void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
     params.nearest.has = false;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x3d = false;
-    params.to_target.value = to_target;
     params.kind = 3;
+    params.to_target.value = to_target;
     params.to_target.has = true;
     params.direction.value = self->direction;
     params.direction.has = true;

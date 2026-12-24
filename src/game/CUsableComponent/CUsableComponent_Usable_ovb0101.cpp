@@ -21,6 +21,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -124,8 +125,6 @@ void fn_7100a9f7f0(UnkUsable_b0101* self) {
 }
 
 // ---- The pop-up message ----
-
-bool fn_7100df2568(UnkGameManager* manager);
 
 struct UnkPopUpEntry_b0101 {
     u8 pad_0x0[0x10];

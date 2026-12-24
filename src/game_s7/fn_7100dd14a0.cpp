@@ -25,7 +25,6 @@ struct UnkStatics_7100dd14a0 {
     u8 field_0x2c0[8];
 };
 extern UnkStatics_7100dd14a0 g_unk_71727bdb68 __attribute__((visibility("hidden")));
-extern f32 g_unk_71727bca30;
 extern f32 g_unk_7101aa94ac;
 extern StrIdBase g_unk_71727bca38;
 extern void* g_unk_7101aa94d8[];

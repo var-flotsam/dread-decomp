@@ -152,3 +152,5 @@ struct PropertyBag;  // game/PropertyBag.h
 // Calls the script function `name` with the arguments `fmt` describes, collecting what it returns in `results`;
 // true when the call returned 1.
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
+bool fn_7100df2568(UnkGameManager* manager);
+void fn_7100df6cd0(UnkGameManager* self, f32 a, f32 b);

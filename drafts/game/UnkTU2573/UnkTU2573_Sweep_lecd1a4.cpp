@@ -19,6 +19,7 @@
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CBaseTriggerComponent.h"
 #include "reflected/CCharClassAutoexplodeProjectile3DTrack.h"
@@ -160,25 +161,18 @@ struct UnkShield_lecd1a4 {
 
 // ---- The hits ---------------------------------------------------------------------------------------
 
-template <class T>
-struct UnkRef_lecd1a4 {
-    T* ptr;
-
-    UnkRef_lecd1a4() : ptr(nullptr) {}
-    explicit UnkRef_lecd1a4(T* p) : ptr(p) {
-        if (p)
-            ++p->ref_count;
-    }
-    UnkRef_lecd1a4(const UnkRef_lecd1a4& other) : ptr(nullptr) { AssignRef(&ptr, other.ptr); }
-    ~UnkRef_lecd1a4() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->vf_0x10();
-    }
-};
+// Takes a counted reference to a weak handle.
+static inline UnkRefPtr MakeRef(WeakHandle* handle) {
+    UnkRefPtr ref;
+    if (handle)
+        ++handle->ref_count;
+    ref.ptr = handle;
+    return ref;
+}
 
 struct UnkHit_lecd1a4 {
-    UnkRef_lecd1a4<WeakHandle> object;
-    UnkRef_lecd1a4<UnkRefObject> field_0x8;
+    UnkRefPtr object;
+    UnkRefPtr field_0x8;
     s32 id;             // 0x10
     Vector3 point;      // 0x14
     Vector3 field_0x20;
@@ -187,7 +181,7 @@ struct UnkHit_lecd1a4 {
     u32 flags;       // 0x3c
     u32 field_0x40;
 
-    UnkHit_lecd1a4(const UnkRef_lecd1a4<WeakHandle>& object, const Vector3& point, const Vector3& normal, u32 flags)
+    UnkHit_lecd1a4(const UnkRefPtr& object, const Vector3& point, const Vector3& normal, u32 flags)
         : object(object), id(-1), point(point), field_0x20(0.0f, 0.0f, 0.0f), normal(normal), field_0x38(0.0f),
           flags(flags), field_0x40(0) {}
     UnkHit_lecd1a4(const UnkHit_lecd1a4& other)
@@ -196,7 +190,8 @@ struct UnkHit_lecd1a4 {
           field_0x40(other.field_0x40) {}
 
     UnkCollider_lecd1a4* Collider() const {
-        return object.ptr ? reinterpret_cast<UnkCollider_lecd1a4*>(object.ptr->target) : nullptr;
+        const WeakHandle* handle = static_cast<const WeakHandle*>(object.ptr);
+        return handle ? reinterpret_cast<UnkCollider_lecd1a4*>(handle->target) : nullptr;
     }
     u32 Strength() const { return (flags & 0x40) ? field_0x40 : 0; }
 };
@@ -231,12 +226,11 @@ struct UnkHitList_lecd1a4 {
     template <class... Args>
     s32 Add(const Args&... args) {
         s32 free = 32 - count;
-        if (free > 0) {
-            new (&begin()[count]) UnkHit_lecd1a4(args...);
-            ++count;
-            return free == 1 ? 3 : 1;
-        }
-        return 2;
+        if (free <= 0)
+            return 2;
+        new (&begin()[count]) UnkHit_lecd1a4(args...);
+        ++count;
+        return free == 1 ? 3 : 1;
     }
 };
 
@@ -275,6 +269,8 @@ struct UnkSegment_lecd1a4 {
         delta.y = by - ay;
     }
 };
+
+static inline Vector3 TranslationOf(const Matrix44& m) { return Vector3(m.m[3], m.m[7], m.m[11]); }
 
 // The identity moved to `t`.
 static inline Matrix44 Translation(const Vector3& t) {
@@ -329,8 +325,8 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
                 if (self->type == 4) {
                     any |= fn_7100d5c518(tree, 0x1080, reinterpret_cast<const UnkBox*>(&segment), &hits, 0);
                 } else {
-                    Vector3 path = delta + delta;
                     CVector2D flat;
+                    Vector3 path = delta + delta;
                     fn_710007b430(&flat, reinterpret_cast<const CVector3D*>(&path));
                     any |= SweepShapeAgainstCollisionTree(tree, 0x1080, reinterpret_cast<UnkShape*>(&shape),
                                                           reinterpret_cast<const UnkMtx44*>(&xf),
@@ -343,8 +339,9 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
             shield->Refresh();
         f32 width = shield->max_x - shield->min_x;
         Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shield));
-        Vector3 centre(m.m[3], m.m[7], m.m[11]);
-        UnkRef_lecd1a4<WeakHandle> object(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(shield)));
+        Vector3 centre;
+        centre = TranslationOf(m);
+        UnkRefPtr object = MakeRef(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(shield)));
         f32 radius = width * 0.5f;
         Vector3 direction(self->direction.x, self->direction.y, self->direction.z);
         Vector3 point = from;
@@ -368,50 +365,54 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
         return false;
 
     bool stop = false;
-    for (UnkHit_lecd1a4* it = hits.begin(); !stop && it != hits.end(); ++it) {
-        UnkHit_lecd1a4 hit(*it);
-        if (UnkCollider_lecd1a4* collider = it->Collider()) {
-            if (collider->shape->GetKind() == 0x10)
-                hit.point.z = start->z;
-        }
-        UnkCollider_lecd1a4* collider = it->Collider();
-        ReflectedObject* object = collider ? collider->owner : nullptr;
-        if (object) {
-            if (IsKind<fn_710085fc44>(object)) {
-                UnkCollisionComponent_lecd1a4* component = static_cast<UnkCollisionComponent_lecd1a4*>(object);
-                ReflectedObject* char_class = component->char_class;
-                UnkCollisionClass_lecd1a4* collision_class =
-                    IsKind<fn_710079a218>(char_class) ? static_cast<UnkCollisionClass_lecd1a4*>(char_class) : nullptr;
-                if (!collision_class->field_0x89 || it->field_0x38 < 0.5f) {
-                    s32 result = fn_7100ecee50(reinterpret_cast<UnkHitAttack_ecee50*>(self), component->actor,
-                                               reinterpret_cast<const u32*>(&from), reinterpret_cast<const u32*>(&delta),
-                                               reinterpret_cast<UnkHitInfo_ecee50*>(&hit),
-                                               reinterpret_cast<UnkWeakTarget*>(collider));
-                    if (result == 0) {
-                        self->previous_point = self->last_point;
-                        self->last_point = self->point;
+    for (UnkHit_lecd1a4* it = hits.begin(); it != hits.end(); ++it) {
+        {
+            UnkHit_lecd1a4 hit(*it);
+            if (UnkCollider_lecd1a4* collider = it->Collider()) {
+                if (collider->shape->GetKind() == 0x10)
+                    hit.point.z = start->z;
+            }
+            UnkCollider_lecd1a4* collider = it->Collider();
+            ReflectedObject* object = collider ? collider->owner : nullptr;
+            if (object) {
+                if (IsKind<fn_710085fc44>(object)) {
+                    UnkCollisionComponent_lecd1a4* component = static_cast<UnkCollisionComponent_lecd1a4*>(object);
+                    ReflectedObject* char_class = component->char_class;
+                    UnkCollisionClass_lecd1a4* collision_class =
+                        IsKind<fn_710079a218>(char_class) ? static_cast<UnkCollisionClass_lecd1a4*>(char_class) : nullptr;
+                    if (!collision_class->field_0x89 || it->field_0x38 < 0.5f) {
+                        const bool blocked = fn_7100ecee50(reinterpret_cast<UnkHitAttack_ecee50*>(self), component->actor,
+                                                   reinterpret_cast<const u32*>(&from), reinterpret_cast<const u32*>(&delta),
+                                                   reinterpret_cast<UnkHitInfo_ecee50*>(&hit),
+                                                   reinterpret_cast<UnkWeakTarget*>(collider)) == 0;
+                        if (blocked) {
+                            self->previous_point = self->last_point;
+                            self->last_point = self->point;
+                        }
+                        stop = blocked;
                     }
-                    stop = result == 0;
-                }
-            } else if (IsKind<fn_7100ca0484>(object)) {
-                bool found;
-                stop = fn_7100ecebf4(reinterpret_cast<UnkTileAttack_ecebf4*>(self),
-                                     reinterpret_cast<UnkTileGroupRef_ecebf4*>(object), &from, &delta,
-                                     reinterpret_cast<UnkTileHitInfo_ecebf4*>(&hit), nullptr, &found);
-                if (!found)
-                    fn_7100ece7fc(self, &hit, 1);
-            } else {
-                bool trigger = IsKind<CBaseTriggerComponent::refl_GetClass>(object);
-                bool scenario = IsKind<fn_710119ea84>(object);
-                if (trigger || scenario) {
-                    UnkAttackOwner_lecd1a4* owner = self->Owner();
-                    if (!(owner && owner->movement && Dot(dir, hit.normal) > 0.9f)) {
-                        stop = self->StopsByDefault();
-                        fn_7100ece7fc(self, &hit, hit.Strength());
+                } else if (IsKind<fn_7100ca0484>(object)) {
+                    bool found;
+                    stop = fn_7100ecebf4(reinterpret_cast<UnkTileAttack_ecebf4*>(self),
+                                         reinterpret_cast<UnkTileGroupRef_ecebf4*>(object), &from, &delta,
+                                         reinterpret_cast<UnkTileHitInfo_ecebf4*>(&hit), nullptr, &found);
+                    if (!found)
+                        fn_7100ece7fc(self, &hit, 1);
+                } else {
+                    bool trigger = IsKind<CBaseTriggerComponent::refl_GetClass>(object);
+                    bool scenario = IsKind<fn_710119ea84>(object);
+                    if (trigger || scenario) {
+                        UnkAttackOwner_lecd1a4* owner = self->Owner();
+                        if (!(owner && owner->movement && Dot(dir, hit.normal) > 0.9f)) {
+                            stop = self->StopsByDefault();
+                            fn_7100ece7fc(self, &hit, hit.Strength());
+                        }
                     }
                 }
             }
         }
+        if (stop)
+            break;
     }
     return stop;
 }

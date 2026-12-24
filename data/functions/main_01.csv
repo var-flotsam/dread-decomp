@@ -2526,7 +2526,7 @@ address,size,name,name_source,subsystem,status
 0x71001622e0,12,GetBufferCapacityOrZero,inferred,unknown,O
 0x71001622f0,8,fn_71001622f0,unknown,unknown,O
 0x7100162300,40,fn_7100162300,unknown,msapi?,O
-0x7100162330,508,fn_7100162330,unknown,unknown,U
+0x7100162330,508,fn_7100162330,unknown,unknown,O
 0x7100162530,1104,fn_7100162530,unknown,unknown,O
 0x7100162980,16,fn_7100162980,unknown,unknown,O
 0x7100162990,184,fn_7100162990,unknown,unknown,O

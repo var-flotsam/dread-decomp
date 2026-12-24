@@ -9,3 +9,4 @@ struct UnkSelf_nq41;
 extern void* g_unk_7101a6bff8[];  // The member's vtable.
 void fn_7100706818(UnkSelf_nq41* self, void* owner);  // The path query's constructor.
 void fn_71007071e0(UnkSelf_nq41* self);
+void fn_7100708034(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, u32 a8);

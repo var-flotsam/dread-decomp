@@ -220,11 +220,17 @@ struct UnkNavCellOwner_a1644 {
     UnkNavCellData_a1644* data;  // 0x68
 };
 
+// Whether a cell lets a path through under `flags`. Called as returning bool: testing bit 0 of the u32 instead places
+// the last return elsewhere.
+static inline bool LetsThrough(UnkNavCellData_a1644* cell, u32 flags) {
+    return reinterpret_cast<bool (*)(UnkNavCellData_a1644*, u32)>(fn_71002b361c)(cell, flags);
+}
+
 bool fn_7100ec1644(UnkNavMeshManager* self, u16 a, u16 b, u32 flags, u32 extra) {
     if (b != 0xffff && self->navmesh && a != 0xffff) {
         UnkNavCellData_a1644* from = reinterpret_cast<UnkNavCellOwner_a1644*>(fn_710027a33c(self->navmesh, a))->data;
         UnkNavCellData_a1644* to = reinterpret_cast<UnkNavCellOwner_a1644*>(fn_710027a33c(self->navmesh, b))->data;
-        if (from && to && fn_71002b361c(from, flags) && fn_71002b361c(to, flags))
+        if (from && to && LetsThrough(from, flags) && LetsThrough(to, flags))
             return fn_71002b497c(&self->reach, from, to, flags, extra);
     }
     return false;
@@ -240,7 +246,7 @@ bool fn_7100ec154c(void* self_, const CVector2D* a, const CVector2D* b, u32 flag
             UnkNavCellData_a1644* from =
                 reinterpret_cast<UnkNavCellOwner_a1644*>(fn_710027a33c(self->navmesh, from_id))->data;
             UnkNavCellData_a1644* to = reinterpret_cast<UnkNavCellOwner_a1644*>(fn_710027a33c(self->navmesh, to_id))->data;
-            if (from && to && fn_71002b361c(from, flags) && fn_71002b361c(to, flags))
+            if (from && to && LetsThrough(from, flags) && LetsThrough(to, flags))
                 return fn_71002b497c(&self->reach, from, to, flags, extra);
         }
     }

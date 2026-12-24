@@ -1591,7 +1591,7 @@ address,size,name,name_source,subsystem,status
 0x710063c0bc,80,fn_710063c0bc,unknown,ai/behaviortree?,O
 0x710063c10c,232,fn_710063c10c,unknown,game/ai?,O
 0x710063c1f4,216,fn_710063c1f4,unknown,ai/behaviortree?,O
-0x710063c2cc,932,fn_710063c2cc,unknown,unknown,U
+0x710063c2cc,932,fn_710063c2cc,unknown,unknown,O
 0x710063c670,308,ZeroHeldOwnerCountIncrementOthersAndReleaseHandle,inferred,game/ai?,O
 0x710063c7a4,400,fn_710063c7a4,unknown,game/ai?,O
 0x710063c934,332,fn_710063c934,unknown,unknown,O

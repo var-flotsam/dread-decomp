@@ -22,6 +22,7 @@
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU1130.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU362.h"
@@ -176,9 +177,6 @@ struct UnkActor_7100286798;
 struct UnkStruct_7100286624;  // the query as src/game_lo/fn_7100286624.cpp names it
 
 bool fn_7101109e8c(UnkAIComponent_CAIComponent* self, UnkNavMeshHit* side);
-
-// The component's handlers the query calls back.
-void fn_7100708034(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, u32 a8);
 
 // A callback on `obj`: none without one.
 template <class C>

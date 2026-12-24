@@ -71,7 +71,7 @@ static inline UnkNavMeshManager* GetRegistry() {
 
 static inline bool CanReach(UnkNavMeshManager* manager, UnkNavCellData_a1644* from, UnkNavCellData_a1644* to,
                             u32 flags, u32 extra) {
-    return fn_71002b361c(from, flags) && fn_71002b361c(to, flags) &&
+    return (fn_71002b361c(from, flags) & 1) && (fn_71002b361c(to, flags) & 1) &&
            fn_71002b497c(&manager->reach, from, to, flags, extra);
 }
 

@@ -20,9 +20,11 @@ static inline void UpdateSnapshot(Table* self, float dt) {
         self->snapshot[i]->Update(dt);
 }
 
+struct UnkSorted_ovb0262t;
+
 struct UnkUnit296UpdateTable {
     u8 pad_0x0[0x4008];
-    void* sorted[0x400];  // 0x4008
+    UnkSorted_ovb0262t* sorted[0x400];  // 0x4008
     UnkUnit296Updatable* active[0x400];  // 0x6008
     UnkUnit296Updatable* snapshot[0x400];  // 0x8008
     u8 pad_0xa008[0x8];
@@ -33,7 +35,7 @@ struct UnkUnit296UpdateTable {
     bool dirty;  // 0xa02c
 };
 
-void fn_710020f450(s32 lo, s32 hi, void** items);
+void fn_710020f450(s32 lo, s32 hi, UnkSorted_ovb0262t** items);
 
 void fn_710020f6c8(UnkUnit296UpdateTable* self, float dt) {
     UpdateSnapshot(self, dt);

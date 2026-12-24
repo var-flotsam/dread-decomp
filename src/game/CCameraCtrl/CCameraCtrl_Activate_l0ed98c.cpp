@@ -23,7 +23,6 @@ void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, boo
 void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time);
 void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
 struct UnkScreenFadeState_b48a3;
-bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 void fn_71001b7d80(UnkCam_b0258i* self, f32 fov);
 
 // The scene camera's parameters.

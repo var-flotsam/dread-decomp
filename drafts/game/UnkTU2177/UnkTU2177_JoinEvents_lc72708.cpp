@@ -286,7 +286,7 @@ static inline bool IsInside(const UnkOutline_lc72708* outline, const UnkOutline_
 UnkRecord_lc72708 fn_7100c74e4c(UnkScan_lc72708* self, UnkVec2_lc72708 from, const UnkOutline_lc72708* outline,
                                 bool outward, bool* taken);
 void fn_7100c75684(UnkScan_lc72708* self, UnkRecord_lc72708* place, const UnkRecord_lc72708* next,
-                   const UnkEdge_lc72708* edge, UnkVec2_lc72708 end, f32 distance);
+                   const UnkEdge_lc72708* edge, UnkVec2_lc72708 end, f32 distance, f32 next_distance);
 
 bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
     UnkEvents_lc72708& events = self->events;
@@ -314,7 +314,7 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
         if (!IsNear(cursor->pos, last.pos, 0.1f) && cursor->angle == last.angle) {
             if (!path.Contains(last))
                 path.AddUnique(last);
-            return true;
+            break;
         }
 
         // The edge the cursor is on, or the one after it when the cursor stands at its end.
@@ -348,7 +348,10 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                 if (after.start != after.end)
                     segment = after;
             }
-            edge = cursor->edge >= cursor->outline->LastEdge() ? 0 : cursor->edge + 1;
+            if (cursor->edge < cursor->outline->LastEdge())
+                edge = cursor->edge + 1;
+            else
+                edge = 0;
         }
 
         UnkVec2_lc72708 end(segment.end);
@@ -405,7 +408,9 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                 u32 on_edge = cursor->edge;
                 u32 side = IsInside(self->Bounds(), outline);
                 *cursor = UnkRecord_lc72708(end, side, angle, outline, on_edge);
-            } else if (angle > next.angle) {
+                continue;
+            }
+            if (angle > next.angle) {
                 // The edge's end lies past the next event: finds which of the two is nearer along the event's ray.
                 UnkEdge_lc72708 ray(self->center, next.pos);
                 UnkCrossing_lc72708 crossing = {};
@@ -430,7 +435,7 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                 }
                 if (distance > next_distance) {
                     UnkRecord_lc72708 place(next);
-                    fn_7100c75684(self, &place, &next, &segment, end, distance);
+                    fn_7100c75684(self, &place, &next, &segment, end, distance, next_distance);
                     *cursor = place;
                     continue;
                 }
@@ -458,72 +463,71 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                 }
                 if (next.angle <= angle) {
                     UnkRecord_lc72708 place(next);
-                    fn_7100c75684(self, &place, &next, &segment, end, distance);
+                    fn_7100c75684(self, &place, &next, &segment, end, distance, next_distance);
                     *cursor = place;
                 } else {
                     cursor->MoveTo(end, next.side, angle, edge);
                 }
-            } else {
-                u8 used = cursor->used;
-                u8 valid = cursor->valid;
-                const UnkOutline_lc72708* outline = cursor->outline;
-                u32 side = next.side;
-                if (!IsInside(self->Bounds(), next.outline) && IsInside(self->Bounds(), outline))
-                    side = 1;
-                if (valid) {
-                    if (IsNear(cursor->pos, end, 0.1f)) {
-                        *cursor = events.TakeFirstUnused();
-                        if (!segment.Touches(cursor->pos)) {
-                            bool taken = false;
-                            UnkRecord_lc72708 place =
-                                fn_7100c74e4c(self, cursor->pos, cursor->outline, true, &taken);
-                            if (place.valid) {
-                                if (!path.Contains(place))
-                                    path.AddUnique(place);
-                            }
-                        }
-                    } else {
-                        *cursor = UnkRecord_lc72708(end, side, angle, outline, edge, used, valid);
-                    }
-                } else {
-                    if (!IsInside(outline, next.outline)) {
-                        path.Back().side = 1;
+                continue;
+            }
+            u8 used = cursor->used;
+            u8 valid = cursor->valid;
+            const UnkOutline_lc72708* outline = cursor->outline;
+            u32 side = next.side;
+            if (!IsInside(self->Bounds(), next.outline) && IsInside(self->Bounds(), outline))
+                side = 1;
+            if (valid) {
+                if (IsNear(cursor->pos, end, 0.1f)) {
+                    *cursor = events.TakeFirstUnused();
+                    if (!segment.Touches(cursor->pos)) {
                         bool taken = false;
-                        UnkRecord_lc72708 place = fn_7100c74e4c(self, next.pos, next.outline, false, &taken);
+                        UnkRecord_lc72708 place =
+                            fn_7100c74e4c(self, cursor->pos, cursor->outline, true, &taken);
                         if (place.valid) {
                             if (!path.Contains(place))
                                 path.AddUnique(place);
                         }
                     }
-                    *cursor = events.TakeFirstUnused();
+                } else {
+                    *cursor = UnkRecord_lc72708(end, side, angle, outline, edge, used, valid);
+                }
+                continue;
+            }
+            if (!IsInside(outline, next.outline)) {
+                path.Back().side = 1;
+                bool taken = false;
+                UnkRecord_lc72708 place = fn_7100c74e4c(self, next.pos, next.outline, false, &taken);
+                if (place.valid) {
+                    if (!path.Contains(place))
+                        path.AddUnique(place);
                 }
             }
         } else {
             // The edge turns away from the centre: casts outward from the cursor.
             bool taken = false;
             UnkRecord_lc72708 place = fn_7100c74e4c(self, cursor->pos, cursor->outline, true, &taken);
-            if (IsNear(place.pos, cursor->pos, 0.1f) && cursor->outline == place.outline) {
-                *cursor = events.TakeFirstUnused();
-                continue;
-            }
-            if (place.valid) {
-                if (IsNear(place.pos, next.pos, 5.0f)) {
-                    *cursor = events.TakeFirstUnused();
+            if (!(IsNear(place.pos, cursor->pos, 0.1f) && cursor->outline == place.outline)) {
+                if (place.valid) {
+                    if (IsNear(place.pos, next.pos, 5.0f)) {
+                        *cursor = events.TakeFirstUnused();
+                        continue;
+                    }
+                    while (next.angle < place.angle && events.HasUnused()) {
+                        events.MarkFirstUnused();
+                        next = events.FirstUnused();
+                    }
+                    while (next.angle == place.angle && events.HasUnused() &&
+                           self->FineAngleTo(next.pos) < self->FineAngleTo(place.pos)) {
+                        events.MarkFirstUnused();
+                        next = events.FirstUnused();
+                    }
+                    *cursor = place;
                     continue;
                 }
-                while (next.angle < place.angle && events.HasUnused()) {
-                    events.MarkFirstUnused();
-                    next = events.FirstUnused();
+                if (taken) {
+                    *cursor = place;
+                    continue;
                 }
-                while (next.angle == place.angle && events.HasUnused() &&
-                       self->FineAngleTo(next.pos) < self->FineAngleTo(place.pos)) {
-                    events.MarkFirstUnused();
-                    next = events.FirstUnused();
-                }
-                *cursor = place;
-            } else if (taken) {
-                *cursor = place;
-            } else {
                 if (!IsInside(cursor->outline, next.outline)) {
                     path.Back().side = 1;
                     taken = false;
@@ -538,9 +542,10 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708* cursor) {
                         continue;
                     }
                 }
-                *cursor = events.TakeFirstUnused();
             }
         }
+        // Nothing leads on from the cursor: goes to the next event.
+        *cursor = events.TakeFirstUnused();
     }
     return true;
 }

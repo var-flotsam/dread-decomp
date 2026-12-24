@@ -1,12 +1,11 @@
 // CCharClassWaterPoolComponent unit: rebuilds the pool's collider as a box around the water polygon,
 // after lowering its top edge by the current fill level. Names and layouts are placeholders.
-#include "base/spatial/CPolygonCollection2D.h"
-#include "game/logic/collision/CCollider.h"
-#include "types.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/spatial/CPolygonCollection2D.h"
 #include "game/CCharClassEventScenarioComponent.h"
+#include "game/CCharClassWaterPoolComponent.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionShape.h"
@@ -17,6 +16,8 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU83.h"
 #include "game/logic/collision/CAABoxShape2D.h"
+#include "game/logic/collision/CCollider.h"
+#include "types.h"
 
 struct UnkTriggerCollider_b0058;
 
@@ -147,7 +148,8 @@ struct Unk1_7100a48de8 {
     base::math::CVector3D field_0xc;  // 0xc
 };
 
-void fn_710090a194(UnkWaterPool_710090a194* self) {
+void fn_710090a194(UnkWaterPool1396* pool) {
+    auto* self = reinterpret_cast<UnkWaterPool_710090a194*>(pool);
     if (!self->enabled)
         return;
     if (self->collider) {
@@ -164,11 +166,10 @@ void fn_710090a194(UnkWaterPool_710090a194* self) {
 
     // Find the top edge: the last vertices above the centre, on the right and on the left.
     const f32 height = polygon.GetSize().y;
-    u64 i = 0;
+    f32 top = 0.0f;
     u32 right = 0;
     u32 left = 0;
-    f32 top = 0.0f;
-    for (; i < polygon.NumEdges(); i++) {
+    for (u32 i = 0; i < polygon.NumEdges(); i++) {
         const f32 x = polygon.vertices.data[i].x;
         const f32 y = polygon.vertices.data[i].y;
         if (y > polygon.GetCenter().y) {
@@ -183,9 +184,11 @@ void fn_710090a194(UnkWaterPool_710090a194* self) {
     f32 level = 1.0f;
     if (self->levels.count > 1)
         level = *fn_71000d4a50(reinterpret_cast<UnkFrameVector<f32>*>(&self->levels), 1);
-    const f32 surface = top - height * __builtin_fabsf(1.0f - level);
-    polygon.vertices.data[right].y = surface;
-    polygon.vertices.data[left].y = surface;
+    base::math::CVector3D& right_corner = polygon.vertices.data[right];
+    const f32 missing = height * __builtin_fabsf(1.0f - level);
+    right_corner.y = top - missing;
+    base::math::CVector3D& left_corner = polygon.vertices.data[left];
+    left_corner.y = top - missing;
     polygon.box_dirty = true;
 
     const base::math::CVector2D size = polygon.GetSize();

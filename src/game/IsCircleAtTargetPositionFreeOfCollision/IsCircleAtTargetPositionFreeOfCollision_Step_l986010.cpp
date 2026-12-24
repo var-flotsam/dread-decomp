@@ -12,6 +12,7 @@
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1450.h"
+#include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -19,8 +20,6 @@
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-extern ActionBlendTime g_action_blend_time_default;
 
 // The animation track a request plays: its key, blend time and blend count.
 struct UnkTurnTrack_l986010 {
@@ -205,7 +204,7 @@ struct UnkTurnObject_l986010 {
 };
 static_assert(__builtin_offsetof(UnkTurnObject_l986010, xform) == 0xb8, "object");
 
-bool fn_71009e9fe0(UnkTurnActor_l986010* actor);
+struct UnkMagnetMovement_l9a8ba4;
 void fn_71009ecab0(UnkTurnActor_l986010* actor, f32 a, f32 b, f32 c, f32 d);
 void fn_710097f678(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, UnkReflValue* value);
 
@@ -217,8 +216,12 @@ static inline f32 SignOf(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
-static inline f32 Clamp(f32 v, const f32& lo, const f32& hi) {
+static inline f32 Clamp(const f32& lo, const f32& hi, f32 v) {
     return lo >= v ? lo : (hi <= v ? hi : v);
+}
+
+static inline const f32& Max(const f32& a, const f32& b) {
+    return a < b ? b : a;
 }
 
 // The id table's slot at 0x21a0.
@@ -233,7 +236,7 @@ void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, Unk
         return;
     }
     UnkTurnOwner_l986010* owner = actor->owner;
-    if ((self->other_state && self->other_state->id == 1) || !fn_71009e9fe0(actor)) {
+    if ((self->other_state && self->other_state->id == 1) || !fn_71009e9fe0(reinterpret_cast<UnkMagnetMovement_l9a8ba4*>(actor))) {
         fn_710097f678(self, object, value);
         return;
     }
@@ -267,10 +270,10 @@ void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, Unk
     req.field_0x3c = actor->target;
     const UnkTurnTunable_l986010& tunable = TurnTunable();
     if (dir > 0.0f)
-        req.field_0x3c.x = Clamp(req.field_0x3c.x, tunable.min_x, tunable.max_x);
+        req.field_0x3c.x = Clamp(tunable.min_x, tunable.max_x, req.field_0x3c.x);
     else
-        req.field_0x3c.x = Clamp(req.field_0x3c.x, -tunable.max_x, -tunable.min_x);
-    req.field_0x3c.y = tunable.min_y < req.field_0x3c.y ? req.field_0x3c.y : tunable.min_y;
+        req.field_0x3c.x = Clamp(-tunable.max_x, -tunable.min_x, req.field_0x3c.x);
+    req.field_0x3c.y = Max(tunable.min_y, req.field_0x3c.y);
     fn_71009ecab0(actor, 1.0f, 0.5f, -1.0f, 2.5f);
     actor->vf_0x208(&push);
 
