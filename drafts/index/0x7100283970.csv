@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100283970,2420,drafts/game/UnkTU356/UnkTU356_Start_l283970.cpp,operations,9.4,545,lanea5,98.1% of the opcodes line up; the rest is spills: the original spills the mesh and the temporary node's pointers at +0x100 and +0x114 and works out the pool's address after the node's constructor. Untried: take the pool's node pointer after the temporary node is built

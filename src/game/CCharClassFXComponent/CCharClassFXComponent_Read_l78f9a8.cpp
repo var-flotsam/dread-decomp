@@ -39,8 +39,6 @@ struct UnkFxList_l78f9a8 {
     UnkFxListEntry_l78f9a8* end() { return data + count; }
 };
 
-UnkFxList_l78f9a8* fn_71011a7fcc(const CFilePathStrId* path);
-
 struct UnkFXComponent_l78f9a8 {
     void** vtable;
     u8 pad_0x8[0x50];

@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -27,7 +28,6 @@ void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
 struct UnkAimCamera_l722588;
 void fn_71010edff0(UnkAimCamera_l722588* self, bool flag);
 struct UnkAimCtrl_l3525a4;
-f32 fn_7100345464(UnkAimCtrl_l3525a4* ctrl, bool flipped);
 // Whether the view from `position` along `facing` is blocked; the distances go to the three outputs.
 struct UnkCamera_l0e6680;
 bool fn_71010e6680(UnkCamera_l0e6680* self, const CVector3D* position, const f32* facing, f32* ahead, f32* behind,

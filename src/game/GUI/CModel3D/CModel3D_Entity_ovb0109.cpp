@@ -50,7 +50,6 @@ class CActorComponentDef;
 CActorComponentDef* fn_71011f3f88(base::core::CAsset* char_class);
 // The entity the game manager creates under `name` from a character class.
 // Steps of the entity's set-up and update.
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
 // The scene's model manager: vf_0x38 is told before a model creates its entity.
 struct UnkModelScene_ovb0109 {

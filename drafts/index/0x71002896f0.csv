@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002896f0,2000,drafts/game/UnkTU365/fn_71002896f0.cpp,control flow,9.0,451,pilot14o,control flow: 38 vs 36 branches in the outline-joining loop; collider kept in a register (mov x22;x0) after th
+0x71002896f0,2000,drafts/game/UnkTU365/UnkTU365_BuildInitialCollider_l2896f0.cpp,control flow,12.4,432,lanea5,97.4% of the opcodes line up; the original keeps two more copies of the pending list's data pointer in the fill loop and walks the address of the next entry beside the index in the join loop

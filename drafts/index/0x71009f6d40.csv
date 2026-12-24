@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009f6d40,2576,drafts/game/CShockWavePoolComponent/CShockWavePoolComponent_Update_l9f6d40.cpp,operations,83.9,104,lanea5,three spots in another order: 0x71009f6f60 (the left end is stored before the right end is computed); 0x71009f7514 (the moved flag); 0x71009f7690 (the effect's place). Untried in this draft: the drift as x = GetX(); x += drift * (drift_speed * dt); SetX(x); which lined the second spot up in another copy

@@ -6,6 +6,8 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkPathPointInit;
+struct UnkSwarmPath_l73f888;
 struct UnkPathPoints;
 struct UnkMinimapPath_CMinimapData;
 struct UnkArgObj;
@@ -19,3 +21,4 @@ void fn_710106146c(UnkInsertTarget* target, const UnkArgObj* obj, u32 value);
 void fn_71010592b0(UnkMinimapPath_CMinimapData* path, const base::math::CVector3D* point);  // Adds a point.
 extern char g_unk_7101cac8f0[];
 f32 fn_71010598e0(UnkPathPoints* self, u32 a, u32 b);
+void fn_7101059318(UnkSwarmPath_l73f888* path, const UnkPathPointInit* point);

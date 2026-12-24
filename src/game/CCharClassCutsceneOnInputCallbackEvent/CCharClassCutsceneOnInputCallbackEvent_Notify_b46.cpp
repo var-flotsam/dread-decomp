@@ -6,8 +6,6 @@
 #include "game/UnkTU2730.h"
 #include "types.h"
 
-void fn_7101199544(void* gui, u32 id, void* target);
-
 struct UnkInputCallbackTarget_b46a3 {
     u8 pad_0x0[0x10];
     u8 field_0x10[0x34];

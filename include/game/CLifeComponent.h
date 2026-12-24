@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkDamageInfo_ovb0000;
+struct UnkLifeDamaged_ovb0000;
 struct UnkDamageRequest_l7ffa70;
 struct UnkDamageTarget_l7ffa70;
 struct UnkLifeComponentFull_ovb0000;
@@ -38,3 +40,4 @@ struct UnkLifeBase_A5_b63;
 struct UnkHitInfo_A5_b63;
 void fn_710116064c(UnkLifeBase_A5_b63* self, u32 kind, UnkHitInfo_A5_b63* info);
 void fn_7101160e70(UnkDamageTarget_l7ffa70* self, UnkDamageRequest_l7ffa70* request);
+void fn_7101160f9c(UnkLifeDamaged_ovb0000* self, UnkDamageInfo_ovb0000* info, bool silent);

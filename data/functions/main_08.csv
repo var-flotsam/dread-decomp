@@ -2111,7 +2111,7 @@ address,size,name,name_source,subsystem,status
 0x7100862400,416,fn_7100862400,unknown,game/components?,O
 0x71008625a0,284,fn_71008625a0,unknown,game/components?,O
 0x71008626bc,616,fn_71008626bc,unknown,game/components?,O
-0x7100862924,2748,fn_7100862924,unknown,game/components?,U
+0x7100862924,2748,fn_7100862924,unknown,game/components?,O
 0x71008633e0,452,fn_71008633e0,unknown,game/components?,O
 0x71008635a4,396,fn_71008635a4,unknown,game/components?,O
 0x7100863730,228,fn_7100863730,unknown,game/components?,O
@@ -4229,7 +4229,7 @@ address,size,name,name_source,subsystem,status
 0x71008c5898,216,fn_71008c5898,unknown,game/components?,O
 0x71008c5970,244,CDemolitionBlockLifeComponent_GetBlackboardDeadFlag,inferred,game/components?,O
 0x71008c5a64,108,fn_71008c5a64,unknown,game/components?,O
-0x71008c5ad0,2836,fn_71008c5ad0,unknown,game/components?,U
+0x71008c5ad0,2836,fn_71008c5ad0,unknown,game/components?,O
 0x71008c65e4,80,fn_71008c65e4,unknown,game/components?,O
 0x71008c6634,272,fn_71008c6634,unknown,game/components?,O
 0x71008c6744,608,CDemolitionBlockLifeComponent_SetupDebrisPartsAndColliders,inferred,game/components?,O
@@ -4401,7 +4401,7 @@ address,size,name,name_source,subsystem,status
 0x71008d8190,1792,fn_71008d8190,unknown,game/components?,O
 0x71008d8890,288,CDoorLifeComponent_SetControlledByUsable,inferred,game/components?,O
 0x71008d89b0,220,fn_71008d89b0,unknown,game/components?,O
-0x71008d8a8c,2988,fn_71008d8a8c,unknown,game/components?,U
+0x71008d8a8c,2988,fn_71008d8a8c,unknown,game/components?,O
 0x71008d9638,16,fn_71008d9638,unknown,game/components?,O
 0x71008d9648,1228,fn_71008d9648,unknown,game/components?,U
 0x71008d9b14,16,fn_71008d9b14,unknown,game/components?,O

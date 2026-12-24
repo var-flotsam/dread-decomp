@@ -443,7 +443,7 @@ address,size,name,name_source,subsystem,status
 0x7100519b48,172,fn_7100519b48,unknown,ai/behaviortree?,O
 0x7100519bf4,248,fn_7100519bf4,unknown,ai/behaviortree?,O
 0x7100519cec,800,fn_7100519cec,unknown,ai/behaviortree?,m
-0x710051a00c,2784,fn_710051a00c,unknown,ai/behaviortree?,U
+0x710051a00c,2784,fn_710051a00c,unknown,ai/behaviortree?,O
 0x710051aaec,704,fn_710051aaec,unknown,ai/behaviortree?,m
 0x710051adac,8,fn_710051adac,unknown,ai/behaviortree?,O
 0x710051adb4,48,fn_710051adb4,unknown,ai/behaviortree?,O

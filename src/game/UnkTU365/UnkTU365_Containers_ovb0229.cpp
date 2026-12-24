@@ -179,9 +179,8 @@ using base::global::CStrId;
 
 struct UnkNavGenerator_ovb0229;
 struct UnkNavRegions_ovb0229;
+struct UnkPart_l291390;
 
-void fn_7100295d28(UnkNavGenerator_ovb0229* self, void* arg);
-u8* fn_71002970ec(UnkNavRegions_ovb0229* regions, u32 index);
 void fn_7100297468(u8* region, UnkNoArg, u8* part_a, u8* part_b);
 void fn_71002978c8(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
 
@@ -191,7 +190,7 @@ struct UnkNavRegions_ovb0229 {
 };
 
 u32 fn_7100297250(UnkNavGenerator_ovb0229* self, void* arg, UnkNavRegions_ovb0229* regions) {
-    fn_7100295d28(self, arg);
+    fn_7100295d28(UnkNoArg(), static_cast<UnkPart_l291390*>(arg), regions);
     for (u32 i = 0; i < regions->count; ++i) {
         char name[32];
         sprintf(name, "Isolated%d", i);

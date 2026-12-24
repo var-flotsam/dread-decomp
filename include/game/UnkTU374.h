@@ -5,5 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkNavMeshItem;
 struct UnkNavLoadLink;
 void fn_71002b52a4(UnkNavLoadLink*);
+// Builds an item's link to another item (0x40 bytes) from that item.
+void fn_71002b525c(UnkNavLoadLink* self, UnkNavMeshItem* item);

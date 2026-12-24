@@ -29,7 +29,6 @@ struct UnkFactorEntity;
 // As src/game/CEntity.cpp defines it: the entity's time factor.
 f32 fn_7100d7ce40(UnkFactorEntity* self);
 // As src/game/GUI/CModel3D/CModel3D_Entity_ovb0109.cpp declares it.
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
 static inline bool IsActive(UnkBucketEntity* entity) {
     return fn_7100d7b184(reinterpret_cast<UnkBossOwner_b49*>(entity));

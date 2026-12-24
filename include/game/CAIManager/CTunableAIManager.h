@@ -61,3 +61,16 @@ bool fn_7100da9018(UnkTimedRef* self, UnkWeakTarget* target, f32 time);
 f32 fn_7100da9260(UnkManager_71726af468* self);
 void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);
 UnkSwitchObject* fn_7100daaf3c(UnkManager_71726af468* self, const u64* key, bool flag);
+
+// A colour of the debug text.
+struct UnkDebugColor_l165f30 {
+    f32 r;
+    f32 g;
+    f32 b;
+
+    UnkDebugColor_l165f30(f32 red, f32 green, f32 blue) : r(red), g(green), b(blue) {}
+};
+
+// Shows the damage done to someone at `position`.
+void fn_7100dab61c(UnkManager_71726af468* self, const base::math::CVector3D* position, f32 amount,
+                   const UnkDebugColor_l165f30& color);

@@ -13,6 +13,7 @@
 #include "game/UnkPartsRecord.h"
 #include "game/UnkPolygon108.h"
 #include "game/UnkTU108.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTileOutline.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
@@ -26,7 +27,6 @@ struct UnkPolygonArray_l295550;
 struct UnkPolygon_l295550;
 struct UnkTentacleRange_ovb0132;
 
-UnkPolygon_l295550* fn_7100295550(UnkPolygonArray_l295550* self, u32 index);
 bool fn_710070a5f8(void* self, f32 width, const CVector3D* a, const CVector3D* b, const UnkTentacleRange_ovb0132* range,
                    void* sink);
 
