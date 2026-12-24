@@ -3829,7 +3829,7 @@ address,size,name,name_source,subsystem,status
 0x71002b13dc,792,fn_71002b13dc,unknown,ai/navmesh?,O
 0x71002b16f4,172,fn_71002b16f4,unknown,unknown,O
 0x71002b17a0,508,fn_71002b17a0,unknown,unknown,O
-0x71002b199c,160,fn_71002b199c,unknown,unknown,M
+0x71002b199c,160,fn_71002b199c,unknown,unknown,O
 0x71002b1a3c,576,GrowOwnedListArrayAndGetListAt,inferred,unknown,O
 0x71002b1c7c,356,fn_71002b1c7c,unknown,game?,O
 0x71002b1de0,204,fn_71002b1de0,unknown,game?,O

@@ -1400,6 +1400,15 @@ void fn_71000f88b8(UnkSoundSystemATK* self) {
 
 // ---- fn_71000f4ebc: starting a voice ----
 
+// The engine's start (the archive player, the handle, the sound id, and the start info) and the
+// handle's sound's setters (nn::atk, stubbed on the port).
+struct UnkAtkHandle;
+s32 fn_710120a274(u8* player, UnkAtkHandle* handle, u32 sound, void* x3, const u8* info);
+f32 fn_710120e5c8(void* sound);
+void fn_710120e648(void* sound, u32 value);
+void fn_710120e650(void* sound, f32 value);
+bool fn_7100132d20();
+
 // A sound the engine plays (nn::atk's handle at +0x28's target), as the start reads and sets it: a
 // level copied over, the engine's player at +0x30 (its +0xb0 takes the level), the per-sound entries
 // at +0x3c (32 bytes each, grown on demand) and the start's arguments at +0x15c.
@@ -1413,6 +1422,36 @@ struct UnkSoundEntry {
 };
 static_assert(sizeof(UnkSoundEntry) == 0x20, "UnkSoundEntry placeholder layout");
 
+// The entries, held in place.
+struct UnkSoundEntries {
+    u32 count;
+    UnkSoundEntry data[8];
+
+    void Clear(u64 from, u64 to) {
+        for (u64 i = from; i < to; ++i)
+            data[i] = UnkSoundEntry();
+    }
+    // Adds zeroed entries up to `n`.
+    void Resize(u64 n) {
+        Clear(count, n);
+        count = n;
+    }
+};
+
+// The engine's handle of a sound that plays.
+struct UnkAtkHandle {
+    void* sound;
+
+    void SetFade(f32 value) {
+        if (sound)
+            fn_710120e650(sound, value);
+    }
+    void SetVolume(f32 value) {
+        if (sound)
+            fn_710120e5d0(sound, value, 0);
+    }
+};
+
 struct UnkSoundStart {
     f32 level;  // copied to +0x4 and the player
     f32 field_0x4;
@@ -1420,10 +1459,9 @@ struct UnkSoundStart {
     f32 field_0xc;
     u32 field_0x10;
     u8 pad_0x14[0x14];
-    void** handle;  // 0x28: the engine's handle (its sound at *handle)
+    UnkAtkHandle* handle;  // 0x28
     u8* player;     // 0x30
-    u32 entry_count;           // 0x38
-    UnkSoundEntry entries[8];  // 0x3c
+    UnkSoundEntries entries;  // 0x38
     s32 entry;                 // 0x13c, the one to start
     u32 field_0x140;
     u8 pad_0x144[0x4];
@@ -1440,34 +1478,81 @@ struct UnkSoundStart {
 static_assert(__builtin_offsetof(UnkSoundStart, entry) == 0x13c, "UnkSoundStart placeholder layout");
 static_assert(__builtin_offsetof(UnkSoundStart, enabled) == 0x16c, "UnkSoundStart placeholder layout");
 
-// The engine's start (the archive player, the handle, the sound id, and the start info) and the
-// handle's sound's setters (nn::atk, stubbed on the port).
-s32 fn_710120a274(u8* player, void** handle, u32 sound, void* x3, const u8* info);
-f32 fn_710120e5c8(void* sound);
-void fn_710120e648(void* sound, u32 value);
-void fn_710120e650(void* sound, f32 value);
-bool fn_7100132d20();
-
 // nn::atk's start info (0x168 bytes), as the start's inlined constructor sets it: only the fields
 // below are written (the rest stay as the stack had them). The lib/nnsdk headers have no audio
 // toolkit, so the layout is read off the original's stores; names are placeholders.
-struct UnkAtkOutput {
+
+// One track of a streamed sound.
+struct UnkAtkTrack {
     u8 field_0x0;
     u8 field_0x1;
     u8 field_0x2;
-    u8 field_0x3;
-    u16 field_0x4;
-    u16 field_0x6;
-    u16 field_0x8;
-    u16 field_0xa;
-    u8 field_0xc;
-    u8 pad_0xd;
+    u8 field_0x3;  // not set
+    u8 main_send;
+    u8 fx_send[3];
+    u8 field_0x8;
+    u8 field_0x9;
+    u8 field_0xa;
+    u8 channel_count;
+    s8 channels[2];  // -1: none
 
-    UnkAtkOutput()
-        : field_0x0(0x7f), field_0x1(0), field_0x2(0), field_0x3(0), field_0x4(0x40), field_0x6(0),
-          field_0x8(0xffff), field_0xa(0), field_0xc(0) {}
+    UnkAtkTrack()
+        : field_0x0(0), field_0x1(0), field_0x2(0), main_send(0x7f), field_0x8(0x40), field_0x9(0), field_0xa(0),
+          channel_count(0) {
+        for (s8& channel : channels)
+            channel = -1;
+        for (u8& send : fx_send)
+            send = 0;
+    }
 };
-static_assert(sizeof(UnkAtkOutput) == 0xe, "UnkAtkOutput layout");
+static_assert(sizeof(UnkAtkTrack) == 0xe, "UnkAtkTrack layout");
+
+// A streamed sound's part of the start info.
+struct UnkAtkStreamInfo {
+    u64 field_0x0;
+    u32 field_0x8;
+    f32 field_0xc;
+    u8 main_send;
+    u8 fx_send[3];
+    UnkAtkTrack tracks[8];  // 0x14
+    u32 field_0x84;
+    u32 field_0x88;
+    s32 field_0x8c;
+    u64 field_0x90;
+
+    UnkAtkStreamInfo()
+        : field_0x0(0), field_0x8(0), field_0xc(1.0f), main_send(0x7f), field_0x84(0), field_0x88(0), field_0x8c(-1),
+          field_0x90(0) {
+        for (u8& send : fx_send)
+            send = 0;
+    }
+};
+static_assert(sizeof(UnkAtkStreamInfo) == 0x98, "UnkAtkStreamInfo layout");
+
+struct UnkAtkWaveInfo {
+    u64 field_0x0;
+    u8 field_0x8;
+    u8 pad_0x9[0x3];
+    u32 field_0xc;
+    u32 field_0x10;
+    u8 field_0x14;
+    u8 pad_0x15[0x3];
+
+    UnkAtkWaveInfo() : field_0x0(0), field_0x8(0), field_0xc(0), field_0x10(0x7f), field_0x14(0) {}
+};
+
+// Whether a sound loops.
+struct UnkAtkLoopInfo {
+    u32 flags;  // which of the fields below apply
+    bool looped;
+    u8 pad_0x5[0x3];
+
+    UnkAtkLoopInfo() : flags(0) {}
+    void SetLooped(bool on) {
+        looped = on;
+        flags |= 1;
+    }
+};
 
 struct UnkAtkStartInfo {
     u32 flags;  // 0x0, which of the fields below apply
@@ -1487,36 +1572,14 @@ struct UnkAtkStartInfo {
     u64 field_0x60;
     u8 field_0x68;
     u8 pad_0x69[0x7];
-    u64 field_0x70;
-    u32 field_0x78;
-    f32 field_0x7c;
-    u8 field_0x80;
-    u8 field_0x81;
-    u8 field_0x82;
-    u8 field_0x83;
-    u8 field_0x84;
-    u8 field_0x85;
-    u8 field_0x86;
-    u8 pad_0x87;
-    UnkAtkOutput outputs[8];  // 0x88
-    u32 field_0xf8;
-    s32 field_0xfc;
-    u64 field_0x100;
+    UnkAtkStreamInfo stream;  // 0x70
     u8 field_0x108;
     u8 pad_0x109[0x3];
     s32 field_0x10c;
     u32 field_0x110;
     u8 pad_0x114[0x4];
-    u64 field_0x118;
-    u8 field_0x120;
-    u8 pad_0x121[0x3];
-    u32 field_0x124;
-    u32 field_0x128;
-    u8 field_0x12c;
-    u8 pad_0x12d[0x3];
-    u32 flags2;  // 0x130
-    bool field_0x134;
-    u8 pad_0x135[0x3];
+    UnkAtkWaveInfo wave;  // 0x118
+    UnkAtkLoopInfo loop;  // 0x130
     u8 field_0x138;
     u8 pad_0x139[0x7];
     u64 field_0x140;
@@ -1529,26 +1592,20 @@ struct UnkAtkStartInfo {
     UnkAtkStartInfo()
         : flags(0), field_0x18(0), field_0x20(0), field_0x28(-1), field_0x30(-1), field_0x38(0),
           field_0x40(0), field_0x48(0), field_0x50(0), field_0x58(0), field_0x60(0), field_0x68(0),
-          field_0x70(0), field_0x78(0), field_0x7c(1.0f), field_0x80(0x7f), field_0x81(0), field_0x82(0),
-          field_0x83(0), field_0x84(0), field_0x85(0), field_0x86(0), field_0xf8(0), field_0xfc(-1),
-          field_0x100(0), field_0x108(0), field_0x118(0), field_0x120(0), field_0x124(0), field_0x128(0x7f),
-          field_0x12c(0), flags2(0), field_0x138(0), field_0x140(0), field_0x148(0), field_0x150(0),
-          field_0x158(0), field_0x160(1) {}
+          field_0x138(0), field_0x140(0), field_0x148(0), field_0x150(0), field_0x158(0), field_0x160(1) {}
 };
 static_assert(sizeof(UnkAtkStartInfo) == 0x168, "UnkAtkStartInfo layout");
-static_assert(__builtin_offsetof(UnkAtkStartInfo, field_0xf8) == 0xf8, "UnkAtkStartInfo layout");
-static_assert(__builtin_offsetof(UnkAtkStartInfo, flags2) == 0x130, "UnkAtkStartInfo layout");
+static_assert(__builtin_offsetof(UnkAtkStartInfo, stream) == 0x70, "UnkAtkStartInfo layout");
+static_assert(__builtin_offsetof(UnkAtkStartInfo, loop) == 0x130, "UnkAtkStartInfo layout");
+
+static inline f32 NotBelowZero(f32 value) { return !(value < 0.0f) ? value : 0.0f; }
 
 // Starts the voice's current entry (when the voice is enabled and has one): records the arguments,
 // grows the entries to it, fills the engine's start info, starts the sound and sets its volumes;
 // then a fade of 0.2 for start id 1 off the sound thread, else of -2. Whether the start succeeded;
 // false when there is no sound afterwards.
-// NON_MATCHING(major): the original also zeroes byte 0xf7 of the start info passed to fn_710120a274
-// (the last output's spare byte, inside one 8-byte zero store with its neighbours), which ours
-// leaves unset; no member of the layout read off the stores covers it, and the other outputs' spare
-// bytes stay unset in the original too. Besides, the original merges fewer of the start info's
-// constant stores (each output's bytes and halves separately) and reloads its two flag words before
-// OR-ing them (ours folds the constructor's zero).
+// NON_MATCHING(minor): the same instructions in another order: the original computes the entry's address
+// before it fills the start info, ours halfway through, and the registers after it follow.
 bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b) {
     if (!self->enabled)
         return false;
@@ -1559,52 +1616,50 @@ bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b) {
     self->start_a = a;
     self->start_b = b;
     self->start_c = c;
-    u32 count = self->entry_count;
-    if (count <= (u32)index) {
-        u64 n = (u64)(u32)index + 1;
-        __builtin_memset(&self->entries[count], 0,
-                         reinterpret_cast<char*>(&self->entries[n]) - reinterpret_cast<char*>(&self->entries[count]));
-        self->entry_count = n;
-    }
+    u64 slot = (u32)index;
+    if (slot >= self->entries.count)
+        self->entries.Resize(slot + 1);
     self->field_0x140 = 0;
     self->field_0x148 = 0;
     self->field_0x158 = false;
 
+    const UnkSoundEntry& entry = self->entries.data[slot];
     UnkAtkStartInfo info;
-    f32 level = self->level;
-    self->field_0x4 = level;
-    self->field_0x8 = b;
-    self->field_0xc = a;
-    self->field_0x10 = 0;
-    *reinterpret_cast<f32*>(self->player + 0xb0) = !(level <= 0.0f) ? level : 0.0f;
-    const UnkSoundEntry& e = self->entries[(u32)index];
-    info.flags |= 0x20803;
+    info.flags |= 3;
     info.field_0x4 = 2;
     info.field_0x8 = c;
     info.field_0xc = id + 0x4000000;
-    info.field_0x10c = e.field_0x10 < 0 ? 0 : e.field_0x10;
-    info.field_0x110 = (u32)((f32)e.field_0x14 * 0.5f);
-    info.flags2 |= 1;
-    info.field_0x134 = e.field_0x18 > 1;
-    bool ok = fn_710120a274(self->player, self->handle, e.id, nullptr, reinterpret_cast<const u8*>(&info)) == 0;
-    void* sound = *self->handle;
+    self->field_0x4 = self->level;
+    self->field_0x8 = b;
+    self->field_0xc = a;
+    self->field_0x10 = 0;
+    *reinterpret_cast<f32*>(self->player + 0xb0) = NotBelowZero(self->level);
+    bool looped = entry.field_0x18 > 1;
+    info.field_0x108 = 0;
+    info.field_0x10c = entry.field_0x10 < 0 ? 0 : entry.field_0x10;
+    info.field_0x110 = (u32)((f32)entry.field_0x14 * 0.5f);
+    info.flags |= 0x20800;
+    info.loop.SetLooped(looped);
+    bool ok = fn_710120a274(self->player, self->handle, entry.id, nullptr, reinterpret_cast<const u8*>(&info)) == 0;
+    void* sound = self->handle->sound;
     if (!sound)
         return false;
     fn_710120e5d0(sound, b, 0);
     if (fn_710120e5c8(sound) > 0.1f) {
-        f32 v = fn_710120e5c8(sound);
-        if (self->enabled && *self->handle)
-            fn_710120e5d0(*self->handle, !(v <= 0.0f) ? v : 0.0f, 0);
+        f32 volume = fn_710120e5c8(sound);
+        if (self->enabled)
+            self->handle->SetVolume(NotBelowZero(volume));
     }
     fn_710120e5d0(sound, 1.0f, 0);
     fn_710120e5b8(sound, 1.0f);
-    if (*self->handle)
-        fn_710120e648(*self->handle, 0);
+    if (self->handle->sound)
+        fn_710120e648(self->handle->sound, 0);
     bool on_thread = fn_7100132d20();
-    void* current = *self->handle;
-    if (!current)
-        return ok;
-    fn_710120e650(current, !on_thread && self->start_id == 1 ? 0.2f : -2.0f);
+    UnkAtkHandle handle = *self->handle;
+    if (!on_thread && self->start_id == 1)
+        handle.SetFade(0.2f);
+    else
+        handle.SetFade(-2.0f);
     return ok;
 }
 

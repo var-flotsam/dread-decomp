@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): the AI starts playing: joins the team manager, runs the owner's
 // "<name>.BeginPlay" script, resets its state, hooks the owner's +0x2c8 object, sets up the sight
 // collider and registers with the sub-area manager. Names and layouts are placeholders.
+#include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -21,6 +22,7 @@
 #include "game/UnkTU55.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU883.h"
+#include "game/UnkXformNode.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/lua_lib.h"
 #include "types.h"
@@ -77,7 +79,8 @@ struct UnkNamedObject_l0fa290 {
 // The owner's +0x2c8 object: a callback set and two callbacks.
 struct UnkHooks_l0fa290 {
     u8 pad_0x0[0x2e0];
-    u8 set[0x98];  // 0x2e0
+    base::DeferredSet<void> set;  // 0x2e0
+    u8 pad_0x360[0x18];
     void* first_object;  // 0x378
     UnkCallback_l0fa290 first;
     void* second_object;  // 0x388
@@ -86,13 +89,9 @@ struct UnkHooks_l0fa290 {
 static_assert(__builtin_offsetof(UnkHooks_l0fa290, second) == 0x390, "layout");
 
 struct UnkOwner_l0fa290 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x178];
+    u8 pad_0x0[0x38];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x14c];
     UnkNamedObject_l0fa290* named;  // 0x1e0
     u8 pad_0x1e8[0xb8];
     UnkCollision_l0fa290* collision;  // 0x2a0
@@ -113,7 +112,7 @@ static_assert(__builtin_offsetof(UnkTunable_l0fa290, field_0x36a) == 0x36a, "lay
 
 struct UnkSubAreaManager_l0fa290 {
     u8 pad_0x0[0xa60];
-    u8 callbacks[0x88];  // 0xa60
+    base::DeferredSet<void> callbacks;  // 0xa60
 };
 
 struct UnkTarget_l0fa290 {
@@ -135,8 +134,42 @@ static inline void Copy(CVector3D& to, const CVector3D& from) {
     to.z = from.z;
 }
 
-struct UnkPos_l0fa290 {
-    f32 x, y, z;
+// The frostbite component's set, which the owner's hooks hold at +0x2e0.
+struct UnkHookSet_l0fa290 {
+    static void Add(void* set, void** slot) { fn_710088d004(set, slot); }
+    static void Remove(void* set, void** slot) {
+        fn_710088c874(static_cast<UnkMushroomLinkTarget_ov110*>(set),
+                      reinterpret_cast<UnkMushroomLinkTarget_ov110**>(slot));
+    }
+};
+
+// The sub-area manager's set.
+struct UnkAreaSet_l0fa290 {
+    static void Add(void* set, void** slot) { fn_71005c41bc(set, reinterpret_cast<UnkCallback_ac3184*>(slot)); }
+    static void Remove(void* set, void** slot) { fn_71005c4828(set, slot); }
+};
+
+// A callback bound to the AI: the set it is in, the object and the function.
+struct UnkLink_l0fa290 {
+    void* set;
+    void* object;
+    UnkCallback_l0fa290 fn;
+
+    void Bind(void* to, UnkCallback_l0fa290 function) {
+        object = to;
+        fn = function;
+    }
+
+    // Moves the callback from the set it is in to one of the sets `owner` has.
+    template <class Set, class Owner>
+    void Register(Owner* owner, base::DeferredSet<void> Owner::*to) {
+        if (set) {
+            Set::Remove(set, &set);
+            set = nullptr;
+        }
+        set = &(owner->*to);
+        Set::Add(&(owner->*to), &set);
+    }
 };
 
 struct UnkAI_l0fa290 {
@@ -171,8 +204,7 @@ struct UnkAI_l0fa290 {
     u8 pad_0x13d3[0x129];
     f32 field_0x14fc;
     u8 pad_0x1500[0xe8];
-    void* area_slot;  // 0x15e8
-    u8 pad_0x15f0[0x10];
+    UnkLink_l0fa290 area;  // 0x15e8
     u16 field_0x1600;
     u8 field_0x1602;
     u8 pad_0x1603;
@@ -181,9 +213,7 @@ struct UnkAI_l0fa290 {
     u8 pad_0x1618[0x186];
     bool field_0x179e;
     u8 pad_0x179f[0x209];
-    void* hook_slot;  // 0x19a8
-    void* hook_object;  // 0x19b0
-    UnkCallback_l0fa290 hook;  // 0x19b8
+    UnkLink_l0fa290 hook;  // 0x19a8
     u8 pad_0x19c0[0x12cac];
     CVector3D field_0x1466c;
     UnkTarget_l0fa290 target;  // 0x14678
@@ -196,7 +226,7 @@ static_assert(__builtin_offsetof(UnkAI_l0fa290, field_0x13d2) == 0x13d2, "layout
 static_assert(__builtin_offsetof(UnkAI_l0fa290, field_0x14fc) == 0x14fc, "layout");
 static_assert(__builtin_offsetof(UnkAI_l0fa290, tunable) == 0x1610, "layout");
 static_assert(__builtin_offsetof(UnkAI_l0fa290, field_0x179e) == 0x179e, "layout");
-static_assert(__builtin_offsetof(UnkAI_l0fa290, hook_slot) == 0x19a8, "layout");
+static_assert(__builtin_offsetof(UnkAI_l0fa290, hook) == 0x19a8, "layout");
 static_assert(__builtin_offsetof(UnkAI_l0fa290, field_0x1466c) == 0x1466c, "layout");
 static_assert(__builtin_offsetof(UnkAI_l0fa290, target) == 0x14678, "layout");
 
@@ -220,7 +250,6 @@ static inline UnkSubAreaManager_l0fa290* SubAreaManager() {
     return reinterpret_cast<UnkSubAreaManager_l0fa290*>(manager);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71010fa290(char* object) {
     UnkAI_l0fa290* self = reinterpret_cast<UnkAI_l0fa290*>(object);
     fn_71010fa6d4(object);
@@ -274,15 +303,8 @@ void fn_71010fa290(char* object) {
     fn_71010fa828(reinterpret_cast<UnkAIComponent*>(self));
 
     if (UnkHooks_l0fa290* hooks = self->owner->hooks) {
-        self->hook_object = self;
-        self->hook = fn_7101115fc4;
-        if (self->hook_slot) {
-            fn_710088c874(static_cast<UnkMushroomLinkTarget_ov110*>(self->hook_slot),
-                          reinterpret_cast<UnkMushroomLinkTarget_ov110**>(&self->hook_slot));
-            self->hook_slot = nullptr;
-        }
-        self->hook_slot = hooks->set;
-        fn_710088d004(hooks->set, &self->hook_slot);
+        self->hook.Bind(self, fn_7101115fc4);
+        self->hook.Register<UnkHookSet_l0fa290>(hooks, &UnkHooks_l0fa290::set);
         hooks->first_object = self;
         hooks->first = fn_7101115fd0;
         hooks->second_object = self;
@@ -308,18 +330,12 @@ void fn_71010fa290(char* object) {
         }
     }
 
-    UnkPos_l0fa290 pos = {self->owner->x, self->owner->y, self->owner->z};
+    base::math::Vector3 position = self->owner->transform.GetTranslation();
+    base::math::Vector3 pos = position;
     fn_710007b444(self->field_0x1604, reinterpret_cast<const UnkVec3*>(&pos));
     self->field_0x1602 = 0xff;
     self->field_0x1600 = 0xffff;
     self->vf_0x718();
 
-    UnkSubAreaManager_l0fa290* manager = SubAreaManager();
-    void** slot = &self->area_slot;
-    if (*slot) {
-        fn_71005c4828(*slot, slot);
-        *slot = nullptr;
-    }
-    *slot = manager->callbacks;
-    fn_71005c41bc(manager->callbacks, reinterpret_cast<UnkCallback_ac3184*>(slot));
+    self->area.Register<UnkAreaSet_l0fa290>(SubAreaManager(), &UnkSubAreaManager_l0fa290::callbacks);
 }

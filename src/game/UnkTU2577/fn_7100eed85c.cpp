@@ -4,53 +4,47 @@
 // is no current sub-area. Names and layouts are placeholders.
 #include <algorithm>
 
-#include "base/global/CStrId.h"
 #include "../../game_s7/UnkIter.h"
+#include "base/global/CStrId.h"
+#include "game/UnkSubArea.h"
+#include "game/UnkTU2577.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct CSubAreaManager;
-struct UnkSubArea;
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
-
-// The pooled string a CStrId points to, as far as its hash at +0x30.
-struct UnkStrIdData_leed85c {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
-static inline u64 HashOf(const CStrId& id) { return reinterpret_cast<const UnkStrIdData_leed85c*>(id.data)->hash; }
-
-struct UnkSubAreaEntry_leed85c {
-    CStrId id;
-    u8 pad_0x8[0x180];
-};
-static_assert(sizeof(UnkSubAreaEntry_leed85c) == 0x188, "layout");
 
 struct UnkSubAreaMgr_leed85c {
     u8 pad_0x0[0x3f0];
-    UnkSubAreaEntry_leed85c* current;  // 0x3f0
+    UnkSubArea* current;  // 0x3f0
     u8 pad_0x3f8[0x468];
-    UnkSubAreaEntry_leed85c* entries;  // 0x860
-    u32 count;                         // 0x868
+    UnkSubArea* areas;  // 0x860
+    u32 count;          // 0x868
 };
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed85c, entries) == 0x860, "layout");
+static_assert(__builtin_offsetof(UnkSubAreaMgr_leed85c, areas) == 0x860, "layout");
 
-// Declared in include/game/UnkTU2577.h with untyped pointers (its callers' types differ).
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Whether a sub-area is the one with the name's key.
+struct UnkSubAreaNamed_leed85c {
+    const CStrId* name;
+
+    bool operator()(const UnkSubArea& area) const {
+        u64 key = name->data->Key();
+        return area.field_0x0.data->Key() == key;
+    }
+};
+
 void fn_7100eed85c(void* manager, void* key, bool force, bool flag) {
-    auto* self = static_cast<UnkSubAreaMgr_leed85c*>(manager);
+    UnkSubAreaMgr_leed85c* self = static_cast<UnkSubAreaMgr_leed85c*>(manager);
     const CStrId* id = static_cast<const CStrId*>(key);
-    const CStrId& current = self->current ? self->current->id : g_empty_str_id;
+    const CStrId& current = self->current ? self->current->field_0x0 : g_empty_str_id;
     if (current.data == id->data && !force)
         return;
-    UnkIter<UnkSubAreaEntry_leed85c> first{self->entries};
-    UnkIter<UnkSubAreaEntry_leed85c> last{self->entries + self->count};
-    UnkSubAreaEntry_leed85c* found =
-        std::find_if(first, last, [id](const UnkSubAreaEntry_leed85c& e) { return HashOf(e.id) == HashOf(*id); }).p;
-    if (self->entries + self->count == found) {
+    UnkIter<UnkSubArea> first = {self->areas};
+    UnkIter<UnkSubArea> last = {self->areas + self->count};
+    UnkIter<UnkSubArea> found = std::find_if(first, last, UnkSubAreaNamed_leed85c{id});
+    if (found != last)
+        CSubAreaManager_SetCurrentSubArea(reinterpret_cast<CSubAreaManager*>(self), found.p, force, flag);
+    else
         self->current = nullptr;
-        return;
-    }
-    CSubAreaManager_SetCurrentSubArea(reinterpret_cast<CSubAreaManager*>(self), reinterpret_cast<UnkSubArea*>(found), force, flag);
 }

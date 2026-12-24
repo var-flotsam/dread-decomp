@@ -8,6 +8,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU260.h"
+#include "game/UnkTU260Statics.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -24,7 +25,6 @@ extern f32 g_unk_7101a1e974 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e596024 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e59602c __attribute__((visibility("hidden")));
 extern u8 g_unk_716e596030 __attribute__((visibility("hidden")));
-extern bool g_unk_716e596038 __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596040 __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596044 __attribute__((visibility("hidden")));
 
@@ -296,9 +296,9 @@ void fn_71001dfc74(UnkRenderSettings_l1dfc74* self, s64 id, const void* value) {
     }
     case (s64)0xcc53b066013b1983: {
         bool on = AsFlag(value);
-        if (on && !g_unk_716e596038)
+        if (on && !g_unk_716e596038.field_0x0)
             fn_710014f48c(self->field_0xa1a0);
-        g_unk_716e596038 = on;
+        g_unk_716e596038.field_0x0 = on;
         break;
     }
     case 0x46342169c9265aea: {

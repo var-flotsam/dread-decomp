@@ -149,7 +149,7 @@ void fn_710015c520();
 void fn_7100154560();
 void fn_710015c140();
 void fn_710015bde0();
-void fn_7100132a30(s32 value);
+void fn_7100132a30(bool boosted);
 
 // The NVN entry points are called through inline wrappers, so the arguments are evaluated
 // before the pointer is loaded.
@@ -358,7 +358,7 @@ bool fn_71001587f0() {
     }
 
     nn::oe::Initialize();
-    fn_7100132a30(1);
+    fn_7100132a30(true);
     nn::oe::SetPerformanceConfiguration(nn::oe::PerformanceMode(1), 0x10001);
     Call(g_unk_716e29aea8, g_unk_716e29c188, g_unk_716e29c1d8, &g_unk_716e29c1d0);
     return true;

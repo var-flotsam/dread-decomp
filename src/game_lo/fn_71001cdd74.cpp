@@ -42,7 +42,7 @@ void fn_71001cdd74(UnkStruct_71001cdd74* self, const UnkViewport_71001cdd74* vp)
     state->x = vp->x;
     state->y = vp->y;
     state->field_0x3c8 = 0;
-    fn_71001cafa0(self, 0, 0, 0);
+    fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), false, false, 0);
     state->field_0x2b8 = 0;
     g_unk_716e554938 = 0;
 }
