@@ -39,8 +39,8 @@ public:
     f32 attraction_speed = 0.0f;  // 0x50
     base::math::CVector3D attraction_direction = {};  // 0x54: the direction of the drop's last attracted step
     bool spawning = false;  // 0x60: whether the drop is still being pushed out by its spawn; the update reads it, and nothing was found that sets it
-    base::math::CVector3D spawn_direction = {};  // 0x64
-    f32 spawn_distance_left = 0.0f;  // 0x70
+    base::math::CVector3D spawn_direction = {};  // 0x64: nothing was found that sets it
+    f32 spawn_distance_left = 0.0f;  // 0x70: nothing was found that sets it above zero
     base::snd::SoundHandle move_sound;  // 0x78: the sound played while the drop moves
     base::core::CAssetLink move_sound_path;  // 0x88: the id and file path of move_sound, with the resource it resolves to
     WeakHandle* pickable;  // 0xa0: a weak handle on the owner's pickable component

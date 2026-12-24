@@ -31,7 +31,7 @@ public:
     f32 radius = 30.0f;  // 0x5dc
     f32 collider_radius = 0.0f;  // 0x5e0
     f32 flight_time = 0.0f;  // 0x5e4
-    bool destroyed = false;  // 0x5e8
+    bool end_started = false;  // 0x5e8
     bool launched = false;  // 0x5e9
 };
 static_assert(sizeof(CChozoCommanderSentenceSphereMovementComponent) == 0x5f0, "CChozoCommanderSentenceSphereMovementComponent size");
@@ -42,6 +42,6 @@ static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, state) ==
 static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, radius) == 0x5dc, "CChozoCommanderSentenceSphereMovementComponent::radius");
 static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, collider_radius) == 0x5e0, "CChozoCommanderSentenceSphereMovementComponent::collider_radius");
 static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, flight_time) == 0x5e4, "CChozoCommanderSentenceSphereMovementComponent::flight_time");
-static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, destroyed) == 0x5e8, "CChozoCommanderSentenceSphereMovementComponent::destroyed");
+static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, end_started) == 0x5e8, "CChozoCommanderSentenceSphereMovementComponent::end_started");
 static_assert(offsetof(CChozoCommanderSentenceSphereMovementComponent, launched) == 0x5e9, "CChozoCommanderSentenceSphereMovementComponent::launched");
 #pragma GCC diagnostic pop

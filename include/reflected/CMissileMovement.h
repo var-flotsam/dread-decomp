@@ -30,7 +30,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMissileMovement() override;
     bool at_full_speed = false;  // 0x5d0: whether the missile has stopped speeding up
-    f32 flight_time = 0.0f;  // 0x5d4
+    f32 speed_ramp_elapsed_time = 0.0f;  // 0x5d4
     base::global::CStrId sTrailFX;  // 0x5d8
     base::global::CStrId sBurstFX;  // 0x5e0
     base::global::CStrId sIgnitionFX;  // 0x5e8
@@ -47,7 +47,7 @@ static_assert(sizeof(CMissileMovement) == 0x620, "CMissileMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CMissileMovement, at_full_speed) == 0x5d0, "CMissileMovement::at_full_speed");
-static_assert(offsetof(CMissileMovement, flight_time) == 0x5d4, "CMissileMovement::flight_time");
+static_assert(offsetof(CMissileMovement, speed_ramp_elapsed_time) == 0x5d4, "CMissileMovement::speed_ramp_elapsed_time");
 static_assert(offsetof(CMissileMovement, sTrailFX) == 0x5d8, "CMissileMovement::sTrailFX");
 static_assert(offsetof(CMissileMovement, sBurstFX) == 0x5e0, "CMissileMovement::sBurstFX");
 static_assert(offsetof(CMissileMovement, sIgnitionFX) == 0x5e8, "CMissileMovement::sIgnitionFX");

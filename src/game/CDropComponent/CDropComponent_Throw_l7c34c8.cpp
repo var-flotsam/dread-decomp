@@ -98,13 +98,13 @@ void* fn_71007c34c8(UnkActor* owner, u8* manager, UnkDropPart_7c21e8* part, CStr
             dir.x = 0.0f;
             dir.y = 0.0f;
             dir.z = 0.0f;
-            f32 speed;
-            fn_71007c4a54(component, params, &dir, &speed, reinterpret_cast<u32*>(area));
+            f32 distance;
+            fn_71007c4a54(component, params, &dir, &distance, reinterpret_cast<u32*>(area));
             f32 time = fn_71007c7e4c(reinterpret_cast<UnkDropOwner_b45a2*>(params));
             Vector3 velocity = params->velocity;
             if (drop == kinds->field_0x0 || drop == kinds->field_0x8)
                 velocity.z += 2.0f * (params->max_height > 1.0f ? params->max_height : 1.0f);
-            fn_71007bfc24(static_cast<CDrop*>(drop), owner, &dir, speed, &params->node_name, time, &params->offset, &velocity,
+            fn_71007bfc24(static_cast<CDrop*>(drop), owner, &dir, distance, &params->node_name, time, &params->offset, &velocity,
                           params->field_0x89 != 0, params->field_0x8a != 0, owner, name, false,
                           actor->flags ? (actor->flags->flags >> 2) & 1 : false);
         } while (--times != 0);

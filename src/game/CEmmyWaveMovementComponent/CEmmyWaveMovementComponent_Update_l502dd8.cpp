@@ -1,6 +1,6 @@
 // CEmmyWaveMovementComponent's unit: the update step. After the base movement update it flags the wave as
-// blocked when it leaves any area of the central unit's shape, starts a pending wave, and kills the owner when
-// the wave has passed its end heading away from the player. Names and layouts are placeholders.
+// blocked when it leaves any area of the central unit's shape, starts the wave's end when a kind is set, and kills
+// the owner when the wave has passed its end heading away from the player. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -43,7 +43,7 @@ struct UnkWaveMovement_l502dd8 {
     u8 pad_0x4c[0x5d8 - 0x4c];
     u32 pending_kind;  // 0x5d8
     u8 pad_0x5dc[0x5e4 - 0x5dc];
-    bool started;  // 0x5e4
+    bool end_started;  // 0x5e4
     u8 pad_0x5e5[0x5f0 - 0x5e5];
     CVector2D end;  // 0x5f0
 };
@@ -119,7 +119,7 @@ void fn_7100502dd8(UnkWaveMovement_l502dd8* self, f32 dt) {
                          ++area) {
                         CVector2D pos;
                         Flat_l502dd8(&pos, self->owner->Position());
-                        if (!fn_7100116de0(reinterpret_cast<UnkEntry*>(area), &pos, 0, 1, 1.0f) && !self->started)
+                        if (!fn_7100116de0(reinterpret_cast<UnkEntry*>(area), &pos, 0, 1, 1.0f) && !self->end_started)
                             self->pending_kind = 1;
                     }
                 }
