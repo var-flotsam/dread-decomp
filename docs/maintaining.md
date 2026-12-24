@@ -288,8 +288,8 @@ audit's.
   L matters, S matters (the owner's own machine: hooks, permission mode, allow and deny lists), new relocation
   ceiling classes, and a review, before it merges, of every pull request that touches `.claude/settings.json` or
   `tools/hooks/` (the main checkout's settings take effect as soon as it is fast-forwarded).
-- **Steer by done** (2.10): matching, plus the minors proved equivalent. The default report is three figures
-  (`tools/progress.py`): done, the headline (matching and clean in form) and U left. Readability is work
+- **Steer by done** (2.10): matching, plus the minors proved equivalent. The default report
+  (`tools/progress.py`) is done, the headline (matched, clean code), read and right, and U left. Readability is work
   of its own beside matching, never a gate on it.
 - **State between sessions** is `build/coordinator-state.md` in the main checkout, kept current as work changes
   (`CLAUDE.md`, "State and handoffs"); there are no other handover notes.

@@ -139,11 +139,11 @@ def objdiff_unit(unit: str) -> bool:
 
 
 def progress() -> bool:
-    # The default output is four lines: the count, done, the headline and U left. The headline needs check.py's
+    # The default output is the count, done, the headline, read and right, and U left. The headline needs check.py's
     # cache and, when its memo is stale, minutes of scanning, so the smoke run leaves it out (its line then says
     # "not computed").
     r = run(["tools/progress.py", "--no-headline"])
-    print("\n".join("  " + l for l in r.stdout.splitlines()[:4]))
+    print("\n".join("  " + l for l in r.stdout.splitlines()[:5]))
     return r.returncode == 0
 
 
