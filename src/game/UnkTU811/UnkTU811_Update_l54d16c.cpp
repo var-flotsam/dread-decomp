@@ -89,7 +89,6 @@ void fn_71004f37bc(UnkMarkerUpdater_4f37bc* self, f32 dt);
 void fn_71005006c0(UnkUnit794_A3_b70* self, f32 value);
 void fn_7100540ad4(UnkEmmyAI_l540ad4* self);
 bool fn_71005416bc(UnkStepper* self, bool flag);
-void fn_71005455e8(UnkEmmyAI_b0193* self);
 void fn_710054b5f4(UnkEmmyAI_l54b5f4* self, f32 dt);
 void fn_710054f8e8(UnkEmmyAI_l54d16c* self);
 void fn_710054fa58(UnkEmmyAI_l54fa58* self, f32 dt);
@@ -919,7 +918,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
     self->cell_time -= dt;
     if (self->cell_time <= 0.0f) {
         self->cell_time = 1.0f;
-        fn_71005455e8(reinterpret_cast<UnkEmmyAI_b0193*>(self));
+        fn_71005455e8(reinterpret_cast<UnkEmmyAI_l5455e8*>(self));
     }
     fn_710002fb80(self->field_0x29350, step);
     if (self->mode == 0 && self->mode_time <= self->context->Tunables()->field_0xa4)

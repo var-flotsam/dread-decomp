@@ -7,33 +7,20 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
-#include "game/CSamusGrappleMovementState.h"
 #include "game/UnkTU1450.h"
+#include "game/UnkTU1461.h"
 #include "game/UnkTarget_b0248.h"
 #include "game/UnkTurnTarget_l983970.h"
+#include "reflected/CSamusGrappleMovementState/CTunableSamusGrappleMovementState.h"
 #include "types.h"
 
-struct UnkGrappleTunable_l98349c {
-    u8 pad_0x0[0x28];
-    u32 field_0x28;  // the bits of a distance, handed on as they are; so is field_0x2c
-    u32 field_0x2c;
-    u8 pad_0x30[0x34 - 0x30];
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    u8 pad_0x40[0x50 - 0x40];
-    f32 field_0x50;
-    u8 pad_0x54[0x60 - 0x54];
-    f32 field_0x60;
-    f32 field_0x64;
-    u8 pad_0x68[0x70 - 0x68];
-    f32 field_0x70;
-    f32 field_0x74;
-};
+using CSamusGrappleMovementState::CTunableSamusGrappleMovementState;
 
-static inline const UnkGrappleTunable_l98349c& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l98349c&>(g_tunable_samus_grapple_movement_state);
-}
+struct UnkGrappleState_l97d168;
+struct UnkMoveData_l97d168;
+bool fn_710099c184(UnkGrappleState_l97d168* self, UnkMoveData_l97d168* data);
+
+extern CTunableSamusGrappleMovementState g_tunable_samus_grapple_movement_state;
 
 struct UnkStick_l98349c {
     u8 pad_0x0[0x9ec];
@@ -63,13 +50,13 @@ struct UnkStickState_l98349c {
     s32 fired;
 };
 
-// The movement's parameters: the second is a friction, the third the distance to keep.
+// The movement's parameters.
 struct UnkParams_l98349c {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 distance;
-    f32 field_0xc;
-    f32 field_0x10;
+    f32 accel;
+    f32 friction;
+    f32 distance;     // the distance to keep
+    f32 arrive_time;
+    f32 max_speed;
 };
 
 struct UnkStates_l98349c : base::UnkUpdatedStateMachine<base::UnkUpdatedState, 3, 4> {
@@ -84,7 +71,7 @@ struct UnkStates_l98349c : base::UnkUpdatedStateMachine<base::UnkUpdatedState, 3
 
 struct UnkTarget_l98349c {
     u8 pad_0x0[0x8];
-    void* target;
+    UnkGrappleState_l97d168* target;
 };
 
 struct UnkGrapple_l98349c {
@@ -93,15 +80,11 @@ struct UnkGrapple_l98349c {
     u8 pad_0x10[0x30 - 0x10];
     UnkStates_l98349c states;  // 0x30
     u8 pad_0xe0[0x3d8 - 0xe0];
-    s32 mode;
+    s32 mode;  // 1 for a short grapple, 2 for a long one
     u8 pad_0x3dc[0x3f0 - 0x3dc];
     bool field_0x3f0;
 };
 static_assert(__builtin_offsetof(UnkGrapple_l98349c, field_0x3f0) == 0x3f0, "layout");
-
-struct UnkParams_l983e00;
-bool fn_710099c184(void* object, UnkTurnTarget_l983970* target);
-void fn_710099c364(void* object, UnkTurnTarget_l983970* target, const UnkParams_l983e00& params, bool flag);
 
 static inline UnkStickState_l98349c ReadStick(const UnkStick_l98349c* stick) {
     UnkStickState_l98349c state = {0, 0.0f, 0};
@@ -138,40 +121,39 @@ static inline bool CanChangeMode(const UnkGrapple_l98349c* self, UnkTarget_b0248
 }
 
 void fn_710098349c(UnkGrapple_l98349c* self, UnkTurnTarget_l983970* target) {
-    void* object = self->link ? self->link->target : nullptr;
+    UnkGrappleState_l97d168* object = self->link ? self->link->target : nullptr;
     UnkTarget_b0248* point =
         reinterpret_cast<UnkTarget_b0248*>(fn_710097f1e0(reinterpret_cast<UnkUnit1452_b56*>(self)));
-    const bool blocked = fn_710099c184(object, target);
+    const bool blocked = fn_710099c184(object, reinterpret_cast<UnkMoveData_l97d168*>(target));
     const UnkStick_l98349c* stick = reinterpret_cast<UnkLink_l98349c*>(
                                         fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)))->owner->stick;
     const UnkStickState_l98349c state = ReadStick(stick);
 
-    const UnkGrappleTunable_l98349c& tunable = GrappleTunable();
-    const u32 stateId = self->states.CurrentId();
+    const CTunableSamusGrappleMovementState& tunable = g_tunable_samus_grapple_movement_state;
+    const u32 state_id = self->states.CurrentId();
     const s32 mode = self->mode;
     UnkParams_l98349c params = {};
-    const u32 pull_distance = tunable.field_0x28;
-    const u32 other_distance = tunable.field_0x2c;
-    reinterpret_cast<u32&>(params.distance) = mode == 1 ? pull_distance : other_distance;
-    switch (stateId) {
+    const f32& swing_distance = mode == 1 ? tunable.fGrappleSwingShortDistance : tunable.fGrappleSwingLongDistance;
+    params.distance = swing_distance;
+    switch (state_id) {
         case 2:
-            params.field_0x10 = tunable.field_0x34;
-            params.field_0x0 = tunable.field_0x38;
-            params.field_0x4 = tunable.field_0x3c;
-            params.field_0xc = tunable.field_0x50;
+            params.max_speed = tunable.fGoingToGrappleMaxSpeed;
+            params.accel = tunable.fGoingToSwingGrappleAccel;
+            params.friction = tunable.fGoingToSwingGrapplePerpendicularFriction;
+            params.arrive_time = tunable.fSwingGoingToGrappleArriveDesiredTime;
             break;
         case 3:
-            params.field_0x0 = tunable.field_0x74;
-            params.field_0xc = tunable.field_0x50;
+            params.accel = tunable.fSwingGrappleDirAccel;
+            params.arrive_time = tunable.fSwingGoingToGrappleArriveDesiredTime;
             switch (mode) {
                 case 1:
-                    params.field_0x4 = tunable.field_0x60;
+                    params.friction = tunable.fSwingShortPerpendicularFriction;
                     break;
                 case 2:
-                    params.field_0x4 = tunable.field_0x64;
+                    params.friction = tunable.fSwingLongPerpendicularFriction;
                     break;
             }
-            params.field_0x10 = tunable.field_0x70;
+            params.max_speed = tunable.fSwingGrappleDirMaxSpeed;
             break;
     }
 
@@ -186,13 +168,15 @@ void fn_710098349c(UnkGrapple_l98349c* self, UnkTurnTarget_l983970* target) {
     }
 
     const f32 distance = sqrtf(offset.x * offset.x + offset.y * offset.y);
+    const f32 stick_x = state.x;
     const bool out_of_reach = !(distance < params.distance + 50.0f);
     if (!(blocked | out_of_reach)) {
         self->states.RequestState(3);
     } else {
-        const s32 current_mode = self->mode;
-        if (distance < params.distance + 100.0f && fabsf(state.x) < 0.35f && state.direction == 1 &&
-            current_mode == 2 && CanChangeMode(self, point, PositionOf(target)))
+        const bool pulls_up = fabsf(stick_x) < 0.35f && state.direction == 1;
+        const bool is_long = self->mode == 2;
+        if (distance < params.distance + 100.0f && pulls_up && is_long &&
+            CanChangeMode(self, point, PositionOf(target)))
             self->mode = 1;
         fn_710099c364(object, target, reinterpret_cast<const UnkParams_l983e00&>(params), !blocked);
     }

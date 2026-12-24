@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d8854,1820,drafts/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp,control flow,4.8,422,laneb5,93% of opcodes in order; all calls and the edge helpers match; left: in the loop over the contacts the origina
+0x71010d8854,1820,drafts/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp,operations,97.8,10,laneb15,10 of 455 instructions. Three loads in the loop's first compare address the same bytes through another base: c

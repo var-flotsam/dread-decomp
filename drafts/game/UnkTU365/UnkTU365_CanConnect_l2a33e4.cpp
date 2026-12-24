@@ -29,7 +29,6 @@ extern char g_unk_7101a20f20[];
 // Whether one of the polygons holds the point.
 bool fn_71001247c8(const UnkPolygonList_d52fcc* polygons, const UnkPoint2D_d52bd0* point);
 // Whether the two portals join the same edges.
-bool fn_71002a554c(const UnkNavPortal_l2a554c* a, const UnkNavPortal_l2a554c* b);
 
 // An outline: its points, and whether the last one joins the first.
 struct UnkOutline_l2a33e4 {

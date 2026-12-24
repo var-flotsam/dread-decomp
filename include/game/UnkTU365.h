@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkNavPortal_l2a554c;
 struct UnkSegmentList_l293e30;
 struct UnkTileOutlineList;
 struct UnkWordObject;
@@ -74,3 +75,4 @@ u64 fn_71002a6bdc(u32 value);
 // Chains the segments into closed polygons.
 void fn_7100293e30(UnkNoArg, const UnkSegmentList_l293e30* input, UnkTileOutlineList* polygons);
 void fn_71002a1778(base::global::CRntVector<UnkWordObject>* self, const UnkWordObject* value);
+bool fn_71002a554c(const UnkNavPortal_l2a554c* a, const UnkNavPortal_l2a554c* b);

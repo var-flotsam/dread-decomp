@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009eb240,2456,drafts/game/UnkTU1501/UnkTU1501_FindCorner_l9eb240.cpp,operations,7.7,564,laneb5,operations: 614 vs 611 instructions; opcodes 96.5% in the same order. Left: the original keeps position + reac
+0x71009eb240,2456,drafts/game/UnkTU1501/UnkTU1501_FindCorner_l9eb240.cpp,operations,7.7,564,laneb15,operations: 614 vs 611; opcodes 96.7% in order. All arithmetic now lines up (p - v*2 / p - v*-2 gives the oper

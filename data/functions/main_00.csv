@@ -1065,7 +1065,7 @@ address,size,name,name_source,subsystem,status
 0x7100028944,16,fn_7100028944,unknown,engine/reflection?,O
 0x7100028954,4,fn_7100028954,unknown,engine/reflection?,O
 0x7100028958,4,operator.delete,symbol,engine/reflection?,O
-0x710002895c,132,fn_710002895c,unknown,engine/reflection?,U
+0x710002895c,132,fn_710002895c,unknown,engine/reflection?,O
 0x71000289e0,4,fn_71000289e0,unknown,engine/reflection?,O
 0x71000289e4,4,operator.delete,symbol,engine/reflection?,O
 0x71000289e8,36,fn_71000289e8,unknown,engine/reflection?,O
@@ -1804,8 +1804,8 @@ address,size,name,name_source,subsystem,status
 0x7100078218,172,fn_7100078218,unknown,engine/reflection?,O
 0x71000782c4,80,fn_71000782c4,unknown,engine/reflection?,M
 0x7100078314,136,fn_7100078314,unknown,engine/reflection?,O
-0x710007839c,1176,fn_710007839c,unknown,engine/reflection?,U
-0x7100078834,752,fn_7100078834,unknown,engine/reflection?,U
+0x710007839c,1176,fn_710007839c,unknown,engine/reflection?,O
+0x7100078834,752,fn_7100078834,unknown,engine/reflection?,O
 0x7100078b24,376,fn_7100078b24,unknown,engine/reflection?,O
 0x7100078c9c,60,fn_7100078c9c,unknown,engine/reflection?,O
 0x7100078cd8,68,BuildTranslationMatrixFromVec3,inferred,engine/reflection?,O
@@ -5629,7 +5629,7 @@ address,size,name,name_source,subsystem,status
 0x71000ef3e8,20,base::reflection::ValueOps<base::serialization::EDeserializeCollectionElementMode>::CopyAssign,reflection,engine/reflection,O
 0x71000ef3fc,20,base::reflection::ValueOps<base::serialization::EDeserializeCollectionElementMode>::MoveAssign,reflection,engine/reflection,O
 0x71000ef410,292,RegisterEDeserializeCollectionElementModeEnum,inferred,engine/reflection?,O
-0x71000ef534,560,fn_71000ef534,unknown,engine/reflection?,U
+0x71000ef534,560,fn_71000ef534,unknown,engine/reflection?,O
 0x71000ef764,448,WriteFlagsetValueAsBitNamesText,inferred,engine/reflection?,O
 0x71000ef924,164,fn_71000ef924,unknown,unknown,O
 0x71000ef9c8,4,operator.delete,symbol,unknown,O

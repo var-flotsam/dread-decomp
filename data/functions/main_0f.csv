@@ -781,7 +781,7 @@ address,size,name,name_source,subsystem,status
 0x7100f424f4,468,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, CEnvironmentData>>",reflection,engine/reflection,O
 0x7100f426c8,220,fn_7100f426c8,unknown,engine/reflection?,O
 0x7100f427a4,220,fn_7100f427a4,unknown,engine/reflection?,O
-0x7100f42880,964,fn_7100f42880,unknown,engine/reflection?,U
+0x7100f42880,964,fn_7100f42880,unknown,engine/reflection?,O
 0x7100f42c44,5388,fn_7100f42c44,unknown,engine/reflection?,O
 0x7100f44150,372,fn_7100f44150,unknown,engine/reflection?,O
 0x7100f442c4,372,fn_7100f442c4,unknown,engine/reflection?,O
