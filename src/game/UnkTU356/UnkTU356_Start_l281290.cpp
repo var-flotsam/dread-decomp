@@ -108,12 +108,14 @@ static_assert(sizeof(UnkState_l281290) == 0x5ddf0, "UnkState_l281290 layout");
 
 // A search node on the stack.
 struct UnkLocalNode_l281290 {
-    UnkNavPathNode node;
+    alignas(UnkNavPathNode) u8 storage[sizeof(UnkNavPathNode)];  // the node; fn_710028720c constructs it
+
+    UnkNavPathNode* Node() { return reinterpret_cast<UnkNavPathNode*>(storage); }
 
     UnkLocalNode_l281290(UnkNavMesh* mesh, u16 cell, u8 side, u32 kind, const UnkNavPathPoint& pos) {
-        fn_710028720c(&node, mesh, cell, side, kind, &pos);
+        fn_710028720c(Node(), mesh, cell, side, kind, &pos);
     }
-    ~UnkLocalNode_l281290() { fn_71002872f4(&node); }
+    ~UnkLocalNode_l281290() { fn_71002872f4(Node()); }
 };
 
 static inline const CVector2D& AsVector_7100281290(const UnkNavPathPoint& point) {
