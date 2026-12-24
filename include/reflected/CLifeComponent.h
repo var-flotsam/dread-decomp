@@ -44,12 +44,12 @@ public:
     f32 alive_time = 0.0f;  // 0x74
     f32 dead_time = 0.0f;  // 0x78
     base::global::CRntString default_impact_node;  // 0x80: the text SetDefaultImpactNode sets, "DC_Root" by default (the name is that function's)
-    base::global::CRntString on_damaged_callback;  // 0xb0
+    base::global::CRntString on_damaged_callback;  // 0xb0: called only for enemies and the player
     bool bWantsCameraFXPreset;  // 0xe0
     base::math::CVector3D damage_fx_offset;  // 0xe4: the three numbers SetDamageFXOffset sets (the name is that function's)
     f32 last_player_damage_time = 0.0f;  // 0xf0: when the player was last hurt by EDamageType::FIRE damage, renewed at most once a second
-    base::math::CVector3D last_damage_position;  // 0xf4
-    base::math::CVector3D last_damage_direction;  // 0x100
+    base::math::CVector3D last_hit_position;  // 0xf4: only enemies and the player store it, when the hit gives a position
+    base::math::CVector3D last_hit_direction;  // 0x100: only enemies store it, when the hit gives a direction
     bool spawn_point_told = false;  // 0x10c: set once spawn_point, if there is one, has been told of the death
     u32 death_damage_flags = 0;  // 0x110: the flags of the hit that killed the owner
     base::DeferredSet<LifeChangeCallback> on_life_set;  // 0x118
@@ -77,8 +77,8 @@ static_assert(offsetof(CLifeComponent, on_damaged_callback) == 0xb0, "CLifeCompo
 static_assert(offsetof(CLifeComponent, bWantsCameraFXPreset) == 0xe0, "CLifeComponent::bWantsCameraFXPreset");
 static_assert(offsetof(CLifeComponent, damage_fx_offset) == 0xe4, "CLifeComponent::damage_fx_offset");
 static_assert(offsetof(CLifeComponent, last_player_damage_time) == 0xf0, "CLifeComponent::last_player_damage_time");
-static_assert(offsetof(CLifeComponent, last_damage_position) == 0xf4, "CLifeComponent::last_damage_position");
-static_assert(offsetof(CLifeComponent, last_damage_direction) == 0x100, "CLifeComponent::last_damage_direction");
+static_assert(offsetof(CLifeComponent, last_hit_position) == 0xf4, "CLifeComponent::last_hit_position");
+static_assert(offsetof(CLifeComponent, last_hit_direction) == 0x100, "CLifeComponent::last_hit_direction");
 static_assert(offsetof(CLifeComponent, spawn_point_told) == 0x10c, "CLifeComponent::spawn_point_told");
 static_assert(offsetof(CLifeComponent, death_damage_flags) == 0x110, "CLifeComponent::death_damage_flags");
 static_assert(offsetof(CLifeComponent, on_life_set) == 0x118, "CLifeComponent::on_life_set");

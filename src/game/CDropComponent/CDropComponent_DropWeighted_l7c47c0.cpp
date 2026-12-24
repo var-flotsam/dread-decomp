@@ -134,11 +134,11 @@ void fn_71007c47c0(UnkDropSpawnComp_ovb0096* component, const base::math::Vector
                 dir.x = 0.0f;
                 dir.y = 0.0f;
                 dir.z = 0.0f;
-                f32 speed;
-                fn_71007c4a54(reinterpret_cast<UnkDropComp3_ovb0096*>(self->owner), part, &dir, &speed,
+                f32 distance;
+                fn_71007c4a54(reinterpret_cast<UnkDropComp3_ovb0096*>(self->owner), part, &dir, &distance,
                               reinterpret_cast<u32*>(&area));
                 f32 time = fn_71007c7e4c(reinterpret_cast<UnkDropOwner_b45a2*>(part));
-                f32 s = speed;
+                f32 s = distance;
                 UnkDropActor_7c47c0* owner = self->owner;
                 bool flag = owner && owner->flags ? (owner->flags->flags >> 2) & 1 : false;
                 fn_71007c0284(drop, owner, reinterpret_cast<const UnkDropVec3_b44a2*>(pos), &dir, false, flag, s,
