@@ -30,7 +30,7 @@ struct UnkButtonSprite_l1bfd28 {
 
 struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObjectContainer {
     u8 pad_0x198[0x250 - 0x198];
-    bool tint_on_focus;  // 0x250
+    bool bDebugBehaviour;  // 0x250
     bool show_background_on_focus;  // 0x251
     u8 pad_0x252[0x270 - 0x252];
     WeakHandle* owner;           // 0x270
@@ -47,7 +47,7 @@ struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObjectContainer {
                                                                                                     flag);
     }
     void ShowUnfocused() {
-        if (tint_on_focus) {
+        if (bDebugBehaviour) {
             UnkGuiDisplayObject* s = sprite;
             alpha = reinterpret_cast<UnkButtonSprite_l1bfd28*>(s)->alpha;
             UnkButtonColor_l1bfd28 color(0.4f, 0.4f, 0.4f, alpha);

@@ -1,5 +1,5 @@
-// CAbilityEnergyWave's unit (tools/tu_map.py): turns an effect of a world (the player's by default) on or
-// off. Names and layouts are placeholders.
+// CAbilityEnergyWave's unit (tools/tu_map.py): ends an effect of a world (the player's by default), at once
+// or fading it out. Names and layouts are placeholders.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
@@ -50,7 +50,7 @@ struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
 struct UnkPart;
-void fn_71002078e4(void* fade, f32 target, f32 from, f32 to, bool a, bool b);
+void fn_71002078e4(void* fade, f32 duration, f32 to, f32 from, bool start, bool off_at_end);
 
 struct UnkEnergyWavePart_ovb22 {
     u8 pad_0x0[0xb];
@@ -65,12 +65,12 @@ struct UnkEnergyWavePlayer_ovb22 {
     UnkObject* world;  // 0x280
 };
 
-// Turns the effect `hash` of `world` (the player's by default) on (switching the first part off and
-// fading the second in) or off.
-void fn_7100301600(void* self, u64 hash, bool on, UnkObject* world) {
+// Ends the effect `hash` of `world` (the player's by default): at once, or, with `fade_out`, by the effect's
+// kind: one kind (fn_710114e668) is told to stop (fn_7100146e60), the other (fn_710114e680) fades out over 0.15.
+void fn_7100301600(void* self, u64 hash, bool fade_out, UnkObject* world) {
     if (!world)
         world = reinterpret_cast<UnkEnergyWavePlayer_ovb22*>(fn_7100defcd4(g_unk_7101d47310))->world;
-    if (!on) {
+    if (!fade_out) {
         fn_710114fe8c(reinterpret_cast<UnkWorld*>(world), hash, 0, 0);
         return;
     }

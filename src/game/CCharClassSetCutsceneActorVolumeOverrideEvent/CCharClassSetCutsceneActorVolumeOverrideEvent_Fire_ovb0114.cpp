@@ -1,7 +1,7 @@
-// CCharClassSetCutsceneActorVolumeOverrideEvent's unit (tools/tu_map.py): the event's fire. The actor's
+// CCharClassSetCutsceneActorVolumeOverrideEvent's unit (tools/tu_map.py): the event's fire. The sound group's
 // id (+0x20, the id table's default at +0xd90 when empty) picks a bit (fn_7100106820 of its text), and
-// the GUI (g_unk_7101d47330) gets the target (+0x10), that bit mask and the two volumes (+0x18, +0x1c)
-// through fn_7101199ac4. Names and layouts are placeholders.
+// the cutscene manager (g_unk_7101d47330) gets the actor's name (+0x10), that bit mask, the volume (+0x18) and the
+// fade time (+0x1c) through fn_7101199ac4. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -23,27 +23,27 @@ struct UnkVolumeIdData_ovb0114 {
     };
 };
 
-// The GUI's volume override for the actors in `mask`.
+// Sets the named actor's volume for the sound groups in `mask`.
 static inline void SetVolume(void* target, u32 mask, f32 a, f32 b) {
-    void* gui = g_unk_7101d47330;
+    void* cutscenes = g_unk_7101d47330;
     alignas(8) u32 bits = mask;
-    fn_7101199ac4(gui, target, &bits, a, b);
+    fn_7101199ac4(cutscenes, target, &bits, a, b);
 }
 
 struct UnkVolumeOverrideEvent_ovb0114 {
     u8 pad_0x0[0x10];
-    u8 target[0x8];  // 0x10
+    u8 actor_name[0x8];  // 0x10
     f32 fVolume;
     f32 fFadeTime;
-    CStrId actor;  // 0x20
+    CStrId sSoundGroupId;  // 0x20
 };
 
 void CCharClassSetCutsceneActorVolumeOverrideEvent_ApplyVolumeOverride(UnkVolumeOverrideEvent_ovb0114* self) {
-    const CStrId* id = &self->actor;
+    const CStrId* id = &self->sSoundGroupId;
     if (id->data == &g_string_pool->empty)
         id = &GameManagerIdTable().field_0xd90;
     ++reinterpret_cast<UnkVolumeIdData_ovb0114*>(id->data)->uses;
     const char* text = reinterpret_cast<UnkVolumeIdData_ovb0114*>(id->data)->text;
     u32 bit = fn_7100106820(text ? text : g_empty_text);
-    SetVolume(self->target, 1u << bit, self->fVolume, self->fFadeTime);
+    SetVolume(self->actor_name, 1u << bit, self->fVolume, self->fFadeTime);
 }

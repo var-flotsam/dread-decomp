@@ -94,8 +94,8 @@ struct UnkFollowPathRequest_l3bfe50 {
     UnkOptPath_l3bfe50 path;          // 0x38
     UnkOpt_l3bfe50<u32> path_index;   // 0x44
     UnkOpt_l3bfe50<f32> field_0x4c;
-    UnkOpt_l3bfe50<f32> min_distance;  // 0x54
-    UnkOpt_l3bfe50<f32> max_distance;  // 0x5c
+    UnkOpt_l3bfe50<f32> hare_distance;  // 0x54
+    UnkOpt_l3bfe50<f32> acceleration;  // 0x5c
     UnkOpt_l3bfe50<f32> field_0x64;
     UnkOpt_l3bfe50<f32> field_0x6c;
     UnkOpt_l3bfe50<f32> field_0x74;
@@ -129,8 +129,8 @@ struct UnkFollowPathRequest_l3bfe50 {
         path.has = false;
         path_index.has = false;
         field_0x4c.has = false;
-        min_distance.has = false;
-        max_distance.has = false;
+        hare_distance.has = false;
+        acceleration.has = false;
         field_0x64.has = false;
         field_0x6c.has = false;
         field_0x74.has = false;
@@ -170,7 +170,7 @@ struct UnkAutoolPathState_l3bfe50 {
     f32 speed;  // 0x0
     u8 pad_0x4[4];
     f32 request_speed;             // 0x8
-    f32 max_distance;              // 0xc
+    f32 acceleration;              // 0xc
     base::math::Vector3 position;  // 0x10
 };
 
@@ -231,14 +231,14 @@ s32 fn_71003bfe50(UnkAutoolFollowPath_l3bfe50* self) {
         UnkAutoolPathState_l3bfe50* state = &ai->path;
         UnkFollowPathRequest_l3bfe50 request;
         request.kind = 2;
-        request.max_distance.Set(state->max_distance);
+        request.acceleration.Set(state->acceleration);
         const base::math::Vector3 position = state->position;
         request.position.Set(position);
         request.speed.Set(state->request_speed);
         f32 limit = reinterpret_cast<UnkAutoolPathTunable_l3bfe50*>(&g_tunable_char_class_autool_ai_component)->speed_limit;
         if (state->speed <= limit) {
             request.speed.Set(0.0f);
-            request.max_distance.Set(100.0f);
+            request.acceleration.Set(100.0f);
         }
         fn_71006f4b0c(movement, &request, 0);
     }

@@ -1,12 +1,12 @@
 // behaviortree::CAutclastComputeAttackPositionAction's unit (tools/tu_map.py, the name from reflection): the
-// action's start and its destructor. The start runs the base start (fn_7100394bd0), reads the two positions
-// its keys (+0x40, +0x48) name (fn_710039525c) and, while the owner (+0x18) is within the Autclast tunable's
-// range (+0x50 of g_tunable_char_class_autclast_ai_component) of its target (fn_7100d7c990), asks fn_71003b514c whether the segment
-// between them (flattened, fn_710007b430) is clear: then the action is done (+0x38); otherwise it looks for
-// a position (fn_71003b3288). The destructor restores the vtable, destroys the path object (+0x50,
-// fn_71002ad0dc) and two string ids (+0x48, +0x40), then runs the base destructor fn_7100393ea0 (the shape
-// of src/game/behaviortree/CGoToPointAction/CGoToPointAction_Dtor_b45.cpp). Names and layouts are
-// placeholders.
+// action's start and its destructor. The start runs the base start (fn_7100394bd0), reads the attack position and
+// its up direction, which its keys (+0x40, +0x48) name (fn_710039525c) and, while the owner (+0x18) is within the
+// Autclast tunable's range (+0x50 of g_tunable_char_class_autclast_ai_component) of its target (fn_7100d7c990),
+// asks fn_71003b514c whether the way from that position along that direction (both flattened, fn_710007b430) is
+// clear: then the action is done (+0x38); otherwise it looks for a position (fn_71003b3288). The destructor
+// restores the vtable, destroys the path object (+0x50, fn_71002ad0dc) and two string ids (+0x48, +0x40), then runs
+// the base destructor fn_7100393ea0 (the shape of
+// src/game/behaviortree/CGoToPointAction/CGoToPointAction_Dtor_b45.cpp). Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CAutclastChargeAttack.h"
@@ -65,8 +65,8 @@ struct UnkAutclastAction_ovb0088 {
     u8 pad_0x20[0x18];
     bool done;          // 0x38
     u8 pad_0x39[7];
-    u8 from_key[8];  // 0x40
-    u8 to_key[8];    // 0x48
+    u8 sAttackPos[8];  // 0x40
+    u8 sAttackUp[8];   // 0x48
 };
 
 bool fn_71003b3288(UnkAutclastAction_ovb0088* self);
@@ -83,25 +83,25 @@ void fn_71003b3188(UnkAutclastAction_ovb0088* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     auto* target = reinterpret_cast<UnkAutclastBody_ovb0088*>(
         fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)));
-    CVector3D from;
-    from.x = 0;
-    from.y = 0;
-    from.z = 0;
-    CVector3D to;
-    to.x = 0;
-    to.y = 0;
-    to.z = 0;
-    CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->from_key, &from);
-    CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->to_key, &to);
+    CVector3D attack_pos;
+    attack_pos.x = 0;
+    attack_pos.y = 0;
+    attack_pos.z = 0;
+    CVector3D attack_up;
+    attack_up.x = 0;
+    attack_up.y = 0;
+    attack_up.z = 0;
+    CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->sAttackPos, &attack_pos);
+    CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->sAttackUp, &attack_up);
     UnkAutclastBody_ovb0088* actor = self->actor;
     f32 range = reinterpret_cast<UnkAutclastTunable_ovb0088*>(&g_tunable_char_class_autclast_ai_component)->attack_range;
     f32 range2 = range * range;
     if (DistSq(actor, target) < range2) {
-        CVector2D from2;
-        fn_710007b430(&from2, &from);
-        CVector2D to2;
-        fn_710007b430(&to2, &to);
-        if (fn_71003b514c(actor, &from2, &to2)) {
+        CVector2D attack_pos2;
+        fn_710007b430(&attack_pos2, &attack_pos);
+        CVector2D attack_up2;
+        fn_710007b430(&attack_up2, &attack_up);
+        if (fn_71003b514c(actor, &attack_pos2, &attack_up2)) {
             self->done = true;
             return;
         }

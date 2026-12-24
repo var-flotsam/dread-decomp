@@ -1,6 +1,7 @@
-// CWaterPlatformUsableComponent unit (tools/tu_map.py unit 1608): one step of the platform's descent or return: it
-// moves the platform's bone, jolts it at each notch, restarts or completes when the time runs out and, when it
-// starts, moves the collider and reports the depth to the nav-mesh item. Names and layouts are placeholders.
+// CWaterPlatformUsableComponent unit (tools/tu_map.py unit 1608): one step of the platform's filling, first to the
+// level that breaks the valve, then to the full level: it moves the platform's bone, jolts it at each notch,
+// restarts or completes when the time runs out and, when it starts, moves the collider and reports the depth to the
+// nav-mesh item. Names and layouts are placeholders.
 #include <math.h>
 
 #include "../UnkSmRequest_A5_b73.h"
@@ -78,19 +79,19 @@ struct UnkWaterPlatformStep_laa5e84 {
     u8 pad_0x38[0x100 - 0x38];
     UnkSmMachine_A5_b73 machine;  // 0x100
     u8 pad_0x1b0[0x548 - 0x1b0];
-    f32 base_level;     // 0x548
-    f32 full_level;     // 0x54c
-    f32 rest_level;     // 0x550: where the return ends and the descent starts
-    f32 step;           // 0x554
-    f32 return_time;    // 0x558
-    f32 sink_time;      // 0x55c
+    f32 base_level;                   // 0x548
+    f32 full_level;                   // 0x54c
+    f32 fMetersToBreakValve;          // 0x550: the level at which the valve breaks
+    f32 step;                         // 0x554
+    f32 fTimeToBreakValve;            // 0x558
+    f32 fTimeToFillAfterValveBreaks;  // 0x55c
     u8 pad_0x560[4];
-    f32 weight;         // 0x564
+    f32 weight;                       // 0x564
     UnkTimedCurve weight_curve;  // 0x568
     u8 pad_0x5b8[4];
     f32 time_left;      // 0x5bc
     f32 to_next_step;   // 0x5c0
-    bool sinking;       // 0x5c4
+    bool valve_broken;  // 0x5c4
 };
 static_assert(__builtin_offsetof(UnkWaterPlatformStep_laa5e84, base_level) == 0x548, "layout");
 static_assert(__builtin_offsetof(UnkWaterPlatformStep_laa5e84, time_left) == 0x5bc, "layout");
@@ -114,12 +115,12 @@ void fn_7100aa5e84(UnkWaterPlatform_A5_b73* platform, f32 dt, bool start) {
     UnkWaterPlatformStep_laa5e84* self = reinterpret_cast<UnkWaterPlatformStep_laa5e84*>(platform);
     UnkWaterEntry_b57* entry = FindEntry_laa5e84(self);
     f32 level;
-    if (self->sinking) {
-        f32 fraction = Fraction(self->time_left, self->sink_time, 0.0f);
-        level = self->rest_level + fraction * (self->full_level - self->rest_level);
+    if (self->valve_broken) {
+        f32 fraction = Fraction(self->time_left, self->fTimeToFillAfterValveBreaks, 0.0f);
+        level = self->fMetersToBreakValve + fraction * (self->full_level - self->fMetersToBreakValve);
     } else {
-        f32 fraction = Fraction(self->time_left, self->return_time, 0.0f);
-        level = self->rest_level * fraction;
+        f32 fraction = Fraction(self->time_left, self->fTimeToBreakValve, 0.0f);
+        level = self->fMetersToBreakValve * fraction;
     }
     f32 depth = level * 100.0f;
 
@@ -149,14 +150,14 @@ void fn_7100aa5e84(UnkWaterPlatform_A5_b73* platform, f32 dt, bool start) {
 
     self->time_left -= dt;
     if (self->time_left < 0.0f) {
-        if (self->sinking) {
+        if (self->valve_broken) {
             fn_7100aa675c(reinterpret_cast<UnkWaterPlatform2_b0105*>(self));
             RequestState_A5_b73<15, 8>(&self->machine, 7);
         } else {
             UnkSendAction(self->owner->field_0x220, 0x3ceab65b924e0ca2, 0x94b6e812cbf3fb75, 0,
                           base::global::timeline::AllLayers().bits);
-            self->sinking = true;
-            self->time_left = self->sink_time;
+            self->valve_broken = true;
+            self->time_left = self->fTimeToFillAfterValveBreaks;
             self->to_next_step = 0.0f;
         }
     }

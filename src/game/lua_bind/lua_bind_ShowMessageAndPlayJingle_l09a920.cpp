@@ -119,9 +119,9 @@ s32 fn_710109a920(lua_State* L) {
         void* object = entry ? entry->composition : nullptr;
         if (object && *first) {
             {
-                CStrId name(first, true);
-                CStrId text(second, true);
-                fn_7100b5fd6c(object, &name.data, &text, flag, false);
+                CStrId text(first, true);
+                CStrId close_script(second, true);
+                fn_7100b5fd6c(object, &text.data, &close_script, flag, false);
             }
             if (play_music) {
                 void* music = MusicManager();

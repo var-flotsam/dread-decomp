@@ -68,7 +68,7 @@ struct UnkFleeAction_l5c8160 {
     bool reached;        // 0x59
     bool at_target;      // 0x5a
     u8 pad_0x5b[0x2];
-    bool keeps_side;     // 0x5d
+    bool bInFury;        // 0x5d
     bool field_0x5e;     // going round a closed path
 };
 static_assert(__builtin_offsetof(UnkFleeAction_l5c8160, field_0x5e) == 0x5e, "UnkFleeAction_l5c8160 layout");
@@ -281,7 +281,7 @@ bool fn_71005c8160(UnkSelf_if41* action, u32 arg) {
         bool side;
         {
             const UnkProjected_l5c8160 dir(Position(fn_7100d7c990(self->actor)) - Position(self->actor));
-            if (self->keeps_side) {
+            if (self->bInFury) {
                 u32 forward;
                 fn_71005cc96c(reinterpret_cast<UnkInfesterSelf_l5cc96c*>(self->ai), &forward);
                 side = reinterpret_cast<const bool&>(forward);
@@ -305,16 +305,16 @@ bool fn_71005c8160(UnkSelf_if41* action, u32 arg) {
     const bool fighting = fn_71005cbcb4(reinterpret_cast<UnkInfesterAI_ovb0130*>(self->ai));
     const CVector2D& start = reinterpret_cast<const CVector2D&>(point);
     if (Reaches(start, self, high)) {
-        if (!fighting && self->keeps_side)
+        if (!fighting && self->bInFury)
             self->target = high;
         else
             self->target = low;
     } else if (Reaches(start, self, low)) {
-        if (!fighting && self->keeps_side)
+        if (!fighting && self->bInFury)
             self->target = low;
         else
             self->target = high;
-    } else if (!fighting && self->keeps_side) {
+    } else if (!fighting && self->bInFury) {
         if (reinterpret_cast<const bool&>(forward))
             self->target = high;
         else

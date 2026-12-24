@@ -1,6 +1,6 @@
 // CCharClassSetActionEvent's unit (tools/tu_map.py): running the event on an actor. With a named
 // action (+0x18) and, below certainty, a random draw under the chance (+0x24), the action goes to the
-// actor's timeline (+0x258, fn_7101137a38) when the event asks for it directly (+0x20), else as a
+// actor's attack component (+0x258, fn_7101137a38) when the event's action is an attack (+0x20), else as a
 // request to its animation (+0x220) with the flag (+0xc) and the value (+0x10). Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -17,7 +17,7 @@ struct UnkActionActor_ovb0138 {
     u8 pad_0x0[0x220];
     void* animation;  // 0x220
     u8 pad_0x228[0x30];
-    UnkActionTimeline* timeline;  // 0x258
+    UnkActionTimeline* attack;  // 0x258
 };
 
 // The second descriptor of the request: a word and a value.
@@ -31,9 +31,9 @@ struct UnkSetActionEvent_ovb0138 {
     bool flag;     // 0xc
     s32 value;     // 0x10
     u8 pad_0x14[4];
-    CStrId action;  // 0x18
-    bool direct;    // 0x20
-    f32 chance;     // 0x24
+    CStrId action;   // 0x18
+    bool bIsAttack;  // 0x20
+    f32 chance;      // 0x24
 };
 
 static inline f32 Random(f32 lo, f32 hi) {
@@ -48,8 +48,8 @@ void CCharClassSetActionEvent_ApplyActionToActorByProbability(UnkSetActionEvent_
     if (self->chance < 1.0f && !(Random(0.0f, 1.0f) <= self->chance))
         return;
     UnkActionActor_ovb0138* actor = *target;
-    if (actor->timeline && self->direct) {
-        fn_7101137a38(actor->timeline, &self->action, self->flag, self->value, -1.0f);
+    if (actor->attack && self->bIsAttack) {
+        fn_7101137a38(actor->attack, &self->action, self->flag, self->value, -1.0f);
         return;
     }
     if (void* animation = actor->animation) {

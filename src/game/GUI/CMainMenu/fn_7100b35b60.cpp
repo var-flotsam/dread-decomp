@@ -79,7 +79,7 @@ struct UnkMainMenu_lb35b60 {
     };
     VTable* vtable;
     u8 unk_0x8[0x179];
-    bool active;  // 0x181
+    bool Focusable;  // 0x181
     u8 unk_0x182[0x268 - 0x182];
     UnkGuiDisplayObject* composition;  // 0x268
     u8 unk_0x270[0x278 - 0x270];
@@ -107,7 +107,7 @@ static inline base::reflection::ReflectedObject* Owner(UnkMainMenu_lb35b60* self
 }
 
 void CMainMenu_HandleGuiEvent(UnkMainMenu_lb35b60* self, UnkMenuEvent_lb35b60* ev) {
-    if (ev->handled || !self->active || ev->field_0x20 == 1 || self->lock->locked)
+    if (ev->handled || !self->Focusable || ev->field_0x20 == 1 || self->lock->locked)
         return;
 
     switch (ev->kind) {

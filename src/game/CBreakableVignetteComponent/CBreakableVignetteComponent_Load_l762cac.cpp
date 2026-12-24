@@ -1,6 +1,6 @@
 // CBreakableVignetteComponent's unit: restores vignette_disabled (+0x39) from the
 // blackboard's scenario section (a flag per entity id), passes its negation to the render manager
-// when it is set, and runs fn_7100762f64 when nothing was stored or `reset` (+0x3b) is set.
+// when it is set, and runs fn_7100762f64 when nothing was stored or `bPreventVisibilityOnly` (+0x3b) is set.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
@@ -33,7 +33,7 @@ struct UnkBreakableVignette_l762cac {
     u8 pad_0x20[0x19];
     u8 vignette_disabled;
     u8 pad_0x3a;
-    bool reset;
+    bool bPreventVisibilityOnly;
     u8 pad_0x3c[4];
     UnkRenderObject_l762cac* object;
 };
@@ -75,7 +75,7 @@ static inline const CGameBBPropID& VignettesQualifiedId() {
 void fn_7100762cac(UnkBreakableVignette_l762cac* self, CBlackboard* blackboard) {
     CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
     bool restored = false;
-    if (!self->reset) {
+    if (!self->bPreventVisibilityOnly) {
         const CGameBBPropID& qid = VignettesQualifiedId();
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
             UnkSectionValues_l762cac* values = reinterpret_cast<UnkSectionValues_l762cac*>(&section->data.properties);

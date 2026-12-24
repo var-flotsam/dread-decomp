@@ -45,7 +45,7 @@ struct UnkCameraCtrl_l0ed044 {
     f32 interp_speed;
     f32 target_interp_speed;
     CStrId field_0xc8;
-    CStrId on_reset;  // 0xd0
+    CStrId sLuaCallbackOnUnPossess;  // 0xd0
     base::DeferredSet<void> field_0xd8;
     base::DeferredSet<void> field_0x158;
 };
@@ -94,7 +94,7 @@ void fn_71010ed044(UnkBase_7100763ed4* base) {
     self->interp_speed = -1.0f;
     self->target_interp_speed = -1.0f;
     new (&self->field_0xc8) CStrId(g_empty_str_id);
-    new (&self->on_reset) CStrId(g_empty_str_id);
+    new (&self->sLuaCallbackOnUnPossess) CStrId(g_empty_str_id);
     InitSet(&self->field_0xd8);
     InitSet(&self->field_0x158);
 }

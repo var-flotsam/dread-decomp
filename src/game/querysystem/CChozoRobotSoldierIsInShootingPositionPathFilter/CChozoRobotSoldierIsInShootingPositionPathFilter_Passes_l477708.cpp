@@ -1,4 +1,4 @@
-// querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter unit: rejects when the owner's Chozo
+// querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter unit: rejects unless the owner's Chozo
 // robot soldier AI finds the given object on one of its listed navigation-mesh cells. Names and
 // layouts are placeholders.
 #include "base/UnkCountedArray.h"

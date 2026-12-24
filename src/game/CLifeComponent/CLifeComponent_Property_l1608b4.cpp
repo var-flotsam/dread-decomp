@@ -1,5 +1,5 @@
-// CLifeComponent's unit (tools/tu_map.py unit 2715): the property handler. Writes out the life (+0x50), a
-// flag for state 2, the shield (+0x54) and the shield's share of the life; reads three floats, a name and
+// CLifeComponent's unit (tools/tu_map.py unit 2715): the property handler. Writes out the maximum life (+0x50), a
+// flag for state 2, the current life (+0x54) and its share of the maximum; reads three floats, a name and
 // runs a refresh. Other properties go to the base handler (fn_71010c4250). Names and layouts are
 // placeholders.
 #include "../../game_s7/UnkPropS7.h"
@@ -12,8 +12,8 @@ using namespace unk_prop;
 
 struct UnkLifeComp_l1608b4 : UnkBaseComponent {
     u8 pad_0x40[0x10];
-    f32 life;  // 0x50
-    f32 shield;  // 0x54
+    f32 fMaxLife;  // 0x50
+    f32 fCurrentLife;  // 0x54
     u8 pad_0x58[0x18];
     s32 state;  // 0x70
     u8 pad_0x74[0xc];
@@ -32,13 +32,15 @@ struct UnkObj_7101165a40;
 u32 CLifeComponent_ReadWriteProperty(UnkObj_7101165a40* component, UnkProp* p) {
     UnkLifeComp_l1608b4* self = reinterpret_cast<UnkLifeComp_l1608b4*>(component);
     if (!p->set && Is(p, GameManagerIdTable().field_0x1720))
-        return CRntFile_WriteFormat(p->stream, "f", (f64)self->life) != 0;
+        return CRntFile_WriteFormat(p->stream, "f", (f64)self->fMaxLife) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0x1510))
         return CRntFile_WriteFormat(p->stream, "b", self->state == 2) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0xcd0))
-        return CRntFile_WriteFormat(p->stream, "f", (f64)self->shield) != 0;
+        return CRntFile_WriteFormat(p->stream, "f", (f64)self->fCurrentLife) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0xcd8))
-        return CRntFile_WriteFormat(p->stream, "f", self->life > 1.1920929e-07f ? (f64)(self->shield / self->life) : 0.0) != 0;
+        return CRntFile_WriteFormat(p->stream, "f",
+                                   self->fMaxLife > 1.1920929e-07f ? (f64)(self->fCurrentLife / self->fMaxLife)
+                                                                  : 0.0) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1fb8))
         return CRntFile_ReadFormat(p->stream, "fff", &self->field_0xe4, &self->field_0xe8, &self->field_0xec) != 0;
     if (Is(p, GameManagerIdTable().field_0x1fc0)) {

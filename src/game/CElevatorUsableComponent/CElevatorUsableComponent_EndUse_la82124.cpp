@@ -76,9 +76,9 @@ struct UnkElevatorUsable_la82124 {
     u64* keys;  // 0x4d8
     u32 count;  // 0x4e0
     u8 pad_0x4e4[0x68];
-    s32 side;  // 0x54c
-    u32 kind;  // 0x550
-    CStrId scenario;  // 0x558
+    s32 eDirection;  // 0x54c
+    u32 kind;        // 0x550
+    CStrId sLevelName;  // 0x558
     CStrId sScenarioName;  // 0x560
     CStrId sTargetSpawnPoint;  // 0x568
     f32 field_0x570;
@@ -155,7 +155,7 @@ void fn_7100a82124(UnkElevatorUsable_la82124* self, bool show) {
     if (!show)
         return;
     if (self->kind == 0)
-        self->kind = self->side != 0 ? 3 : 2;
+        self->kind = self->eDirection != 0 ? 3 : 2;
     {
         u64 arg = reinterpret_cast<u64>(self);
         base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(
@@ -181,7 +181,7 @@ void fn_7100a82124(UnkElevatorUsable_la82124* self, bool show) {
     }
     fn_7100e10d78(LoadingScreen(), self->kind);
     UnkGameManager* gm = g_unk_7101d47310;
-    const CRntString& a = UseName(self->scenario);
+    const CRntString& a = UseName(self->sLevelName);
     const CRntString& b = UseName(self->sScenarioName);
     const CRntString& c = UseName(self->sTargetSpawnPoint);
     fn_7100df28d0(gm, a, b, c, CStrId(g_empty_text, true), true, CRntString(g_empty_text),

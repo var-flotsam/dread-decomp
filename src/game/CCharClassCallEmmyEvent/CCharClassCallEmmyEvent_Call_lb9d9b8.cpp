@@ -1,7 +1,7 @@
 // CCharClassCallEmmyEvent's unit (tools/tu_map.py unit 1751): the event calls the E.M.M.I. to its actor. Only when
 // there is exactly one E.M.M.I., the actor is in its area (fn_7100b9db84) and it is not in state 2; one that is
-// already after the actor's target is called again only once the event's delay has passed. Names and layouts are
-// placeholders.
+// already after the actor's target is called only when it last perceived that target at least the event's time ago.
+// Names and layouts are placeholders.
 #include "base/CountedRef.h"
 #include "base/UnkNoArg.h"
 #include "game/CAbilityEnergyWave.h"
@@ -40,7 +40,7 @@ struct UnkEmmy_lb9d9b8 {
     u8 pad_0x0[0x14b40];
     UnkRef_lb9d9b8<UnkActor> target;  // 0x14b40
     u32 state;                        // 0x14b48
-    f32 called_at;                    // 0x14b4c
+    f32 last_target_perception_time;  // 0x14b4c
 };
 
 // Up to two references, stored in place after their count.
@@ -72,7 +72,7 @@ struct UnkFrameTimer_lb9d9b8 {
 
 struct UnkCallEmmyEvent_lb9d9b8 {
     u8 pad_0x0[0xc];
-    f32 delay;  // 0xc
+    f32 fMinTimeSinceLastTargetPerception;  // 0xc
 };
 
 struct UnkTransform_cce;
@@ -94,8 +94,9 @@ void fn_7100b9d9b8(UnkCallEmmyEvent_lb9d9b8* self, UnkActor** actor) {
             UnkEmmy_lb9d9b8* emmy = emmy_ref.Get();
             if (emmy->state != 2) {
                 f32 elapsed =
-                    reinterpret_cast<UnkFrameTimer_lb9d9b8*>(g_unk_7101d47328)->time - emmy->called_at;
-                if (elapsed >= self->delay || emmy->target.Get() != fn_7100d7c990(*actor))
+                    reinterpret_cast<UnkFrameTimer_lb9d9b8*>(g_unk_7101d47328)->time -
+                    emmy->last_target_perception_time;
+                if (elapsed >= self->fMinTimeSinceLastTargetPerception || emmy->target.Get() != fn_7100d7c990(*actor))
                     fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(emmy), 1, *actor, false);
             }
         }

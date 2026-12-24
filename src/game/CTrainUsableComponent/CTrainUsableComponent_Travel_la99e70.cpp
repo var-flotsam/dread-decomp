@@ -43,7 +43,7 @@ struct UnkTrainUsable_la99e70 {
     u8 pad_0x4e4[0x64];
     u32 eDirection;  // 0x548
     u32 kind;  // 0x54c
-    CStrId scenario;  // 0x550
+    CStrId sLevelName;  // 0x550
     CStrId sScenarioName;  // 0x558
     CStrId sTargetSpawnPoint;  // 0x560
     bool bAquaLoadingScreen;  // 0x568
@@ -114,7 +114,7 @@ void CTrainUsableComponent_SetLoadingScreenAndTravelToTarget(UnkTrainUsable_la99
     }
     fn_7100e10d78(LoadingScreen(), self->kind);
     UnkGameManager* gm = g_unk_7101d47310;
-    const CRntString& a = UseName(self->scenario);
+    const CRntString& a = UseName(self->sLevelName);
     const CRntString& b = UseName(self->sScenarioName);
     const CRntString& c = UseName(self->sTargetSpawnPoint);
     fn_7100df28d0(gm, a, b, c, CStrId(g_empty_text, true), true, CRntString(g_empty_text),
