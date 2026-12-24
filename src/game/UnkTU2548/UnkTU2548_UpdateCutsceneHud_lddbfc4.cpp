@@ -208,6 +208,7 @@ static inline bool NeedsRoot(UnkGuiDisplayObject* label) {
 }
 
 // The GUI root, its global's address loaded again.
+// CLEANUP(steering): barrier: keeps this load of the global's address on its own
 static inline UnkGuiRoot* RootAgain() {
     UnkGuiRoot** slot = &g_unk_717271e8f8;
     // Keeps this load of the global's address apart from the one the label was created with.
@@ -227,6 +228,7 @@ static UnkGuiDisplayObject* NewLabel(UnkGuiRoot* root, const CStrId& name) {
     }
     return label;
 }
+// CLEANUP(steering): barrier: RootAgain's
 static void CreateTextLabel(UnkVisorHud_ddbfc4* self) {
     self->text_label = NewLabel(g_unk_717271e8f8, CStrId("PrologueTextLabel", true));
     fn_71011d0088(self->text_label, true);
@@ -246,6 +248,7 @@ static void CreateTextLabel(UnkVisorHud_ddbfc4* self) {
 }
 
 // The same for the label of the countdown.
+// CLEANUP(steering): barrier: RootAgain's
 static void CreateTimeLabel(UnkVisorHud_ddbfc4* self) {
     {
         UnkGuiRoot* root = g_unk_717271e8f8;

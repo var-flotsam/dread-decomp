@@ -88,6 +88,7 @@ inline void Project_l546738(CVector2D* out, const Vector3& v) {
 }
 
 // Gives the point the navigation is heading to; false when its path query has none.
+// CLEANUP(steering): barrier: keeps z's load apart from y's
 inline bool TargetPoint_l546738(const UnkNavTargets_l546738* targets, Vector3& out) {
     if (!targets->record || !targets->record->info)
         return false;
