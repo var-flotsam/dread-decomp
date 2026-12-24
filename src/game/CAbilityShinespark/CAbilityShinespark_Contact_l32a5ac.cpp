@@ -40,7 +40,9 @@ inline f32 Dot(const Vector3& a, const Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-inline f32 Length_l32a5ac(const Vector3& v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+inline f32 SpeedOf(const Vector3& velocity) {
+    return sqrtf(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
+}
 
 inline bool Near(f32 value, f32 target) {
     return value - 0.001f <= target && value + 0.001f >= target;
@@ -185,7 +187,7 @@ void fn_710032a5ac(UnkAbilityShinespark_l32a5ac* self, UnkContactPoint_l32a5ac* 
                       reinterpret_cast<UnkShinesparkContact_l32ad30*>(contact), &half, along_y, along_x, &point, &box,
                       reinterpret_cast<UnkShinesparkHit_l32ad30*>(hit));
 
-    bool slow = Length_l32a5ac(contact->velocity) < 50.0f;
+    bool slow = SpeedOf(contact->velocity) < 50.0f;
     if (!slow && static_cast<UnkShinesparkOwner_l32a5ac*>(self->component->field_0x30)->field_0x1f8) {
         base::reflection::ReflectedObject* object = hit->collider->link->object;
         if ((!object || !IsTileGroup(object)) && contact->count != 0) {
