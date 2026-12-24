@@ -31,22 +31,22 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBillboardComponent() override;
     u32 iPoolSize;  // 0x58
-    f32 fGroupRadius;  // 0x5c: the property fGroupRadius of its reflection, which the getter reads here (the name is the property's)
-    f32 fBillboardRadius;  // 0x60: the property fBillboardRadius of its reflection, which the getter reads here (the name is the property's)
+    f32 fGroupRadius;  // 0x5c
+    f32 fBillboardRadius;  // 0x60
     base::global::CFilePathStrId sPath;  // 0x68
     base::global::CFilePathStrId sBgPath;  // 0x70
-    s32 iTextureWidth;  // 0x78: the property iTextureWidth of its reflection, which the getter reads here (the name is the property's)
-    s32 iTextureHeight;  // 0x7c: the property iTextureHeight of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vInitialColor;  // 0x80: the property vInitialColor of its reflection, which the getter finds here (the name is the property's)
-    f32 fUniformColorOffset;  // 0x8c: the property fUniformColorOffset of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vColorOffset;  // 0x90: the property vColorOffset of its reflection, which the getter finds here (the name is the property's)
-    f32 fInitialAlpha;  // 0x9c: the property fInitialAlpha of its reflection, which the getter reads here (the name is the property's)
-    f32 fAlphaOffset;  // 0xa0: the property fAlphaOffset of its reflection, which the getter reads here (the name is the property's)
+    s32 iTextureWidth;  // 0x78
+    s32 iTextureHeight;  // 0x7c
+    base::math::CVector3D vInitialColor;  // 0x80
+    f32 fUniformColorOffset;  // 0x8c
+    base::math::CVector3D vColorOffset;  // 0x90
+    f32 fInitialAlpha;  // 0x9c
+    f32 fAlphaOffset;  // 0xa0
     base::global::CStrId sBillboardDefaultLoop;  // 0xa8
     base::global::CStrId sBillboardMotionDefaultLoop;  // 0xb0
-    f32 fBillboardMotionDefaultScale;  // 0xb8: the property fBillboardMotionDefaultScale of its reflection, which the getter reads here (the name is the property's)
+    f32 fBillboardMotionDefaultScale;  // 0xb8
     base::global::CStrId sGroupMotionDefaultLoop;  // 0xc0
-    f32 fGroupMotionDefaultScale;  // 0xc8: the property fGroupMotionDefaultScale of its reflection, which the getter reads here (the name is the property's)
+    f32 fGroupMotionDefaultScale;  // 0xc8
     bool bUseRotation;  // 0xcc
     u8 pad_0xcd[0x63];
     base::global::CStrId sSoundLoopLot;  // 0x130

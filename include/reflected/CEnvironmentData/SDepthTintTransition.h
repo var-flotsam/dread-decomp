@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SDepthTintTransition() override;
-    f32 fTintInterp;  // 0x10: the property fTintInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fTintInterp;  // 0x10
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SDepthTintTransition) == 0x18, "CEnvironmentData::SDepthTintTransition size");

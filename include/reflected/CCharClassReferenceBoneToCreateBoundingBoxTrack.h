@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassReferenceBoneToCreateBoundingBoxTrack() override;
-    base::global::CName sBone;  // 0x18: the property sBone of its reflection, which the getter reads here (the name is the property's)
+    base::global::CName sBone;  // 0x18
 };
 static_assert(sizeof(CCharClassReferenceBoneToCreateBoundingBoxTrack) == 0x20, "CCharClassReferenceBoneToCreateBoundingBoxTrack size");
 #pragma GCC diagnostic push

@@ -28,8 +28,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDroppableMissileComponent() override;
-    CGameBBPropID sItemMax;  // 0xa8: the property sItemMax of its reflection, whose getter finds the id here (the name is the property's)
-    CGameBBPropID sItemCurrent;  // 0xb8: the property sItemCurrent of its reflection, whose getter finds the id here (the name is the property's)
+    CGameBBPropID sItemMax;  // 0xa8
+    CGameBBPropID sItemCurrent;  // 0xb8
 };
 static_assert(sizeof(CDroppableMissileComponent) == 0xc8, "CDroppableMissileComponent size");
 #pragma GCC diagnostic push

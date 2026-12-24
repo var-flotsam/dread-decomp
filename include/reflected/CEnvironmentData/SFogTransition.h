@@ -29,9 +29,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SFogTransition() override;
-    f32 fColorInterp;  // 0x10: the property fColorInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fScaleInterp;  // 0x14: the property fScaleInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fRangeInterp;  // 0x18: the property fRangeInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fColorInterp;  // 0x10
+    f32 fScaleInterp;  // 0x14
+    f32 fRangeInterp;  // 0x18
     f32 fWaveInterp;  // 0x1c
 };
 }  // namespace CEnvironmentData

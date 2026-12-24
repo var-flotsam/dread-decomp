@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidBackSlapAttack() override;
-    // Documented unknown: zeroed, copied and never used (data/documented_unknowns.csv)
+    // Documented unknown: zeroed and copied; nothing found uses it (data/documented_unknowns.csv)
     u64 field_0x30;  // 0x30
 };
 static_assert(sizeof(CKraidBackSlapAttack) == 0x38, "CKraidBackSlapAttack size");

@@ -29,10 +29,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassPersistenceComponent() override;
-    base::global::CStrId sSection;  // 0x58: the property sSection of its reflection, which the getter finds here (the name is the property's)
-    CGameBBPropID sBoolProperty;  // 0x60: the property sBoolProperty of its reflection, which the getter finds here (the name is the property's)
-    CGameBBPropID sIntProperty;  // 0x70: the property sIntProperty of its reflection, which the getter finds here (the name is the property's)
-    CGameBBPropID sFloatProperty;  // 0x80: the property sFloatProperty of its reflection, which the getter finds here (the name is the property's)
+    base::global::CStrId sSection;  // 0x58
+    CGameBBPropID sBoolProperty;  // 0x60
+    CGameBBPropID sIntProperty;  // 0x70
+    CGameBBPropID sFloatProperty;  // 0x80
 };
 static_assert(sizeof(CCharClassPersistenceComponent) == 0x90, "CCharClassPersistenceComponent size");
 #pragma GCC diagnostic push

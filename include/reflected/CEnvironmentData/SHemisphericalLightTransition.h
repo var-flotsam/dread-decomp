@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SHemisphericalLightTransition() override;
-    f32 fColorUpInterp;  // 0x10: the property fColorUpInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fColorDownInterp;  // 0x14: the property fColorDownInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fColorUpInterp;  // 0x10
+    f32 fColorDownInterp;  // 0x14
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SHemisphericalLightTransition) == 0x18, "CEnvironmentData::SHemisphericalLightTransition size");

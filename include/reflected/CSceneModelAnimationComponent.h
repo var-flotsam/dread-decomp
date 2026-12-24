@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSceneModelAnimationComponent() override;
-    base::global::CStrId sModelAnim;  // 0x40: the property sModelAnim of its reflection, which the getter finds here (the name is the property's)
+    base::global::CStrId sModelAnim;  // 0x40
 };
 static_assert(sizeof(CSceneModelAnimationComponent) == 0x48, "CSceneModelAnimationComponent size");
 #pragma GCC diagnostic push

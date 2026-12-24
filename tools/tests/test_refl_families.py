@@ -197,7 +197,7 @@ SOURCE = """\
 #include "reflected/CBuilt.h"
 #include "base/Name.h"
 using base::reflection::CClass;
-void fn_7100000050();
+void InvokeGetSpeed();
 extern u8 g_unk_7100000400;
 s32 Helper() { return *(s32*)&g_unk_7100000400; }   // the source's own functions are not followed
 
@@ -219,7 +219,7 @@ void CGood::refl_Mode(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CGood::EMode", "eMode", 0);
 }
 void CGood::refl_Invoke(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("GetSpeed", fn_7100000050);
+    DREAD_REFLECTED_FUNCTION_OF("GetSpeed", InvokeGetSpeed);
 }
 void CGood::refl_Raw(CClass* cls) { cls->m_fields = *(int*)((char*)cls + 0x10); }
 struct CGood::refl_Description : base::reflection::ClassDescription {
@@ -361,6 +361,8 @@ class Classify(unittest.TestCase):
             self.assertEqual(why("CPadded::refl_Hash", 0)[0], "reflection-declared")
             self.assertEqual(why("CGood::refl_Raw", 0)[0], "reflection-open")
             self.assertEqual(why("CGood::refl_Invoke")[1], ["DREAD_REFLECTED_FUNCTION_OF"])
+            by_address = SOURCE.replace("InvokeGetSpeed", "fn_7100000050")   # an invoker nothing names (2026-12-23)
+            self.assertEqual(rf.classify(by_address, "CGood::refl_Invoke", src, rf.Headers(Path(d)))[0], "reflection-open")
             self.assertEqual(why("game::CBare::refl_Equals")[1], ["DREAD_REFLECTED_CLASS"])
 
     def test_class_and_role_by_the_cache_s_name(self):

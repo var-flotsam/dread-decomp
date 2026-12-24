@@ -24,9 +24,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAutsharpLifeComponent() override;
-    // Documented unknown: twelve bytes nothing touches, typed as a vector by their size (data/documented_unknowns.csv)
+    // Documented unknown: twelve bytes, typed as a vector by their size; nothing found touches them (data/documented_unknowns.csv)
     base::math::CVector3D field_0x278;  // 0x278
-    // Documented unknown: a flag only the constructor clears (data/documented_unknowns.csv)
+    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
     bool field_0x284 = false;  // 0x284
 };
 static_assert(sizeof(CAutsharpLifeComponent) == 0x288, "CAutsharpLifeComponent size");

@@ -121,7 +121,7 @@ struct UnkCharClassAI_l413084 {
     bool field_0x39a;
     f32 field_0x39c;
     bool field_0x3a0;
-    bool field_0x3a1;
+    bool splits_navmesh_edges;
     f32 field_0x3a4;
     f32 field_0x3a8;
     f32 field_0x3ac;
@@ -277,7 +277,7 @@ void fn_7100413084(UnkObject_7100416db8* object) {
     self->field_0x39a = false;
     self->field_0x39c = 2.0f;
     self->field_0x3a0 = true;
-    self->field_0x3a1 = false;
+    self->splits_navmesh_edges = false;
     self->field_0x3a4 = 0.0f;
     self->field_0x3a8 = 0.0f;
     self->field_0x3ac = 6.2831855f;

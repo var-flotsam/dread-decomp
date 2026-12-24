@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMeleeComponent() override;
-    bool bAutoLockOnMelee;  // 0x58: the property bAutoLockOnMelee of its reflection, which the getter reads here (the name is the property's)
+    bool bAutoLockOnMelee;  // 0x58
     base::global::CFilePathStrId sMeleeKillFX;  // 0x60
     base::global::CFilePathStrId sMeleeKillSound;  // 0x68
 };

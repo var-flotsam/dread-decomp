@@ -78,8 +78,8 @@ public:
     base::global::CRntString sAbsorbingSoundPresetName;  // 0x218
     bool bMissileBigDeprecated;  // 0x248
     bool bPowerBombBigDeprecated;  // 0x249
-    f32 fDefaultAttractionDistanceCm;  // 0x24c: the property fDefaultAttractionDistanceCm of its reflection, which the getter reads here (the name is the property's)
-    f32 fMiniXAttractionDistanceCm;  // 0x250: the property fMiniXAttractionDistanceCm of its reflection, which the getter reads here (the name is the property's)
+    f32 fDefaultAttractionDistanceCm;  // 0x24c
+    f32 fMiniXAttractionDistanceCm;  // 0x250
 };
 }  // namespace CLogicDroppedItemManager
 static_assert(sizeof(CLogicDroppedItemManager::CTunableDroppableBillboard) == 0x258, "CLogicDroppedItemManager::CTunableDroppableBillboard size");

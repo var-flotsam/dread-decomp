@@ -34,38 +34,38 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAudioPreset() override;
-    base::global::CStrId sUniqueId;  // 0x58: the property sUniqueId of its reflection, which the getter reads here (the name is the property's)
-    base::global::CStrId sNodeToAttach;  // 0x60: the property sNodeToAttach of its reflection, which the getter reads here (the name is the property's)
-    std::array<sound::CAudioMaterial, 16> arrMatFiles;  // 0x68: the property arrMatFiles of its reflection: the preset's files for each material (the name is the property's)
-    base::snd::ESndPlayerId ePlayerId;  // 0x568: the property ePlayerId of its reflection, which the getter reads here (the name is the property's)
-    base::snd::ESndLogicId eLogicId;  // 0x56c: the property eLogicId of its reflection, which the getter reads here (the name is the property's)
-    base::snd::EAttenuationCurve eAttCurve;  // 0x570: the property eAttCurve of its reflection, which the getter reads here (the name is the property's)
-    base::snd::EPositionalType ePositional;  // 0x574: the property ePositional of its reflection, which the getter reads here (the name is the property's)
-    s32 iInstanceLimit;  // 0x578: the property iInstanceLimit of its reflection, which the getter reads here (the name is the property's)
-    f32 fInBetweenTime;  // 0x57c: the property fInBetweenTime of its reflection, which the getter reads here (the name is the property's)
-    f32 fAttMaxRange;  // 0x580: the property fAttMaxRange of its reflection, which the getter reads here (the name is the property's)
-    f32 fAttMinRange;  // 0x584: the property fAttMinRange of its reflection, which the getter reads here (the name is the property's)
-    f32 fVolume;  // 0x588: the property fVolume of its reflection, which the getter reads here (the name is the property's)
-    f32 fVolumeRange;  // 0x58c: the property fVolumeRange of its reflection, which the getter reads here (the name is the property's)
-    f32 fPitch;  // 0x590: the property fPitch of its reflection, which the getter reads here (the name is the property's)
-    f32 fPitchRange;  // 0x594: the property fPitchRange of its reflection, which the getter reads here (the name is the property's)
-    f32 fPan;  // 0x598: the property fPan of its reflection, which the getter reads here (the name is the property's)
-    f32 fPanRange;  // 0x59c: the property fPanRange of its reflection, which the getter reads here (the name is the property's)
-    f32 fFadeIn;  // 0x5a0: the property fFadeIn of its reflection, which the getter reads here (the name is the property's)
-    f32 fFadeOut;  // 0x5a4: the property fFadeOut of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmptyPercentage;  // 0x5a8: the property fEmptyPercentage of its reflection, which the getter reads here (the name is the property's)
-    f32 fStartDelayed;  // 0x5ac: the property fStartDelayed of its reflection, which the getter reads here (the name is the property's)
-    f32 fRumbleGainOverride;  // 0x5b0: the property fRumbleGainOverride of its reflection, which the getter reads here (the name is the property's)
-    f32 fDimRelativeVolume;  // 0x5b4: the property fDimRelativeVolume of its reflection, which the getter reads here (the name is the property's)
-    f32 fDimTime;  // 0x5b8: the property fDimTime of its reflection, which the getter reads here (the name is the property's)
-    f32 fDimFadeTime;  // 0x5bc: the property fDimFadeTime of its reflection, which the getter reads here (the name is the property's)
-    f32 fDimRecoverTime;  // 0x5c0: the property fDimRecoverTime of its reflection, which the getter reads here (the name is the property's)
-    bool bLoop;  // 0x5c4: the property bLoop of its reflection, which the getter reads here (the name is the property's)
-    bool bAttachToActor;  // 0x5c5: the property bAttachToActor of its reflection, which the getter reads here (the name is the property's)
-    bool bStpChgAnim;  // 0x5c6: the property bStpChgAnim of its reflection, which the getter reads here (the name is the property's)
-    bool bStpEntDead;  // 0x5c7: the property bStpEntDead of its reflection, which the getter reads here (the name is the property's)
-    bool bManaged;  // 0x5c8: the property bManaged of its reflection, which the getter reads here (the name is the property's)
-    bool bRumbleSync;  // 0x5c9: the property bRumbleSync of its reflection, which the getter reads here (the name is the property's)
+    base::global::CStrId sUniqueId;  // 0x58
+    base::global::CStrId sNodeToAttach;  // 0x60
+    std::array<sound::CAudioMaterial, 16> arrMatFiles;  // 0x68: the preset's files for each material
+    base::snd::ESndPlayerId ePlayerId;  // 0x568
+    base::snd::ESndLogicId eLogicId;  // 0x56c
+    base::snd::EAttenuationCurve eAttCurve;  // 0x570
+    base::snd::EPositionalType ePositional;  // 0x574
+    s32 iInstanceLimit;  // 0x578
+    f32 fInBetweenTime;  // 0x57c
+    f32 fAttMaxRange;  // 0x580
+    f32 fAttMinRange;  // 0x584
+    f32 fVolume;  // 0x588
+    f32 fVolumeRange;  // 0x58c
+    f32 fPitch;  // 0x590
+    f32 fPitchRange;  // 0x594
+    f32 fPan;  // 0x598
+    f32 fPanRange;  // 0x59c
+    f32 fFadeIn;  // 0x5a0
+    f32 fFadeOut;  // 0x5a4
+    f32 fEmptyPercentage;  // 0x5a8
+    f32 fStartDelayed;  // 0x5ac
+    f32 fRumbleGainOverride;  // 0x5b0
+    f32 fDimRelativeVolume;  // 0x5b4
+    f32 fDimTime;  // 0x5b8
+    f32 fDimFadeTime;  // 0x5bc
+    f32 fDimRecoverTime;  // 0x5c0
+    bool bLoop;  // 0x5c4
+    bool bAttachToActor;  // 0x5c5
+    bool bStpChgAnim;  // 0x5c6
+    bool bStpEntDead;  // 0x5c7
+    bool bManaged;  // 0x5c8
+    bool bRumbleSync;  // 0x5c9
 };
 }  // namespace sound
 static_assert(sizeof(sound::CAudioPreset) == 0x5d0, "sound::CAudioPreset size");

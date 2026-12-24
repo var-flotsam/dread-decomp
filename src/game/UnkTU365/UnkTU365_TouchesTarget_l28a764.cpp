@@ -1,7 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): on first use collects the weak handles of the targets of
-// every listed actor whose definition's AI component is set (each definition looked up once), then
-// tells whether any of those targets' trackers reports either half of `query`. Names and layouts are
-// placeholders.
+// every listed actor whose definition's AI component splits the mesh's edges (each definition looked
+// up once), then tells whether any of those targets' trackers reports either half of `query`. Names
+// and layouts are placeholders.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -127,7 +127,7 @@ UnkActorList_l28a764* fn_71011267fc();
 // The AI component settings of an actor definition.
 struct UnkAIComponentDef_l28a764 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x399];
-    bool field_0x3a1;
+    bool splits_navmesh_edges;
 };
 
 struct UnkQueryTarget_l28a764 {
@@ -225,7 +225,7 @@ bool fn_710028a764(void* self, const UnkQuery_l28a764* query) {
                 if (def.ptr) {
                     auto* ai = reinterpret_cast<UnkAIComponentDef_l28a764*>(
                         fn_7100255368(reinterpret_cast<const UnkActorDef345*>(def.ptr), AIComponentId()));
-                    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()) && ai->field_0x3a1) {
+                    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()) && ai->splits_navmesh_edges) {
                         if (UnkWeakTarget* target = actor->Target())
                             Add_l28a764(g_unk_71726a4828, UnkWeakRef_l28a764(HandleOf_l28a764(target)));
                     }

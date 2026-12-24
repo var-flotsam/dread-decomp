@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassDoorEmmyFXComponent() override;
-    f32 fLockedTime;  // 0x58: the property fLockedTime of its reflection, which the getter reads here (the name is the property's)
+    f32 fLockedTime;  // 0x58
 };
 static_assert(sizeof(CCharClassDoorEmmyFXComponent) == 0x60, "CCharClassDoorEmmyFXComponent size");
 #pragma GCC diagnostic push

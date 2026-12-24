@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SCubeMapTransition() override;
-    f32 fCubeMapInterp;  // 0x10: the property fCubeMapInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fCubeMapInterp;  // 0x10
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SCubeMapTransition) == 0x18, "CEnvironmentData::SCubeMapTransition size");

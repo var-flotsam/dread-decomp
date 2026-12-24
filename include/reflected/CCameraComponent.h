@@ -24,14 +24,14 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraComponent() override;
     u8 pad_0x3d[0xaf];
-    f32 fDefaultNear;  // 0xec: the property fDefaultNear of its reflection, which the getter reads here (the name is the property's)
+    f32 fDefaultNear;  // 0xec
     u8 pad_0xf0[0xb0];
-    f32 fDefaultFar;  // 0x1a0: the property fDefaultFar of its reflection, which the getter reads here (the name is the property's)
+    f32 fDefaultFar;  // 0x1a0
     u8 pad_0x1a4[0xb4];
-    f32 fDefaultInterp;  // 0x258: the property fDefaultInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fCurrentInterp;  // 0x25c: the property fCurrentInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fDefaultInterp;  // 0x258
+    f32 fCurrentInterp;  // 0x25c
     u8 pad_0x260[0x4];
-    f32 fCurrentInterpChangeSpeed;  // 0x264: the property fCurrentInterpChangeSpeed of its reflection, which the getter reads here (the name is the property's)
+    f32 fCurrentInterpChangeSpeed;  // 0x264
     u8 pad_0x268[0x9b8];
     bool bIgnoreSlomo;  // 0xc20
     u8 pad_0xc21[0x2f];

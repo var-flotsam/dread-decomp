@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIsTargetHangingCondition() override;
-    // Documented unknown: eight bytes the constructor zeroes and nothing uses (data/documented_unknowns.csv)
+    // Documented unknown: eight bytes the constructor zeroes; nothing found uses them (data/documented_unknowns.csv)
     u64 field_0x38 = 0;  // 0x38
 };
 }  // namespace behaviortree

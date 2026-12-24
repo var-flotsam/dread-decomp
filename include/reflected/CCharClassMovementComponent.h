@@ -28,7 +28,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMovementComponent() override;
     bool bWantsCheckViewDirInComputeKinematicRotationDelta;  // 0x58
-    f32 fPhysicsVelocityFriction;  // 0x5c: the friction applied to the physics velocity (the name is the reflected property's)
+    f32 fPhysicsVelocityFriction;  // 0x5c: the friction applied to the physics velocity
     f32 fGravityScalar;  // 0x60
 };
 static_assert(sizeof(CCharClassMovementComponent) == 0x68, "CCharClassMovementComponent size");
