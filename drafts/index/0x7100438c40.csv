@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100438c40,3856,drafts/game/CChozoCommanderPowerPulseAttack/CChozoCommanderPowerPulseAttack_UpdatePulse_l438c40.cpp,registers or order,96.5,34,laneb10,order only; in two spots: the block that computes the outline's corners after RotateVec2ByAngle (0x7100438d08-

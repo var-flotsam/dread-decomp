@@ -5807,6 +5807,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100442780,unresolved,12,
 0x7100448b30,unresolved,4,
 0x71004495a8,unresolved,4,
+0x71004720d8,unresolved,12,"classes: inline-static-dtor 12; by: Claude; on: 2026-12-24; why: laneb10: byte match; every unchecked reference is a static or guard of an inline helper in a header (the music mask's All and None in game/UnkMask.h, EnsureStringPool's holder)"
 0x710048acac,unresolved,7,
 0x710048b740,unresolved,12,
 0x710048e708,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
