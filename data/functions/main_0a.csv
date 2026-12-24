@@ -3979,7 +3979,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa0f40,340,fn_7100aa0f40,unknown,game/components?,O
 0x7100aa1094,4,fn_7100aa1094,unknown,game/components?,O
 0x7100aa1098,404,fn_7100aa1098,unknown,game/components?,O
-0x7100aa122c,1628,fn_7100aa122c,unknown,game/components?,U
+0x7100aa122c,1628,fn_7100aa122c,unknown,game/components?,O
 0x7100aa1888,120,fn_7100aa1888,unknown,game/components?,O
 0x7100aa1900,204,fn_7100aa1900,unknown,game/components?,O
 0x7100aa19cc,316,fn_7100aa19cc,unknown,game/components?,O

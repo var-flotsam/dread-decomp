@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a4e74,1752,drafts/game/UnkTU365/UnkTU365_NextPortal_l2a4e74.cpp,operations,1.3,432,lean-d,operations: opcodes 98.2% in order; but ours uses x27/x28 (extra callee-saved; 448 vs 438 insns) and frame 0xe
+0x71002a4e74,1752,drafts/game/UnkTU365/UnkTU365_NextPortal_l2a4e74.cpp,registers or order,93.6,28,lanea6,same instructions in the same order; float registers s11/s12 and s13/s14 swapped in the polygon half; and w9/w10 in one edge computation

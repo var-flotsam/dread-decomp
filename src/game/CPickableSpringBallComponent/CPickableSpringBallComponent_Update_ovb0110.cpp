@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/global/CStrId.h"
+#include "game/CBlackboard.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -28,10 +29,10 @@ struct UnkPickableSpringBall_ov110 {
     f32 amount;  // 0xa8
 };
 
-void fn_71009d2558(UnkPickableSpringBall_ov110* self);
+void fn_71009d2558(UnkPickableSpringBall_ov110* self, CBlackboard* blackboard);
 
-void fn_71009d5260(UnkPickableSpringBall_ov110* self) {
-    fn_71009d2558(self);
+void fn_71009d5260(UnkPickableSpringBall_ov110* self, CBlackboard* blackboard) {
+    fn_71009d2558(self, blackboard);
     if (self->item.data == &g_string_pool->empty)
         return;
     if (fabsf(self->amount) > 1.1920929e-7f) {

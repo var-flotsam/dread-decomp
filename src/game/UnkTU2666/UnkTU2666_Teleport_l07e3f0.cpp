@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkXformNode.h"
@@ -37,7 +38,6 @@ struct UnkGroundPoint : CVector3D {
 };
 
 struct UnkGroundEntity;
-UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos);
 
 // What fn_7100774014 gives for a target: whether it stands on ground (+0x79).
 struct UnkTeleportFooting_l07e3f0 {

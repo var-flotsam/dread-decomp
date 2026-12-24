@@ -8,6 +8,7 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkPolygonEdges.h"
+#include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -26,14 +27,10 @@ struct UnkUnit110Segment {
     UnkUnit110Vec2 end;
 };
 
-UnkUnit110Vec2 fn_71001261e8(const UnkUnit110Segment* seg, const UnkUnit110Vec2* p);
-
 struct UnkAutclastAction_l3b3e10 {
     u8 pad_0x0[0x18];
     UnkAutclastBody_ovb0088* actor;  // 0x18
 };
-
-bool fn_71003b381c(UnkAutclastAction_l3b3e10* self, u32 edge, const UnkPolygon2D* polygon, const CVector2D* point);
 
 static inline f32 DistSq(const UnkUnit110Vec2& a, const CVector2D& b) {
     f32 dx = a.x - b.x;

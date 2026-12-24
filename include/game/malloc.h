@@ -7,6 +7,8 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkUnit110Segment;
+struct UnkUnit110Vec2;
 struct UnkVec4fE;
 
 namespace base { namespace spatial { struct COBox2D; } }
@@ -65,3 +67,4 @@ bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, co
 bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear, f32 tolerance);
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 bool fn_7100125b70(const UnkVec4fE* a, const UnkVec4fE* b);
+UnkUnit110Vec2 fn_71001261e8(const UnkUnit110Segment* seg, const UnkUnit110Vec2* p);

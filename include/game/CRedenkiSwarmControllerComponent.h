@@ -4,8 +4,11 @@
 // 0x710064eda0-0x710065b9f4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkRedenkiPath_ovb0084;
+struct UnkRedenkiSwarm_ovb0084;
 struct UnkRedenkiNamedList_ovb0084;
 struct UnkSwarmPath_b0012;
 struct UnkZeroVec_b0012;
@@ -22,3 +25,5 @@ void fn_7100656f3c(UnkDaivoSwarm_b0012* self, UnkSwarmPath_b0012* path, const Un
 extern f32 g_unk_7101a5aef8;
 extern bool g_unk_71726fc5b0;
 void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, u32 n);
+bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const base::math::CVector3D* target,
+                   bool flag);

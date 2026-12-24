@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710116dd7c,1844,drafts/game/CInterpolationComponent/fn_710116dd7c.cpp,control flow,46.9,238,lean-r2ki,stack frame 0xf0 vs smaller (orig keeps more values in d13-d15 and separate query slots); rotation case 0 load
+0x710116dd7c,1844,drafts/game/CInterpolationComponent/CInterpolationComponent_Update_l16dd7c.cpp,operations,60.0,184,lanea6,draft: 460 of 461 instructions line up with the original; only the angle blend from the base angle (mode 1) stores x and y as two str where the original has stp (AArch64StorePairSuppress); plus one register there (s7 for s0). Its register names and every other instruction are equal

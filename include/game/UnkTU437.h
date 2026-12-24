@@ -10,6 +10,7 @@
 #include "game/ActionInsertRequest.h"
 #include "types.h"
 
+struct UnkAimTurn_ovb0198g;
 struct UnkAimCtrl_l3525a4;
 struct UnkAim_7100343ca8;
 struct UnkAimKeyListOwner;
@@ -46,9 +47,19 @@ void fn_710034a7b4(UnkAimUpdate_b49* self, f32 value);
 void fn_71003448d4(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
 void fn_71003448ec(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
 f32 fn_71003460ec(UnkAimUpdate_b49* self, void* aim, u32 mode, f32 dt);
-void fn_710034a170(UnkAimUpdate_l351830* self, f32 dt, u32 mode);
+void fn_710034a170(UnkAimUpdate_l351830* self, f32 dt, bool lead);
 void fn_7100343ca8(UnkAim_7100343ca8* self, bool request);
 void fn_7100343eb4(UnkAim_7100343ca8* self);
 bool fn_71003451c8(UnkAimCtrl_l3525a4* ctrl, base::math::Vector3* point);
 f32 fn_7100345464(UnkAimCtrl_l3525a4* ctrl, bool flipped);
 ActionInsertRequest fn_7100346c38(UnkAimUpdate_l351830* self, u32* kind, u32 keep, u32* angle);
+void fn_7100347bd8(UnkAimTurn_ovb0198g* self, f32 angle, f32* out);
+void fn_71003493d8(UnkAimTurn_ovb0198g* self, f32* out, f32 b);
+extern char g_unk_7101a23ca8[];
+// The average translation of each pose track, used as the shooting point's offset from the owner.
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1740;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b174c;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1758;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1764;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1770;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b177c;

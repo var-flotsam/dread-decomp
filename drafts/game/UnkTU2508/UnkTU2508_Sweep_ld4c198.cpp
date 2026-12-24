@@ -9,6 +9,7 @@
 #include "base/RefCounted.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU58.h"
 #include "types.h"
 
 using base::math::Vector3;
@@ -248,7 +249,6 @@ static_assert(sizeof(UnkSweepPrediction_ld4c198) == 0x64, "UnkSweepPrediction_ld
 
 struct UnkSweepTag_ld4c198 {};
 
-f32 fn_7100080e30(UnkGfxFrameSource* timer);
 void fn_7100d4cd3c(UnkSweepPrediction_ld4c198* out, const UnkSweepQuery_ld4c198* query,
                    const UnkSweepBody_ld4c198* body);
 void fn_7100d4d054(void* self, UnkSweepQuery_ld4c198* query, UnkSweepBody_ld4c198* body,

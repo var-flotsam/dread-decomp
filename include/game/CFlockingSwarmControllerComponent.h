@@ -7,6 +7,9 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkController_l6504c0;
+struct UnkMember_l6504c0;
+struct UnkNodeKey_l6504c0;
 struct UnkEntryList_fs;
 struct UnkRedenkiSwarm_b46a2;
 struct UnkArray_fs;
@@ -42,3 +45,4 @@ struct UnkRec12_l738164 {
 // Resizes the list to exactly `n` records.
 void fn_7100738164(base::global::CRntVector<UnkRec12_l738164>* self, u32 n);
 UnkEntryList_fs* fn_7100738c9c(UnkArray_fs* array, u32 index);
+void fn_71007390d0(UnkController_l6504c0* self, UnkMember_l6504c0* member, const UnkNodeKey_l6504c0* key);

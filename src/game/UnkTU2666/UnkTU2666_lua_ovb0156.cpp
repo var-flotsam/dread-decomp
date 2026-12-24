@@ -4,6 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/IsPositionOnScreen.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkProfileSaveArg.h"
 #include "game/UnkRenderManager.h"
@@ -119,7 +120,6 @@ s32 LoadGameEnding(lua_State* L) {
 }  // namespace lua_bind
 
 void fn_710010805c(UnkSoundMgr* self, f32 v);
-void fn_710021a088(UnkRenderManager* self, f32 v);
 
 namespace lua_bind {
 s32 SetGlobalPitch(lua_State* L) {

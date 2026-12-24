@@ -4,8 +4,11 @@
 // 0x71009285e0-0x71009323c0). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/global/CStrId.h"
+#include "base/global/CFilePathStrId.h"
 #include "types.h"
 
+struct UnkMelee;
 struct UnkMeleeActor_l92b738;
 struct UnkMeleeHit_l92b738;
 struct UnkMeleeRequest_l92b738;
@@ -27,3 +30,5 @@ void fn_7100931c34(UnkTokenList_0x70*);
 s32 fn_710092b970(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor, UnkWeakTarget* other, UnkMeleeRequest_l92b738* request, UnkMeleeHit_l92b738* hit);
 bool fn_710092e0a8(UnkMelee2_ovb0041* self, const base::math::CVector3D* pos, UnkMeleeVictim_ovb0041* victim, void* extra, bool meleeable, f32 scale);
 extern UnkMeleeTU g_unk_7172738588 __attribute__((visibility("hidden")));
+const base::global::CStrId* fn_710092dfd4(bool second);
+const base::global::CFilePathStrId& fn_710092f204(UnkMelee* self, s32 kind);

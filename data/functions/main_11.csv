@@ -541,7 +541,7 @@ address,size,name,name_source,subsystem,status
 0x710112a3bc,412,fn_710112a3bc,unknown,game/components?,O
 0x710112a558,1456,fn_710112a558,unknown,game/components?,O
 0x710112ab08,1464,fn_710112ab08,unknown,game/components?,O
-0x710112b0c0,1476,fn_710112b0c0,unknown,game/components?,U
+0x710112b0c0,1476,fn_710112b0c0,unknown,game/components?,m
 0x710112b684,320,fn_710112b684,unknown,game/components?,O
 0x710112b7c4,420,fn_710112b7c4,unknown,game/components?,O
 0x710112b968,4,fn_710112b968,unknown,game/components?,O
@@ -934,7 +934,7 @@ address,size,name,name_source,subsystem,status
 0x71011362e4,36,fn_71011362e4,unknown,game/components?,O
 0x7101136308,8,fn_7101136308,unknown,game/components?,O
 0x7101136310,4,fn_7101136310,unknown,game/components?,O
-0x7101136314,1420,fn_7101136314,unknown,game/components?,U
+0x7101136314,1420,fn_7101136314,unknown,game/components?,O
 0x71011368a0,788,fn_71011368a0,unknown,game/components?,O
 0x7101136bb4,884,fn_7101136bb4,unknown,game/components?,O
 0x7101136f28,4,fn_7101136f28,unknown,game/components?,O
@@ -1039,10 +1039,10 @@ address,size,name,name_source,subsystem,status
 0x710113b6ac,128,CGrabComponent_SetTarget,inferred,game/components?,O
 0x710113b72c,164,CGrabComponent_AddToGrabComponentList,inferred,game/components?,O
 0x710113b7d0,252,CGrabComponent_RemoveFromGrabComponentList,inferred,game/components?,O
-0x710113b8cc,1680,fn_710113b8cc,unknown,game/components?,U
+0x710113b8cc,1680,fn_710113b8cc,unknown,game/components?,O
 0x710113bf5c,260,fn_710113bf5c,unknown,game/components?,O
 0x710113c060,676,fn_710113c060,unknown,game/components?,O
-0x710113c304,1880,fn_710113c304,unknown,game/components?,U
+0x710113c304,1880,fn_710113c304,unknown,game/components?,O
 0x710113ca5c,280,fn_710113ca5c,unknown,game/components?,O
 0x710113cb74,968,fn_710113cb74,unknown,game/components?,M
 0x710113cf3c,484,CGrabComponent_ProbeTargetColliderPosition,inferred,game/components?,O
@@ -1180,7 +1180,7 @@ address,size,name,name_source,subsystem,status
 0x710114be24,4,fn_710114be24,unknown,game/components?,O
 0x710114be28,388,CPositionalSoundComponent_PickRandomSoundPath,inferred,game/components?,O
 0x710114bfac,188,fn_710114bfac,unknown,game/components?,m
-0x710114c068,1456,fn_710114c068,unknown,game/components?,U
+0x710114c068,1456,fn_710114c068,unknown,game/components?,O
 0x710114c618,608,fn_710114c618,unknown,game/components?,O
 0x710114c878,984,CPositionalSoundComponent_ReadProperty,inferred,game/components?,O
 0x710114cc50,128,fn_710114cc50,unknown,game/components?,O

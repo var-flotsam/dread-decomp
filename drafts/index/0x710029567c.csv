@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710029567c,1708,drafts/game/UnkTU365/fn_710029567c.cpp,control flow,5.6,388,lean-r2kh,prologue and frame match; the edge-count loop guard comes after the hoisted setup in ours (original tests it f
+0x710029567c,1708,drafts/game/UnkTU365/UnkTU365_CutEdges_l29567c.cpp,registers or order,89.2,46,lanea6,same 427 instructions; only the order of the float moves and stores where the edge is lengthened (0x57dc-0x5884) and the registers that follow from it differ

@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
@@ -23,7 +24,7 @@ struct UnkNavPolygon_l2a554c {
     }
 };
 
-static inline const CVector2D& EndOf(const UnkSegment2D& segment) {
+inline const CVector2D& EndOf_l2a4e74(const UnkSegment2D& segment) {
     return segment.end;
 }
 
@@ -36,8 +37,8 @@ struct UnkNavPortal_l2a554c {
     CVector2D point_a;
     CVector2D point_b;
 
-    CVector2D PointA() const { return polygon_a ? EndOf(polygon_a->Edge(edge_a)) : point_a; }
-    CVector2D PointB() const { return polygon_b ? EndOf(polygon_b->Edge(edge_b)) : point_b; }
+    CVector2D PointA() const { return polygon_a ? EndOf_l2a4e74(polygon_a->Edge(edge_a)) : point_a; }
+    CVector2D PointB() const { return polygon_b ? EndOf_l2a4e74(polygon_b->Edge(edge_b)) : point_b; }
 };
 
 bool fn_71002a554c(const UnkNavPortal_l2a554c* a, const UnkNavPortal_l2a554c* b);
@@ -54,16 +55,16 @@ struct UnkPortalList_l2a4e74 {
 };
 
 // Whether v lies within a unit of target.
-static inline bool Within(f32 v, f32 target) {
+inline bool Within_l2a4e74(f32 v, f32 target) {
     return v - 1.0f <= target && v + 1.0f >= target;
 }
 
-static inline bool IsNear(const CVector2D& p, const CVector2D& q) {
-    return Within(p.x, q.x) && Within(p.y, q.y);
+inline bool IsNear_l2a4e74(const CVector2D& p, const CVector2D& q) {
+    return Within_l2a4e74(p.x, q.x) && Within_l2a4e74(p.y, q.y);
 }
 
 // Scales (x, y) to unit length, unless it is zero.
-static inline void Normalize(f32& x, f32& y) {
+inline void Normalize_l2a4e74(f32& x, f32& y) {
     f32 length = sqrtf(x * x + y * y);
     if (length != 0.0f) {
         f32 inv = 1.0f / length;
@@ -75,46 +76,47 @@ static inline void Normalize(f32& x, f32& y) {
 // The angle (0 to 2 pi) from the segment's start to the point `far()` gives, swept round the segment's end
 // in the direction of its normal.
 template <class Far>
-static inline f32 TurnAngle(const UnkSegment2D& segment, const UnkVec2Result& normal, Far far) {
+inline f32 TurnAngle_l2a4e74(const UnkSegment2D& segment, const UnkVec2Result& normal, Far far) {
     f32 back_x = segment.start.x - segment.end.x;
     f32 back_y = segment.start.y - segment.end.y;
-    Normalize(back_x, back_y);
+    Normalize_l2a4e74(back_x, back_y);
     CVector2D p = far();
     f32 out_x = p.x - segment.end.x;
     f32 out_y = p.y - segment.end.y;
-    Normalize(out_x, out_y);
+    Normalize_l2a4e74(out_x, out_y);
     f32 cosine = back_x * out_x + back_y * out_y;
-    f32 clamped = cosine > -1.0f ? (!(cosine >= 1.0f) ? cosine : 1.0f) : -1.0f;
+    f32 clamped = !(cosine <= -1.0f) ? (!(cosine >= 1.0f) ? cosine : 1.0f) : -1.0f;
     f32 angle = acosf(clamped);
     if (out_x * normal.x + out_y * normal.y < 0.0f)
         angle = 6.2831855f - angle;
     return angle;
 }
 
-UnkPortalNode_l2a4e74* fn_71002a4e74(const void* generator, const UnkNavPolygon_l2a554c* polygon, u32 edge,
+UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkNavPolygon_l2a554c* polygon, u32 edge,
                                      u32 next_edge, const CVector2D* from, const CVector2D* to,
-                                     const UnkPortalList_l2a4e74* portals, const UnkNavPortal_l2a554c* exclude) {
+                                     const UnkPortalList_l2a4e74* portals, const UnkNavPortal_l2a554c* exclude, bool) {
     UnkPortalNode_l2a4e74* best = nullptr;
     if (polygon) {
-        UnkSegment2D segment(*from, EndOf(polygon->Edge(edge)));
+        UnkSegment2D segment(*from, EndOf_l2a4e74(polygon->Edge(edge)));
         UnkVec2Result normal = fn_7100125e78(&segment);
-        f32 best_angle = TurnAngle(segment, normal, [&] { return EndOf(polygon->Edge(next_edge)); });
+        f32 best_angle = TurnAngle_l2a4e74(segment, normal, [&] { return EndOf_l2a4e74(polygon->Edge(next_edge)); });
         for (UnkPortalNode_l2a4e74* node = portals->head; node; node = node->next) {
             if (exclude && fn_71002a554c(exclude, node))
                 continue;
-            f32 angle;
             if (node->polygon_a == polygon && node->edge_a == edge) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
-                angle = TurnAngle(segment, normal, [&] { return node->PointB(); });
+                f32 angle = TurnAngle_l2a4e74(segment, normal, [&] { return node->PointB(); });
+                if (best_angle >= angle) {
+                    best_angle = angle;
+                    best = node;
+                }
             } else if (node->polygon_b == polygon && node->edge_b == edge) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
-                angle = TurnAngle(segment, normal, [&] { return node->PointA(); });
-            } else {
-                continue;
-            }
-            if (angle <= best_angle) {
-                best_angle = angle;
-                best = node;
+                f32 angle = TurnAngle_l2a4e74(segment, normal, [&] { return node->PointA(); });
+                if (best_angle >= angle) {
+                    best_angle = angle;
+                    best = node;
+                }
             }
         }
     } else {
@@ -123,19 +125,20 @@ UnkPortalNode_l2a4e74* fn_71002a4e74(const void* generator, const UnkNavPolygon_
             if (exclude && fn_71002a554c(exclude, node))
                 continue;
             UnkSegment2D segment(*from, *to);
-            f32 angle;
-            if (IsNear(node->PointA(), *to)) {
+            if (IsNear_l2a4e74(node->PointA(), *to)) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
-                angle = TurnAngle(segment, normal, [&] { return node->PointB(); });
-            } else if (IsNear(node->PointB(), *to)) {
+                f32 angle = TurnAngle_l2a4e74(segment, normal, [&] { return node->PointB(); });
+                if (best_angle >= angle) {
+                    best_angle = angle;
+                    best = node;
+                }
+            } else if (IsNear_l2a4e74(node->PointB(), *to)) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
-                angle = TurnAngle(segment, normal, [&] { return node->PointA(); });
-            } else {
-                continue;
-            }
-            if (angle <= best_angle) {
-                best_angle = angle;
-                best = node;
+                f32 angle = TurnAngle_l2a4e74(segment, normal, [&] { return node->PointA(); });
+                if (best_angle >= angle) {
+                    best_angle = angle;
+                    best = node;
+                }
             }
         }
     }

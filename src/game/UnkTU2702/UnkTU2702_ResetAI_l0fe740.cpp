@@ -20,6 +20,7 @@
 #include "game/UnkTU108.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -30,7 +31,6 @@ using base::global::CStrId;
 
 struct UnkScenarioIdList_ovb0097;
 struct UnkStruct_7101176ea8;
-u64 fn_71002a6bdc(u32 value);
 void fn_71004db7f8();
 
 // Past the last element.

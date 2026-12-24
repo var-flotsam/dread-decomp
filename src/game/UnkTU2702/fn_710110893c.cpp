@@ -10,6 +10,7 @@
 #include "base/math/CVector.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CFXComponent.h"
+#include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU134.h"
@@ -22,7 +23,6 @@ using base::global::CFilePathStrId;
 using base::math::CVector3D;
 
 struct UnkMelee;
-const CFilePathStrId& fn_710092f204(UnkMelee* self, s32 kind);
 
 struct UnkSwitchObject;
 

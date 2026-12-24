@@ -23,7 +23,6 @@
 #include "game/UnkTypedValue.h"
 
 struct UnkTree_9cf440;
-void fn_71009d4418(void* root, UnkTree_9cf440* tree);
 
 // An entry registered with its root (fn_71009d4418 adds it, fn_71009d3dc4 removes it).
 struct UnkPickEntry_ovb0094 {
@@ -141,7 +140,6 @@ void CPickableItemComponent_RemoveEntriesWithFlaggedTargets(UnkPickItem_ovb0094*
 struct UnkEntityState;
 struct UnkStruct_71002334fc;
 struct UnkSpawnGroupKey;
-extern base::global::CStrId g_unk_717273ffc8 __attribute__((visibility("hidden")));
 
 struct UnkPickTimed_ovb0094;
 void fn_71009cd8e0(UnkPickTimed_ovb0094* self, f32 dt);

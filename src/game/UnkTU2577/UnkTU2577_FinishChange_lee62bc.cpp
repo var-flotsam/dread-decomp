@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"
+#include "game/CChozoCommanderAIComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -100,7 +101,6 @@ struct UnkUiManager_lee62bc {
 struct UnkBitMaskHolder_b47a3;
 struct UnkCommanderAI_l450950;
 void fn_7100faced0(UnkBitMaskHolder_b47a3* self, u32 bit, bool set);
-void fn_7100450950(UnkCommanderAI_l450950* self);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 void fn_7100eea25c(char* p0);
 

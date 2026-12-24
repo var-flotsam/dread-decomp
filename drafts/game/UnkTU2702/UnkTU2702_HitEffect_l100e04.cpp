@@ -16,6 +16,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CCharacterMovement.h"
+#include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkActor.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
@@ -49,7 +50,6 @@ struct UnkBvhShape;
 bool fn_7100d58cfc(UnkSet_58cfc* self, const UnkBox_58cfc* box, void* arg, u32 flags);
 bool fn_7100d58958(UnkShape_58958* shape, const UnkXform_58958* xf, UnkSet_58958* set, const CVector2D* delta,
                    u32 mask, void* arg);
-bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const CVector2D* delta, void* arg);
 
 extern void* g_unk_7101a2e230[];  // vtable of the visitor that keeps every hit
 __attribute__((visibility("hidden"))) extern const u8 g_unk_710164cf5c[];  // the circle's source

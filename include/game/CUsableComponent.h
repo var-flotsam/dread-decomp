@@ -3,8 +3,10 @@
 // CUsableComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1607,
 // 0x7100a9bc70-0x7100aa4b74). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkUsable_laa0810;
 struct UnkUsable_laa1b08;
 struct UnkUser_laa1b08;
 struct CBlackboard;
@@ -57,3 +59,5 @@ extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));  // Th
 bool fn_7100aa1098(UnkUsable_A5_b73* self, UnkWeakTarget* target);
 void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);
 bool fn_7100aa1b08(UnkUsable_laa1b08* self, UnkUser_laa1b08* user, const char* const* level);
+void fn_7100aa0810(UnkUsable_laa0810* self, const base::global::CStrId* prefix, base::global::CStrId* side,
+                   base::global::CStrId* animation_id);

@@ -8,3 +8,4 @@
 struct UnkRenderManager;
 struct UnkSceneNode;
 bool fn_7100219a34(UnkRenderManager* self, UnkSceneNode* entry);
+void fn_710021a088(UnkRenderManager* self, f32 v);

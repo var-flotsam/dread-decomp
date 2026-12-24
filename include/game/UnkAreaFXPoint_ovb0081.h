@@ -15,3 +15,9 @@ struct UnkAreaFXPoint_ovb0081 {
         ((a_u32_ovb0081*)this)[1] = ((const a_u32_ovb0081*)&r)[1];
     }
 };
+
+// The points for two targets (fn_71007fe090).
+struct UnkAreaFXPointPair_ovb0081 {
+    UnkAreaFXPoint_ovb0081 first;
+    UnkAreaFXPoint_ovb0081 second;
+};

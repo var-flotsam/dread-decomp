@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
@@ -110,7 +111,6 @@ struct UnkSegmentQuery_l632aac {
 
 struct UnkBvhTree;
 struct UnkBvhShape;
-bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const CVector2D* delta, void* arg);
 
 // The registry of diving actors (UnkManager_71726af468 +0x80).
 struct UnkNearestRegistry_A4_b71;
