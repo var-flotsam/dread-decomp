@@ -14,7 +14,8 @@
 template <class V>
 struct UnkNavLoadMap;
 struct UnkNavLoadPathRecord;
-void fn_710027fb10(UnkNavLoadMap<base::global::CRntVector<UnkNavLoadPathRecord>>* self);  // empties a map
+using UnkNavLoadRecordMap = UnkNavLoadMap<base::global::CRntVector<UnkNavLoadPathRecord>>;
+void fn_710027fb10(UnkNavLoadRecordMap* self);  // empties a map
 
 struct UnkOwner_71002b3828;
 
@@ -115,10 +116,13 @@ struct NamedEntry {
 
     NamedEntry(CStrId* key, V* value) : state(2) { ref = Ref{key, value}; }
     inline ~NamedEntry() {
-        if (state == 2) {
-        } else if (state == 1) {
+        switch (state) {
+        case 1:
             owned.~Owned();
-        } else {
+            break;
+        case 2:
+            break;
+        default:
             return;
         }
         state = 0;
@@ -159,7 +163,7 @@ struct Owner {
     u8 pad_0x20[0x130];
     u32 stage_count;  // 0x150
     u8 pad_0x154[0x1c];
-    bool active;  // 0x170
+    bool field_0x170;
     u8 pad_0x171[0x17];
     Array<Link> links;  // 0x188
 };
@@ -206,7 +210,7 @@ static inline void TrackRecords(void* group, const navmesh_item_stage::Array<nav
 void fn_71009c5d6c(UnkSource* src) {
     using namespace navmesh_item_stage;
     Stage* self = reinterpret_cast<Stage*>(src);
-    if (!self->owner->active)
+    if (!self->owner->field_0x170)
         return;
     for (Item* item : self->items)
         fn_71002b3aa0(reinterpret_cast<UnkOwner_71002b3828*>(item), false, &self->owner->named->name);

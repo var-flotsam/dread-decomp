@@ -16,6 +16,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/CSoundSystem.h"
@@ -51,12 +52,15 @@
 #include "game/UnkTU2726.h"
 #include "game/UnkTU2728.h"
 #include "game/UnkTU2730.h"
+#include "game/UnkTU2733.h"
 #include "game/UnkTU2737.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2768.h"
+#include "game/UnkTU287.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTU441.h"
 #include "game/UnkTunableLabelView_b0266.h"
 #include "game/nn/time.h"
 #include "game/sound/CMusicManager.h"
@@ -72,9 +76,11 @@ using base::input::UnkRumbleManager;
 struct UnkCamComp7_ovb5;
 struct UnkGuiComposition_ovb0090;
 struct UnkMapCallback_ovb0090;
+struct UnkMinimapVec3;
 struct UnkResourceGroup;
 struct UnkRush_b0195;
 struct UnkSoundMgr;
+struct UnkStruct_710020a5a0;
 struct UnkStruct_71011ebdb4;
 struct UnkUserDataOwner;
 
@@ -179,6 +185,9 @@ struct UnkGuardedId_ovb0168 {
 extern UnkGuardedId_ovb0168 g_unk_7172a0b900 __attribute__((visibility("hidden")));
 extern CRntString g_unk_7172a0b978 __attribute__((visibility("hidden")));
 
+// The language the items were made for.
+extern s32 g_unk_7101cb51b0 __attribute__((visibility("hidden")));
+
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 // Returns a flag: the caller tests it as a bool (the lifted scaffolding gives it a u32 result).
@@ -229,6 +238,63 @@ static UnkMenuItem_l187f44* s_items[2] asm("unk_7172a0b8f0");
 // The same two items under the name the unit's other sources (its destructor, the code that makes the items) reach
 // them by, until those are in this file too.
 extern UnkMenuItem_l187f44* g_unk_7172a0b8f0[2] __attribute__((alias("unk_7172a0b8f0"), visibility("hidden")));
+
+static inline UnkLanguage* Language_l186a80() {
+    UnkLanguage* language = g_unk_7101d47358;
+    if (!language) {
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
+        fn_710119c020(language);
+        g_unk_7101d47358 = language;
+    }
+    return language;
+}
+
+static inline UnkMenuItem_l187f44* CreateItem_l186a80(const CFilePathStrId* path) {
+    UnkRenderManager* manager = g_unk_7101d47300;
+    UnkQuadNode_ovb0259* created = nullptr;
+    fn_710035d9e0(manager->field_0x218, path, &created, &g_empty_str_id);
+    fn_7100219ae0(manager, reinterpret_cast<UnkSceneNode*>(created), 2);
+    return reinterpret_cast<UnkMenuItem_l187f44*>(created);
+}
+
+static inline void CreateItems_l186a80(const CFilePathStrId* game_over, const CFilePathStrId* escape) {
+    s_items[0] = CreateItem_l186a80(game_over);
+    s_items[1] = CreateItem_l186a80(escape);
+}
+
+// Hides an item and places it.
+static inline void PlaceItem_l186a80(UnkMenuItem_l187f44*& item, const base::math::CVector2D* scale) {
+    fn_710020ac34(&item->toggle, false);
+    fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(&item->toggle), scale);
+    fn_710020ad90(&item->toggle, -2004);
+    base::math::Vector3 position(0.0f, -0.25f, 0.0f);
+    fn_710020a4c4(&item->toggle, reinterpret_cast<const UnkMinimapVec3&>(position));
+    fn_710019c564(item->holder->camera, 1.0f, 1.0f, 1.0f, 0.0f);
+}
+
+// Creates the two render items from the pictures of the current language, hidden.
+void fn_7101186a80() {
+    g_unk_7101cb51b0 = fn_710119c9f4(Language_l186a80());
+    switch (g_unk_7101cb51b0) {
+    case 2:
+    case 8:
+        CreateItems_l186a80(&s_game_over_sp, &s_escape_sp);
+        break;
+    case 9:
+        CreateItems_l186a80(&s_game_over_fr, &s_escape_fr);
+        break;
+    case 14:
+        CreateItems_l186a80(&s_game_over_ru, &s_escape_ru);
+        break;
+    default:
+        CreateItems_l186a80(&s_game_over, &s_escape);
+        break;
+    }
+
+    base::math::CVector2D scale = {0.64f, 0.16f};
+    PlaceItem_l186a80(s_items[0], &scale);
+    PlaceItem_l186a80(s_items[1], &scale);
+}
 
 static inline void AddLabel_l187000(UnkGuiRoot* root, UnkGuiDisplayObject* object, const CStrId& name) {
     object->vf_0x18();

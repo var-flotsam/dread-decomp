@@ -1,6 +1,6 @@
-// base::reflection::CClass's unit (72): for each parameter type of a reflected function, takes the next given
-// argument when it has a type; otherwise adds a default value, the parameter type and (when the function has
-// parameter attributes) a copy of the parameter's attributes. Names and layouts are placeholders.
+// base::reflection::CClass's unit (72): for each type of the owner's vector, appends the next given value when it has a
+// type; otherwise appends an empty value and the type and, when the owner's slot 0x60 gives more than 0, a copy of
+// the property arrays its slot 0x50 gives for the index. Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -18,7 +18,7 @@ using base::reflection::UnkReflValue;
 void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other);
 void fn_7100094fc0(void* self, void* owner, void* x2);
 
-namespace refl_init_params_l094fc0 {
+namespace unk_l094fc0 {
 struct UnkArgValue : UnkReflValue {
     UnkArgValue() {
         data = nullptr;
@@ -30,9 +30,9 @@ struct UnkArgValue : UnkReflValue {
     ~UnkArgValue() { fn_71000a1c60(this); }
 };
 
-struct UnkParamAttrs;
+struct UnkProperties_l094fc0;
 
-struct UnkOwnerFunction {
+struct UnkOwner_l094fc0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -43,21 +43,21 @@ struct UnkOwnerFunction {
     virtual void vf_0x38();
     virtual void vf_0x40();
     virtual void vf_0x48();
-    virtual const UnkParamAttrs* vf_0x50(u32 index);
+    virtual const UnkProperties_l094fc0* vf_0x50(u32 index);
     virtual void vf_0x58();
     virtual s32 vf_0x60();
-    CRntVector<const CType*> params;
+    CRntVector<const CType*> types;
 };
 
-struct UnkFunctionEx {
+struct UnkSelf_l094fc0 {
     void* vtable;
-    CRntVector<const CType*> params;
+    CRntVector<const CType*> types;
     u8 pad_0x30[0xc0 - 0x30];
     CRntVector<UnkArgValue> values;
-    UnkReflValue value;
-    CRntVector<void*> attrs;
+    UnkReflValue field_0xe8;
+    CRntVector<void*> field_0x100;
 };
-static_assert(__builtin_offsetof(UnkFunctionEx, attrs) == 0x100, "layout");
+static_assert(__builtin_offsetof(UnkSelf_l094fc0, field_0x100) == 0x100, "layout");
 
 struct UnkValueList {
     UnkArgValue* data;
@@ -66,8 +66,8 @@ struct UnkValueList {
 
 }
 
-static inline void AppendValue(CRntVector<refl_init_params_l094fc0::UnkArgValue>& values,
-                               const refl_init_params_l094fc0::UnkArgValue& value) {
+static inline void AppendValue(CRntVector<unk_l094fc0::UnkArgValue>& values,
+                               const unk_l094fc0::UnkArgValue& value) {
     u32 n = values.count;
     u32 new_capacity = values.capacity;
     if (new_capacity <= n && values.step != 0)
@@ -76,28 +76,28 @@ static inline void AppendValue(CRntVector<refl_init_params_l094fc0::UnkArgValue>
         for (;;) {
         }
     values.Reserve(new_capacity);
-    new (&values.data[values.count]) refl_init_params_l094fc0::UnkArgValue(value);
+    new (&values.data[values.count]) unk_l094fc0::UnkArgValue(value);
     ++values.count;
 }
 
-using namespace refl_init_params_l094fc0;
+using namespace unk_l094fc0;
 
 namespace {
-struct UnkParamAttrValues : UnkPropertyArrays {
-    UnkParamAttrValues(const UnkParamAttrValues& other) { fn_7100095d68(this, &other); }
+struct UnkPropertyArraysCopy : UnkPropertyArrays {
+    UnkPropertyArraysCopy(const UnkPropertyArraysCopy& other) { fn_7100095d68(this, &other); }
 };
 
-struct UnkParamAttrTarget {
-    const CType* default_type;
-    u32 target;
+struct UnkPropertyTail {
+    const CType* field_0x0;
+    u32 field_0x8;
 
-    UnkParamAttrTarget() : default_type(nullptr), target(0) {}
-    UnkParamAttrTarget(const UnkParamAttrTarget& other) = default;
+    UnkPropertyTail() : field_0x0(nullptr), field_0x8(0) {}
+    UnkPropertyTail(const UnkPropertyTail& other) = default;
 };
 
-struct UnkOwnedParamAttrs : UnkParamAttrValues, UnkParamAttrTarget {
-    UnkOwnedParamAttrs(const UnkOwnedParamAttrs& other) : UnkParamAttrValues(other), UnkParamAttrTarget(other) {}
-    ~UnkOwnedParamAttrs() {
+struct UnkOwnedProperties : UnkPropertyArraysCopy, UnkPropertyTail {
+    UnkOwnedProperties(const UnkOwnedProperties& other) : UnkPropertyArraysCopy(other), UnkPropertyTail(other) {}
+    ~UnkOwnedProperties() {
         if (ids)
             for (u64 i = 0; i < count; ++i)
                 ids[i].~CStrId();
@@ -111,29 +111,29 @@ struct UnkOwnedParamAttrs : UnkParamAttrValues, UnkParamAttrTarget {
             allocator->Free(values);
     }
 };
-static_assert(sizeof(UnkOwnedParamAttrs) == 0x38, "layout");
+static_assert(sizeof(UnkOwnedProperties) == 0x38, "layout");
 
 }
 
 void fn_7100094fc0(void* self_ptr, void* owner_ptr, void* args_ptr) {
-    UnkFunctionEx* self = static_cast<UnkFunctionEx*>(self_ptr);
-    UnkOwnerFunction* owner = static_cast<UnkOwnerFunction*>(owner_ptr);
+    UnkSelf_l094fc0* self = static_cast<UnkSelf_l094fc0*>(self_ptr);
+    UnkOwner_l094fc0* owner = static_cast<UnkOwner_l094fc0*>(owner_ptr);
     UnkValueList* args = static_cast<UnkValueList*>(args_ptr);
 
-    CRntVector<const CType*> types(owner->params);
+    CRntVector<const CType*> types(owner->types);
     self->values.Reserve(args->count);
     UnkArgValue* arg = args->data;
     const u32 given_count = args->count;
-    const s32 attr_count = owner->vf_0x60();
+    const s32 value_0x60 = owner->vf_0x60();
     const UnkArgValue* const given_end = arg + given_count;
     u32 i = 0;
     for (const CType* type : types) {
         if (arg == given_end || !arg->type) {
             AppendValue(self->values, UnkArgValue());
-            self->params.PushBack(type);
-            if (attr_count > 0) {
-                UnkOwnedParamAttrs attrs(*reinterpret_cast<const UnkOwnedParamAttrs*>(owner->vf_0x50(i)));
-                self->attrs.PushBack(&attrs);
+            self->types.PushBack(type);
+            if (value_0x60 > 0) {
+                UnkOwnedProperties copy(*reinterpret_cast<const UnkOwnedProperties*>(owner->vf_0x50(i)));
+                self->field_0x100.PushBack(&copy);
             }
         } else {
             AppendValue(self->values, *arg);

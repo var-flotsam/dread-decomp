@@ -1,4 +1,4 @@
-// Unit 1428 of tools/tu_map.py: adds to the velocity a direction, turned by the side of the contact, times a speed
+// Unit 1428 of tools/tu_map.py: adds to the velocity a direction, with the sign of the contact's float at +0x2c, times a speed
 // eased between two limits over time; near the higher end of some polygons' edges the push takes the sign of the
 // touched actor's third axis. Names and layouts are placeholders.
 #include <math.h>
@@ -64,7 +64,7 @@ struct UnkContact_l944ca0 {
     u32 edge;  // 0x10
     CVector3D point;  // 0x14
     u8 pad_0x20[0x2c - 0x20];
-    f32 side;  // 0x2c
+    f32 field_0x2c;
 
     UnkCollider_l944ca0* Collider() const { return object ? object->collider : nullptr; }
 };
@@ -155,10 +155,10 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
     f32 min = self->config->min;
     f32 max = self->config->max;
     f32 eased = Saturate(progress);
-    s32 side = Sign(self->contact.side);
+    s32 sign = Sign(self->contact.field_0x2c);
     f32 speed = min + eased * (max - min);
     CVector3D push = *dir;
-    push = Scaled(push, side);
+    push = Scaled(push, sign);
 
     if (UnkCollider_l944ca0* collider = self->contact.Collider()) {
         UnkCollisionComponent_l944ca0* component = collider->component;

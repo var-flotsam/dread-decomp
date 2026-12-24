@@ -1,5 +1,5 @@
-// CEnemyMovement unit: limits a move from `from` to `to`, stopping at the path's ends, at the
-// player's collision or where the navigation's rule says. Names and layouts are placeholders.
+// CEnemyMovement unit: limits a move from `from` to `to`, stopping at the ends of the AI's
+// path, at the player's collision or where a virtual the navigation leads to says. Names and layouts are placeholders.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -29,19 +29,19 @@ struct UnkLayered_58e24;
 struct UnkBox_58e24;
 bool fn_7100d58e24(UnkLayered_58e24* obj, const UnkBox_58e24* box, void* arg, u32 flags);
 
-struct UnkPathSettings_l0c9574 {
+struct UnkStruct_l0c9574 {
     u8 pad_0x0[0xb0];
-    bool open_ends;  // 0xb0
+    bool field_0xb0;
     f32 margin;  // 0xb4
 };
 
-struct UnkPath_l0c9574 {
+struct UnkAI_l0c9574 {
     u8 pad_0x0[0x70];
     u32 count;  // 0x70
     u8 pad_0x74[0x20];
     u8 closed;  // 0x94
     u8 pad_0x95[0x1610 - 0x95];
-    UnkPathSettings_l0c9574* settings;  // 0x1610
+    UnkStruct_l0c9574* field_0x1610;  // 0x1610
 
     bool HasSegment() const {
         u32 n = count;
@@ -54,14 +54,14 @@ struct UnkEnemyOwner_l0c9574 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
-    UnkPath_l0c9574* path;  // 0x240
+    UnkAI_l0c9574* path;  // 0x240
 };
 
 struct UnkEnemyMovement_l0c9574 {
     u8 pad_0x0[0x30];
     UnkEnemyOwner_l0c9574* owner;  // 0x30
     u8 pad_0x38[0x6fc - 0x38];
-    bool limited;  // 0x6fc
+    bool field_0x6fc;
 };
 
 struct UnkPlayer_l0c9574 {
@@ -71,7 +71,7 @@ struct UnkPlayer_l0c9574 {
     UnkPlayerMovementCache* movement;  // 0x200
 };
 
-struct UnkMoveRule_l0c9574 {
+struct UnkMoveCheck_l0c9574 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -85,23 +85,23 @@ struct UnkMoveRule_l0c9574 {
     virtual void vf_0x50();
     virtual bool vf_0x58(const CVector3D* from, const CVector3D* to, CVector3D* target);
 };
-struct UnkMoveRuleSlot_l0c9574 {
+struct UnkMoveCheckSlot_l0c9574 {
     u8 pad_0x0[0x10];
-    UnkMoveRule_l0c9574* rule;  // 0x10
+    UnkMoveCheck_l0c9574* field_0x10;
 };
 
 struct UnkSegmentQuery_l0c9574 {
     void** vtable;
     UnkHit_ld5b268 hit;
-    bool found;  // 0x50
+    bool field_0x50;
     u32 field_0x54;
-    base::math::Vector3 origin;  // 0x58
+    base::math::Vector3 field_0x58;
     u64 field_0x68;
 
     explicit UnkSegmentQuery_l0c9574(const base::math::Vector3& o) {
         vtable = g_unk_7101a20fa8 + 2;
-        found = false;
-        origin = o;
+        field_0x50 = false;
+        field_0x58 = o;
         field_0x68 = 0;
     }
     ~UnkSegmentQuery_l0c9574() { vtable = g_unk_7101a20ed8 + 2; }
@@ -133,7 +133,7 @@ static inline bool IgnoresCantFallTrack(UnkEnemyOwner_l0c9574* owner) {
     return animation && fn_710117b348(animation, CCharClassIgnoreCantFallTrack::refl_GetClass());
 }
 
-static inline base::reflection::ReflectedObject* AsComponent(UnkPath_l0c9574* path) {
+static inline base::reflection::ReflectedObject* AsComponent(UnkAI_l0c9574* path) {
     return reinterpret_cast<base::reflection::ReflectedObject*>(path);
 }
 
@@ -141,14 +141,14 @@ static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D
                                  CVector3D& target) {
     if (IgnoresCantFallTrack(self->owner))
         return false;
-    UnkPath_l0c9574* path = self->owner->path;
-    if (!path || !path->settings || path->settings->open_ends ||
+    UnkAI_l0c9574* path = self->owner->path;
+    if (!path || !path->field_0x1610 || path->field_0x1610->field_0xb0 ||
         fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)) || !path->HasSegment())
         return false;
-    UnkPath_l0c9574* current = self->owner->path;
+    UnkAI_l0c9574* current = self->owner->path;
     f32 margin = 0.0f;
-    if (current && current->settings)
-        margin = current->settings->margin;
+    if (current && current->field_0x1610)
+        margin = current->field_0x1610->margin;
     f32 dx = to->x - from->x;
     if (dx > 0) {
         base::math::Vector3 end = fn_71010fc154(AsComponent(current));
@@ -175,12 +175,12 @@ static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D
 }
 
 bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const CVector3D* to, CVector3D* out) {
-    if (!self->limited)
+    if (!self->field_0x6fc)
         return true;
     CVector3D target;
     Assign(target, *to);
 
-    bool unchanged = false;
+    bool result = false;
     if (!StopAtPathEnd(self, from, to, target)) {
         UnkPlayer_l0c9574* player = reinterpret_cast<UnkPlayer_l0c9574*>(fn_7100dec788(g_unk_7101d47310));
         if (player && player->life && !fn_7101161088(player->life) && player->movement) {
@@ -195,22 +195,22 @@ bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const 
                 UnkSegmentQuery_l0c9574 query(base::math::Vector3(start.x, start.y, 0.0f));
                 if (fn_7100d58e24(static_cast<UnkLayered_58e24*>(body),
                                   reinterpret_cast<const UnkBox_58e24*>(&segment), &query, 2)) {
-                    if (query.found)
+                    if (query.field_0x50)
                         Assign(target, CVector3D{query.hit.point.x, query.hit.point.y, from->z});
                     else
                         Assign(target, CVector3D{wanted.x, wanted.y, from->z});
                 }
             }
         }
-        unchanged = true;
-        if (UnkPath_l0c9574* path = self->owner->path) {
+        result = true;
+        if (UnkAI_l0c9574* path = self->owner->path) {
             if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(path))) {
-                UnkMoveRuleSlot_l0c9574* slot = *static_cast<UnkMoveRuleSlot_l0c9574**>(navigation->field_0xb0);
-                if (slot && slot->rule)
-                    unchanged = slot->rule->vf_0x58(from, to, &target);
+                UnkMoveCheckSlot_l0c9574* slot = *static_cast<UnkMoveCheckSlot_l0c9574**>(navigation->field_0xb0);
+                if (slot && slot->field_0x10)
+                    result = slot->field_0x10->vf_0x58(from, to, &target);
             }
         }
     }
     Assign(*out, target);
-    return unchanged;
+    return result;
 }

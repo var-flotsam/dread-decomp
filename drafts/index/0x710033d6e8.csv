@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710033d6e8,1304,drafts/game/CAbilitySpeedBooster/fn_710033d6e8.cpp,calls,6.0,303,sib-cloud-1,35 calls vs 25 (inlined tail/class-check duplicated); loop/branch layout differs; opcodes 50% in order
+0x710033d6e8,1304,drafts/game/CAbilitySpeedBooster/CAbilitySpeedBooster_CheckContacts_l33d6e8.cpp,control flow,39.6,187,lanec15,all matches but the facing test of modes 2 and 3 and the blocks after it

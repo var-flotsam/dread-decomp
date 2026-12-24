@@ -1,5 +1,5 @@
-// Unit 2562 of tools/tu_map.py: builds a smooth path through at least three points: control points along the tangent
-// between each point's neighbours (scaled by `tension`), and the path's length. Names and layouts are placeholders.
+// Unit 2562 of tools/tu_map.py: builds a path through at least three points: two control points at each inner one, along the line
+// between its neighbours and scaled by `tension`, and the summed distances between the points. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

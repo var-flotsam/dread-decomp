@@ -1,5 +1,5 @@
-// CCreditsMode::CTunableCredits unit: steps a GUI position by whole pixels, nudging it until the frame's
-// pixel grid cell really changes. Names and layouts are placeholders.
+// CCreditsMode::CTunableCredits unit: steps a position by whole units of the space fn_71011b80b8 takes it to, nudging
+// each result until it falls in another cell of the frame's grid. Names and layouts are placeholders.
 #include <math.h>
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
@@ -52,7 +52,7 @@ UnkLabelVec2 fn_7101183ab0(UnkLabelVec2 pos, s32 dx, s32 dy, s32 key) {
         const f32 limit_x = dx > 0 ? 9999.0f : -9999.0f;
         Assign(result, fn_71011b8078(key, scaled));
 
-        // The pixel the position started in.
+        // The cell the position started in.
         UnkLabelVec2 start = fn_71011b810c(key, pos);
         UnkGuiFrame* frame = fn_71011b7a4c(root, key);
         const f32 across = start.x + start.x - 1.0f;
@@ -63,7 +63,7 @@ UnkLabelVec2 fn_7101183ab0(UnkLabelVec2 pos, s32 dx, s32 dy, s32 key) {
         const f32 start_column = floorf(across * scale);
         const f32 start_row = floorf(down * scale);
 
-        // Nudges the new position until it lies in another pixel.
+        // Nudges the new position until it lies in another cell.
         UnkLabelVec2 now(0.0f, 0.0f);
         s32 nudged;
         do {

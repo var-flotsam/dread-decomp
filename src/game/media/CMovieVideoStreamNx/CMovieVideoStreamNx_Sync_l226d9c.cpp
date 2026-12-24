@@ -1,4 +1,4 @@
-// Unit 333 (media::CMovieVideoStreamNx): checks a frame's time against a clock, counting the late ones and flagging
+// Unit 333 (stored::CMovieVideoStreamNx): checks a frame's time against a clock, counting the late ones and flagging
 // the ones that are far early. Names and layouts are placeholders.
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
@@ -29,7 +29,7 @@ struct UnkMovieVideoStreamNx_l226d9c {
 
 struct UnkMovieVideoStreamNx_l226b70;
 
-static const s64 kSyncWindow = 40000;
+static const s64 kWindow = 40000;
 
 bool fn_7100226d9c(UnkMovieVideoStreamNx_l226b70* stream, s64 time, bool* farEarly) {
     UnkMovieVideoStreamNx_l226d9c* self = reinterpret_cast<UnkMovieVideoStreamNx_l226d9c*>(stream);
@@ -43,23 +43,23 @@ bool fn_7100226d9c(UnkMovieVideoStreamNx_l226b70* stream, s64 time, bool* farEar
                       0x7fffffffffffffff);
     }
     s64 now = fn_7100080b7c(g_unk_7101d47328);
-    s64 media = self->field_0xc20;
+    s64 stored = self->field_0xc20;
     s64 due;
     s64 clockTime = 0;
-    if (fn_71002207e8(reinterpret_cast<UnkMovieClock_b50*>(self->field_0x30->field_0xae0), media, &clockTime, true)) {
+    if (fn_71002207e8(reinterpret_cast<UnkMovieClock_b50*>(self->field_0x30->field_0xae0), stored, &clockTime, true)) {
         due = clockTime;
     } else {
-        due = clockTime = media - self->field_0xc50 + now;
+        due = clockTime = stored - self->field_0xc50 + now;
     }
     s64 late = now - due;
     self->field_0xc38 = -late;
     self->field_0xc50 = self->field_0xc20;
     bool result;
-    if (late > kSyncWindow) {
+    if (late > kWindow) {
         self->field_0xc48++;
         result = true;
     } else {
-        if (late < -kSyncWindow) {
+        if (late < -kWindow) {
             *farEarly = true;
         }
         result = false;

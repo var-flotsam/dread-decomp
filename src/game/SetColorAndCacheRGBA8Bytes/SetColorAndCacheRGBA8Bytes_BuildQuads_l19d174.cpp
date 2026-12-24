@@ -1,5 +1,5 @@
 // Unit 224 (tools/tu_map.py): rebuilds a grid of quads, one per cell, from each cell's size, offset and
-// advance, laying the cells out row by row in clip space; optionally also their texture coordinates and
+// advance, laying the cells out row by row; optionally also their texture coordinates and
 // colour. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

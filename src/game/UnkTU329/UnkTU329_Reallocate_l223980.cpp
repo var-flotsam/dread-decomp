@@ -1,5 +1,5 @@
 // Unit 329: the movie library's reallocate callback over the unit's two sub-allocators (blocks of
-// 512 KiB and more from the big one), each step under the statics' mutex. Names and layouts are
+// 512 KiB and more from the first), each step under the statics' mutex. Names and layouts are
 // placeholders.
 #include <string.h>
 

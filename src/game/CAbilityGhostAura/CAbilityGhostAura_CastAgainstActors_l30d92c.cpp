@@ -64,51 +64,52 @@ struct UnkCastHit_l30d92c {
           flags(0), field_0x40(0) {}
 };
 
-struct UnkCastRay_l30d92c {
-    bool hit;
+struct UnkCastPart_l30d92c {
+    bool field_0x0;
     u8 pad_0x1[7];
-    Vector3 origin;  // 0x8
-    const Vector3* dir;  // 0x18
-    u32 mask;  // 0x20
+    Vector3 field_0x8;
+    const Vector3* field_0x18;
+    u32 field_0x20;
 
-    UnkCastRay_l30d92c(const Vector3& o, const Vector3* d) : hit(false), origin(o), dir(d), mask(0x20000000) {}
+    UnkCastPart_l30d92c(const Vector3& a, const Vector3* b)
+        : field_0x0(false), field_0x8(a), field_0x18(b), field_0x20(0x20000000) {}
 };
 
-struct UnkCastRayHit_l30d92c {
+struct UnkCastHitPart_l30d92c {
     void** vtable;
     UnkCastHit_l30d92c hit;  // 0x8
-    UnkCastRay_l30d92c ray;  // 0x50
+    UnkCastPart_l30d92c field_0x50;
 
-    UnkCastRayHit_l30d92c(const Vector3& from, const Vector3* dir) : ray(from, dir) { vtable = g_unk_7101a22d68 + 2; }
-    ~UnkCastRayHit_l30d92c() { vtable = g_unk_7101a20ed8 + 2; }
+    UnkCastHitPart_l30d92c(const Vector3& from, const Vector3* dir) : field_0x50(from, dir) { vtable = g_unk_7101a22d68 + 2; }
+    ~UnkCastHitPart_l30d92c() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkCastQuery_l30d92c : UnkCastRayHit_l30d92c {
-    UnkCastRay_l30d92c field_0x78;
+struct UnkCastQuery_l30d92c : UnkCastHitPart_l30d92c {
+    UnkCastPart_l30d92c field_0x78;
 
-    UnkCastQuery_l30d92c(Vector3 from, const Vector3* dir) : UnkCastRayHit_l30d92c(from, dir), field_0x78(from, dir) {}
+    UnkCastQuery_l30d92c(Vector3 from, const Vector3* dir) : UnkCastHitPart_l30d92c(from, dir), field_0x78(from, dir) {}
 };
 
-struct UnkCastContactPoint_l30d92c {
+struct UnkCastFilterBase_l30d92c {
     void** vtable;
     s32 field_0x8;
-    Vector3 point;  // 0xc
+    Vector3 field_0xc;
     Vector3 field_0x18;
     Vector3 field_0x24;
     u32 field_0x30;
     u32 field_0x34;
 
-    UnkCastContactPoint_l30d92c()
-        : field_0x8(-1), point(0.0f, 0.0f, 0.0f), field_0x18(0.0f, 0.0f, 0.0f), field_0x24(0.0f, 0.0f, 0.0f),
+    UnkCastFilterBase_l30d92c()
+        : field_0x8(-1), field_0xc(0.0f, 0.0f, 0.0f), field_0x18(0.0f, 0.0f, 0.0f), field_0x24(0.0f, 0.0f, 0.0f),
           field_0x30(0), field_0x34(0) {
         vtable = g_unk_7101a22d90 + 2;
     }
 };
 
-struct UnkCastContact_l30d92c : UnkCastContactPoint_l30d92c {
-    UnkCastRay_l30d92c ray;  // 0x38
+struct UnkCastFilter_l30d92c : UnkCastFilterBase_l30d92c {
+    UnkCastPart_l30d92c field_0x38;
 
-    UnkCastContact_l30d92c(Vector3 from, const Vector3* dir) : ray(from, dir) {}
+    UnkCastFilter_l30d92c(Vector3 from, const Vector3* dir) : field_0x38(from, dir) {}
 };
 
 struct UnkCastShape_l30d92c {
@@ -180,9 +181,9 @@ static inline UnkShapeTester_A5_b68* Tester() {
 }
 
 static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, UnkCastShape_l30d92c* shape,
-                                           UnkCastShape_l30d92c* other, UnkCastContact_l30d92c* contact) {
+                                           UnkCastShape_l30d92c* other, UnkCastFilter_l30d92c* filter) {
     return fn_7100d51368(tester, shape, &shape->transform, other, other->transform,
-                         reinterpret_cast<UnkShapeFilter_ovb0107*>(contact), 0);
+                         reinterpret_cast<UnkShapeFilter_ovb0107*>(filter), 0);
 }
 
 static inline f32 Clamp(f32 v, f32 low, f32 high) {
@@ -216,11 +217,11 @@ bool fn_710030d92c(UnkCastAura_l30d92c* self, UnkCastShape_l30d92c* shape, const
         if (life->state == 2 || !collision)
             continue;
 
-        UnkCastContact_l30d92c contact(*from, nullptr);
+        UnkCastFilter_l30d92c filter(*from, nullptr);
         const UnkSonarBounds_la0fbd8 bounds = fn_71008653c0(collision, 0x100, 0x20000000);
         UnkCastBoxShape_l30d92c box(bounds);
-        UnkColliderResult result = TestShapes(Tester(), shape, &box, &contact);
-        if ((result.bits & 1) && contact.ray.hit) {
+        UnkColliderResult result = TestShapes(Tester(), shape, &box, &filter);
+        if ((result.bits & 1) && filter.field_0x38.field_0x0) {
             UnkCastQuery_l30d92c query(*from, nullptr);
             if (fn_7100864e34(static_cast<UnkCollisionContainer_l864e34*>(collision), 0x100,
                               reinterpret_cast<UnkShape*>(shape), reinterpret_cast<const UnkMtx44*>(&shape->transform),

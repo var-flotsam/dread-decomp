@@ -163,11 +163,11 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
         void* extra = fn_710015c450(self->slot_0x498);
         fn_710014cb98(sub, 1, &extra, 1, 1);
     }
-    f32 texel[4];
-    texel[0] = 1.0f / static_cast<f32>(viewport.w);
-    texel[1] = 1.0f / static_cast<f32>(viewport.h);
-    texel[2] = g_unk_7101a1e99c.x;
-    texel[3] = g_unk_7101a1e99c.y;
+    f32 inverse_size[4];
+    inverse_size[0] = 1.0f / static_cast<f32>(viewport.w);
+    inverse_size[1] = 1.0f / static_cast<f32>(viewport.h);
+    inverse_size[2] = g_unk_7101a1e99c.x;
+    inverse_size[3] = g_unk_7101a1e99c.y;
     const u32 x = self->rect.origin.x;
     const u32 y = self->rect.origin.y;
     const u32 half_w = static_cast<u32>(static_cast<f32>(self->rect.w) * 0.5f);
@@ -193,7 +193,7 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
     fn_710014cff0(sub, &statics.view_inverse.id, &view_inv, 1);
     fn_710014cff0(sub, &statics.projection_inverse.id, &projection_inv, 1);
     fn_710014cfb4(sub, 0, &g_unk_7101a1e98c.x);
-    fn_710014cfb4(sub, 1, texel);
+    fn_710014cfb4(sub, 1, inverse_size);
     RunPass_b0237(sub);
 
     void* textures[2];
@@ -205,8 +205,8 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
     fn_710014d150(&self->pass_0x1cd0, &viewport, 1);
     fn_710014d17c(&self->pass_0x10c0, reinterpret_cast<UnkSetupArg_b0237*>(&half));
     fn_710014d17c(&self->pass_0x1cd0, reinterpret_cast<UnkSetupArg_b0237*>(&half));
-    fn_710014cfb4(&self->pass_0x10c0, 0, texel);
-    fn_710014cfb4(&self->pass_0x1cd0, 0, texel);
+    fn_710014cfb4(&self->pass_0x10c0, 0, inverse_size);
+    fn_710014cfb4(&self->pass_0x1cd0, 0, inverse_size);
     base::math::UnkVector4D values(1.0f, 0.0f, 0.0f, 0.0f);
     fn_710014cfb4(&self->pass_0x10c0, 1, &values.x);
     fn_710014cfb4(&self->pass_0x1cd0, 1, &values.x);

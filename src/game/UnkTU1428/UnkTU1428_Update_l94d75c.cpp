@@ -1,8 +1,9 @@
-// CMorphBallMovement's unit: once a hit is saved (+0x24d0), decides whether a new hit replaces it (same
-// platform collider, a direction facing more along the current one, or a changed collider), unless a query
-// on the new hit reports it blocked. Names and layouts are placeholders.
+// CMorphBallMovement's unit: once a hit is saved (+0x24d0), decides whether a new hit replaces it, by
+// the colliders, the platform's pool entry and how far the hits' directions agree, unless fn_7100948b68 finds
+// something for the new hit. Names and layouts are placeholders.
 #include "base/RefCounted.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkHit_l948b68.h"
 #include "game/UnkTU109.h"
 #include "types.h"
 
@@ -11,7 +12,7 @@ struct UnkMorphBallCollider_d75c {
     u8 pad_0x8[0xa8 - 0x8];
     u8 pool[0x10];  // 0xa8
 
-    s32 Kind() { return reinterpret_cast<s32 (*)(UnkMorphBallCollider_d75c*)>(vtable[0x18 / 8])(this); }
+    s32 vf_0x18() { return reinterpret_cast<s32 (*)(UnkMorphBallCollider_d75c*)>(vtable[0x18 / 8])(this); }
     UnkPool_0x48* Pool() { return reinterpret_cast<UnkPool_0x48*>(pool); }
 };
 
@@ -20,7 +21,7 @@ struct UnkMorphBallActor_d75c {
     u8 pad_0x8[0x158 - 0x8];
     UnkMorphBallCollider_d75c* collider;  // 0x158
 
-    u32 Flags() { return reinterpret_cast<u32 (*)(UnkMorphBallActor_d75c*)>(vtable[0x58 / 8])(this); }
+    u32 vf_0x58() { return reinterpret_cast<u32 (*)(UnkMorphBallActor_d75c*)>(vtable[0x58 / 8])(this); }
 };
 
 struct UnkMorphBallEntity_d75c {
@@ -71,14 +72,14 @@ struct UnkMorphBallHit_d75c {
     }
 };
 
-struct UnkMorphBallBlocker_d75c : base::RefCounted {
+struct UnkMorphBallFound_d75c : base::RefCounted {
     void* field_0x10;
 };
 
-// The query's result: two references, the second released first.
+// The hit fn_7100948b68 returns, as it is released here: both references read, then the second released first.
 struct UnkMorphBallQuery_d75c {
-    UnkMorphBallBlocker_d75c* blocker;
-    base::RefCounted* other;
+    UnkMorphBallFound_d75c* field_0x0;
+    base::RefCounted* field_0x8;
     u8 pad_0x10[0x38];
 
     static void Release(base::RefCounted* object) {
@@ -86,17 +87,13 @@ struct UnkMorphBallQuery_d75c {
             object->Delete();
     }
     ~UnkMorphBallQuery_d75c() {
-        base::RefCounted* first = blocker;
-        Release(other);
+        base::RefCounted* first = field_0x0;
+        Release(field_0x8);
         Release(first);
     }
 };
 
 struct UnkMorphBall_d75c;
-struct UnkHit_l948b68;
-struct UnkBallSelf_l948b68;
-struct UnkBallRay_l948b68;
-UnkHit_l948b68 fn_7100948b68(UnkBallSelf_l948b68* self, const UnkBallRay_l948b68& ray);
 
 struct UnkMorphBall_d75c {
     u8 pad_0x0[0x128];
@@ -110,13 +107,13 @@ struct UnkMorphBall_d75c {
     bool saved_flag;             // 0x2518
     u32 field_0x251c;
 
-    bool Blocked(const UnkMorphBallHit_d75c* hit) {
-        if (!(hit->Entity()->actor->Flags() & 0x200))
+    bool QueryFinds(const UnkMorphBallHit_d75c* hit) {
+        if (!(hit->Entity()->actor->vf_0x58() & 0x200))
             return false;
         UnkMorphBallQuery_d75c query =
             reinterpret_cast<UnkMorphBallQuery_d75c (*)(UnkMorphBall_d75c*, const UnkMorphBallHit_d75c*)>(
                 fn_7100948b68)(this, hit);
-        return query.blocker != nullptr && query.blocker->field_0x10 != nullptr;
+        return query.field_0x0 != nullptr && query.field_0x0->field_0x10 != nullptr;
     }
 };
 static_assert(__builtin_offsetof(UnkMorphBall_d75c, saved_flag) == 0x2518, "layout");
@@ -128,14 +125,14 @@ static inline bool Near(f32 a, f32 b) {
 
 bool fn_710094d75c(UnkMorphBall_d75c* self, const UnkMorphBallHit_d75c* hit) {
     if (!self->saved_flag) {
-        if (self->Blocked(hit))
+        if (self->QueryFinds(hit))
             return false;
         self->saved = *hit;
         return true;
     }
 
     UnkMorphBallCollider_d75c* collider = self->saved.Entity()->actor->collider;
-    UnkMorphBallCollider_d75c* platform = collider->Kind() == 0x10 ? collider : nullptr;
+    UnkMorphBallCollider_d75c* platform = collider->vf_0x18() == 0x10 ? collider : nullptr;
     if (platform == nullptr) {
         if (self->platform_entry != nullptr)
             return true;
@@ -155,7 +152,7 @@ bool fn_710094d75c(UnkMorphBall_d75c* self, const UnkMorphBallHit_d75c* hit) {
     UnkMorphBallHit_d75c& saved = self->saved;
     if (cur.HasActor() && hit->Collider() == cur.Collider()) {
         UnkMorphBallCollider_d75c* touched = hit->Collider();
-        s32 kind = touched->Kind();
+        s32 kind = touched->vf_0x18();
         if (touched == nullptr || kind != 0x10)
             return true;
         if (self->platform_entry == nullptr)
@@ -168,7 +165,7 @@ bool fn_710094d75c(UnkMorphBall_d75c* self, const UnkMorphBallHit_d75c* hit) {
             return true;
     }
 
-    if (self->Blocked(hit))
+    if (self->QueryFinds(hit))
         return false;
     saved = *hit;
     self->field_0x251c = 0;

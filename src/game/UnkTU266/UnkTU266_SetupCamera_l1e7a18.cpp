@@ -1,5 +1,5 @@
-// Unit 266: rebuilds a camera's view and projection from its parameter block, then pushes them to its
-// render target (or, when the target is not driven directly, through the target's setters).
+// Unit 266: rebuilds a camera's view and projection from its parameter block, then stores them in its
+// target's view, or gives the target the parameters through its setters.
 // Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
@@ -74,8 +74,8 @@ struct UnkCamView_l1e7a18 {
     base::math::Matrix44 view;        // 0x20
     base::math::Matrix44 projection;  // 0x60
     base::math::Vector3 pos;            // 0xa0
-    f32 w;                   // 0xac
-    bool dirty;              // 0xb0
+    f32 field_0xac;
+    bool field_0xb0;
 };
 
 struct UnkCamTarget_l1e7a18 {
@@ -89,7 +89,7 @@ struct UnkCamTarget_l1e7a18 {
 
 struct UnkCamGfx_l1e7a18 {
     u8 pad_0x0[0x3183660];
-    bool on;  // 0x3183660
+    bool field_0x3183660;
 };
 
 struct UnkCamera_l1e7a18 {
@@ -115,7 +115,7 @@ bool fn_71001e7a18(UnkLightOwner_l1e7764* owner) {
     self->near_0xb8 = 0.0f;
     self->far_0xbc = 1.0f;
     UnkCamView_l1e7a18* out = self->target->view;
-    out->dirty = false;
+    out->field_0xb0 = false;
     const UnkCamParams_l1e7a18* params = self->holder->params;
 
     f32 fov = params->Fov() * 0.017453292f;
@@ -148,16 +148,16 @@ bool fn_71001e7a18(UnkLightOwner_l1e7764* owner) {
     CopyMatrix(&self->matrix, fn_71000127c8(pass_projection, pass_view));
     fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&self->matrix));
 
-    if (!fn_71001d70ac(reinterpret_cast<UnkGfxOwner_l1e7ec4*>(self->gfx)) || self->flag_0xc8 || self->gfx->on) {
+    if (!fn_71001d70ac(reinterpret_cast<UnkGfxOwner_l1e7ec4*>(self->gfx)) || self->flag_0xc8 || self->gfx->field_0x3183660) {
         out->pos = eye;
-        out->w = 1.0f;
+        out->field_0xac = 1.0f;
         CopyMatrix(&out->view, view);
         CopyMatrix(&out->projection, projection);
-        out->dirty = false;
+        out->field_0xb0 = false;
     } else {
         self->target->flag_0x2e0 = false;
         fn_71001ba980(reinterpret_cast<UnkXformTarget*>(self->target), &eye);
-        self->target->view->dirty = false;
+        self->target->view->field_0xb0 = false;
         fn_71001b8098(reinterpret_cast<UnkLookAtView*>(self->target), params->Fov(), self->near_0xb8, self->far_0xbc);
         fn_71001ba864(reinterpret_cast<UnkXformTarget*>(self->target), &at);
         self->target->field_0x94 = 1.0f;

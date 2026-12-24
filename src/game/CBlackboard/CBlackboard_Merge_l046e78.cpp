@@ -1,5 +1,5 @@
-// CBlackboard: copies `other`'s sections into this blackboard, replacing those of the same key. `onlyChanged` leaves
-// out the unchanged ones, except those missing here; with `evenNew` it leaves those out too.
+// CBlackboard: copies `other`'s sections into this blackboard, replacing those of the same key. `onlyFlagged` leaves
+// out the ones whose flag at +0x38 of the data is clear, except those missing here; with `alsoMissing` those too.
 // Names and layouts are placeholders.
 #include <new>
 
@@ -12,7 +12,7 @@
 
 using base::global::CStrId;
 
-struct UnkSectionOwner {
+struct UnkSectionLink_l046e78 {
     u8 pad_0x0[0x60];
     bool field_0x60;
 };
@@ -37,13 +37,13 @@ static inline CBlackboard::CSection* CloneSection(CBlackboard* self, const CBlac
     return copy;
 }
 
-static inline void MarkChanged(CBlackboard::CSection* section) {
+static inline void SetFlags(CBlackboard::CSection* section) {
     section->data.field_0x38 = true;
     if (section->field_0x10)
-        static_cast<UnkSectionOwner*>(section->field_0x10)->field_0x60 = true;
+        static_cast<UnkSectionLink_l046e78*>(section->field_0x10)->field_0x60 = true;
 }
 
-bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool onlyChanged, bool evenNew) {
+bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool onlyFlagged, bool alsoMissing) {
     if (!other || !other->count)
         return false;
     CBlackboard::CSection** end = &other->sections[other->count];
@@ -52,12 +52,12 @@ bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool onlyChanged, bool
         CStrId key = other->ids[static_cast<u32>(it - other->sections)];
         CBlackboard::CSection** slot = Sections(self)->Find(key);
         const bool found = slot != Sections(self)->End();
-        if ((!found && !evenNew) || !onlyChanged || section->data.field_0x38) {
+        if ((!found && !alsoMissing) || !onlyFlagged || section->data.field_0x38) {
             if (found)
                 EraseSection(self, slot);
             CBlackboard::CSection* copy = CloneSection(self, section);
             self->vf_0x28(key, copy);
-            MarkChanged(copy);
+            SetFlags(copy);
         }
     }
     return false;

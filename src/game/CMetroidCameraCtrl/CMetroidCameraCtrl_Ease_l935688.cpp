@@ -1,5 +1,5 @@
 // CMetroidCameraCtrl unit: eases the controller's values towards their targets, most of them faster the further
-// away they are; with `reset` it calls a virtual instead. Names and layouts are placeholders.
+// away they are; with `flag` it calls a virtual instead. Names and layouts are placeholders.
 #include <math.h>
 
 #include "game/UnkGameManager.h"
@@ -58,9 +58,9 @@ inline f32 DistanceFactor_l935688(f32 distance, f32 range, f32 weight) {
     return distance / range * weight + (1.0f - weight);
 }
 
-void fn_7100935688(UnkMetroidCameraCtrl_l935688* self, f32 dt, bool reset) {
-    fn_710076438c(reinterpret_cast<CCameraBoundaryCtrl*>(self), dt, reset);
-    if (reset) {
+void fn_7100935688(UnkMetroidCameraCtrl_l935688* self, f32 dt, bool flag) {
+    fn_710076438c(reinterpret_cast<CCameraBoundaryCtrl*>(self), dt, flag);
+    if (flag) {
         self->vtable->vf_0x148(self);
         return;
     }

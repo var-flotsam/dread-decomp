@@ -1,6 +1,6 @@
-// CMorphBallMovement's unit: settles the morph ball on a hit. While it moves, its shape is tested against
-// the hit object's and a close contact replaces the hit; the ball is placed one radius off and the floor
-// hit is kept. Names and layouts are placeholders.
+// CMorphBallMovement's unit: takes a new hit. While the velocity is not zero, the shape is tested along it
+// against the hit object's and a hit within 30 units replaces the new one; then writes the position one radius
+// off the hit and keeps a copy of the current hit. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
@@ -82,43 +82,43 @@ struct UnkCollisionHit_l94c51c {
           field_0x38(query.field_0x30), flags(query.flags), field_0x40(0) {}
 };
 
-// The ball's own shape.
-struct UnkBallShape_l94c51c {
+// A shape; type 2 has a radius.
+struct UnkRoundShape_l94c51c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual u32 GetType();
+    virtual u32 vf_0x18();
     u8 pad_0x8[0xa0];
     f32 radius;  // 0xa8
 };
 
-struct UnkBallBody_l94c51c {
+struct UnkBallCollider_l94c51c {
     u8 pad_0x0[0x158];
-    UnkBallShape_l94c51c* shape;  // 0x158
+    UnkRoundShape_l94c51c* shape;  // 0x158
 };
 
 struct UnkMorphBall_l94c51c {
     void** vtable;
     u8 pad_0x8[0x128 - 0x8];
-    UnkCollisionHit_l94c51c floor;  // 0x128
+    UnkCollisionHit_l94c51c current;  // 0x128
     u8 pad_0x170[0x1d8 - 0x170];
     base::math::CVector3D velocity;  // 0x1d8
     u8 pad_0x1e4[0x2288 - 0x1e4];
     u32 state;  // 0x2288
     u8 pad_0x228c[0x24d0 - 0x228c];
-    UnkCollisionHit_l94c51c last_floor;  // 0x24d0
+    UnkCollisionHit_l94c51c saved;  // 0x24d0
     u8 pad_0x2518[0x2538 - 0x2518];
     bool landed;  // 0x2538
 
-    UnkBallBody_l94c51c* GetBody() {
-        return reinterpret_cast<UnkBallBody_l94c51c* (*)(UnkMorphBall_l94c51c*)>(vtable[0x2a8 / 8])(this);
+    UnkBallCollider_l94c51c* vf_0x2a8() {
+        return reinterpret_cast<UnkBallCollider_l94c51c* (*)(UnkMorphBall_l94c51c*)>(vtable[0x2a8 / 8])(this);
     }
-    void SetHit(UnkCollisionHit_l94c51c* hit) {
+    void vf_0x218(UnkCollisionHit_l94c51c* hit) {
         reinterpret_cast<void (*)(UnkMorphBall_l94c51c*, UnkCollisionHit_l94c51c*)>(vtable[0x218 / 8])(this, hit);
     }
 };
 static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, state) == 0x2288, "");
-static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, last_floor) == 0x24d0, "");
+static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, saved) == 0x24d0, "");
 static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, landed) == 0x2538, "");
 
 struct UnkProbeSelf_l9488d8;
@@ -175,8 +175,8 @@ inline base::math::Matrix44 TakeShape(UnkShape* collider, UnkShape*& shape) {
     return fn_7100d36a2c(collider);
 }
 
-// Sweeps `shape`, placed by `transform`, along `offset` against `other`, placed by `other_transform`.
-inline UnkColliderResult SweepShapes(UnkShapeTester_A5_b68* tester, UnkShape* shape,
+// Tests `shape`, placed by `transform`, along `offset` against `other`, placed by `other_transform`.
+inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, UnkShape* shape,
                                      base::math::Matrix44&& transform, UnkShape*& other,
                                      base::math::Matrix44&& other_transform, UnkVec2Result&& offset,
                                      UnkShapeQuery_l94c51c* query) {
@@ -195,7 +195,7 @@ inline UnkHitVec_l94c51c operator-(const UnkHitVec_l94c51c& a, const UnkHitVec_l
     return UnkHitVec_l94c51c(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
-// The point one radius off the surface at `point`, against its reversed normal.
+// The point one radius off `point`, against `into`.
 inline void SetPosition(base::math::Vector3* position, const UnkHitVec_l94c51c& point,
                         const UnkHitVec_l94c51c& into, f32 radius) {
     UnkHitVec_l94c51c centre = point - radius * into;
@@ -225,8 +225,8 @@ void fn_710094c51c(UnkMorphBall_l94c19c* ball, UnkCollisionHit_l94c19c* new_hit,
     if (self->state != state)
         fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), state, 0, 1);
 
-    UnkBallShape_l94c51c* shape = self->GetBody()->shape;
-    u32 type = shape->GetType();
+    UnkRoundShape_l94c51c* shape = self->vf_0x2a8()->shape;
+    u32 type = shape->vf_0x18();
     if (!shape || type != 2)
         return;
 
@@ -237,7 +237,7 @@ void fn_710094c51c(UnkMorphBall_l94c19c* ball, UnkCollisionHit_l94c19c* new_hit,
     bool close = false;
     if (!SameStep_l94c51c(step, base::math::CVector2D{0.0f, 0.0f})) {
         UnkShape* other;
-        u32 result = SweepShapes(Tester(), ShapeOf(fn_7100976588(flagged)), fn_7100d36a2c(fn_7100976588(flagged)), other,
+        u32 result = TestShapes(Tester(), ShapeOf(fn_7100976588(flagged)), fn_7100d36a2c(fn_7100976588(flagged)), other,
                                  TakeShape(ColliderOf(hit), other), UnkVec2Result(step.x, step.y), &query)
                          .bits;
         close = (result & 1) && DistanceSq(hit->point, query.point) < 900.0f;
@@ -249,16 +249,16 @@ void fn_710094c51c(UnkMorphBall_l94c19c* ball, UnkCollisionHit_l94c19c* new_hit,
         UnkWeakTarget* target = Target(hit);
         WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
         UnkCollisionHit_l94c51c found(handle, query);
-        self->SetHit(&found);
+        self->vf_0x218(&found);
     } else {
         SetPosition(position, hit->point, hit->field_0x20, shape->radius);
-        self->SetHit(hit);
+        self->vf_0x218(hit);
     }
 
     fn_7100948718(reinterpret_cast<UnkProbeSelf_l9488d8*>(self), reinterpret_cast<UnkProbePos_l9488d8*>(position));
-    if (Target(&self->floor)) {
+    if (Target(&self->current)) {
         fn_7100947f64(reinterpret_cast<UnkContactMovement_l947f64*>(self),
-                      reinterpret_cast<UnkContactHit_l947f64*>(&self->floor));
-        CopyHit(&self->last_floor, &self->floor);
+                      reinterpret_cast<UnkContactHit_l947f64*>(&self->current));
+        CopyHit(&self->saved, &self->current);
     }
 }
