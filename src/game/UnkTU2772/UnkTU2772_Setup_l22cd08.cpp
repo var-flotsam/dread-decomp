@@ -65,12 +65,15 @@ struct UnkAtkMix_l22cd08 {
 };
 static_assert(sizeof(UnkAtkMix_l22cd08) == 0x50, "UnkAtkMix_l22cd08 layout");
 
+struct UnkAtkPlayer_l22f020;  // the player as its pool sees it (UnkTU2772_Acquire_l22f020.cpp)
+typedef void (*UnkAtkPlayerCallback_l22f020)(UnkAtkPlayer_l22f020* player, s32 reason, void* userData);
+
 struct UnkAtkPlayer_l22cd08 {
     UnkAtkHandle_l230264 handles[2];
     u32 field_0x1c0;
     s32 handleCount;
-    u64 field_0x1c8;
-    u64 field_0x1d0;
+    UnkAtkPlayerCallback_l22f020 callback;  // 0x1c8
+    void* userData;  // 0x1d0
     bool active;
     u8 field_0x1d9;
     u8 field_0x1da;
@@ -92,7 +95,9 @@ struct UnkAtkPlayer_l22cd08 {
 };
 static_assert(__builtin_offsetof(UnkAtkPlayer_l22cd08, link) == 0x260, "link offset");
 
-bool fn_710122cd08(UnkAtkPlayer_l22cd08* self, s32 channels, s32 priority, u64 arg0, u64 arg1) {
+bool fn_710122cd08(UnkAtkPlayer_l22f020* player, s32 channels, s32 priority, UnkAtkPlayerCallback_l22f020 callback,
+                   void* userData) {
+    auto* self = reinterpret_cast<UnkAtkPlayer_l22cd08*>(player);
     s32 count = channels > 1 ? channels : 1;
     count = count < 2 ? count : 2;
     self->handleCount = 0;
@@ -116,8 +121,8 @@ bool fn_710122cd08(UnkAtkPlayer_l22cd08* self, s32 channels, s32 priority, u64 a
     self->field_0x1da = 0;
     self->field_0x1db = 0;
     self->field_0x1dc = 0;
-    self->field_0x1c8 = arg0;
-    self->field_0x1d0 = arg1;
+    self->callback = callback;
+    self->userData = userData;
     self->field_0x1ec = 1.0f;
     self->field_0x1f0 = 1.0f;
     self->field_0x1f4 = 0.0f;

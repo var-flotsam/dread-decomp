@@ -61,7 +61,7 @@ struct UnkAtkPlayerPool_l22f020 {
         while (available < channels && it != &active) {
             UnkAtkPlayer_l22f020* player = UnkAtkPlayer_l22f020::FromNode(it);
             if (player->priority == 0xff || player->priority > priority)
-                break;
+                return 0;
             available += player->handleCount;
             it = it->next;
         }
@@ -82,30 +82,32 @@ struct UnkAtkPlayerPool_l22f020 {
         return released;
     }
 
-    // The node before `node`, by way of its player.
-    static UnkAtkListNode_l22f020* PrevOf(UnkAtkListNode_l22f020* node) {
-        return UnkAtkPlayer_l22f020::FromNode(node)->node.prev;
+    // The node an iterator is at, as the member of its player.
+    static UnkAtkListNode_l22f020* NodeAt(UnkAtkListNode_l22f020* it) {
+        return &UnkAtkPlayer_l22f020::FromNode(it)->node;
     }
 
     // Files a player into the active list, behind the last one whose priority is not above its own.
     void Insert(UnkAtkPlayer_l22f020* player) {
         UnkAtkListNode_l22f020* first = active.next;
         UnkAtkListNode_l22f020* it = &active;
-        while (first != it) {
-            if (UnkAtkPlayer_l22f020::FromNode(it->prev)->priority <= player->priority)
+        while (NodeAt(it) != first) {
+            if (UnkAtkPlayer_l22f020::FromNode(NodeAt(it)->prev)->priority <= player->priority)
                 break;
-            it = PrevOf(it);
+            it = it->prev;
         }
-        // Links the (lone) node in front of `it`.
+        // Links the (lone) node in front of the place found.
+        UnkAtkListNode_l22f020* place = NodeAt(it);
         UnkAtkListNode_l22f020* node = &player->node;
         UnkAtkListNode_l22f020* last = node->prev;
-        node->prev = PrevOf(it);
-        last->next = it;
-        it->prev->next = node;
-        it->prev = last;
+        node->prev = it->prev;
+        last->next = place;
+        place->prev->next = node;
+        place->prev = last;
     }
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkAtkPlayer_l22f020* fn_710122f020(UnkAtkPlayerPool_l22f020* self, s32 channels, s32 priority,
                                      UnkAtkPlayerCallback_l22f020 callback, void* userData) {
     if (self->free.next == &self->free) {

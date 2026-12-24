@@ -2,7 +2,7 @@
 // the map menu and shows the scenario in it, creates the draw objects with their depths and materials, applies the
 // three fade styles, then draws the shapes, loads the room's model and passes the colours on. Names and layouts are
 // placeholders.
-#include "../../../src/game_aca57c/UnkBufferString.h"
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -88,9 +88,7 @@ struct UnkFadeStyle_le98a38 {
                params.field_0x8 != other.params.field_0x8;
     }
     UnkFadeStyle_le98a38& operator=(const UnkFadeStyle_le98a38& other) {
-        params.field_0x0 = other.params.field_0x0;
-        params.field_0x4 = other.params.field_0x4;
-        params.field_0x8 = other.params.field_0x8;
+        params = other.params;
         CRntString_Assign(name.Str(), other.name.Str());
         field_0x78 = other.field_0x78;
         return *this;
@@ -106,13 +104,13 @@ struct UnkFade_le98a38 {
     u8 pad_0x0[0x50];
     UnkFadeStyle_le98a38 style;  // 0x50
     u8 pad_0xd0[5];
-    bool in_use;  // 0xd5
+    u8 in_use;  // 0xd5
 
     // Takes a style over and refreshes the fade when it is in use and the style changed.
     void SetStyle(const UnkFadeStyle_le98a38& value) {
         const bool changed = value != style;
         style = value;
-        if (changed && in_use)
+        if (changed & (in_use != 0))
             fn_7100eb7358(this, 0, 1);
     }
 };
@@ -184,6 +182,7 @@ static inline void SetDepth(UnkSceneObject* object, f32 z) {
     fn_7100149460(object, &position);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100e98a38(UnkMinimapOwner* self) {
     fn_710020ac34(reinterpret_cast<UnkToggle*>(self->viewport->node), false);
     fn_710020a4c4(self->viewport->node, UnkMinimapVec3(0.79f, -0.4f, 0.0f));
