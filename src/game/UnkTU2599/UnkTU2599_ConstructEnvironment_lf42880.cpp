@@ -1,5 +1,5 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): CEnvironmentData's constructor: every settings block and
-// transition vector default-constructed, an empty id, then the depth tint's distances. Names and layouts are
+// transition vector default-constructed, an empty id, then the depth tint's last four floats. Names and layouts are
 // placeholders (the field list as UnkTU2599_CopyEnvironment_lf42c44.cpp).
 #include <new>
 

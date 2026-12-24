@@ -1,6 +1,6 @@
-// CFakePhysicsMovement unit: constructor of a movement over the character movement base: sets its
-// vtable, builds the node list at 0x238, fills the tuning fields (one random angle), then calls its
-// virtual reset. Names and layouts are placeholders.
+// CFakePhysicsMovement unit: constructor of a movement over the character movement base: sets its vtable, empties
+// the list at 0x238, sets its fields (one to a random value up to 3.14), then calls its slot 0x18. Names and
+// layouts are placeholders.
 #include <stdlib.h>
 
 #include "base/UnkVtableList.h"
@@ -32,9 +32,9 @@ struct UnkFlags_l0d00d0 {
     bool d;
 };
 
-struct UnkTiming_l0d00d0 {
-    f32 time;
-    u32 count;
+struct UnkPair_l0d00d0 {
+    f32 first;
+    u32 second;
 };
 
 struct UnkFakePhysicsMovement_l0d00d0 {
@@ -55,7 +55,7 @@ struct UnkFakePhysicsMovement_l0d00d0 {
     UnkVec2_l0d00d0 field_0x288;
     UnkVec2_l0d00d0 field_0x290;
     f32 field_0x298;
-    UnkTiming_l0d00d0 field_0x29c;
+    UnkPair_l0d00d0 field_0x29c;
     f32 field_0x2a4;
     UnkFlags_l0d00d0 field_0x2a8;
     f32 field_0x2ac;
@@ -79,12 +79,12 @@ struct UnkFakePhysicsMovement_l0d00d0 {
 static_assert(__builtin_offsetof(UnkFakePhysicsMovement_l0d00d0, field_0x2bc) == 0x2bc, "layout");
 static_assert(__builtin_offsetof(UnkFakePhysicsMovement_l0d00d0, field_0x2fc) == 0x2fc, "layout");
 
-// Default values the constructor copies in.
+// Values the constructor copies in.
 static const UnkVec2_l0d00d0 kZero = {0.0f, 0.0f};
-static const UnkVec2_l0d00d0 kDefaultVector = {0.0f, -1500.0f};
-static const UnkFlags_l0d00d0 kDefaultFlags = {true, true, true, true};
-static const UnkVec2_l0d00d0 kDefaultAngles = {0.0f, -1.57f};
-static const UnkTiming_l0d00d0 kDefaultTiming = {0.5f, 5};
+static const UnkVec2_l0d00d0 kVector = {0.0f, -1500.0f};
+static const UnkFlags_l0d00d0 kFlags = {true, true, true, true};
+static const UnkVec2_l0d00d0 kVector_0x2b0 = {0.0f, -1.57f};
+static const UnkPair_l0d00d0 kPair = {0.5f, 5};
 
 // A random value in [lo, hi].
 static inline f32 RandomRange(f32 lo, f32 hi) {
@@ -107,7 +107,7 @@ void fn_71010d00d0(UnkCharacterMovementFull_ovb0021* base) {
     self->list.flags = 0x13;
     self->field_0x26c = kZero;
     self->field_0x278 = true;
-    self->field_0x280 = kDefaultVector;
+    self->field_0x280 = kVector;
     self->field_0x288 = kZero;
     self->field_0x290 = kZero;
     self->field_0x298 = -1.0f;
@@ -121,20 +121,20 @@ void fn_71010d00d0(UnkCharacterMovementFull_ovb0021* base) {
     self->field_0x2e0 = Vector3(0.0f, 0.0f, 0.0f);
     self->field_0x2fc = 7;
 
-    self->field_0x26c = kDefaultVector;
+    self->field_0x26c = kVector;
     self->field_0x268 = 1.0f;
     self->field_0x27c = 50.0f;
     self->field_0x274 = 0.0f;
-    self->field_0x2a8 = kDefaultFlags;
-    const f32 angle = RandomRange(0.0f, 3.14f);
+    self->field_0x2a8 = kFlags;
+    const f32 random = RandomRange(0.0f, 3.14f);
     self->field_0x2ec = false;
     self->field_0x2ed = true;
-    self->field_0x2ac = angle;
-    self->field_0x2b0 = kDefaultAngles;
+    self->field_0x2ac = random;
+    self->field_0x2b0 = kVector_0x2b0;
     self->field_0x2b8 = false;
     self->field_0x2bc = kZero;
     self->field_0x2c4 = 0.0f;
-    self->field_0x29c = kDefaultTiming;
+    self->field_0x29c = kPair;
     self->field_0x2f0 = 0;
 
     reinterpret_cast<void (*)(UnkFakePhysicsMovement_l0d00d0*)>(self->vtable[3])(self);
