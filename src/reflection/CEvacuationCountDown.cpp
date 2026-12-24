@@ -10,24 +10,23 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CEvacuationCountDown.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CEvacuationCountDown.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEvacuationCountDown
-base::reflection::CTypedValue fn_71007db614(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEvacuationCountDown_InvokeStopCountDown(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEvacuationCountDown::refl_AddAttributes(CClass*) {}
 void CEvacuationCountDown::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vEntitiesToPowerOff", offsetof(CEvacuationCountDown, vEntitiesToPowerOff));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("StopCountDown", &base::reflection::TypeObject<void>::object, ByValue, fn_71007db614);
+        DREAD_REFLECTED_FUNCTION_OF("StopCountDown", &g_type_void, ByValue, CEvacuationCountDown_InvokeStopCountDown);
     }();
 }
 bool CEvacuationCountDown::refl_Equals(const void*, const void*) { return false; }

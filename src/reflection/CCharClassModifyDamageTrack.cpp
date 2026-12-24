@@ -21,8 +21,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassModifyDamageTrack
-base::reflection::CTypedValue fn_7100d2279c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d21e7c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyDamageTrack_InvokeGetter_sColliders(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyDamageTrack_DescribeSetter_sColliders(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassModifyDamageTrack::refl_AddAttributes(CClass* cls) {
@@ -30,9 +30,9 @@ void CCharClassModifyDamageTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Damage", true));
 }
 void CCharClassModifyDamageTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d2279c);
+    DREAD_REFLECTED_FUNCTION_OF("_sColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyDamageTrack_InvokeGetter_sColliders);
     DREAD_REFLECTED_FUNCTION("_sColliders_SetterFunction")
-        fn_7100d21e7c(fn, "_sColliders_SetterFunction");
+        CCharClassModifyDamageTrack_DescribeSetter_sColliders(fn, "_sColliders_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sColliders", (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sDamageID", offsetof(CCharClassModifyDamageTrack, sDamageID), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassModifyDamageTrack, eDamageStrength), (DefaultValue, EDamageStrength::DEFAULT));

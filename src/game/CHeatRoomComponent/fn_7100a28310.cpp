@@ -35,11 +35,11 @@ extern base::reflection::TypeConverter g_unk_71727464b0;
 extern base::reflection::TypeConverter g_unk_71727464d0;
 void fn_7100a280ec(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a280f8(void* dst, const void* src) __attribute__((visibility("hidden")));
-extern UnkReflType g_unk_71727464f0;
+extern UnkReflType g_type_CHeatRoomConfig;
 void fn_7100a25258(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100a24dbc();
 extern char g_unk_7172746628;
-extern UnkReflType g_unk_7172746630;
+extern UnkReflType g_type_CHeatRoomCoolConfig;
 void fn_7100a2586c(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100a253dc();
 extern char g_unk_7172746768;
@@ -52,16 +52,16 @@ void CHeatRoomComponent_InitStatics() {
     tu.field_0x30[1] = -1.0f;
     tu.field_0x38 = true;
     InitPropertyExVtableFirst(&g_unk_71727461c8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc,
-                              "HEAT_ROOMS", static_cast<void*>(&g_unk_7101d5c998), fn_71004fd2cc, fn_71004fa3b8);
+                              "HEAT_ROOMS", static_cast<void*>(&g_type_CRntVector_CStrId), fn_71004fd2cc, fn_71004fa3b8);
     InitPropertyExVtableFirst(&g_unk_7172746208, g_unk_7101a889c8, g_unk_71726db788, g_unk_7101a8d830, fn_7100ae9cc8,
                               "HeatRoomEnabled", refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71004fd2cc, fn_7100a24a50);
     InitEnum(&base::reflection::TypeObject<EThermalHeatRoomType, UnkReflType>::object, "EThermalHeatRoomType", fn_7100a24c3c, fn_7100a24af0);
     fn_710009ec00(&g_unk_71727464a8, &base::reflection::TypeObject<EThermalHeatRoomType, UnkReflType>::object);
     InitEnumConverters(&base::reflection::TypeObject<EThermalHeatRoomType, UnkReflType>::object, g_unk_71727464b0, fn_7100a280ec, g_unk_71727464d0, fn_7100a280f8);
-    InitClass(&g_unk_71727464f0, "CHeatRoomConfig", fn_7100a25258, fn_7100a24dbc);
-    fn_710009ec00(&g_unk_7172746628, &g_unk_71727464f0);
-    InitClass(&g_unk_7172746630, "CHeatRoomCoolConfig", fn_7100a2586c, fn_7100a253dc);
-    fn_710009ec00(&g_unk_7172746768, &g_unk_7172746630);
+    InitClass(&g_type_CHeatRoomConfig, "CHeatRoomConfig", fn_7100a25258, fn_7100a24dbc);
+    fn_710009ec00(&g_unk_7172746628, &g_type_CHeatRoomConfig);
+    InitClass(&g_type_CHeatRoomCoolConfig, "CHeatRoomCoolConfig", fn_7100a2586c, fn_7100a253dc);
+    fn_710009ec00(&g_unk_7172746768, &g_type_CHeatRoomCoolConfig);
     fn_7100a259f4();
     fn_710009ec00(&g_unk_7172746769, &tu.component_type);
     new (&tu.id) CStrId(fn_7100de8f78(CStrId("CHeatRoomComponent", true)));

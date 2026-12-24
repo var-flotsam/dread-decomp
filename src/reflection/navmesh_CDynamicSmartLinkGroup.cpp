@@ -20,9 +20,6 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // navmesh::CDynamicSmartLinkGroup
@@ -236,6 +233,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100267878(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71002678c8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100264d40(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100267878);
@@ -251,6 +249,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100267b0c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100267b5c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100265330(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100267b0c);

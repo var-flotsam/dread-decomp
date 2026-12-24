@@ -14,7 +14,7 @@ struct UnkAnimArray_b41a3 {
     u32 count;
 };
 
-UnkReflValue fn_710117c12c(void*, char* obj) {
+UnkReflValue CAnimationComponent_InvokeClearActions(void*, char* obj) {
     char* self = *reinterpret_cast<char**>(obj + 8);
     UnkAnimArray_b41a3* array = *reinterpret_cast<UnkAnimArray_b41a3**>(self + 0x40);
     if (array->count != 0) {

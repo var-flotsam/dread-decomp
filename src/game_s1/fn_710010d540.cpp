@@ -18,8 +18,8 @@ void fn_710010cb80(void* obj, CStrId* name, void* a, void* b, void (*factory)(vo
 void fn_710010d540() {
     {
         CStrId name("base::spatial::CAABox2D", true);
-        fn_710010cb80(g_unk_7108b6d530, &name, nullptr, nullptr, fn_710010c7a4, nullptr);
+        fn_710010cb80(g_type_base_spatial_CAABox2D, &name, nullptr, nullptr, fn_710010c7a4, nullptr);
     }
-    fn_7100000250(fn_7100096604, g_unk_7108b6d530, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_7108b6d668, g_unk_7108b6d530);
+    fn_7100000250(fn_7100096604, g_type_base_spatial_CAABox2D, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_7108b6d668, g_type_base_spatial_CAABox2D);
 }

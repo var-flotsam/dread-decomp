@@ -17,11 +17,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CEnemyMovement
-void fn_71010c786c(CFunction* fn, const char* name);
+void CEnemyMovement_DescribeSetAnimationState(CFunction* fn, const char* name);
 void CEnemyMovement::refl_AddAttributes(CClass*) {}
 void CEnemyMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetAnimationState") {
-        fn_71010c786c(fn, "SetAnimationState");
+        CEnemyMovement_DescribeSetAnimationState(fn, "SetAnimationState");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set ai animation state"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

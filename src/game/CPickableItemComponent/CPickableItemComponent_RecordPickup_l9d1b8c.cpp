@@ -48,7 +48,7 @@ struct UnkPickableItem_l9d1b8c {
 struct UnkScenarioListTag_l9d1b8c;
 template <>
 struct base::reflection::UnkFieldTraits<UnkScenarioListTag_l9d1b8c> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
 // A list of scenario ids; freed on destruction.
@@ -204,7 +204,7 @@ void fn_71009d1b8c(UnkPickableItem_l9d1b8c* self, CBlackboard* board, bool found
                     &scenarios);
         }
         Append(&scenarios, scenario);
-        SetValue(profile, ArchivesSectionId(), &Qid(g_unk_717275adb0), &g_unk_7101d5c998, &scenarios);
+        SetValue(profile, ArchivesSectionId(), &Qid(g_unk_717275adb0), &g_type_CRntVector_CStrId, &scenarios);
         if (total == 0x7b)
             fn_7100ec4454(reinterpret_cast<UnkReporter_lec4454*>(Board()), 4, g_unk_717273ffd8, g_unk_717273ffd8,
                           nullptr);

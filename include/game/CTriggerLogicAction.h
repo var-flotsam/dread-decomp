@@ -12,4 +12,4 @@ struct UnkTutoExitAction_b47;
 void fn_7100a55ac8(UnkTutoExitAction_b47* self);
 void fn_7100a55aa4(UnkChangeSetupLogicActionDef* self);  // The logic-action base's constructor.
 void fn_7100a55ab8(UnkLogicActionBase*);  // Derived classes call it as their base's destructor.
-extern base::reflection::CType g_unk_717274caa0;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerLogicAction;

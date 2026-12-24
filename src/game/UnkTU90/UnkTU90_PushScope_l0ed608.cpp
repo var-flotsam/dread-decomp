@@ -6,7 +6,7 @@
 
 using base::reflection::CType;
 
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 
 // The constructor leaves the bytes after the flag unset.
 struct UnkScopeEntry_ed608 {

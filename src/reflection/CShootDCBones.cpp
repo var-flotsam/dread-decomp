@@ -17,7 +17,6 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CCharClassNailongAIComponent.h"
 #include "reflected/COffset.h"
 #include "reflected/CPattern.h"
@@ -25,20 +24,16 @@ using base::reflection::ClassDescription;
 #include "reflected/CCharClassNailongThornsAttack.h"
 #include "reflected/CCharClassNailuggerAcidBallsAttack.h"
 #include "base/reflection/ValueOps.h"
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-class TPatterns;
-template <> base::reflection::CType base::reflection::TypeObject<TPatterns>::object asm("g_unk_71726f5ac0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CShootDCBones
-extern base::reflection::CType g_unk_7101d5c998;
+extern base::reflection::CType g_type_CRntVector_CStrId;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CShootDCBones::refl_AddAttributes(CClass*) {}
 void CShootDCBones::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CShootDCBones, sName), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("tBoneNames", true), &g_unk_7101d5c998, 0x10, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("tBoneNames", true), &g_type_CRntVector_CStrId, 0x10, -1, -1);
     field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool CShootDCBones::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -92,12 +87,13 @@ const base::reflection::CClass* COffset::refl_GetDynamicClass() const { return r
 #pragma GCC diagnostic pop
 
 // CPattern
+extern base::reflection::CType g_type_TPatterns;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPattern::refl_AddAttributes(CClass*) {}
 void CPattern::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPatternName", offsetof(CPattern, sPatternName), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("tOffsets", true), &base::reflection::TypeObject<TPatterns>::object, 0x10, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("tOffsets", true), &g_type_TPatterns, 0x10, -1, -1);
     field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool CPattern::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -120,8 +116,8 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CPattern);
 #pragma GCC diagnostic pop
 
 // CCharClassNailongAIComponent
-extern base::reflection::CType g_unk_71726f5280;
-extern base::reflection::CType g_unk_71726f5eb8;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CShootDCBones;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CPattern;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassNailongAIComponent::refl_AddAttributes(CClass*) {}
@@ -142,9 +138,9 @@ void CCharClassNailongAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fSlowSteeringAcceleration", offsetof(CCharClassNailongAIComponent, fSlowSteeringAcceleration), (DefaultValue, 2.5f));
     DREAD_REFLECTED_FIELD(f32, "fSlowMaxTargetDistanceToAccelerateCloseToTarget", offsetof(CCharClassNailongAIComponent, fSlowMaxTargetDistanceToAccelerateCloseToTarget), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fSlowMotionSpeed", offsetof(CCharClassNailongAIComponent, fSlowMotionSpeed), (DefaultValue, 250.0f));
-    CVariable* field16 = AddReflectedField(cls, CStrId("tShootDCBones", true), &g_unk_71726f5280, 0x770, -1, -1);
+    CVariable* field16 = AddReflectedField(cls, CStrId("tShootDCBones", true), &g_type_CRntVector_std_unique_ptr_CShootDCBones, 0x770, -1, -1);
     field16->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    CVariable* field17 = AddReflectedField(cls, CStrId("tLaunchConfig", true), &g_unk_71726f5eb8, 0x798, -1, -1);
+    CVariable* field17 = AddReflectedField(cls, CStrId("tLaunchConfig", true), &g_type_CRntVector_std_unique_ptr_CPattern, 0x798, -1, -1);
     field17->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool CCharClassNailongAIComponent::refl_Equals(const void*, const void*) { return false; }
@@ -477,6 +473,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_710061c0a8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_710061c0f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100611c40(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710061c0a8);
@@ -492,6 +489,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_710061c2f0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_710061c340(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100612230(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710061c2f0);

@@ -102,7 +102,7 @@ UnkEnumType* fn_7100d75900();
 extern UnkEnumType g_unk_71727b60f8;
 void fn_7100d759dc(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727b6268[];
-extern UnkEnumType g_unk_71727b6270;
+extern UnkEnumType g_type_CGameLink_CEntity;
 void fn_7100d75c70(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 void fn_7100d75bd0();
 extern char g_unk_71727b63a8[];
@@ -122,7 +122,7 @@ void fn_7100d7670c();
 extern char g_unk_71727b6628[];
 extern char g_unk_71727b6629[];
 UnkEnumType* fn_7100d76c14();
-extern UnkEnumType g_unk_71727b6630;
+extern UnkEnumType g_type_CRntVector_CGameLink_CEntity;
 void fn_7100d76cf0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727b67a0[];
 extern char g_unk_71727b67a1[];
@@ -252,10 +252,10 @@ void InitStatics_CEntityCollectionTypes() {
     fn_710009ec00(g_unk_71727b6268, &g_unk_71727b60f8);
     {
         CStrId n("CGameLink<CEntity>", true);
-        fn_7100d75c70(&g_unk_71727b6270, n, &g_unk_71727bbe68, nullptr, fn_7100d75bd0, nullptr);
+        fn_7100d75c70(&g_type_CGameLink_CEntity, n, &g_unk_71727bbe68, nullptr, fn_7100d75bd0, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727b6270, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727b63a8, &g_unk_71727b6270);
+    __cxa_atexit(fn_7100096604, &g_type_CGameLink_CEntity, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727b63a8, &g_type_CGameLink_CEntity);
     fn_710009ec00(g_unk_71727b63a9, fn_7100d75f70());
     fn_710009ec00(g_unk_71727b63aa, fn_7100d7604c());
     {
@@ -274,10 +274,10 @@ void InitStatics_CEntityCollectionTypes() {
     fn_710009ec00(g_unk_71727b6629, fn_7100d76c14());
     {
         CStrId n("base::global::CRntVector<CGameLink<CEntity>>", true);
-        fn_7100d76cf0(&g_unk_71727b6630, n, nullptr, nullptr);
+        fn_7100d76cf0(&g_type_CRntVector_CGameLink_CEntity, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727b6630, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727b67a0, &g_unk_71727b6630);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CGameLink_CEntity, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727b67a0, &g_type_CRntVector_CGameLink_CEntity);
     fn_710009ec00(g_unk_71727b67a1, fn_7100d76ee4());
     fn_710009ec00(g_unk_71727b67a2, fn_7100d76fc0());
     {
@@ -301,9 +301,9 @@ void InitStatics_CEntityCollectionTypes() {
     __cxa_atexit(fn_710009891c, &g_unk_71727b6a28, g_unk_7101a19000);
     fn_710009ec00(g_unk_71727b6b98, &g_unk_71727b6a28);
     // The converter table keeps the assignments (which return their destination) as type-erased converters.
-    InitConversion(&g_unk_71727b6ba0, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_unk_71727b6270,
+    InitConversion(&g_unk_71727b6ba0, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_type_CGameLink_CEntity,
                    reinterpret_cast<TypeConverter::Function>(fn_7100d8a39c));
-    InitConversion(&g_unk_71727b6bc0, fn_7100231c1c, &g_unk_71727b6270,
+    InitConversion(&g_unk_71727b6bc0, fn_7100231c1c, &g_type_CGameLink_CEntity,
                    reinterpret_cast<TypeConverter::Function>(fn_7100d8a538));
     InitNamedValue(&g_unk_71727b6be0, "oBBox", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
 }

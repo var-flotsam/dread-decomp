@@ -48,7 +48,7 @@ extern UnkEnumType g_unk_71726ac878;
 void fn_71002ea1d0();
 void fn_71002ea320(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726ac9b0[];
-extern UnkEnumType g_unk_71726ac9b8;
+extern UnkEnumType g_type_CPlaythrough_SCheckpointData_SValidationInfo;
 void fn_71002ea494();
 void fn_71002ea654(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726acaf0[];
@@ -72,7 +72,7 @@ void fn_71002eb5d8(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726acd70[];
 extern char g_unk_71726acd71[];
 UnkEnumType* fn_71002eb75c();
-extern UnkEnumType g_unk_71726acd78;
+extern UnkEnumType g_type_CPlaythrough_TDictCheckpointDatas;
 void fn_71002eb838(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726acee8[];
 
@@ -91,10 +91,10 @@ void CPlaythrough_InitStatics() {
     fn_710009ec00(g_unk_71726ac9b0, &g_unk_71726ac878);
     {
         CStrId n("CPlaythrough::SCheckpointData::SValidationInfo", true);
-        fn_71002ea654(&g_unk_71726ac9b8, n, nullptr, nullptr, fn_71002ea494, nullptr);
+        fn_71002ea654(&g_type_CPlaythrough_SCheckpointData_SValidationInfo, n, nullptr, nullptr, fn_71002ea494, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71726ac9b8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726acaf0, &g_unk_71726ac9b8);
+    __cxa_atexit(fn_7100096604, &g_type_CPlaythrough_SCheckpointData_SValidationInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726acaf0, &g_type_CPlaythrough_SCheckpointData_SValidationInfo);
     fn_710009ec00(g_unk_71726acaf1, fn_71002ea7d8());
     fn_710009ec00(g_unk_71726acaf2, fn_71002ea9dc());
     fn_710009ec00(g_unk_71726acaf3, fn_71002eaab8());
@@ -115,10 +115,10 @@ void CPlaythrough_InitStatics() {
     fn_710009ec00(g_unk_71726acd71, fn_71002eb75c());
     {
         CStrId n("CPlaythrough::TDictCheckpointDatas", true);
-        fn_71002eb838(&g_unk_71726acd78, n, nullptr, nullptr);
+        fn_71002eb838(&g_type_CPlaythrough_TDictCheckpointDatas, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726acd78, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726acee8, &g_unk_71726acd78);
+    __cxa_atexit(fn_710009891c, &g_type_CPlaythrough_TDictCheckpointDatas, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726acee8, &g_type_CPlaythrough_TDictCheckpointDatas);
     InitBufferStr(&g_unk_71726ad668.field_0xe0, "presaveddata/");
     InitBufferStr(&g_unk_71726ad668.field_0x1a8, "playthroughs/");
 }

@@ -17,12 +17,9 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-namespace base::core { class CAssetLink; }
-template <> base::reflection::CType base::reflection::TypeObject<base::core::CAssetLink>::object asm("g_unk_7101d4ec50");
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CMinimapDef
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7100e6e81c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100e6e850(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CMinimapDef {
@@ -30,13 +27,13 @@ void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);
 }
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("oMinimapIconsMatLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0x60, -1, -1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("oIconsNoMipsMatLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0x78, -1, -1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("oOverlayMatLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0x90, -1, -1);
+    DREAD_REFLECTED_FIELD_OF("base::core::CAssetLink", "oMinimapIconsMatLink", 0x60);
+    DREAD_REFLECTED_FIELD_OF("base::core::CAssetLink", "oIconsNoMipsMatLink", 0x78);
+    DREAD_REFLECTED_FIELD_OF("base::core::CAssetLink", "oOverlayMatLink", 0x90);
     DREAD_REFLECTED_FIELD_OF("CMinimapDef::TMapIconDefs", "mapIconDefs", 0xa8, (AfterElementDeserialization, "AfterIconDefDeserialize"));
     DREAD_REFLECTED_FIELD_OF("CMinimapDef::TMapLabelDefs", "mapLabelDefs", 0xd0, (AfterElementDeserialization, "AfterLabelDefDeserialize"));
-    DREAD_REFLECTED_FUNCTION_OF("AfterIconDefDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_7100e6e81c);
-    DREAD_REFLECTED_FUNCTION_OF("AfterLabelDefDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_7100e6e850);
+    DREAD_REFLECTED_FUNCTION_OF("AfterIconDefDeserialize", &g_type_void, ByValue, fn_7100e6e81c);
+    DREAD_REFLECTED_FUNCTION_OF("AfterLabelDefDeserialize", &g_type_void, ByValue, fn_7100e6e850);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

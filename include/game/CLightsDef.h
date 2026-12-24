@@ -36,7 +36,7 @@ UnkReflType* fn_7100d9eaa4();
 UnkReflType* fn_7100d9eb80();
 extern UnkReflType g_unk_71727ba9a0;
 extern UnkReflType g_unk_71727baae0;
-extern UnkReflType g_unk_71727bac20;
+extern UnkReflType g_type_CRntVector_CLightInfo;
 extern UnkTUHeader g_unk_71727bb618 __attribute__((visibility("hidden")));
 void fn_7100d9e8b0(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 void fn_7100d9e06c(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);

@@ -56,7 +56,7 @@ extern TypeConverter g_unk_71729da830;
 extern TypeConverter g_unk_71729da850;
 void fn_7100ef0060(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100ef006c(void* dst, const void* src) __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71729da710;
+extern UnkEnumType g_type_CSubAreaManager_ETransitionType;
 extern char g_unk_71729da828[];
 void fn_7100edf860(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100edf654();
@@ -98,7 +98,7 @@ void InitSubAreaManagerStatics() {
     g_unk_71729daec0.field_0x138 = fn_710000d4f4;
     g_unk_71729daec0.field_0x140 = 0;
     g_unk_71729daec0.field_0x148 = 0;
-    InitEnum(&g_unk_71729da710, "CSubAreaManager::ETransitionType", fn_7100edf860, fn_7100edf654, g_unk_71729da828, &g_unk_71729da830, fn_7100ef0060, &g_unk_71729da850, fn_7100ef006c);
+    InitEnum(&g_type_CSubAreaManager_ETransitionType, "CSubAreaManager::ETransitionType", fn_7100edf860, fn_7100edf654, g_unk_71729da828, &g_unk_71729da830, fn_7100ef0060, &g_unk_71729da850, fn_7100ef006c);
     fn_7100edf9e4();
     fn_710009ec00(g_unk_71729da870, g_unk_71729daec0.field_0x150);
     InitTunable(&g_tunable_sub_area_manager, fn_7100136ecc, g_unk_7101caa168, fn_7100075104);

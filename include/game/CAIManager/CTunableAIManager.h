@@ -40,10 +40,10 @@ extern char g_unk_71727bc550;
 bool fn_7100da9254(UnkManager_71726af468* self);
 void fn_7100da928c(UnkManager_71726af468* manager);
 namespace CAIManager { enum class EAIGroup : s32; }
-template <> UnkReflType base::reflection::TypeObject<CAIManager::EAIGroup, UnkReflType>::object asm("g_unk_71727bc290");
+template <> UnkReflType base::reflection::TypeObject<CAIManager::EAIGroup, UnkReflType>::object asm("g_type_CAIManager_EAIGroup");
 void fn_7100da929c(UnkManager_71726af468* self, f32 value);
 namespace CAIManager { enum class EBumpMode : s32; }
-template <> UnkReflType base::reflection::TypeObject<CAIManager::EBumpMode, UnkReflType>::object asm("g_unk_71727bc3f0");
+template <> UnkReflType base::reflection::TypeObject<CAIManager::EBumpMode, UnkReflType>::object asm("g_type_CAIManager_EBumpMode");
 extern UnkTUHeader g_unk_71727bc598 __attribute__((visibility("hidden")));
 extern UnkTUData g_unk_71727bc5b0 __attribute__((visibility("hidden")));
 extern UnkTunable g_tunable_ai_manager;  // The AI tunables (unit 2539's data).

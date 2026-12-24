@@ -10,27 +10,23 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CPerceptionModifierLogicAction.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CPerceptionModifierLogicAction.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CPerceptionModifierLogicAction
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPerceptionModifierLogicAction::refl_AddAttributes(CClass*) {}
 void CPerceptionModifierLogicAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CPerceptionModifierLogicAction::EMode", "eMode", offsetof(CPerceptionModifierLogicAction, eMode), (DefaultValue, CPerceptionModifierLogicAction::EMode::Invalid));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPerceivedPosition", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x18, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpPerceivedPosition", true), &g_type_CGameLink_CActor, 0x18, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
     DREAD_REFLECTED_FIELD_OF("CAIManager::EAIGroup", "eGroup", offsetof(CPerceptionModifierLogicAction, eGroup), (DefaultValue, CAIManager::EAIGroup::Emmy));
 }
 bool CPerceptionModifierLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }

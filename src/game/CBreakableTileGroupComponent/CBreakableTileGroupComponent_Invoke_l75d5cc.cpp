@@ -11,7 +11,7 @@ using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 struct UnkEnumType;
-extern UnkEnumType g_unk_71727115d0;
+extern UnkEnumType g_type_CBreakableTileGroupComponent_STileInfo;
 
 struct UnkIntPair_l75d5cc {
     u32 first;
@@ -39,7 +39,7 @@ UnkReflValue fn_710075d5cc(char* obj, UnkReflValue* const* args) {
     r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(&g_unk_71727115d0), result, true);
+    fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(&g_type_CBreakableTileGroupComponent_STileInfo), result, true);
     if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {

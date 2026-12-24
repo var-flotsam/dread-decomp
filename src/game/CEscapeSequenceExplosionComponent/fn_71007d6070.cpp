@@ -15,7 +15,7 @@ struct UnkStatics_71007d6070 {
 };
 extern UnkStatics_71007d6070 g_unk_717271e2b0 __attribute__((visibility("hidden")));
 namespace CEscapeSequenceExplosionComponent { enum class EExplosionType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CEscapeSequenceExplosionComponent::EExplosionType, UnkEnumType>::object asm("g_unk_717271e138");
+template <> UnkEnumType base::reflection::TypeObject<CEscapeSequenceExplosionComponent::EExplosionType, UnkEnumType>::object asm("g_type_CEscapeSequenceExplosionComponent_EExplosionType");
 void fn_71007d573c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007d5590();
 extern char g_unk_717271e250[];

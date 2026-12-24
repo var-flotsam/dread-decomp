@@ -17,7 +17,7 @@ struct UnkStatics_7100661340 {
 extern UnkStatics_7100661340 g_unk_71726fd0f0 __attribute__((visibility("hidden")));
 extern char g_unk_71726fce28[];
 namespace CRinkaUnitComponent { enum class ERinkaType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CRinkaUnitComponent::ERinkaType, UnkEnumType>::object asm("g_unk_71726fce30");
+template <> UnkEnumType base::reflection::TypeObject<CRinkaUnitComponent::ERinkaType, UnkEnumType>::object asm("g_type_CRinkaUnitComponent_ERinkaType");
 void fn_710065ece4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710065eb38();
 extern char g_unk_71726fcf48[];
@@ -26,7 +26,7 @@ extern TypeConverter g_unk_71726fcf70;
 void fn_7100660e00(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100660e0c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CRinkaUnitComponent { enum class ECentralUnitType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CRinkaUnitComponent::ECentralUnitType, UnkEnumType>::object asm("g_unk_71726fcf90");
+template <> UnkEnumType base::reflection::TypeObject<CRinkaUnitComponent::ECentralUnitType, UnkEnumType>::object asm("g_type_CRinkaUnitComponent_ECentralUnitType");
 void fn_710065f0d0(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710065ee64();
 extern char g_unk_71726fd0a8[];

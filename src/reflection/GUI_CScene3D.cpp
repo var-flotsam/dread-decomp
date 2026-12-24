@@ -22,67 +22,67 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // GUI::CScene3D
-base::reflection::CTypedValue fn_7100b7439c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b714a8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74484(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b71624(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74580(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b717a0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b746b8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b7191c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b747b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b71a98(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74878(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b71c14(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74908(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b71d90(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74998(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b71f0c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74a28(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b72088(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b74ab8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b72204(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_ProcessInput(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_ProcessInput(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_CameraPathAnimation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_CameraPathAnimation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_CameraTargetNode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_CameraTargetNode(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_GUIScene(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_GUIScene(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_CameraDepthOffset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_CameraDepthOffset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_CameraPathAnimationSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_CameraPathAnimationSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_ManualRotationSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_ManualRotationSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_ManualZoomSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_ManualZoomSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_PitchInterpSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_PitchInterpSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CScene3D_InvokeGetter_DepthInterpSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CScene3D_DescribeSetter_DepthInterpSpeed(CFunction* fn, const char* name);
 void GUI::CScene3D::refl_AddAttributes(CClass*) {}
 void GUI::CScene3D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_ProcessInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100b7439c);
+    DREAD_REFLECTED_FUNCTION_OF("_ProcessInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CScene3D_InvokeGetter_ProcessInput);
     DREAD_REFLECTED_FUNCTION("_ProcessInput_SetterFunction")
-        fn_7100b714a8(fn, "_ProcessInput_SetterFunction");
+        CScene3D_DescribeSetter_ProcessInput(fn, "_ProcessInput_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "ProcessInput");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimation_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b74484);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimation_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CScene3D_InvokeGetter_CameraPathAnimation);
     DREAD_REFLECTED_FUNCTION("_CameraPathAnimation_SetterFunction")
-        fn_7100b71624(fn, "_CameraPathAnimation_SetterFunction");
+        CScene3D_DescribeSetter_CameraPathAnimation(fn, "_CameraPathAnimation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "CameraPathAnimation");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraTargetNode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b74580);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraTargetNode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CScene3D_InvokeGetter_CameraTargetNode);
     DREAD_REFLECTED_FUNCTION("_CameraTargetNode_SetterFunction")
-        fn_7100b717a0(fn, "_CameraTargetNode_SetterFunction");
+        CScene3D_DescribeSetter_CameraTargetNode(fn, "_CameraTargetNode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "CameraTargetNode");
-    DREAD_REFLECTED_FUNCTION_OF("_GUIScene_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b746b8);
+    DREAD_REFLECTED_FUNCTION_OF("_GUIScene_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CScene3D_InvokeGetter_GUIScene);
     DREAD_REFLECTED_FUNCTION("_GUIScene_SetterFunction")
-        fn_7100b7191c(fn, "_GUIScene_SetterFunction");
+        CScene3D_DescribeSetter_GUIScene(fn, "_GUIScene_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "GUIScene");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraDepthOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b747b4);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraDepthOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CScene3D_InvokeGetter_CameraDepthOffset);
     DREAD_REFLECTED_FUNCTION("_CameraDepthOffset_SetterFunction")
-        fn_7100b71a98(fn, "_CameraDepthOffset_SetterFunction");
+        CScene3D_DescribeSetter_CameraDepthOffset(fn, "_CameraDepthOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CameraDepthOffset");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74878);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CScene3D_InvokeGetter_CameraPathAnimationSpeed);
     DREAD_REFLECTED_FUNCTION("_CameraPathAnimationSpeed_SetterFunction")
-        fn_7100b71c14(fn, "_CameraPathAnimationSpeed_SetterFunction");
+        CScene3D_DescribeSetter_CameraPathAnimationSpeed(fn, "_CameraPathAnimationSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CameraPathAnimationSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_ManualRotationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74908);
+    DREAD_REFLECTED_FUNCTION_OF("_ManualRotationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CScene3D_InvokeGetter_ManualRotationSpeed);
     DREAD_REFLECTED_FUNCTION("_ManualRotationSpeed_SetterFunction")
-        fn_7100b71d90(fn, "_ManualRotationSpeed_SetterFunction");
+        CScene3D_DescribeSetter_ManualRotationSpeed(fn, "_ManualRotationSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ManualRotationSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_ManualZoomSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74998);
+    DREAD_REFLECTED_FUNCTION_OF("_ManualZoomSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CScene3D_InvokeGetter_ManualZoomSpeed);
     DREAD_REFLECTED_FUNCTION("_ManualZoomSpeed_SetterFunction")
-        fn_7100b71f0c(fn, "_ManualZoomSpeed_SetterFunction");
+        CScene3D_DescribeSetter_ManualZoomSpeed(fn, "_ManualZoomSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ManualZoomSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_PitchInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74a28);
+    DREAD_REFLECTED_FUNCTION_OF("_PitchInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CScene3D_InvokeGetter_PitchInterpSpeed);
     DREAD_REFLECTED_FUNCTION("_PitchInterpSpeed_SetterFunction")
-        fn_7100b72088(fn, "_PitchInterpSpeed_SetterFunction");
+        CScene3D_DescribeSetter_PitchInterpSpeed(fn, "_PitchInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "PitchInterpSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_DepthInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74ab8);
+    DREAD_REFLECTED_FUNCTION_OF("_DepthInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CScene3D_InvokeGetter_DepthInterpSpeed);
     DREAD_REFLECTED_FUNCTION("_DepthInterpSpeed_SetterFunction")
-        fn_7100b72204(fn, "_DepthInterpSpeed_SetterFunction");
+        CScene3D_DescribeSetter_DepthInterpSpeed(fn, "_DepthInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "DepthInterpSpeed");
 }
 bool GUI::CScene3D::refl_Equals(const void*, const void*) { return false; }

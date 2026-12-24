@@ -13,7 +13,7 @@ struct UnkStatics_7101006110 {
     HeaderIds ids;
 };
 extern UnkStatics_7101006110 g_unk_71729f80d8 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71729f1318;
+extern UnkEnumType g_type_sound_TMusicFile;
 void fn_7100fe1388(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe119c();
 extern char g_unk_71729f1450[];
@@ -37,14 +37,14 @@ void fn_7100fe1e60();
 extern char g_unk_71729f16d0[];
 extern char g_unk_71729f16d1[];
 UnkEnumType* fn_7100fe2368();
-extern UnkEnumType g_unk_71729f16d8;
+extern UnkEnumType g_type_CRntVector_sound_TMusicFile;
 void fn_7100fe2444(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f1848[];
 extern char g_unk_71729f1849[];
 UnkEnumType* fn_7100fe2638();
 extern char g_unk_71729f184a[];
 UnkEnumType* fn_7100fe2714();
-extern UnkEnumType g_unk_71729f1850;
+extern UnkEnumType g_type_sound_TMusicTrack;
 void fn_7100fe2c7c(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe27f0();
 extern char g_unk_71729f1988[];
@@ -68,14 +68,14 @@ void fn_7100fe3754();
 extern char g_unk_71729f1c08[];
 extern char g_unk_71729f1c09[];
 UnkEnumType* fn_7100fe3c5c();
-extern UnkEnumType g_unk_71729f1c10;
+extern UnkEnumType g_type_CRntVector_sound_TMusicTrack;
 void fn_7100fe3d38(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f1d80[];
 extern char g_unk_71729f1d81[];
 UnkEnumType* fn_7100fe3f2c();
 extern char g_unk_71729f1d82[];
 UnkEnumType* fn_7100fe4008();
-extern UnkEnumType g_unk_71729f1d88;
+extern UnkEnumType g_type_sound_SStateFadeOut;
 void fn_7100fe41f0(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe40e4();
 extern char g_unk_71729f1ec0[];
@@ -99,14 +99,14 @@ void fn_7100fe4cc8();
 extern char g_unk_71729f2140[];
 extern char g_unk_71729f2141[];
 UnkEnumType* fn_7100fe51d0();
-extern UnkEnumType g_unk_71729f2148;
+extern UnkEnumType g_type_CRntVector_sound_SStateFadeOut;
 void fn_7100fe52ac(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f22b8[];
 extern char g_unk_71729f22b9[];
 UnkEnumType* fn_7100fe54a0();
 extern char g_unk_71729f22ba[];
 UnkEnumType* fn_7100fe557c();
-extern UnkEnumType g_unk_71729f22c0;
+extern UnkEnumType g_type_sound_TScenarioMusicPreset;
 void fn_7100fe58d4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe5658();
 extern char g_unk_71729f23f8[];
@@ -137,7 +137,7 @@ extern char g_unk_71729f27f1[];
 UnkEnumType* fn_7100fe6ce0();
 extern char g_unk_71729f27f2[];
 UnkEnumType* fn_7100fe6dbc();
-extern UnkEnumType g_unk_71729f27f8;
+extern UnkEnumType g_type_sound_TBossMusicTrack;
 void fn_7100fe6fa4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe6e98();
 extern char g_unk_71729f2930[];
@@ -161,14 +161,14 @@ void fn_7100fe7a7c();
 extern char g_unk_71729f2bb0[];
 extern char g_unk_71729f2bb1[];
 UnkEnumType* fn_7100fe7f84();
-extern UnkEnumType g_unk_71729f2bb8;
+extern UnkEnumType g_type_CRntVector_sound_TBossMusicTrack;
 void fn_7100fe8060(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f2d28[];
 extern char g_unk_71729f2d29[];
 UnkEnumType* fn_7100fe8254();
 extern char g_unk_71729f2d2a[];
 UnkEnumType* fn_7100fe8330();
-extern UnkEnumType g_unk_71729f2d30;
+extern UnkEnumType g_type_sound_TBossMusicSubStateConfig;
 void fn_7100fe8518(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe840c();
 extern char g_unk_71729f2e68[];
@@ -192,14 +192,14 @@ void fn_7100fe8ff0();
 extern char g_unk_71729f30e8[];
 extern char g_unk_71729f30e9[];
 UnkEnumType* fn_7100fe94f8();
-extern UnkEnumType g_unk_71729f30f0;
+extern UnkEnumType g_type_CRntDictionary_CStrId_sound_TBossMusicSubStateConfig;
 void fn_7100fe95d4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f3260[];
 extern char g_unk_71729f3261[];
 UnkEnumType* fn_7100fe97a8();
 extern char g_unk_71729f3262[];
 UnkEnumType* fn_7100fe9884();
-extern UnkEnumType g_unk_71729f3268;
+extern UnkEnumType g_type_sound_TBossMusicSpawnGroupConfig;
 void fn_7100fea094(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100fe9960();
 extern char g_unk_71729f33a0[];
@@ -223,14 +223,14 @@ void fn_7100feae64();
 extern char g_unk_71729f3620[];
 extern char g_unk_71729f3621[];
 UnkEnumType* fn_7100feb36c();
-extern UnkEnumType g_unk_71729f3628;
+extern UnkEnumType g_type_CRntDictionary_CStrId_sound_TBossMusicSpawnGroupConfig;
 void fn_7100feb448(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f3798[];
 extern char g_unk_71729f3799[];
 UnkEnumType* fn_7100feb61c();
 extern char g_unk_71729f379a[];
 UnkEnumType* fn_7100feb6f8();
-extern UnkEnumType g_unk_71729f37a0;
+extern UnkEnumType g_type_sound_TBossMusicPreset;
 void fn_7100febf08(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100feb7d4();
 extern char g_unk_71729f38d8[];
@@ -254,7 +254,7 @@ void fn_7100feccd8();
 extern char g_unk_71729f3b58[];
 extern char g_unk_71729f3b59[];
 UnkEnumType* fn_7100fed1e0();
-extern UnkEnumType g_unk_71729f3b60;
+extern UnkEnumType g_type_CRntDictionary_CStrId_sound_TBossMusicPreset;
 void fn_7100fed2bc(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729f3cd0[];
 extern char g_unk_71729f3cd1[];
@@ -266,10 +266,10 @@ void InitSoundMusicTypeStatics() {
     InitHeaderIds(&g_unk_71729f80d8.ids);
     {
         CStrId n("sound::TMusicFile", true);
-        fn_7100fe1388(&g_unk_71729f1318, n, nullptr, nullptr, fn_7100fe119c, nullptr);
+        fn_7100fe1388(&g_type_sound_TMusicFile, n, nullptr, nullptr, fn_7100fe119c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f1318, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f1450, &g_unk_71729f1318);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TMusicFile, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f1450, &g_type_sound_TMusicFile);
     fn_710009ec00(g_unk_71729f1451, fn_7100fe150c());
     fn_710009ec00(g_unk_71729f1452, fn_7100fe15e8());
     fn_710009ec00(g_unk_71729f1453, fn_7100fe16c4());
@@ -290,18 +290,18 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f16d1, fn_7100fe2368());
     {
         CStrId n("base::global::CRntVector<sound::TMusicFile>", true);
-        fn_7100fe2444(&g_unk_71729f16d8, n, nullptr, nullptr);
+        fn_7100fe2444(&g_type_CRntVector_sound_TMusicFile, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f16d8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f1848, &g_unk_71729f16d8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_sound_TMusicFile, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f1848, &g_type_CRntVector_sound_TMusicFile);
     fn_710009ec00(g_unk_71729f1849, fn_7100fe2638());
     fn_710009ec00(g_unk_71729f184a, fn_7100fe2714());
     {
         CStrId n("sound::TMusicTrack", true);
-        fn_7100fe2c7c(&g_unk_71729f1850, n, nullptr, nullptr, fn_7100fe27f0, nullptr);
+        fn_7100fe2c7c(&g_type_sound_TMusicTrack, n, nullptr, nullptr, fn_7100fe27f0, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f1850, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f1988, &g_unk_71729f1850);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TMusicTrack, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f1988, &g_type_sound_TMusicTrack);
     fn_710009ec00(g_unk_71729f1989, fn_7100fe2e00());
     fn_710009ec00(g_unk_71729f198a, fn_7100fe2edc());
     fn_710009ec00(g_unk_71729f198b, fn_7100fe2fb8());
@@ -322,18 +322,18 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f1c09, fn_7100fe3c5c());
     {
         CStrId n("base::global::CRntVector<sound::TMusicTrack>", true);
-        fn_7100fe3d38(&g_unk_71729f1c10, n, nullptr, nullptr);
+        fn_7100fe3d38(&g_type_CRntVector_sound_TMusicTrack, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f1c10, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f1d80, &g_unk_71729f1c10);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_sound_TMusicTrack, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f1d80, &g_type_CRntVector_sound_TMusicTrack);
     fn_710009ec00(g_unk_71729f1d81, fn_7100fe3f2c());
     fn_710009ec00(g_unk_71729f1d82, fn_7100fe4008());
     {
         CStrId n("sound::SStateFadeOut", true);
-        fn_7100fe41f0(&g_unk_71729f1d88, n, nullptr, nullptr, fn_7100fe40e4, nullptr);
+        fn_7100fe41f0(&g_type_sound_SStateFadeOut, n, nullptr, nullptr, fn_7100fe40e4, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f1d88, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f1ec0, &g_unk_71729f1d88);
+    __cxa_atexit(fn_7100096604, &g_type_sound_SStateFadeOut, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f1ec0, &g_type_sound_SStateFadeOut);
     fn_710009ec00(g_unk_71729f1ec1, fn_7100fe4374());
     fn_710009ec00(g_unk_71729f1ec2, fn_7100fe4450());
     fn_710009ec00(g_unk_71729f1ec3, fn_7100fe452c());
@@ -354,18 +354,18 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f2141, fn_7100fe51d0());
     {
         CStrId n("base::global::CRntVector<sound::SStateFadeOut>", true);
-        fn_7100fe52ac(&g_unk_71729f2148, n, nullptr, nullptr);
+        fn_7100fe52ac(&g_type_CRntVector_sound_SStateFadeOut, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f2148, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f22b8, &g_unk_71729f2148);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_sound_SStateFadeOut, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f22b8, &g_type_CRntVector_sound_SStateFadeOut);
     fn_710009ec00(g_unk_71729f22b9, fn_7100fe54a0());
     fn_710009ec00(g_unk_71729f22ba, fn_7100fe557c());
     {
         CStrId n("sound::TScenarioMusicPreset", true);
-        fn_7100fe58d4(&g_unk_71729f22c0, n, nullptr, nullptr, fn_7100fe5658, nullptr);
+        fn_7100fe58d4(&g_type_sound_TScenarioMusicPreset, n, nullptr, nullptr, fn_7100fe5658, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f22c0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f23f8, &g_unk_71729f22c0);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TScenarioMusicPreset, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f23f8, &g_type_sound_TScenarioMusicPreset);
     fn_710009ec00(g_unk_71729f23f9, fn_7100fe5bd4());
     fn_710009ec00(g_unk_71729f23fa, fn_7100fe5cb0());
     fn_710009ec00(g_unk_71729f23fb, fn_7100fe5d8c());
@@ -394,10 +394,10 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f27f2, fn_7100fe6dbc());
     {
         CStrId n("sound::TBossMusicTrack", true);
-        fn_7100fe6fa4(&g_unk_71729f27f8, n, nullptr, nullptr, fn_7100fe6e98, nullptr);
+        fn_7100fe6fa4(&g_type_sound_TBossMusicTrack, n, nullptr, nullptr, fn_7100fe6e98, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f27f8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f2930, &g_unk_71729f27f8);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TBossMusicTrack, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f2930, &g_type_sound_TBossMusicTrack);
     fn_710009ec00(g_unk_71729f2931, fn_7100fe7128());
     fn_710009ec00(g_unk_71729f2932, fn_7100fe7204());
     fn_710009ec00(g_unk_71729f2933, fn_7100fe72e0());
@@ -418,18 +418,18 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f2bb1, fn_7100fe7f84());
     {
         CStrId n("base::global::CRntVector<sound::TBossMusicTrack>", true);
-        fn_7100fe8060(&g_unk_71729f2bb8, n, nullptr, nullptr);
+        fn_7100fe8060(&g_type_CRntVector_sound_TBossMusicTrack, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f2bb8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f2d28, &g_unk_71729f2bb8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_sound_TBossMusicTrack, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f2d28, &g_type_CRntVector_sound_TBossMusicTrack);
     fn_710009ec00(g_unk_71729f2d29, fn_7100fe8254());
     fn_710009ec00(g_unk_71729f2d2a, fn_7100fe8330());
     {
         CStrId n("sound::TBossMusicSubStateConfig", true);
-        fn_7100fe8518(&g_unk_71729f2d30, n, nullptr, nullptr, fn_7100fe840c, nullptr);
+        fn_7100fe8518(&g_type_sound_TBossMusicSubStateConfig, n, nullptr, nullptr, fn_7100fe840c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f2d30, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f2e68, &g_unk_71729f2d30);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TBossMusicSubStateConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f2e68, &g_type_sound_TBossMusicSubStateConfig);
     fn_710009ec00(g_unk_71729f2e69, fn_7100fe869c());
     fn_710009ec00(g_unk_71729f2e6a, fn_7100fe8778());
     fn_710009ec00(g_unk_71729f2e6b, fn_7100fe8854());
@@ -450,18 +450,18 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f30e9, fn_7100fe94f8());
     {
         CStrId n("base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>", true);
-        fn_7100fe95d4(&g_unk_71729f30f0, n, nullptr, nullptr);
+        fn_7100fe95d4(&g_type_CRntDictionary_CStrId_sound_TBossMusicSubStateConfig, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f30f0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f3260, &g_unk_71729f30f0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntDictionary_CStrId_sound_TBossMusicSubStateConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f3260, &g_type_CRntDictionary_CStrId_sound_TBossMusicSubStateConfig);
     fn_710009ec00(g_unk_71729f3261, fn_7100fe97a8());
     fn_710009ec00(g_unk_71729f3262, fn_7100fe9884());
     {
         CStrId n("sound::TBossMusicSpawnGroupConfig", true);
-        fn_7100fea094(&g_unk_71729f3268, n, nullptr, nullptr, fn_7100fe9960, nullptr);
+        fn_7100fea094(&g_type_sound_TBossMusicSpawnGroupConfig, n, nullptr, nullptr, fn_7100fe9960, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f3268, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f33a0, &g_unk_71729f3268);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TBossMusicSpawnGroupConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f33a0, &g_type_sound_TBossMusicSpawnGroupConfig);
     fn_710009ec00(g_unk_71729f33a1, fn_7100fea510());
     fn_710009ec00(g_unk_71729f33a2, fn_7100fea5ec());
     fn_710009ec00(g_unk_71729f33a3, fn_7100fea6c8());
@@ -482,18 +482,18 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f3621, fn_7100feb36c());
     {
         CStrId n("base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSpawnGroupConfig>", true);
-        fn_7100feb448(&g_unk_71729f3628, n, nullptr, nullptr);
+        fn_7100feb448(&g_type_CRntDictionary_CStrId_sound_TBossMusicSpawnGroupConfig, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f3628, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f3798, &g_unk_71729f3628);
+    __cxa_atexit(fn_710009891c, &g_type_CRntDictionary_CStrId_sound_TBossMusicSpawnGroupConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f3798, &g_type_CRntDictionary_CStrId_sound_TBossMusicSpawnGroupConfig);
     fn_710009ec00(g_unk_71729f3799, fn_7100feb61c());
     fn_710009ec00(g_unk_71729f379a, fn_7100feb6f8());
     {
         CStrId n("sound::TBossMusicPreset", true);
-        fn_7100febf08(&g_unk_71729f37a0, n, nullptr, nullptr, fn_7100feb7d4, nullptr);
+        fn_7100febf08(&g_type_sound_TBossMusicPreset, n, nullptr, nullptr, fn_7100feb7d4, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729f37a0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f38d8, &g_unk_71729f37a0);
+    __cxa_atexit(fn_7100096604, &g_type_sound_TBossMusicPreset, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f38d8, &g_type_sound_TBossMusicPreset);
     fn_710009ec00(g_unk_71729f38d9, fn_7100fec384());
     fn_710009ec00(g_unk_71729f38da, fn_7100fec460());
     fn_710009ec00(g_unk_71729f38db, fn_7100fec53c());
@@ -514,10 +514,10 @@ void InitSoundMusicTypeStatics() {
     fn_710009ec00(g_unk_71729f3b59, fn_7100fed1e0());
     {
         CStrId n("base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicPreset>", true);
-        fn_7100fed2bc(&g_unk_71729f3b60, n, nullptr, nullptr);
+        fn_7100fed2bc(&g_type_CRntDictionary_CStrId_sound_TBossMusicPreset, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729f3b60, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f3cd0, &g_unk_71729f3b60);
+    __cxa_atexit(fn_710009891c, &g_type_CRntDictionary_CStrId_sound_TBossMusicPreset, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f3cd0, &g_type_CRntDictionary_CStrId_sound_TBossMusicPreset);
     fn_710009ec00(g_unk_71729f3cd1, fn_7100fed490());
     fn_710009ec00(g_unk_71729f3cd2, fn_7100fed56c());
 }

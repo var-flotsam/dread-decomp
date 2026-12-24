@@ -21,46 +21,46 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassAINavigationComponent
-base::reflection::CTypedValue fn_71006f7b0c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006f7008(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71006f7b9c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006f7184(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71006f7c2c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006f7300(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71006f7cbc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006f747c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71006f7d4c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006f75f8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71006f7ddc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006f7774(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathVerticalRotationDist(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathVerticalRotationDist(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathVerticalRotationFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathVerticalRotationFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathTargetReachedDistance(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathTargetReachedDistance(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathLookAhead(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathLookAhead(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAINavigationComponent_InvokeGetter_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAINavigationComponent_DescribeSetter_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassAINavigationComponent_InvokeGetter_m_fGotoPointReachedDistance(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassAINavigationComponent_DescribeSetter_m_fGotoPointReachedDistance(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAINavigationComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAINavigationComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("EFollowPathRotationMode", "eFollowPathRotationMode", offsetof(CCharClassAINavigationComponent, eFollowPathRotationMode), (DefaultValue, EFollowPathRotationMode::None), (Description, "None, VerticalRotationToMovement, InvertVerticalRotationToMovement, PositiveVerticalRotationToMovement or NegativeVerticalRotationToMovement"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationDist_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7b0c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationDist_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathVerticalRotationDist);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathVerticalRotationDist_SetterFunction")
-        fn_71006f7008(fn, "_m_fFollowPathVerticalRotationDist_SetterFunction");
+        CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathVerticalRotationDist(fn, "_m_fFollowPathVerticalRotationDist_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathVerticalRotationDist", (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7b9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathVerticalRotationFactor);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathVerticalRotationFactor_SetterFunction")
-        fn_71006f7184(fn, "_m_fFollowPathVerticalRotationFactor_SetterFunction");
+        CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathVerticalRotationFactor(fn, "_m_fFollowPathVerticalRotationFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathVerticalRotationFactor", (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathTargetReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7c2c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathTargetReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathTargetReachedDistance);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathTargetReachedDistance_SetterFunction")
-        fn_71006f7300(fn, "_m_fFollowPathTargetReachedDistance_SetterFunction");
+        CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathTargetReachedDistance(fn, "_m_fFollowPathTargetReachedDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathTargetReachedDistance", (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathLookAhead_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7cbc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathLookAhead_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassAINavigationComponent_InvokeGetter_m_fFollowPathLookAhead);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathLookAhead_SetterFunction")
-        fn_71006f747c(fn, "_m_fFollowPathLookAhead_SetterFunction");
+        CCharClassAINavigationComponent_DescribeSetter_m_fFollowPathLookAhead(fn, "_m_fFollowPathLookAhead_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathLookAhead", (DefaultValue, 120.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71006f7d4c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassAINavigationComponent_InvokeGetter_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir);
     DREAD_REFLECTED_FUNCTION("_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_SetterFunction")
-        fn_71006f75f8(fn, "_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_SetterFunction");
+        CCharClassAINavigationComponent_DescribeSetter_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir(fn, "_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fGotoPointReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7ddc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fGotoPointReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassAINavigationComponent_InvokeGetter_m_fGotoPointReachedDistance);
     DREAD_REFLECTED_FUNCTION("_m_fGotoPointReachedDistance_SetterFunction")
-        fn_71006f7774(fn, "_m_fGotoPointReachedDistance_SetterFunction");
+        CCharClassAINavigationComponent_DescribeSetter_m_fGotoPointReachedDistance(fn, "_m_fGotoPointReachedDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGotoPointReachedDistance", (DefaultValue, 10.0f));
     DREAD_REFLECTED_FIELD(f32, "fTurnWeightPenalization", offsetof(CCharClassAINavigationComponent, fTurnWeightPenalization), (DefaultValue, 400.0f));
 }

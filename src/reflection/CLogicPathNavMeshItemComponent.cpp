@@ -9,26 +9,25 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CLogicPathNavMeshItemComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CLogicPathNavMeshItemComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CLogicPathNavMeshItemComponent
-void fn_71009bcc50(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009bd120(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100500260(CFunction* fn);
+void CLogicPathNavMeshItemComponent_DescribeCreateLogicPathStage(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CLogicPathNavMeshItemComponent_InvokeAddStageColliderWithOffSet(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CStrId_CStrId(CFunction* fn);
 void CLogicPathNavMeshItemComponent::refl_AddAttributes(CClass*) {}
 void CLogicPathNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateLogicPathStage")
-        fn_71009bcc50(fn, "CreateLogicPathStage");
+        CLogicPathNavMeshItemComponent_DescribeCreateLogicPathStage(fn, "CreateLogicPathStage");
     DREAD_REFLECTED_FUNCTION("AddStageColliderWithOffSet") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageColliderWithOffSet", &base::reflection::TypeObject<void>::object, ByValue, fn_71009bd120);
-        fn_7100500260(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageColliderWithOffSet", &g_type_void, ByValue, CLogicPathNavMeshItemComponent_InvokeAddStageColliderWithOffSet);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
 }
 bool CLogicPathNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }

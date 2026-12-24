@@ -125,7 +125,7 @@ extern char g_unk_71729ceac1[];
 UnkEnumType* fn_7100ed1788();
 extern char g_unk_71729ceac2[];
 UnkEnumType* fn_7100ed1864();
-extern UnkEnumType g_unk_71729ceac8;
+extern UnkEnumType g_type_CShotAudioWeaponStates;
 void fn_7100ed1a48(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100ed1940();
 extern char g_unk_71729cec00[];
@@ -154,7 +154,7 @@ extern char g_unk_71729ceff9[];
 UnkEnumType* fn_7100ed2c20();
 extern char g_unk_71729ceffa[];
 UnkEnumType* fn_7100ed2cfc();
-extern UnkEnumType g_unk_71729cf000;
+extern UnkEnumType g_type_CShotAudioWeaponPresets;
 void fn_7100ed2ee4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100ed2dd8();
 extern char g_unk_71729cf138[];
@@ -226,10 +226,10 @@ void CShotManager_InitStatics() {
     fn_710009ec00(g_unk_71729ceac2, fn_7100ed1864());
     {
         CStrId n("CShotAudioWeaponStates", true);
-        fn_7100ed1a48(&g_unk_71729ceac8, n, nullptr, nullptr, fn_7100ed1940, nullptr);
+        fn_7100ed1a48(&g_type_CShotAudioWeaponStates, n, nullptr, nullptr, fn_7100ed1940, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729ceac8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729cec00, &g_unk_71729ceac8);
+    __cxa_atexit(fn_7100096604, &g_type_CShotAudioWeaponStates, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729cec00, &g_type_CShotAudioWeaponStates);
     fn_710009ec00(g_unk_71729cec01, fn_7100ed1bcc());
     fn_710009ec00(g_unk_71729cec02, fn_7100ed1ca8());
     fn_710009ec00(g_unk_71729cec03, fn_7100ed1d84());
@@ -257,10 +257,10 @@ void CShotManager_InitStatics() {
     fn_710009ec00(g_unk_71729ceffa, fn_7100ed2cfc());
     {
         CStrId n("CShotAudioWeaponPresets", true);
-        fn_7100ed2ee4(&g_unk_71729cf000, n, nullptr, nullptr, fn_7100ed2dd8, nullptr);
+        fn_7100ed2ee4(&g_type_CShotAudioWeaponPresets, n, nullptr, nullptr, fn_7100ed2dd8, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729cf000, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729cf138, &g_unk_71729cf000);
+    __cxa_atexit(fn_7100096604, &g_type_CShotAudioWeaponPresets, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729cf138, &g_type_CShotAudioWeaponPresets);
     fn_710009ec00(g_unk_71729cf139, fn_7100ed3068());
     {
         CStrId n("CShotManager", true);

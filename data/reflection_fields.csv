@@ -4313,7 +4313,7 @@ CFrozenAsFrostbiteComponent::CTunableFrozenAsFrostbiteComponent,0x30,fFrostbiteC
 CFrozenAsFrostbiteComponent::CTunableFrozenAsFrostbiteComponent,0x34,fFrostbiteColorMaxA,float
 CFrozenComponent::CTunableFrozenComponent,0x21,bInfiniteFrozenTime,bool
 CFrozenPlatformComponent,0x58,wpWeightPlatform,CGameLink<CEntity>
-CGameBlackboard,0xffffffff,dctDeltaValues,"base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>"
+CGameBlackboard,0xffffffff,dctDeltaValues,"base::global::CRntSmallDictionary< base::global::CStrId, CGameBlackboard::TPropDeltaValues >"
 CGameManager::CTunableGameManager,0x24,iConfigMode,int
 CGameManager::CTunableGameManager,0x28,bPlayerPosDebug,bool
 CGameManager::CTunableGameManager,0x29,bSamusCenterPointDebug,bool

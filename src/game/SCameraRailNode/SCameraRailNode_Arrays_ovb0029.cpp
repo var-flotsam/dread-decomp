@@ -31,7 +31,7 @@ UnkReflValue fn_7100c07c58(void* data, void* object, base::reflection::FunctionA
 // Sets up a reflected function taking a camera-rail node: its name, the node class as its return
 // type, its invoker fn_7100c07c58 (src/game/SCameraRailNode/SCameraRailNode_b40.cpp), then its
 // parameters (fn_710011ddc0).
-void fn_7100bfff5c(CFunction* fn, const char* name) {
+void SCameraSubRail_DescribeCreateElement(CFunction* fn, const char* name) {
     fn->name.ReleaseAndTake(base::global::CStrId(name, true));
     fn_7100bfe80c();
     fn->return_type = reinterpret_cast<const CType*>(g_unk_717277cb68);
@@ -43,7 +43,7 @@ void fn_7100bfff5c(CFunction* fn, const char* name) {
 }
 
 // Pushes two parameter types on a reflected function: unsigned and the camera-rail node class.
-void fn_7100c07d10(CFunction* fn) {
+void CFunction_AddParameters_u32_SCameraRailNode(CFunction* fn) {
     fn->params.PushBack(base::reflection::ValueType<u32>());
     fn_7100bfe80c();
     fn->params.PushBack(reinterpret_cast<const CType*>(g_unk_717277cb68));

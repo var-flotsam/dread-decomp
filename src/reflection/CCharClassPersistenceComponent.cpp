@@ -15,39 +15,37 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CCharClassPersistenceComponent.h"
-class CGameBBPropID;
-template <> base::reflection::CType base::reflection::TypeObject<CGameBBPropID>::object asm("g_unk_717275b580");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassPersistenceComponent
-base::reflection::CTypedValue fn_71009c9bec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009c932c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009c9cd8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009c94a0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009c9dc4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009c9614(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009c9eb0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009c9788(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CGameBBPropID;
+base::reflection::CTypedValue CCharClassPersistenceComponent_InvokeGetter_sBoolProperty(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassPersistenceComponent_DescribeSetter_sBoolProperty(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassPersistenceComponent_InvokeGetter_sIntProperty(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassPersistenceComponent_DescribeSetter_sIntProperty(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassPersistenceComponent_InvokeGetter_sFloatProperty(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassPersistenceComponent_DescribeSetter_sFloatProperty(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassPersistenceComponent_InvokeGetter_sSection(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassPersistenceComponent_DescribeSetter_sSection(CFunction* fn, const char* name);
 void CCharClassPersistenceComponent::refl_AddAttributes(CClass*) {}
 void CCharClassPersistenceComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sBoolProperty_GetterFunction", &base::reflection::TypeObject<CGameBBPropID>::object, ByConstReference, fn_71009c9bec);
+    DREAD_REFLECTED_FUNCTION_OF("_sBoolProperty_GetterFunction", &g_type_CGameBBPropID, ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sBoolProperty);
     DREAD_REFLECTED_FUNCTION("_sBoolProperty_SetterFunction")
-        fn_71009c932c(fn, "_sBoolProperty_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("sBoolProperty", true), &base::reflection::TypeObject<CGameBBPropID>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_sIntProperty_GetterFunction", &base::reflection::TypeObject<CGameBBPropID>::object, ByConstReference, fn_71009c9cd8);
+        CCharClassPersistenceComponent_DescribeSetter_sBoolProperty(fn, "_sBoolProperty_SetterFunction");
+    CVariable* field0 = AddReflectedField(cls, CStrId("sBoolProperty", true), &g_type_CGameBBPropID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_sIntProperty_GetterFunction", &g_type_CGameBBPropID, ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sIntProperty);
     DREAD_REFLECTED_FUNCTION("_sIntProperty_SetterFunction")
-        fn_71009c94a0(fn, "_sIntProperty_SetterFunction");
-    CVariable* field1 = AddReflectedField(cls, CStrId("sIntProperty", true), &base::reflection::TypeObject<CGameBBPropID>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_sFloatProperty_GetterFunction", &base::reflection::TypeObject<CGameBBPropID>::object, ByConstReference, fn_71009c9dc4);
+        CCharClassPersistenceComponent_DescribeSetter_sIntProperty(fn, "_sIntProperty_SetterFunction");
+    CVariable* field1 = AddReflectedField(cls, CStrId("sIntProperty", true), &g_type_CGameBBPropID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_sFloatProperty_GetterFunction", &g_type_CGameBBPropID, ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sFloatProperty);
     DREAD_REFLECTED_FUNCTION("_sFloatProperty_SetterFunction")
-        fn_71009c9614(fn, "_sFloatProperty_SetterFunction");
-    CVariable* field2 = AddReflectedField(cls, CStrId("sFloatProperty", true), &base::reflection::TypeObject<CGameBBPropID>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_sSection_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009c9eb0);
+        CCharClassPersistenceComponent_DescribeSetter_sFloatProperty(fn, "_sFloatProperty_SetterFunction");
+    CVariable* field2 = AddReflectedField(cls, CStrId("sFloatProperty", true), &g_type_CGameBBPropID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_sSection_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassPersistenceComponent_InvokeGetter_sSection);
     DREAD_REFLECTED_FUNCTION("_sSection_SetterFunction")
-        fn_71009c9788(fn, "_sSection_SetterFunction");
+        CCharClassPersistenceComponent_DescribeSetter_sSection(fn, "_sSection_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSection", (DefaultValue, ""));
 }
 bool CCharClassPersistenceComponent::refl_Equals(const void*, const void*) { return false; }

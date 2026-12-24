@@ -9,18 +9,17 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CWeightActivatedPlatformSmartObjectComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CWeightActivatedPlatformSmartObjectComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CWeightActivatedPlatformSmartObjectComponent
-base::reflection::CTypedValue fn_7100a0d274(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_7100a0d2a8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CWeightActivatedPlatformSmartObjectComponent_InvokeSetStateAfterCutScene(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CWeightActivatedPlatformSmartObjectComponent_InvokeSetStateDuringFakeAdamDialogueCutScene(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CWeightActivatedPlatformSmartObjectComponent::refl_AddAttributes(CClass*) {}
@@ -28,8 +27,8 @@ void CWeightActivatedPlatformSmartObjectComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sDustFX", offsetof(CWeightActivatedPlatformSmartObjectComponent, sDustFX), (DefaultValue, "dust"), (Description, "fx id"));
     DREAD_REFLECTED_FIELD(bool, "bDisableWhenEmmyNearby", offsetof(CWeightActivatedPlatformSmartObjectComponent, bDisableWhenEmmyNearby), (DefaultValue, false), (Description, "Should disable (or prevent usability) when Emmy is nearby?"));
     DREAD_REFLECTED_FIELD(bool, "bDisableWhenUsed", offsetof(CWeightActivatedPlatformSmartObjectComponent, bDisableWhenUsed), (DefaultValue, false), (Description, "Should disable once is used?"));
-    DREAD_REFLECTED_FUNCTION_OF("SetStateAfterCutScene", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a0d274);
-    DREAD_REFLECTED_FUNCTION_OF("SetStateDuringFakeAdamDialogueCutScene", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a0d2a8);
+    DREAD_REFLECTED_FUNCTION_OF("SetStateAfterCutScene", &g_type_void, ByValue, CWeightActivatedPlatformSmartObjectComponent_InvokeSetStateAfterCutScene);
+    DREAD_REFLECTED_FUNCTION_OF("SetStateDuringFakeAdamDialogueCutScene", &g_type_void, ByValue, CWeightActivatedPlatformSmartObjectComponent_InvokeSetStateDuringFakeAdamDialogueCutScene);
 }
 bool CWeightActivatedPlatformSmartObjectComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CWeightActivatedPlatformSmartObjectComponent::refl_Hash() { return -1; }

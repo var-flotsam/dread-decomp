@@ -19,9 +19,9 @@ using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 #include "base/reflection/TypeObject.h"
 enum class EFXType : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EFXType>::object asm("g_unk_71727b8dd8");
+template <> base::reflection::CType base::reflection::TypeObject<EFXType>::object asm("g_type_EFXType");
 enum class ELinkType : s32;
-template <> base::reflection::CType base::reflection::TypeObject<ELinkType>::object asm("g_unk_71727b8ef8");
+template <> base::reflection::CType base::reflection::TypeObject<ELinkType>::object asm("g_type_ELinkType");
 
 // An id's string, counting the read.
 inline const CRntString& StringOf(const CStrId& id) {

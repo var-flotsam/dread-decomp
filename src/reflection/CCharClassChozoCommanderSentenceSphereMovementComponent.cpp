@@ -19,15 +19,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassChozoCommanderSentenceSphereMovementComponent
-base::reflection::CTypedValue fn_7100459370(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71004590e4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassChozoCommanderSentenceSphereMovementComponent_InvokeGetter_m_fRotationSpeedDeg(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassChozoCommanderSentenceSphereMovementComponent_DescribeSetter_m_fRotationSpeedDeg(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_AddAttributes(CClass*) {}
 void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fRotationSpeedDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100459370);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fRotationSpeedDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassChozoCommanderSentenceSphereMovementComponent_InvokeGetter_m_fRotationSpeedDeg);
     DREAD_REFLECTED_FUNCTION("_m_fRotationSpeedDeg_SetterFunction")
-        fn_71004590e4(fn, "_m_fRotationSpeedDeg_SetterFunction");
+        CCharClassChozoCommanderSentenceSphereMovementComponent_DescribeSetter_m_fRotationSpeedDeg(fn, "_m_fRotationSpeedDeg_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRotationSpeedDeg", (DefaultValue, 90.0f));
     DREAD_REFLECTED_FIELD(f32, "fInitialRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fInitialRadius), (DefaultValue, 30.0f));
     DREAD_REFLECTED_FIELD(f32, "fMinRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fMinRadius), (DefaultValue, 90.0f));

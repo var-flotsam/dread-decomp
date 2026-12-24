@@ -26,7 +26,7 @@ struct UnkMeleeTU {
 };
 
 namespace CMeleeComponent { enum class EMeleeTrailFXType : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CMeleeComponent::EMeleeTrailFXType>::object asm("g_unk_7172738458");
+template <> base::reflection::CType base::reflection::TypeObject<CMeleeComponent::EMeleeTrailFXType>::object asm("g_type_CMeleeComponent_EMeleeTrailFXType");
 void fn_710092872c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71009285e0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172738570;

@@ -12,7 +12,7 @@ struct UnkStatics_71003ab270 {
 };
 extern UnkStatics_71003ab270 g_unk_71726bc3f8 __attribute__((visibility("hidden")));
 namespace behaviortree::SStatus { enum class Enum : u32; }
-template <> UnkEnumType base::reflection::TypeObject<behaviortree::SStatus::Enum, UnkEnumType>::object asm("g_unk_71726bc130");
+template <> UnkEnumType base::reflection::TypeObject<behaviortree::SStatus::Enum, UnkEnumType>::object asm("g_type_behaviortree_SStatus_Enum");
 void fn_71003a9a9c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003a9710();
 extern char g_unk_71726bc248[];
@@ -21,7 +21,7 @@ extern TypeConverter g_unk_71726bc270;
 void fn_71003aaf38(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71003aaf44(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace behaviortree::SCompareOperator { enum class Enum : u32; }
-template <> UnkEnumType base::reflection::TypeObject<behaviortree::SCompareOperator::Enum, UnkEnumType>::object asm("g_unk_71726bc290");
+template <> UnkEnumType base::reflection::TypeObject<behaviortree::SCompareOperator::Enum, UnkEnumType>::object asm("g_type_behaviortree_SCompareOperator_Enum");
 void fn_71003a9ee8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003a9c1c();
 extern char g_unk_71726bc3a8[];

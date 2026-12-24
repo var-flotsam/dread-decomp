@@ -34,7 +34,7 @@ void fn_71002dcbf8(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726aa398[];
 extern char g_unk_71726aa399[];
 UnkEnumType* fn_71002dcd7c();
-extern UnkEnumType g_unk_71726aa3a0;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef;
 void fn_71002dce58(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726aa510[];
 extern TypeConverter g_unk_71726aa518;
@@ -65,9 +65,9 @@ void CAnimTreeElementDef_InitStatics() {
     fn_710009ec00(g_unk_71726aa399, fn_71002dcd7c());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>", true);
-        fn_71002dce58(&g_unk_71726aa3a0, n, nullptr, nullptr);
+        fn_71002dce58(&g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726aa3a0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726aa510, &g_unk_71726aa3a0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726aa510, &g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef);
     InitConversion(&g_unk_71726aa518, fn_71002dbffc, fn_71002d9344, fn_71002de038);
 }

@@ -23,7 +23,7 @@ extern template const base::reflection::CType* base::reflection::PointerType<gam
 
 // game::logic::collision::CCollider
 base::reflection::CTypedValue fn_7100d3f7f4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71000e8118(CVariable* field, u64 index);
+void CVariable_SetGetterIndex(CVariable* field, u64 index);
 namespace game::logic::collision::CCollider {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -31,7 +31,7 @@ void refl_AddFields(CClass* cls) {
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_m_pShape_GetterFunction", base::reflection::PointerType<game::logic::collision::CShape*>::Get(), ByValue, fn_7100d3f7f4);
     }();
-    fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("pShape")), cls->m_functions.size() - 1);
+    CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("pShape")), cls->m_functions.size() - 1);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

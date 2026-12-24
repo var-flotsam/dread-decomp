@@ -22,9 +22,9 @@ static inline UnkEnumInfo* TypeOf() {
 }
 
 namespace base::math { enum class ETransformSpace : s32; }
-template <> UnkEnumInfo base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object asm("g_unk_7101d58900");
+template <> UnkEnumInfo base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object asm("g_type_base_math_ETransformSpace");
 namespace base::math { enum class EMaxAxis : s32; }
-template <> UnkEnumInfo base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object asm("g_unk_7101d58a60");
+template <> UnkEnumInfo base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object asm("g_type_base_math_EMaxAxis");
 extern base::reflection::TypeConverter g_unk_7101d58a20;
 extern base::reflection::TypeConverter g_unk_7101d58a40;
 extern base::reflection::TypeConverter g_unk_7101d58b80;

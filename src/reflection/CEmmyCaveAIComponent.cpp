@@ -9,20 +9,19 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CEmmyCaveAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CEmmyCaveAIComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEmmyCaveAIComponent
-base::reflection::CTypedValue fn_71004f1524(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEmmyCaveAIComponent_InvokeOnPresentationCutsceneEnd(void* data, void* object, base::reflection::FunctionArguments* args);
 void CEmmyCaveAIComponent::refl_AddAttributes(CClass*) {}
 void CEmmyCaveAIComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &base::reflection::TypeObject<void>::object, ByValue, fn_71004f1524);
+    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &g_type_void, ByValue, CEmmyCaveAIComponent_InvokeOnPresentationCutsceneEnd);
 }
 bool CEmmyCaveAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyCaveAIComponent::refl_Hash() { return -1; }

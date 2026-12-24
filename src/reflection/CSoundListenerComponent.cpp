@@ -20,13 +20,13 @@ namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CSoundListenerComponent
-base::reflection::CTypedValue fn_710090ee6c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710090e924(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSoundListenerComponent_InvokeGetter_vLookAt(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSoundListenerComponent_DescribeSetter_vLookAt(CFunction* fn, const char* name);
 void CSoundListenerComponent::refl_AddAttributes(CClass*) {}
 void CSoundListenerComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vLookAt_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_710090ee6c);
+    DREAD_REFLECTED_FUNCTION_OF("_vLookAt_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CSoundListenerComponent_InvokeGetter_vLookAt);
     DREAD_REFLECTED_FUNCTION("_vLookAt_SetterFunction")
-        fn_710090e924(fn, "_vLookAt_SetterFunction");
+        CSoundListenerComponent_DescribeSetter_vLookAt(fn, "_vLookAt_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vLookAt", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 3), (bSkipDataFlowOrder, true), (Persistence, 0));
 }
 bool CSoundListenerComponent::refl_Equals(const void*, const void*) { return false; }

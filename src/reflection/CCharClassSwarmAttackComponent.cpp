@@ -19,13 +19,13 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassSwarmAttackComponent
-base::reflection::CTypedValue fn_710073332c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007330e4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassSwarmAttackComponent_InvokeGetter_m_fMaxDamage(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassSwarmAttackComponent_DescribeSetter_m_fMaxDamage(CFunction* fn, const char* name);
 void CCharClassSwarmAttackComponent::refl_AddAttributes(CClass*) {}
 void CCharClassSwarmAttackComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxDamage_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710073332c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxDamage_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassSwarmAttackComponent_InvokeGetter_m_fMaxDamage);
     DREAD_REFLECTED_FUNCTION("_m_fMaxDamage_SetterFunction")
-        fn_71007330e4(fn, "_m_fMaxDamage_SetterFunction");
+        CCharClassSwarmAttackComponent_DescribeSetter_m_fMaxDamage(fn, "_m_fMaxDamage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxDamage", (DefaultValue, 0.0f), (Description, "Max damage ID"));
 }
 bool CCharClassSwarmAttackComponent::refl_Equals(const void*, const void*) { return false; }

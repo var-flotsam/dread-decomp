@@ -17,8 +17,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CFXComponent
-void fn_710114dc08(CFunction* fn, const char* name);
-void fn_710114dcbc(CFunction* fn, const char* name);
+void CFXComponent_DescribeSetEffectEmissionEnabled(CFunction* fn, const char* name);
+void CFXComponent_DescribeSetEffectEnabled(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CFXComponent::refl_AddAttributes(CClass*) {}
@@ -26,12 +26,12 @@ void CFXComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fSelectedHighRadius", offsetof(CFXComponent, fSelectedHighRadius), (DefaultValue, 250.0f));
     DREAD_REFLECTED_FIELD(f32, "fSelectedLowRadius", offsetof(CFXComponent, fSelectedLowRadius), (DefaultValue, 350.0f));
     DREAD_REFLECTED_FUNCTION("SetEffectEmissionEnabled") {
-        fn_710114dc08(fn, "SetEffectEmissionEnabled");
+        CFXComponent_DescribeSetEffectEmissionEnabled(fn, "SetEffectEmissionEnabled");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetEffectEnabled") {
-        fn_710114dcbc(fn, "SetEffectEnabled");
+        CFXComponent_DescribeSetEffectEnabled(fn, "SetEffectEnabled");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

@@ -19,15 +19,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassMeleeComponent
-base::reflection::CTypedValue fn_71009284a4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710092816c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassMeleeComponent_InvokeGetter_m_bAutoLockOnMelee(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassMeleeComponent_DescribeSetter_m_bAutoLockOnMelee(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassMeleeComponent::refl_AddAttributes(CClass*) {}
 void CCharClassMeleeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoLockOnMelee_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009284a4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoLockOnMelee_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassMeleeComponent_InvokeGetter_m_bAutoLockOnMelee);
     DREAD_REFLECTED_FUNCTION("_m_bAutoLockOnMelee_SetterFunction")
-        fn_710092816c(fn, "_m_bAutoLockOnMelee_SetterFunction");
+        CCharClassMeleeComponent_DescribeSetter_m_bAutoLockOnMelee(fn, "_m_bAutoLockOnMelee_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoLockOnMelee", (DefaultValue, true));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sMeleeKillFX", offsetof(CCharClassMeleeComponent, sMeleeKillFX), (DefaultValue, "system/fx/generic/energyblocksuc.bcptl"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sMeleeKillSound", offsetof(CCharClassMeleeComponent, sMeleeKillSound), (DefaultValue, ""));

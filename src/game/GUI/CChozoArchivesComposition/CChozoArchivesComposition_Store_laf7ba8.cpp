@@ -67,10 +67,10 @@ void fn_7100af7ba8(UnkChozoArchives_laf7ba8* self) {
         const CStrId& section = ArchivesSectionId();
         const CGameBBPropID& name = Qid(g_unk_717275adb0);
         UnkArchiveList_laf7ba8 none;
-        SetValue(profile, section, name, &g_unk_7101d5c998, &none);
+        SetValue(profile, section, name, &g_type_CRntVector_CStrId, &none);
     }
     SetValue(profile, ArchivesSectionId(), Qid(g_unk_717275adf0),
-             reinterpret_cast<const base::reflection::CType*>(&g_unk_7101d60e78), &self->hidden);
+             reinterpret_cast<const base::reflection::CType*>(&g_type_CRntVector_bool), &self->hidden);
     UnkProfileSaveArg arg = {nullptr, nullptr};
     fn_7100df99f8(g_unk_7101d47310, 0, &arg, 0);
 }

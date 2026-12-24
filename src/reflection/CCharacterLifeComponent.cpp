@@ -20,17 +20,17 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharacterLifeComponent
-base::reflection::CTypedValue fn_71011592e0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101158a9c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharacterLifeComponent_InvokeGetter_EmptyAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharacterLifeComponent_DescribeSetter_EmptyAnim(CFunction* fn, const char* name);
 void CCharacterLifeComponent::refl_AddAttributes(CClass*) {}
 void CCharacterLifeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sImpactAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011592e0);
+    DREAD_REFLECTED_FUNCTION_OF("_sImpactAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharacterLifeComponent_InvokeGetter_EmptyAnim);
     DREAD_REFLECTED_FUNCTION("_sImpactAnim_SetterFunction")
-        fn_7101158a9c(fn, "_sImpactAnim_SetterFunction");
+        CCharacterLifeComponent_DescribeSetter_EmptyAnim(fn, "_sImpactAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sImpactAnim", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_sDeadAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011592e0);
+    DREAD_REFLECTED_FUNCTION_OF("_sDeadAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharacterLifeComponent_InvokeGetter_EmptyAnim);
     DREAD_REFLECTED_FUNCTION("_sDeadAnim_SetterFunction")
-        fn_7101158a9c(fn, "_sDeadAnim_SetterFunction");
+        CCharacterLifeComponent_DescribeSetter_EmptyAnim(fn, "_sDeadAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAnim", (Persistence, 0));
 }
 bool CCharacterLifeComponent::refl_Equals(const void*, const void*) { return false; }

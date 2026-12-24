@@ -10,16 +10,12 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/animtree/CAnimatedNodeDef.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/animtree/CAnimatedNodeDef.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // animtree::CAnimatedNodeDef
 #pragma GCC diagnostic push
@@ -32,10 +28,8 @@ void animtree::CAnimatedNodeDef::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fEventsWeightThreshold", offsetof(CAnimatedNodeDef, fEventsWeightThreshold), (DefaultValue, 0.0f), (Description, "Events Weight Threshold"));
     DREAD_REFLECTED_FIELD(bool, "bLaunchEvents", offsetof(CAnimatedNodeDef, bLaunchEvents), (DefaultValue, true), (Description, "Can Launch Events"));
     DREAD_REFLECTED_FIELD(bool, "bAllowRootMotion", offsetof(CAnimatedNodeDef, bAllowRootMotion), (DefaultValue, true), (Description, "Allow Root Motion"));
-    CVariable* field4 = AddReflectedField(cls, CStrId("vBones", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x18, -1, -1);
-    field4->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone filters");
-    CVariable* field5 = AddReflectedField(cls, CStrId("vBoneHierarchies", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x40, -1, -1);
-    field5->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone hierarchies filters");
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vBones", offsetof(CAnimatedNodeDef, vBones), (Description, "List of bone filters"));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vBoneHierarchies", offsetof(CAnimatedNodeDef, vBoneHierarchies), (Description, "List of bone hierarchies filters"));
 }
 bool animtree::CAnimatedNodeDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 animtree::CAnimatedNodeDef::refl_Hash() { return -1; }

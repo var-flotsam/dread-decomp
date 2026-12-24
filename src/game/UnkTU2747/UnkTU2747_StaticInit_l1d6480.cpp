@@ -65,7 +65,7 @@ extern char g_unk_7172a0db20[];
 const CType* fn_71011c35a0();
 extern char g_unk_7172a0db21[];
 // CPooledList<CDisplayObject*>.
-extern base::reflection::CType g_unk_7172a0db28;
+extern base::reflection::CType g_type_CPooledList_GUI_CDisplayObject;
 void fn_71011c367c(CType* self, const CStrId& name, void* a, void* b);
 extern char g_unk_7172a0dc98[];
 // The converter from CWeakPtr<CDisplayObject> to CDisplayObject*.
@@ -132,10 +132,10 @@ void fn_71011d6480() {
 
     {
         CStrId name("base::global::CPooledList<GUI::CDisplayObject*>", true);
-        fn_71011c367c(&g_unk_7172a0db28, name, nullptr, nullptr);
+        fn_71011c367c(&g_type_CPooledList_GUI_CDisplayObject, name, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_7172a0db28, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a0dc98, &g_unk_7172a0db28);
+    fn_7100000250(fn_710009891c, &g_type_CPooledList_GUI_CDisplayObject, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a0dc98, &g_type_CPooledList_GUI_CDisplayObject);
 
     InitConverter(g_unk_7172a0dca0, refl_TypeOf<fn_7100fc1020>, refl_TypeOf<fn_7100fc036c>, fn_71011d3494);
 

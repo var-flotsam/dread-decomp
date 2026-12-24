@@ -19,7 +19,7 @@ struct UnkStatics_7101061770 {
     u8 field_0x2a0[8];
 };
 extern UnkStatics_7101061770 g_unk_71729ffb60 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71729fe178;
+extern UnkEnumType g_type_CEditorPathSegment;
 void fn_710105402c(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7101053e24();
 extern char g_unk_71729fe2b0[];
@@ -42,7 +42,7 @@ void fn_71010569a4();
 extern char g_unk_71729fe530[];
 extern char g_unk_71729fe531[];
 UnkEnumType* fn_7101056eb8();
-extern UnkEnumType g_unk_71729fe538;
+extern UnkEnumType g_type_CRntVector_SLogicPathNode;
 void fn_7101056f94(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729fe6a8[];
 extern char g_unk_71729fe6a9[];
@@ -61,7 +61,7 @@ void fn_7101057934();
 extern char g_unk_71729fe928[];
 extern char g_unk_71729fe929[];
 UnkEnumType* fn_7101057e48();
-extern UnkEnumType g_unk_71729fe930;
+extern UnkEnumType g_type_CRntVector_SLogicSubPath;
 void fn_7101057f24(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729feaa0[];
 extern char g_unk_71729feaa1[];
@@ -88,10 +88,10 @@ void fn_7101061770() {
     InitHeaderIds(&g_unk_71729ffb60.ids);
     {
         CStrId n("CEditorPathSegment", true);
-        fn_710105402c(&g_unk_71729fe178, n, nullptr, nullptr, fn_7101053e24, nullptr);
+        fn_710105402c(&g_type_CEditorPathSegment, n, nullptr, nullptr, fn_7101053e24, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729fe178, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729fe2b0, &g_unk_71729fe178);
+    __cxa_atexit(fn_7100096604, &g_type_CEditorPathSegment, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729fe2b0, &g_type_CEditorPathSegment);
     fn_7101054330();
     fn_710009ec00(g_unk_71729fe2b1, g_unk_71729ffb60.field_0x30);
     fn_7101054c90();
@@ -116,10 +116,10 @@ void fn_7101061770() {
     fn_710009ec00(g_unk_71729fe531, fn_7101056eb8());
     {
         CStrId n("base::global::CRntVector<SLogicPathNode>", true);
-        fn_7101056f94(&g_unk_71729fe538, n, nullptr, nullptr);
+        fn_7101056f94(&g_type_CRntVector_SLogicPathNode, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729fe538, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729fe6a8, &g_unk_71729fe538);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SLogicPathNode, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729fe6a8, &g_type_CRntVector_SLogicPathNode);
     fn_710009ec00(g_unk_71729fe6a9, fn_710105718c());
     fn_710009ec00(g_unk_71729fe6aa, fn_7101057268());
     {
@@ -138,10 +138,10 @@ void fn_7101061770() {
     fn_710009ec00(g_unk_71729fe929, fn_7101057e48());
     {
         CStrId n("base::global::CRntVector<SLogicSubPath>", true);
-        fn_7101057f24(&g_unk_71729fe930, n, nullptr, nullptr);
+        fn_7101057f24(&g_type_CRntVector_SLogicSubPath, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729fe930, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729feaa0, &g_unk_71729fe930);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SLogicSubPath, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729feaa0, &g_type_CRntVector_SLogicSubPath);
     fn_710009ec00(g_unk_71729feaa1, fn_710105811c());
     fn_710009ec00(g_unk_71729feaa2, fn_71010581f8());
     {

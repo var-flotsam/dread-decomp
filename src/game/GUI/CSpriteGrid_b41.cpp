@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 
 CStrId fn_71011fd7a0(char* self);
 
-UnkReflValue fn_71011fdf34(void*, char* obj) {
+UnkReflValue CSpriteGrid_InvokeGetter_CellDefaultSpriteSheetItem(void*, char* obj) {
     CStrId value = fn_71011fd7a0(*reinterpret_cast<char**>(obj + 8));
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;

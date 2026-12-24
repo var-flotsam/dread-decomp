@@ -17,7 +17,7 @@ static inline void* ArgPtr_b41a1(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_71005003fc(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CEmmySancAIComponent_InvokeStartSancShutterPerceptionModifier(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     void* p0 = ArgPtr_b41a1(&a[0]);

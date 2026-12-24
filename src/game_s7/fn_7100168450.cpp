@@ -16,7 +16,7 @@ extern TypeConverter g_unk_716e34b0b0;
 void fn_7100167cf8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100167d04(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace msapi::api::shdr { enum class EShaderType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::shdr::EShaderType, UnkEnumType>::object asm("g_unk_716e34af70");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::shdr::EShaderType, UnkEnumType>::object asm("g_type_msapi_api_shdr_EShaderType");
 extern char g_unk_716e34b088[];
 void fn_7100163228(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710016307c();
@@ -56,42 +56,42 @@ void fn_710016587c(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_71001655b0();
 extern char g_unk_716e34b8a8[];
 namespace msapi::api::types::blendOp { enum class EBlendOp : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::blendOp::EBlendOp, UnkEnumType>::object asm("g_unk_716e34b8b0");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::blendOp::EBlendOp, UnkEnumType>::object asm("g_type_msapi_api_types_blendOp_EBlendOp");
 void fn_7100165cc8(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_71001659fc();
 extern char g_unk_716e34b9c8[];
 namespace msapi::api::types::blendFactor { enum class EBlendFactor : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::blendFactor::EBlendFactor, UnkEnumType>::object asm("g_unk_716e34b9d0");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::blendFactor::EBlendFactor, UnkEnumType>::object asm("g_type_msapi_api_types_blendFactor_EBlendFactor");
 void fn_71001662f4(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100165e48();
 extern char g_unk_716e34bae8[];
 namespace msapi::api::types::cullMode { enum class ECullMode : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::cullMode::ECullMode, UnkEnumType>::object asm("g_unk_716e34baf0");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::cullMode::ECullMode, UnkEnumType>::object asm("g_type_msapi_api_types_cullMode_ECullMode");
 void fn_7100166680(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100166474();
 extern char g_unk_716e34bc08[];
 namespace msapi::api::types::cmpMode { enum class ECmpMode : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::cmpMode::ECmpMode, UnkEnumType>::object asm("g_unk_716e34bc10");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::cmpMode::ECmpMode, UnkEnumType>::object asm("g_type_msapi_api_types_cmpMode_ECmpMode");
 void fn_7100166bec(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100166800();
 extern char g_unk_716e34bd28[];
 namespace msapi::api::types::stencilOp { enum class EStencilOp : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::stencilOp::EStencilOp, UnkEnumType>::object asm("g_unk_716e34bd30");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::stencilOp::EStencilOp, UnkEnumType>::object asm("g_type_msapi_api_types_stencilOp_EStencilOp");
 void fn_7100167158(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100166d6c();
 extern char g_unk_716e34be48[];
 namespace msapi::api::types::textureAddress { enum class ETextureAddress : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::textureAddress::ETextureAddress, UnkEnumType>::object asm("g_unk_716e34be50");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::textureAddress::ETextureAddress, UnkEnumType>::object asm("g_type_msapi_api_types_textureAddress_ETextureAddress");
 void fn_71001674e4(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_71001672d8();
 extern char g_unk_716e34bf68[];
 namespace msapi::api::types::textureFilter { enum class ETextureFilter : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::textureFilter::ETextureFilter, UnkEnumType>::object asm("g_unk_716e34bf70");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::textureFilter::ETextureFilter, UnkEnumType>::object asm("g_type_msapi_api_types_textureFilter_ETextureFilter");
 void fn_7100167870(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100167664();
 extern char g_unk_716e34c088[];
 namespace msapi::api::types::fillMode { enum class EFillMode : u32; }
-template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::fillMode::EFillMode, UnkEnumType>::object asm("g_unk_716e34c090");
+template <> UnkEnumType base::reflection::TypeObject<msapi::api::types::fillMode::EFillMode, UnkEnumType>::object asm("g_type_msapi_api_types_fillMode_EFillMode");
 void fn_7100167b3c(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_71001679f0();
 extern char g_unk_716e34c1a8[];

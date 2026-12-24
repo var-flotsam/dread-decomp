@@ -9,36 +9,28 @@
 // virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
-#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CEmmyAutoForbiddenEdgesDef.h"
+#include "reflected/CEmmyAutoGlobalSmartLinkDef.h"
+#include "reflected/CEmmyOverrideDeathPositionDef.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CEmmyAutoForbiddenEdgesDef.h"
-#include "reflected/CEmmyAutoGlobalSmartLinkDef.h"
-#include "reflected/CEmmyOverrideDeathPositionDef.h"
-#include "base/reflection/ValueOps.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-template <class> class CGameLink;
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object asm("g_unk_717269bf08");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CEmmyOverrideDeathPositionDef
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CEmmyOverrideDeathPositionDef::refl_AddAttributes(CClass*) {}
 void CEmmyOverrideDeathPositionDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x48, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpLandmark", true), &g_type_CGameLink_CActor, 0x8, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpLogicShape", true), &g_type_CGameLink_CActor, 0x48, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
 }
 bool CEmmyOverrideDeathPositionDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CEmmyOverrideDeathPositionDef::refl_Hash() { return -1; }
@@ -60,15 +52,18 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyOverrideDeathPositionDef);
 const base::reflection::CClass* CEmmyOverrideDeathPositionDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEmmyAutoForbiddenEdgesDef
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEmmyAutoForbiddenEdgesDef::refl_AddAttributes(CClass*) {}
 void CEmmyAutoForbiddenEdgesDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckSamusLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpCheckEmmyLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x48, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
-    CVariable* field2 = AddReflectedField(cls, CStrId("tForbiddenLogicShapes", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x88, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    CVariable* field3 = AddReflectedField(cls, CStrId("tWeightedLogicShapeIDs", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0xb0, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckSamusLogicShape", true), &g_type_CGameLink_CActor, 0x8, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpCheckEmmyLogicShape", true), &g_type_CGameLink_CActor, 0x48, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    CVariable* field2 = AddReflectedField(cls, CStrId("tForbiddenLogicShapes", true), &g_type_CRntVector_CGameLink_CActor, 0x88, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "tWeightedLogicShapeIDs", offsetof(CEmmyAutoForbiddenEdgesDef, tWeightedLogicShapeIDs));
 }
 bool CEmmyAutoForbiddenEdgesDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CEmmyAutoForbiddenEdgesDef::refl_Hash() { return -1; }
@@ -88,16 +83,17 @@ struct CEmmyAutoForbiddenEdgesDef::refl_Description : ClassDescription {
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyAutoForbiddenEdgesDef);
 const base::reflection::CClass* CEmmyAutoForbiddenEdgesDef::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // CEmmyAutoGlobalSmartLinkDef
 void CEmmyAutoGlobalSmartLinkDef::refl_AddAttributes(CClass*) {}
 void CEmmyAutoGlobalSmartLinkDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpStartLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
-    CVariable* field1 = AddReflectedField(cls, CStrId("tEndLandmarks", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x48, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpActivateLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x70, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpStartLandmark", true), &g_type_CGameLink_CActor, 0x8, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
+    CVariable* field1 = AddReflectedField(cls, CStrId("tEndLandmarks", true), &g_type_CRntVector_CGameLink_CActor, 0x48, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpActivateLogicShape", true), &g_type_CGameLink_CActor, 0x70, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
 }
 bool CEmmyAutoGlobalSmartLinkDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CEmmyAutoGlobalSmartLinkDef::refl_Hash() { return -1; }

@@ -39,7 +39,7 @@ inline UnkReflTypedPtr PointeeOf(const CType* type, void* data) {
 // The string id a reflected pointer value points to, or null.
 inline void* StrIdPointee(const CType* type, void* data) {
     UnkReflTypedPtr ref = PointeeOf(type, data);
-    if (ref.type && fn_710009d50c(reinterpret_cast<const CType*>(ref.type), &g_unk_7101d67598))
+    if (ref.type && fn_710009d50c(reinterpret_cast<const CType*>(ref.type), &g_type_base_reflection_CVariable))
         return ref.ptr;
     return nullptr;
 }

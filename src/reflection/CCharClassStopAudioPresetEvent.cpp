@@ -20,8 +20,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassStopAudioPresetEvent
-base::reflection::CTypedValue fn_7100be4d2c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100be42fc(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassStopAudioPresetEvent_InvokeGetter_sPresetID(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassStopAudioPresetEvent_DescribeSetter_sPresetID(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassStopAudioPresetEvent::refl_AddAttributes(CClass* cls) {
@@ -29,9 +29,9 @@ void CCharClassStopAudioPresetEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Audio", true));
 }
 void CCharClassStopAudioPresetEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sPresetID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100be4d2c);
+    DREAD_REFLECTED_FUNCTION_OF("_sPresetID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassStopAudioPresetEvent_InvokeGetter_sPresetID);
     DREAD_REFLECTED_FUNCTION("_sPresetID_SetterFunction")
-        fn_7100be42fc(fn, "_sPresetID_SetterFunction");
+        CCharClassStopAudioPresetEvent_DescribeSetter_sPresetID(fn, "_sPresetID_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPresetID", (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(f32, "fFadeOut", offsetof(CCharClassStopAudioPresetEvent, fFadeOut), (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 10.0f));
     DREAD_REFLECTED_FIELD(f32, "fDelayed", offsetof(CCharClassStopAudioPresetEvent, fDelayed), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 10.0f));

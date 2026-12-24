@@ -38,7 +38,7 @@ extern char g_unk_71726a25c1[];
 
 extern CType g_unk_71726a21d0;
 extern CType g_unk_71726a2310;
-extern CType g_unk_71726a2450;
+extern CType g_type_CRntVector_navmesh_CDynamicSmartLinkGroup_SDynamicSmartLinkRulesSet;
 
 const CType* fn_7100264b88();
 const CType* fn_7100264c64();
@@ -86,10 +86,10 @@ void CDynamicSmartLinkGroup_InitStatics() {
 
     {
         CStrId name("base::global::CRntVector<navmesh::CDynamicSmartLinkGroup::SDynamicSmartLinkRulesSet>", true);
-        fn_7100265920(&g_unk_71726a2450, name, nullptr, nullptr);
+        fn_7100265920(&g_type_CRntVector_navmesh_CDynamicSmartLinkGroup_SDynamicSmartLinkRulesSet, name, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_71726a2450, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726a25c0, &g_unk_71726a2450);
+    fn_7100000250(fn_710009891c, &g_type_CRntVector_navmesh_CDynamicSmartLinkGroup_SDynamicSmartLinkRulesSet, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726a25c0, &g_type_CRntVector_navmesh_CDynamicSmartLinkGroup_SDynamicSmartLinkRulesSet);
 
     fn_7100265b1c();
     fn_710009ec00(g_unk_71726a25c1, AsType(&g_unk_71726a2bf8));

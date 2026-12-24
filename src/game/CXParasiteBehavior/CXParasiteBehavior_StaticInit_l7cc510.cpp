@@ -38,7 +38,7 @@ void fn_71007c9ddc(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_717271c198[];
 extern char g_unk_717271c199[];
 UnkEnumType* fn_71007c9f60();
-extern UnkEnumType g_unk_717271c1a0;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CXParasiteBehavior;
 void fn_71007ca03c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717271c310[];
 
@@ -67,8 +67,8 @@ void fn_71007cc510() {
     fn_710009ec00(g_unk_717271c199, fn_71007c9f60());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CXParasiteBehavior>>", true);
-        fn_71007ca03c(&g_unk_717271c1a0, n, nullptr, nullptr);
+        fn_71007ca03c(&g_type_CRntVector_std_unique_ptr_CXParasiteBehavior, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717271c1a0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717271c310, &g_unk_717271c1a0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CXParasiteBehavior, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717271c310, &g_type_CRntVector_std_unique_ptr_CXParasiteBehavior);
 }

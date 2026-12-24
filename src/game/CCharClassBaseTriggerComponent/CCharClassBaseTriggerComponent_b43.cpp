@@ -16,7 +16,7 @@ static inline void* ArgPtr_b43a2(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7100a4953c(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CBaseTriggerComponent_InvokeDisableLogic(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     bool flag = *base::reflection::refl_ArgValue<bool>(&a[0]);

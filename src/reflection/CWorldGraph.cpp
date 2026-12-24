@@ -5,8 +5,9 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
-#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "base/reflection/ReflectedAttributes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -16,30 +17,21 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-class SWorldGraphNode;
-template <> base::reflection::CType base::reflection::TypeObject<SWorldGraphNode>::object asm("g_unk_7172755e70");
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<SWorldGraphNode>>::object asm("g_unk_7172756230");
 
 // CWorldGraph
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7100acceb8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_SWorldGraphNode;
 base::reflection::CTypedValue fn_7100accfc8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100acceec(CFunction* fn);
 void fn_7100acbea0(CFunction* fn, const char* name);
 namespace CWorldGraph {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("tNodes", true), &base::reflection::TypeObject<base::global::CRntVector<SWorldGraphNode>>::object, 0x30, -1, -1);
-    field0->attrs.Add<const char*>(base::reflection::attr::Description(), "World Graph Nodes");
-    field0->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateNode", true));
-    field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteNode", true));
-    field0->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterNodesCollectionDeserialization");
-    field0->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
-    DREAD_REFLECTED_FUNCTION_OF("AfterNodesCollectionDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_7100acceb8);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SWorldGraphNode>", "tNodes", 0x30, (Description, "World Graph Nodes"), (CreateElement, CStrId("CreateNode", true)), (DeleteElement, CStrId("DeleteNode", true)), (AfterElementDeserialization, "AfterNodesCollectionDeserialization"), (EditorVisible, false));
+    DREAD_REFLECTED_FUNCTION_OF("AfterNodesCollectionDeserialization", &g_type_void, ByValue, fn_7100acceb8);
     DREAD_REFLECTED_FUNCTION("CreateNode") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateNode", &base::reflection::TypeObject<SWorldGraphNode>::object, ByReference, fn_7100accfc8);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateNode", &g_type_SWorldGraphNode, ByReference, fn_7100accfc8);
         fn_7100acceec(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Node At Index");
         ResizeParameterAttributes(fn, fn->params.count);

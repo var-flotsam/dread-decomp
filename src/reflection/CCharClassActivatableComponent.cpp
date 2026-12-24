@@ -9,15 +9,13 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CActivatableComponent.h"
+#include "reflected/CCharClassActivatableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CActivatableComponent.h"
-#include "reflected/CCharClassActivatableComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassActivatableComponent
 void CCharClassActivatableComponent::refl_AddAttributes(CClass*) {}
@@ -46,12 +44,13 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassActivatableComponent, CCharClassCompone
 const base::reflection::CClass* CCharClassActivatableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CActivatableComponent
-base::reflection::CTypedValue fn_7100878d94(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_7100878dd4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CActivatableComponent_InvokeActivate(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CActivatableComponent_InvokeDeactivate(void* data, void* object, base::reflection::FunctionArguments* args);
 void CActivatableComponent::refl_AddAttributes(CClass*) {}
 void CActivatableComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("Activate", &base::reflection::TypeObject<void>::object, ByValue, fn_7100878d94);
-    DREAD_REFLECTED_FUNCTION_OF("Deactivate", &base::reflection::TypeObject<void>::object, ByValue, fn_7100878dd4);
+    DREAD_REFLECTED_FUNCTION_OF("Activate", &g_type_void, ByValue, CActivatableComponent_InvokeActivate);
+    DREAD_REFLECTED_FUNCTION_OF("Deactivate", &g_type_void, ByValue, CActivatableComponent_InvokeDeactivate);
 }
 bool CActivatableComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CActivatableComponent::refl_Hash() { return -1; }

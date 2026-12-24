@@ -39,7 +39,7 @@ void fn_71002f1e80(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726adc90[];
 extern char g_unk_71726adc91[];
 UnkEnumType* fn_71002f2004();
-extern UnkEnumType g_unk_71726adc98;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CPlaythroughDef_SCheckpointDef;
 void fn_71002f20e0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726ade08[];
 extern char g_unk_71726ade09[];
@@ -77,10 +77,10 @@ void CPlaythroughDef_InitStatics() {
     fn_710009ec00(g_unk_71726adc91, fn_71002f2004());
     {
         CStrId n("base::global::CRntVector< std::unique_ptr<CPlaythroughDef::SCheckpointDef> >", true);
-        fn_71002f20e0(&g_unk_71726adc98, n, nullptr, nullptr);
+        fn_71002f20e0(&g_type_CRntVector_std_unique_ptr_CPlaythroughDef_SCheckpointDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726adc98, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726ade08, &g_unk_71726adc98);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CPlaythroughDef_SCheckpointDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726ade08, &g_type_CRntVector_std_unique_ptr_CPlaythroughDef_SCheckpointDef);
     fn_710009ec00(g_unk_71726ade09, fn_71002f1944());
     fn_710009ec00(g_unk_71726ade0a, fn_71002f22c0());
     fn_710009ec00(g_unk_71726ade0b, TypeOf<fn_71002ee1dc>());

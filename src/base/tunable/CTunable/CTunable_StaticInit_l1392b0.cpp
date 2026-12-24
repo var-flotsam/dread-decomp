@@ -29,7 +29,7 @@ extern char g_unk_710b3711f1;
 extern UnkReflType g_unk_710b3711f8;
 extern char g_unk_710b371330;
 extern char g_unk_710b371331;
-extern UnkReflType g_unk_710b371338;
+extern UnkReflType g_type_CRntSmallDictionary_CRntString_base_tunable_CTunable_ptr;
 extern char g_unk_710b3714a8;
 extern char g_unk_710b3714a9;
 
@@ -84,9 +84,9 @@ void CTunable_InitStatics() {
 
     {
         CStrId id("base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>", true);
-        fn_7100136bfc(&g_unk_710b371338, id, nullptr, nullptr);
+        fn_7100136bfc(&g_type_CRntSmallDictionary_CRntString_base_tunable_CTunable_ptr, id, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_710b371338, &g_unk_7101a19000);
-    fn_710009ec00(&g_unk_710b3714a8, &g_unk_710b371338);
+    fn_7100000250(fn_710009891c, &g_type_CRntSmallDictionary_CRntString_base_tunable_CTunable_ptr, &g_unk_7101a19000);
+    fn_710009ec00(&g_unk_710b3714a8, &g_type_CRntSmallDictionary_CRntString_base_tunable_CTunable_ptr);
     fn_710009ec00(&g_unk_710b3714a9, fn_7100136df0());
 }

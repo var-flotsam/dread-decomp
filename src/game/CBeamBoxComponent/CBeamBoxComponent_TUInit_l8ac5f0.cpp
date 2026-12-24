@@ -29,10 +29,10 @@ extern base::global::CStrId g_unk_717272e160;
 extern void* g_unk_7101a7d6e0[];  // the property's vtable
 void fn_71008a9ab0(UnkProperty* p);
 void fn_71008a47e0(void* p);
-extern base::reflection::CType g_unk_717272e190;
+extern base::reflection::CType g_type_SBeamBoxActivatable;
 extern base::reflection::CType g_unk_717272e2d0;
 extern base::reflection::CType g_unk_717272e410;
-extern base::reflection::CType g_unk_717272e550;
+extern base::reflection::CType g_type_CRntVector_SBeamBoxActivatable;
 extern char g_unk_717272e2c8;
 extern char g_unk_717272e2c9;
 extern char g_unk_717272e2ca;
@@ -61,8 +61,8 @@ void CBeamBoxComponent_InitStatics() {
     fn_7100000250(CStrId_Destroy, &g_unk_717272e160, &g_unk_7101a19000);
     InitProperty(&g_unk_717272e168, g_unk_7101a7d6e0, g_unk_71726db788, "Pos", refl_TypeOf<base::reflection::ValueType<base::math::CVector2D>>(),
                  fn_71008a9ab0, fn_71008a47e0);
-    InitClass(AsUnk(&g_unk_717272e190), "SBeamBoxActivatable", fn_71008a49a0, fn_71008a4858);
-    fn_710009ec00(&g_unk_717272e2c8, &g_unk_717272e190);
+    InitClass(AsUnk(&g_type_SBeamBoxActivatable), "SBeamBoxActivatable", fn_71008a49a0, fn_71008a4858);
+    fn_710009ec00(&g_unk_717272e2c8, &g_type_SBeamBoxActivatable);
     fn_710009ec00(&g_unk_717272e2c9, refl_TypeOf<fn_71008a4b24>());
     fn_710009ec00(&g_unk_717272e2ca, refl_TypeOf<fn_71008a4c00>());
     InitClass(AsUnk(&g_unk_717272e2d0),
@@ -81,8 +81,8 @@ void CBeamBoxComponent_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717272e548, &g_unk_717272e410);
     fn_710009ec00(&g_unk_717272e549, refl_TypeOf<fn_71008a57c8>());
-    InitVector(AsUnk(&g_unk_717272e550), "base::global::CRntVector<SBeamBoxActivatable>", fn_71008a58a4);
-    fn_710009ec00(&g_unk_717272e6c0, &g_unk_717272e550);
+    InitVector(AsUnk(&g_type_CRntVector_SBeamBoxActivatable), "base::global::CRntVector<SBeamBoxActivatable>", fn_71008a58a4);
+    fn_710009ec00(&g_unk_717272e6c0, &g_type_CRntVector_SBeamBoxActivatable);
     fn_71008a5a9c();
     fn_710009ec00(&g_unk_717272e6c1, &tu.type);
     new (&tu.light) CStrId("light", true);

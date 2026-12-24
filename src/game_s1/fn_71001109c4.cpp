@@ -90,10 +90,10 @@ UnkReflValue fn_7100f0f22c(void*, char* obj) { return StepWord<0xf0, 1>(obj); }
 UnkReflValue fn_7100f0f284(void*, char* obj) { return StepWord<0xf0, -1>(obj); }
 
 // A flag of the object, and one two pointers away.
-UnkReflValue fn_7101115c1c(void*, char* obj) {
+UnkReflValue CAIComponent_InvokeGetter_m_bIgnoreAttack(void*, char* obj) {
     return MakeValue<base::reflection::ValueType<bool>, bool>(*reinterpret_cast<bool*>(Target(obj) + 0x178d));
 }
-UnkReflValue fn_71007a0bdc(void*, char* obj) {
+UnkReflValue CCubeMapComponent_InvokeGetter_bEnableCulling(void*, char* obj) {
     char* p = *reinterpret_cast<char**>(Target(obj) + 0x50);
     return MakeValue<base::reflection::ValueType<bool>, bool>(*reinterpret_cast<bool*>(p + 0x10f));
 }
@@ -107,9 +107,9 @@ static inline UnkReflValue SubFlag(char* obj) {
     return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710020c4a8(p + Offset));
 }
 
-UnkReflValue fn_71008ebbec(void*, char* obj) { return SubFlag<0x20>(obj); }
-UnkReflValue fn_71008f2228(void*, char* obj) { return SubFlag<0x28>(obj); }
-UnkReflValue fn_71008fa2f4(void*, char* obj) { return SubFlag<0x20>(obj); }
+UnkReflValue CDirLightComponent_InvokeGetter_bCastShadows(void*, char* obj) { return SubFlag<0x20>(obj); }
+UnkReflValue COmniLightComponent_InvokeGetter_bCastShadows(void*, char* obj) { return SubFlag<0x28>(obj); }
+UnkReflValue CSpotLightComponent_InvokeGetter_bCastShadows(void*, char* obj) { return SubFlag<0x20>(obj); }
 
 // Calls on the object; the first returns a flag (always true) that this caller ignores.
 bool fn_71006004d4(void* self);
@@ -152,7 +152,7 @@ UnkReflValue fn_71011328d8(void*, char* obj) {
     fn_71011269c0(reinterpret_cast<CSpawnPointComponent*>(Target(obj)));
     return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
-UnkReflValue fn_71010c57bc(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710024fbc8(Target(obj))); }
+UnkReflValue CComponent_InvokeGetter_bEnabled(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710024fbc8(Target(obj))); }
 
 // Hand the first argument's value to a method of the object and return what it returns as an int,
 // or 0 whatever the method returns (four units' copies, each calling its own method).

@@ -20,7 +20,7 @@ using base::reflection::CType;
 using namespace unk_static_init;
 #include "base/reflection/TypeObject.h"
 namespace GUI::CHUD { enum class EForceVisibilityState : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<GUI::CHUD::EForceVisibilityState>::object asm("g_unk_7172a0f690");
+template <> base::reflection::CType base::reflection::TypeObject<GUI::CHUD::EForceVisibilityState>::object asm("g_type_GUI_CHUD_EForceVisibilityState");
 
 static inline UnkReflType* AsUnk(const CType* t) {
     return reinterpret_cast<UnkReflType*>(const_cast<CType*>(t));

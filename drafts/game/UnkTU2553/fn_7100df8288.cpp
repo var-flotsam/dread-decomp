@@ -50,20 +50,20 @@ extern base::global::StrIdBase g_unk_71727bd280;  // "ShowDreadRushPopUp"
 
 extern UnkPropertyEx<> g_unk_717275ae78;  // "UnlockedRewards"
 extern UnkPropertyEx<> g_unk_717275aeb8;
-extern UnkEnumType g_unk_7101d60e78;  // the flags' type
+extern UnkEnumType g_type_CRntVector_bool;  // the flags' type
 
 // The rewards read from the archive section are converted to a vector of string ids.
 struct UnkRewardsTag;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRewardsTag> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
 // The flags read from the archive section are converted to the flags' type.
 struct UnkSlotFlagsTag;
 template <>
 struct base::reflection::UnkFieldTraits<UnkSlotFlagsTag> {
-    static const CType* type() { return reinterpret_cast<const CType*>(&g_unk_7101d60e78); }
+    static const CType* type() { return reinterpret_cast<const CType*>(&g_type_CRntVector_bool); }
 };
 
 // The rewards of a save slot; freed on destruction.

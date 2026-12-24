@@ -40,7 +40,7 @@ void fn_710045de98(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726ca4e0[];
 extern char g_unk_71726ca4e1[];
 UnkEnumType* fn_710045e01c();
-extern UnkEnumType g_unk_71726ca4e8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CChozoRobotSoldierCannonShotPattern;
 void fn_710045e0f8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726ca658[];
 extern TypeConverter g_unk_71726ca660;
@@ -74,10 +74,10 @@ void fn_7100461590() {
     fn_710009ec00(g_unk_71726ca4e1, fn_710045e01c());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CChozoRobotSoldierCannonShotPattern>>", true);
-        fn_710045e0f8(&g_unk_71726ca4e8, n, nullptr, nullptr);
+        fn_710045e0f8(&g_type_CRntVector_std_unique_ptr_CChozoRobotSoldierCannonShotPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726ca4e8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726ca658, &g_unk_71726ca4e8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CChozoRobotSoldierCannonShotPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726ca658, &g_type_CRntVector_std_unique_ptr_CChozoRobotSoldierCannonShotPattern);
     InitConversion(&g_unk_71726ca660, fn_710045d29c, fn_710045d1c0, fn_71004603f0);
     fn_710045e2dc();
     fn_710009ec00(g_unk_71726ca680, g_unk_71726cad28.field_0x178);

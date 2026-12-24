@@ -10,19 +10,18 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CTimelineComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CTimelineComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CTimelineComponent
-base::reflection::CTypedValue fn_7100a2dbb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a2d930(CFunction* fn);
-void fn_7100a2a998(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CTimelineComponent_InvokeStartAction(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CName_float_bool(CFunction* fn);
+void CTimelineComponent_DescribeEndAction(CFunction* fn, const char* name);
 void CTimelineComponent::refl_AddAttributes(CClass*) {}
 void CTimelineComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CName, "sInitAction", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -30,11 +29,11 @@ void CTimelineComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMinDelayTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fMaxDelayTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("StartAction") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartAction", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a2dbb4);
-        fn_7100a2d930(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartAction", &g_type_void, ByValue, CTimelineComponent_InvokeStartAction);
+        CFunction_AddParameters_CName_float_bool(fn);
     }
     DREAD_REFLECTED_FUNCTION("EndAction")
-        fn_7100a2a998(fn, "EndAction");
+        CTimelineComponent_DescribeEndAction(fn, "EndAction");
 }
 bool CTimelineComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CTimelineComponent::refl_Hash() { return -1; }

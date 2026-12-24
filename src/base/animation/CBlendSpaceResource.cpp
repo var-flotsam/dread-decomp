@@ -24,7 +24,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 #include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 
 // The file read into memory and two words the opener sets (as in src/game/UnkObjectFileRead.cpp);
 // +0x38 is the version check's result: 0 the registered version, 1 an older one, 2 a newer one.

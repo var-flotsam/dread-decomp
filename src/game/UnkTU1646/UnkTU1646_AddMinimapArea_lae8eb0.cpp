@@ -105,10 +105,10 @@ static inline bool ReadIds_lae8eb0(CBlackboard* blackboard, const CStrId& sectio
     void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
     if (!p)
         return false;
-    UnkTypedRef dst{&g_unk_7101d5c998, out};
+    UnkTypedRef dst{&g_type_CRntVector_CStrId, out};
     UnkTypedRef src;
     fn_71000a16e0(&src, type, p);
-    return fn_710009d7a8(&g_unk_7101d5c998, &dst, &src);
+    return fn_710009d7a8(&g_type_CRntVector_CStrId, &dst, &src);
 }
 
 // Stores the list of ids `value` points to under `name` in the section `section`, unless the blackboard
@@ -118,7 +118,7 @@ static inline void SetIds_lae8eb0(CBlackboard* blackboard, const CStrId& section
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = &g_unk_7101d5c998;
+            v.type = &g_type_CRntVector_CStrId;
             v.value = value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }

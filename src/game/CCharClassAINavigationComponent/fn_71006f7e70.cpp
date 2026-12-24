@@ -12,7 +12,7 @@ struct UnkStatics_71006f7e70 {
 };
 extern UnkStatics_71006f7e70 g_unk_717270cbc8 __attribute__((visibility("hidden")));
 enum class EFollowPathRotationMode : s32;
-template <> UnkEnumType base::reflection::TypeObject<EFollowPathRotationMode, UnkEnumType>::object asm("g_unk_717270c900");
+template <> UnkEnumType base::reflection::TypeObject<EFollowPathRotationMode, UnkEnumType>::object asm("g_type_EFollowPathRotationMode");
 void fn_71006f5aac(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006f57e0();
 extern char g_unk_717270ca18[];

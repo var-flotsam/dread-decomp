@@ -77,7 +77,7 @@ inline UnkReflAnyList::UnkReflAnyList(UnkReflAnyValue&& first) {
 
 // The types: the sublayer dictionary (built in this unit), the actor group dictionary, and two
 // whose values tag the fields' attributes (roles unknown).
-extern UnkEnumType g_unk_717269c300;
+extern UnkEnumType g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor;
 static inline const CType* AnyListType() { return reinterpret_cast<const CType*>(fn_710025d654()); }
 
 // Attribute keys used only here (their strings are unknown).
@@ -131,8 +131,8 @@ void fn_71002584a0(CClass* cls) {
     sublayers->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterSublayerDeserialization");
     sublayers->element_attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 2);
 
-    DREAD_REFLECTED_FUNCTION_OF("_m_dctActorGroups_GetterFunction", TypeOf(g_unk_717269c300), ByReference, fn_7100260950);
-    CVariable* groups = AddReflectedField(cls, CStrId("dctActorGroups", true), TypeOf(g_unk_717269c300), 0xffffffff,
+    DREAD_REFLECTED_FUNCTION_OF("_m_dctActorGroups_GetterFunction", TypeOf(g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor), ByReference, fn_7100260950);
+    CVariable* groups = AddReflectedField(cls, CStrId("dctActorGroups", true), TypeOf(g_type_CRntDictionary_CStrId_CRntVector_CGameLink_CActor), 0xffffffff,
                                          cls->m_functions.size() - 1, -1);
     groups->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorGroupDeserialization");
     groups->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 2);

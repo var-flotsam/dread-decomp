@@ -9,26 +9,24 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CShelmitAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CShelmitAIComponent.h"
-enum class EShellState : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EShellState>::object asm("g_unk_7172707020");
 
 // CShelmitAIComponent
-base::reflection::CTypedValue fn_71006bcb7c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71006b9d50(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_EShellState;
+base::reflection::CTypedValue CShelmitAIComponent_InvokeGetter_m_eShellState(void* data, void* object, base::reflection::FunctionArguments* args);
+void CShelmitAIComponent_DescribeSetter_m_eShellState(CFunction* fn, const char* name);
 void CShelmitAIComponent::refl_AddAttributes(CClass*) {}
 void CShelmitAIComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_eShellState_GetterFunction", &base::reflection::TypeObject<EShellState>::object, ByValue, fn_71006bcb7c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_eShellState_GetterFunction", &g_type_EShellState, ByValue, CShelmitAIComponent_InvokeGetter_m_eShellState);
     DREAD_REFLECTED_FUNCTION("_m_eShellState_SetterFunction")
-        fn_71006b9d50(fn, "_m_eShellState_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("eShellState", true), &base::reflection::TypeObject<EShellState>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<EShellState>::object, 0);
+        CShelmitAIComponent_DescribeSetter_m_eShellState(fn, "_m_eShellState_SetterFunction");
+    CVariable* field0 = AddReflectedField(cls, CStrId("eShellState", true), &g_type_EShellState, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_EShellState, 0);
 }
 bool CShelmitAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CShelmitAIComponent::refl_Hash() { return -1; }

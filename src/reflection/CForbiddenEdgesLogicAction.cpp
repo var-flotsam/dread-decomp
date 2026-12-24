@@ -10,31 +10,26 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CForbiddenEdgesLogicAction.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CForbiddenEdgesLogicAction.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CForbiddenEdgesLogicAction
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_CGameLink_CActor;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CForbiddenEdgesLogicAction::refl_AddAttributes(CClass*) {}
 void CForbiddenEdgesLogicAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("navmesh::ENavMeshGroup", "eNavMeshGroup", offsetof(CForbiddenEdgesLogicAction, eNavMeshGroup), (DefaultValue, navmesh::ENavMeshGroup::DEFAULT), (Persistence, 0), (EditorVisible, false));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpSpawnPoint", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x10, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x50, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpSpawnPoint", true), &g_type_CGameLink_CEntity, 0x10, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpLogicShape", true), &g_type_CGameLink_CActor, 0x50, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
     DREAD_REFLECTED_FIELD_OF("CForbiddenEdgesLogicAction::EState", "eState", offsetof(CForbiddenEdgesLogicAction, eState), (DefaultValue, CForbiddenEdgesLogicAction::EState::Forbidden));
 }
 bool CForbiddenEdgesLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }

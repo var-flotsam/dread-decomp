@@ -18,11 +18,11 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::UnkTunable;
 #include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 namespace gameeditor { enum class EEditorModeDataFlow : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
+template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_type_gameeditor_EEditorModeDataFlow");
 namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
+template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_type_base_serialization_EPersistence");
 using base::reflection::CTypedValue;
 using base::reflection::FunctionArguments;
 // The functions' invokers (base::reflection::FunctionInvoker), with the initialisers and attribute adders.
@@ -87,7 +87,7 @@ void fn_71007a2fb4(CClass* cls) {
     field2->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vctCutscenesOffsets_GetterFunction", true))) {
         fn->name.ReleaseAndTake(base::global::CStrId("_m_vctCutscenesOffsets_GetterFunction", true));
-        fn->return_type = &g_unk_7101d5c078;
+        fn->return_type = &g_type_CRntVector_base_math_CVector3D;
         fn->returns_reference = false;
         fn->returns_const = false;
         fn->invoker_data = nullptr;
@@ -95,14 +95,14 @@ void fn_71007a2fb4(CClass* cls) {
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vctCutscenesOffsets_SetterFunction", true)))
         fn_71007a52d8(fn, "_m_vctCutscenesOffsets_SetterFunction");
-    CVariable* field3 = AddReflectedField(cls, CStrId("vctCutscenesOffsets", true), &g_unk_7101d5c078, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("vctCutscenesOffsets", true), &g_type_CRntVector_base_math_CVector3D, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field3->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
-    CVariable* field4 = AddReflectedField(cls, CStrId("vctExtraInvolvedSubareas", true), &g_unk_7101d5c998, 0x80, -1, -1);
+    CVariable* field4 = AddReflectedField(cls, CStrId("vctExtraInvolvedSubareas", true), &g_type_CRntVector_CStrId, 0x80, -1, -1);
     CVariable* field5 = AddReflectedField(cls, CStrId("vctExtraInvolvedActors", true), &g_unk_7172719170, 0xd0, -1, -1);
     field5->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateExtraActor", true));
     field5->element_attrs.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Extra Actor", true));
-    CVariable* field6 = AddReflectedField(cls, CStrId("vctOnBeforeCutsceneStartsLA", true), &g_unk_717274caa0, 0xf8, -1, -1);
-    CVariable* field7 = AddReflectedField(cls, CStrId("vctOnAfterCutsceneEndsLA", true), &g_unk_717274caa0, 0x120, -1, -1);
+    CVariable* field6 = AddReflectedField(cls, CStrId("vctOnBeforeCutsceneStartsLA", true), &g_type_CRntVector_std_unique_ptr_CTriggerLogicAction, 0xf8, -1, -1);
+    CVariable* field7 = AddReflectedField(cls, CStrId("vctOnAfterCutsceneEndsLA", true), &g_type_CRntVector_std_unique_ptr_CTriggerLogicAction, 0x120, -1, -1);
     CVariable* field8 = AddReflectedField(cls, CStrId("bHasSamusAsExtraActor", true), base::reflection::ValueType<bool>(), 0x210, -1, -1);
     field8->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetupCutsceneForEditor", true))) {

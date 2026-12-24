@@ -17,11 +17,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCollisionComponent
-void fn_710085fff4(CFunction* fn, const char* name);
+void CCollisionComponent_DescribeCreateCollider(CFunction* fn, const char* name);
 void CCollisionComponent::refl_AddAttributes(CClass*) {}
 void CCollisionComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateCollider") {
-        fn_710085fff4(fn, "CreateCollider");
+        CCollisionComponent_DescribeCreateCollider(fn, "CreateCollider");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Create Collider"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

@@ -9,7 +9,7 @@
 
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_71008f4c34(void*, char* obj) {
+UnkReflValue CSegmentLightComponent_InvokeGetter_fSegmentLength(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     char* a = *reinterpret_cast<char**>(target + 0x58);
     char* b = *reinterpret_cast<char**>(a + 0x138);

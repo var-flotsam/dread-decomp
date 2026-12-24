@@ -17,7 +17,7 @@ struct UnkDoorShieldLifeTU {
 
 extern UnkDoorShieldLifeTU g_unk_7172732030 __attribute__((visibility("hidden")));
 namespace CDoorShieldLifeComponent { enum class EColor : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CDoorShieldLifeComponent::EColor>::object asm("g_unk_7172731d68");
+template <> base::reflection::CType base::reflection::TypeObject<CDoorShieldLifeComponent::EColor>::object asm("g_type_CDoorShieldLifeComponent_EColor");
 void fn_71008dd720(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71008dd514(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172731e80;
@@ -26,7 +26,7 @@ extern base::reflection::TypeConverter g_unk_7172731ea8;
 void fn_71008df380(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71008df38c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CDoorShieldLifeComponent { enum class EDoorsShieldType : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CDoorShieldLifeComponent::EDoorsShieldType>::object asm("g_unk_7172731ec8");
+template <> base::reflection::CType base::reflection::TypeObject<CDoorShieldLifeComponent::EDoorsShieldType>::object asm("g_type_CDoorShieldLifeComponent_EDoorsShieldType");
 void fn_71008ddb6c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71008dd8a0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172731fe0;

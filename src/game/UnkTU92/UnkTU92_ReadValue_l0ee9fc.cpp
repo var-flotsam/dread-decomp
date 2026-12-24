@@ -18,7 +18,7 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 #include "base/reflection/TypeObject.h"
 #include "game/UnkListOwner_b0236.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 
 struct UnkReadArg_b0026;
 

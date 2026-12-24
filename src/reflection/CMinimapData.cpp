@@ -17,12 +17,9 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace CMinimapGrid { class SGridDef; }
-template <> base::reflection::CType base::reflection::TypeObject<CMinimapGrid::SGridDef>::object asm("g_unk_71727c9380");
 
 // CMinimapData
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7100e51c54(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CMinimapData {
 void refl_AddAttributes(CClass* cls) {
@@ -30,7 +27,7 @@ void refl_AddAttributes(CClass* cls) {
 }
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(u32, "uDataVersion", 0x58, (DefaultValue, 0));
-    CVariable* field1 = AddReflectedField(cls, CStrId("gridDef", true), &base::reflection::TypeObject<CMinimapGrid::SGridDef>::object, 0x60, -1, -1);
+    DREAD_REFLECTED_FIELD_OF("CMinimapGrid::SGridDef", "gridDef", 0x60);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SGeoData>", "aNavmeshGeos", 0x5fd8);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>", "mapOccluderGeos", 0x6000);
     DREAD_REFLECTED_FIELD_OF("SGeoData", "oEmmyRoomGeo", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -54,7 +51,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>", "mapBossBattleLabels", 0x62d0);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>", "mapAbilityLabels", 0x62f8);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>", "mapVignetteOccludedIcons", 0x6320);
-    DREAD_REFLECTED_FUNCTION_OF("UpdateEmmyZoneLimits", &base::reflection::TypeObject<void>::object, ByValue, fn_7100e51c54);
+    DREAD_REFLECTED_FUNCTION_OF("UpdateEmmyZoneLimits", &g_type_void, ByValue, fn_7100e51c54);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

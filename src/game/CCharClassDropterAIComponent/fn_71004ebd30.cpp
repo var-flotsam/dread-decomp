@@ -12,7 +12,7 @@ struct UnkStatics_71004ebd30 {
 };
 extern UnkStatics_71004ebd30 g_unk_71726daf80 __attribute__((visibility("hidden")));
 namespace CCharClassDropterAIComponent { enum class ESubspecies : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassDropterAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_71726dae18");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassDropterAIComponent::ESubspecies, UnkEnumType>::object asm("g_type_CCharClassDropterAIComponent_ESubspecies");
 void fn_71004eb14c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004eafa0();
 extern char g_unk_71726daf30[];

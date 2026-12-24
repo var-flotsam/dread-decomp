@@ -20,10 +20,10 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassTweakActionBaseTrack
-base::reflection::CTypedValue fn_7100d2c7f0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d2c1e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d2c880(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d2c364(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassTweakActionBaseTrack_InvokeGetter_bMaintainFrame(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassTweakActionBaseTrack_DescribeSetter_bMaintainFrame(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassTweakActionBaseTrack_InvokeGetter_bMaintainFrameUsePercentage(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassTweakActionBaseTrack_DescribeSetter_bMaintainFrameUsePercentage(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassTweakActionBaseTrack::refl_AddAttributes(CClass* cls) {
@@ -32,13 +32,13 @@ void CCharClassTweakActionBaseTrack::refl_AddAttributes(CClass* cls) {
 }
 void CCharClassTweakActionBaseTrack::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sAction", offsetof(CCharClassTweakActionBaseTrack, sAction), (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrame_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d2c7f0);
+    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrame_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassTweakActionBaseTrack_InvokeGetter_bMaintainFrame);
     DREAD_REFLECTED_FUNCTION("_bMaintainFrame_SetterFunction")
-        fn_7100d2c1e8(fn, "_bMaintainFrame_SetterFunction");
+        CCharClassTweakActionBaseTrack_DescribeSetter_bMaintainFrame(fn, "_bMaintainFrame_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bMaintainFrame", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrameUsePercentage_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d2c880);
+    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrameUsePercentage_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassTweakActionBaseTrack_InvokeGetter_bMaintainFrameUsePercentage);
     DREAD_REFLECTED_FUNCTION("_bMaintainFrameUsePercentage_SetterFunction")
-        fn_7100d2c364(fn, "_bMaintainFrameUsePercentage_SetterFunction");
+        CCharClassTweakActionBaseTrack_DescribeSetter_bMaintainFrameUsePercentage(fn, "_bMaintainFrameUsePercentage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bMaintainFrameUsePercentage", (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fToFrame", offsetof(CCharClassTweakActionBaseTrack, fToFrame), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fBlendTime", offsetof(CCharClassTweakActionBaseTrack, fBlendTime), (DefaultValue, -1.0f));

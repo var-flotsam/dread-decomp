@@ -38,7 +38,7 @@ void fn_71009fb6e0(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_7172741f40[];
 extern char g_unk_7172741f41[];
 UnkEnumType* fn_71009fb864();
-extern UnkEnumType g_unk_7172741f48;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CShotLaunchConfig;
 void fn_71009fb940(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727420b8[];
 extern TypeConverter g_unk_71727420c0;
@@ -69,9 +69,9 @@ void CShotLaunchConfig_InitStatics() {
     fn_710009ec00(g_unk_7172741f41, fn_71009fb864());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CShotLaunchConfig>>", true);
-        fn_71009fb940(&g_unk_7172741f48, n, nullptr, nullptr);
+        fn_71009fb940(&g_type_CRntVector_std_unique_ptr_CShotLaunchConfig, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172741f48, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727420b8, &g_unk_7172741f48);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CShotLaunchConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727420b8, &g_type_CRntVector_std_unique_ptr_CShotLaunchConfig);
     InitConversion(&g_unk_71727420c0, fn_71009faae4, fn_71009fa92c, fn_71009fd01c);
 }

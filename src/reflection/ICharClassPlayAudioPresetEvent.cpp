@@ -20,8 +20,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // ICharClassPlayAudioPresetEvent
-base::reflection::CTypedValue fn_7100beee0c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100bee960(CFunction* fn, const char* name);
+base::reflection::CTypedValue ICharClassPlayAudioPresetEvent_InvokeGetter_sPresetUniqueID(void* data, void* object, base::reflection::FunctionArguments* args);
+void ICharClassPlayAudioPresetEvent_DescribeSetter_sPresetUniqueID(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void ICharClassPlayAudioPresetEvent::refl_AddAttributes(CClass* cls) {
@@ -29,9 +29,9 @@ void ICharClassPlayAudioPresetEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Audio", true));
 }
 void ICharClassPlayAudioPresetEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sPresetUniqueID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100beee0c);
+    DREAD_REFLECTED_FUNCTION_OF("_sPresetUniqueID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, ICharClassPlayAudioPresetEvent_InvokeGetter_sPresetUniqueID);
     DREAD_REFLECTED_FUNCTION("_sPresetUniqueID_SetterFunction")
-        fn_7100bee960(fn, "_sPresetUniqueID_SetterFunction");
+        ICharClassPlayAudioPresetEvent_DescribeSetter_sPresetUniqueID(fn, "_sPresetUniqueID_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPresetUniqueID", (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(f32, "fVolume", offsetof(ICharClassPlayAudioPresetEvent, fVolume), (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 2.0f));
     DREAD_REFLECTED_FIELD(f32, "fPitch", offsetof(ICharClassPlayAudioPresetEvent, fPitch), (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 2.0f));

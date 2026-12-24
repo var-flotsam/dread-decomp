@@ -9,25 +9,20 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CHydrogigaZiplineRailComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CHydrogigaZiplineRailComponent.h"
-class CEntity;
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object asm("g_unk_71727b6630");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CHydrogigaZiplineRailComponent
+extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CHydrogigaZiplineRailComponent::refl_AddAttributes(CClass*) {}
 void CHydrogigaZiplineRailComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("lstAttachedZiplines", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x40, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("lstAttachedZiplines", true), &g_type_CRntVector_CGameLink_CEntity, 0x40, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
 }
 bool CHydrogigaZiplineRailComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CHydrogigaZiplineRailComponent::refl_Hash() { return -1; }

@@ -26,7 +26,7 @@ void fn_71002d7658(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726a9650[];
 extern char g_unk_71726a9651[];
 UnkEnumType* fn_71002d77dc();
-extern UnkEnumType g_unk_71726a9658;
+extern UnkEnumType g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef;
 void fn_71002d78b8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726a97c8[];
 extern char g_unk_71726a97c9[];
@@ -53,10 +53,10 @@ void CAnimTreeDef_InitStatics() {
     fn_710009ec00(g_unk_71726a9651, fn_71002d77dc());
     {
         CStrId n("base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>", true);
-        fn_71002d78b8(&g_unk_71726a9658, n, nullptr, nullptr);
+        fn_71002d78b8(&g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726a9658, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726a97c8, &g_unk_71726a9658);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726a97c8, &g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef);
     fn_71002d7ab4();
     fn_710009ec00(g_unk_71726a97c9, g_unk_71726a9d20.field_0x160);
 }

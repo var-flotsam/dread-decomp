@@ -17,8 +17,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CPickableItemComponent
-void fn_71009cedb8(CFunction* fn, const char* name);
-void fn_71009cee6c(CFunction* fn, const char* name);
+void CPickableItemComponent_DescribeSetCustomParams(CFunction* fn, const char* name);
+void CPickableItemComponent_DescribeOnItemEnd(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPickableItemComponent::refl_AddAttributes(CClass*) {}
@@ -26,12 +26,12 @@ void CPickableItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sBTType", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sBTHiddenSceneGroup", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetCustomParams") {
-        fn_71009cedb8(fn, "SetCustomParams");
+        CPickableItemComponent_DescribeSetCustomParams(fn, "SetCustomParams");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Item Params"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("OnItemEnd") {
-        fn_71009cee6c(fn, "OnItemEnd");
+        CPickableItemComponent_DescribeOnItemEnd(fn, "OnItemEnd");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Item End"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

@@ -65,35 +65,35 @@ const base::reflection::CClass* CGunComponent::CTunableGunComponent::refl_GetDyn
 #pragma GCC diagnostic pop
 
 // CGunComponent
-void fn_71008388f8(CFunction* fn, const char* name);
-void fn_71008389ac(CFunction* fn, const char* name);
-void fn_7100838a60(CFunction* fn, const char* name);
-void fn_7100838b14(CFunction* fn, const char* name);
-void fn_7100838bc8(CFunction* fn, const char* name);
+void CGunComponent_DescribeAddPrimaryGun(CFunction* fn, const char* name);
+void CGunComponent_DescribeAddSecondaryGun(CFunction* fn, const char* name);
+void CGunComponent_DescribeSelectGun(CFunction* fn, const char* name);
+void CGunComponent_DescribeSetGunChargeParams(CFunction* fn, const char* name);
+void CGunComponent_DescribeSetBillBoardGroupParams(CFunction* fn, const char* name);
 void CGunComponent::refl_AddAttributes(CClass*) {}
 void CGunComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddPrimaryGun") {
-        fn_71008388f8(fn, "AddPrimaryGun");
+        CGunComponent_DescribeAddPrimaryGun(fn, "AddPrimaryGun");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Primary Gun"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("AddSecondaryGun") {
-        fn_71008389ac(fn, "AddSecondaryGun");
+        CGunComponent_DescribeAddSecondaryGun(fn, "AddSecondaryGun");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Secondary Gun"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SelectGun") {
-        fn_7100838a60(fn, "SelectGun");
+        CGunComponent_DescribeSelectGun(fn, "SelectGun");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Select Gun"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetGunChargeParams") {
-        fn_7100838b14(fn, "SetGunChargeParams");
+        CGunComponent_DescribeSetGunChargeParams(fn, "SetGunChargeParams");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Gun Charge Params"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetBillBoardGroupParams") {
-        fn_7100838bc8(fn, "SetBillBoardGroupParams");
+        CGunComponent_DescribeSetBillBoardGroupParams(fn, "SetBillBoardGroupParams");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set billboard groups params"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

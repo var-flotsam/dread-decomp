@@ -66,35 +66,35 @@ const base::reflection::CClass* CSpecialEnergyComponent::CTunableSpecialEnergyCo
 #pragma GCC diagnostic pop
 
 // CSpecialEnergyComponent
-void fn_7100a1eff8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a20250(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a1f0ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a202f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71000e8118(CVariable* field, u64 index);
-void fn_7100a1f228(CFunction* fn, const char* name);
-void fn_71000e8180(CVariable* field, u64 index);
-base::reflection::CTypedValue fn_7100a203a8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a1f3a4(CFunction* fn, const char* name);
+void CSpecialEnergyComponent_DescribeFill(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpecialEnergyComponent_InvokeGetter_fMaxEnergy(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpecialEnergyComponent_DescribeSetter_fMaxEnergy(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSpecialEnergyComponent_InvokeGetter_fEnergy(void* data, void* object, base::reflection::FunctionArguments* args);
+void CVariable_SetGetterIndex(CVariable* field, u64 index);
+void CSpecialEnergyComponent_DescribeSetter_fEnergy(CFunction* fn, const char* name);
+void CVariable_SetSetterIndex(CVariable* field, u64 index);
+base::reflection::CTypedValue CSpecialEnergyComponent_InvokeGetter_m_bSpecialEnergyLocked(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSpecialEnergyComponent_DescribeSetter_m_bSpecialEnergyLocked(CFunction* fn, const char* name);
 void CSpecialEnergyComponent::refl_AddAttributes(CClass*) {}
 void CSpecialEnergyComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("Fill") {
-        fn_7100a1eff8(fn, "Fill");
+        CSpecialEnergyComponent_DescribeFill(fn, "Fill");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Fill energy tanks"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_fMaxEnergy_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100a20250);
+    DREAD_REFLECTED_FUNCTION_OF("_fMaxEnergy_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpecialEnergyComponent_InvokeGetter_fMaxEnergy);
     DREAD_REFLECTED_FUNCTION("_fMaxEnergy_SetterFunction")
-        fn_7100a1f0ac(fn, "_fMaxEnergy_SetterFunction");
+        CSpecialEnergyComponent_DescribeSetter_fMaxEnergy(fn, "_fMaxEnergy_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxEnergy", (DefaultValue, -1.0f), (Description, "Max energy"));
     DREAD_REFLECTED_FIELD(f32, "fEnergy", 0xffffffff, (DefaultValue, -1.0f), (Description, "Current energy"));
-    DREAD_REFLECTED_FUNCTION_OF("_fEnergy_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100a202f8);
-    fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("fEnergy")), cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_fEnergy_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpecialEnergyComponent_InvokeGetter_fEnergy);
+    CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("fEnergy")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("_fEnergy_SetterFunction")
-        fn_7100a1f228(fn, "_fEnergy_SetterFunction");
-    fn_71000e8180(base::reflection::refl_FindField(cls, base::global::CName("fEnergy")), cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_m_bSpecialEnergyLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100a203a8);
+        CSpecialEnergyComponent_DescribeSetter_fEnergy(fn, "_fEnergy_SetterFunction");
+    CVariable_SetSetterIndex(base::reflection::refl_FindField(cls, base::global::CName("fEnergy")), cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bSpecialEnergyLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSpecialEnergyComponent_InvokeGetter_m_bSpecialEnergyLocked);
     DREAD_REFLECTED_FUNCTION("_m_bSpecialEnergyLocked_SetterFunction")
-        fn_7100a1f3a4(fn, "_m_bSpecialEnergyLocked_SetterFunction");
+        CSpecialEnergyComponent_DescribeSetter_m_bSpecialEnergyLocked(fn, "_m_bSpecialEnergyLocked_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSpecialEnergyLocked", (DefaultValue, false), (Description, "special energy locked"));
 }
 bool CSpecialEnergyComponent::refl_Equals(const void*, const void*) { return false; }

@@ -22,73 +22,73 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassDoorLifeComponent
-base::reflection::CTypedValue fn_71008b2d64(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b1b68(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b2df4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b1ce4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b2e84(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b1e60(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b2f14(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b1fdc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b2fa4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b2158(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b3034(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b22d4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b311c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b2450(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b3204(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b25cc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b3294(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b2748(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b3324(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b28c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008b33b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008b2a40(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_fMinTimeClosed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_fMinTimeClosed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_fMaxDistanceOpened(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_fMaxDistanceOpened(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_bUsesPresenceDetection(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_bUsesPresenceDetection(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_bPresenceOpenEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_bPresenceOpenEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_bUseDoorLockOnLocked(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_bUseDoorLockOnLocked(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_m_vDefaultLightColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_m_vDefaultLightColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_m_vBlockLightColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_m_vBlockLightColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_bVerticalDimensionInFrustum(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_bVerticalDimensionInFrustum(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_bHorizontalDimensionInFrustum(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_bHorizontalDimensionInFrustum(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_bUseHeatDeviceActivation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_bUseHeatDeviceActivation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDoorLifeComponent_InvokeGetter_m_bStartOpened(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDoorLifeComponent_DescribeSetter_m_bStartOpened(CFunction* fn, const char* name);
 void CCharClassDoorLifeComponent::refl_AddAttributes(CClass*) {}
 void CCharClassDoorLifeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fMinTimeClosed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008b2d64);
+    DREAD_REFLECTED_FUNCTION_OF("_fMinTimeClosed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_fMinTimeClosed);
     DREAD_REFLECTED_FUNCTION("_fMinTimeClosed_SetterFunction")
-        fn_71008b1b68(fn, "_fMinTimeClosed_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_fMinTimeClosed(fn, "_fMinTimeClosed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinTimeClosed", (DefaultValue, 0.0f), (Description, "Minimum time to stay closed"));
-    DREAD_REFLECTED_FUNCTION_OF("_fMaxDistanceOpened_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008b2df4);
+    DREAD_REFLECTED_FUNCTION_OF("_fMaxDistanceOpened_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_fMaxDistanceOpened);
     DREAD_REFLECTED_FUNCTION("_fMaxDistanceOpened_SetterFunction")
-        fn_71008b1ce4(fn, "_fMaxDistanceOpened_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_fMaxDistanceOpened(fn, "_fMaxDistanceOpened_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxDistanceOpened", (DefaultValue, 500.0f), (Description, "Max distance to be opened"));
-    DREAD_REFLECTED_FUNCTION_OF("_bUsesPresenceDetection_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b2e84);
+    DREAD_REFLECTED_FUNCTION_OF("_bUsesPresenceDetection_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_bUsesPresenceDetection);
     DREAD_REFLECTED_FUNCTION("_bUsesPresenceDetection_SetterFunction")
-        fn_71008b1e60(fn, "_bUsesPresenceDetection_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_bUsesPresenceDetection(fn, "_bUsesPresenceDetection_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUsesPresenceDetection", (DefaultValue, false), (Description, "Whether this door uses presence detection (requires collider)"));
-    DREAD_REFLECTED_FUNCTION_OF("_bPresenceOpenEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b2f14);
+    DREAD_REFLECTED_FUNCTION_OF("_bPresenceOpenEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_bPresenceOpenEnabled);
     DREAD_REFLECTED_FUNCTION("_bPresenceOpenEnabled_SetterFunction")
-        fn_71008b1fdc(fn, "_bPresenceOpenEnabled_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_bPresenceOpenEnabled(fn, "_bPresenceOpenEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bPresenceOpenEnabled", (DefaultValue, false), (Description, "Whether this door should try to open when player is outside of the presence collider"));
-    DREAD_REFLECTED_FUNCTION_OF("_bUseDoorLockOnLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b2fa4);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseDoorLockOnLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_bUseDoorLockOnLocked);
     DREAD_REFLECTED_FUNCTION("_bUseDoorLockOnLocked_SetterFunction")
-        fn_71008b2158(fn, "_bUseDoorLockOnLocked_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_bUseDoorLockOnLocked(fn, "_bUseDoorLockOnLocked_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseDoorLockOnLocked", (DefaultValue, false), (Description, "Whether this door has a separate door lock actor to be used when it's locked"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vDefaultLightColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByValue, fn_71008b3034);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vDefaultLightColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_m_vDefaultLightColor);
     DREAD_REFLECTED_FUNCTION("_m_vDefaultLightColor_SetterFunction")
-        fn_71008b22d4(fn, "_m_vDefaultLightColor_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_m_vDefaultLightColor(fn, "_m_vDefaultLightColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vDefaultLightColor", (DefaultValue, base::math::CVector4D{1.0f, 0.8f, 0.34f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vBlockLightColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByValue, fn_71008b311c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vBlockLightColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_m_vBlockLightColor);
     DREAD_REFLECTED_FUNCTION("_m_vBlockLightColor_SetterFunction")
-        fn_71008b2450(fn, "_m_vBlockLightColor_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_m_vBlockLightColor(fn, "_m_vBlockLightColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vBlockLightColor", (DefaultValue, base::math::CVector4D{0.1f, 0.1f, 0.1f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_bVerticalDimensionInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b3204);
+    DREAD_REFLECTED_FUNCTION_OF("_bVerticalDimensionInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_bVerticalDimensionInFrustum);
     DREAD_REFLECTED_FUNCTION("_bVerticalDimensionInFrustum_SetterFunction")
-        fn_71008b25cc(fn, "_bVerticalDimensionInFrustum_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_bVerticalDimensionInFrustum(fn, "_bVerticalDimensionInFrustum_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bVerticalDimensionInFrustum", (DefaultValue, false), (Description, "Vertical Dimension has to be in frustum to react"));
-    DREAD_REFLECTED_FUNCTION_OF("_bHorizontalDimensionInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b3294);
+    DREAD_REFLECTED_FUNCTION_OF("_bHorizontalDimensionInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_bHorizontalDimensionInFrustum);
     DREAD_REFLECTED_FUNCTION("_bHorizontalDimensionInFrustum_SetterFunction")
-        fn_71008b2748(fn, "_bHorizontalDimensionInFrustum_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_bHorizontalDimensionInFrustum(fn, "_bHorizontalDimensionInFrustum_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bHorizontalDimensionInFrustum", (DefaultValue, false), (Description, "Horizontal Dimension has to be in frustum to react"));
-    DREAD_REFLECTED_FUNCTION_OF("_bUseHeatDeviceActivation_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b3324);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseHeatDeviceActivation_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_bUseHeatDeviceActivation);
     DREAD_REFLECTED_FUNCTION("_bUseHeatDeviceActivation_SetterFunction")
-        fn_71008b28c4(fn, "_bUseHeatDeviceActivation_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_bUseHeatDeviceActivation(fn, "_bUseHeatDeviceActivation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseHeatDeviceActivation", (DefaultValue, false), (Description, "Whether this door uses heat device to open"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bStartOpened_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008b33b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bStartOpened_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDoorLifeComponent_InvokeGetter_m_bStartOpened);
     DREAD_REFLECTED_FUNCTION("_m_bStartOpened_SetterFunction")
-        fn_71008b2a40(fn, "_m_bStartOpened_SetterFunction");
+        CCharClassDoorLifeComponent_DescribeSetter_m_bStartOpened(fn, "_m_bStartOpened_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStartOpened", (DefaultValue, false), (Description, "Doorframe must start as opened"));
 }
 bool CCharClassDoorLifeComponent::refl_Equals(const void*, const void*) { return false; }

@@ -9,15 +9,13 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CBaseTriggerComponent.h"
+#include "reflected/CCharClassBaseTriggerComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CBaseTriggerComponent.h"
-#include "reflected/CCharClassBaseTriggerComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassBaseTriggerComponent
 void CCharClassBaseTriggerComponent::refl_AddAttributes(CClass*) {}
@@ -46,22 +44,23 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassBaseTriggerComponent, CCharClassActivat
 const base::reflection::CClass* CCharClassBaseTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CBaseTriggerComponent
-void fn_7100a46978(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a4953c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71003540d8(CFunction* fn);
+void CBaseTriggerComponent_DescribeIsPlayerInside(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CBaseTriggerComponent_InvokeDisableLogic(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_CStrId(CFunction* fn);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CBaseTriggerComponent::refl_AddAttributes(CClass*) {}
 void CBaseTriggerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("IsPlayerInside") {
-        fn_7100a46978(fn, "IsPlayerInside");
+        CBaseTriggerComponent_DescribeIsPlayerInside(fn, "IsPlayerInside");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FIELD(bool, "bCheckAllEntities", offsetof(CBaseTriggerComponent, bCheckAllEntities), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION("DisableLogic") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DisableLogic", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a4953c);
-        fn_71003540d8(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DisableLogic", &g_type_void, ByValue, CBaseTriggerComponent_InvokeDisableLogic);
+        CFunction_AddParameters_bool_CStrId(fn);
     }
 }
 bool CBaseTriggerComponent::refl_Equals(const void*, const void*) { return false; }

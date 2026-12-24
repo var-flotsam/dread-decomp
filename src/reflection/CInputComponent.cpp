@@ -16,30 +16,29 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CInputComponent.h"
 #include "reflected/CInputComponent/CTunableInputComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CInputComponent
-base::reflection::CTypedValue fn_710087412c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100874050(CFunction* fn);
-void fn_7100870a5c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100874290(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CInputComponent_InvokeIgnoreInput(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_bool_CStrId(CFunction* fn);
+void CInputComponent_DescribeIgnoreInputFor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CInputComponent_InvokeGetter_bInputIgnored(void* data, void* object, base::reflection::FunctionArguments* args);
 void CInputComponent::refl_AddAttributes(CClass*) {}
 void CInputComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("IgnoreInput") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreInput", &base::reflection::TypeObject<void>::object, ByValue, fn_710087412c);
-        fn_7100874050(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreInput", &g_type_void, ByValue, CInputComponent_InvokeIgnoreInput);
+        CFunction_AddParameters_bool_bool_CStrId(fn);
     }
     DREAD_REFLECTED_FUNCTION("IgnoreInputFor") {
-        fn_7100870a5c(fn, "IgnoreInputFor");
+        CInputComponent_DescribeIgnoreInputFor(fn, "IgnoreInputFor");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Ignore input for"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_bInputIgnored_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100874290);
+    DREAD_REFLECTED_FUNCTION_OF("_bInputIgnored_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CInputComponent_InvokeGetter_bInputIgnored);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bInputIgnored", (Persistence, 0));
 }
 bool CInputComponent::refl_Equals(const void*, const void*) { return false; }

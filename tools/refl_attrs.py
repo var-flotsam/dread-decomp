@@ -1300,7 +1300,9 @@ def type_object_names(sources: dict[str, str], field_types: dict[tuple[str, str]
 
 def type_objects_header(names: dict[int, str]) -> str:
     """src/reflection/ReflectedTypes.h: the named type objects and their lookup by name, for the generated
-    reflection sources that use DREAD_REFLECTED_FIELD_OF (they include it)."""
+    reflection sources that use DREAD_REFLECTED_FIELD_OF (they include it). An object data/global_names.csv names is
+    written by that name."""
+    label = asmdiff.global_names.label
     lines = [
         "#pragma once",
         "",
@@ -1315,7 +1317,7 @@ def type_objects_header(names: dict[int, str]) -> str:
         "#include <string_view>",
         "",
     ]
-    lines += [f"extern base::reflection::CType g_unk_{a:x};" for a in names]
+    lines += [f"extern base::reflection::CType {label(a)};" for a in names]
     lines += [
         "",
         "namespace base::reflection {",
@@ -1323,7 +1325,7 @@ def type_objects_header(names: dict[int, str]) -> str:
         "// The type object of that name; null for a name not listed (a compile error where it is used).",
         "constexpr const CType* TypeNamed(std::string_view name) {",
     ]
-    lines += [f'    if (name == "{n}")\n        return &g_unk_{a:x};' for a, n in sorted(names.items(), key=lambda x: x[1])]
+    lines += [f'    if (name == "{n}")\n        return &{label(a)};' for a, n in sorted(names.items(), key=lambda x: x[1])]
     lines += [
         "    return nullptr;",
         "}",

@@ -9,24 +9,20 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CGoliathXAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CGoliathXAIComponent.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CGoliathXAIComponent
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CGoliathXAIComponent::refl_AddAttributes(CClass*) {}
 void CGoliathXAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCoreXSpawnPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14c80, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpCoreXSpawnPoint", true), &g_type_CGameLink_CActor, 0x14c80, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
 }
 bool CGoliathXAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CGoliathXAIComponent::refl_Hash() { return -1; }

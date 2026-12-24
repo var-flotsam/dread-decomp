@@ -46,7 +46,7 @@ extern char g_unk_71729ed6f0[];
 const base::reflection::CType* fn_7100fa420c();
 extern char g_unk_71729ed6f1[];
 // CRntVector<std::unique_ptr<CSubareaInfo>>.
-extern base::reflection::CType g_unk_71729ed6f8;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CSubareaInfo;
 void fn_7100fa42e8(CType* self, const CStrId& name, void* a, void* b);
 extern char g_unk_71729ed868[];
 const base::reflection::CType* fn_7100fa44c8();
@@ -91,10 +91,10 @@ void fn_7100fa95d0() {
 
     {
         CStrId name("base::global::CRntVector<std::unique_ptr<CSubareaInfo>>", true);
-        fn_7100fa42e8(&g_unk_71729ed6f8, name, nullptr, nullptr);
+        fn_7100fa42e8(&g_type_CRntVector_std_unique_ptr_CSubareaInfo, name, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_71729ed6f8, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729ed868, &g_unk_71729ed6f8);
+    fn_7100000250(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CSubareaInfo, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729ed868, &g_type_CRntVector_std_unique_ptr_CSubareaInfo);
     fn_710009ec00(g_unk_71729ed869, const_cast<CType*>(fn_7100fa44c8()));
 
     InitConverter(g_unk_71729ed870, refl_TypeOf<fn_7100fa3364>, refl_TypeOf<fn_7100fa3288>, fn_7100fa809c);

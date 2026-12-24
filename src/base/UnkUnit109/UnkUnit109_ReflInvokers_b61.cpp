@@ -28,6 +28,6 @@ UnkReflValue fn_710012580c(void* data, void* object, base::reflection::FunctionA
     r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    fn_71000a18d4(&r, &g_unk_7108b6d8f0, result, true);
+    fn_71000a18d4(&r, &g_type_base_spatial_CPolygon2D, result, true);
     return r;
 }

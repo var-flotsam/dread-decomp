@@ -424,7 +424,7 @@ extern char g_unk_71729e0561[];
 UnkEnumType* fn_7100f3ed0c();
 extern char g_unk_71729e0562[];
 UnkEnumType* fn_7100f3ede8();
-extern UnkEnumType g_unk_71729e0568;
+extern UnkEnumType g_type_CEnvironmentData;
 void fn_7100f412bc(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100f3eec4();
 extern char g_unk_71729e06a0[];
@@ -448,7 +448,7 @@ void fn_7100f41f10();
 extern char g_unk_71729e0920[];
 extern char g_unk_71729e0921[];
 UnkEnumType* fn_7100f42418();
-extern UnkEnumType g_unk_71729e0928;
+extern UnkEnumType g_type_CRntDictionary_CStrId_CEnvironmentData;
 void fn_7100f424f4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729e0a98[];
 extern char g_unk_71729e0a99[];
@@ -871,10 +871,10 @@ void fn_7100f7b200() {
     fn_710009ec00(g_unk_71729e0562, fn_7100f3ede8());
     {
         CStrId n("CEnvironmentData", true);
-        fn_7100f412bc(&g_unk_71729e0568, n, nullptr, nullptr, fn_7100f3eec4, nullptr);
+        fn_7100f412bc(&g_type_CEnvironmentData, n, nullptr, nullptr, fn_7100f3eec4, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729e0568, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729e06a0, &g_unk_71729e0568);
+    __cxa_atexit(fn_7100096604, &g_type_CEnvironmentData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729e06a0, &g_type_CEnvironmentData);
     fn_710009ec00(g_unk_71729e06a1, fn_7100f415bc());
     fn_710009ec00(g_unk_71729e06a2, fn_7100f41698());
     fn_710009ec00(g_unk_71729e06a3, fn_7100f41774());
@@ -895,10 +895,10 @@ void fn_7100f7b200() {
     fn_710009ec00(g_unk_71729e0921, fn_7100f42418());
     {
         CStrId n("base::global::CRntDictionary<base::global::CStrId, CEnvironmentData>", true);
-        fn_7100f424f4(&g_unk_71729e0928, n, nullptr, nullptr);
+        fn_7100f424f4(&g_type_CRntDictionary_CStrId_CEnvironmentData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729e0928, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729e0a98, &g_unk_71729e0928);
+    __cxa_atexit(fn_710009891c, &g_type_CRntDictionary_CStrId_CEnvironmentData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729e0a98, &g_type_CRntDictionary_CStrId_CEnvironmentData);
     fn_710009ec00(g_unk_71729e0a99, fn_7100f426c8());
     fn_710009ec00(g_unk_71729e0a9a, fn_7100f427a4());
     InitNamedValue(&g_unk_71729e0aa0, "sID", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);

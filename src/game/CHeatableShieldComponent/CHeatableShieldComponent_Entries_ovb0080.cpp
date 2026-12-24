@@ -158,7 +158,7 @@ void fn_710086d380(char* obj, UnkReflValue* const* args) {
         entry->names.PushBack(*name);
 }
 
-UnkReflValue fn_710086d530(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CHeatableShieldComponent_InvokeSetTimeToStartHeatRecover(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     auto* self = *reinterpret_cast<UnkHeatableEntries_b0080**>(obj + 8);
     const CStrId* key = static_cast<const CStrId*>(OptArgPtr_b0080(&a[0]));

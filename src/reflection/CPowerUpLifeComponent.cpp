@@ -9,30 +9,26 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CPowerUpLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CPowerUpLifeComponent.h"
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CPowerUpLifeComponent
-void fn_71008e4a70(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+void CPowerUpLifeComponent_DescribeSetCustomParams(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPowerUpLifeComponent::refl_AddAttributes(CClass*) {}
 void CPowerUpLifeComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckPointEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x388, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckPointEntity", true), &g_type_CGameLink_CEntity, 0x388, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FIELD(CStrId, "sPowerupNameLabelID", offsetof(CPowerUpLifeComponent, sPowerupNameLabelID));
     DREAD_REFLECTED_FUNCTION("SetCustomParams") {
-        fn_71008e4a70(fn, "SetCustomParams");
+        CPowerUpLifeComponent_DescribeSetCustomParams(fn, "SetCustomParams");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Custom Params"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

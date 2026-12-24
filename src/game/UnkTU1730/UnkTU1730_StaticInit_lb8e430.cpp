@@ -56,7 +56,7 @@ extern TypeConverter g_unk_71727695d8;
 void fn_7100b8e13c(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100b8e148(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-extern UnkEnumType g_unk_71727695f8;
+extern UnkEnumType g_type_TActionInsertFlagset;
 void fn_7100b8dd9c(UnkEnumType* type, const CStrId& name, void* arg);
 extern char g_unk_71727696e8[];
 extern TypeConverter g_unk_71727696f0;
@@ -85,7 +85,7 @@ void InitActionEnumStatics() {
              &g_unk_7172769458, fn_7100b8e124, &g_unk_7172769478, fn_7100b8e130);
     InitEnum(&g_unk_7172769498, "EActionInsertFlags", fn_7100b8dc1c, fn_7100b8d5f0, g_unk_71727695b0,
              &g_unk_71727695b8, fn_7100b8e13c, &g_unk_71727695d8, fn_7100b8e148);
-    InitFlagSet(&g_unk_71727695f8, "TActionInsertFlagset", fn_7100b8dd9c, fn_710009a368, g_unk_71727696e8,
+    InitFlagSet(&g_type_TActionInsertFlagset, "TActionInsertFlagset", fn_7100b8dd9c, fn_710009a368, g_unk_71727696e8,
                 TypeOf<base::reflection::ValueType<u32>>, &g_unk_71727696f0, fn_7100b8e154, &g_unk_7172769710, fn_7100b8e160);
 
     g_anim_time_zero = {0.0f, kAnimTimeFrames};

@@ -23,7 +23,7 @@ extern char g_unk_7172795228;
 namespace cutscene { enum class ETakePlayMode : s32; }
 template <> UnkReflType base::reflection::TypeObject<cutscene::ETakePlayMode, UnkReflType>::object asm("g_unk_7172794fb0");
 namespace cutscene { enum class EDevelopmentState : s32; }
-template <> UnkReflType base::reflection::TypeObject<cutscene::EDevelopmentState, UnkReflType>::object asm("g_unk_7172795110");
+template <> UnkReflType base::reflection::TypeObject<cutscene::EDevelopmentState, UnkReflType>::object asm("g_type_cutscene_EDevelopmentState");
 extern UnkTUHeader g_unk_7172795270 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727950d0;
 extern base::reflection::TypeConverter g_unk_71727950f0;

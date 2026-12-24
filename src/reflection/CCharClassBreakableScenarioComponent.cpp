@@ -10,30 +10,18 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CBreakableScenarioComponent.h"
+#include "reflected/CCharClassBreakableScenarioComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CBreakableScenarioComponent.h"
-#include "reflected/CCharClassBreakableScenarioComponent.h"
-namespace gameeditor { enum class EEditorModeDataFlow : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 
 // CCharClassBreakableScenarioComponent
 void CCharClassBreakableScenarioComponent::refl_AddAttributes(CClass*) {}
 void CCharClassBreakableScenarioComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vColliderIds", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0xffffffff, -1, -1);
-    field0->attrs.Add<bool>(base::reflection::attr::DeprecatedVar(), true);
-    field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    field0->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlow(), 1);
-    field0->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vColliderIds", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
 }
 bool CCharClassBreakableScenarioComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassBreakableScenarioComponent::refl_Hash() { return -1; }

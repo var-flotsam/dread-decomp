@@ -5,4 +5,4 @@
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "types.h"
-extern base::reflection::CType g_unk_7108b6d3d0;
+extern base::reflection::CType g_type_base_spatial_CAABox;

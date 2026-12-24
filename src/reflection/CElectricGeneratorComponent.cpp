@@ -10,16 +10,12 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CElectricGeneratorComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CElectricGeneratorComponent.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CElectricGeneratorComponent
 #pragma GCC diagnostic push
@@ -28,7 +24,7 @@ void CElectricGeneratorComponent::refl_AddAttributes(CClass*) {}
 void CElectricGeneratorComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CElectricGeneratorComponent::EBlackOutZone", "eBlackOutZone", offsetof(CElectricGeneratorComponent, eBlackOutZone), (DefaultValue, CElectricGeneratorComponent::EBlackOutZone::Unknown));
     DREAD_REFLECTED_FIELD(CStrId, "sOnEnterUseLuaCallback", offsetof(CElectricGeneratorComponent, sOnEnterUseLuaCallback), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field2 = AddReflectedField(cls, CStrId("vAffectedSubAreas", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x540, -1, -1);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vAffectedSubAreas", offsetof(CElectricGeneratorComponent, vAffectedSubAreas));
 }
 bool CElectricGeneratorComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CElectricGeneratorComponent::refl_Hash() { return -1; }

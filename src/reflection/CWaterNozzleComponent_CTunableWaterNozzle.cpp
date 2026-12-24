@@ -10,20 +10,14 @@
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/tunable/CTunableManager.h"
+#include "reflected/CWaterNozzleComponent.h"
+#include "reflected/CWaterNozzleComponent/CTunableWaterNozzle.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "base/tunable/CTunableManager.h"
-#include "reflected/CWaterNozzleComponent.h"
-#include "reflected/CWaterNozzleComponent/CTunableWaterNozzle.h"
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CWaterNozzleComponent::CTunableWaterNozzle
 extern CWaterNozzleComponent::CTunableWaterNozzle g_tunable_water_nozzle;
@@ -64,10 +58,12 @@ const base::reflection::CClass* CWaterNozzleComponent::CTunableWaterNozzle::refl
 #pragma GCC diagnostic pop
 
 // CWaterNozzleComponent
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CWaterNozzleComponent::refl_AddAttributes(CClass*) {}
 void CWaterNozzleComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpWaterPool", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2b0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpWaterPool", true), &g_type_CGameLink_CEntity, 0x2b0, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
 }
 bool CWaterNozzleComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CWaterNozzleComponent::refl_Hash() { return -1; }

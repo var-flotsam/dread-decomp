@@ -33,7 +33,7 @@ void fn_71002be65c(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726a6130[];
 extern char g_unk_71726a6131[];
 UnkEnumType* fn_71002be7e0();
-extern UnkEnumType g_unk_71726a6138;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_querysystem_CFilter;
 void fn_71002be8bc(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726a62a8[];
 extern TypeConverter g_unk_71726a62b0;
@@ -63,10 +63,10 @@ void CFilter_InitStatics() {
     fn_710009ec00(g_unk_71726a6131, fn_71002be7e0());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<querysystem::CFilter>>", true);
-        fn_71002be8bc(&g_unk_71726a6138, n, nullptr, nullptr);
+        fn_71002be8bc(&g_type_CRntVector_std_unique_ptr_querysystem_CFilter, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726a6138, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726a62a8, &g_unk_71726a6138);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_querysystem_CFilter, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726a62a8, &g_type_CRntVector_std_unique_ptr_querysystem_CFilter);
     InitConversion(&g_unk_71726a62b0, fn_71002bd4d8, fn_71002bda60, fn_71002bfeac);
     fn_71002beaa0();
     fn_710009ec00(g_unk_71726a62d0, g_unk_71726a6828.field_0x20);

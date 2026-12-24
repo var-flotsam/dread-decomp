@@ -52,7 +52,7 @@ void fn_7100a71a28();
 extern char g_unk_717274ef08;
 extern char g_unk_717274ef09;
 UnkReflType* fn_7100a71f30();
-extern UnkReflType g_unk_717274ef10;
+extern UnkReflType g_type_CRntDictionary_CStrId_CRntVector_CStrId;
 void fn_7100a7200c(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 extern char g_unk_717274f080;
 
@@ -97,8 +97,8 @@ void CAccessPointComponent_InitStatics() {
               fn_7100a71dac, fn_7100a71a28, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717274ef08, &g_unk_717274edd0);
     fn_710009ec00(&g_unk_717274ef09, fn_7100a71f30());
-    InitVector(&g_unk_717274ef10,
+    InitVector(&g_type_CRntDictionary_CStrId_CRntVector_CStrId,
                "base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>",
                fn_7100a7200c);
-    fn_710009ec00(&g_unk_717274f080, &g_unk_717274ef10);
+    fn_710009ec00(&g_unk_717274f080, &g_type_CRntDictionary_CStrId_CRntVector_CStrId);
 }
