@@ -33,7 +33,6 @@ bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shap
                    u32 flags);
 
 // The names of the three colliders used in tunnels, and of the four that touch the target.
-extern const CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));
 extern const CStrId g_unk_71726e1fe0[4] __attribute__((visibility("hidden")));
 
 // A collider, as far as its collision mask is set here.
@@ -308,14 +307,6 @@ struct UnkEmmyAI_l54fcd4 {
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l54fcd4, sides) == 0x294e0, "layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l54fcd4, sees_target) == 0x2a034, "layout");
-
-// The sides (a bit each) the E.M.M.I. reaches.
-struct UnkSides_l54efb0 {
-    u32 value;
-    UnkSides_l54efb0(const UnkSides_l54efb0& other) : value(other.value) {}
-};
-struct UnkStaggerAI_l54efb0;
-UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);
 
 static inline UnkActor_l54fcd4* TargetOf(UnkActor_l54fcd4* actor) {
     return reinterpret_cast<UnkActor_l54fcd4*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(actor)));

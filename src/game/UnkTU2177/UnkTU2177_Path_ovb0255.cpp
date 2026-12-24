@@ -3,6 +3,7 @@
 // target, and fn_7100c778f8 keeps the nearer of two targets that pass. Names and layouts are placeholders.
 #include "base/UnkEntry108.h"
 #include "base/global/CRntVector.h"
+#include "base/spatial/CPolygonCollection2D.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
@@ -17,7 +18,6 @@ void fn_7100119e14(UnkEntryArray108* self, const UnkEntry108* entry);
 
 struct UnkPool_0x48;
 struct UnkStruct_0x48;
-UnkStruct_0x48* fn_7100124344(UnkPool_0x48* pool, u32 handle);
 
 struct UnkPath_b0255 {
     UnkEntry108* data;  // 0x0

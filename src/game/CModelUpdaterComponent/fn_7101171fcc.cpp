@@ -12,6 +12,7 @@
 #include "base/global/timeline/CEvent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CSceneComponent.h"
+#include "game/SyncSourceSettingsAndApplyBSphereRadius.h"
 #include "game/UnkComponent.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU218.h"
@@ -23,7 +24,6 @@ using namespace unk_prop;
 using base::global::CRntFile;
 
 extern "C" int rand();
-void fn_710020dd0c(void* shape, const UnkSphere* sphere);
 
 struct UnkModelSlots_l171fcc {
     u8 pad_0x0[0x78];

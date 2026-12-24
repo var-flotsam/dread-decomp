@@ -83,7 +83,8 @@ static inline f32 Clamp(f32 value, f32 low, f32 high) {
 void fn_710096d788(char* self, __attribute__((noescape)) u64* a, char* list, __attribute__((noescape)) u32* out, bool flag) {
     UnkFollower_l96d788* follower = reinterpret_cast<UnkFollower_l96d788*>(self);
     CVector2D* motion = reinterpret_cast<CVector2D*>(a);
-    for (u64 i = 0; i < follower->count; ++i) {
+    bool go_on = true;
+    for (u64 i = 0; i < follower->count && go_on; ++i) {
         const UnkStep_l96d788& step = follower->steps[i];
         CVector2D position = {follower->field_0x8c, follower->field_0x90};
         const UnkProjected_l96d788 owner_position(PositionOf(follower->owner));
@@ -106,20 +107,21 @@ void fn_710096d788(char* self, __attribute__((noescape)) u64* a, char* list, __a
         f32 facing_dot = Dot(direction, facing);
         if (!IsNear(distance_sq, 0.0f, 0.1f)) {
             // Not there yet: only a step close by, faced from behind, counts, and only if asked.
-            bool not_beyond = facing_dot + 0.1f >= -1.0f;
-            bool from_behind = facing_dot - 0.1f <= -1.0f && not_beyond;
-            if (!from_behind || !flag)
+            bool beyond = !(facing_dot + 0.1f >= -1.0f);
+            bool ahead = !(facing_dot - 0.1f <= -1.0f);
+            if ((ahead | beyond) || !flag)
                 continue;
             if (!IsNear(distance, 0.0f, 10.0f))
                 continue;
         }
 
         *reinterpret_cast<bool*>(out) = true;
-        if (fn_71010cab0c(follower->movement))
-            return;
-        fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(list), reinterpret_cast<const UnkObject_0x100*>(&step));
-        if (follower->has_time && follower->time_left != 3.4028235e38f)
-            follower->SetTimeLeft(Clamp(follower->time_left - wait, 0.0f, follower->time_left));
-        return;
+        go_on = false;
+        if (!fn_71010cab0c(follower->movement)) {
+            fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(list),
+                          reinterpret_cast<const UnkObject_0x100*>(&step));
+            if (follower->has_time && follower->time_left != 3.4028235e38f)
+                follower->SetTimeLeft(Clamp(follower->time_left - wait, 0.0f, follower->time_left));
+        }
     }
 }

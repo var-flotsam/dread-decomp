@@ -212,7 +212,7 @@ struct UnkBreakableTile;
 struct UnkQueryObj;
 bool fn_71009790e8(UnkCharacterMovementSlots_b45a2* self, UnkMovementLinkTarget_b45a2** link);
 void fn_7100979144(UnkCharacterMovement_ovb0021* self, UnkWeakTarget* target, f32 time);
-u32 fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
+bool fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
 u32 fn_71010da6c0(UnkMorphMovement_l94cad8* self, UnkMorphContact_l94cad8* contact, void* a, void* b, void* c, void* d,
                   UnkMorphParams_l94cad8* params);
 void fn_710094d310(UnkMorphMovement_l94cad8* self, UnkMorphContact_l94cad8* contact, void* a, void* b, void* c, void* d,

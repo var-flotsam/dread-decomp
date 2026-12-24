@@ -62,7 +62,7 @@ bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha) {
         view.m[5] = -view.m[5];
     fn_710019c474(context->camera, &view);
     if (program)
-        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem*>(self), program);
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), program);
     else
         fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 1, 1, 0);
     fn_710015a860(0);

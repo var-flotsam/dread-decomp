@@ -5,27 +5,10 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkPolygon2D_l96e728.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkPolygonVertex_l96e728 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D_l96e728 {
-    UnkPolygonVertex_l96e728* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-    // Edge `i`: from its vertex to the next one, wrapping to the first.
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(vertices[i].pos, (i + 1 == count ? vertices : &vertices[i + 1])->pos);
-    }
-};
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkSegment2D fn_710096e728(const UnkPolygon2D_l96e728* polygon, u32 i, bool forward) {

@@ -53,7 +53,7 @@ UnkHyperBeamEffectHandle fn_7100d7c614(UnkActor* owner, const UnkHyperBeamEffect
 void fn_7100d8865c(base::global::CRntVector<UnkEntry_b43a3>* self, const UnkEntry_b43a3* value);
 char* fn_7100d7820c(char* p0, u32 p1, u32 p2, u32 p3, u32 p4);
 // Defined in this unit and called from other units' files (placeholder name).
-base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
+base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, u32 group);
 extern void* g_unk_7101aa8e80[];
 base::math::Vector3 fn_7100d7c7a0(const UnkEntityCollided* self);
 void* fn_7100d7c214(char* self);

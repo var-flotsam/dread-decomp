@@ -42,7 +42,7 @@ struct UnkInfesterAI_ovb0130 {
     UnkInfesterState_ovb0130* field_0x146c8;
 };
 
-bool fn_71005cbe00(UnkInfesterAI_ovb0130* self, bool right, ReflectedObject* movement);
+bool fn_71005cbe00(UnkInfesterAI_ovb0130* self, u32 direction, ReflectedObject* movement);
 
 bool fn_71005cbcb4(UnkInfesterAI_ovb0130* self) {
     ReflectedObject* o = self->owner->ai;

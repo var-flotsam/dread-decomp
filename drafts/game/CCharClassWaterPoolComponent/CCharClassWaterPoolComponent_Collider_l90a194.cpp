@@ -1,5 +1,6 @@
 // CCharClassWaterPoolComponent unit: rebuilds the pool's collider as a box around the water polygon,
 // after lowering its top edge by the current fill level. Names and layouts are placeholders.
+#include "base/spatial/CPolygonCollection2D.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 #include "base/global/CRntVector.h"
@@ -18,8 +19,6 @@
 #include "game/logic/collision/CAABoxShape2D.h"
 
 struct UnkTriggerCollider_b0058;
-
-UnkStruct_0x48* fn_7100124344(UnkPool_0x48* pool, u32 handle);
 
 // The trigger's collider: configured through its vtable.
 struct Unk2_7100a48de8 {

@@ -190,7 +190,7 @@ struct UnkContactList2D;
 struct UnkContact2D;
 bool fn_7100127fc0(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* out, bool flag);
 bool fn_7100128da0(const UnkPlacement2D* a, const UnkCircle2D& b, UnkContactBuffer<8>* out, bool flag);
-bool fn_7100128810(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* out, bool flag);
+bool fn_7100128810(const UnkPlacement2D* a, const UnkPlacement2D* b, UnkContactBuffer<8>* out, bool flag);
 bool fn_7100129360(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* out, bool flag);
 
 // The oriented shape `a` placed in b's frame (moved by the difference of the translations and turned
@@ -269,7 +269,7 @@ UnkColliderResult fn_7100d53784(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
     SetOBox2DAngleAndRebuildAxes(&local, fn_7100076acc(xb).z + local.angle);
     UnkContactBuffer<8> buf;
     buf.count = 0;
-    fn_7100128810(&local, geom, &buf, !(flags & 1));
+    fn_7100128810(&local, static_cast<const UnkPlacement2D*>(geom), &buf, !(flags & 1));
     CVector3D offset = Translation(xb);
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
@@ -523,7 +523,7 @@ UnkColliderResult fn_7100d54d78(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 }
 
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag);
-bool fn_7100128510(const UnkBox2D* a, const void* b, UnkContactBuffer<2>* out, bool flag);
+bool fn_7100128510(const UnkBox2D* a, const UnkSegment2D* b, UnkContactBuffer<2>* out, bool flag);
 bool fn_710012f6a0(const void* b, void* x5, const UnkCircle2D* a, UnkContactPoint* out);
 bool fn_710012d6b0(const void* b, void* x5, const UnkBox2D* a, UnkContactPoint* out);
 
@@ -594,7 +594,7 @@ UnkColliderResult fn_7100d551c8(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         [self, a, b](const Transform* xa, const Transform* xb, UnkContactSink* sink) {
             return TestSet<UnkBox2D, UnkBox2D>(self, a, xa, b, xb, sink, 4,
                                                [](const UnkBox2D* p, const void* g, UnkContactBuffer<2>* out) {
-                                                   fn_7100128510(p, g, out, true);
+                                                   fn_7100128510(p, static_cast<const UnkSegment2D*>(g), out, true);
                                                });
         },
         [](const UnkBox2D* p, void* x5, const void* g, UnkContactPoint* out) {
@@ -919,7 +919,7 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<2> buf;
         buf.count = 0;
-        fn_7100128510(&local, Geometry(second), &buf, !(flags & 1));
+        fn_7100128510(&local, static_cast<const UnkSegment2D*>(Geometry(second)), &buf, !(flags & 1));
         CVector3D offset = Translation(ts);
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};

@@ -102,7 +102,6 @@ struct UnkObject;
 struct UnkResetOwner;
 struct UnkBinderNames_71001bbfa8;
 struct UnkWorld;
-void fn_71001bbfa8(UnkBinderNames_71001bbfa8* self, const base::global::CStrId* name);
 
 struct UnkFXSceneHolder_b0052 {
     u8 unk_0x0[0x50];

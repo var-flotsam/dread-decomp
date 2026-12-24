@@ -1,228 +1,224 @@
-// UnkTU2689 (CPlayerMovement): whether a polygon contact touches a side of a box (center, half size),
-// checked against the other contacts in a list first, then against the contact's edge corner.
-// Names and layouts are placeholders.
+// The player's movement (unit 2689, CPlayerMovement by its neighbours): whether a contact's corner lies on a side of
+// the box around the player, looked for among the move's other contacts first and then on the polygon edge that
+// follows the contact's own in the move's direction. Names and layouts are placeholders.
+#include <math.h>
+
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
-#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkPool_0x48.h"
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU55.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::reflection::ReflectedObject;
 
-struct UnkVec3;
+template <class R, u32 Offset, class T, class... Args>
+static inline R CallVirtual(T* self, Args... args) {
+    return reinterpret_cast<R (*)(T*, Args...)>((*reinterpret_cast<void***>(self))[Offset / 8])(self, args...);
+}
 
-struct UnkPolygonPoint_d88 {
-    CVector2D xy;
+struct UnkOrigin_l0d8854 {
+    f32 x;
+    f32 y;
     f32 z;
+
+    UnkOrigin_l0d8854(const UnkOrigin_l0d8854& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-struct UnkPolygon_d88 {
-    UnkPolygonPoint_d88* points;
-    u32 count;
-    u8 pad_0xc[0x2c - 0xc];
-    bool closed;
-
-    u32 EdgeCount() const { return count - (!closed && count != 0); }
-
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(points[i].xy, i == count - 1 ? points[0].xy : points[i + 1].xy);
-    }
-
-    // The edge after `i`, or a point segment at its end where an open outline stops.
-    UnkSegment2D NextEdge(u32 i) const {
-        if (!closed && i >= EdgeCount() - 1) {
-            UnkSegment2D last = Edge(i);
-            return UnkSegment2D(last.end, last.end);
-        }
-        return Edge(i == EdgeCount() - 1 ? 0 : i + 1);
-    }
-
-    // The edge before `i`, or a point segment at its start where an open outline starts.
-    UnkSegment2D PrevEdge(u32 i) const {
-        if (i == 0 && !closed) {
-            UnkSegment2D first = Edge(0);
-            return UnkSegment2D(first.start, first.start);
-        }
-        return Edge((i != 0 ? i : EdgeCount()) - 1);
-    }
-};
-
-struct UnkCollection_d88 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 GetType();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual base::math::Vector3 GetOrigin();
+struct UnkCollection_l0d8854 {
+    void** vtable;
     u8 pad_0x8[0xa0];
-    UnkPool_0x48 field_0xa8;  // the polygons
+    u8 polygons[8];  // 0xa8, a UnkPool_0x48
+
+    s32 GetKind() { return CallVirtual<s32, 0x18>(this); }
+    UnkOrigin_l0d8854 GetOrigin() { return CallVirtual<UnkOrigin_l0d8854, 0x68>(this); }
 };
 
-struct UnkTransform_d88 {
+struct UnkActor_l0d8854 {
     u8 pad_0x0[0x38];
-    f32 m[12];
+    f32 transform[4][4];  // 0x38
+
+    CVector3D Position() const { return CVector3D{transform[0][3], transform[1][3], transform[2][3]}; }
 };
 
-struct UnkComponent_d88 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x28];
-    UnkTransform_d88* transform;
+// Where a collision's origin is once the actor's position is added.
+static inline CVector3D ToWorld(const UnkActor_l0d8854* actor, const UnkOrigin_l0d8854& origin) {
+    return actor->Position() + CVector3D{origin.x, origin.y, origin.z};
+}
+
+struct UnkComponent_l0d8854 {
+    u8 pad_0x0[0x30];
+    UnkActor_l0d8854* actor;  // 0x30
 };
 
-struct UnkOwnerShape_d88 {
+struct UnkCollider_l0d8854 {
     u8 pad_0x0[0x10];
-    UnkComponent_d88* component;
-    u8 pad_0x18[0x158 - 0x18];
-    UnkCollection_d88* collection;
+    ReflectedObject* component;  // 0x10
+    u8 pad_0x18[0x140];
+    UnkCollection_l0d8854* collection;  // 0x158
 };
 
-struct UnkOwnerRef_d88 {
+struct UnkContactOwner_l0d8854 {
     u8 pad_0x0[0x10];
-    UnkOwnerShape_d88* shape;
+    UnkCollider_l0d8854* collider;  // 0x10
 };
 
-struct UnkContact_d88 {
-    UnkOwnerRef_d88* owner;
+struct UnkContact_l0d8854 {
+    UnkContactOwner_l0d8854* owner;
     u8 pad_0x8[0x8];
-    u32 polygon;  // the low half is the edge index
-    CVector3D pos;
+    u32 polygon;      // 0x10: the polygon's handle, the edge in the low half
+    CVector3D point;  // 0x14
     u8 pad_0x20[0xc];
-    CVector3D normal;
+    CVector3D normal;  // 0x2c
     u8 pad_0x38[0x10];
 };
-static_assert(sizeof(UnkContact_d88) == 0x48, "UnkContact_d88 layout");
+static_assert(sizeof(UnkContact_l0d8854) == 0x48, "layout");
+static_assert(__builtin_offsetof(UnkContact_l0d8854, normal) == 0x2c, "layout");
 
-struct UnkContactList_d88 {
-    UnkContact_d88* data;
+struct UnkContactSpan_l0d8854 {
+    const UnkContact_l0d8854* data;
     u64 count;
+
+    const UnkContact_l0d8854* begin() const { return data; }
+    const UnkContact_l0d8854* end() const { return data + count; }
 };
 
-static inline bool NearlyEqual(f32 a, f32 b) {
-    f32 d = a - b;
-    return d + 0.001f >= 0.0f && d - 0.001f <= 0.0f;
+static inline bool IsNear(f32 value, f32 to, f32 tolerance) {
+    return value - tolerance <= to && value + tolerance >= to;
 }
 
-static inline bool NearlyEqual(const CVector3D& a, const CVector3D& b) {
-    return NearlyEqual(a.x, b.x) && NearlyEqual(a.y, b.y) && NearlyEqual(a.z, b.z);
+// Not static, like TouchesSide_l0d8854: the compiler would pass a static one's vectors by value.
+inline bool AreNear_l0d8854(const CVector3D& a, const CVector3D& b) {
+    return IsNear(a.x - b.x, 0.0f, 0.001f) && IsNear(a.y - b.y, 0.0f, 0.001f) && IsNear(a.z - b.z, 0.0f, 0.001f);
 }
 
-static inline f32 Dot(const CVector2D& a, const CVector2D& b) {
-    return a.x * b.x + a.y * b.y;
-}
-
-static inline bool InRange(f32 value, f32 max) {
+static inline bool IsWithin(f32 value, f32 max) {
     return value >= 0.0f && value <= max;
 }
 
-// Whether `point` lies on the box side that an axis-aligned `normal` faces.
-static inline bool TouchesSide(const CVector2D& normal, const CVector2D& point, const CVector2D* center,
-                               const CVector2D* half, f32 tolerance) {
-    const f32 kAxis = 0.9999999f;
-    if (normal.x >= kAxis)
-        return __builtin_fabsf(point.x - (center->x - half->x)) < tolerance;
-    if (normal.x <= -kAxis)
-        return __builtin_fabsf(center->x + half->x - point.x) < tolerance;
-    if (normal.y >= kAxis)
-        return __builtin_fabsf(point.y - (center->y - half->y)) < tolerance;
-    if (normal.y <= -kAxis)
-        return __builtin_fabsf(center->y + half->y - point.y) < tolerance;
+static inline u32 EdgeCount(const UnkPolygon2D* polygon) {
+    return polygon->count - (!polygon->closed & (polygon->count != 0));
+}
+
+static inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
+    const UnkPolygonVertex* v = polygon->vertices;
+    return UnkSegment2D(v[i].pos, (i == polygon->count - 1 ? v[0] : v[i + 1]).pos);
+}
+
+// The edge after edge i; for the last edge of an open polygon, a zero-length one at its end.
+static inline UnkSegment2D NextEdge(const UnkPolygon2D* polygon, u32 i) {
+    if (polygon->closed || i < EdgeCount(polygon) - 1)
+        return EdgeAt(polygon, i == EdgeCount(polygon) - 1 ? 0 : i + 1);
+    const UnkSegment2D last = EdgeAt(polygon, i);
+    return UnkSegment2D(last.end, last.end);
+}
+
+// The edge before edge i; for the first edge of an open polygon, a zero-length one at its start.
+static inline UnkSegment2D PrevEdge(const UnkPolygon2D* polygon, u32 i) {
+    if ((i != 0) | (polygon->closed != 0))
+        return EdgeAt(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
+    const UnkSegment2D first = EdgeAt(polygon, 0);
+    return UnkSegment2D(first.start, first.start);
+}
+
+// Whether `point` lies on the side of the box that faces the axis-aligned `normal`.
+inline bool TouchesSide_l0d8854(const CVector2D& normal, const CVector2D& point, const CVector2D& center,
+                                const CVector2D& half_size, f32 tolerance) {
+    if (normal.x >= 0.9999999f)
+        return fabsf(point.x - (center.x - half_size.x)) < tolerance;
+    if (normal.x <= -0.9999999f)
+        return fabsf(center.x + half_size.x - point.x) < tolerance;
+    if (normal.y >= 0.9999999f)
+        return fabsf(point.y - (center.y - half_size.y)) < tolerance;
+    if (normal.y <= -0.9999999f)
+        return fabsf(center.y + half_size.y - point.y) < tolerance;
     return false;
 }
 
-bool fn_71010d8854(f32 tolerance, f32 maxDot, const CVector2D* center, const CVector2D* half,
-                   const CVector2D* dir, const UnkContact_d88* self, const UnkContactList_d88* list,
+bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CVector2D* half_size,
+                   const CVector2D* move, const UnkContact_l0d8854* contact, const UnkContactSpan_l0d8854* contacts,
                    CVector2D* out) {
-    bool found = false;
-    for (const UnkContact_d88* it = list->data; it != list->data + list->count; ++it) {
-        if (it == self)
+    bool touches = false;
+    for (const UnkContact_l0d8854* other = contacts->begin(); other != contacts->end(); ++other) {
+        if (contact == other)
             continue;
-        if (NearlyEqual(it->normal, self->normal) && NearlyEqual(it->pos, self->pos))
+        if (AreNear_l0d8854(other->normal, contact->normal) && !AreNear_l0d8854(other->point, contact->point))
             return false;
-        CVector2D pos;
+        CVector2D point;
+        fn_710007b430(&point, &contact->point);
         CVector2D normal;
-        CVector2D otherNormal;
-        fn_710007b430(&pos, &self->pos);
-        fn_710007b430(&normal, &self->normal);
-        fn_710007b430(&otherNormal, &it->normal);
-        found = InRange(Dot(otherNormal, normal), maxDot) &&
-                TouchesSide(otherNormal, pos, center, half, tolerance);
-        if (out && found) {
-            fn_710007b444(out, reinterpret_cast<const UnkVec3*>(&self->pos));
-            found = true;
-        }
+        fn_710007b430(&normal, &contact->normal);
+        CVector2D other_normal;
+        fn_710007b430(&other_normal, &other->normal);
+        const bool on_side = IsWithin(Dot(other_normal, normal), max_dot) &&
+                             TouchesSide_l0d8854(other_normal, point, *center, *half_size, tolerance);
+        if (out && on_side)
+            fn_710007b444(out, reinterpret_cast<const UnkVec3*>(&contact->point));
+        touches = on_side;
     }
-    if (found)
+    if (touches)
         return true;
 
-    UnkOwnerShape_d88* shape = self->owner->shape;
-    UnkCollection_d88* collection = shape->collection;
-    UnkCollection_d88* polygons = collection->GetType() == 16 ? collection : nullptr;
+    UnkCollider_l0d8854* collider = contact->owner->collider;
+    UnkCollection_l0d8854* collection = collider->collection;
+    UnkCollection_l0d8854* polygons = collection->GetKind() == 0x10 ? collection : nullptr;
     if (!polygons)
         return false;
-    const UnkPolygon_d88* polygon = reinterpret_cast<const UnkPolygon_d88*>(
-        ResolveHandleToPoolSlot(&polygons->field_0xa8, self->polygon));
+    const UnkPolygon2D* polygon = reinterpret_cast<const UnkPolygon2D*>(
+        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(polygons->polygons), contact->polygon));
     if (!polygon)
         return false;
 
-    const u32 edge = static_cast<u16>(self->polygon);
-    UnkSegment2D seg = polygon->Edge(edge);
-    CVector2D delta = {seg.end.x - seg.start.x, seg.end.y - seg.start.y};
-    UnkVec2Result segNormal = fn_7100125e78(&seg);
+    const u32 edge_index = static_cast<u16>(contact->polygon);
+    const UnkSegment2D edge = EdgeAt(polygon, edge_index);
+    const CVector2D along = edge.end - edge.start;
+    const UnkVec2Result normal = fn_7100125e78(&edge);
 
-    // The corner the box side is near, and the edge that leaves it.
-    CVector2D point;
-    CVector2D sideNormal;
-    CVector2D away;
-    if (Dot(delta, *dir) >= 0.0f) {
-        point = seg.end;
-        UnkSegment2D next = polygon->NextEdge(edge);
-        UnkVec2Result n = fn_7100125e78(&next);
-        sideNormal.x = n.x;
-        sideNormal.y = n.y;
-        away.x = next.end.x - next.start.x;
-        away.y = next.end.y - next.start.y;
+    // The corner ahead, and the edge that leaves it.
+    CVector2D corner;
+    CVector2D side;
+    CVector2D side_normal;
+    if (Dot(along, *move) >= 0.0f) {
+        corner = edge.end;
+        const UnkSegment2D next = NextEdge(polygon, edge_index);
+        const UnkVec2Result next_normal = fn_7100125e78(&next);
+        side_normal.x = next_normal.x;
+        side_normal.y = next_normal.y;
+        side = next.end - next.start;
     } else {
-        point = seg.start;
-        UnkSegment2D prev = polygon->PrevEdge(edge);
-        UnkVec2Result n = fn_7100125e78(&prev);
-        sideNormal.x = n.x;
-        sideNormal.y = n.y;
-        away.x = prev.start.x - prev.end.x;
-        away.y = prev.start.y - prev.end.y;
+        corner = edge.start;
+        const UnkSegment2D previous = PrevEdge(polygon, edge_index);
+        const UnkVec2Result previous_normal = fn_7100125e78(&previous);
+        side_normal.x = previous_normal.x;
+        side_normal.y = previous_normal.y;
+        side = previous.start - previous.end;
     }
 
-    if (UnkComponent_d88* component = shape->component) {
-        if (fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) && component->transform) {
-            const UnkTransform_d88* transform = component->transform;
-            base::math::Vector3 origin = collection->GetOrigin();
-            CVector3D world = {transform->m[3] + origin.x, transform->m[7] + origin.y,
-                               transform->m[11] + origin.z};
+    ReflectedObject* component = collider->component;
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
+        if (UnkActor_l0d8854* actor = reinterpret_cast<UnkComponent_l0d8854*>(component)->actor) {
+            CVector3D world;
+            const UnkOrigin_l0d8854 origin = collection->GetOrigin();
+            world = ToWorld(actor, origin);
             CVector2D offset;
             fn_710007b430(&offset, &world);
-            point.x = offset.x + point.x;
-            point.y = offset.y + point.y;
+            corner = offset + corner;
         }
     }
 
-    CVector2D normal = {segNormal.x, segNormal.y};
-    if (!(Dot(away, normal) <= 0.0f))
+    if (!(side.x * normal.x + side.y * normal.y <= 0.0f))
         return false;
-    if (!InRange(Dot(sideNormal, normal), maxDot))
+    if (!IsWithin(side_normal.x * normal.x + side_normal.y * normal.y, max_dot))
         return false;
-    bool touches = TouchesSide(sideNormal, point, center, half, tolerance);
-    if (out && touches)
-        *out = point;
+    touches = TouchesSide_l0d8854(side_normal, corner, *center, *half_size, tolerance);
+    if (out && touches) {
+        *out = corner;
+        touches = true;
+    }
     return touches;
 }

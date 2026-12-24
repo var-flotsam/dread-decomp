@@ -3,6 +3,7 @@
 // takes a smart link, and places the body's next transform. Names and layouts are placeholders.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/UnkZeroVector3.h"
@@ -219,13 +220,9 @@ static inline Vector3 Negated(const Vector3& v) {
 
 // Shortens the vector to the limit.
 static inline void LimitLength(CVector2D* v, f32 limit) {
-    f32 length = sqrtf(v->x * v->x + v->y * v->y);
-    if (length > limit) {
-        f32 inverse = 1.0f / length;
-        CVector2D scaled = {v->x * limit, v->y * limit};
-        v->x = scaled.x * inverse;
-        v->y = scaled.y * inverse;
-    }
+    f32 length = Length(*v);
+    if (length > limit)
+        *v = *v * limit * (1.0f / length);
 }
 
 // The velocity put aside for this step, once, or else the movement's own.
@@ -265,8 +262,9 @@ static inline void TurnToVelocity(UnkMover_l96c038* self, const Vector3& velocit
 
 // The object as a side enemy's movement, or null.
 static inline UnkSideMovement_l96c038* AsSideMovement(base::reflection::ReflectedObject* object) {
-    return static_cast<UnkSideMovement_l96c038*>(
-        fn_710009d50c(object->refl_GetDynamicClass(), fn_71009b57c4()) ? object : nullptr);
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71009b57c4()))
+        return static_cast<UnkSideMovement_l96c038*>(object);
+    return nullptr;
 }
 
 void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
@@ -288,9 +286,9 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
     if (self->owner->state && self->owner->state->mode == 2)
         return;
 
-    bool done = false;
-    bool have_velocity = false;
     Vector3 velocity(0.0f, 0.0f, 0.0f);
+    bool have_velocity = false;
+    bool done = false;
     if (id == 1 || id == 2 || id == 3) {
         if ((self->has_limit && IsNear(self->limit, 0.0f)) || self->owner->ai->path.EdgeCount() == 0) {
             done = true;
@@ -311,7 +309,12 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
     }
 
     CVector2D move = {0.0f, 0.0f};
-    if (!done && self->sends_action) {
+    if (done || !self->sends_action) {
+        self->movement->SetAction(6);
+        if (!self->owner->animation ||
+            !fn_710117b348(self->owner->animation, CCharClassAllowRootMotionInStoppedTrack::refl_GetClass()))
+            body->ClearMotion();
+    } else {
         if (CAnimationComponent_SendActionRequestRecordToTrack(
                 reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
                 reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kActionTrack))
@@ -321,35 +324,28 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
         fn_710007b444(&move, reinterpret_cast<const UnkVec3*>(&body->move));
         if (self->has_limit && self->limit < 3.4028235e38f)
             LimitLength(&move, self->limit);
-    } else {
-        self->movement->SetAction(6);
-        if (!self->owner->animation ||
-            !fn_710117b348(self->owner->animation, CCharClassAllowRootMotionInStoppedTrack::refl_GetClass()))
-            body->ClearMotion();
     }
 
     UnkAnimationComponent* animation = self->owner->animation;
-    if (animation) {
-        bool pushed = fn_710117b348(animation, fn_7100d253f8()) || fn_710117b348(animation, fn_7100cf3508());
-        if (!done && pushed) {
-            base::reflection::ReflectedObject* object = self->owner->side_movement;
-            UnkSideMovement_l96c038* side = object ? AsSideMovement(object) : nullptr;
-            if (side && side->side != 0x7fffffff) {
-                Vector3 heading = self->movement->vf_0x370();
-                Vector3 forward = Forward(self->owner->xform);
-                if (side->side == 0)
-                    forward = Negated(Forward(self->owner->xform));
-                fn_710096cdec(reinterpret_cast<char*>(self),
-                              forward.x * heading.x + forward.y * heading.y + forward.z * heading.z < 0.0f);
-                // Stop where a smart-link step starts at the body's place.
-                for (const UnkLinkStep_l96c038* step = self->steps.begin(); step != self->steps.end(); ++step) {
-                    f32 dx = self->position.x - step->position.x;
-                    f32 dy = self->position.y - step->position.y;
-                    f32 distance = dx * dx + dy * dy;
-                    if (distance - 0.1f <= 0.0f && distance + 0.1f >= 0.0f) {
-                        done = true;
-                        break;
-                    }
+    bool pushed = animation && (fn_710117b348(animation, fn_7100d253f8()) ||
+                                fn_710117b348(animation, fn_7100cf3508()));
+    if (!done && pushed) {
+        UnkSideMovement_l96c038* side = AsSideMovement(self->owner->side_movement);
+        if (side && side->side != 0x7fffffff) {
+            Vector3 heading = self->movement->vf_0x370();
+            Vector3 forward = Forward(self->owner->xform);
+            if (side->side == 0)
+                forward = Negated(Forward(self->owner->xform));
+            fn_710096cdec(reinterpret_cast<char*>(self),
+                          forward.x * heading.x + forward.y * heading.y + forward.z * heading.z < 0.0f);
+            // Stop where a smart-link step starts at the body's place.
+            for (const UnkLinkStep_l96c038* step = self->steps.begin(); step != self->steps.end(); ++step) {
+                f32 dx = self->position.x - step->position.x;
+                f32 dy = self->position.y - step->position.y;
+                f32 distance = dx * dx + dy * dy;
+                if (distance - 0.1f <= 0.0f && distance + 0.1f >= 0.0f) {
+                    done = true;
+                    break;
                 }
             }
         }

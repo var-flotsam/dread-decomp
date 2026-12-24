@@ -15,7 +15,7 @@
 struct UnkTunable_f4e5c;
 f32 fn_71000f4e5c(UnkTunable_f4e5c* self);
 
-void fn_71000f46b4(char* sound, bool flag, f32 dt);
+void fn_71000f46b4(char* sound, f32 dt, bool flag);
 void fn_71000f4dc0(char* p0, f32 f0);
 bool fn_71000f4b8c(char* p0);
 bool fn_71000f5378(char* p0);
@@ -109,7 +109,7 @@ void fn_71000fb580(UnkSoundSys_lfb580* self, f32 dt, bool flag) {
         if (!node->sound)
             continue;
         u32 id = node->id;
-        fn_71000f46b4(node->sound, flag, dt);
+        fn_71000f46b4(node->sound, dt, flag);
         f32 value = fn_71000f4e5c(reinterpret_cast<UnkTunable_f4e5c*>(node->sound));
         nn::os::GetCurrentThread();
         UnkValuePayload_lfb580 payload = {id, value};

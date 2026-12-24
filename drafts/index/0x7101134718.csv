@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101134718,1996,drafts/game/CAIAttackComponent/fn_7101134718.cpp,operations,19.8,391,lean-fam0a,stack layout (frame 0x1e0 vs 0x1d0; locals one slot off); word-wise matrix copy after fn_71000127c8; 11 fewer
+0x7101134718,1996,drafts/game/CAIAttackComponent/CAIAttackComponent_TurnOnFail_l134718.cpp,registers or order,99.6,2,laneb5,one register: the z of the sweep step scaled by 0.9 is in s5; the original's in s2 (2 instructions)

@@ -7,7 +7,9 @@
 
 struct UnkStruct_0x128;
 void fn_7100ef3494(UnkStruct_0x128* self);
-void fn_7100f01838(UnkStruct_0x128* self, u32 channel);
+// Plays the sound or video `channel`, resuming one that waits in the list at +0xb0. True when it was playing already or
+// has been started from the beginning; false when it was resumed or could not be played.
+bool fn_7100f01838(UnkStruct_0x128* self, u32 channel);
 // Appends `channel` to the manager's list at +0xb0 when it is known and not listed yet (loading it through
 // fn_7100f00af4 first if needed); returns false when it cannot. Not decompiled yet.
 bool fn_7100f014e8(UnkStruct_0x128* self, u32 channel);

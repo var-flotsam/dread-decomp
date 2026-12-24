@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010f813c,1736,drafts/game/UnkTU2702/fn_71010f813c.cpp,operations,2.0,425,lean-r2k,same calls and stores in order; but the original hoists bases self+0x1118/0x1445c/0x14568 (GEP offset split) a
+0x71010f813c,1736,drafts/game/UnkTU2702/UnkTU2702_Ctor_l0f813c.cpp,operations,20.5,343,laneb5,432 vs 434 instructions; 98.4% of opcodes in order; only the three zero pairs at 0x1204; 0x120c and 0x1214 dif

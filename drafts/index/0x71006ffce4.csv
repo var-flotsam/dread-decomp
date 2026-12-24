@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006ffce4,1744,drafts/game/UnkTU1119/UnkTU1119_Move_l6ffce4.cpp,control flow,1.8,423,lanec5,control flow; draft has 84.2% of opcodes in order (its graded score 1.8; the 3.9 was an earlier text). Origina

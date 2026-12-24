@@ -13,7 +13,6 @@ using base::global::CStrId;
 
 struct UnkCollisionContainer;
 struct UnkAutoolAI_ovb0137;
-void fn_71008635a4(void* collision, const CStrId* name, const u32* flags);
 void fn_71003c4fb0(UnkAutoolAI_ovb0137* self, u32 which, u32 mode);
 
 // The colliders of the three thrusters (names not recovered).

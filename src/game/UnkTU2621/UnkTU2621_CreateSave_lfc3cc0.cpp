@@ -74,7 +74,6 @@ static_assert(sizeof(UnkSlotData_lfc41e4) == 0xb0, "UnkSlotData_lfc41e4 layout")
 struct UnkStruct_0x28;
 
 extern const char g_unk_710164784b;  // the path separator
-bool fn_710002e224(void* device, void* entry, bool flag, bool b);
 u32 fn_710002f2b8();
 void fn_7100e0552c(void* self, const void* other);
 s32 fn_7100fc3cc0(UnkNoArg, UnkSaveCommand_b0235* command);
@@ -91,8 +90,7 @@ static inline CRntString JoinPath(const CRntString& root, const CRntString& name
 
 // Makes the directory at `path`; nonzero when it could not.
 static inline u32 MakeDirectory(CRntString* path) {
-    return reinterpret_cast<u32 (*)(void*, CRntString*, bool, bool)>(&fn_710002e224)(g_unk_71729f0020, path, true,
-                                                                                   false);
+    return fn_710002e224(g_unk_71729f0020, path, true, false);
 }
 
 static inline const char* Text(const CRntString& str) { return str.data ? str.data : g_empty_text; }

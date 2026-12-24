@@ -25,7 +25,6 @@ using base::math::CVector4D;
 
 struct UnkShockWavePoolMember;
 void fn_71009f5d50(UnkShockWavePoolMember* self, const UnkShockWavePoolMember* other);  // assignment
-void fn_71001435b4(UnkModel_ovb0032* self, const base::math::Vector3* angle);
 
 // The pool's parameters (the member at +0x40 of the component).
 struct UnkShockWavePoolParams {

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710110cca4,3400,drafts/game/UnkTU2702/UnkTU2702_Killed_l10cca4.cpp,control flow,1.5,837,laneb5,93% of opcodes in order (849 vs 854 instructions); the original keeps &self->owner in a register and bases the

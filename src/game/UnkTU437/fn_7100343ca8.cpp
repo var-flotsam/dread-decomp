@@ -86,8 +86,6 @@ static_assert(__builtin_offsetof(UnkAim_7100343ca8, link_a) == 0x630, "layout");
 static_assert(__builtin_offsetof(UnkAim_7100343ca8, field_0x969) == 0x969, "layout");
 static_assert(__builtin_offsetof(UnkAim_7100343ca8, field_0x980) == 0x980, "layout");
 
-void fn_7100343eb4(UnkAim_7100343ca8* self);
-
 static inline void DisableLink(UnkAimLink_7100343ca8* link) {
     if (link && link->owner) {
         if (auto* target = static_cast<UnkAimLinkTarget_7100343ca8*>(fn_710035379c(link->owner)))

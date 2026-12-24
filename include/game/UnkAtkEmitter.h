@@ -1,0 +1,57 @@
+#pragma once
+
+// An nn::atk emitter (unit 2772): its channels, the parameters it pushes to them with their dirty flags, its state
+// and its link in the emitters' list. Names and layouts are placeholders.
+#include "game/UnkAtkListLink_b0148.h"
+#include "types.h"
+
+struct UnkAtkVoice_l22db9c;
+
+struct UnkAtkMixTable_l22d048 {
+    f32 gains[24];
+};
+
+struct UnkAtkEmitterChannel_l22d048 {
+    u8 pad_0x0[0x8];
+    f32 pitch;                      // 0x8
+    s32 priority;                   // 0xc
+    UnkAtkMixTable_l22d048 output;  // 0x10
+    u8 pad_0x70[0x70];
+};
+static_assert(sizeof(UnkAtkEmitterChannel_l22d048) == 0xe0, "channel size");
+
+struct UnkAtkMixParams_l22d048 {
+    u8 pad_0x0[0x54];
+};
+
+struct UnkAtkEmitter_b0147 {
+    enum DirtyFlag {
+        DirtyFlag_Priority = 1 << 2,
+        DirtyFlag_Mix = 1 << 3,
+        DirtyFlag_LowPass = 1 << 4,
+        DirtyFlag_BandPass = 1 << 5,
+        DirtyFlag_Pitch = 1 << 6,
+    };
+
+    UnkAtkEmitterChannel_l22d048 channels[2];
+    u8 pad_0x1c0[0x4];
+    s32 channel_count;  // 0x1c4
+    u8 pad_0x1c8[0x11];
+    bool active;  // 0x1d9
+    u8 pad_0x1da[0xe];
+    u16 dirty;  // 0x1e8
+    u8 pad_0x1ea[0x2];
+    f32 pitch;     // 0x1ec
+    s32 priority;  // 0x1f0
+    u8 pad_0x1f4[0x8];
+    f32 low_pass;  // 0x1fc
+    u8 pad_0x200[0xc];
+    UnkAtkMixParams_l22d048 mix;  // 0x20c
+    UnkAtkVoice_l22db9c* voice;   // 0x260
+    u8 pad_0x268[0x10];
+    u32 state;  // 0x278
+    u8 pad_0x27c[0xc];
+    UnkAtkListLink_b0148 link;  // 0x288
+};
+static_assert(__builtin_offsetof(UnkAtkEmitter_b0147, voice) == 0x260, "voice offset");
+static_assert(__builtin_offsetof(UnkAtkEmitter_b0147, link) == 0x288, "link offset");

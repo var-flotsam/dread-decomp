@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710063b1b0,1472,drafts/game/AddWeakRefOnceAndSetCurrentIfOnlyEntry/AddWeakRefOnceAndSetCurrentIfOnlyEntry_ChooseMark_l63b1b0.cpp,calls,1.9,333,lanec5,75% opcodes in order: the original keeps a second copy of the found mark; duplicates the query's destructor on

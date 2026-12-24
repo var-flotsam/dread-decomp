@@ -11,6 +11,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkPlayerLifeTunable.h"
+#include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -20,7 +21,6 @@ struct UnkInputComponentState;
 struct UnkAim_7100343ca8;
 struct UnkLifeComponentFull_ovb0000;
 struct UnkPlayerLife_ovb0049;
-void fn_7100343ca8(UnkAim_7100343ca8* self, bool request);
 void fn_71011697a0(UnkPlayerLife_ovb0049* self, f32 shards);
 
 struct UnkLifeHashHolder_l169448 {

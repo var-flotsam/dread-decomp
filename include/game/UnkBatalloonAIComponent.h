@@ -64,9 +64,13 @@ struct UnkBatalloonFade_l3de48c {
 struct UnkBatalloonAIComponent {
     u8 pad_0x0[0x30];
     UnkBatalloonOwner_l3de5f4* owner;  // +0x30
-    u8 pad_0x38[0x14698];
+    u8 pad_0x38[0x11e6];
+    u8 field_0x121e;
+    u8 pad_0x121f[0x199];
+    u32 field_0x13b8;  // which limits it turns at (fn_71003ddeec)
+    u8 pad_0x13bc[0x13314];
     UnkBatalloonParams_l3de48c* params;  // +0x146d0
-    u8 pad_0x146d8;
+    bool field_0x146d8;  // a full-speed request is due (fn_71003ddeec)
     bool bReceivingCall;  // +0x146d9
     u8 pad_0x146da[0x2];
     f32 field_0x146dc;

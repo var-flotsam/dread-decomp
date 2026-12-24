@@ -16,16 +16,65 @@ struct UnkMinimapCamera_le9405c {
     UnkXformNode node;  // 0x20
 };
 
+struct UnkFocusVec2_le9405c {
+    f32 x;
+    f32 y;
+
+    UnkFocusVec2_le9405c() {}
+    UnkFocusVec2_le9405c(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkFocusVec2_le9405c(const UnkFocusVec2_le9405c& other) : x(other.x), y(other.y) {}
+    UnkFocusVec2_le9405c& operator=(const UnkFocusVec2_le9405c& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+    UnkFocusVec2_le9405c& operator+=(const UnkFocusVec2_le9405c& other) {
+        x += other.x;
+        y += other.y;
+        return *this;
+    }
+    UnkFocusVec2_le9405c& operator-=(const UnkFocusVec2_le9405c& other) {
+        x -= other.x;
+        y -= other.y;
+        return *this;
+    }
+    UnkFocusVec2_le9405c& operator*=(f32 scale) {
+        x *= scale;
+        y *= scale;
+        return *this;
+    }
+    UnkFocusVec2_le9405c operator+(const UnkFocusVec2_le9405c& other) const {
+        return UnkFocusVec2_le9405c(*this) += other;
+    }
+    UnkFocusVec2_le9405c operator-(const UnkFocusVec2_le9405c& other) const {
+        return UnkFocusVec2_le9405c(*this) -= other;
+    }
+    UnkFocusVec2_le9405c operator*(f32 scale) const { return UnkFocusVec2_le9405c(*this) *= scale; }
+};
+
+static inline f32 Clamp(f32 value, f32 low, f32 high) {
+    return value <= low ? low : (value >= high ? high : value);
+}
+
+struct UnkFocusBounds_le9405c {
+    UnkFocusVec2_le9405c min;
+    UnkFocusVec2_le9405c max;
+
+    bool IsValid() const { return max.x >= min.x && max.y >= min.y; }
+    UnkFocusBounds_le9405c Grown(f32 margin) const {
+        const UnkFocusVec2_le9405c border(margin, margin);
+        return {min - border, max + border};
+    }
+    UnkFocusVec2_le9405c Clamped(const UnkFocusVec2_le9405c& point) const {
+        return {Clamp(point.x, min.x, max.x), Clamp(point.y, min.y, max.y)};
+    }
+};
+
 struct UnkMinimapState_le9405c {
-    f32 min_x;  // where the focus may move
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-    CVector2D pos;  // 0x10: the focus
+    UnkFocusBounds_le9405c bounds;  // where the focus may move
+    UnkFocusVec2_le9405c pos;       // 0x10: the focus
     u8 pad_0x18[0x1f0];
     UnkMinimapCamera_le9405c* camera;  // 0x208
-
-    bool HasBounds() const { return max_x >= min_x && max_y >= min_y; }
 };
 
 // This function's own view of the owner.
@@ -39,45 +88,29 @@ struct UnkMinimapOwner {
 };
 static_assert(__builtin_offsetof(UnkMinimapOwner, state) == 0xd63d40, "layout");
 
-static inline f32 Clamp(f32 value, f32 low, f32 high) {
-    return value <= low ? low : (value >= high ? high : value);
+// The nearest point of a grid of 10.
+static inline UnkFocusVec2_le9405c Snapped(UnkFocusVec2_le9405c point) {
+    return {__builtin_roundf(point.x * 0.1f) * 10.0f, __builtin_roundf(point.y * 0.1f) * 10.0f};
 }
 
 void fn_7100e9405c(UnkMinimapOwner* self, const void* v) {
-    const CVector2D* target = static_cast<const CVector2D*>(v);
+    const UnkFocusVec2_le9405c& target = *static_cast<const UnkFocusVec2_le9405c*>(v);
     UnkMinimapState_le9405c& state = self->state;
     fn_7100e94a6c(self);
-    if (!state.HasBounds()) {
-        state.pos.x = target->x;
-        state.pos.y = target->y;
+    if (!state.bounds.IsValid()) {
+        state.pos = target;
     } else {
         base::math::Vector3 world = fn_7100206154(&state.camera->node);
-        CVector2D shown;
-        fn_710007b430(&shown, reinterpret_cast<const CVector3D*>(&world));
-        const f32 dx = shown.x - state.pos.x;
-        const f32 dy = shown.y - state.pos.y;
-        const f32 x = dx + target->x;
-        const f32 y = dy + target->y;
-        const f32 min_x = state.min_x - 900.0f;
-        const f32 min_y = state.min_y - 900.0f;
-        const f32 max_x = state.max_x + 900.0f;
-        const f32 max_y = state.max_y + 900.0f;
-        const f32 outer_x = Clamp(x, min_x, max_x);
-        const f32 outer_y = Clamp(y, min_y, max_y);
-        const f32 low_x = min_x + 450.0f;
-        const f32 low_y = min_y + 450.0f;
-        const f32 high_x = max_x - 450.0f;
-        const f32 high_y = max_y - 450.0f;
-        const f32 inner_x = Clamp(x, low_x, high_x);
-        const f32 inner_y = Clamp(y, low_y, high_y);
-        const CVector2D from = {outer_x - dx, outer_y - dy};
-        const CVector2D to = {inner_x - dx, inner_y - dy};
+        UnkFocusVec2_le9405c shown;
+        fn_710007b430(reinterpret_cast<CVector2D*>(&shown), reinterpret_cast<const CVector3D*>(&world));
+        const UnkFocusVec2_le9405c offset = shown - state.pos;
+        const UnkFocusVec2_le9405c wanted = offset + target;
+        const UnkFocusBounds_le9405c outer = state.bounds.Grown(900.0f);
+        const UnkFocusVec2_le9405c from = outer.Clamped(wanted) - offset;
+        const UnkFocusBounds_le9405c inner = outer.Grown(-450.0f);
+        const UnkFocusVec2_le9405c to = inner.Clamped(wanted) - offset;
         const f32 t = self->field_0xbc / self->field_0xc4 * 0.3f;
-        state.pos.x = t * to.x + from.x * (1.0f - t);
-        state.pos.y = t * to.y + from.y * (1.0f - t);
+        state.pos = to * t + from * (1.0f - t);
     }
-    const f32 pos_y = state.pos.y;
-    const f32 pos_x = state.pos.x;
-    state.pos.x = __builtin_roundf(pos_x * 0.1f) * 10.0f;
-    state.pos.y = __builtin_roundf(pos_y * 0.1f) * 10.0f;
+    state.pos = Snapped(state.pos);
 }

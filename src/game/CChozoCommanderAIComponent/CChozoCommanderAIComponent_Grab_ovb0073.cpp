@@ -200,7 +200,8 @@ struct UnkCommanderPush_ovb0073 {
     u8 pad_0x38[0x15d07 - 0x38];
     bool push_pending;  // 0x15d07
 };
-void fn_7100451000(UnkCommanderPush_ovb0073* self, f32 dt);
+struct UnkCommanderAura_l451000;
+void fn_7100451000(UnkCommanderAura_l451000* self, f32 dt);
 
 // Sets the actor's position through its vf_0xd0 (with the flag set).
 static inline void SetPosition_ovb0073(UnkActor* actor, CVector3D* position) {
@@ -235,5 +236,5 @@ void fn_7100450ef0(UnkCommanderPush_ovb0073* self, f32 dt) {
             SetPosition_ovb0073(target, &pos);
         }
     }
-    fn_7100451000(self, dt);
+    fn_7100451000(reinterpret_cast<UnkCommanderAura_l451000*>(self), dt);
 }

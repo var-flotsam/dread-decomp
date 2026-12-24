@@ -73,7 +73,7 @@ void fn_7100ca6ba0(UnkObserverSetUp_ovb0055* self);
 char* fn_710120386c(char* p0);
 u32 fn_71011a6b0c(char* p0);
 u32 fn_7100ddb6e4(char* p0);
-void fn_7100da8a10(UnkManager_71726af468* self);
+bool fn_7100da8a10(UnkManager_71726af468* self);
 void fn_7100dac280(UnkAIRecord_A6_b68* self);
 void fn_7100e222a0(UnkDropManager_e222a0* self);
 char* fn_7100da20f0(char* p0);

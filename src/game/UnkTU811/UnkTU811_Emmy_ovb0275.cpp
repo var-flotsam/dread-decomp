@@ -56,8 +56,12 @@ struct UnkEmmyComp_b0275 {
 #pragma pack(pop)
 
 void fn_7100560b98(UnkEmmyComp_b0275* self);
-void fn_7100560d14(UnkEmmyTarget_b0275* target, bool flag, u32 mode, UnkEmmyList_b0275* list);
-void fn_7100560e8c(UnkEmmyComp_b0275* self, UnkEmmyNode_b0275* node);
+struct UnkCollectOwner_A3_b70;
+struct UnkCollectList_A3_b70;
+void fn_7100560d14(UnkCollectOwner_A3_b70* owner, bool flag, u32 mode, UnkCollectList_A3_b70* list);
+struct UnkPathSearch_l560e8c;  // the same search, as the visit of a neighbour reads it
+struct UnkPathNode_l560e8c;
+bool fn_7100560e8c(UnkPathSearch_l560e8c* self, UnkPathNode_l560e8c* node);
 
 static inline bool SameOwner(UnkEmmyComp_b0275* self, UnkEmmyTarget_b0275* target) {
     UnkEmmyHolder_b0275* holder = self->holder;
@@ -104,9 +108,11 @@ bool fn_71005608ec(UnkEmmyComp_b0275* self) {
                 list.tail = nullptr;
                 list.allocator = GetDefaultAllocator();
                 list.tag = 0x13;
-                fn_7100560d14(target, self->flag, self->mode, &list);
+                fn_7100560d14(reinterpret_cast<UnkCollectOwner_A3_b70*>(target), self->flag, self->mode,
+                              reinterpret_cast<UnkCollectList_A3_b70*>(&list));
                 for (UnkEmmyNode_b0275* node = list.head; node; node = node->next)
-                    fn_7100560e8c(self, node);
+                    fn_7100560e8c(reinterpret_cast<UnkPathSearch_l560e8c*>(self),
+                                  reinterpret_cast<UnkPathNode_l560e8c*>(node));
                 list.vtable = vtable;
                 for (UnkEmmyNode_b0275* node = list.head; node;) {
                     UnkEmmyNode_b0275* next = node->next;

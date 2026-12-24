@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101073c30,1112,drafts/game/UnkTU2662/fn_7101073c30.cpp,calls,7.2,237,lean-r2kg,stack slot order (buffer at sp+8 not sp+4); the float case's miss path shares a push; and the parameter search
+0x7101073c30,1112,drafts/game/UnkTU2662/UnkTU2662_CallScript_l073c30.cpp,registers or order,95.7,12,lanec5,x11 and x12 swapped in the inlined record lookup of the 'i' case only

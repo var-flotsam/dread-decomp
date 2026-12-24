@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100451000,2428,drafts/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_Aura_l451000.cpp,operations,14.2,481,lean-d,ours is 76 instructions shorter after the first colour blend (531 vs 607); the diff only showed the early sche

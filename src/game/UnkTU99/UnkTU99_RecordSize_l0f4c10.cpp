@@ -44,13 +44,14 @@ struct UnkTunable_l0f4c10 {
     UnkSectionList sections;
 };
 
-extern s32 fn_710121e6b4(UnkSource* source);
+struct UnkAtkStreamSound;
+s64 fn_710121e6b4(UnkAtkStreamSound* self);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71000f4c10(UnkTunable_l0f4c10* self) {
     UnkSource* source = *self->source;
     if (!source || self->sections.current < 0)
         return;
-    const s32 size = fn_710121e6b4(source) + 1;
+    const s32 size = fn_710121e6b4(reinterpret_cast<UnkAtkStreamSound*>(source)) + 1;
     self->sections.SetCurrentSize(size);
 }

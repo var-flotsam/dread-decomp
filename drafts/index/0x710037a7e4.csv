@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710037a7e4,3360,drafts/game/behaviortree/CChaseTargetAction/CChaseTargetAction_Update_l37a7e4.cpp,control flow,23.7,641,lanea3,the draft is attempt 7 (23.7%; same 840 instructions; opcodes 92.3% in order; attempt 6 scored 24.3% with 91.3

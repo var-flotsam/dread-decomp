@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
+#include "game/UnkTU1689.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -36,9 +37,6 @@ struct UnkMapPoint_lb3d508 {
 };
 
 void fn_7100b43414(UnkMapMenu_lb3d508* self, const UnkMapPoint_lb3d508* point, CStrId* id, u32* mode, f32 scale);
-// The base handler takes a flag here, where src/game/GUI/CMapMenuController_3.cpp passes an argument pointer: the
-// same symbol under a flag signature.
-void fn_7100b43b30_flag(UnkMapMenuController* self, const CStrId* id, u32 flag) asm("_Z13fn_7100b43b30P20UnkMapMenuControllerPKN4base6global6CStrIdEPv");
 
 inline bool IsHidden(const UnkMapMenu_lb3d508* self) {
     UnkMapMenuHolder* holder = self->field_0x238;
@@ -59,5 +57,5 @@ void fn_7100b3d508(UnkMapMenu_lb3d508* self) {
         UnkMapPoint_lb3d508 center((b[0] + b[2]) * 0.5f, (b[1] + b[3]) * 0.5f);
         fn_7100b43414(self, &center, &id, &mode, scale);
     }
-    fn_7100b43b30_flag(reinterpret_cast<UnkMapMenuController*>(self), &id, mode);
+    fn_7100b43b30(reinterpret_cast<UnkMapMenuController*>(self), &id, mode);
 }

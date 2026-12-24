@@ -68,8 +68,9 @@ struct UnkReachPath_l106af8 {
     ~UnkReachPath_l106af8() { reinterpret_cast<base::global::CRntVector<base::math::Vector3>*>(this)->Free(); }
 
     u32 EdgeCount() const {
+        u32 n = count;
         bool open = closed == 0;
-        return count - ((count != 0) & open);
+        return n - ((n != 0) & open);
     }
     const CVector2D& Point(u32 i) const { return *reinterpret_cast<const CVector2D*>(&vertices[i]); }
     // The end of edge `i`: the next vertex, or the first one after the last.
@@ -347,9 +348,9 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
 
             UnkPlacedShape_l106af8 own(own_shape);
 
-            f32 half_size = 0.0f;
-            f32 height = 0.0f;
             f32 reach = 0.0f;
+            f32 height = 0.0f;
+            f32 half_size = 0.0f;
             UnkReachMovement_l106af8* target_movement =
                 reinterpret_cast<UnkReachMovement_l106af8*>(target->field_0x200);
             UnkPlacedShape_l106af8 other(target_movement ? target_movement->Shape() : nullptr);
@@ -368,8 +369,24 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
             if (target->field_0x208 && fn_71009e12d0(target->field_0x208))
                 height += self->attack->extra_height;
 
-            switch (self->attack->mode) {
-            case 2: {
+            if (self->attack->mode == 1) {
+                f32 distance = FLT_MAX;
+                if (FindOnPath(self, AddressOf(UnkReachPoint_l106af8(target_pos)), distance, edge, reach)) {
+                    if (distance > height) {
+                        if (UnkReachTracked_l106af8* tracked =
+                                static_cast<UnkReachTracked_l106af8*>(target->field_0x1f8)) {
+                            UnkNavMeshHit hit = tracked->vtable->hit(tracked);
+                            f32 hit_distance = 0.0f;
+                            bool found = FindOnPath(self, &hit.point, hit_distance, edge, reach);
+                            reached = hit_distance <= reach && found && self->vtable->can_reach(self);
+                        }
+                    } else {
+                        // On the path and no further from it than the height: within reach.
+                        near = true;
+                        reached = true;
+                    }
+                }
+            } else if (self->attack->mode == 2) {
                 reached = PathTest(&self->path);
                 if (self->path.EdgeCount() != 0) {
                     UnkEdgeVisitor visit;
@@ -383,9 +400,9 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                     fn_7100117f98(reinterpret_cast<const UnkPolygon2D*>(&self->path),
                                   AddressOf(UnkReachPoint_l106af8(target_pos)), &edge, &t, &pos, &distance, false,
                                   UnkPointFilter(), visit);
-                    UnkCollisionContainer* container;
                     bool touching = false;
-                    if (self->owner->field_0x2a0 && (container = target->field_0x2a0) != nullptr) {
+                    if (self->owner->field_0x2a0 && target->field_0x2a0) {
+                        UnkCollisionContainer* container = target->field_0x2a0;
                         UnkSegment2D segment = self->path.Edge(edge);
                         UnkVec2Result normal = fn_7100125e78(&segment);
                         const CVector2D& ahead = AsVector(normal);
@@ -429,30 +446,12 @@ void fn_7101106af8(UnkReachAI_l106af8* self, bool* out_near, bool* out_reached, 
                         }
                         reached = reached || touching;
                     }
-                    near = touching;
+                    if (touching)
+                        near = true;
                 }
-                break;
-            }
-            case 1: {
-                f32 distance = FLT_MAX;
-                if (!FindOnPath(self, AddressOf(UnkReachPoint_l106af8(target_pos)), distance, edge, reach))
-                    break;
-                if (distance > height) {
-                    if (UnkReachTracked_l106af8* tracked =
-                            static_cast<UnkReachTracked_l106af8*>(target->field_0x1f8)) {
-                        UnkNavMeshHit hit = tracked->vtable->hit(tracked);
-                        f32 hit_distance = 0.0f;
-                        bool found = FindOnPath(self, &hit.point, hit_distance, edge, reach);
-                        reached = hit_distance <= reach && found && self->vtable->can_reach(self);
-                    }
-                    break;
-                }
-            }
-            // On the path and no further from it than the height: within reach.
-            default:
+            } else {
                 near = true;
                 reached = true;
-                break;
             }
         }
     } else {

@@ -15,11 +15,6 @@
 
 using base::global::CStrId;
 
-struct UnkSides_l54efb0 {
-    u32 value;
-    UnkSides_l54efb0(const UnkSides_l54efb0& other) : value(other.value) {}
-};
-
 struct UnkStaggerOwner_l54efb0 {
     u8 pad_0x0[0x1f8];
     void* field_0x1f8;
@@ -57,7 +52,6 @@ struct UnkStaggerAI_l54efb0 {
 
 void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value);
 f32 fn_710003013c(char* p0);
-UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);
 
 void fn_710054efb0(UnkEmmyMsgAI_A3_b64* ai, u32 kind, f32 dt) {
     UnkStaggerAI_l54efb0* self = reinterpret_cast<UnkStaggerAI_l54efb0*>(ai);

@@ -5,6 +5,7 @@
 #include "game/CActorComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
+#include "game/CCharClassWaterPoolComponent.h"
 #include "game/CWaterNozzleComponent.h"
 #include "game/UnkCountedWater_b51.h"
 #include "game/UnkTU437.h"
@@ -15,7 +16,6 @@
 struct UnkWaterPool1396;
 void fn_7100909530(UnkWaterPool1396* self);
 void fn_7100909c9c(UnkWaterPool1396* self);
-f32 fn_7100909ca4(UnkWaterPool1396* self);
 
 // A counted reference to the target's weak handle (a base::CountedRef).
 struct UnkWaterTargetHandle_la68480 {

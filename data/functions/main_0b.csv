@@ -1145,7 +1145,7 @@ address,size,name,name_source,subsystem,status
 0x7100b28144,1320,fn_7100b28144,unknown,gui?,O
 0x7100b2866c,904,fn_7100b2866c,unknown,gui?,U
 0x7100b289f4,336,fn_7100b289f4,unknown,gui?,O
-0x7100b28b44,2540,fn_7100b28b44,unknown,gui?,U
+0x7100b28b44,2540,fn_7100b28b44,unknown,gui?,O
 0x7100b29530,596,fn_7100b29530,unknown,gui?,O
 0x7100b29784,1560,fn_7100b29784,unknown,gui?,O
 0x7100b29d9c,308,fn_7100b29d9c,unknown,gui?,O
@@ -1511,7 +1511,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4333c,124,fn_7100b4333c,unknown,script/bindings?,O
 0x7100b433b8,92,fn_7100b433b8,unknown,game/components?,O
 0x7100b43414,1820,fn_7100b43414,unknown,engine/reflection?,U
-0x7100b43b30,2068,fn_7100b43b30,unknown,unknown,U
+0x7100b43b30,2068,fn_7100b43b30,unknown,unknown,O
 0x7100b44344,424,UpdateMapMenuTeleportButtonLabels,inferred,gui?,O
 0x7100b444ec,1360,fn_7100b444ec,unknown,audio?,U
 0x7100b44a3c,40,fn_7100b44a3c,unknown,gui?,O
@@ -1659,7 +1659,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4af98,724,fn_7100b4af98,unknown,gui?,O
 0x7100b4b26c,456,fn_7100b4b26c,unknown,gui?,O
 0x7100b4b434,116,fn_7100b4b434,unknown,unknown,O
-0x7100b4b4a8,1372,fn_7100b4b4a8,unknown,gui?,U
+0x7100b4b4a8,1372,fn_7100b4b4a8,unknown,gui?,O
 0x7100b4ba04,892,fn_7100b4ba04,unknown,gui?,O
 0x7100b4bd80,1384,fn_7100b4bd80,unknown,unknown,O
 0x7100b4c2e8,340,fn_7100b4c2e8,unknown,unknown,O
@@ -1804,7 +1804,7 @@ address,size,name,name_source,subsystem,status
 0x7100b57fe8,108,fn_7100b57fe8,unknown,gui?,O
 0x7100b58054,980,fn_7100b58054,unknown,gui?,O
 0x7100b58428,640,CMissionLog_UpdatePageArrowsAndCloseLabel,inferred,gui?,O
-0x7100b586a8,2116,fn_7100b586a8,unknown,unknown,U
+0x7100b586a8,2116,fn_7100b586a8,unknown,unknown,O
 0x7100b58eec,56,fn_7100b58eec,unknown,gui?,O
 0x7100b58f24,1196,fn_7100b58f24,unknown,gui?,m
 0x7100b593d0,420,fn_7100b593d0,unknown,unknown,O
@@ -1970,7 +1970,7 @@ address,size,name,name_source,subsystem,status
 0x7100b5ef18,168,fn_7100b5ef18,unknown,gui?,O
 0x7100b5efc0,60,fn_7100b5efc0,unknown,gui?,O
 0x7100b5effc,392,fn_7100b5effc,unknown,gui?,O
-0x7100b5f184,1972,fn_7100b5f184,unknown,gui?,U
+0x7100b5f184,1972,fn_7100b5f184,unknown,gui?,O
 0x7100b5f938,1076,fn_7100b5f938,unknown,gui?,O
 0x7100b5fd6c,48,fn_7100b5fd6c,unknown,gui?,O
 0x7100b5fd9c,68,fn_7100b5fd9c,unknown,gui?,O
@@ -2164,7 +2164,7 @@ address,size,name,name_source,subsystem,status
 0x7100b73454,380,fn_7100b73454,unknown,gui?,O
 0x7100b735d0,84,fn_7100b735d0,unknown,gui?,O
 0x7100b73624,300,fn_7100b73624,unknown,gui?,O
-0x7100b73750,2104,fn_7100b73750,unknown,gui?,U
+0x7100b73750,2104,fn_7100b73750,unknown,gui?,O
 0x7100b73f88,112,fn_7100b73f88,unknown,gui?,O
 0x7100b73ff8,128,fn_7100b73ff8,unknown,gui?,O
 0x7100b74078,104,fn_7100b74078,unknown,gui?,O
@@ -3015,7 +3015,7 @@ address,size,name,name_source,subsystem,status
 0x7100b92e74,40,fn_7100b92e74,unknown,unknown,O
 0x7100b92e9c,3796,fn_7100b92e9c,unknown,gui?,U
 0x7100b93d70,484,AddButtonFromTemplateToList,inferred,gui?,O
-0x7100b93f54,880,fn_7100b93f54,unknown,unknown,U
+0x7100b93f54,880,fn_7100b93f54,unknown,unknown,O
 0x7100b942c4,52,fn_7100b942c4,unknown,unknown,O
 0x7100b942f8,40,fn_7100b942f8,unknown,unknown,O
 0x7100b94320,2252,fn_7100b94320,unknown,gui?,m

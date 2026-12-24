@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100065f50,152,drafts/game/UnkTU40/UnkTU40_Sample_l065f50.cpp,control flow,28.9,24,lean-c2,count==0 check sinks below float range checks; values[index] load merged across interp/non-interp paths
+0x7100065f50,152,drafts/base/global/CLut/CLut_Sample_l065f50.cpp,control flow,63.2,14,lanec5,same 38 instructions in the same order; the index and count-1 hold each other's registers (w8/w9); a live-rang

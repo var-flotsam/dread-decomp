@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710080d4a0,6092,drafts/game/CHecathonPlanktonFXComponent/fn_710080d4a0.cpp,operations,29.4,1073,bigprobe,On the unit's headers (emitter; point 0x18 x17; FX fields; instance). Opcodes 99.9% in order; same frame and stack slots; two instructions short: the emitter address for the segment reset (fn_7100125b44) stays live in x0 where the original recomputes it from the spilled base; which shifts every later register. equiv_test --any-kind inconclusive (x0 differs at the return of a void function).

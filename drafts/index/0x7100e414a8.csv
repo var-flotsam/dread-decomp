@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e414a8,2200,drafts/game/UnkTU2563/UnkTU2563_Surfaces_le414a8.cpp,registers or order,98.0,11,lanec5,11 instructions; same opcodes: the two box corners load min first in the original (with registers as if max.x;
