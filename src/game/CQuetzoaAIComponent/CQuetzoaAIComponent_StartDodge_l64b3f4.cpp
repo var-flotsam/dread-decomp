@@ -119,8 +119,7 @@ static inline void StoreBool(CBlackboard* blackboard, const CStrId& key, CStrId&
     }
 }
 
-bool fn_710064b3f4(UnkQuetzoaAI* ai) {
-    UnkQuetzoaAI_l64b3f4* self = reinterpret_cast<UnkQuetzoaAI_l64b3f4*>(ai);
+bool fn_710064b3f4(UnkQuetzoaAI_l64b3f4* self) {
     UnkDodge_l64b3f4* dodge = &self->dodge;
     if (void* animation = self->owner->field_0x220) {
         f32 facing = Facing(self->owner);
