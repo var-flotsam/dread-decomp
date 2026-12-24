@@ -43,11 +43,11 @@ static inline u32 NextSlot(u32 slot) {
     return slot > 7 ? 0 : slot;
 }
 
-void fn_71007c4a54(UnkDropComp3_ovb0096* self, void* params, CVector3D* dir, f32* speed, u32* slots) {
+void fn_71007c4a54(UnkDropComp3_ovb0096* self, void* params, CVector3D* dir, f32* distance, u32* slots) {
     auto* p = static_cast<UnkDropScatterParams_l7c4a54*>(params);
     auto* owner = reinterpret_cast<UnkDropOwnerData_l7c4a54*>(fn_71004dad10(reinterpret_cast<UnkActor*>(self)));
     f32 extra = owner ? owner->owner_radius : 0.0f;
-    *speed = extra + RandomRange(p->min_distance, p->max_distance);
+    *distance = extra + RandomRange(p->min_distance, p->max_distance);
 
     // Start at a random sector and skip the closed ones.
     u32 slot = rand() & 7;
@@ -70,8 +70,8 @@ void fn_71007c4a54(UnkDropComp3_ovb0096* self, void* params, CVector3D* dir, f32
 
     f32 angle = RandomRange(-0.3926991f, 0.3926991f) + slot * g_unk_7101a715b8;
     f32 z = RandomRange(-p->max_height, p->max_height);
-    f32 x = *speed * cosf(angle);
-    f32 y = *speed * sinf(angle);
+    f32 x = *distance * cosf(angle);
+    f32 y = *distance * sinf(angle);
     dir->x = x;
     dir->y = y;
     dir->z = z;

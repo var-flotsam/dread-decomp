@@ -1,5 +1,5 @@
 // GUI::CHUD (unit 2751): the per-frame update. Works out whether the HUD is to be seen (the player's tracks, the
-// forced state, a cutscene, the hyper beam) and fades it when that changed, then keeps the minimap's picture, the
+// forced state, an ANIMATED or free camera, the hyper beam) and fades it when that changed, then keeps the minimap's picture, the
 // counters' animations, the energy's "OnEnergyFill" event and the boss rush's time up to date. Names and layouts
 // are placeholders.
 #include <math.h>
@@ -341,7 +341,7 @@ static inline UnkHyperBeamGun_l1e1558* HyperBeam(UnkHudPlayer_l1e1558* player) {
     return static_cast<UnkHyperBeamGun_l1e1558*>(gun);
 }
 
-// Whether a cutscene lets the HUD be seen: only while a boss or an E.M.M.I. has grabbed the player.
+// Whether an ANIMATED camera lets the HUD be seen: only while a boss or an E.M.M.I. has grabbed the player.
 static inline bool IsGrabbed() {
     bool grabbed = false;
     UnkBossHandle_l1e1558* boss = TeamManager()->boss;
