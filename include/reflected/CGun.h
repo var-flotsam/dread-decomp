@@ -35,8 +35,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGun() override;
-    // Documented unknown: an id the gun is created with and nothing found reads (data/documented_unknowns.csv)
-    base::global::CStrId field_0x10;  // 0x10
+    base::global::CStrId projectile_def;  // 0x10: the id of the actor definition the gun's shots are made from (the name is inferred)
     CActor* actor;  // 0x18: the actor that holds the gun (the name is inferred)
     base::global::CStrId id;  // 0x20: the id the gun is found by (the name is inferred)
     CGameBBPropID required_item;  // 0x28: the inventory item the gun needs to be usable, or empty for none (the name is inferred)
@@ -77,6 +76,7 @@ public:
 static_assert(sizeof(CGun) == 0x1880, "CGun size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CGun, projectile_def) == 0x10, "CGun::projectile_def");
 static_assert(offsetof(CGun, actor) == 0x18, "CGun::actor");
 static_assert(offsetof(CGun, id) == 0x20, "CGun::id");
 static_assert(offsetof(CGun, required_item) == 0x28, "CGun::required_item");

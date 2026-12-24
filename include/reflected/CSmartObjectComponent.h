@@ -38,14 +38,10 @@ public:
     base::global::CStrId sUsableEntity;  // 0x60: the property sUsableEntity of its reflection, which the getter finds here (the name is the property's)
     base::global::CStrId sDefaultUseAction;  // 0x68: the property sDefaultUseAction of its reflection, which the getter finds here (the name is the property's)
     base::global::CStrId sDefaultAbortAction;  // 0x70: the property sDefaultAbortAction of its reflection, which the getter finds here (the name is the property's)
-    // Documented unknown: a string id that is built empty and never used (data/documented_unknowns.csv)
-    base::global::CStrId field_0x78;  // 0x78
-    // Documented unknown: a string id that is built empty and never used (data/documented_unknowns.csv)
-    base::global::CStrId field_0x80;  // 0x80
-    // Documented unknown: a string id that is built empty and never used (data/documented_unknowns.csv)
-    base::global::CStrId field_0x88;  // 0x88
-    // Documented unknown: a string id that is built empty and never used (data/documented_unknowns.csv)
-    base::global::CStrId field_0x90;  // 0x90
+    base::global::CStrId left_use_action;  // 0x78: the id of "left" followed by sDefaultUseAction (the name is inferred)
+    base::global::CStrId left_abort_action;  // 0x80: the id of "left" followed by sDefaultAbortAction (the name is inferred)
+    base::global::CStrId right_use_action;  // 0x88: the id of "right" followed by sDefaultUseAction (the name is inferred)
+    base::global::CStrId right_abort_action;  // 0x90: the id of "right" followed by sDefaultAbortAction (the name is inferred)
     // Documented unknown: a string id that is built empty and never used (data/documented_unknowns.csv)
     base::global::CStrId field_0x98;  // 0x98
     // Documented unknown: a string id that is built empty and never used (data/documented_unknowns.csv)
@@ -65,6 +61,10 @@ static_assert(offsetof(CSmartObjectComponent, sOnUseSuccess) == 0x58, "CSmartObj
 static_assert(offsetof(CSmartObjectComponent, sUsableEntity) == 0x60, "CSmartObjectComponent::sUsableEntity");
 static_assert(offsetof(CSmartObjectComponent, sDefaultUseAction) == 0x68, "CSmartObjectComponent::sDefaultUseAction");
 static_assert(offsetof(CSmartObjectComponent, sDefaultAbortAction) == 0x70, "CSmartObjectComponent::sDefaultAbortAction");
+static_assert(offsetof(CSmartObjectComponent, left_use_action) == 0x78, "CSmartObjectComponent::left_use_action");
+static_assert(offsetof(CSmartObjectComponent, left_abort_action) == 0x80, "CSmartObjectComponent::left_abort_action");
+static_assert(offsetof(CSmartObjectComponent, right_use_action) == 0x88, "CSmartObjectComponent::right_use_action");
+static_assert(offsetof(CSmartObjectComponent, right_abort_action) == 0x90, "CSmartObjectComponent::right_abort_action");
 static_assert(offsetof(CSmartObjectComponent, bStartEnabled) == 0xa8, "CSmartObjectComponent::bStartEnabled");
 static_assert(offsetof(CSmartObjectComponent, usable) == 0xb0, "CSmartObjectComponent::usable");
 static_assert(offsetof(CSmartObjectComponent, usable_component) == 0xb8, "CSmartObjectComponent::usable_component");

@@ -312,10 +312,10 @@ struct UnkHud_l1e3ff0 {
     u8 pad_0x8[0x1c8];
     UnkChildLink_l1e3ff0* children;  // 0x1d0
     u8 pad_0x1d8[0x59];
-    bool field_0x231;
-    bool field_0x232;
-    bool field_0x233;
-    bool field_0x234;
+    bool energy_fill_pending;
+    bool shown;
+    bool setting_up;
+    bool children_shown;
     u8 pad_0x235;
     bool hidden;  // 0x236
     u8 pad_0x237[0x105];
@@ -351,9 +351,9 @@ bool fn_71011e3ff0(UnkHud_l1e3ff0* self) {
             SetColor(child, UnkColor_l1e3ff0(1.0f, 1.0f, 1.0f, 1.0f));
         fn_71011ce208(link->child, 0.25f);
     }
-    self->field_0x232 = true;
-    self->field_0x233 = true;
-    self->field_0x234 = false;
+    self->shown = true;
+    self->setting_up = true;
+    self->children_shown = false;
     self->hidden = false;
 
     if (auto* player = reinterpret_cast<UnkHudPlayer_l1e3ff0*>(fn_7100dec788(g_unk_7101d47310))) {
@@ -379,7 +379,7 @@ bool fn_71011e3ff0(UnkHud_l1e3ff0* self) {
         self->aeion_listener.Listen(Game());
         self->vtable->SendEvent(self, "OnAllDefault", false);
     }
-    self->field_0x233 = false;
-    self->field_0x231 = false;
+    self->setting_up = false;
+    self->energy_fill_pending = false;
     return false;
 }

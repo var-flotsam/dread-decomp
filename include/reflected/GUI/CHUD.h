@@ -54,15 +54,12 @@ public:
     bool hold_animations = false;  // 0x230: whether the counters' animations wait until the HUD is shown (the name is inferred)
     bool energy_fill_pending = false;  // 0x231: whether "OnEnergyFill" has still to be sent (the name is inferred, after that event)
     bool shown = true;  // 0x232: whether the HUD is shown (the name is inferred)
-    // Documented unknown: set with `shown` and read by nothing found (data/documented_unknowns.csv)
-    bool field_0x233 = false;  // 0x233
+    bool setting_up = false;  // 0x233: whether the set-up for a player runs, during which the first amount of life sends no "OnDamageReceived" (the name is inferred)
     bool children_shown = false;  // 0x234: whether the children were last faded in (the name is inferred)
-    // Documented unknown: overrides the look at the current cutscene, but nothing found sets it (data/documented_unknowns.csv)
-    bool field_0x235 = false;  // 0x235
+    bool recharging_ship = false;  // 0x235: whether the ship's recharge station is in use, which keeps the HUD out as a cutscene does (the name is inferred)
     bool hidden;  // 0x236: whether the HUD is hidden (the name is inferred)
     bool in_cutscene = false;  // 0x237: whether the HUD is kept out by a cutscene (the name is inferred)
-    // Documented unknown: set to -1 by the constructor and touched by nothing else (data/documented_unknowns.csv)
-    s32 field_0x238 = -1;  // 0x238
+    s32 life_band = -1;  // 0x238: the band of the player's life the HUD last showed, or -1 (the name is inferred)
     base::DeferredCallback<GUI::Event*> optical_camo_pop_up_closed;  // 0x240: told when the pop-up for the optical camouflage has closed (the name is inferred, after that pop-up)
     bool filling_aeion = false;  // 0x258: whether the Aeion gauge is being filled after the pop-up (the name is inferred)
     WeakHandle* life_label = nullptr;  // 0x260: the layout's life label (the name is the child's)
@@ -119,9 +116,12 @@ static_assert(sizeof(GUI::CHUD) == 0x4c0, "GUI::CHUD size");
 static_assert(offsetof(GUI::CHUD, hold_animations) == 0x230, "GUI::CHUD::hold_animations");
 static_assert(offsetof(GUI::CHUD, energy_fill_pending) == 0x231, "GUI::CHUD::energy_fill_pending");
 static_assert(offsetof(GUI::CHUD, shown) == 0x232, "GUI::CHUD::shown");
+static_assert(offsetof(GUI::CHUD, setting_up) == 0x233, "GUI::CHUD::setting_up");
 static_assert(offsetof(GUI::CHUD, children_shown) == 0x234, "GUI::CHUD::children_shown");
+static_assert(offsetof(GUI::CHUD, recharging_ship) == 0x235, "GUI::CHUD::recharging_ship");
 static_assert(offsetof(GUI::CHUD, hidden) == 0x236, "GUI::CHUD::hidden");
 static_assert(offsetof(GUI::CHUD, in_cutscene) == 0x237, "GUI::CHUD::in_cutscene");
+static_assert(offsetof(GUI::CHUD, life_band) == 0x238, "GUI::CHUD::life_band");
 static_assert(offsetof(GUI::CHUD, optical_camo_pop_up_closed) == 0x240, "GUI::CHUD::optical_camo_pop_up_closed");
 static_assert(offsetof(GUI::CHUD, filling_aeion) == 0x258, "GUI::CHUD::filling_aeion");
 static_assert(offsetof(GUI::CHUD, life_label) == 0x260, "GUI::CHUD::life_label");

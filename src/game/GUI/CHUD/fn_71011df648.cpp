@@ -25,7 +25,7 @@ struct UnkGuiObject_71011df648 {
     u16 field_0x234;
     u8 unk_0x236;
     bool field_0x237;
-    s32 field_0x238;
+    s32 life_band;
     u8 unk_0x23c[0x4];
     UnkBoundCall field_0x240;
     bool field_0x258;
@@ -77,7 +77,7 @@ void fn_71011df648(UnkGuiObject_71011df648* self) {
     self->field_0x230 = 0x10000;
     self->field_0x234 = 0;
     self->field_0x237 = false;
-    self->field_0x238 = -1;
+    self->life_band = -1;
     Bind(&self->field_0x240, self, fn_71011e7f14);
     self->field_0x258 = false;
     for (s32 i = 0; i < 18; ++i)

@@ -42,7 +42,7 @@ public:
     f32 field_0x1b0 = -1.0f;  // 0x1b0
     // Documented unknown: data only built, emptied and destroyed (data/documented_unknowns.csv)
     AIAttackData field_0x1b8;  // 0x1b8
-    // Documented unknown: a word whose first byte the owner's AI component sets to 1 and the update zeroes; nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown: four flags that four functions of the owner's AI component set and the update clears; nothing found reads them (data/documented_unknowns.csv)
     u32 field_0x2c8 = 0;  // 0x2c8
     u32 blocked_count = 0;  // 0x2cc: how often a melee has blocked the owner's attack while a CCharClassAttackFailActionTrack played (the name is inferred)
     bool hit_landed = false;  // 0x2d0: whether a hit of the owner's has landed since the last update (the name is inferred)

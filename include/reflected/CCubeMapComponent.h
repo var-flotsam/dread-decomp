@@ -42,8 +42,7 @@ public:
     f32 fade_to = 0.0f;  // 0x78: intensity when the fade is over (the name is inferred)
     f32 fade_duration = 0.0f;  // 0x7c: how long the fade takes (the name is inferred)
     f32 fade_time = 0.0f;  // 0x80: how long the fade has run (the name is inferred)
-    // Documented unknown: an id nothing found sets or reads (data/documented_unknowns.csv)
-    base::global::CStrId field_0x88;  // 0x88
+    base::global::CStrId calculated_cubemap;  // 0x88: the name CalculateCubemap was last given, from which the names of the calculated textures are built (the name is inferred, after that function)
 };
 static_assert(sizeof(CCubeMapComponent) == 0x90, "CCubeMapComponent size");
 #pragma GCC diagnostic push
@@ -58,4 +57,5 @@ static_assert(offsetof(CCubeMapComponent, fade_from) == 0x74, "CCubeMapComponent
 static_assert(offsetof(CCubeMapComponent, fade_to) == 0x78, "CCubeMapComponent::fade_to");
 static_assert(offsetof(CCubeMapComponent, fade_duration) == 0x7c, "CCubeMapComponent::fade_duration");
 static_assert(offsetof(CCubeMapComponent, fade_time) == 0x80, "CCubeMapComponent::fade_time");
+static_assert(offsetof(CCubeMapComponent, calculated_cubemap) == 0x88, "CCubeMapComponent::calculated_cubemap");
 #pragma GCC diagnostic pop

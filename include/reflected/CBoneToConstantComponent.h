@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBoneToConstantComponent() override;
-    base::global::CName node;  // 0x48: the bone whose transform is given to the material (the definition's sNode)
+    base::global::CName node;  // 0x48: the bone whose position is given to the material (the definition's sNode)
     base::global::CName material_name;  // 0x50: the material (the definition's sMaterialName)
     engine::utils::EMaterialConstantColor property_name;  // 0x58: the constant that is set (the definition's ePropertyName)
     msapi::api::shdr::EShaderType stage;  // 0x5c: the shader stage of the constant (the definition's eStage)

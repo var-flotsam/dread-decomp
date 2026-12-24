@@ -33,7 +33,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAINavigationComponent() override;
-    base::math::CVector3D last_position = {};  // 0x40: where the owner was at the last update (the name is inferred)
+    base::math::CVector3D navigation_target = {};  // 0x40: the point the current navigation state heads for, or the owner's position while navigation is ignored or there is no state (the name is inferred)
     bool state_requested = false;  // 0x4c: whether a navigation state has been asked for yet (the name is inferred)
     bool was_ignored = false;  // 0x4d: whether navigation was ignored at the last update (the name is inferred)
     bool ignored = false;  // 0x4e: whether navigation is ignored (the name is inferred, after CCharClassIgnoreAINavigationTrack)
@@ -48,7 +48,7 @@ public:
 static_assert(sizeof(CAINavigationComponent) == 0xb8, "CAINavigationComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CAINavigationComponent, last_position) == 0x40, "CAINavigationComponent::last_position");
+static_assert(offsetof(CAINavigationComponent, navigation_target) == 0x40, "CAINavigationComponent::navigation_target");
 static_assert(offsetof(CAINavigationComponent, state_requested) == 0x4c, "CAINavigationComponent::state_requested");
 static_assert(offsetof(CAINavigationComponent, was_ignored) == 0x4d, "CAINavigationComponent::was_ignored");
 static_assert(offsetof(CAINavigationComponent, ignored) == 0x4e, "CAINavigationComponent::ignored");
