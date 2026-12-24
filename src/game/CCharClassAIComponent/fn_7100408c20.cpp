@@ -27,9 +27,9 @@ template <> base::reflection::CType base::reflection::TypeObject<EXpawnAngPolicy
 enum class ENavigablePathType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ENavigablePathType>::object asm("g_unk_717270c618");
 enum class EInFrustumMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_unk_71727952a8");
+template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_type_EInFrustumMode");
 enum class ELOSMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_unk_7172a05520");
+template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_type_ELOSMode");
 using base::reflection::CTypedValue;
 using base::reflection::FunctionArguments;
 // The functions' invokers (base::reflection::FunctionInvoker) and their out-of-line initialisers.
@@ -510,8 +510,8 @@ void fn_7100408c20(CClass* cls) {
     CVariable* field87 = AddReflectedField(cls, CStrId("bForceOnCollisionStayProcess", true), base::reflection::ValueType<bool>(), 0x408, -1, -1);
     field87->attrs.Add<bool>(base::reflection::attr::DefaultValue(), false);
     field87->attrs.Add<const char*>(base::reflection::attr::Description(), "Force OnCollisionStay process even during invulnerability");
-    CVariable* field88 = AddReflectedField(cls, CStrId("tTrespassCollidersIds", true), &g_unk_7101d5c998, 0x3b8, -1, -1);
-    CVariable* field89 = AddReflectedField(cls, CStrId("tTrespassCollidersTags", true), &g_unk_7101d5c998, 0x3e0, -1, -1);
+    CVariable* field88 = AddReflectedField(cls, CStrId("tTrespassCollidersIds", true), &g_type_CRntVector_CStrId, 0x3b8, -1, -1);
+    CVariable* field89 = AddReflectedField(cls, CStrId("tTrespassCollidersTags", true), &g_type_CRntVector_CStrId, 0x3e0, -1, -1);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bMeleeBigAIReaction_GetterFunction", true))) {
             fn->name.ReleaseAndTake(base::global::CStrId("_m_bMeleeBigAIReaction_GetterFunction", true));

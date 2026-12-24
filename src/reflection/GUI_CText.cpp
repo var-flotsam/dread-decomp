@@ -21,31 +21,31 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // GUI::CText
-base::reflection::CTypedValue fn_7100b8708c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b85f78(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b8719c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b860f4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b87318(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b86270(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100b87488(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b863ec(CFunction* fn, const char* name);
+base::reflection::CTypedValue CText_InvokeGetter_Font(void* data, void* object, base::reflection::FunctionArguments* args);
+void CText_DescribeSetter_Font(CFunction* fn, const char* name);
+base::reflection::CTypedValue CText_InvokeGetter_TextString(void* data, void* object, base::reflection::FunctionArguments* args);
+void CText_DescribeSetter_TextString(CFunction* fn, const char* name);
+base::reflection::CTypedValue CText_InvokeGetter_TextAlignment(void* data, void* object, base::reflection::FunctionArguments* args);
+void CText_DescribeSetter_TextAlignment(CFunction* fn, const char* name);
+base::reflection::CTypedValue CText_InvokeGetter_Text(void* data, void* object, base::reflection::FunctionArguments* args);
+void CText_DescribeSetter_Text(CFunction* fn, const char* name);
 void GUI::CText::refl_AddAttributes(CClass*) {}
 void GUI::CText::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_Font_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100b8708c);
+    DREAD_REFLECTED_FUNCTION_OF("_Font_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CText_InvokeGetter_Font);
     DREAD_REFLECTED_FUNCTION("_Font_SetterFunction")
-        fn_7100b85f78(fn, "_Font_SetterFunction");
+        CText_DescribeSetter_Font(fn, "_Font_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "Font");
-    DREAD_REFLECTED_FUNCTION_OF("_TextString_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b8719c);
+    DREAD_REFLECTED_FUNCTION_OF("_TextString_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CText_InvokeGetter_TextString);
     DREAD_REFLECTED_FUNCTION("_TextString_SetterFunction")
-        fn_7100b860f4(fn, "_TextString_SetterFunction");
+        CText_DescribeSetter_TextString(fn, "_TextString_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "TextString");
-    DREAD_REFLECTED_FUNCTION_OF("_TextAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b87318);
+    DREAD_REFLECTED_FUNCTION_OF("_TextAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CText_InvokeGetter_TextAlignment);
     DREAD_REFLECTED_FUNCTION("_TextAlignment_SetterFunction")
-        fn_7100b86270(fn, "_TextAlignment_SetterFunction");
+        CText_DescribeSetter_TextAlignment(fn, "_TextAlignment_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "TextAlignment");
-    DREAD_REFLECTED_FUNCTION_OF("_Text_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100b87488);
+    DREAD_REFLECTED_FUNCTION_OF("_Text_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CText_InvokeGetter_Text);
     DREAD_REFLECTED_FUNCTION("_Text_SetterFunction")
-        fn_7100b863ec(fn, "_Text_SetterFunction");
+        CText_DescribeSetter_Text(fn, "_Text_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "Text");
 }
 bool GUI::CText::refl_Equals(const void*, const void*) { return false; }

@@ -7,7 +7,7 @@
 
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_71011f5120(void*, char* obj) {
+UnkReflValue CModel3D_InvokeGetter_EntityDefCharClass(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     base::global::CStrId value = *reinterpret_cast<base::global::CStrId*>(target + 0x1a0);
     const base::reflection::CType* type = base::reflection::ValueType<base::global::CStrId>();

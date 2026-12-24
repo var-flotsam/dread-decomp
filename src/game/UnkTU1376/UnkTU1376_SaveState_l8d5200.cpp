@@ -17,7 +17,7 @@ using base::global::CStrId;
 
 struct UnkEnumType;
 namespace CDoorLifeComponent { enum class SState : u32; }
-template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
+template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
 
 struct UnkDoorName_l8d5200 {
     UnkPropertyName name;

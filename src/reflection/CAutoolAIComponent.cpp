@@ -9,26 +9,21 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CAutoolAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CAutoolAIComponent.h"
-class CActor;
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object asm("g_unk_717269bf08");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CAutoolAIComponent
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CAutoolAIComponent::refl_AddAttributes(CClass*) {}
 void CAutoolAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vAISmartObjects", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x146d8, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("vAISmartObjects", true), &g_type_CRntVector_CGameLink_CActor, 0x146d8, -1, -1);
     field0->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 7);
+    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 7);
 }
 bool CAutoolAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CAutoolAIComponent::refl_Hash() { return -1; }

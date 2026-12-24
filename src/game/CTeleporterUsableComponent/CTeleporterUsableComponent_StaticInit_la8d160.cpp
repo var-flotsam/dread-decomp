@@ -26,7 +26,7 @@ struct UnkStatics_7100a8d160 {
 };
 static_assert(__builtin_offsetof(UnkStatics_7100a8d160, spheresByColor) == 0xb8, "layout");
 extern UnkStatics_7100a8d160 g_unk_71727519a8 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_7172751840;
+extern UnkEnumType g_type_ETeleporterColorSphere;
 void fn_7100a8cad4(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100a8c748(void* e);
 extern char g_unk_7172751958[];
@@ -44,7 +44,7 @@ void fn_7100a8d160() {
     s.field_0x68[0] = -1.0f;
     s.field_0x68[1] = -1.0f;
     s.field_0x70 = true;
-    InitEnum(&g_unk_7172751840, "ETeleporterColorSphere", fn_7100a8cad4, fn_7100a8c748, g_unk_7172751958,
+    InitEnum(&g_type_ETeleporterColorSphere, "ETeleporterColorSphere", fn_7100a8cad4, fn_7100a8c748, g_unk_7172751958,
              &g_unk_7172751960, fn_7100a8f7ec, &g_unk_7172751980, fn_7100a8f7f8);
     InitId(&s.field_0x18, "CTeleporterUsableComponent");
     InitId(&s.spheres[0], "teleporter_sphere_blue");

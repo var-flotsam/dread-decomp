@@ -20,49 +20,49 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // COmniLightComponent
-base::reflection::CTypedValue fn_71008f1f54(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f0d98(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f2004(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f0f14(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f20d8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f1090(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f2180(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f120c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f2228(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f1388(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f22e4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f1504(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008f238c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008f1680(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_fAttMin(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_fAttMax(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_fAttConstantFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_fAttConstantFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_fAttQuadraticFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_fAttQuadraticFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_bCastShadows(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_bCastShadows(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_bStaticShadows(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_bStaticShadows(CFunction* fn, const char* name);
+base::reflection::CTypedValue COmniLightComponent_InvokeGetter_fShadowScl(void* data, void* object, base::reflection::FunctionArguments* args);
+void COmniLightComponent_DescribeSetter_fShadowScl(CFunction* fn, const char* name);
 void COmniLightComponent::refl_AddAttributes(CClass*) {}
 void COmniLightComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f1f54);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, COmniLightComponent_InvokeGetter_fAttMin);
     DREAD_REFLECTED_FUNCTION("_fAttMin_SetterFunction")
-        fn_71008f0d98(fn, "_fAttMin_SetterFunction");
+        COmniLightComponent_DescribeSetter_fAttMin(fn, "_fAttMin_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMin", (DefaultValue, 400.0f), (MaxValueProperty, CStrId("fAttMax", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f2004);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, COmniLightComponent_InvokeGetter_fAttMax);
     DREAD_REFLECTED_FUNCTION("_fAttMax_SetterFunction")
-        fn_71008f0f14(fn, "_fAttMax_SetterFunction");
+        COmniLightComponent_DescribeSetter_fAttMax(fn, "_fAttMax_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMax", (DefaultValue, 500.0f), (MinValueProperty, CStrId("fAttMin", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttConstantFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f20d8);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttConstantFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, COmniLightComponent_InvokeGetter_fAttConstantFactor);
     DREAD_REFLECTED_FUNCTION("_fAttConstantFactor_SetterFunction")
-        fn_71008f1090(fn, "_fAttConstantFactor_SetterFunction");
+        COmniLightComponent_DescribeSetter_fAttConstantFactor(fn, "_fAttConstantFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttConstantFactor", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttQuadraticFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f2180);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttQuadraticFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, COmniLightComponent_InvokeGetter_fAttQuadraticFactor);
     DREAD_REFLECTED_FUNCTION("_fAttQuadraticFactor_SetterFunction")
-        fn_71008f120c(fn, "_fAttQuadraticFactor_SetterFunction");
+        COmniLightComponent_DescribeSetter_fAttQuadraticFactor(fn, "_fAttQuadraticFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttQuadraticFactor", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_bCastShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008f2228);
+    DREAD_REFLECTED_FUNCTION_OF("_bCastShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, COmniLightComponent_InvokeGetter_bCastShadows);
     DREAD_REFLECTED_FUNCTION("_bCastShadows_SetterFunction")
-        fn_71008f1388(fn, "_bCastShadows_SetterFunction");
+        COmniLightComponent_DescribeSetter_bCastShadows(fn, "_bCastShadows_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCastShadows");
-    DREAD_REFLECTED_FUNCTION_OF("_bStaticShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008f22e4);
+    DREAD_REFLECTED_FUNCTION_OF("_bStaticShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, COmniLightComponent_InvokeGetter_bStaticShadows);
     DREAD_REFLECTED_FUNCTION("_bStaticShadows_SetterFunction")
-        fn_71008f1504(fn, "_bStaticShadows_SetterFunction");
+        COmniLightComponent_DescribeSetter_bStaticShadows(fn, "_bStaticShadows_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStaticShadows");
-    DREAD_REFLECTED_FUNCTION_OF("_fShadowScl_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008f238c);
+    DREAD_REFLECTED_FUNCTION_OF("_fShadowScl_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, COmniLightComponent_InvokeGetter_fShadowScl);
     DREAD_REFLECTED_FUNCTION("_fShadowScl_SetterFunction")
-        fn_71008f1680(fn, "_fShadowScl_SetterFunction");
+        COmniLightComponent_DescribeSetter_fShadowScl(fn, "_fShadowScl_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fShadowScl", (DefaultValue, 1.0f), (MinValue, 0.01f), (MaxValue, 1.0f));
 }
 bool COmniLightComponent::refl_Equals(const void*, const void*) { return false; }

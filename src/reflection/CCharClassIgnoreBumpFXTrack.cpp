@@ -20,16 +20,16 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassIgnoreBumpFXTrack
-base::reflection::CTypedValue fn_7100c27bd8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100c2736c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassIgnoreBumpFXTrack_InvokeGetter_sColliders(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassIgnoreBumpFXTrack_DescribeSetter_sColliders(CFunction* fn, const char* name);
 void CCharClassIgnoreBumpFXTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "IgnoreBumpFX");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("State", true));
 }
 void CCharClassIgnoreBumpFXTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c27bd8);
+    DREAD_REFLECTED_FUNCTION_OF("_sColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassIgnoreBumpFXTrack_InvokeGetter_sColliders);
     DREAD_REFLECTED_FUNCTION("_sColliders_SetterFunction")
-        fn_7100c2736c(fn, "_sColliders_SetterFunction");
+        CCharClassIgnoreBumpFXTrack_DescribeSetter_sColliders(fn, "_sColliders_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sColliders", (DefaultValue, CStrId(CStrId::Empty())));
 }
 bool CCharClassIgnoreBumpFXTrack::refl_Equals(const void* a, const void* b) { return a == b; }

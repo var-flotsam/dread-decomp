@@ -21,55 +21,55 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // GUI::CSprite
-void fn_71011f7b70(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011fa690(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f7cec(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011fa760(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f7e68(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011fa830(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f7fe4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011fa900(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f8160(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011faaa0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f82dc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011fabe8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f8458(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011fadf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011f85d4(CFunction* fn, const char* name);
+void CSprite_DescribeSetAutoRotateVelocity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_FlipX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_FlipX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_FlipY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_FlipY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_SpriteScaleTilesTexture(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_SpriteScaleTilesTexture(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_SpriteSheetItem(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_SpriteSheetItem(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_BlendMode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_BlendMode(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_USelMode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_USelMode(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSprite_InvokeGetter_VSelMode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSprite_DescribeSetter_VSelMode(CFunction* fn, const char* name);
 void GUI::CSprite::refl_AddAttributes(CClass*) {}
 void GUI::CSprite::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(u32, "ProgramPreset", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(s32, "GenericConstID", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(base::math::CVector4D, "GenericConstValue", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetAutoRotateVelocity")
-        fn_71011f7b70(fn, "SetAutoRotateVelocity");
-    DREAD_REFLECTED_FUNCTION_OF("_FlipX_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011fa690);
+        CSprite_DescribeSetAutoRotateVelocity(fn, "SetAutoRotateVelocity");
+    DREAD_REFLECTED_FUNCTION_OF("_FlipX_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSprite_InvokeGetter_FlipX);
     DREAD_REFLECTED_FUNCTION("_FlipX_SetterFunction")
-        fn_71011f7cec(fn, "_FlipX_SetterFunction");
+        CSprite_DescribeSetter_FlipX(fn, "_FlipX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "FlipX");
-    DREAD_REFLECTED_FUNCTION_OF("_FlipY_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011fa760);
+    DREAD_REFLECTED_FUNCTION_OF("_FlipY_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSprite_InvokeGetter_FlipY);
     DREAD_REFLECTED_FUNCTION("_FlipY_SetterFunction")
-        fn_71011f7e68(fn, "_FlipY_SetterFunction");
+        CSprite_DescribeSetter_FlipY(fn, "_FlipY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "FlipY");
-    DREAD_REFLECTED_FUNCTION_OF("_SpriteScaleTilesTexture_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011fa830);
+    DREAD_REFLECTED_FUNCTION_OF("_SpriteScaleTilesTexture_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSprite_InvokeGetter_SpriteScaleTilesTexture);
     DREAD_REFLECTED_FUNCTION("_SpriteScaleTilesTexture_SetterFunction")
-        fn_71011f7fe4(fn, "_SpriteScaleTilesTexture_SetterFunction");
+        CSprite_DescribeSetter_SpriteScaleTilesTexture(fn, "_SpriteScaleTilesTexture_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "SpriteScaleTilesTexture");
-    DREAD_REFLECTED_FUNCTION_OF("_SpriteSheetItem_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011fa900);
+    DREAD_REFLECTED_FUNCTION_OF("_SpriteSheetItem_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CSprite_InvokeGetter_SpriteSheetItem);
     DREAD_REFLECTED_FUNCTION("_SpriteSheetItem_SetterFunction")
-        fn_71011f8160(fn, "_SpriteSheetItem_SetterFunction");
+        CSprite_DescribeSetter_SpriteSheetItem(fn, "_SpriteSheetItem_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "SpriteSheetItem");
-    DREAD_REFLECTED_FUNCTION_OF("_BlendMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011faaa0);
+    DREAD_REFLECTED_FUNCTION_OF("_BlendMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CSprite_InvokeGetter_BlendMode);
     DREAD_REFLECTED_FUNCTION("_BlendMode_SetterFunction")
-        fn_71011f82dc(fn, "_BlendMode_SetterFunction");
+        CSprite_DescribeSetter_BlendMode(fn, "_BlendMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "BlendMode");
-    DREAD_REFLECTED_FUNCTION_OF("_USelMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011fabe8);
+    DREAD_REFLECTED_FUNCTION_OF("_USelMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CSprite_InvokeGetter_USelMode);
     DREAD_REFLECTED_FUNCTION("_USelMode_SetterFunction")
-        fn_71011f8458(fn, "_USelMode_SetterFunction");
+        CSprite_DescribeSetter_USelMode(fn, "_USelMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "USelMode");
-    DREAD_REFLECTED_FUNCTION_OF("_VSelMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011fadf8);
+    DREAD_REFLECTED_FUNCTION_OF("_VSelMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CSprite_InvokeGetter_VSelMode);
     DREAD_REFLECTED_FUNCTION("_VSelMode_SetterFunction")
-        fn_71011f85d4(fn, "_VSelMode_SetterFunction");
+        CSprite_DescribeSetter_VSelMode(fn, "_VSelMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "VSelMode");
 }
 bool GUI::CSprite::refl_Equals(const void*, const void*) { return false; }

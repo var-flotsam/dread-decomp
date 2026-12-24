@@ -28,11 +28,11 @@ static inline UnkReflValue GetPlace_b44a3(char* obj) {
     return r;
 }
 
-UnkReflValue fn_71011d4178(void*, char* obj) { return GetPlace_b44a3<0, 0>(obj); }
-UnkReflValue fn_71011d4668(void*, char* obj) { return GetPlace_b44a3<0, 1>(obj); }
-UnkReflValue fn_71011d4318(void*, char* obj) { return GetPlace_b44a3<0, 2>(obj); }
-UnkReflValue fn_71011d44c0(void*, char* obj) { return GetPlace_b44a3<0, 3>(obj); }
-UnkReflValue fn_71011d4810(void*, char* obj) { return GetPlace_b44a3<1, 0>(obj); }
-UnkReflValue fn_71011d4d00(void*, char* obj) { return GetPlace_b44a3<1, 1>(obj); }
-UnkReflValue fn_71011d49b0(void*, char* obj) { return GetPlace_b44a3<1, 2>(obj); }
-UnkReflValue fn_71011d4b58(void*, char* obj) { return GetPlace_b44a3<1, 3>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_X(void*, char* obj) { return GetPlace_b44a3<0, 0>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_CenterX(void*, char* obj) { return GetPlace_b44a3<0, 1>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_LeftX(void*, char* obj) { return GetPlace_b44a3<0, 2>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_RightX(void*, char* obj) { return GetPlace_b44a3<0, 3>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_Y(void*, char* obj) { return GetPlace_b44a3<1, 0>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_CenterY(void*, char* obj) { return GetPlace_b44a3<1, 1>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_TopY(void*, char* obj) { return GetPlace_b44a3<1, 2>(obj); }
+UnkReflValue CDisplayObject_InvokeGetter_BottomY(void*, char* obj) { return GetPlace_b44a3<1, 3>(obj); }

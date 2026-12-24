@@ -44,7 +44,7 @@ UnkReflType* fn_7100e7773c();
 extern UnkReflType g_unk_71727c8f88;
 extern UnkReflType g_unk_71727c90c8;
 extern UnkReflType g_unk_71727c9208;
-extern UnkReflType g_unk_71727c9380;
+extern UnkReflType g_type_CMinimapGrid_SGridDef;
 extern UnkTUHeader g_unk_71727c9948 __attribute__((visibility("hidden")));
 void fn_7100e77818(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 void fn_7100e76fd4(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);

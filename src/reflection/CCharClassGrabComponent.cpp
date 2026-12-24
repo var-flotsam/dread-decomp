@@ -9,24 +9,22 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassGrabComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassGrabComponent.h"
-namespace base::global::timeline { struct TLayers; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::timeline::TLayers>::object asm("g_unk_7101d580f0");
 
 // CCharClassGrabComponent
+extern base::reflection::CType g_type_timeline_TLayers;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGrabComponent::refl_AddAttributes(CClass*) {}
 void CCharClassGrabComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sFireCameraFXPreset", offsetof(CCharClassGrabComponent, sFireCameraFXPreset), (DefaultValue, ""), (Description, "Fire Camera FX Preset"));
-    CVariable* field1 = AddReflectedField(cls, CStrId("oAnimationLayers", true), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, 0x90, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, s32(base::global::timeline::AllLayers().bits));
+    CVariable* field1 = AddReflectedField(cls, CStrId("oAnimationLayers", true), &g_type_timeline_TLayers, 0x90, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_timeline_TLayers, s32(base::global::timeline::AllLayers().bits));
 }
 bool CCharClassGrabComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassGrabComponent::refl_Hash() { return -1; }

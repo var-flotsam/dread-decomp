@@ -16,17 +16,16 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CPlayerLifeComponent.h"
 #include "reflected/CPlayerLifeComponent/CTunablePlayerLifeComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CPlayerLifeComponent
-base::reflection::CTypedValue fn_710116a30c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011623bc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710116a3b4(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CPlayerLifeComponent_InvokeGetter_m_fLifeShards(void* data, void* object, base::reflection::FunctionArguments* args);
+void CPlayerLifeComponent_DescribeSetter_m_fLifeShards(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CPlayerLifeComponent_InvokeStopLifeAlarmSFX(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPlayerLifeComponent::refl_AddAttributes(CClass*) {}
@@ -34,11 +33,11 @@ void CPlayerLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sImpactHardAnim", offsetof(CPlayerLifeComponent, sImpactHardAnim), (DefaultValue, ""), (Description, "Impact hard animation"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sHardImpactFX", offsetof(CPlayerLifeComponent, sHardImpactFX), (DefaultValue, "system/fx/hits/hardimpact.bcptl"), (Description, "fx on hard impact"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fLifeShards_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710116a30c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fLifeShards_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CPlayerLifeComponent_InvokeGetter_m_fLifeShards);
     DREAD_REFLECTED_FUNCTION("_m_fLifeShards_SetterFunction")
-        fn_71011623bc(fn, "_m_fLifeShards_SetterFunction");
+        CPlayerLifeComponent_DescribeSetter_m_fLifeShards(fn, "_m_fLifeShards_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fLifeShards");
-    DREAD_REFLECTED_FUNCTION_OF("StopLifeAlarmSFX", &base::reflection::TypeObject<void>::object, ByValue, fn_710116a3b4);
+    DREAD_REFLECTED_FUNCTION_OF("StopLifeAlarmSFX", &g_type_void, ByValue, CPlayerLifeComponent_InvokeStopLifeAlarmSFX);
 }
 bool CPlayerLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CPlayerLifeComponent::refl_Hash() { return -1; }

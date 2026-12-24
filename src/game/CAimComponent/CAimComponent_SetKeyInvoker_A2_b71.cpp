@@ -12,7 +12,7 @@ using base::reflection::UnkReflValue;
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 
-UnkReflValue fn_7100354274(void* data, void* object, base::reflection::FunctionArguments* args) {
+UnkReflValue CAimComponent_InvokeForceAimPressed(void* data, void* object, base::reflection::FunctionArguments* args) {
     char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     UnkReflValue* arg = args->values;
     bool on = *refl_ArgValue<bool>(&arg[0]);

@@ -16,12 +16,9 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CGrappleBeamGun.h"
 #include "reflected/CGrappleBeamGun/CTunableGrappleBeamGun.h"
-template <> base::reflection::CType base::reflection::TypeObject<CGrappleBeamGun::ESelectionMode>::object asm("g_unk_7172725900");
-template <> base::reflection::CType base::reflection::TypeObject<CGrappleBeamGun::ESelectionInput>::object asm("g_unk_7172725a60");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CGrappleBeamGun
@@ -51,6 +48,8 @@ DREAD_REFLECTED_DECLARED_CLASS(CGrappleBeamGun, CPrimaryGun);
 const base::reflection::CClass* CGrappleBeamGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CGrappleBeamGun::CTunableGrappleBeamGun
+extern base::reflection::CType g_type_CGrappleBeamGun_ESelectionMode;
+extern base::reflection::CType g_type_CGrappleBeamGun_ESelectionInput;
 extern CGrappleBeamGun::CTunableGrappleBeamGun g_tunable_grapple_beam_gun;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -64,7 +63,7 @@ void CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableGrappleBeamGun, fDamageAmount), (DefaultValue, 25.0f), (Description, "Single shot damage amount"));
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunableGrappleBeamGun, fHeat), (DefaultValue, 0.3f), (Description, "Maximun damage to the shield"));
     CVariable* field2 = AddReflectedField(cls, CStrId("iSelectionMode", true), &base::reflection::PrimitiveType<int>::Get(), 0x2c, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CGrappleBeamGun::ESelectionMode>::object, 0);
+    field2->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CGrappleBeamGun_ESelectionMode, 0);
     field2->attrs.Add<bool>(base::reflection::attr::ShowInConfig(), true);
     field2->attrs.Add<const char*>(base::reflection::attr::Description(), "Grapple Beam selection mode");
     field2->attrs.Add<s32>(base::reflection::attr::MinValueI(), 0);
@@ -72,7 +71,7 @@ void CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddFields(CClass* cls) {
     field2->attrs.Add<s32>(base::reflection::attr::ControlIntStep(), 1);
     field2->attrs.Add<const char*>(base::reflection::attr::InternalTag(), "General");
     CVariable* field3 = AddReflectedField(cls, CStrId("iSelectionInput", true), &base::reflection::PrimitiveType<int>::Get(), 0x30, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CGrappleBeamGun::ESelectionInput>::object, 0);
+    field3->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CGrappleBeamGun_ESelectionInput, 0);
     field3->attrs.Add<bool>(base::reflection::attr::ShowInConfig(), true);
     field3->attrs.Add<const char*>(base::reflection::attr::Description(), "Grapple Beam selection input");
     field3->attrs.Add<s32>(base::reflection::attr::MinValueI(), 0);

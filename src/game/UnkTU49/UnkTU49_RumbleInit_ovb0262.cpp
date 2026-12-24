@@ -8,7 +8,7 @@
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"
 namespace base::input { enum class ERumbleType : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::input::ERumbleType>::object asm("g_unk_7101d58410");
+template <> base::reflection::CType base::reflection::TypeObject<base::input::ERumbleType>::object asm("g_type_base_input_ERumbleType");
 
 struct UnkRumbleHeader_ovb0262w {
     CStrId sources;

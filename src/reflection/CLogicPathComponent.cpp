@@ -9,24 +9,23 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CLogicPathComponent.h"
+#include "reflected/SLogicPath.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CLogicPathComponent.h"
-#include "reflected/SLogicPath.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CLogicPathComponent
-base::reflection::CTypedValue fn_7100912888(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CLogicPathComponent_InvokeAfterPathDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLogicPathComponent::refl_AddAttributes(CClass*) {}
 void CLogicPathComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(SLogicPath, "logicPath", offsetof(CLogicPathComponent, logicPath), (Description, base::global::CRntString("LogicPath")), (SetRenderItemSelectionIdCall, true), (AfterElementDeserialization, CStrId("AfterPathDeserialization", true)));
-    DREAD_REFLECTED_FUNCTION_OF("AfterPathDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_7100912888);
+    DREAD_REFLECTED_FUNCTION_OF("AfterPathDeserialization", &g_type_void, ByValue, CLogicPathComponent_InvokeAfterPathDeserialization);
 }
 bool CLogicPathComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CLogicPathComponent::refl_Hash() { return -1; }

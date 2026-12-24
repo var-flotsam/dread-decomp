@@ -19,33 +19,33 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CActorComponentDef
-base::reflection::CTypedValue fn_7100254640(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71002530c0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71002546d0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710025323c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100254728(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71002533b8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100254784(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100253534(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActorComponentDef_InvokeGetter_m_bStartEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActorComponentDef_DescribeSetter_m_bStartEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActorComponentDef_InvokeGetter_bDisabledInEditor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActorComponentDef_DescribeSetter_bDisabledInEditor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActorComponentDef_InvokeGetter_bPrePhysicsUpdateInEditor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActorComponentDef_DescribeSetter_bPrePhysicsUpdateInEditor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActorComponentDef_InvokeGetter_bPostPhysicsUpdateInEditor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActorComponentDef_DescribeSetter_bPostPhysicsUpdateInEditor(CFunction* fn, const char* name);
 void CActorComponentDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x70200u);
 }
 void CActorComponentDef::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bStartEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100254640);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bStartEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CActorComponentDef_InvokeGetter_m_bStartEnabled);
     DREAD_REFLECTED_FUNCTION("_m_bStartEnabled_SetterFunction")
-        fn_71002530c0(fn, "_m_bStartEnabled_SetterFunction");
+        CActorComponentDef_DescribeSetter_m_bStartEnabled(fn, "_m_bStartEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStartEnabled", (DefaultValue, true), (Description, "Should the component start enabled?"));
-    DREAD_REFLECTED_FUNCTION_OF("_bDisabledInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71002546d0);
+    DREAD_REFLECTED_FUNCTION_OF("_bDisabledInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CActorComponentDef_InvokeGetter_bDisabledInEditor);
     DREAD_REFLECTED_FUNCTION("_bDisabledInEditor_SetterFunction")
-        fn_710025323c(fn, "_bDisabledInEditor_SetterFunction");
+        CActorComponentDef_DescribeSetter_bDisabledInEditor(fn, "_bDisabledInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bDisabledInEditor", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_bPrePhysicsUpdateInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100254728);
+    DREAD_REFLECTED_FUNCTION_OF("_bPrePhysicsUpdateInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CActorComponentDef_InvokeGetter_bPrePhysicsUpdateInEditor);
     DREAD_REFLECTED_FUNCTION("_bPrePhysicsUpdateInEditor_SetterFunction")
-        fn_71002533b8(fn, "_bPrePhysicsUpdateInEditor_SetterFunction");
+        CActorComponentDef_DescribeSetter_bPrePhysicsUpdateInEditor(fn, "_bPrePhysicsUpdateInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bPrePhysicsUpdateInEditor", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_bPostPhysicsUpdateInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100254784);
+    DREAD_REFLECTED_FUNCTION_OF("_bPostPhysicsUpdateInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CActorComponentDef_InvokeGetter_bPostPhysicsUpdateInEditor);
     DREAD_REFLECTED_FUNCTION("_bPostPhysicsUpdateInEditor_SetterFunction")
-        fn_7100253534(fn, "_bPostPhysicsUpdateInEditor_SetterFunction");
+        CActorComponentDef_DescribeSetter_bPostPhysicsUpdateInEditor(fn, "_bPostPhysicsUpdateInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bPostPhysicsUpdateInEditor", (DefaultValue, true));
 }
 bool CActorComponentDef::refl_Equals(const void*, const void*) { return false; }

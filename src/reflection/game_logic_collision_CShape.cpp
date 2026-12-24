@@ -24,19 +24,19 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // game::logic::collision::CShape
-base::reflection::CTypedValue fn_7100d6e0d4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d69d64(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d6e19c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d69ee0(CFunction* fn, const char* name);
+base::reflection::CTypedValue CShape_InvokeGetter_vPos(void* data, void* object, base::reflection::FunctionArguments* args);
+void CShape_DescribeSetter_vPos(CFunction* fn, const char* name);
+base::reflection::CTypedValue CShape_InvokeGetter_m_bIsSolid(void* data, void* object, base::reflection::FunctionArguments* args);
+void CShape_DescribeSetter_m_bIsSolid(CFunction* fn, const char* name);
 void game::logic::collision::CShape::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CShape::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_7100d6e0d4);
+    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CShape_InvokeGetter_vPos);
     DREAD_REFLECTED_FUNCTION("_vPos_SetterFunction")
-        fn_7100d69d64(fn, "_vPos_SetterFunction");
+        CShape_DescribeSetter_vPos(fn, "_vPos_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vPos", (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}), (Description, "Position"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bIsSolid_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d6e19c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bIsSolid_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CShape_InvokeGetter_m_bIsSolid);
     DREAD_REFLECTED_FUNCTION("_m_bIsSolid_SetterFunction")
-        fn_7100d69ee0(fn, "_m_bIsSolid_SetterFunction");
+        CShape_DescribeSetter_m_bIsSolid(fn, "_m_bIsSolid_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIsSolid", (DefaultValue, true));
 }
 bool game::logic::collision::CShape::refl_Equals(const void* a, const void* b) { return a == b; }

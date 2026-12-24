@@ -29,7 +29,7 @@ void fn_7100799ce0(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_7172718510[];
 extern char g_unk_7172718511[];
 void* fn_7100799e64();  // fn_7100799e64
-extern UnkEnumType g_unk_7172718518;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat;
 void fn_7100799f40(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172718688[];
 extern char g_unk_7172718689[];
@@ -56,10 +56,10 @@ void CCharClassCollisionComponent_InitStatics() {
     fn_710009ec00(g_unk_7172718511, fn_7100799e64());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, game::logic::collision::EColMat>", true);
-        fn_7100799f40(&g_unk_7172718518, n, nullptr, nullptr);
+        fn_7100799f40(&g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172718518, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172718688, &g_unk_7172718518);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172718688, &g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat);
     fn_710009ec00(g_unk_7172718689, fn_710079a138());
     fn_710079a218();
     fn_710009ec00(g_unk_717271868a, g_unk_7172718be0.field_0x20);

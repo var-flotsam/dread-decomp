@@ -17,14 +17,10 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCaterzillaSpawnPointComponent
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 namespace CCaterzillaSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -32,8 +28,8 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("ECaterzillaSpawnPointOrder", "eSpawnOrder", 0x3bc, (DefaultValue, 2));
     DREAD_REFLECTED_FIELD(u32, "NumCaterzillas", 0x3c8, (DefaultValue, 5));
     DREAD_REFLECTED_FIELD(f32, "fTimeToGenerateNextWave", 0x3d4, (DefaultValue, 10.0f));
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpSpawnPointLinked", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x3e0, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    CVariable* field4 = AddReflectedField(cls, CStrId("wpSpawnPointLinked", true), &g_type_CGameLink_CActor, 0x3e0, -1, -1);
+    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
     DREAD_REFLECTED_FIELD(f32, "fTimeToRespawnAllCaterzillas", 0x428, (DefaultValue, 30.0f));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aHomeLandmarks", 0x438);
     DREAD_REFLECTED_FIELD(bool, "bInOutSpawnPoint", 0x3d1, (DefaultValue, false));

@@ -10,6 +10,7 @@
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/GUI/CDisplayObjectDef.h"
 #include "base/reflection/ValueOps.h"
@@ -22,26 +23,24 @@ namespace GUI { class CDisplayObjectStateDef; }
 extern template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get();
 
 // GUI::CDisplayObjectDef
-extern base::reflection::CType g_unk_717275f310;
-base::reflection::CTypedValue fn_7100b086b8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100b05218(CFunction* fn, const char* name);
-extern base::reflection::CType g_unk_717275e480;
-const base::reflection::CType* fn_7100b05394();
-base::reflection::CTypedValue fn_7100b087d4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr;
+base::reflection::CTypedValue CDisplayObjectDef_InvokeAddNewDOStateDef(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObjectDef_DescribeAfterStateDeserialization(CFunction* fn, const char* name);
+extern template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectDef*>::Get();
+base::reflection::CTypedValue CDisplayObjectDef_InvokeAddNewChild(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void GUI::CDisplayObjectDef::refl_AddAttributes(CClass*) {}
 void GUI::CDisplayObjectDef::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sID", offsetof(CDisplayObjectDef, sID));
-    CVariable* field1 = AddReflectedField(cls, CStrId("lstpStates", true), &g_unk_717275f310, 0x38, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("lstpStates", true), &g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr, 0x38, -1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewDOStateDef", true));
     field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterStateDeserialization", true));
-    DREAD_REFLECTED_FUNCTION_OF("AddNewDOStateDef", base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get(), ByValue, fn_7100b086b8);
+    DREAD_REFLECTED_FUNCTION_OF("AddNewDOStateDef", base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get(), ByValue, CDisplayObjectDef_InvokeAddNewDOStateDef);
     DREAD_REFLECTED_FUNCTION("AfterStateDeserialization")
-        fn_7100b05218(fn, "AfterStateDeserialization");
-    CVariable* field2 = AddReflectedField(cls, CStrId("lstpChildren", true), &g_unk_717275e480, 0x60, -1, -1);
-    field2->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewChild", true));
-    DREAD_REFLECTED_FUNCTION_OF("AddNewChild", fn_7100b05394(), ByValue, fn_7100b087d4);
+        CDisplayObjectDef_DescribeAfterStateDeserialization(fn, "AfterStateDeserialization");
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<GUI::CDisplayObjectDef*>", "lstpChildren", offsetof(CDisplayObjectDef, lstpChildren), (CreateElement, CStrId("AddNewChild", true)));
+    DREAD_REFLECTED_FUNCTION_OF("AddNewChild", base::reflection::PointerType<GUI::CDisplayObjectDef*>::Get(), ByValue, CDisplayObjectDef_InvokeAddNewChild);
 }
 bool GUI::CDisplayObjectDef::refl_Equals(const void*, const void*) { return false; }
 s32 GUI::CDisplayObjectDef::refl_Hash() { return -1; }

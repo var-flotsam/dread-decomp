@@ -20,29 +20,22 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "reflected/CFXPoolPack.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-struct TAnimationTagFlagSet;
-template <> base::reflection::CType base::reflection::TypeObject<TAnimationTagFlagSet>::object asm("g_unk_717270e348");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCutSceneDef
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7100c8d374(void* data, void* object, base::reflection::FunctionArguments* args);
-extern base::reflection::CType g_unk_7172793b40;
-extern base::reflection::CType g_unk_7172793350;
 namespace CCutSceneDef {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x80203u);
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "OnDeserialize");
 }
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("OnDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_7100c8d374);
+    DREAD_REFLECTED_FUNCTION_OF("OnDeserialize", &g_type_void, ByValue, fn_7100c8d374);
     DREAD_REFLECTED_FIELD_OF("cutscene::EDevelopmentState", "eDevelopmentState", 0x0, (DefaultValue, 1), (Description, "Development State"));
     DREAD_REFLECTED_FIELD(CStrId, "sId", 0x8, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Id"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sActionSet", 0x10, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Description, "ActionSet File"));
@@ -57,10 +50,8 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fCamExitInterpTime", 0x5c, (DefaultValue, -1.0f), (Description, "Camera Exit Interpolation Time"));
     DREAD_REFLECTED_FIELD(s32, "fFps", 0x58, (DefaultValue, 30), (Description, "Frames per Second"));
     DREAD_REFLECTED_FIELD(bool, "bSkippable", 0x64, (DefaultValue, true), (Description, "Can be skipped?"));
-    CVariable* field14 = AddReflectedField(cls, CStrId("aTakes", true), &g_unk_7172793b40, 0x68, -1, -1);
-    field14->attrs.Add<const char*>(base::reflection::attr::Description(), "Takes");
-    CVariable* field15 = AddReflectedField(cls, CStrId("aActors", true), &g_unk_7172793350, 0x90, -1, -1);
-    field15->attrs.Add<const char*>(base::reflection::attr::Description(), "Actors");
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CCutSceneDef::CTakeDef>", "aTakes", 0x68, (Description, "Takes"));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CCutSceneDef::CActorDef>", "aActors", 0x90, (Description, "Actors"));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CFilePathStrId>", "aSounds", 0xb8, (Description, "Sounds"), (CharEditorVisible, false));
     DREAD_REFLECTED_CLASS_FIELD(CFXPoolPack, "oPoolDefinitions", 0xe0, (Description, "FX Pools"), (CharEditorVisible, false));
 }
@@ -89,7 +80,7 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_ROOT_CLASS(CCutSceneDef);
 
 // CCutSceneDef::CActorDef
-extern base::reflection::CType g_unk_7172793748;
+extern base::reflection::CType g_type_TAnimationTagFlagSet;
 namespace CCutSceneDef::CActorDef {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -98,16 +89,15 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sInGameEntityId", 0x18, (DefaultValue, CStrId(CStrId::Empty())), (Description, "InGame Entity Id"));
     DREAD_REFLECTED_FIELD(bool, "bInGameEntityVisibleOnEnd", 0x20, (DefaultValue, true), (Description, "Set InGame Entity Visible On End"));
     DREAD_REFLECTED_FIELD(bool, "bExitClearTags", 0x21, (DefaultValue, false), (Description, "InGame Entity Exit Clear Animation Tags"));
-    CVariable* field5 = AddReflectedField(cls, CStrId("fExitAnimTags", true), &base::reflection::TypeObject<TAnimationTagFlagSet>::object, 0x24, -1, -1);
-    field5->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<TAnimationTagFlagSet>::object, s32(base::reflection::refl_GetEnumZero<0x7172794a88>()));
+    CVariable* field5 = AddReflectedField(cls, CStrId("fExitAnimTags", true), &g_type_TAnimationTagFlagSet, 0x24, -1, -1);
+    field5->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TAnimationTagFlagSet, s32(base::reflection::refl_GetEnumZero<0x7172794a88>()));
     field5->attrs.Add<const char*>(base::reflection::attr::Description(), "InGame Entity Exit Animation Tags");
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, float>", "dBlendSpaceVars", 0x28, (Description, "BlendSpace variable values"));
     DREAD_REFLECTED_FIELD(base::global::CName, "sSkelRootNode", 0x50, (DefaultValue, base::global::CName(base::global::PrecomputedHash{}, 0xffffffffffffffffu)), (Description, "Node in the cutscene entity skeleton to be used to match the final position"));
     DREAD_REFLECTED_FIELD(CStrId, "sExitAnim", 0x58, (DefaultValue, CStrId(CStrId::Empty())), (Description, "InGame Entity Exit Action Name"));
     DREAD_REFLECTED_FIELD(CStrId, "sExitAnimChannel", 0x60, (DefaultValue, CStrId(GameManagerIdTable().field_0xd88)), (Description, "InGame Entity Exit Action Channel Name"));
     DREAD_REFLECTED_FIELD(f32, "fExitAnimFrame", 0x68, (DefaultValue, 0.0f), (Description, "InGame Entity Exit Action Frame"));
-    CVariable* field11 = AddReflectedField(cls, CStrId("dLayersExitAnim", true), &g_unk_7172793748, 0x70, -1, -1);
-    field11->attrs.Add<const char*>(base::reflection::attr::Description(), "Other Layers Exit Action Config");
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, CCutSceneDef::CAnimationLayerDef>", "dLayersExitAnim", 0x70, (Description, "Other Layers Exit Action Config"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sLightingDef", 0x98, (Description, ".bldef File path"));
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
@@ -654,6 +644,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100c8e80c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100c8e85c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c8398c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c8e80c);
@@ -669,6 +660,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100c8e974(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100c8e9c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c83f7c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c8e974);
@@ -684,6 +676,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100c901dc(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100c9022c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c84f5c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c901dc);
@@ -699,6 +692,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100c903f8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100c90448(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c8554c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c903f8);
@@ -714,6 +708,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100c91b30(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100c91b80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c86aa4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c91b30);
@@ -729,6 +724,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100c91e20(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100c91e70(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c87094(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c91e20);

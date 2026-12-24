@@ -11,13 +11,13 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::UnkTunable;
 #include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 extern const base::reflection::CType g_unk_71727586d0 __attribute__((visibility("hidden")));
 // The functions' invokers (base::reflection::FunctionInvoker); AddElement's is in the unit's header.
 void fn_7100add688(CFunction* fn, const char* name);
 base::reflection::UnkReflValue CTunableMenuHelperClass_InvokeSetInfo(void* data, void* object,
                                                                      base::reflection::FunctionArguments* args);
-void fn_7100500260(CFunction* fn);
+void CFunction_AddParameters_CStrId_CStrId(CFunction* fn);
 
 void fn_7100add284(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("AddElement", true))) {
@@ -37,6 +37,6 @@ void fn_7100add284(CClass* cls) {
         fn->returns_const = false;
         fn->invoker_data = nullptr;
         fn->invoker = &CTunableMenuHelperClass_InvokeSetInfo;
-        fn_7100500260(fn);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
 }

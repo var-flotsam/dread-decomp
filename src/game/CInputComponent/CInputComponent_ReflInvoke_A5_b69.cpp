@@ -31,7 +31,7 @@ static inline void Request_A5_b69(UnkInputComponent* self, bool enable, bool res
         fn_7100870150(self->field_0xad0, arg);
 }
 
-UnkReflValue fn_710087412c(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CInputComponent_InvokeIgnoreInput(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     UnkInputComponent* self = *reinterpret_cast<UnkInputComponent**>(obj + 8);
     bool enable = *static_cast<const bool*>(ArgPtr_A5_b69(&a[0]));

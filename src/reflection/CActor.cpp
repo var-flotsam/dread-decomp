@@ -10,6 +10,7 @@
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -17,14 +18,8 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CActor.h"
 #include "base/reflection/ValueOps.h"
-namespace base::core { class CAssetLink; }
-template <> base::reflection::CType base::reflection::TypeObject<base::core::CAssetLink>::object asm("g_unk_7101d4ec50");
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-class CompleteInfo;
-template <> base::reflection::CType base::reflection::TypeObject<CompleteInfo>::object asm("g_unk_7101d60ff0");
 class CActorComponent;
 namespace base::global { class CStrId; }
 namespace base::global { template <class, class> class CRntSmallDictionary; }
@@ -35,66 +30,69 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CActor
-base::reflection::CTypedValue fn_710023e0f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71002289a8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710023e1ac(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_710023e278(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100228b24(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710023e348(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100228ee4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710023e44c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710022913c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710023e8b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71002292b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710023e998(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100229430(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActor_InvokeGetter_sName(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActor_DescribeSetter_sName(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActor_InvokeGetter_sActorDefName(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CActor_InvokeGetter_vPos(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActor_DescribeSetter_vPos(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CompleteInfo;
+base::reflection::CTypedValue CActor_InvokeGetter_vAng(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActor_DescribeSetter_vAng(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActor_InvokeGetter_pComponents(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActor_DescribeGetComponentByName(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CActor_InvokeRequestDelete(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActor_DescribeSetWantsEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CActor_InvokeGetter_bEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CActor_DescribeSetVisible(CFunction* fn, const char* name);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CActor::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::UniqueId(), CStrId("sName", true));
 }
 void CActor::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710023e0f8);
+    DREAD_REFLECTED_FUNCTION_OF("_sName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CActor_InvokeGetter_sName);
     DREAD_REFLECTED_FUNCTION("_sName_SetterFunction")
-        fn_71002289a8(fn, "_sName_SetterFunction");
+        CActor_DescribeSetter_sName(fn, "_sName_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sName", (Description, base::global::CRntString("Actor Name")), (DisplayName, CStrId("Name", true)), (WidgetReadOnly, true));
-    CVariable* field1 = AddReflectedField(cls, CStrId("oActorDefLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0x18, -1, -1);
-    field1->attrs.Add<bool>(base::reflection::attr::EditorVisible(), true);
-    DREAD_REFLECTED_FUNCTION_OF("_sActorDefName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710023e1ac);
+    DREAD_REFLECTED_FIELD_OF("base::core::CAssetLink", "oActorDefLink", offsetof(CActor, oActorDefLink), (EditorVisible, true));
+    DREAD_REFLECTED_FUNCTION_OF("_sActorDefName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CActor_InvokeGetter_sActorDefName);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sActorDefName", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_710023e278);
+    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CActor_InvokeGetter_vPos);
     DREAD_REFLECTED_FUNCTION("_vPos_SetterFunction")
-        fn_7100228b24(fn, "_vPos_SetterFunction");
+        CActor_DescribeSetter_vPos(fn, "_vPos_SetterFunction");
     CVariable* field3 = AddReflectedField(cls, CStrId("vPos", true), &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field3->attrs.Add<base::math::CVector3D>(base::reflection::attr::DefaultValue(), base::math::CVector3D{0.0f, 0.0f, 0.0f});
-    field3->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &base::reflection::TypeObject<CompleteInfo>::object, base::reflection::UnkReflStringList(0x1, base::reflection::UnkReflList<base::global::CRntString>({"oBBox"}, 0xa, nullptr, 0xf)));
+    field3->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &g_type_CompleteInfo, base::reflection::UnkReflStringList(0x1, base::reflection::UnkReflList<base::global::CRntString>({"oBBox"}, 0xa, nullptr, 0xf)));
     field3->attrs.Add<const char*>(base::reflection::attr::Description(), "Position");
-    DREAD_REFLECTED_FUNCTION_OF("_vAng_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_710023e348);
+    DREAD_REFLECTED_FUNCTION_OF("_vAng_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CActor_InvokeGetter_vAng);
     DREAD_REFLECTED_FUNCTION("_vAng_SetterFunction")
-        fn_7100228ee4(fn, "_vAng_SetterFunction");
+        CActor_DescribeSetter_vAng(fn, "_vAng_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vAng", (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}), (Description, "Angle"));
-    DREAD_REFLECTED_FUNCTION_OF("_pComponents_GetterFunction", (base::reflection::PointerType<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>*>::Get()), ByValue, fn_710023e44c);
+    DREAD_REFLECTED_FUNCTION_OF("_pComponents_GetterFunction", (base::reflection::PointerType<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>*>::Get()), ByValue, CActor_InvokeGetter_pComponents);
     CVariable* field5 = AddReflectedField(cls, CStrId("pComponents", true), base::reflection::PointerType<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>*>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field5->attrs.Add<bool>(base::reflection::attr::SetRenderItemSelectionIdCall(), true);
     field5->attrs.Add<const char*>(base::reflection::attr::Description(), "List of entity components");
     field5->attrs.Add<bool>(base::reflection::attr::FixedCollection(), true);
     DREAD_REFLECTED_FUNCTION("GetComponentByName") {
-        fn_710022913c(fn, "GetComponentByName");
+        CActor_DescribeGetComponentByName(fn, "GetComponentByName");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("sName", true));
     }
     DREAD_REFLECTED_FUNCTION("RequestDelete") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("RequestDelete", &base::reflection::TypeObject<void>::object, ByValue, fn_710023e8b4);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("RequestDelete", &g_type_void, ByValue, CActor_InvokeRequestDelete);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Request the destruction of the actor");
     }
     DREAD_REFLECTED_FUNCTION("SetWantsEnabled") {
-        fn_71002292b4(fn, "SetWantsEnabled");
+        CActor_DescribeSetWantsEnabled(fn, "SetWantsEnabled");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Enables or disables the actor");
     }
-    DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710023e998);
+    DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CActor_InvokeGetter_bEnabled);
     DREAD_REFLECTED_FUNCTION("_bEnabled_SetterFunction")
-        fn_71002292b4(fn, "_bEnabled_SetterFunction");
+        CActor_DescribeSetWantsEnabled(fn, "_bEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bEnabled", (DefaultValue, true), (Description, base::global::CRntString("Actor Enabled?")), (DefaultValue, true));
     DREAD_REFLECTED_FUNCTION("SetVisible") {
-        fn_7100229430(fn, "SetVisible");
+        CActor_DescribeSetVisible(fn, "SetVisible");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Makes the actor visible or invisible");
     }
 }
@@ -114,6 +112,7 @@ struct CActor::refl_Description : ClassDescription {
 };
 DREAD_REFLECTED_DECLARED_CLASS(CActor, CGameObject);
 const base::reflection::CClass* CActor::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

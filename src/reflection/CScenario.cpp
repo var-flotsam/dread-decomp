@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/tunable/CTunableManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,20 +19,14 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-#include "base/tunable/CTunableManager.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
-class CActorLayer;
-template <> base::reflection::CType base::reflection::TypeObject<CActorLayer>::object asm("g_unk_71726a07a0");
-namespace gameeditor { enum class EPersistenceTarget : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
 
 // CScenario
+extern base::reflection::CType g_type_CActorLayer;
 base::reflection::CTypedValue fn_71011a4a54(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_gameeditor_EPersistenceTarget;
 base::reflection::CTypedValue fn_71011a4a7c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71011a4aa4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_CStrId;
 namespace CScenario {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x310200u);
@@ -40,23 +35,23 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CWeakPtr<game::logic::collision::CCollider>>", "awpScenarioColliders", 0x828, (Persistence, 0), (EditorModeDataFlow, 1));
     DREAD_REFLECTED_FIELD(CStrId, "sLevelID", 0x10, (Description, base::global::CRntString("Level_Id")));
     DREAD_REFLECTED_FIELD(CStrId, "sScenarioID", 0x18, (Description, base::global::CRntString("Scenario_Id")));
-    DREAD_REFLECTED_FUNCTION_OF("_rEntitiesLayer_GetterFunction", &base::reflection::TypeObject<CActorLayer>::object, ByReference, fn_71011a4a54);
-    CVariable* field3 = AddReflectedField(cls, CStrId("rEntitiesLayer", true), &base::reflection::TypeObject<CActorLayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_rEntitiesLayer_GetterFunction", &g_type_CActorLayer, ByReference, fn_71011a4a54);
+    CVariable* field3 = AddReflectedField(cls, CStrId("rEntitiesLayer", true), &g_type_CActorLayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field3->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Entities"));
-    field3->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 1);
-    field3->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 0);
-    DREAD_REFLECTED_FUNCTION_OF("_rSoundsLayer_GetterFunction", &base::reflection::TypeObject<CActorLayer>::object, ByReference, fn_71011a4a7c);
-    CVariable* field4 = AddReflectedField(cls, CStrId("rSoundsLayer", true), &base::reflection::TypeObject<CActorLayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    field3->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &g_type_gameeditor_EPersistenceTarget, 1);
+    field3->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &g_type_gameeditor_EPersistenceTarget, 0);
+    DREAD_REFLECTED_FUNCTION_OF("_rSoundsLayer_GetterFunction", &g_type_CActorLayer, ByReference, fn_71011a4a7c);
+    CVariable* field4 = AddReflectedField(cls, CStrId("rSoundsLayer", true), &g_type_CActorLayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field4->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Sounds"));
-    field4->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 1);
-    field4->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 0);
-    DREAD_REFLECTED_FUNCTION_OF("_rLightsLayer_GetterFunction", &base::reflection::TypeObject<CActorLayer>::object, ByReference, fn_71011a4aa4);
-    CVariable* field5 = AddReflectedField(cls, CStrId("rLightsLayer", true), &base::reflection::TypeObject<CActorLayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    field4->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &g_type_gameeditor_EPersistenceTarget, 1);
+    field4->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &g_type_gameeditor_EPersistenceTarget, 0);
+    DREAD_REFLECTED_FUNCTION_OF("_rLightsLayer_GetterFunction", &g_type_CActorLayer, ByReference, fn_71011a4aa4);
+    CVariable* field5 = AddReflectedField(cls, CStrId("rLightsLayer", true), &g_type_CActorLayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field5->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Lights"));
-    field5->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 1);
-    field5->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 0);
-    CVariable* field6 = AddReflectedField(cls, CStrId("vLayerFiles", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x278, -1, -1);
-    field6->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 0);
+    field5->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &g_type_gameeditor_EPersistenceTarget, 1);
+    field5->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &g_type_gameeditor_EPersistenceTarget, 0);
+    CVariable* field6 = AddReflectedField(cls, CStrId("vLayerFiles", true), &g_type_CRntVector_CStrId, 0x278, -1, -1);
+    field6->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &g_type_gameeditor_EPersistenceTarget, 0);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

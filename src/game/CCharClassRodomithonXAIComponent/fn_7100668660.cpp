@@ -17,7 +17,7 @@ struct UnkStatics_7100668660 {
 extern UnkStatics_7100668660 g_unk_71726fe6f8 __attribute__((visibility("hidden")));
 extern char g_unk_71726fdc18[];
 namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType, UnkEnumType>::object asm("g_unk_71726fdc20");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType, UnkEnumType>::object asm("g_type_CCharClassRodomithonXAIComponent_SFirePillarConfig_EType");
 void fn_7100665544(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100665338();
 extern char g_unk_71726fdd38[];
@@ -45,7 +45,7 @@ void fn_7100666628(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726fe138[];
 extern char g_unk_71726fe139[];
 void* fn_71006667ac();  // fn_71006667ac
-extern UnkEnumType g_unk_71726fe140;
+extern UnkEnumType g_type_CCharClassRodomithonXAIComponent_TVFirePillarConfigs;
 void fn_7100666888(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726fe2b0[];
 
@@ -79,9 +79,9 @@ void CCharClassRodomithonXAIComponent_InitStatics() {
     fn_710009ec00(g_unk_71726fe139, fn_71006667ac());
     {
         CStrId n("CCharClassRodomithonXAIComponent::TVFirePillarConfigs", true);
-        fn_7100666888(&g_unk_71726fe140, n, nullptr, nullptr);
+        fn_7100666888(&g_type_CCharClassRodomithonXAIComponent_TVFirePillarConfigs, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726fe140, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726fe2b0, &g_unk_71726fe140);
+    __cxa_atexit(fn_710009891c, &g_type_CCharClassRodomithonXAIComponent_TVFirePillarConfigs, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726fe2b0, &g_type_CCharClassRodomithonXAIComponent_TVFirePillarConfigs);
     InitId(&g_unk_71726fe6f8.field_0x20, "fire");
 }

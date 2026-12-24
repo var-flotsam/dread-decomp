@@ -21,8 +21,8 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CPlayerMovement::CTunablePlayerMovement
-base::reflection::CTypedValue fn_71010dce08(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010d6424(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunablePlayerMovement_InvokeGetter_iFocusMode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunablePlayerMovement_DescribeSetter_iFocusMode(CFunction* fn, const char* name);
 extern CPlayerMovement::CTunablePlayerMovement g_tunable_player_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -57,9 +57,9 @@ void CPlayerMovement::CTunablePlayerMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartFocusInOpticCamo", offsetof(CTunablePlayerMovement, fTimeToStartFocusInOpticCamo), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fFrozenDamage", offsetof(CTunablePlayerMovement, fFrozenDamage), (DefaultValue, 25.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToFrozenDamage", offsetof(CTunablePlayerMovement, fTimeToFrozenDamage), (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FUNCTION_OF("_iFocusMode_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71010dce08);
+    DREAD_REFLECTED_FUNCTION_OF("_iFocusMode_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CTunablePlayerMovement_InvokeGetter_iFocusMode);
     DREAD_REFLECTED_FUNCTION("_iFocusMode_SetterFunction")
-        fn_71010d6424(fn, "_iFocusMode_SetterFunction");
+        CTunablePlayerMovement_DescribeSetter_iFocusMode(fn, "_iFocusMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iFocusMode", (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(f32, "fParkourMinAdaptiveAnticipationFactor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_player_movement, "Player");

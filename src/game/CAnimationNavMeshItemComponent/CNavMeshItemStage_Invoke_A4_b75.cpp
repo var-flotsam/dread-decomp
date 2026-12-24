@@ -38,10 +38,10 @@ static inline UnkReflValue InvokeStage(char* obj, UnkReflValue* const* values) {
     return refl_EmptyValue();
 }
 
-UnkReflValue fn_71009b84d0(void*, char* obj, UnkReflValue* const* values) {
+UnkReflValue CAnimationNavMeshItemComponent_InvokeAddStageColliderWithOffSet(void*, char* obj, UnkReflValue* const* values) {
     return InvokeStage<fn_71009b8664>(obj, values);
 }
 
-UnkReflValue fn_71009bd120(void*, char* obj, UnkReflValue* const* values) {
+UnkReflValue CLogicPathNavMeshItemComponent_InvokeAddStageColliderWithOffSet(void*, char* obj, UnkReflValue* const* values) {
     return InvokeStage<fn_71009bd2b4>(obj, values);
 }

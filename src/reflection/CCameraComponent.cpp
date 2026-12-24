@@ -17,74 +17,73 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CCameraComponent.h"
 #include "base/reflection/ValueOps.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCameraComponent
-base::reflection::CTypedValue fn_71010e70d0(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_71010e711c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e0ce0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010e7218(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e0e5c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010e7314(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e0fd8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010e73a4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e1154(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010e7434(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e12d0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010e74c4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e144c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010e7828(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010e7554(CFunction* fn);
-void fn_71010e15c8(CFunction* fn, const char* name);
-void fn_71010e167c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_m_fCurrentInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_vCurrentPos(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCameraComponent_DescribeSetter_vCurrentPos(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_vCurrentDir(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCameraComponent_DescribeSetter_vCurrentDir(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_m_fDefaultInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCameraComponent_DescribeSetter_m_fDefaultInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_m_fCurrentInterpChangeSpeed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCameraComponent_DescribeSetter_m_fCurrentInterpChangeSpeed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_m_fDefaultNear(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCameraComponent_DescribeSetter_m_fDefaultNear(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCameraComponent_InvokeGetter_m_fDefaultFar(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCameraComponent_DescribeSetter_m_fDefaultFar(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CCameraComponent_InvokeSetLogicCameraParams(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CRntString_bool(CFunction* fn);
+void CCameraComponent_DescribeGetLogicCameraController(CFunction* fn, const char* name);
+void CCameraComponent_DescribeGetCtrl(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCameraComponent::refl_AddAttributes(CClass*) {}
 void CCameraComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71010e70d0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fCurrentInterp);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(f32, "fCurrentInterp", (Description, base::global::CRntString("Current interpolation speed")), (EditorModeDataFlow, 2), (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_vCurrentPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_71010e711c);
+    DREAD_REFLECTED_FUNCTION_OF("_vCurrentPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CCameraComponent_InvokeGetter_vCurrentPos);
     DREAD_REFLECTED_FUNCTION("_vCurrentPos_SetterFunction")
-        fn_71010e0ce0(fn, "_vCurrentPos_SetterFunction");
+        CCameraComponent_DescribeSetter_vCurrentPos(fn, "_vCurrentPos_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCurrentPos", (Description, base::global::CRntString("Current position")), (EditorModeDataFlow, 3));
-    DREAD_REFLECTED_FUNCTION_OF("_vCurrentDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_71010e7218);
+    DREAD_REFLECTED_FUNCTION_OF("_vCurrentDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CCameraComponent_InvokeGetter_vCurrentDir);
     DREAD_REFLECTED_FUNCTION("_vCurrentDir_SetterFunction")
-        fn_71010e0e5c(fn, "_vCurrentDir_SetterFunction");
+        CCameraComponent_DescribeSetter_vCurrentDir(fn, "_vCurrentDir_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCurrentDir", (Description, base::global::CRntString("Current direction")), (EditorModeDataFlow, 3));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71010e7314);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fDefaultInterp);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultInterp_SetterFunction")
-        fn_71010e0fd8(fn, "_m_fDefaultInterp_SetterFunction");
+        CCameraComponent_DescribeSetter_m_fDefaultInterp(fn, "_m_fDefaultInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDefaultInterp", (DefaultValue, 10.0f), (Description, "Default interpolation speed"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentInterpChangeSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71010e73a4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentInterpChangeSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fCurrentInterpChangeSpeed);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentInterpChangeSpeed_SetterFunction")
-        fn_71010e1154(fn, "_m_fCurrentInterpChangeSpeed_SetterFunction");
+        CCameraComponent_DescribeSetter_m_fCurrentInterpChangeSpeed(fn, "_m_fCurrentInterpChangeSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCurrentInterpChangeSpeed", (DefaultValue, -1.0f), (Description, "Current interpolation change speed"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultNear_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71010e7434);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultNear_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fDefaultNear);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultNear_SetterFunction")
-        fn_71010e12d0(fn, "_m_fDefaultNear_SetterFunction");
+        CCameraComponent_DescribeSetter_m_fDefaultNear(fn, "_m_fDefaultNear_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDefaultNear", (Persistence, 0), (EditorVisible, false), (DefaultValue, 100.0f), (Description, "Default near plane dist"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultFar_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71010e74c4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultFar_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCameraComponent_InvokeGetter_m_fDefaultFar);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultFar_SetterFunction")
-        fn_71010e144c(fn, "_m_fDefaultFar_SetterFunction");
+        CCameraComponent_DescribeSetter_m_fDefaultFar(fn, "_m_fDefaultFar_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDefaultFar", (Persistence, 0), (EditorVisible, false), (DefaultValue, 60000.0f), (Description, "Default far plane dist"));
     DREAD_REFLECTED_FUNCTION("SetLogicCameraParams") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetLogicCameraParams", &base::reflection::TypeObject<void>::object, ByValue, fn_71010e7828);
-        fn_71010e7554(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetLogicCameraParams", &g_type_void, ByValue, CCameraComponent_InvokeSetLogicCameraParams);
+        CFunction_AddParameters_CRntString_bool(fn);
     }
     DREAD_REFLECTED_FUNCTION("GetLogicCameraController") {
-        fn_71010e15c8(fn, "GetLogicCameraController");
+        CCameraComponent_DescribeGetLogicCameraController(fn, "GetLogicCameraController");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FIELD(bool, "bIgnoreSlomo", offsetof(CCameraComponent, bIgnoreSlomo));
     DREAD_REFLECTED_FUNCTION("GetCtrl")
-        fn_71010e167c(fn, "GetCtrl");
+        CCameraComponent_DescribeGetCtrl(fn, "GetCtrl");
 }
 bool CCameraComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCameraComponent::refl_Hash() { return -1; }

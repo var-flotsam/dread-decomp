@@ -22,7 +22,7 @@ extern char g_unk_71726fede9[];
 extern UnkTunable g_tunable_char_class_rodotuk_ai_component;
 extern void* g_unk_7101a5dc20[];
 namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType, UnkEnumType>::object asm("g_unk_71726fee48");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType, UnkEnumType>::object asm("g_type_CCharClassRodotukAIComponent_SAbsorbConfig_EType");
 void fn_710066e054(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710066de48();
 extern char g_unk_71726fef60[];
@@ -50,7 +50,7 @@ void fn_710066f654(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726ff360[];
 extern char g_unk_71726ff361[];
 void* fn_710066f7d8();  // fn_710066f7d8
-extern UnkEnumType g_unk_71726ff368;
+extern UnkEnumType g_type_CCharClassRodotukAIComponent_TVAbsorbConfigs;
 void fn_710066f8b4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726ff4d8[];
 
@@ -87,8 +87,8 @@ void CCharClassRodotukAIComponent_InitStatics() {
     fn_710009ec00(g_unk_71726ff361, fn_710066f7d8());
     {
         CStrId n("CCharClassRodotukAIComponent::TVAbsorbConfigs", true);
-        fn_710066f8b4(&g_unk_71726ff368, n, nullptr, nullptr);
+        fn_710066f8b4(&g_type_CCharClassRodotukAIComponent_TVAbsorbConfigs, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726ff368, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726ff4d8, &g_unk_71726ff368);
+    __cxa_atexit(fn_710009891c, &g_type_CCharClassRodotukAIComponent_TVAbsorbConfigs, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726ff4d8, &g_type_CCharClassRodotukAIComponent_TVAbsorbConfigs);
 }

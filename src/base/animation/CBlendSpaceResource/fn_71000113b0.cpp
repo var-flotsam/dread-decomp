@@ -34,7 +34,7 @@ extern char g_unk_7101d4be79;
 extern UnkReflType g_unk_7101d4be80;
 extern char g_unk_7101d4bfb8;
 extern char g_unk_7101d4bfb9;
-extern UnkReflType g_unk_7101d4bfc0;
+extern UnkReflType g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget;
 extern char g_unk_7101d4c130;
 extern char g_unk_7101d4c131;
 UnkReflType* fn_7100009838();
@@ -75,10 +75,10 @@ void CBlendSpaceResource_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7101d4bfb8, &g_unk_7101d4be80);
     fn_710009ec00(&g_unk_7101d4bfb9, fn_710000a4f4());
-    InitVector(&g_unk_7101d4bfc0,
+    InitVector(&g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget,
                "base::global::CRntVector<base::animation::CBlendSpaceResource::SBlendTarget>",
                fn_710000a5d0);
-    fn_710009ec00(&g_unk_7101d4c130, &g_unk_7101d4bfc0);
+    fn_710009ec00(&g_unk_7101d4c130, &g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget);
     fn_710000a7cc();
     fn_710009ec00(&g_unk_7101d4c131, const_cast<base::reflection::CType*>(&g_unk_7101d4cfb0));
     {

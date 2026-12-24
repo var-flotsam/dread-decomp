@@ -29,7 +29,7 @@ struct UnkStatics_710070f4d0 {
 };
 extern UnkStatics_710070f4d0 g_unk_717270e130 __attribute__((visibility("hidden")));
 namespace CAnimationPrefix::SPrefix { enum class Enum : u32; }
-template <> UnkEnumType base::reflection::TypeObject<CAnimationPrefix::SPrefix::Enum, UnkEnumType>::object asm("g_unk_717270dfd0");
+template <> UnkEnumType base::reflection::TypeObject<CAnimationPrefix::SPrefix::Enum, UnkEnumType>::object asm("g_type_CAnimationPrefix_SPrefix_Enum");
 void fn_710070ef18(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710070e70c();
 extern char g_unk_717270e0e8[];

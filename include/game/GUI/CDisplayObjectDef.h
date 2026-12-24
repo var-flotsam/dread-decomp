@@ -37,7 +37,7 @@ UnkReflType* fn_7100b061f0();
 UnkReflType* fn_7100b08378();  // base::reflection::refl_GetType<GUI::CDisplayObjectStateDef*>.
 extern UnkReflType g_unk_717275e200;
 extern UnkReflType g_unk_717275e340;
-extern UnkReflType g_unk_717275e480;
+extern UnkReflType g_type_CRntVector_GUI_CDisplayObjectDef_ptr;
 extern UnkTUHeaderFnsClass g_unk_717275ed68 __attribute__((visibility("hidden")));
 void fn_7100b062cc(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 s32 fn_7100b09720(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj);

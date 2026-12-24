@@ -23,7 +23,7 @@ static_assert(__builtin_offsetof(UnkStatics_l2740e0, field_0x80) == 0x80, "UnkSt
 extern UnkStatics_l2740e0 g_unk_71726a4350 __attribute__((visibility("hidden")));
 
 extern char g_unk_71726a39b0;
-extern base::reflection::CType g_unk_71726a39b8;
+extern base::reflection::CType g_type_navmesh_CFixedDynamicSmartLinkRule_SMask;
 extern char g_unk_71726a3af0;
 extern char g_unk_71726a3af1;
 extern char g_unk_71726a3af2;
@@ -66,8 +66,8 @@ void CFixedDynamicSmartLinkRule_InitStatics() {
 
     fn_710026d6d4();
     fn_710009ec00(&g_unk_71726a39b0, s.field_0x80);
-    InitClass(AsUnk(&g_unk_71726a39b8), "navmesh::CFixedDynamicSmartLinkRule::SMask", fn_710026d954, fn_710026d950);
-    fn_710009ec00(&g_unk_71726a3af0, &g_unk_71726a39b8);
+    InitClass(AsUnk(&g_type_navmesh_CFixedDynamicSmartLinkRule_SMask), "navmesh::CFixedDynamicSmartLinkRule::SMask", fn_710026d954, fn_710026d950);
+    fn_710009ec00(&g_unk_71726a3af0, &g_type_navmesh_CFixedDynamicSmartLinkRule_SMask);
     fn_710009ec00(&g_unk_71726a3af1, AsUnk(fn_710026dad8()));
     fn_710009ec00(&g_unk_71726a3af2, AsUnk(fn_710026dbb4()));
     InitClass(AsUnk(&g_unk_71726a3af8),

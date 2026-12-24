@@ -49,8 +49,8 @@ DREAD_REFLECTED_DECLARED_CLASS(CPowerBombGun, CSecondaryGun);
 const base::reflection::CClass* CPowerBombGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CPowerBombGun::CTunablePowerBomb
-base::reflection::CTypedValue fn_7100856ee4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008560b4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunablePowerBomb_InvokeGetter_sDamageSource(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunablePowerBomb_DescribeSetter_sDamageSource(CFunction* fn, const char* name);
 extern CPowerBombGun::CTunablePowerBomb g_tunable_power_bomb;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -62,9 +62,9 @@ void CPowerBombGun::CTunablePowerBomb::refl_AddFields(CClass* cls) {
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunablePowerBomb, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
-    DREAD_REFLECTED_FUNCTION_OF("_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, fn_7100856ee4);
+    DREAD_REFLECTED_FUNCTION_OF("_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, CTunablePowerBomb_InvokeGetter_sDamageSource);
     DREAD_REFLECTED_FUNCTION("_sDamageSource_SetterFunction")
-        fn_71008560b4(fn, "_sDamageSource_SetterFunction");
+        CTunablePowerBomb_DescribeSetter_sDamageSource(fn, "_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource", (DefaultValue, base::global::CRntString(base::global::CRntString::Empty())), (Description, base::global::CRntString("Source of the damage to be dealt")));
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunablePowerBomb, fHeat), (DefaultValue, 0.7f), (Description, "Maximun damage to the shield"));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_power_bomb, "");

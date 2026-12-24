@@ -20,7 +20,7 @@ struct UnkStatics_7100a3c7a0 {
 extern UnkStatics_7100a3c7a0 g_unk_71727492d8 __attribute__((visibility("hidden")));
 
 enum class eDoorStateLogicAction : s32;
-template <> UnkEnumType base::reflection::TypeObject<eDoorStateLogicAction, UnkEnumType>::object asm("g_unk_7172748800");
+template <> UnkEnumType base::reflection::TypeObject<eDoorStateLogicAction, UnkEnumType>::object asm("g_type_eDoorStateLogicAction");
 void fn_7100a37aac(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100a378a0(void* e);
 extern char g_unk_7172748918[];
@@ -28,7 +28,7 @@ extern TypeConverter g_unk_7172748920;
 extern TypeConverter g_unk_7172748940;
 void fn_7100a3975c(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a39768(void* dst, const void* src) __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_7172748960;
+extern UnkEnumType g_type_DoorStateInfo;
 void fn_7100a37c2c(base::reflection::CClass* cls);
 void fn_7100a37dcc(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(base::reflection::CClass*), void*);
 extern char g_unk_7172748a98[];
@@ -50,7 +50,7 @@ void fn_7100a38a70(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_7172748d18[];
 extern char g_unk_7172748d19[];
 UnkEnumType* fn_7100a38bf4();
-extern UnkEnumType g_unk_7172748d20;
+extern UnkEnumType g_type_CRntVector_DoorStateInfo;
 void fn_7100a38cd0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172748e90[];
 extern char g_unk_7172748e91[];
@@ -61,10 +61,10 @@ void CChangeStateDoorsLogicAction_InitStatics() {
              &g_unk_7172748920, fn_7100a3975c, &g_unk_7172748940, fn_7100a39768);
     {
         CStrId n("DoorStateInfo", true);
-        fn_7100a37dcc(&g_unk_7172748960, n, nullptr, nullptr, fn_7100a37c2c, nullptr);
+        fn_7100a37dcc(&g_type_DoorStateInfo, n, nullptr, nullptr, fn_7100a37c2c, nullptr);
     }
-    fn_7100000250(fn_7100096604, &g_unk_7172748960, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172748a98, &g_unk_7172748960);
+    fn_7100000250(fn_7100096604, &g_type_DoorStateInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172748a98, &g_type_DoorStateInfo);
     fn_710009ec00(g_unk_7172748a99, fn_7100a37f50());
     fn_710009ec00(g_unk_7172748a9a, fn_7100a3802c());
     {
@@ -87,10 +87,10 @@ void CChangeStateDoorsLogicAction_InitStatics() {
     fn_710009ec00(g_unk_7172748d19, fn_7100a38bf4());
     {
         CStrId n("base::global::CRntVector<DoorStateInfo>", true);
-        fn_7100a38cd0(&g_unk_7172748d20, n, nullptr, nullptr);
+        fn_7100a38cd0(&g_type_CRntVector_DoorStateInfo, n, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_7172748d20, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172748e90, &g_unk_7172748d20);
+    fn_7100000250(fn_710009891c, &g_type_CRntVector_DoorStateInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172748e90, &g_type_CRntVector_DoorStateInfo);
     fn_7100a38ec8();
     fn_710009ec00(g_unk_7172748e91, g_unk_71727492d8.field_0x20);
 }

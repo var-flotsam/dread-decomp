@@ -41,8 +41,8 @@ DREAD_REFLECTED_DECLARED_CLASS(CLockOnMissileGun, CMissileBaseGun);
 const base::reflection::CClass* CLockOnMissileGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CLockOnMissileGun::CTunableLockOnMissile
-base::reflection::CTypedValue fn_710084db80(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710084c724(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableLockOnMissile_InvokeGetter_sDamageSource(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableLockOnMissile_DescribeSetter_sDamageSource(CFunction* fn, const char* name);
 extern CLockOnMissileGun::CTunableLockOnMissile g_tunable_lock_on_missile;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -54,9 +54,9 @@ void CLockOnMissileGun::CTunableLockOnMissile::refl_AddFields(CClass* cls) {
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableLockOnMissile, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
-    DREAD_REFLECTED_FUNCTION_OF("_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710084db80);
+    DREAD_REFLECTED_FUNCTION_OF("_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CTunableLockOnMissile_InvokeGetter_sDamageSource);
     DREAD_REFLECTED_FUNCTION("_sDamageSource_SetterFunction")
-        fn_710084c724(fn, "_sDamageSource_SetterFunction");
+        CTunableLockOnMissile_DescribeSetter_sDamageSource(fn, "_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDamageSource", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Source of the damage to be dealt"));
     DREAD_REFLECTED_FIELD(s32, "iMissilesPerShot", offsetof(CTunableLockOnMissile, iMissilesPerShot), (DefaultValue, 3));
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunableLockOnMissile, fHeat), (DefaultValue, 0.75f), (Description, "Maximun damage to the shield"));

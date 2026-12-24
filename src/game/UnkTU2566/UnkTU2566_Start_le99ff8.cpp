@@ -298,7 +298,7 @@ struct base::reflection::UnkFieldTraits<UnkHistoryTag_le99ff8> {
 };
 template <>
 struct base::reflection::UnkFieldTraits<UnkHiddenKindsTag_le99ff8> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 template <>
 struct base::reflection::UnkFieldTraits<UnkTutorialsTag_le99ff8> {
@@ -362,7 +362,7 @@ static inline void StoreBounds_le99ff8(CBlackboard* blackboard, const UnkSubId_7
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, g_unk_71727cc990)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue value;
-            value.type = reinterpret_cast<const CType*>(g_unk_7108b6d530);
+            value.type = reinterpret_cast<const CType*>(g_type_base_spatial_CAABox2D);
             value.value = rect;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CStrId*>(&name.id)), &value);
         }

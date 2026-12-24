@@ -33,7 +33,7 @@ extern TypeConverter g_unk_717270a2d8;
 void fn_71006daccc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71006dacd8(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CCharClassVulkranAIComponent { enum class ESubspecies : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassVulkranAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_717270a2f8");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassVulkranAIComponent::ESubspecies, UnkEnumType>::object asm("g_type_CCharClassVulkranAIComponent_ESubspecies");
 void fn_71006da4c4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006da378();
 extern char g_unk_717270a410[];

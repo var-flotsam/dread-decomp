@@ -77,7 +77,7 @@ __attribute__((disable_tail_calls)) const CType* fn_7100094cf0(u32 id) {
         type = base::reflection::ValueType<base::math::CVector2D>();
         break;
     case 0x61:
-        type = &g_unk_7101d4dad8;
+        type = &g_type_base_core_AssetID;
         break;
     }
     return type;

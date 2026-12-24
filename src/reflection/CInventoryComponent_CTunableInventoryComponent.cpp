@@ -22,8 +22,8 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CInventoryComponent::CTunableInventoryComponent
-base::reflection::CTypedValue fn_7101149248(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710113ff7c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableInventoryComponent_InvokeGetter_iMaxNumMissiles(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableInventoryComponent_DescribeSetter_iMaxNumMissiles(CFunction* fn, const char* name);
 extern CInventoryComponent::CTunableInventoryComponent g_tunable_inventory_component;
 void CInventoryComponent::CTunableInventoryComponent::refl_AddAttributes(CClass*) {}
 void CInventoryComponent::CTunableInventoryComponent::refl_AddFields(CClass* cls) {
@@ -32,9 +32,9 @@ void CInventoryComponent::CTunableInventoryComponent::refl_AddFields(CClass* cls
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FUNCTION_OF("_iMaxNumMissiles_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7101149248);
+    DREAD_REFLECTED_FUNCTION_OF("_iMaxNumMissiles_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CTunableInventoryComponent_InvokeGetter_iMaxNumMissiles);
     DREAD_REFLECTED_FUNCTION("_iMaxNumMissiles_SetterFunction")
-        fn_710113ff7c(fn, "_iMaxNumMissiles_SetterFunction");
+        CTunableInventoryComponent_DescribeSetter_iMaxNumMissiles(fn, "_iMaxNumMissiles_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iMaxNumMissiles", (DefaultValue, 100), (ShowInConfig, true), (Description, "Max missiles"), (MinValueI, 0), (MaxValueI, 500), (ControlIntStep, 1), (InternalTag, "General"));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_inventory_component, "");
 }
@@ -62,22 +62,22 @@ DREAD_REFLECTED_DECLARED_CLASS(CInventoryComponent::CTunableInventoryComponent, 
 const base::reflection::CClass* CInventoryComponent::CTunableInventoryComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CInventoryComponent
-void fn_7101140d84(CFunction* fn, const char* name);
-void fn_7101140f00(CFunction* fn, const char* name);
-void fn_7101140fb4(CFunction* fn, const char* name);
+void CInventoryComponent_DescribeBindToGameBlackboard(CFunction* fn, const char* name);
+void CInventoryComponent_DescribeSetItemAmount(CFunction* fn, const char* name);
+void CInventoryComponent_DescribeGetItemAmount(CFunction* fn, const char* name);
 void CInventoryComponent::refl_AddAttributes(CClass*) {}
 void CInventoryComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("BindToGameBlackboard") {
-        fn_7101140d84(fn, "BindToGameBlackboard");
+        CInventoryComponent_DescribeBindToGameBlackboard(fn, "BindToGameBlackboard");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Bind an inventory component to a blackboard section");
     }
     DREAD_REFLECTED_FUNCTION("SetItemAmount") {
-        fn_7101140f00(fn, "SetItemAmount");
+        CInventoryComponent_DescribeSetItemAmount(fn, "SetItemAmount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Item Amount"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("GetItemAmount")
-        fn_7101140fb4(fn, "GetItemAmount");
+        CInventoryComponent_DescribeGetItemAmount(fn, "GetItemAmount");
 }
 bool CInventoryComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CInventoryComponent::refl_Hash() { return -1; }

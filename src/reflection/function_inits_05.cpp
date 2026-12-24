@@ -8,14 +8,13 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/reflection/ReflectedFields.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_71011fdfc4(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71011fe074(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71011fe160(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -23,32 +22,32 @@ base::reflection::CTypedValue fn_71011fe24c(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71011fe338(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71011fe48c(void* data, void* object, base::reflection::FunctionArguments* args);
 
-void fn_71011fc188(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fdfc4);
+void CSpriteGrid_DescribeSetter_CellDefaultSpriteSheetItem(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71011fdfc4);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }
 
-void fn_71011fc304(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fe074);
+void CSpriteGrid_DescribeSetter_GridSizeX(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71011fe074);
     fn->params.PushBack(&base::reflection::PrimitiveType<int>::Get());
 }
 
-void fn_71011fc480(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fe160);
+void CSpriteGrid_DescribeSetter_GridSizeY(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71011fe160);
     fn->params.PushBack(&base::reflection::PrimitiveType<int>::Get());
 }
 
-void fn_71011fc5fc(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fe24c);
+void CSpriteGrid_DescribeSetter_CellSizeX(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71011fe24c);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71011fc778(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fe338);
+void CSpriteGrid_DescribeSetter_CellSizeY(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71011fe338);
     fn->params.PushBack(&base::reflection::PrimitiveType<float>::Get());
 }
 
-void fn_71011fc8f4(CFunction* fn, const char* name) {
-    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fe48c);
+void CSpriteGrid_DescribeSetter_BlendMode(CFunction* fn, const char* name) {
+    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_type_void, ByValue, fn_71011fe48c);
     fn->params.PushBack(&base::reflection::PrimitiveType<base::global::CStrId>::Get());
 }

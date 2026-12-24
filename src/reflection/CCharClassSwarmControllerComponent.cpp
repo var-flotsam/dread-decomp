@@ -21,40 +21,40 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CCharClassSwarmControllerComponent
-base::reflection::CTypedValue fn_7100737778(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100736400(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100737808(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710073657c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100737898(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007366f8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100737928(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100736874(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007379b8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007369f0(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassSwarmControllerComponent_InvokeGetter_m_fMinTimeInNode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassSwarmControllerComponent_DescribeSetter_m_fMinTimeInNode(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassSwarmControllerComponent_InvokeGetter_m_fTimeInNodeRandomness(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassSwarmControllerComponent_DescribeSetter_m_fTimeInNodeRandomness(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassSwarmControllerComponent_InvokeGetter_m_fTargetChangeProbability(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassSwarmControllerComponent_DescribeSetter_m_fTargetChangeProbability(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassSwarmControllerComponent_InvokeGetter_m_fAttackPathOffset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassSwarmControllerComponent_DescribeSetter_m_fAttackPathOffset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassSwarmControllerComponent_InvokeGetter_m_iMaxChangingTargetSimul(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassSwarmControllerComponent_DescribeSetter_m_iMaxChangingTargetSimul(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSwarmControllerComponent::refl_AddAttributes(CClass*) {}
 void CCharClassSwarmControllerComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMinTimeInNode_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100737778);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMinTimeInNode_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassSwarmControllerComponent_InvokeGetter_m_fMinTimeInNode);
     DREAD_REFLECTED_FUNCTION("_m_fMinTimeInNode_SetterFunction")
-        fn_7100736400(fn, "_m_fMinTimeInNode_SetterFunction");
+        CCharClassSwarmControllerComponent_DescribeSetter_m_fMinTimeInNode(fn, "_m_fMinTimeInNode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinTimeInNode", (DefaultValue, 2.0f), (Description, "Minimum time waiting in a node [2]"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fTimeInNodeRandomness_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100737808);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fTimeInNodeRandomness_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassSwarmControllerComponent_InvokeGetter_m_fTimeInNodeRandomness);
     DREAD_REFLECTED_FUNCTION("_m_fTimeInNodeRandomness_SetterFunction")
-        fn_710073657c(fn, "_m_fTimeInNodeRandomness_SetterFunction");
+        CCharClassSwarmControllerComponent_DescribeSetter_m_fTimeInNodeRandomness(fn, "_m_fTimeInNodeRandomness_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fTimeInNodeRandomness", (DefaultValue, 2.0f), (Description, "Minimum time waiting in a node [2]"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fTargetChangeProbability_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100737898);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fTargetChangeProbability_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassSwarmControllerComponent_InvokeGetter_m_fTargetChangeProbability);
     DREAD_REFLECTED_FUNCTION("_m_fTargetChangeProbability_SetterFunction")
-        fn_71007366f8(fn, "_m_fTargetChangeProbability_SetterFunction");
+        CCharClassSwarmControllerComponent_DescribeSetter_m_fTargetChangeProbability(fn, "_m_fTargetChangeProbability_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fTargetChangeProbability", (DefaultValue, 0.01f), (Description, "Probability of traveling to another node [.01]"));
     DREAD_REFLECTED_FIELD(CStrId, "sIndividualLife", offsetof(CCharClassSwarmControllerComponent, sIndividualLife), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Life of each individual of groups [1]"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fAttackPathOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100737928);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fAttackPathOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassSwarmControllerComponent_InvokeGetter_m_fAttackPathOffset);
     DREAD_REFLECTED_FUNCTION("_m_fAttackPathOffset_SetterFunction")
-        fn_7100736874(fn, "_m_fAttackPathOffset_SetterFunction");
+        CCharClassSwarmControllerComponent_DescribeSetter_m_fAttackPathOffset(fn, "_m_fAttackPathOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttackPathOffset", (DefaultValue, 1.0f), (Description, "Offset used to check if Samus is above the attack path [0]"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_iMaxChangingTargetSimul_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71007379b8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_iMaxChangingTargetSimul_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CCharClassSwarmControllerComponent_InvokeGetter_m_iMaxChangingTargetSimul);
     DREAD_REFLECTED_FUNCTION("_m_iMaxChangingTargetSimul_SetterFunction")
-        fn_71007369f0(fn, "_m_iMaxChangingTargetSimul_SetterFunction");
+        CCharClassSwarmControllerComponent_DescribeSetter_m_iMaxChangingTargetSimul(fn, "_m_iMaxChangingTargetSimul_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iMaxChangingTargetSimul", (DefaultValue, 3), (Description, "Max number of groups traveling to another node simultaneously [3]"));
     DREAD_REFLECTED_FIELD(bool, "bWantsSpiraling", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bWantsJellyfishMovement", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));

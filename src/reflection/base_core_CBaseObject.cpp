@@ -9,21 +9,20 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/base/core/CBaseObject.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/base/core/CBaseObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // base::core::CBaseObject
-base::reflection::CTypedValue fn_7100024edc(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CBaseObject_InvokePrintTypeLists(void* data, void* object, base::reflection::FunctionArguments* args);
 void base::core::CBaseObject::refl_AddAttributes(CClass*) {}
 void base::core::CBaseObject::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("PrintTypeLists") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("PrintTypeLists", &base::reflection::TypeObject<void>::object, ByValue, fn_7100024edc);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("PrintTypeLists", &g_type_void, ByValue, CBaseObject_InvokePrintTypeLists);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Print type vars");
     }
 }

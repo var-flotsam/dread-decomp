@@ -16,7 +16,7 @@ struct UnkStatics_7100a9a600 {
 };
 extern UnkStatics_7100a9a600 g_unk_7172752d18 __attribute__((visibility("hidden")));
 enum class ETrainDirection : s32;
-template <> UnkEnumType base::reflection::TypeObject<ETrainDirection, UnkEnumType>::object asm("g_unk_7172752bb0");
+template <> UnkEnumType base::reflection::TypeObject<ETrainDirection, UnkEnumType>::object asm("g_type_ETrainDirection");
 void fn_710042fd24(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a98a00();
 extern char g_unk_7172752cc8[];

@@ -10,17 +10,15 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassTimelineComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassTimelineComponent.h"
-namespace base::global::timeline { struct TLayers; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::timeline::TLayers>::object asm("g_unk_7101d580f0");
 
 // CCharClassTimelineComponent
+extern base::reflection::CType g_type_timeline_TLayers;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassTimelineComponent::refl_AddAttributes(CClass*) {}
@@ -29,8 +27,8 @@ void CCharClassTimelineComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CTimelineComponent::ENextPolicy", "eNextPolicy", offsetof(CCharClassTimelineComponent, eNextPolicy), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(f32, "fMinDelayTime", offsetof(CCharClassTimelineComponent, fMinDelayTime), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxDelayTime", offsetof(CCharClassTimelineComponent, fMaxDelayTime), (DefaultValue, 0.0f));
-    CVariable* field4 = AddReflectedField(cls, CStrId("eLayerInFrustumToLaunchInRandomDelayPolicy", true), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, 0x70, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, s32(base::global::timeline::NoLayers().bits));
+    CVariable* field4 = AddReflectedField(cls, CStrId("eLayerInFrustumToLaunchInRandomDelayPolicy", true), &g_type_timeline_TLayers, 0x70, -1, -1);
+    field4->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_timeline_TLayers, s32(base::global::timeline::NoLayers().bits));
 }
 bool CCharClassTimelineComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassTimelineComponent::refl_Hash() { return -1; }

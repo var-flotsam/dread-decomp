@@ -20,79 +20,79 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassModifyColliderStateBaseTrack
-base::reflection::CTypedValue fn_7100d206e4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1dcc4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d207f4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1de40(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d2089c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1dfbc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d209ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1e138(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20a54(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1e2b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20b64(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1e430(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20c0c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1e5ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20d1c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1e728(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20dc4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1e8a4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20ed4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1ea20(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d20f7c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1eb9c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d2108c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d1ed18(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersDisabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersDisabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersDisabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersDisabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersEnabled2(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersEnabled2(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersEnabled2(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersEnabled2(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersDisabled2(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersDisabled2(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersDisabled2(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersDisabled2(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersEnabled3(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersEnabled3(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersEnabled3(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersEnabled3(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersDisabled3(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersDisabled3(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersDisabled3(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersDisabled3(CFunction* fn, const char* name);
 void CCharClassModifyColliderStateBaseTrack::refl_AddAttributes(CClass*) {}
 void CCharClassModifyColliderStateBaseTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d206e4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersEnabled);
     DREAD_REFLECTED_FUNCTION("_m_sCollidersEnabled_SetterFunction")
-        fn_7100d1dcc4(fn, "_m_sCollidersEnabled_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersEnabled(fn, "_m_sCollidersEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollidersEnabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Colliders Enabled"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d207f4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersEnabled);
     DREAD_REFLECTED_FUNCTION("_m_sLayersEnabled_SetterFunction")
-        fn_7100d1de40(fn, "_m_sLayersEnabled_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersEnabled(fn, "_m_sLayersEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLayersEnabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Layers Enabled"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersDisabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d2089c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersDisabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersDisabled);
     DREAD_REFLECTED_FUNCTION("_m_sCollidersDisabled_SetterFunction")
-        fn_7100d1dfbc(fn, "_m_sCollidersDisabled_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersDisabled(fn, "_m_sCollidersDisabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollidersDisabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Colliders Disabled"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersDisabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d209ac);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersDisabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersDisabled);
     DREAD_REFLECTED_FUNCTION("_m_sLayersDisabled_SetterFunction")
-        fn_7100d1e138(fn, "_m_sLayersDisabled_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersDisabled(fn, "_m_sLayersDisabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLayersDisabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Layers Disabled"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersEnabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20a54);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersEnabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersEnabled2);
     DREAD_REFLECTED_FUNCTION("_m_sCollidersEnabled2_SetterFunction")
-        fn_7100d1e2b4(fn, "_m_sCollidersEnabled2_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersEnabled2(fn, "_m_sCollidersEnabled2_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollidersEnabled2", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Colliders Enabled2"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersEnabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20b64);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersEnabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersEnabled2);
     DREAD_REFLECTED_FUNCTION("_m_sLayersEnabled2_SetterFunction")
-        fn_7100d1e430(fn, "_m_sLayersEnabled2_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersEnabled2(fn, "_m_sLayersEnabled2_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLayersEnabled2", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Layers Enabled2"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersDisabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20c0c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersDisabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersDisabled2);
     DREAD_REFLECTED_FUNCTION("_m_sCollidersDisabled2_SetterFunction")
-        fn_7100d1e5ac(fn, "_m_sCollidersDisabled2_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersDisabled2(fn, "_m_sCollidersDisabled2_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollidersDisabled2", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Colliders Disabled2"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersDisabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20d1c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersDisabled2_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersDisabled2);
     DREAD_REFLECTED_FUNCTION("_m_sLayersDisabled2_SetterFunction")
-        fn_7100d1e728(fn, "_m_sLayersDisabled2_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersDisabled2(fn, "_m_sLayersDisabled2_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLayersDisabled2", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Layers Disabled2"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersEnabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20dc4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersEnabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersEnabled3);
     DREAD_REFLECTED_FUNCTION("_m_sCollidersEnabled3_SetterFunction")
-        fn_7100d1e8a4(fn, "_m_sCollidersEnabled3_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersEnabled3(fn, "_m_sCollidersEnabled3_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollidersEnabled3", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Colliders Enabled3"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersEnabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20ed4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersEnabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersEnabled3);
     DREAD_REFLECTED_FUNCTION("_m_sLayersEnabled3_SetterFunction")
-        fn_7100d1ea20(fn, "_m_sLayersEnabled3_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersEnabled3(fn, "_m_sLayersEnabled3_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLayersEnabled3", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Layers Enabled3"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersDisabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d20f7c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollidersDisabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sCollidersDisabled3);
     DREAD_REFLECTED_FUNCTION("_m_sCollidersDisabled3_SetterFunction")
-        fn_7100d1eb9c(fn, "_m_sCollidersDisabled3_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sCollidersDisabled3(fn, "_m_sCollidersDisabled3_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollidersDisabled3", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Colliders Disabled3"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersDisabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100d2108c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLayersDisabled3_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassModifyColliderStateBaseTrack_InvokeGetter_m_sLayersDisabled3);
     DREAD_REFLECTED_FUNCTION("_m_sLayersDisabled3_SetterFunction")
-        fn_7100d1ed18(fn, "_m_sLayersDisabled3_SetterFunction");
+        CCharClassModifyColliderStateBaseTrack_DescribeSetter_m_sLayersDisabled3(fn, "_m_sLayersDisabled3_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLayersDisabled3", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Layers Disabled3"));
 }
 bool CCharClassModifyColliderStateBaseTrack::refl_Equals(const void* a, const void* b) { return a == b; }

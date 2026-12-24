@@ -21,7 +21,7 @@ static_assert(__builtin_offsetof(UnkAudioPresetTU, preset_type) == 0x30, "layout
 
 extern UnkAudioPresetTU g_unk_71729fb320 __attribute__((visibility("hidden")));
 
-extern UnkReflType g_unk_71729f9fe8;
+extern UnkReflType g_type_sound_CAudioMaterial;
 extern char g_unk_71729fa120;
 extern char g_unk_71729fa121;
 extern char g_unk_71729fa122;
@@ -63,7 +63,7 @@ void fn_7101036094(UnkReflType* self, const CStrId& name, UnkReflType* base, voi
 void fn_7101035d10();
 UnkReflType* fn_7101036218();
 
-extern UnkReflType g_unk_71729fa4e8;
+extern UnkReflType g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial;
 extern char g_unk_71729fa658;
 extern char g_unk_71729fa659;
 extern char g_unk_71729fa65a;
@@ -82,8 +82,8 @@ void fn_710103cb70() {
     tu.field_0x20[1] = -1.0f;
     tu.field_0x28 = true;
 
-    InitClass(&g_unk_71729f9fe8, "sound::CAudioMaterial", fn_710102cf4c, fn_710102cba4);
-    fn_710009ec00(&g_unk_71729fa120, &g_unk_71729f9fe8);
+    InitClass(&g_type_sound_CAudioMaterial, "sound::CAudioMaterial", fn_710102cf4c, fn_710102cba4);
+    fn_710009ec00(&g_unk_71729fa120, &g_type_sound_CAudioMaterial);
     fn_710009ec00(&g_unk_71729fa121, fn_710102d244());
     fn_710009ec00(&g_unk_71729fa122, fn_710102d320());
 
@@ -113,11 +113,11 @@ void fn_710103cb70() {
     fn_710009ec00(&g_unk_71729fa4e0, &g_unk_71729fa3a8);
     fn_710009ec00(&g_unk_71729fa4e1, fn_7101036218());
 
-    InitVector(&g_unk_71729fa4e8,
+    InitVector(&g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial,
                "base::global::CArray<sound::CAudioMaterial, EnumClass<base::snd::EMaterial>::Count, "
                "base::snd::EMaterial>",
                fn_71010362f4);
-    fn_710009ec00(&g_unk_71729fa658, &g_unk_71729fa4e8);
+    fn_710009ec00(&g_unk_71729fa658, &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial);
     fn_710009ec00(&g_unk_71729fa659, fn_71010364ec());
     fn_710009ec00(&g_unk_71729fa65a, fn_71010365c8());
 }

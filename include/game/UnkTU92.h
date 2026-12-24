@@ -16,4 +16,4 @@ namespace base::serialization { enum class EDeserializeCollectionElementMode : s
 template <> UnkEnumInfo base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object asm("g_unk_7101d67c10");
 bool fn_71000ee9fc(void* reader, u32 flags, UnkReadArg_b0026* arg, const base::global::CStrId* name);
 namespace base::reflection { class CClass; }
-extern base::reflection::CClass g_unk_7101d67598;  // base::reflection::CVariable's class.
+extern base::reflection::CClass g_type_base_reflection_CVariable;  // base::reflection::CVariable's class.

@@ -25,87 +25,87 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // GUI::CLabel
-base::reflection::CTypedValue fn_71011ef99c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eaa68(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011efa60(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eabe4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011efb14(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ead60(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011efc28(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eaedc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011efd60(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb058(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011efe68(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb1d4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011effbc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb350(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f0110(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb4cc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f01c4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb648(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f0278(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb7c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f0364(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011eb940(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f0418(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ebabc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011f04cc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ebc38(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_Outline(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_Outline(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_IgnoreTextWidthAutosize(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_IgnoreTextWidthAutosize(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_Font(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_Font(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_EmbeddedSpritesSuffix(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_EmbeddedSpritesSuffix(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_Text(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_Text(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_TextAlignment(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_TextAlignment(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_TextVerticalAlignment(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_TextVerticalAlignment(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_MaxTextWidth(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_MaxTextWidth(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_MinCharWidth(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_MinCharWidth(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_CurrentPage(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_CurrentPage(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_MaxVisibleLines(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_MaxVisibleLines(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_MaxLinesPerPage(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_MaxLinesPerPage(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLabel_InvokeGetter_LineHeightOverride(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLabel_DescribeSetter_LineHeightOverride(CFunction* fn, const char* name);
 void GUI::CLabel::refl_AddAttributes(CClass*) {}
 void GUI::CLabel::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bApplyVerticalAlignment", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bSequentialTyping", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_Outline_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011ef99c);
+    DREAD_REFLECTED_FUNCTION_OF("_Outline_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CLabel_InvokeGetter_Outline);
     DREAD_REFLECTED_FUNCTION("_Outline_SetterFunction")
-        fn_71011eaa68(fn, "_Outline_SetterFunction");
+        CLabel_DescribeSetter_Outline(fn, "_Outline_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "Outline");
-    DREAD_REFLECTED_FUNCTION_OF("_IgnoreTextWidthAutosize_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011efa60);
+    DREAD_REFLECTED_FUNCTION_OF("_IgnoreTextWidthAutosize_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CLabel_InvokeGetter_IgnoreTextWidthAutosize);
     DREAD_REFLECTED_FUNCTION("_IgnoreTextWidthAutosize_SetterFunction")
-        fn_71011eabe4(fn, "_IgnoreTextWidthAutosize_SetterFunction");
+        CLabel_DescribeSetter_IgnoreTextWidthAutosize(fn, "_IgnoreTextWidthAutosize_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "IgnoreTextWidthAutosize");
-    DREAD_REFLECTED_FUNCTION_OF("_Font_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011efb14);
+    DREAD_REFLECTED_FUNCTION_OF("_Font_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CLabel_InvokeGetter_Font);
     DREAD_REFLECTED_FUNCTION("_Font_SetterFunction")
-        fn_71011ead60(fn, "_Font_SetterFunction");
+        CLabel_DescribeSetter_Font(fn, "_Font_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "Font");
-    DREAD_REFLECTED_FUNCTION_OF("_EmbeddedSpritesSuffix_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011efc28);
+    DREAD_REFLECTED_FUNCTION_OF("_EmbeddedSpritesSuffix_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CLabel_InvokeGetter_EmbeddedSpritesSuffix);
     DREAD_REFLECTED_FUNCTION("_EmbeddedSpritesSuffix_SetterFunction")
-        fn_71011eaedc(fn, "_EmbeddedSpritesSuffix_SetterFunction");
+        CLabel_DescribeSetter_EmbeddedSpritesSuffix(fn, "_EmbeddedSpritesSuffix_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "EmbeddedSpritesSuffix");
-    DREAD_REFLECTED_FUNCTION_OF("_Text_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByValue, fn_71011efd60);
+    DREAD_REFLECTED_FUNCTION_OF("_Text_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByValue, CLabel_InvokeGetter_Text);
     DREAD_REFLECTED_FUNCTION("_Text_SetterFunction")
-        fn_71011eb058(fn, "_Text_SetterFunction");
+        CLabel_DescribeSetter_Text(fn, "_Text_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "Text");
-    DREAD_REFLECTED_FUNCTION_OF("_TextAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011efe68);
+    DREAD_REFLECTED_FUNCTION_OF("_TextAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CLabel_InvokeGetter_TextAlignment);
     DREAD_REFLECTED_FUNCTION("_TextAlignment_SetterFunction")
-        fn_71011eb1d4(fn, "_TextAlignment_SetterFunction");
+        CLabel_DescribeSetter_TextAlignment(fn, "_TextAlignment_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "TextAlignment");
-    DREAD_REFLECTED_FUNCTION_OF("_TextVerticalAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011effbc);
+    DREAD_REFLECTED_FUNCTION_OF("_TextVerticalAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CLabel_InvokeGetter_TextVerticalAlignment);
     DREAD_REFLECTED_FUNCTION("_TextVerticalAlignment_SetterFunction")
-        fn_71011eb350(fn, "_TextVerticalAlignment_SetterFunction");
+        CLabel_DescribeSetter_TextVerticalAlignment(fn, "_TextVerticalAlignment_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "TextVerticalAlignment");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxTextWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f0110);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxTextWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CLabel_InvokeGetter_MaxTextWidth);
     DREAD_REFLECTED_FUNCTION("_MaxTextWidth_SetterFunction")
-        fn_71011eb4cc(fn, "_MaxTextWidth_SetterFunction");
+        CLabel_DescribeSetter_MaxTextWidth(fn, "_MaxTextWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "MaxTextWidth");
-    DREAD_REFLECTED_FUNCTION_OF("_MinCharWidth_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f01c4);
+    DREAD_REFLECTED_FUNCTION_OF("_MinCharWidth_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CLabel_InvokeGetter_MinCharWidth);
     DREAD_REFLECTED_FUNCTION("_MinCharWidth_SetterFunction")
-        fn_71011eb648(fn, "_MinCharWidth_SetterFunction");
+        CLabel_DescribeSetter_MinCharWidth(fn, "_MinCharWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "MinCharWidth");
-    DREAD_REFLECTED_FUNCTION_OF("_CurrentPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f0278);
+    DREAD_REFLECTED_FUNCTION_OF("_CurrentPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CLabel_InvokeGetter_CurrentPage);
     DREAD_REFLECTED_FUNCTION("_CurrentPage_SetterFunction")
-        fn_71011eb7c4(fn, "_CurrentPage_SetterFunction");
+        CLabel_DescribeSetter_CurrentPage(fn, "_CurrentPage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "CurrentPage");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxVisibleLines_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f0364);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxVisibleLines_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CLabel_InvokeGetter_MaxVisibleLines);
     DREAD_REFLECTED_FUNCTION("_MaxVisibleLines_SetterFunction")
-        fn_71011eb940(fn, "_MaxVisibleLines_SetterFunction");
+        CLabel_DescribeSetter_MaxVisibleLines(fn, "_MaxVisibleLines_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "MaxVisibleLines");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxLinesPerPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f0418);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxLinesPerPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CLabel_InvokeGetter_MaxLinesPerPage);
     DREAD_REFLECTED_FUNCTION("_MaxLinesPerPage_SetterFunction")
-        fn_71011ebabc(fn, "_MaxLinesPerPage_SetterFunction");
+        CLabel_DescribeSetter_MaxLinesPerPage(fn, "_MaxLinesPerPage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "MaxLinesPerPage");
-    DREAD_REFLECTED_FUNCTION_OF("_LineHeightOverride_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f04cc);
+    DREAD_REFLECTED_FUNCTION_OF("_LineHeightOverride_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CLabel_InvokeGetter_LineHeightOverride);
     DREAD_REFLECTED_FUNCTION("_LineHeightOverride_SetterFunction")
-        fn_71011ebc38(fn, "_LineHeightOverride_SetterFunction");
+        CLabel_DescribeSetter_LineHeightOverride(fn, "_LineHeightOverride_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "LineHeightOverride");
 }
 bool GUI::CLabel::refl_Equals(const void*, const void*) { return false; }

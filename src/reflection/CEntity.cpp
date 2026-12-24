@@ -15,65 +15,61 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CEntity.h"
-namespace gameeditor { enum class EEditorModeDataFlow : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-namespace base::spatial { class CAABox; }
-template <> base::reflection::CType base::reflection::TypeObject<base::spatial::CAABox>::object asm("g_unk_7108b6d3d0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CEntity
-base::reflection::CTypedValue fn_7100d823f4(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_7100d82448(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71000e8118(CVariable* field, u64 index);
-void fn_7100d71900(CFunction* fn, const char* name);
-void fn_7100d719b4(CFunction* fn, const char* name);
-void fn_7100d71a68(CFunction* fn, const char* name);
-void fn_7100d71b1c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d82864(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d826c8(CFunction* fn);
-void fn_7100d71c98(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_base_spatial_CAABox;
+base::reflection::CTypedValue CEntity_InvokeGetter_oBBox(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_gameeditor_EEditorModeDataFlow;
+extern base::reflection::CType g_type_base_serialization_EPersistence;
+base::reflection::CTypedValue CEntity_InvokeGetter_bIsInFrustum(void* data, void* object, base::reflection::FunctionArguments* args);
+void CVariable_SetGetterIndex(CVariable* field, u64 index);
+void CEntity_DescribePlayEntityLoop(CFunction* fn, const char* name);
+void CEntity_DescribeStopEntityLoop(CFunction* fn, const char* name);
+void CEntity_DescribeStopEntityLoopWithFade(CFunction* fn, const char* name);
+void CEntity_DescribeDelMeIn(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEntity_InvokeStartTimeline(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CName_bool(CFunction* fn);
+void CEntity_DescribeEndTimeline(CFunction* fn, const char* name);
 void CEntity::refl_AddAttributes(CClass*) {}
 void CEntity::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_oBBox_GetterFunction", &base::reflection::TypeObject<base::spatial::CAABox>::object, ByValue, fn_7100d823f4);
-    CVariable* field0 = AddReflectedField(cls, CStrId("oBBox", true), &base::reflection::TypeObject<base::spatial::CAABox>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_oBBox_GetterFunction", &g_type_base_spatial_CAABox, ByValue, CEntity_InvokeGetter_oBBox);
+    CVariable* field0 = AddReflectedField(cls, CStrId("oBBox", true), &g_type_base_spatial_CAABox, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlow(), 1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "Entity BBox");
     field0->attrs.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Bounding Box", true));
     field0->attrs.Add<bool>(base::reflection::attr::WidgetReadOnly(), true);
     DREAD_REFLECTED_FIELD(bool, "bIsInFrustum", 0xffffffff, (DisplayName, CStrId("Inside Frustum", true)), (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bIsInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d82448);
-    fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("bIsInFrustum")), cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CEntity_InvokeGetter_bIsInFrustum);
+    CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("bIsInFrustum")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("PlayEntityLoop") {
-        fn_7100d71900(fn, "PlayEntityLoop");
+        CEntity_DescribePlayEntityLoop(fn, "PlayEntityLoop");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("StopEntityLoop") {
-        fn_7100d719b4(fn, "StopEntityLoop");
+        CEntity_DescribeStopEntityLoop(fn, "StopEntityLoop");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("StopEntityLoopWithFade") {
-        fn_7100d71a68(fn, "StopEntityLoopWithFade");
+        CEntity_DescribeStopEntityLoopWithFade(fn, "StopEntityLoopWithFade");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("DelMeIn") {
-        fn_7100d71b1c(fn, "DelMeIn");
+        CEntity_DescribeDelMeIn(fn, "DelMeIn");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Deletes the entity after float seconds");
     }
     DREAD_REFLECTED_FUNCTION("StartTimeline") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartTimeline", &base::reflection::TypeObject<void>::object, ByValue, fn_7100d82864);
-        fn_7100d826c8(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartTimeline", &g_type_void, ByValue, CEntity_InvokeStartTimeline);
+        CFunction_AddParameters_CName_bool(fn);
     }
     DREAD_REFLECTED_FUNCTION("EndTimeline")
-        fn_7100d71c98(fn, "EndTimeline");
+        CEntity_DescribeEndTimeline(fn, "EndTimeline");
 }
 bool CEntity::refl_Equals(const void*, const void*) { return false; }
 s32 CEntity::refl_Hash() { return -1; }

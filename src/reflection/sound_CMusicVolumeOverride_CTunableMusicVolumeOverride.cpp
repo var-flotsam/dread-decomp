@@ -21,152 +21,152 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // sound::CMusicVolumeOverride::CTunableMusicVolumeOverride
-base::reflection::CTypedValue fn_710101a4b8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010113e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101a59c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101011564(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101a680(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010116e0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101a764(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101185c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101a848(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010119d8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101a92c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101011b54(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101aa10(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101011cd0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101aaf4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101011e4c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101abd8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101011fc8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101acbc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101012144(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101ada0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010122c0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101ae84(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101243c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101af68(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010125b8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b04c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101012734(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b130(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010128b0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b214(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101012a2c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b2f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101012ba8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b3dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101012d24(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b4c0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101012ea0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b5a4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101301c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b688(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013198(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b76c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013314(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b850(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013490(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101b934(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101360c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101ba18(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013788(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101bafc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013904(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101bbe0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013a80(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101bcc4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013bfc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101bda8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013d78(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101be8c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101013ef4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101bf70(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014070(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c054(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010141ec(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c138(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014368(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c21c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010144e4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c300(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014660(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c3e4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010147dc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c4c8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014958(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c5ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014ad4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c690(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014c50(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c774(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014dcc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c858(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101014f48(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101c93c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010150c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101ca20(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015240(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101cb04(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010153bc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101cbe8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015538(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101cccc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010156b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101cdb0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015830(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101ce94(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010159ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101cf78(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015b28(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d05c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015ca4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d140(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015e20(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d224(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101015f9c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d308(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016118(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d3ec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016294(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d4d0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016410(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d5b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101658c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d698(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016708(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d77c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016884(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d860(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016a00(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101d944(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016b7c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101da28(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016cf8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101db0c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016e74(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101dbf0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101016ff0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101dcd4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101716c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101ddb8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010172e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101de9c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101017464(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101df80(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010175e0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101e064(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710101775c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101e148(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010178d8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101e22c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101017a54(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101e310(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101017bd0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101e3f4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101017d4c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710101e4d8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101017ec8(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fTitleScreen(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fTitleScreen(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSamusStory(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSamusStory(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fOpening(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fOpening(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fGameOver(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fGameOver(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSaveStation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSaveStation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fMapStation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fMapStation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fAccessPoint(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fAccessPoint(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fStatueRoom(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fStatueRoom(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fTrainStation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fTrainStation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCave001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCave001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCave002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCave002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCave003(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCave003(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCaveThermalDevice(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCaveThermalDevice(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCaveCooldDown(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCaveCooldDown(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fMagma001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fMagma001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fMagma002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fMagma002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fMagmaCoolDown(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fMagmaCoolDown(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBaseLab001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBaseLab001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBaseLabBlackOut(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBaseLabBlackOut(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fAqua001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fAqua001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fAqua002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fAqua002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fForest001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fForest001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fQuarantine001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fQuarantine001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSancturary001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSancturary001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fShipyard001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fShipyard001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSkybase001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSkybase001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEscapeSequence(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEscapeSequence(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyPatrol(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyPatrol(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmySearch(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmySearch(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyChase(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyChase(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeated(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeated(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedMagma(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedMagma(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedBaselab(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedBaselab(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedForest(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedForest(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedSanctuary(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedSanctuary(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedShipyard(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedShipyard(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCentralUnitPhase1(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCentralUnitPhase1(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCentralUnitPhase2(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCentralUnitPhase2(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossDefeated(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossDefeated(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossScorpius001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossScorpius001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossScorpius002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossScorpius002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossScorpiusPresentation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossScorpiusPresentation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCoolDownX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCoolDownX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCoolDownXPresentation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCoolDownXPresentation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossKraid001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossKraid001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossKraid002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossKraid002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossKraidPresentation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossKraidPresentation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fHydrogiga001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fHydrogiga001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fHydrogiga002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fHydrogiga002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSuperGoliathX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSuperGoliathX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSuperQuetzoaX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSuperQuetzoaX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossMidChozoRobotSoldier(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossMidChozoRobotSoldier(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossMidChozoWarriorX001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossMidChozoWarriorX001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossMidChozoWarriorX002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossMidChozoWarriorX002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCommanderPresentation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCommanderPresentation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCommander001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCommander001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCommander002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCommander002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCommander003(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCommander003(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCommanderX001(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCommanderX001(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fBossCommanderX002(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fBossCommanderX002(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fProfessorX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fProfessorX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEncounterProfessor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEncounterProfessor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fSancEmmyPresentation(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fSancEmmyPresentation(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fStrongReaction(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fStrongReaction(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fPowerBomb(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fPowerBomb(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fCommanderOutro(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fCommanderOutro(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEndGame(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEndGame(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fStaffRoll(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fStaffRoll(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fEndScreen(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fEndScreen(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fJingleTojo(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fJingleTojo(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fJingleItemGet(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fJingleItemGet(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fJingleItemGetUnknown(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fJingleItemGetUnknown(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMusicVolumeOverride_InvokeGetter_fJinglePowerUpGet(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMusicVolumeOverride_DescribeSetter_fJinglePowerUpGet(CFunction* fn, const char* name);
 extern sound::CMusicVolumeOverride::CTunableMusicVolumeOverride g_tunable_music_volume_override;
 void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddAttributes(CClass*) {}
 void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddFields(CClass* cls) {
@@ -175,297 +175,297 @@ void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddFields(CC
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FUNCTION_OF("_fTitleScreen_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a4b8);
+    DREAD_REFLECTED_FUNCTION_OF("_fTitleScreen_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fTitleScreen);
     DREAD_REFLECTED_FUNCTION("_fTitleScreen_SetterFunction")
-        fn_71010113e8(fn, "_fTitleScreen_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fTitleScreen(fn, "_fTitleScreen_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fTitleScreen", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSamusStory_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a59c);
+    DREAD_REFLECTED_FUNCTION_OF("_fSamusStory_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSamusStory);
     DREAD_REFLECTED_FUNCTION("_fSamusStory_SetterFunction")
-        fn_7101011564(fn, "_fSamusStory_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSamusStory(fn, "_fSamusStory_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSamusStory", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fOpening_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a680);
+    DREAD_REFLECTED_FUNCTION_OF("_fOpening_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fOpening);
     DREAD_REFLECTED_FUNCTION("_fOpening_SetterFunction")
-        fn_71010116e0(fn, "_fOpening_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fOpening(fn, "_fOpening_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fOpening", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fGameOver_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a764);
+    DREAD_REFLECTED_FUNCTION_OF("_fGameOver_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fGameOver);
     DREAD_REFLECTED_FUNCTION("_fGameOver_SetterFunction")
-        fn_710101185c(fn, "_fGameOver_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fGameOver(fn, "_fGameOver_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGameOver", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSaveStation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a848);
+    DREAD_REFLECTED_FUNCTION_OF("_fSaveStation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSaveStation);
     DREAD_REFLECTED_FUNCTION("_fSaveStation_SetterFunction")
-        fn_71010119d8(fn, "_fSaveStation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSaveStation(fn, "_fSaveStation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSaveStation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMapStation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a92c);
+    DREAD_REFLECTED_FUNCTION_OF("_fMapStation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fMapStation);
     DREAD_REFLECTED_FUNCTION("_fMapStation_SetterFunction")
-        fn_7101011b54(fn, "_fMapStation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fMapStation(fn, "_fMapStation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMapStation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAccessPoint_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101aa10);
+    DREAD_REFLECTED_FUNCTION_OF("_fAccessPoint_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fAccessPoint);
     DREAD_REFLECTED_FUNCTION("_fAccessPoint_SetterFunction")
-        fn_7101011cd0(fn, "_fAccessPoint_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fAccessPoint(fn, "_fAccessPoint_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAccessPoint", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fStatueRoom_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101aaf4);
+    DREAD_REFLECTED_FUNCTION_OF("_fStatueRoom_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fStatueRoom);
     DREAD_REFLECTED_FUNCTION("_fStatueRoom_SetterFunction")
-        fn_7101011e4c(fn, "_fStatueRoom_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fStatueRoom(fn, "_fStatueRoom_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fStatueRoom", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fTrainStation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101abd8);
+    DREAD_REFLECTED_FUNCTION_OF("_fTrainStation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fTrainStation);
     DREAD_REFLECTED_FUNCTION("_fTrainStation_SetterFunction")
-        fn_7101011fc8(fn, "_fTrainStation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fTrainStation(fn, "_fTrainStation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fTrainStation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCave001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101acbc);
+    DREAD_REFLECTED_FUNCTION_OF("_fCave001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCave001);
     DREAD_REFLECTED_FUNCTION("_fCave001_SetterFunction")
-        fn_7101012144(fn, "_fCave001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCave001(fn, "_fCave001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCave001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCave002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101ada0);
+    DREAD_REFLECTED_FUNCTION_OF("_fCave002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCave002);
     DREAD_REFLECTED_FUNCTION("_fCave002_SetterFunction")
-        fn_71010122c0(fn, "_fCave002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCave002(fn, "_fCave002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCave002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCave003_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101ae84);
+    DREAD_REFLECTED_FUNCTION_OF("_fCave003_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCave003);
     DREAD_REFLECTED_FUNCTION("_fCave003_SetterFunction")
-        fn_710101243c(fn, "_fCave003_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCave003(fn, "_fCave003_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCave003", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCaveThermalDevice_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101af68);
+    DREAD_REFLECTED_FUNCTION_OF("_fCaveThermalDevice_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCaveThermalDevice);
     DREAD_REFLECTED_FUNCTION("_fCaveThermalDevice_SetterFunction")
-        fn_71010125b8(fn, "_fCaveThermalDevice_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCaveThermalDevice(fn, "_fCaveThermalDevice_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCaveThermalDevice", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCaveCooldDown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b04c);
+    DREAD_REFLECTED_FUNCTION_OF("_fCaveCooldDown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCaveCooldDown);
     DREAD_REFLECTED_FUNCTION("_fCaveCooldDown_SetterFunction")
-        fn_7101012734(fn, "_fCaveCooldDown_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCaveCooldDown(fn, "_fCaveCooldDown_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCaveCooldDown", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMagma001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b130);
+    DREAD_REFLECTED_FUNCTION_OF("_fMagma001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fMagma001);
     DREAD_REFLECTED_FUNCTION("_fMagma001_SetterFunction")
-        fn_71010128b0(fn, "_fMagma001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fMagma001(fn, "_fMagma001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMagma001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMagma002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b214);
+    DREAD_REFLECTED_FUNCTION_OF("_fMagma002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fMagma002);
     DREAD_REFLECTED_FUNCTION("_fMagma002_SetterFunction")
-        fn_7101012a2c(fn, "_fMagma002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fMagma002(fn, "_fMagma002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMagma002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMagmaCoolDown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b2f8);
+    DREAD_REFLECTED_FUNCTION_OF("_fMagmaCoolDown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fMagmaCoolDown);
     DREAD_REFLECTED_FUNCTION("_fMagmaCoolDown_SetterFunction")
-        fn_7101012ba8(fn, "_fMagmaCoolDown_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fMagmaCoolDown(fn, "_fMagmaCoolDown_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMagmaCoolDown", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBaseLab001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b3dc);
+    DREAD_REFLECTED_FUNCTION_OF("_fBaseLab001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBaseLab001);
     DREAD_REFLECTED_FUNCTION("_fBaseLab001_SetterFunction")
-        fn_7101012d24(fn, "_fBaseLab001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBaseLab001(fn, "_fBaseLab001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBaseLab001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBaseLabBlackOut_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b4c0);
+    DREAD_REFLECTED_FUNCTION_OF("_fBaseLabBlackOut_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBaseLabBlackOut);
     DREAD_REFLECTED_FUNCTION("_fBaseLabBlackOut_SetterFunction")
-        fn_7101012ea0(fn, "_fBaseLabBlackOut_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBaseLabBlackOut(fn, "_fBaseLabBlackOut_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBaseLabBlackOut", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAqua001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b5a4);
+    DREAD_REFLECTED_FUNCTION_OF("_fAqua001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fAqua001);
     DREAD_REFLECTED_FUNCTION("_fAqua001_SetterFunction")
-        fn_710101301c(fn, "_fAqua001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fAqua001(fn, "_fAqua001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAqua001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAqua002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b688);
+    DREAD_REFLECTED_FUNCTION_OF("_fAqua002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fAqua002);
     DREAD_REFLECTED_FUNCTION("_fAqua002_SetterFunction")
-        fn_7101013198(fn, "_fAqua002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fAqua002(fn, "_fAqua002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAqua002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fForest001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b76c);
+    DREAD_REFLECTED_FUNCTION_OF("_fForest001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fForest001);
     DREAD_REFLECTED_FUNCTION("_fForest001_SetterFunction")
-        fn_7101013314(fn, "_fForest001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fForest001(fn, "_fForest001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fForest001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fQuarantine001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b850);
+    DREAD_REFLECTED_FUNCTION_OF("_fQuarantine001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fQuarantine001);
     DREAD_REFLECTED_FUNCTION("_fQuarantine001_SetterFunction")
-        fn_7101013490(fn, "_fQuarantine001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fQuarantine001(fn, "_fQuarantine001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fQuarantine001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSancturary001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101b934);
+    DREAD_REFLECTED_FUNCTION_OF("_fSancturary001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSancturary001);
     DREAD_REFLECTED_FUNCTION("_fSancturary001_SetterFunction")
-        fn_710101360c(fn, "_fSancturary001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSancturary001(fn, "_fSancturary001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSancturary001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fShipyard001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101ba18);
+    DREAD_REFLECTED_FUNCTION_OF("_fShipyard001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fShipyard001);
     DREAD_REFLECTED_FUNCTION("_fShipyard001_SetterFunction")
-        fn_7101013788(fn, "_fShipyard001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fShipyard001(fn, "_fShipyard001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fShipyard001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSkybase001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101bafc);
+    DREAD_REFLECTED_FUNCTION_OF("_fSkybase001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSkybase001);
     DREAD_REFLECTED_FUNCTION("_fSkybase001_SetterFunction")
-        fn_7101013904(fn, "_fSkybase001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSkybase001(fn, "_fSkybase001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSkybase001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEscapeSequence_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101bbe0);
+    DREAD_REFLECTED_FUNCTION_OF("_fEscapeSequence_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEscapeSequence);
     DREAD_REFLECTED_FUNCTION("_fEscapeSequence_SetterFunction")
-        fn_7101013a80(fn, "_fEscapeSequence_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEscapeSequence(fn, "_fEscapeSequence_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEscapeSequence", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyPatrol_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101bcc4);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyPatrol_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyPatrol);
     DREAD_REFLECTED_FUNCTION("_fEmmyPatrol_SetterFunction")
-        fn_7101013bfc(fn, "_fEmmyPatrol_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyPatrol(fn, "_fEmmyPatrol_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyPatrol", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmySearch_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101bda8);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmySearch_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmySearch);
     DREAD_REFLECTED_FUNCTION("_fEmmySearch_SetterFunction")
-        fn_7101013d78(fn, "_fEmmySearch_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmySearch(fn, "_fEmmySearch_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmySearch", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyChase_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101be8c);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyChase_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyChase);
     DREAD_REFLECTED_FUNCTION("_fEmmyChase_SetterFunction")
-        fn_7101013ef4(fn, "_fEmmyChase_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyChase(fn, "_fEmmyChase_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyChase", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeated_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101bf70);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeated_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeated);
     DREAD_REFLECTED_FUNCTION("_fEmmyDefeated_SetterFunction")
-        fn_7101014070(fn, "_fEmmyDefeated_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeated(fn, "_fEmmyDefeated_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyDefeated", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedMagma_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c054);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedMagma_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedMagma);
     DREAD_REFLECTED_FUNCTION("_fEmmyDefeatedMagma_SetterFunction")
-        fn_71010141ec(fn, "_fEmmyDefeatedMagma_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedMagma(fn, "_fEmmyDefeatedMagma_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyDefeatedMagma", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedBaselab_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c138);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedBaselab_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedBaselab);
     DREAD_REFLECTED_FUNCTION("_fEmmyDefeatedBaselab_SetterFunction")
-        fn_7101014368(fn, "_fEmmyDefeatedBaselab_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedBaselab(fn, "_fEmmyDefeatedBaselab_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyDefeatedBaselab", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedForest_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c21c);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedForest_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedForest);
     DREAD_REFLECTED_FUNCTION("_fEmmyDefeatedForest_SetterFunction")
-        fn_71010144e4(fn, "_fEmmyDefeatedForest_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedForest(fn, "_fEmmyDefeatedForest_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyDefeatedForest", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedSanctuary_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c300);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedSanctuary_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedSanctuary);
     DREAD_REFLECTED_FUNCTION("_fEmmyDefeatedSanctuary_SetterFunction")
-        fn_7101014660(fn, "_fEmmyDefeatedSanctuary_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedSanctuary(fn, "_fEmmyDefeatedSanctuary_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyDefeatedSanctuary", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedShipyard_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c3e4);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmmyDefeatedShipyard_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEmmyDefeatedShipyard);
     DREAD_REFLECTED_FUNCTION("_fEmmyDefeatedShipyard_SetterFunction")
-        fn_71010147dc(fn, "_fEmmyDefeatedShipyard_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEmmyDefeatedShipyard(fn, "_fEmmyDefeatedShipyard_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmmyDefeatedShipyard", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCentralUnitPhase1_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c4c8);
+    DREAD_REFLECTED_FUNCTION_OF("_fCentralUnitPhase1_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCentralUnitPhase1);
     DREAD_REFLECTED_FUNCTION("_fCentralUnitPhase1_SetterFunction")
-        fn_7101014958(fn, "_fCentralUnitPhase1_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCentralUnitPhase1(fn, "_fCentralUnitPhase1_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCentralUnitPhase1", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCentralUnitPhase2_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c5ac);
+    DREAD_REFLECTED_FUNCTION_OF("_fCentralUnitPhase2_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCentralUnitPhase2);
     DREAD_REFLECTED_FUNCTION("_fCentralUnitPhase2_SetterFunction")
-        fn_7101014ad4(fn, "_fCentralUnitPhase2_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCentralUnitPhase2(fn, "_fCentralUnitPhase2_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCentralUnitPhase2", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossDefeated_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c690);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossDefeated_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossDefeated);
     DREAD_REFLECTED_FUNCTION("_fBossDefeated_SetterFunction")
-        fn_7101014c50(fn, "_fBossDefeated_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossDefeated(fn, "_fBossDefeated_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossDefeated", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossScorpius001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c774);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossScorpius001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossScorpius001);
     DREAD_REFLECTED_FUNCTION("_fBossScorpius001_SetterFunction")
-        fn_7101014dcc(fn, "_fBossScorpius001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossScorpius001(fn, "_fBossScorpius001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossScorpius001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossScorpius002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c858);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossScorpius002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossScorpius002);
     DREAD_REFLECTED_FUNCTION("_fBossScorpius002_SetterFunction")
-        fn_7101014f48(fn, "_fBossScorpius002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossScorpius002(fn, "_fBossScorpius002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossScorpius002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossScorpiusPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101c93c);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossScorpiusPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossScorpiusPresentation);
     DREAD_REFLECTED_FUNCTION("_fBossScorpiusPresentation_SetterFunction")
-        fn_71010150c4(fn, "_fBossScorpiusPresentation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossScorpiusPresentation(fn, "_fBossScorpiusPresentation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossScorpiusPresentation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCoolDownX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101ca20);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCoolDownX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCoolDownX);
     DREAD_REFLECTED_FUNCTION("_fBossCoolDownX_SetterFunction")
-        fn_7101015240(fn, "_fBossCoolDownX_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCoolDownX(fn, "_fBossCoolDownX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCoolDownX", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCoolDownXPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101cb04);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCoolDownXPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCoolDownXPresentation);
     DREAD_REFLECTED_FUNCTION("_fBossCoolDownXPresentation_SetterFunction")
-        fn_71010153bc(fn, "_fBossCoolDownXPresentation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCoolDownXPresentation(fn, "_fBossCoolDownXPresentation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCoolDownXPresentation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossKraid001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101cbe8);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossKraid001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossKraid001);
     DREAD_REFLECTED_FUNCTION("_fBossKraid001_SetterFunction")
-        fn_7101015538(fn, "_fBossKraid001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossKraid001(fn, "_fBossKraid001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossKraid001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossKraid002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101cccc);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossKraid002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossKraid002);
     DREAD_REFLECTED_FUNCTION("_fBossKraid002_SetterFunction")
-        fn_71010156b4(fn, "_fBossKraid002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossKraid002(fn, "_fBossKraid002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossKraid002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossKraidPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101cdb0);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossKraidPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossKraidPresentation);
     DREAD_REFLECTED_FUNCTION("_fBossKraidPresentation_SetterFunction")
-        fn_7101015830(fn, "_fBossKraidPresentation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossKraidPresentation(fn, "_fBossKraidPresentation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossKraidPresentation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fHydrogiga001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101ce94);
+    DREAD_REFLECTED_FUNCTION_OF("_fHydrogiga001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fHydrogiga001);
     DREAD_REFLECTED_FUNCTION("_fHydrogiga001_SetterFunction")
-        fn_71010159ac(fn, "_fHydrogiga001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fHydrogiga001(fn, "_fHydrogiga001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fHydrogiga001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fHydrogiga002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101cf78);
+    DREAD_REFLECTED_FUNCTION_OF("_fHydrogiga002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fHydrogiga002);
     DREAD_REFLECTED_FUNCTION("_fHydrogiga002_SetterFunction")
-        fn_7101015b28(fn, "_fHydrogiga002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fHydrogiga002(fn, "_fHydrogiga002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fHydrogiga002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSuperGoliathX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d05c);
+    DREAD_REFLECTED_FUNCTION_OF("_fSuperGoliathX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSuperGoliathX);
     DREAD_REFLECTED_FUNCTION("_fSuperGoliathX_SetterFunction")
-        fn_7101015ca4(fn, "_fSuperGoliathX_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSuperGoliathX(fn, "_fSuperGoliathX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSuperGoliathX", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSuperQuetzoaX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d140);
+    DREAD_REFLECTED_FUNCTION_OF("_fSuperQuetzoaX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSuperQuetzoaX);
     DREAD_REFLECTED_FUNCTION("_fSuperQuetzoaX_SetterFunction")
-        fn_7101015e20(fn, "_fSuperQuetzoaX_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSuperQuetzoaX(fn, "_fSuperQuetzoaX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSuperQuetzoaX", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossMidChozoRobotSoldier_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d224);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossMidChozoRobotSoldier_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossMidChozoRobotSoldier);
     DREAD_REFLECTED_FUNCTION("_fBossMidChozoRobotSoldier_SetterFunction")
-        fn_7101015f9c(fn, "_fBossMidChozoRobotSoldier_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossMidChozoRobotSoldier(fn, "_fBossMidChozoRobotSoldier_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossMidChozoRobotSoldier", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossMidChozoWarriorX001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d308);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossMidChozoWarriorX001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossMidChozoWarriorX001);
     DREAD_REFLECTED_FUNCTION("_fBossMidChozoWarriorX001_SetterFunction")
-        fn_7101016118(fn, "_fBossMidChozoWarriorX001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossMidChozoWarriorX001(fn, "_fBossMidChozoWarriorX001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossMidChozoWarriorX001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossMidChozoWarriorX002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d3ec);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossMidChozoWarriorX002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossMidChozoWarriorX002);
     DREAD_REFLECTED_FUNCTION("_fBossMidChozoWarriorX002_SetterFunction")
-        fn_7101016294(fn, "_fBossMidChozoWarriorX002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossMidChozoWarriorX002(fn, "_fBossMidChozoWarriorX002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossMidChozoWarriorX002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCommanderPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d4d0);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCommanderPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCommanderPresentation);
     DREAD_REFLECTED_FUNCTION("_fBossCommanderPresentation_SetterFunction")
-        fn_7101016410(fn, "_fBossCommanderPresentation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCommanderPresentation(fn, "_fBossCommanderPresentation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCommanderPresentation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCommander001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d5b4);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCommander001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCommander001);
     DREAD_REFLECTED_FUNCTION("_fBossCommander001_SetterFunction")
-        fn_710101658c(fn, "_fBossCommander001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCommander001(fn, "_fBossCommander001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCommander001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCommander002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d698);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCommander002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCommander002);
     DREAD_REFLECTED_FUNCTION("_fBossCommander002_SetterFunction")
-        fn_7101016708(fn, "_fBossCommander002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCommander002(fn, "_fBossCommander002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCommander002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCommander003_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d77c);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCommander003_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCommander003);
     DREAD_REFLECTED_FUNCTION("_fBossCommander003_SetterFunction")
-        fn_7101016884(fn, "_fBossCommander003_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCommander003(fn, "_fBossCommander003_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCommander003", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCommanderX001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d860);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCommanderX001_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCommanderX001);
     DREAD_REFLECTED_FUNCTION("_fBossCommanderX001_SetterFunction")
-        fn_7101016a00(fn, "_fBossCommanderX001_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCommanderX001(fn, "_fBossCommanderX001_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCommanderX001", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fBossCommanderX002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101d944);
+    DREAD_REFLECTED_FUNCTION_OF("_fBossCommanderX002_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fBossCommanderX002);
     DREAD_REFLECTED_FUNCTION("_fBossCommanderX002_SetterFunction")
-        fn_7101016b7c(fn, "_fBossCommanderX002_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fBossCommanderX002(fn, "_fBossCommanderX002_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBossCommanderX002", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fProfessorX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101da28);
+    DREAD_REFLECTED_FUNCTION_OF("_fProfessorX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fProfessorX);
     DREAD_REFLECTED_FUNCTION("_fProfessorX_SetterFunction")
-        fn_7101016cf8(fn, "_fProfessorX_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fProfessorX(fn, "_fProfessorX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fProfessorX", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEncounterProfessor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101db0c);
+    DREAD_REFLECTED_FUNCTION_OF("_fEncounterProfessor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEncounterProfessor);
     DREAD_REFLECTED_FUNCTION("_fEncounterProfessor_SetterFunction")
-        fn_7101016e74(fn, "_fEncounterProfessor_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEncounterProfessor(fn, "_fEncounterProfessor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEncounterProfessor", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fSancEmmyPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101dbf0);
+    DREAD_REFLECTED_FUNCTION_OF("_fSancEmmyPresentation_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fSancEmmyPresentation);
     DREAD_REFLECTED_FUNCTION("_fSancEmmyPresentation_SetterFunction")
-        fn_7101016ff0(fn, "_fSancEmmyPresentation_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fSancEmmyPresentation(fn, "_fSancEmmyPresentation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSancEmmyPresentation", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fStrongReaction_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101dcd4);
+    DREAD_REFLECTED_FUNCTION_OF("_fStrongReaction_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fStrongReaction);
     DREAD_REFLECTED_FUNCTION("_fStrongReaction_SetterFunction")
-        fn_710101716c(fn, "_fStrongReaction_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fStrongReaction(fn, "_fStrongReaction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fStrongReaction", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fPowerBomb_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101ddb8);
+    DREAD_REFLECTED_FUNCTION_OF("_fPowerBomb_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fPowerBomb);
     DREAD_REFLECTED_FUNCTION("_fPowerBomb_SetterFunction")
-        fn_71010172e8(fn, "_fPowerBomb_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fPowerBomb(fn, "_fPowerBomb_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPowerBomb", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fCommanderOutro_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101de9c);
+    DREAD_REFLECTED_FUNCTION_OF("_fCommanderOutro_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fCommanderOutro);
     DREAD_REFLECTED_FUNCTION("_fCommanderOutro_SetterFunction")
-        fn_7101017464(fn, "_fCommanderOutro_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fCommanderOutro(fn, "_fCommanderOutro_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCommanderOutro", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEndGame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101df80);
+    DREAD_REFLECTED_FUNCTION_OF("_fEndGame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEndGame);
     DREAD_REFLECTED_FUNCTION("_fEndGame_SetterFunction")
-        fn_71010175e0(fn, "_fEndGame_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEndGame(fn, "_fEndGame_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEndGame", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fStaffRoll_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101e064);
+    DREAD_REFLECTED_FUNCTION_OF("_fStaffRoll_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fStaffRoll);
     DREAD_REFLECTED_FUNCTION("_fStaffRoll_SetterFunction")
-        fn_710101775c(fn, "_fStaffRoll_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fStaffRoll(fn, "_fStaffRoll_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fStaffRoll", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEndScreen_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101e148);
+    DREAD_REFLECTED_FUNCTION_OF("_fEndScreen_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fEndScreen);
     DREAD_REFLECTED_FUNCTION("_fEndScreen_SetterFunction")
-        fn_71010178d8(fn, "_fEndScreen_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fEndScreen(fn, "_fEndScreen_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEndScreen", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fJingleTojo_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101e22c);
+    DREAD_REFLECTED_FUNCTION_OF("_fJingleTojo_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fJingleTojo);
     DREAD_REFLECTED_FUNCTION("_fJingleTojo_SetterFunction")
-        fn_7101017a54(fn, "_fJingleTojo_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fJingleTojo(fn, "_fJingleTojo_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fJingleTojo", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fJingleItemGet_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101e310);
+    DREAD_REFLECTED_FUNCTION_OF("_fJingleItemGet_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fJingleItemGet);
     DREAD_REFLECTED_FUNCTION("_fJingleItemGet_SetterFunction")
-        fn_7101017bd0(fn, "_fJingleItemGet_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fJingleItemGet(fn, "_fJingleItemGet_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fJingleItemGet", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fJingleItemGetUnknown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101e3f4);
+    DREAD_REFLECTED_FUNCTION_OF("_fJingleItemGetUnknown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fJingleItemGetUnknown);
     DREAD_REFLECTED_FUNCTION("_fJingleItemGetUnknown_SetterFunction")
-        fn_7101017d4c(fn, "_fJingleItemGetUnknown_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fJingleItemGetUnknown(fn, "_fJingleItemGetUnknown_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fJingleItemGetUnknown", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fJinglePowerUpGet_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101e4d8);
+    DREAD_REFLECTED_FUNCTION_OF("_fJinglePowerUpGet_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableMusicVolumeOverride_InvokeGetter_fJinglePowerUpGet);
     DREAD_REFLECTED_FUNCTION("_fJinglePowerUpGet_SetterFunction")
-        fn_7101017ec8(fn, "_fJinglePowerUpGet_SetterFunction");
+        CTunableMusicVolumeOverride_DescribeSetter_fJinglePowerUpGet(fn, "_fJinglePowerUpGet_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fJinglePowerUpGet", (DefaultValue, -1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_music_volume_override, "MUSIC");
 }

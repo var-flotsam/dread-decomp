@@ -31,7 +31,7 @@ static inline UnkSetStatus Done() {
 
 struct UnkArgObj;
 
-UnkSetStatus fn_7100d82864(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
+UnkSetStatus CEntity_InvokeStartTimeline(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
     const UnkValueArg* args = *arg;
     fn_7100d7c828(reinterpret_cast<UnkActor*>(holder->owner), args[0].GetPtr<u64>(), args[1].Get<bool>());
     return Done();
@@ -156,7 +156,7 @@ UnkSetStatus fn_7100c08060(void* self, UnkValueHolder* holder, UnkValueArg* cons
 
 struct UnkInsertTarget;
 
-UnkSetStatus fn_7100c07eb0(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
+UnkSetStatus SCameraSubRail_InvokeInsertElement(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
     UnkInsertOwner* owner = reinterpret_cast<UnkInsertOwner*>(holder->owner);
     const UnkValueArg* args = *arg;
     u32 value = args[0].Get<u32>();

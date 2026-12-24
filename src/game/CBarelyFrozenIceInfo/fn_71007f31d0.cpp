@@ -36,7 +36,7 @@ void fn_71007efe14(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_7172720318[];
 extern char g_unk_7172720319[];
 UnkEnumType* fn_71007eff98();
-extern UnkEnumType g_unk_7172720320;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CBarelyFrozenIceInfo;
 void fn_71007f0074(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172720490[];
 extern TypeConverter g_unk_7172720498;
@@ -67,10 +67,10 @@ void CBarelyFrozenIceInfo_InitStatics() {
     fn_710009ec00(g_unk_7172720319, fn_71007eff98());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CBarelyFrozenIceInfo>>", true);
-        fn_71007f0074(&g_unk_7172720320, n, nullptr, nullptr);
+        fn_71007f0074(&g_type_CRntVector_std_unique_ptr_CBarelyFrozenIceInfo, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172720320, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172720490, &g_unk_7172720320);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CBarelyFrozenIceInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172720490, &g_type_CRntVector_std_unique_ptr_CBarelyFrozenIceInfo);
     InitConversion(&g_unk_7172720498, fn_71007ef218, fn_71007ef13c, fn_71007f1e30);
     fn_71007f0258();
     fn_710009ec00(g_unk_71727204b8, g_unk_7172720b20.field_0x160);

@@ -7,7 +7,7 @@
 
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_710023e348(void*, char* obj) {
+UnkReflValue CActor_InvokeGetter_vAng(void*, char* obj) {
     Transform* x = reinterpret_cast<Transform*>(*reinterpret_cast<char**>(obj + 8) + 0x38);
     base::math::Vector3 value = x->GetAngle();
     const base::reflection::CType* type = base::reflection::ValueType<base::math::CVector3D>();

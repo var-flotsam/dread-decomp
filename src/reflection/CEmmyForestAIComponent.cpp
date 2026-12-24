@@ -9,22 +9,21 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CEmmyForestAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CEmmyForestAIComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEmmyForestAIComponent
-base::reflection::CTypedValue fn_71004f337c(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_71004f33b0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEmmyForestAIComponent_InvokeStartWeightedEdges(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CEmmyForestAIComponent_InvokeStopWeightedEdges(void* data, void* object, base::reflection::FunctionArguments* args);
 void CEmmyForestAIComponent::refl_AddAttributes(CClass*) {}
 void CEmmyForestAIComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("StartWeightedEdges", &base::reflection::TypeObject<void>::object, ByValue, fn_71004f337c);
-    DREAD_REFLECTED_FUNCTION_OF("StopWeightedEdges", &base::reflection::TypeObject<void>::object, ByValue, fn_71004f33b0);
+    DREAD_REFLECTED_FUNCTION_OF("StartWeightedEdges", &g_type_void, ByValue, CEmmyForestAIComponent_InvokeStartWeightedEdges);
+    DREAD_REFLECTED_FUNCTION_OF("StopWeightedEdges", &g_type_void, ByValue, CEmmyForestAIComponent_InvokeStopWeightedEdges);
 }
 bool CEmmyForestAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyForestAIComponent::refl_Hash() { return -1; }

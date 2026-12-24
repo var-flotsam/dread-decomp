@@ -19,7 +19,7 @@ extern char g_unk_71726fbbe8[];
 extern UnkTunable g_tunable_char_class_quetzoa_ai_component;
 extern void* g_unk_7101a5a210[];
 namespace CCharClassQuetzoaAIComponent { enum class ESubspecies : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassQuetzoaAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_71726fbc20");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassQuetzoaAIComponent::ESubspecies, UnkEnumType>::object asm("g_type_CCharClassQuetzoaAIComponent_ESubspecies");
 void fn_7100648b5c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100648a10();
 extern char g_unk_71726fbd38[];

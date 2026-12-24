@@ -52,37 +52,37 @@ const base::reflection::CClass* CCharClassFanComponent::refl_GetDynamicClass() c
 #pragma GCC diagnostic pop
 
 // CFanComponent
-base::reflection::CTypedValue fn_710087f868(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710087d4b0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710087f914(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710087d62c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710087f9a4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710087d7a8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710087fa34(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710087d924(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710087fae0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710087daa0(CFunction* fn, const char* name);
+base::reflection::CTypedValue CFanComponent_InvokeGetter_m_fWindLength(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFanComponent_DescribeSetter_m_fWindLength(CFunction* fn, const char* name);
+base::reflection::CTypedValue CFanComponent_InvokeGetter_m_fHurricaneLength(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFanComponent_DescribeSetter_m_fHurricaneLength(CFunction* fn, const char* name);
+base::reflection::CTypedValue CFanComponent_InvokeGetter_m_fBarrierLength(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFanComponent_DescribeSetter_m_fBarrierLength(CFunction* fn, const char* name);
+base::reflection::CTypedValue CFanComponent_InvokeGetter_m_fWidth(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFanComponent_DescribeSetter_m_fWidth(CFunction* fn, const char* name);
+base::reflection::CTypedValue CFanComponent_InvokeGetter_m_fParticleScale(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFanComponent_DescribeSetter_m_fParticleScale(CFunction* fn, const char* name);
 void CFanComponent::refl_AddAttributes(CClass*) {}
 void CFanComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fWindLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710087f868);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fWindLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CFanComponent_InvokeGetter_m_fWindLength);
     DREAD_REFLECTED_FUNCTION("_m_fWindLength_SetterFunction")
-        fn_710087d4b0(fn, "_m_fWindLength_SetterFunction");
+        CFanComponent_DescribeSetter_m_fWindLength(fn, "_m_fWindLength_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fWindLength", (DefaultValue, 1200.0f), (MinValue, 800.0f), (MaxValue, 1200.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fHurricaneLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710087f914);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fHurricaneLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CFanComponent_InvokeGetter_m_fHurricaneLength);
     DREAD_REFLECTED_FUNCTION("_m_fHurricaneLength_SetterFunction")
-        fn_710087d62c(fn, "_m_fHurricaneLength_SetterFunction");
+        CFanComponent_DescribeSetter_m_fHurricaneLength(fn, "_m_fHurricaneLength_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fHurricaneLength", (DefaultValue, 800.0f), (MinValue, 600.0f), (MaxValue, 800.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fBarrierLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710087f9a4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fBarrierLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CFanComponent_InvokeGetter_m_fBarrierLength);
     DREAD_REFLECTED_FUNCTION("_m_fBarrierLength_SetterFunction")
-        fn_710087d7a8(fn, "_m_fBarrierLength_SetterFunction");
+        CFanComponent_DescribeSetter_m_fBarrierLength(fn, "_m_fBarrierLength_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBarrierLength", (DefaultValue, 200.0f), (MinValue, 100.0f), (MaxValue, 400.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710087fa34);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CFanComponent_InvokeGetter_m_fWidth);
     DREAD_REFLECTED_FUNCTION("_m_fWidth_SetterFunction")
-        fn_710087d924(fn, "_m_fWidth_SetterFunction");
+        CFanComponent_DescribeSetter_m_fWidth(fn, "_m_fWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fWidth", (DefaultValue, 400.0f), (MinValue, 400.0f), (MaxValue, 400.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fParticleScale_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_710087fae0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fParticleScale_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CFanComponent_InvokeGetter_m_fParticleScale);
     DREAD_REFLECTED_FUNCTION("_m_fParticleScale_SetterFunction")
-        fn_710087daa0(fn, "_m_fParticleScale_SetterFunction");
+        CFanComponent_DescribeSetter_m_fParticleScale(fn, "_m_fParticleScale_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fParticleScale", (DefaultValue, 1.0f), (MinValue, 0.1f), (MaxValue, 2.0f));
 }
 bool CFanComponent::refl_Equals(const void*, const void*) { return false; }

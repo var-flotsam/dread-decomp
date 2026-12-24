@@ -91,7 +91,7 @@ struct UnkRoomNames : base::global::CRntVector<base::global::CStrId> {
 struct UnkRoomNamesTag;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRoomNamesTag> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
 // The entity a room component belongs to.
@@ -123,7 +123,7 @@ static inline void StoreRoomNames(CBlackboard* blackboard, const base::global::C
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, scenario)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue value;
-            value.type = &g_unk_7101d5c998;
+            value.type = &g_type_CRntVector_CStrId;
             value.value = rooms;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &value);
         }

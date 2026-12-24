@@ -22,81 +22,81 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CCharClassBillboardComponent
-base::reflection::CTypedValue fn_7100730cc0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072e150(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100730d50(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072e2cc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100730de0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072e448(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100730e70(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072e5c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100730f00(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072e740(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100730f98(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072e8bc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100731028(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072ea38(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007310c0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072ebb4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100731150(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072ed30(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007311e0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072eeac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100731270(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710072f028(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fGroupRadius(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fGroupRadius(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fBillboardRadius(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fBillboardRadius(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_iTextureWidth(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_iTextureWidth(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_iTextureHeight(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_iTextureHeight(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_vInitialColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_vInitialColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fUniformColorOffset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fUniformColorOffset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_vColorOffset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_vColorOffset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fInitialAlpha(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fInitialAlpha(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fAlphaOffset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fAlphaOffset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fBillboardMotionDefaultScale(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fBillboardMotionDefaultScale(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBillboardComponent_InvokeGetter_m_fGroupMotionDefaultScale(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBillboardComponent_DescribeSetter_m_fGroupMotionDefaultScale(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassBillboardComponent::refl_AddAttributes(CClass*) {}
 void CCharClassBillboardComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fGroupRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100730cc0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fGroupRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fGroupRadius);
     DREAD_REFLECTED_FUNCTION("_m_fGroupRadius_SetterFunction")
-        fn_710072e150(fn, "_m_fGroupRadius_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fGroupRadius(fn, "_m_fGroupRadius_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGroupRadius", (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fBillboardRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100730d50);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fBillboardRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fBillboardRadius);
     DREAD_REFLECTED_FUNCTION("_m_fBillboardRadius_SetterFunction")
-        fn_710072e2cc(fn, "_m_fBillboardRadius_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fBillboardRadius(fn, "_m_fBillboardRadius_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBillboardRadius", (DefaultValue, 10.0f));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassBillboardComponent, sPath), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sBgPath", offsetof(CCharClassBillboardComponent, sBgPath), (DefaultValue, ""));
-    DREAD_REFLECTED_FUNCTION_OF("_m_iTextureWidth_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100730de0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_iTextureWidth_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_iTextureWidth);
     DREAD_REFLECTED_FUNCTION("_m_iTextureWidth_SetterFunction")
-        fn_710072e448(fn, "_m_iTextureWidth_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_iTextureWidth(fn, "_m_iTextureWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iTextureWidth", (DefaultValue, 1));
-    DREAD_REFLECTED_FUNCTION_OF("_m_iTextureHeight_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100730e70);
+    DREAD_REFLECTED_FUNCTION_OF("_m_iTextureHeight_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_iTextureHeight);
     DREAD_REFLECTED_FUNCTION("_m_iTextureHeight_SetterFunction")
-        fn_710072e5c4(fn, "_m_iTextureHeight_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_iTextureHeight(fn, "_m_iTextureHeight_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iTextureHeight", (DefaultValue, 1));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vInitialColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100730f00);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vInitialColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CCharClassBillboardComponent_InvokeGetter_m_vInitialColor);
     DREAD_REFLECTED_FUNCTION("_m_vInitialColor_SetterFunction")
-        fn_710072e740(fn, "_m_vInitialColor_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_vInitialColor(fn, "_m_vInitialColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vInitialColor", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fUniformColorOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100730f98);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fUniformColorOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fUniformColorOffset);
     DREAD_REFLECTED_FUNCTION("_m_fUniformColorOffset_SetterFunction")
-        fn_710072e8bc(fn, "_m_fUniformColorOffset_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fUniformColorOffset(fn, "_m_fUniformColorOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fUniformColorOffset", (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vColorOffset_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100731028);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vColorOffset_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CCharClassBillboardComponent_InvokeGetter_m_vColorOffset);
     DREAD_REFLECTED_FUNCTION("_m_vColorOffset_SetterFunction")
-        fn_710072ea38(fn, "_m_vColorOffset_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_vColorOffset(fn, "_m_vColorOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vColorOffset", (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fInitialAlpha_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007310c0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fInitialAlpha_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fInitialAlpha);
     DREAD_REFLECTED_FUNCTION("_m_fInitialAlpha_SetterFunction")
-        fn_710072ebb4(fn, "_m_fInitialAlpha_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fInitialAlpha(fn, "_m_fInitialAlpha_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fInitialAlpha", (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fAlphaOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100731150);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fAlphaOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fAlphaOffset);
     DREAD_REFLECTED_FUNCTION("_m_fAlphaOffset_SetterFunction")
-        fn_710072ed30(fn, "_m_fAlphaOffset_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fAlphaOffset(fn, "_m_fAlphaOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAlphaOffset", (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(CStrId, "sBillboardDefaultLoop", offsetof(CCharClassBillboardComponent, sBillboardDefaultLoop), (DefaultValue, "relax"));
     DREAD_REFLECTED_FIELD(CStrId, "sBillboardMotionDefaultLoop", offsetof(CCharClassBillboardComponent, sBillboardMotionDefaultLoop), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(CStrId, "sGroupMotionDefaultLoop", offsetof(CCharClassBillboardComponent, sGroupMotionDefaultLoop), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(bool, "bUseRotation", offsetof(CCharClassBillboardComponent, bUseRotation), (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fBillboardMotionDefaultScale_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007311e0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fBillboardMotionDefaultScale_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fBillboardMotionDefaultScale);
     DREAD_REFLECTED_FUNCTION("_m_fBillboardMotionDefaultScale_SetterFunction")
-        fn_710072eeac(fn, "_m_fBillboardMotionDefaultScale_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fBillboardMotionDefaultScale(fn, "_m_fBillboardMotionDefaultScale_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBillboardMotionDefaultScale", (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fGroupMotionDefaultScale_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100731270);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fGroupMotionDefaultScale_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassBillboardComponent_InvokeGetter_m_fGroupMotionDefaultScale);
     DREAD_REFLECTED_FUNCTION("_m_fGroupMotionDefaultScale_SetterFunction")
-        fn_710072f028(fn, "_m_fGroupMotionDefaultScale_SetterFunction");
+        CCharClassBillboardComponent_DescribeSetter_m_fGroupMotionDefaultScale(fn, "_m_fGroupMotionDefaultScale_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGroupMotionDefaultScale", (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(CStrId, "sSoundLoopLot", offsetof(CCharClassBillboardComponent, sSoundLoopLot), (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sSoundLoopLit", offsetof(CCharClassBillboardComponent, sSoundLoopLit), (DefaultValue, ""));

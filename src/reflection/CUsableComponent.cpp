@@ -20,32 +20,32 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CUsableComponent
-void fn_7100a9c458(CFunction* fn, const char* name);
-void fn_7100a9c50c(CFunction* fn, const char* name);
-void fn_7100a9c5c0(CFunction* fn, const char* name);
-void fn_7100a9c674(CFunction* fn, const char* name);
+void CUsableComponent_DescribeOnCanNotUseAccepted(CFunction* fn, const char* name);
+void CUsableComponent_DescribeOnUseSuccessAccepted(CFunction* fn, const char* name);
+void CUsableComponent_DescribeActivate(CFunction* fn, const char* name);
+void CUsableComponent_DescribeDiscover(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CUsableComponent::refl_AddAttributes(CClass*) {}
 void CUsableComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bFadeInActived", offsetof(CUsableComponent, bFadeInActived), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION("OnCanNotUseAccepted") {
-        fn_7100a9c458(fn, "OnCanNotUseAccepted");
+        CUsableComponent_DescribeOnCanNotUseAccepted(fn, "OnCanNotUseAccepted");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Can Not Use Accepted"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("OnUseSuccessAccepted") {
-        fn_7100a9c50c(fn, "OnUseSuccessAccepted");
+        CUsableComponent_DescribeOnUseSuccessAccepted(fn, "OnUseSuccessAccepted");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Dialog Continued"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("Activate") {
-        fn_7100a9c5c0(fn, "Activate");
+        CUsableComponent_DescribeActivate(fn, "Activate");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Activates the statue"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("Discover") {
-        fn_7100a9c674(fn, "Discover");
+        CUsableComponent_DescribeDiscover(fn, "Discover");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("_bTransition", true));
     }

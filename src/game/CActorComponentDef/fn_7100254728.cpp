@@ -20,10 +20,10 @@ static inline UnkReflValue ReturnTrue() {
     return r;
 }
 
-UnkReflValue fn_7100254728() { return ReturnTrue(); }
+UnkReflValue CActorComponentDef_InvokeGetter_bPrePhysicsUpdateInEditor() { return ReturnTrue(); }
 
-UnkReflValue fn_7100254784() { return ReturnTrue(); }
+UnkReflValue CActorComponentDef_InvokeGetter_bPostPhysicsUpdateInEditor() { return ReturnTrue(); }
 
 // Identical copies: fn_710094fe70, fn_71009f0f7c.
-UnkReflValue fn_710094fe70() { return ReturnTrue(); }
-UnkReflValue fn_71009f0f7c() { return ReturnTrue(); }
+UnkReflValue CMorphBallMovement_InvokeGetter_bIsMorphBall() { return ReturnTrue(); }
+UnkReflValue CSamusMovement_InvokeGetter_m_bIsSamus() { return ReturnTrue(); }

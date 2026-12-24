@@ -11,25 +11,15 @@
 #include "ReflectedTypes.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassShootActivatorComponent.h"
+#include "reflected/CShootActivatorComponent.h"
+#include "reflected/CShootActivatorComponent/CTunableShootActivatorComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "base/tunable/CTunableManager.h"
-#include "reflected/CCharClassShootActivatorComponent.h"
-#include "reflected/CShootActivatorComponent.h"
-#include "reflected/CShootActivatorComponent/CTunableShootActivatorComponent.h"
-class CActor;
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object asm("g_unk_717269bf08");
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CShootActivatorComponent::CTunableShootActivatorComponent
 extern CShootActivatorComponent::CTunableShootActivatorComponent g_tunable_shoot_activator_component;
@@ -104,6 +94,9 @@ const base::reflection::CClass* CCharClassShootActivatorComponent::refl_GetDynam
 #pragma GCC diagnostic pop
 
 // CShootActivatorComponent
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_CGameLink_CEntity;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CShootActivatorComponent::refl_AddAttributes(CClass*) {}
@@ -111,15 +104,15 @@ void CShootActivatorComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fInitialAccumulatedTime", offsetof(CShootActivatorComponent, fInitialAccumulatedTime), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 100.0f));
     DREAD_REFLECTED_FIELD(f32, "fActivationTime", offsetof(CShootActivatorComponent, fActivationTime), (DefaultValue, 2.0f), (MinValue, 0.0f), (MaxValue, 100.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimePerShot", offsetof(CShootActivatorComponent, fTimePerShot), (DefaultValue, 0.3f), (MinValue, 0.0f), (MaxValue, 100.0f));
-    CVariable* field3 = AddReflectedField(cls, CStrId("vTargetsToActivate", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x388, -1, -1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("vTargetsToActivate", true), &g_type_CRntVector_CGameLink_CActor, 0x388, -1, -1);
     field3->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field3->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
-    CVariable* field4 = AddReflectedField(cls, CStrId("vTargetsToDeactivate", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x3b0, -1, -1);
+    field3->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 10);
+    CVariable* field4 = AddReflectedField(cls, CStrId("vTargetsToDeactivate", true), &g_type_CRntVector_CGameLink_CActor, 0x3b0, -1, -1);
     field4->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field4->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
+    field4->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 10);
     DREAD_REFLECTED_FIELD(CStrId, "sOnUseEntityTimeline", offsetof(CShootActivatorComponent, sOnUseEntityTimeline), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field6 = AddReflectedField(cls, CStrId("wpAtmosphereEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x530, -1, -1);
-    field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field6 = AddReflectedField(cls, CStrId("wpAtmosphereEntity", true), &g_type_CGameLink_CEntity, 0x530, -1, -1);
+    field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SActivatabledOnEventInfo>", "vEntitiesActivatabledOnEvent", offsetof(CShootActivatorComponent, vEntitiesActivatabledOnEvent));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SActivatabledOnEventInfo>", "vEntitiesDeactivatabledOnEvent", offsetof(CShootActivatorComponent, vEntitiesDeactivatabledOnEvent));
 }

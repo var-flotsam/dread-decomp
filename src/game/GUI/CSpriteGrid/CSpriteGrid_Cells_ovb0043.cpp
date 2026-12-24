@@ -46,7 +46,7 @@ struct UnkFrameId_ovb0043 {
 };
 
 // A reflected getter: the grid's frame (+0x1dc) as a string id.
-UnkReflValue fn_71011fe3d8(void*, char* obj) {
+UnkReflValue CSpriteGrid_InvokeGetter_BlendMode(void*, char* obj) {
     auto* grid = *reinterpret_cast<UnkSpriteGridFrame_ovb0043**>(obj + 8);
     UnkFrameId_ovb0043 value = [&] {
         UnkFrameString_ovb0043 text(grid->frame);

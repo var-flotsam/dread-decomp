@@ -181,12 +181,12 @@ void fn_7100ae39e0() {
     InitId(&g_unk_717275ad60, "CHOZO_GALLERY");
     InitPropertyEx(&g_unk_717275ad68, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97688, fn_71002ef5bc, "ShowNewItemPopUp", TypeOf<base::reflection::ValueType<bool>>(), fn_7100ae272c, fn_7100ae05a8);
     InitId(&g_unk_717275ada8, "CHOZO_ARCHIVES");
-    InitPropertyEx(&g_unk_717275adb0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a976e0, fn_71002ef5bc, "UnlockedArchives", &g_unk_7101d5c998, fn_7100ae2888, fn_7100ae0674);
-    InitPropertyEx(&g_unk_717275adf0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a976e0, fn_71002ef5bc, "ArchivesLocked", &g_unk_7101d60e78, fn_7100ae2888, fn_7100ae0674);
+    InitPropertyEx(&g_unk_717275adb0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a976e0, fn_71002ef5bc, "UnlockedArchives", &g_type_CRntVector_CStrId, fn_7100ae2888, fn_7100ae0674);
+    InitPropertyEx(&g_unk_717275adf0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a976e0, fn_71002ef5bc, "ArchivesLocked", &g_type_CRntVector_bool, fn_7100ae2888, fn_7100ae0674);
     InitPropertyEx(&g_unk_717275ae30, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a976e0, fn_71002ef5bc, "SecretVisited", TypeOf<base::reflection::ValueType<bool>>(), fn_7100ae2888, fn_7100ae0674);
     InitId(&g_unk_717275ae70, "ENDING_REWARDS");
-    InitPropertyEx(&g_unk_717275ae78, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97738, fn_71002ef5bc, "UnlockedRewards", &g_unk_7101d5c998, fn_7100ae29e4, fn_7100ae0740);
-    InitPropertyEx(&g_unk_717275aeb8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97738, fn_71002ef5bc, "RewardsLocked", &g_unk_7101d60e78, fn_7100ae29e4, fn_7100ae0740);
+    InitPropertyEx(&g_unk_717275ae78, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97738, fn_71002ef5bc, "UnlockedRewards", &g_type_CRntVector_CStrId, fn_7100ae29e4, fn_7100ae0740);
+    InitPropertyEx(&g_unk_717275aeb8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97738, fn_71002ef5bc, "RewardsLocked", &g_type_CRntVector_bool, fn_7100ae29e4, fn_7100ae0740);
     InitPropertyEx(&g_unk_717275aef8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97738, fn_71002ef5bc, "SecretVisited", TypeOf<base::reflection::ValueType<bool>>(), fn_7100ae29e4, fn_7100ae0740);
     InitId(&g_unk_717275af38, "GALLERY");
     InitPropertyEx(&g_unk_717275af40, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a97790, fn_71002ef5bc, "MetroidIIUnlocked", TypeOf<base::reflection::ValueType<bool>>(), fn_7100ae2b40, fn_7100ae080c);

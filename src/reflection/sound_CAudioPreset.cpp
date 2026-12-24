@@ -17,17 +17,8 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/sound/CAudioPreset.h"
 #include "base/reflection/ValueOps.h"
-namespace base::snd { enum class EAttenuationCurve : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
-namespace base::snd { enum class EPositionalType : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108b6cf48");
-namespace base::snd { enum class ESndPlayerId : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d110");
-namespace base::snd { enum class ESndLogicId : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d270");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -35,200 +26,204 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // sound::CAudioPreset
-base::reflection::CTypedValue fn_710103aa44(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101032464(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103ab44(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010325e0(CFunction* fn, const char* name);
-extern base::reflection::CType g_unk_71729fa4e8;
-base::reflection::CTypedValue fn_710103ac44(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710103275c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103acd4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010328d0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103ad60(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101032a44(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103adec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101032bb8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103ae78(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101032d2c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103af04(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101032ea0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103af94(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710103301c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b024(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033198(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b0b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033314(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b144(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033490(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b1d4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710103360c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b264(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033788(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b2f4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033904(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b384(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033a80(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b414(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033bfc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b4a4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033d78(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b534(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101033ef4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b5c4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034070(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b654(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010341ec(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b6e4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034368(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b774(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010344e4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b804(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034660(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b894(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010347dc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b924(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034958(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103b9b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034ad4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103ba44(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034c50(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103bad4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034dcc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103bb64(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101034f48(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103bbf4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010350c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710103bc84(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101035240(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_sUniqueId(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_sUniqueId(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_sNodeToAttach(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_sNodeToAttach(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial;
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_arrMatFiles(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_arrMatFiles(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_base_snd_ESndPlayerId;
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_ePlayerId(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_ePlayerId(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_base_snd_ESndLogicId;
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_eLogicId(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_eLogicId(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_base_snd_EAttenuationCurve;
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_eAttCurve(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_eAttCurve(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_base_snd_EPositionalType;
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_ePositional(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_ePositional(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_iInstanceLimit(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_iInstanceLimit(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fInBetweenTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fInBetweenTime(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fAttMaxRange(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fAttMaxRange(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fAttMinRange(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fAttMinRange(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fVolume(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fVolume(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fVolumeRange(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fVolumeRange(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fPitch(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fPitch(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fPitchRange(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fPitchRange(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fPan(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fPan(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fPanRange(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fPanRange(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fFadeIn(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fFadeIn(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fFadeOut(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fFadeOut(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fEmptyPercentage(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fEmptyPercentage(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fStartDelayed(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fStartDelayed(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_bLoop(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_bLoop(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_bAttachToActor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_bAttachToActor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_bStpChgAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_bStpChgAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_bStpEntDead(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_bStpEntDead(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_bManaged(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_bManaged(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_bRumbleSync(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_bRumbleSync(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fRumbleGainOverride(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fRumbleGainOverride(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fDimRelativeVolume(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fDimRelativeVolume(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fDimTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fDimTime(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fDimFadeTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fDimFadeTime(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAudioPreset_InvokeGetter_fDimRecoverTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAudioPreset_DescribeSetter_fDimRecoverTime(CFunction* fn, const char* name);
 void sound::CAudioPreset::refl_AddAttributes(CClass*) {}
 void sound::CAudioPreset::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sUniqueId_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710103aa44);
+    DREAD_REFLECTED_FUNCTION_OF("_sUniqueId_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CAudioPreset_InvokeGetter_sUniqueId);
     DREAD_REFLECTED_FUNCTION("_sUniqueId_SetterFunction")
-        fn_7101032464(fn, "_sUniqueId_SetterFunction");
+        CAudioPreset_DescribeSetter_sUniqueId(fn, "_sUniqueId_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sUniqueId");
-    DREAD_REFLECTED_FUNCTION_OF("_sNodeToAttach_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710103ab44);
+    DREAD_REFLECTED_FUNCTION_OF("_sNodeToAttach_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CAudioPreset_InvokeGetter_sNodeToAttach);
     DREAD_REFLECTED_FUNCTION("_sNodeToAttach_SetterFunction")
-        fn_71010325e0(fn, "_sNodeToAttach_SetterFunction");
+        CAudioPreset_DescribeSetter_sNodeToAttach(fn, "_sNodeToAttach_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sNodeToAttach");
-    DREAD_REFLECTED_FUNCTION_OF("_arrMatFiles_GetterFunction", &g_unk_71729fa4e8, ByConstReference, fn_710103ac44);
+    DREAD_REFLECTED_FUNCTION_OF("_arrMatFiles_GetterFunction", &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial, ByConstReference, CAudioPreset_InvokeGetter_arrMatFiles);
     DREAD_REFLECTED_FUNCTION("_arrMatFiles_SetterFunction")
-        fn_710103275c(fn, "_arrMatFiles_SetterFunction");
-    CVariable* field2 = AddReflectedField(cls, CStrId("arrMatFiles", true), &g_unk_71729fa4e8, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_ePlayerId_GetterFunction", &base::reflection::TypeObject<base::snd::ESndPlayerId>::object, ByValue, fn_710103acd4);
+        CAudioPreset_DescribeSetter_arrMatFiles(fn, "_arrMatFiles_SetterFunction");
+    CVariable* field2 = AddReflectedField(cls, CStrId("arrMatFiles", true), &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_ePlayerId_GetterFunction", &g_type_base_snd_ESndPlayerId, ByValue, CAudioPreset_InvokeGetter_ePlayerId);
     DREAD_REFLECTED_FUNCTION("_ePlayerId_SetterFunction")
-        fn_71010328d0(fn, "_ePlayerId_SetterFunction");
-    CVariable* field3 = AddReflectedField(cls, CStrId("ePlayerId", true), &base::reflection::TypeObject<base::snd::ESndPlayerId>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_eLogicId_GetterFunction", &base::reflection::TypeObject<base::snd::ESndLogicId>::object, ByValue, fn_710103ad60);
+        CAudioPreset_DescribeSetter_ePlayerId(fn, "_ePlayerId_SetterFunction");
+    CVariable* field3 = AddReflectedField(cls, CStrId("ePlayerId", true), &g_type_base_snd_ESndPlayerId, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_eLogicId_GetterFunction", &g_type_base_snd_ESndLogicId, ByValue, CAudioPreset_InvokeGetter_eLogicId);
     DREAD_REFLECTED_FUNCTION("_eLogicId_SetterFunction")
-        fn_7101032a44(fn, "_eLogicId_SetterFunction");
-    CVariable* field4 = AddReflectedField(cls, CStrId("eLogicId", true), &base::reflection::TypeObject<base::snd::ESndLogicId>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_eAttCurve_GetterFunction", &base::reflection::TypeObject<base::snd::EAttenuationCurve>::object, ByValue, fn_710103adec);
+        CAudioPreset_DescribeSetter_eLogicId(fn, "_eLogicId_SetterFunction");
+    CVariable* field4 = AddReflectedField(cls, CStrId("eLogicId", true), &g_type_base_snd_ESndLogicId, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_eAttCurve_GetterFunction", &g_type_base_snd_EAttenuationCurve, ByValue, CAudioPreset_InvokeGetter_eAttCurve);
     DREAD_REFLECTED_FUNCTION("_eAttCurve_SetterFunction")
-        fn_7101032bb8(fn, "_eAttCurve_SetterFunction");
-    CVariable* field5 = AddReflectedField(cls, CStrId("eAttCurve", true), &base::reflection::TypeObject<base::snd::EAttenuationCurve>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_ePositional_GetterFunction", &base::reflection::TypeObject<base::snd::EPositionalType>::object, ByValue, fn_710103ae78);
+        CAudioPreset_DescribeSetter_eAttCurve(fn, "_eAttCurve_SetterFunction");
+    CVariable* field5 = AddReflectedField(cls, CStrId("eAttCurve", true), &g_type_base_snd_EAttenuationCurve, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_ePositional_GetterFunction", &g_type_base_snd_EPositionalType, ByValue, CAudioPreset_InvokeGetter_ePositional);
     DREAD_REFLECTED_FUNCTION("_ePositional_SetterFunction")
-        fn_7101032d2c(fn, "_ePositional_SetterFunction");
-    CVariable* field6 = AddReflectedField(cls, CStrId("ePositional", true), &base::reflection::TypeObject<base::snd::EPositionalType>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_iInstanceLimit_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_710103af04);
+        CAudioPreset_DescribeSetter_ePositional(fn, "_ePositional_SetterFunction");
+    CVariable* field6 = AddReflectedField(cls, CStrId("ePositional", true), &g_type_base_snd_EPositionalType, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_iInstanceLimit_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CAudioPreset_InvokeGetter_iInstanceLimit);
     DREAD_REFLECTED_FUNCTION("_iInstanceLimit_SetterFunction")
-        fn_7101032ea0(fn, "_iInstanceLimit_SetterFunction");
+        CAudioPreset_DescribeSetter_iInstanceLimit(fn, "_iInstanceLimit_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iInstanceLimit", (DefaultValue, -1), (MinValueI, -1));
-    DREAD_REFLECTED_FUNCTION_OF("_fInBetweenTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103af94);
+    DREAD_REFLECTED_FUNCTION_OF("_fInBetweenTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fInBetweenTime);
     DREAD_REFLECTED_FUNCTION("_fInBetweenTime_SetterFunction")
-        fn_710103301c(fn, "_fInBetweenTime_SetterFunction");
+        CAudioPreset_DescribeSetter_fInBetweenTime(fn, "_fInBetweenTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fInBetweenTime", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMaxRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b024);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMaxRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fAttMaxRange);
     DREAD_REFLECTED_FUNCTION("_fAttMaxRange_SetterFunction")
-        fn_7101033198(fn, "_fAttMaxRange_SetterFunction");
+        CAudioPreset_DescribeSetter_fAttMaxRange(fn, "_fAttMaxRange_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMaxRange", (DefaultValue, 1200.0f), (MinValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMinRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b0b4);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMinRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fAttMinRange);
     DREAD_REFLECTED_FUNCTION("_fAttMinRange_SetterFunction")
-        fn_7101033314(fn, "_fAttMinRange_SetterFunction");
+        CAudioPreset_DescribeSetter_fAttMinRange(fn, "_fAttMinRange_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMinRange", (DefaultValue, 500.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fVolume_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b144);
+    DREAD_REFLECTED_FUNCTION_OF("_fVolume_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fVolume);
     DREAD_REFLECTED_FUNCTION("_fVolume_SetterFunction")
-        fn_7101033490(fn, "_fVolume_SetterFunction");
+        CAudioPreset_DescribeSetter_fVolume(fn, "_fVolume_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fVolume", (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fVolumeRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b1d4);
+    DREAD_REFLECTED_FUNCTION_OF("_fVolumeRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fVolumeRange);
     DREAD_REFLECTED_FUNCTION("_fVolumeRange_SetterFunction")
-        fn_710103360c(fn, "_fVolumeRange_SetterFunction");
+        CAudioPreset_DescribeSetter_fVolumeRange(fn, "_fVolumeRange_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fVolumeRange", (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fPitch_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b264);
+    DREAD_REFLECTED_FUNCTION_OF("_fPitch_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fPitch);
     DREAD_REFLECTED_FUNCTION("_fPitch_SetterFunction")
-        fn_7101033788(fn, "_fPitch_SetterFunction");
+        CAudioPreset_DescribeSetter_fPitch(fn, "_fPitch_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPitch", (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fPitchRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b2f4);
+    DREAD_REFLECTED_FUNCTION_OF("_fPitchRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fPitchRange);
     DREAD_REFLECTED_FUNCTION("_fPitchRange_SetterFunction")
-        fn_7101033904(fn, "_fPitchRange_SetterFunction");
+        CAudioPreset_DescribeSetter_fPitchRange(fn, "_fPitchRange_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPitchRange", (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fPan_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b384);
+    DREAD_REFLECTED_FUNCTION_OF("_fPan_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fPan);
     DREAD_REFLECTED_FUNCTION("_fPan_SetterFunction")
-        fn_7101033a80(fn, "_fPan_SetterFunction");
+        CAudioPreset_DescribeSetter_fPan(fn, "_fPan_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPan", (DefaultValue, 0.0f), (MinValue, -1.0f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fPanRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b414);
+    DREAD_REFLECTED_FUNCTION_OF("_fPanRange_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fPanRange);
     DREAD_REFLECTED_FUNCTION("_fPanRange_SetterFunction")
-        fn_7101033bfc(fn, "_fPanRange_SetterFunction");
+        CAudioPreset_DescribeSetter_fPanRange(fn, "_fPanRange_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPanRange", (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fFadeIn_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b4a4);
+    DREAD_REFLECTED_FUNCTION_OF("_fFadeIn_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fFadeIn);
     DREAD_REFLECTED_FUNCTION("_fFadeIn_SetterFunction")
-        fn_7101033d78(fn, "_fFadeIn_SetterFunction");
+        CAudioPreset_DescribeSetter_fFadeIn(fn, "_fFadeIn_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFadeIn", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fFadeOut_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b534);
+    DREAD_REFLECTED_FUNCTION_OF("_fFadeOut_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fFadeOut);
     DREAD_REFLECTED_FUNCTION("_fFadeOut_SetterFunction")
-        fn_7101033ef4(fn, "_fFadeOut_SetterFunction");
+        CAudioPreset_DescribeSetter_fFadeOut(fn, "_fFadeOut_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFadeOut", (DefaultValue, 0.0f), (MinValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fEmptyPercentage_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b5c4);
+    DREAD_REFLECTED_FUNCTION_OF("_fEmptyPercentage_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fEmptyPercentage);
     DREAD_REFLECTED_FUNCTION("_fEmptyPercentage_SetterFunction")
-        fn_7101034070(fn, "_fEmptyPercentage_SetterFunction");
+        CAudioPreset_DescribeSetter_fEmptyPercentage(fn, "_fEmptyPercentage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fEmptyPercentage", (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 100.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fStartDelayed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103b654);
+    DREAD_REFLECTED_FUNCTION_OF("_fStartDelayed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fStartDelayed);
     DREAD_REFLECTED_FUNCTION("_fStartDelayed_SetterFunction")
-        fn_71010341ec(fn, "_fStartDelayed_SetterFunction");
+        CAudioPreset_DescribeSetter_fStartDelayed(fn, "_fStartDelayed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fStartDelayed", (DefaultValue, 0.0f), (MinValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_bLoop_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710103b6e4);
+    DREAD_REFLECTED_FUNCTION_OF("_bLoop_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAudioPreset_InvokeGetter_bLoop);
     DREAD_REFLECTED_FUNCTION("_bLoop_SetterFunction")
-        fn_7101034368(fn, "_bLoop_SetterFunction");
+        CAudioPreset_DescribeSetter_bLoop(fn, "_bLoop_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bLoop", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bAttachToActor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710103b774);
+    DREAD_REFLECTED_FUNCTION_OF("_bAttachToActor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAudioPreset_InvokeGetter_bAttachToActor);
     DREAD_REFLECTED_FUNCTION("_bAttachToActor_SetterFunction")
-        fn_71010344e4(fn, "_bAttachToActor_SetterFunction");
+        CAudioPreset_DescribeSetter_bAttachToActor(fn, "_bAttachToActor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAttachToActor", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bStpChgAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710103b804);
+    DREAD_REFLECTED_FUNCTION_OF("_bStpChgAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAudioPreset_InvokeGetter_bStpChgAnim);
     DREAD_REFLECTED_FUNCTION("_bStpChgAnim_SetterFunction")
-        fn_7101034660(fn, "_bStpChgAnim_SetterFunction");
+        CAudioPreset_DescribeSetter_bStpChgAnim(fn, "_bStpChgAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStpChgAnim", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bStpEntDead_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710103b894);
+    DREAD_REFLECTED_FUNCTION_OF("_bStpEntDead_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAudioPreset_InvokeGetter_bStpEntDead);
     DREAD_REFLECTED_FUNCTION("_bStpEntDead_SetterFunction")
-        fn_71010347dc(fn, "_bStpEntDead_SetterFunction");
+        CAudioPreset_DescribeSetter_bStpEntDead(fn, "_bStpEntDead_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStpEntDead", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_bManaged_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710103b924);
+    DREAD_REFLECTED_FUNCTION_OF("_bManaged_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAudioPreset_InvokeGetter_bManaged);
     DREAD_REFLECTED_FUNCTION("_bManaged_SetterFunction")
-        fn_7101034958(fn, "_bManaged_SetterFunction");
+        CAudioPreset_DescribeSetter_bManaged(fn, "_bManaged_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bManaged", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_bRumbleSync_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710103b9b4);
+    DREAD_REFLECTED_FUNCTION_OF("_bRumbleSync_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAudioPreset_InvokeGetter_bRumbleSync);
     DREAD_REFLECTED_FUNCTION("_bRumbleSync_SetterFunction")
-        fn_7101034ad4(fn, "_bRumbleSync_SetterFunction");
+        CAudioPreset_DescribeSetter_bRumbleSync(fn, "_bRumbleSync_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bRumbleSync", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_fRumbleGainOverride_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103ba44);
+    DREAD_REFLECTED_FUNCTION_OF("_fRumbleGainOverride_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fRumbleGainOverride);
     DREAD_REFLECTED_FUNCTION("_fRumbleGainOverride_SetterFunction")
-        fn_7101034c50(fn, "_fRumbleGainOverride_SetterFunction");
+        CAudioPreset_DescribeSetter_fRumbleGainOverride(fn, "_fRumbleGainOverride_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRumbleGainOverride", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fDimRelativeVolume_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103bad4);
+    DREAD_REFLECTED_FUNCTION_OF("_fDimRelativeVolume_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fDimRelativeVolume);
     DREAD_REFLECTED_FUNCTION("_fDimRelativeVolume_SetterFunction")
-        fn_7101034dcc(fn, "_fDimRelativeVolume_SetterFunction");
+        CAudioPreset_DescribeSetter_fDimRelativeVolume(fn, "_fDimRelativeVolume_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDimRelativeVolume", (DefaultValue, 0.6f));
-    DREAD_REFLECTED_FUNCTION_OF("_fDimTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103bb64);
+    DREAD_REFLECTED_FUNCTION_OF("_fDimTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fDimTime);
     DREAD_REFLECTED_FUNCTION("_fDimTime_SetterFunction")
-        fn_7101034f48(fn, "_fDimTime_SetterFunction");
+        CAudioPreset_DescribeSetter_fDimTime(fn, "_fDimTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDimTime", (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fDimFadeTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103bbf4);
+    DREAD_REFLECTED_FUNCTION_OF("_fDimFadeTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fDimFadeTime);
     DREAD_REFLECTED_FUNCTION("_fDimFadeTime_SetterFunction")
-        fn_71010350c4(fn, "_fDimFadeTime_SetterFunction");
+        CAudioPreset_DescribeSetter_fDimFadeTime(fn, "_fDimFadeTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDimFadeTime", (DefaultValue, 20.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fDimRecoverTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710103bc84);
+    DREAD_REFLECTED_FUNCTION_OF("_fDimRecoverTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CAudioPreset_InvokeGetter_fDimRecoverTime);
     DREAD_REFLECTED_FUNCTION("_fDimRecoverTime_SetterFunction")
-        fn_7101035240(fn, "_fDimRecoverTime_SetterFunction");
+        CAudioPreset_DescribeSetter_fDimRecoverTime(fn, "_fDimRecoverTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDimRecoverTime", (DefaultValue, 10.0f));
 }
 bool sound::CAudioPreset::refl_Equals(const void*, const void*) { return false; }

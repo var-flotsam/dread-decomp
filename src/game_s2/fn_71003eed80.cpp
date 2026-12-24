@@ -10,7 +10,7 @@ struct UnkStatics_71003eed80 {
     HeaderIds ids;
 };
 extern UnkStatics_71003eed80 g_unk_71726c2418 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71726c1960;
+extern UnkEnumType g_type_SBigkranXSpitLaunchPatternStep;
 void fn_71003eb5d4();
 void fn_71003eb864(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726c1a98[];
@@ -30,10 +30,10 @@ void fn_71003ec508(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726c1d18[];
 extern char g_unk_71726c1d19[];
 UnkEnumType* fn_71003ec68c();
-extern UnkEnumType g_unk_71726c1d20;
+extern UnkEnumType g_type_TBigkranXSpitLaunchPattern;
 void fn_71003ec768(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726c1e90[];
-extern UnkEnumType g_unk_71726c1e98;
+extern UnkEnumType g_type_SBigkranXSpitLaunchConfig;
 void fn_71003ec95c();
 void fn_71003ecb04(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726c1fd0[];
@@ -42,10 +42,10 @@ void InitBigkranXSpitLaunchPatternStatics() {
     InitHeaderIds(&g_unk_71726c2418.ids);
     {
         CStrId n("SBigkranXSpitLaunchPatternStep", true);
-        fn_71003eb864(&g_unk_71726c1960, n, nullptr, nullptr, fn_71003eb5d4, nullptr);
+        fn_71003eb864(&g_type_SBigkranXSpitLaunchPatternStep, n, nullptr, nullptr, fn_71003eb5d4, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71726c1960, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726c1a98, &g_unk_71726c1960);
+    __cxa_atexit(fn_7100096604, &g_type_SBigkranXSpitLaunchPatternStep, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726c1a98, &g_type_SBigkranXSpitLaunchPatternStep);
     fn_710009ec00(g_unk_71726c1a99, fn_71003eb9e8());
     fn_710009ec00(g_unk_71726c1a9a, fn_71003ebac4());
     {
@@ -64,14 +64,14 @@ void InitBigkranXSpitLaunchPatternStatics() {
     fn_710009ec00(g_unk_71726c1d19, fn_71003ec68c());
     {
         CStrId n("TBigkranXSpitLaunchPattern", true);
-        fn_71003ec768(&g_unk_71726c1d20, n, nullptr, nullptr);
+        fn_71003ec768(&g_type_TBigkranXSpitLaunchPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726c1d20, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726c1e90, &g_unk_71726c1d20);
+    __cxa_atexit(fn_710009891c, &g_type_TBigkranXSpitLaunchPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726c1e90, &g_type_TBigkranXSpitLaunchPattern);
     {
         CStrId n("SBigkranXSpitLaunchConfig", true);
-        fn_71003ecb04(&g_unk_71726c1e98, n, nullptr, nullptr, fn_71003ec95c, nullptr);
+        fn_71003ecb04(&g_type_SBigkranXSpitLaunchConfig, n, nullptr, nullptr, fn_71003ec95c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71726c1e98, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726c1fd0, &g_unk_71726c1e98);
+    __cxa_atexit(fn_7100096604, &g_type_SBigkranXSpitLaunchConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726c1fd0, &g_type_SBigkranXSpitLaunchConfig);
 }

@@ -9,23 +9,22 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CChainReactionActionSwitcherComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CChainReactionActionSwitcherComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CChainReactionActionSwitcherComponent
-base::reflection::CTypedValue fn_7100876cfc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100500260(CFunction* fn);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CChainReactionActionSwitcherComponent_InvokeChangeActionAndNavhMeshStage(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CStrId_CStrId(CFunction* fn);
 void CChainReactionActionSwitcherComponent::refl_AddAttributes(CClass*) {}
 void CChainReactionActionSwitcherComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("ChangeActionAndNavhMeshStage") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ChangeActionAndNavhMeshStage", &base::reflection::TypeObject<void>::object, ByValue, fn_7100876cfc);
-        fn_7100500260(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ChangeActionAndNavhMeshStage", &g_type_void, ByValue, CChainReactionActionSwitcherComponent_InvokeChangeActionAndNavhMeshStage);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
 }
 bool CChainReactionActionSwitcherComponent::refl_Equals(const void*, const void*) { return false; }

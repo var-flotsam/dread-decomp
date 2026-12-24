@@ -15,13 +15,13 @@ static inline void InitHeaderRev(UnkTUHeaderRev& h) {
 }
 
 extern UnkTUHeaderRev g_unk_7108b6feb8 __attribute__((visibility("hidden")));
-extern UnkReflType g_unk_7108b6fd78;
+extern UnkReflType g_type_base_spatial_CPolygonCollection2D;
 extern char g_unk_7108b6feb0;
 void fn_7100123d30(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_71001239b0();
 
 void InitCPolygonCollection2DStatics() {
     InitHeaderRev(g_unk_7108b6feb8);
-    InitClass(&g_unk_7108b6fd78, "base::spatial::CPolygonCollection2D", fn_7100123d30, fn_71001239b0);
-    fn_710009ec00(&g_unk_7108b6feb0, &g_unk_7108b6fd78);
+    InitClass(&g_type_base_spatial_CPolygonCollection2D, "base::spatial::CPolygonCollection2D", fn_7100123d30, fn_71001239b0);
+    fn_710009ec00(&g_unk_7108b6feb0, &g_type_base_spatial_CPolygonCollection2D);
 }

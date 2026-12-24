@@ -9,26 +9,22 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CSaveGameFromEmmyDoorLogicAction.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CSaveGameFromEmmyDoorLogicAction.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSaveGameFromEmmyDoorLogicAction
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSaveGameFromEmmyDoorLogicAction::refl_AddAttributes(CClass*) {}
 void CSaveGameFromEmmyDoorLogicAction::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpEmmyDoorActor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x10, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpEmmyDoorActor", true), &g_type_CGameLink_CActor, 0x10, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
     DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CSaveGameFromEmmyDoorLogicAction, bForce), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bRestoreOriginalValue", offsetof(CSaveGameFromEmmyDoorLogicAction, bRestoreOriginalValue), (DefaultValue, true));
 }

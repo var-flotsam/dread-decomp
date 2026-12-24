@@ -10,16 +10,14 @@
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/tunable/CTunableManager.h"
+#include "reflected/CHeatableShieldComponent.h"
+#include "reflected/CHeatableShieldComponent/CTunableHeatableShield.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "base/tunable/CTunableManager.h"
-#include "reflected/CHeatableShieldComponent.h"
-#include "reflected/CHeatableShieldComponent/CTunableHeatableShield.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CHeatableShieldComponent::CTunableHeatableShield
 extern CHeatableShieldComponent::CTunableHeatableShield g_tunable_heatable_shield;
@@ -66,24 +64,25 @@ const base::reflection::CClass* CHeatableShieldComponent::CTunableHeatableShield
 #pragma GCC diagnostic pop
 
 // CHeatableShieldComponent
-base::reflection::CTypedValue fn_710086ce20(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710086cb28(CFunction* fn);
-base::reflection::CTypedValue fn_710086d4f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100500260(CFunction* fn);
-base::reflection::CTypedValue fn_710086d530(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CHeatableShieldComponent_InvokeCreateShield(void* data, void* object, base::reflection::FunctionArguments* args);
+void CHeatableShieldComponent_AddParameters_CreateShield(CFunction* fn);
+base::reflection::CTypedValue CHeatableShieldComponent_InvokeAddShieldCollider(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CStrId_CStrId(CFunction* fn);
+base::reflection::CTypedValue CHeatableShieldComponent_InvokeSetTimeToStartHeatRecover(void* data, void* object, base::reflection::FunctionArguments* args);
 void CHeatableShieldComponent::refl_AddAttributes(CClass*) {}
 void CHeatableShieldComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateShield") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateShield", &base::reflection::TypeObject<void>::object, ByValue, fn_710086ce20);
-        fn_710086cb28(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateShield", &g_type_void, ByValue, CHeatableShieldComponent_InvokeCreateShield);
+        CHeatableShieldComponent_AddParameters_CreateShield(fn);
     }
     DREAD_REFLECTED_FUNCTION("AddShieldCollider") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddShieldCollider", &base::reflection::TypeObject<void>::object, ByValue, fn_710086d4f8);
-        fn_7100500260(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddShieldCollider", &g_type_void, ByValue, CHeatableShieldComponent_InvokeAddShieldCollider);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
     DREAD_REFLECTED_FUNCTION("SetTimeToStartHeatRecover") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetTimeToStartHeatRecover", &base::reflection::TypeObject<void>::object, ByValue, fn_710086d530);
-        fn_7100500260(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetTimeToStartHeatRecover", &g_type_void, ByValue, CHeatableShieldComponent_InvokeSetTimeToStartHeatRecover);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
 }
 bool CHeatableShieldComponent::refl_Equals(const void*, const void*) { return false; }

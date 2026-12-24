@@ -45,5 +45,5 @@ s32 fn_7100024140(const CType* type) {
         return 's';
     if (fn_710009d52c(type, base::reflection::ValueType<base::global::CFilePathStrId>()))
         return 'p';
-    return fn_710009d52c(type, &g_unk_7101d4dad8) ? 'a' : 'n';
+    return fn_710009d52c(type, &g_type_base_core_AssetID) ? 'a' : 'n';
 }

@@ -18,8 +18,8 @@ void fn_7100e073e0(void* dst, const void* src) __attribute__((visibility("hidden
 extern char g_unk_71727bf810;
 extern char g_unk_71727bf990;
 enum class EEntryType : s32;
-template <> UnkReflType base::reflection::TypeObject<EEntryType, UnkReflType>::object asm("g_unk_71727bf6f8");
-extern UnkReflType g_unk_71727bf858;
+template <> UnkReflType base::reflection::TypeObject<EEntryType, UnkReflType>::object asm("g_type_EEntryType");
+extern UnkReflType g_type_CGlobalEventManager_SMissionLogEntry;
 extern UnkTUHeader g_unk_71727bf998 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727bf818;
 extern base::reflection::TypeConverter g_unk_71727bf838;

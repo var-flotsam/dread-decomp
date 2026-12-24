@@ -12,7 +12,7 @@ struct UnkStatics_7100732a50 {
 };
 extern UnkStatics_7100732a50 g_unk_7172710500 __attribute__((visibility("hidden")));
 namespace CCharClassFlockingSwarmControllerComponent { enum class SRotationMode : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCharClassFlockingSwarmControllerComponent::SRotationMode, UnkEnumType>::object asm("g_unk_7172710398");
+template <> UnkEnumType base::reflection::TypeObject<CCharClassFlockingSwarmControllerComponent::SRotationMode, UnkEnumType>::object asm("g_type_CCharClassFlockingSwarmControllerComponent_SRotationMode");
 void fn_71007314ec(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007313a0();
 extern char g_unk_71727104b0[];

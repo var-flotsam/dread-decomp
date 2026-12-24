@@ -33,14 +33,14 @@ using unk_static_init::UnkEnumType;
 struct UnkRewardFlagsTag_lb1ca40;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRewardFlagsTag_lb1ca40> {
-    static const CType* type() { return reinterpret_cast<const CType*>(&g_unk_7101d60e78); }
+    static const CType* type() { return reinterpret_cast<const CType*>(&g_type_CRntVector_bool); }
 };
 
 // The rewards read from the profile are converted to a list of string ids.
 struct UnkRewardListTag_lb1ca40;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRewardListTag_lb1ca40> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
 // A gallery button: a display object container with its id at +0x130.

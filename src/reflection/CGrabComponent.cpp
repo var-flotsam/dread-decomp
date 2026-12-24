@@ -20,12 +20,12 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CGrabComponent
-base::reflection::CTypedValue fn_710113f59c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CGrabComponent_InvokeGetter_bIsInGrab(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CGrabComponent::refl_AddAttributes(CClass*) {}
 void CGrabComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710113f59c);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CGrabComponent_InvokeGetter_bIsInGrab);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsInGrab", (Persistence, 0), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", offsetof(CGrabComponent, eLinkModeAsGrabber), (DefaultValue, CGrabComponent::ELinkMode::RootToDC_Grab), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
 }

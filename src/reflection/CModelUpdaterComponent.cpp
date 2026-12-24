@@ -15,57 +15,56 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/global/StrIdInline.h"
 #include "reflected/CModelUpdaterComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 
 // CModelUpdaterComponent
-base::reflection::CTypedValue fn_7101174534(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011704b4(CFunction* fn, const char* name);
-void fn_7101170630(CFunction* fn, const char* name);
-void fn_71011706e4(CFunction* fn, const char* name);
-void fn_7101170798(CFunction* fn, const char* name);
-void fn_710117084c(CFunction* fn, const char* name);
-void fn_7101170900(CFunction* fn, const char* name);
-void fn_71011709b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7101174a28(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CModelUpdaterComponent_InvokeGetter_m_sDefaultModelPath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CModelUpdaterComponent_DescribeSetter_m_sDefaultModelPath(CFunction* fn, const char* name);
+void CModelUpdaterComponent_DescribeSetMeshVisible(CFunction* fn, const char* name);
+void CModelUpdaterComponent_DescribeLinkTo(CFunction* fn, const char* name);
+void CModelUpdaterComponent_DescribeUnlink(CFunction* fn, const char* name);
+void CModelUpdaterComponent_DescribeSetPosWorldOffset(CFunction* fn, const char* name);
+void CModelUpdaterComponent_DescribeSetAngWorldOffset(CFunction* fn, const char* name);
+void CModelUpdaterComponent_DescribeGetNodePosition(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CModelUpdaterComponent_InvokeForceUpdate(void* data, void* object, base::reflection::FunctionArguments* args);
 void CModelUpdaterComponent::refl_AddAttributes(CClass*) {}
 void CModelUpdaterComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_7101174534);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CModelUpdaterComponent_InvokeGetter_m_sDefaultModelPath);
     DREAD_REFLECTED_FUNCTION("_m_sDefaultModelPath_SetterFunction")
-        fn_71011704b4(fn, "_m_sDefaultModelPath_SetterFunction");
+        CModelUpdaterComponent_DescribeSetter_m_sDefaultModelPath(fn, "_m_sDefaultModelPath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sDefaultModelPath", (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "", true)));
     DREAD_REFLECTED_FUNCTION("SetMeshVisible") {
-        fn_7101170630(fn, "SetMeshVisible");
+        CModelUpdaterComponent_DescribeSetMeshVisible(fn, "SetMeshVisible");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set mesh visible"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("LinkTo") {
-        fn_71011706e4(fn, "LinkTo");
+        CModelUpdaterComponent_DescribeLinkTo(fn, "LinkTo");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Link To Model"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("Unlink") {
-        fn_7101170798(fn, "Unlink");
+        CModelUpdaterComponent_DescribeUnlink(fn, "Unlink");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Unlink From Model"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetPosWorldOffset") {
-        fn_710117084c(fn, "SetPosWorldOffset");
+        CModelUpdaterComponent_DescribeSetPosWorldOffset(fn, "SetPosWorldOffset");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Position offset"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetAngWorldOffset") {
-        fn_7101170900(fn, "SetAngWorldOffset");
+        CModelUpdaterComponent_DescribeSetAngWorldOffset(fn, "SetAngWorldOffset");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Angle offset"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("GetNodePosition")
-        fn_71011709b4(fn, "GetNodePosition");
-    DREAD_REFLECTED_FUNCTION_OF("ForceUpdate", &base::reflection::TypeObject<void>::object, ByValue, fn_7101174a28);
+        CModelUpdaterComponent_DescribeGetNodePosition(fn, "GetNodePosition");
+    DREAD_REFLECTED_FUNCTION_OF("ForceUpdate", &g_type_void, ByValue, CModelUpdaterComponent_InvokeForceUpdate);
 }
 bool CModelUpdaterComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CModelUpdaterComponent::refl_Hash() { return -1; }

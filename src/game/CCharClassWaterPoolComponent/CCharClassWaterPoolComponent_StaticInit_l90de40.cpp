@@ -47,7 +47,7 @@ void fn_7100906580(void* p);
 extern char g_unk_71727346a0[];
 extern char g_unk_71727346a1[];
 // CWaterPoolComponent::FloatingEntitiesInfo.
-extern base::reflection::CType g_unk_71727346a8;
+extern base::reflection::CType g_type_CWaterPoolComponent_FloatingEntitiesInfo;
 void fn_710090732c(CType* self, const CStrId& name, const CType* base, void* a, void (*init)(CClass*), void* b);
 void fn_71009071ec(CClass* cls);
 extern char g_unk_71727347e0[];
@@ -70,7 +70,7 @@ extern char g_unk_7172734a60[];
 extern char g_unk_7172734a61[];
 const CType* fn_7100908154();
 // base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>.
-extern base::reflection::CType g_unk_7172734a68;
+extern base::reflection::CType g_type_CRntVector_CWaterPoolComponent_FloatingEntitiesInfo;
 void fn_7100908230(CType* self, const CStrId& name, void* a, void* b);
 extern char g_unk_7172734bd8[];
 
@@ -95,10 +95,10 @@ void CCharClassWaterPoolComponent_InitStatics() {
 
     {
         CStrId name("CWaterPoolComponent::FloatingEntitiesInfo", true);
-        fn_710090732c(&g_unk_71727346a8, name, nullptr, nullptr, fn_71009071ec, nullptr);
+        fn_710090732c(&g_type_CWaterPoolComponent_FloatingEntitiesInfo, name, nullptr, nullptr, fn_71009071ec, nullptr);
     }
-    fn_7100000250(fn_7100096604, &g_unk_71727346a8, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727347e0, &g_unk_71727346a8);
+    fn_7100000250(fn_7100096604, &g_type_CWaterPoolComponent_FloatingEntitiesInfo, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727347e0, &g_type_CWaterPoolComponent_FloatingEntitiesInfo);
     fn_710009ec00(g_unk_71727347e1, const_cast<CType*>(fn_71009074b0()));
     fn_710009ec00(g_unk_71727347e2, const_cast<CType*>(fn_710090758c()));
 
@@ -124,10 +124,10 @@ void CCharClassWaterPoolComponent_InitStatics() {
 
     {
         CStrId name("base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>", true);
-        fn_7100908230(&g_unk_7172734a68, name, nullptr, nullptr);
+        fn_7100908230(&g_type_CRntVector_CWaterPoolComponent_FloatingEntitiesInfo, name, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_7172734a68, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172734bd8, &g_unk_7172734a68);
+    fn_7100000250(fn_710009891c, &g_type_CRntVector_CWaterPoolComponent_FloatingEntitiesInfo, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172734bd8, &g_type_CRntVector_CWaterPoolComponent_FloatingEntitiesInfo);
 
     {
         CStrId name("CWaterPoolComponent", true);

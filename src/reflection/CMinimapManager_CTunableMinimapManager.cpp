@@ -24,42 +24,42 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CMinimapManager::CTunableMinimapManager
-base::reflection::CTypedValue fn_7100eaa764(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e83c40(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eaa8f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e83dbc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eaaa8c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e83f38(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eaac20(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e840b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eaadb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84230(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eaaf48(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e843ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eab0dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84528(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eab270(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e846a4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eab404(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84820(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eab58c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e8499c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eab714(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84b18(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eab89c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84c94(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eaba24(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84e10(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eabbac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e84f8c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eabd34(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e85108(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eabebc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e85284(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eac044(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e85400(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100eac1cc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e8557c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vOccluderColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vOccluderColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vDefaultBorderColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vDefaultBorderColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vUnexploredBorderColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vUnexploredBorderColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vNormalRoomColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vNormalRoomColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vSpecialRoomColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vSpecialRoomColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vTransportRoomColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vTransportRoomColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vDefaultColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vDefaultColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_vCooldownColor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_vCooldownColor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fMinimapViewAlpha(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fMinimapViewAlpha(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fMinimapViewZoom(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fMinimapViewZoom(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapSnapVelMult(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapSnapVelMult(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapMoveVel(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapMoveVel(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapFastMoveVel(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapFastMoveVel(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapZoomMin(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapZoomMin(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapZoomMax(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapZoomMax(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapZoomDefault(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapZoomDefault(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_fAreaMapZoomVel(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_fAreaMapZoomVel(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableMinimapManager_InvokeGetter_bAutoFadeEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableMinimapManager_DescribeSetter_bAutoFadeEnabled(CFunction* fn, const char* name);
 extern CMinimapManager::CTunableMinimapManager g_tunable_minimap_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -70,37 +70,37 @@ void CMinimapManager::CTunableMinimapManager::refl_AddFields(CClass* cls) {
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FUNCTION_OF("_vOccluderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaa764);
+    DREAD_REFLECTED_FUNCTION_OF("_vOccluderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vOccluderColor);
     DREAD_REFLECTED_FUNCTION("_vOccluderColor_SetterFunction")
-        fn_7100e83c40(fn, "_vOccluderColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vOccluderColor(fn, "_vOccluderColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vOccluderColor", (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vDefaultBorderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaa8f8);
+    DREAD_REFLECTED_FUNCTION_OF("_vDefaultBorderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vDefaultBorderColor);
     DREAD_REFLECTED_FUNCTION("_vDefaultBorderColor_SetterFunction")
-        fn_7100e83dbc(fn, "_vDefaultBorderColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vDefaultBorderColor(fn, "_vDefaultBorderColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDefaultBorderColor", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vUnexploredBorderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaaa8c);
+    DREAD_REFLECTED_FUNCTION_OF("_vUnexploredBorderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vUnexploredBorderColor);
     DREAD_REFLECTED_FUNCTION("_vUnexploredBorderColor_SetterFunction")
-        fn_7100e83f38(fn, "_vUnexploredBorderColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vUnexploredBorderColor(fn, "_vUnexploredBorderColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vUnexploredBorderColor", (DefaultValue, base::math::CVector3D{0.1f, 0.1f, 0.1f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vNormalRoomColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaac20);
+    DREAD_REFLECTED_FUNCTION_OF("_vNormalRoomColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vNormalRoomColor);
     DREAD_REFLECTED_FUNCTION("_vNormalRoomColor_SetterFunction")
-        fn_7100e840b4(fn, "_vNormalRoomColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vNormalRoomColor(fn, "_vNormalRoomColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vNormalRoomColor", (DefaultValue, base::math::CVector3D{0.0f, 0.12752979f, 0.3111805f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vSpecialRoomColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaadb4);
+    DREAD_REFLECTED_FUNCTION_OF("_vSpecialRoomColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vSpecialRoomColor);
     DREAD_REFLECTED_FUNCTION("_vSpecialRoomColor_SetterFunction")
-        fn_7100e84230(fn, "_vSpecialRoomColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vSpecialRoomColor(fn, "_vSpecialRoomColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vSpecialRoomColor", (DefaultValue, base::math::CVector3D{0.05818718f, 0.034230206f, 0.00017512398f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vTransportRoomColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaaf48);
+    DREAD_REFLECTED_FUNCTION_OF("_vTransportRoomColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vTransportRoomColor);
     DREAD_REFLECTED_FUNCTION("_vTransportRoomColor_SetterFunction")
-        fn_7100e843ac(fn, "_vTransportRoomColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vTransportRoomColor(fn, "_vTransportRoomColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vTransportRoomColor", (DefaultValue, base::math::CVector3D{0.0060405936f, 0.00017512398f, 0.3111805f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vDefaultColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eab0dc);
+    DREAD_REFLECTED_FUNCTION_OF("_vDefaultColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vDefaultColor);
     DREAD_REFLECTED_FUNCTION("_vDefaultColor_SetterFunction")
-        fn_7100e84528(fn, "_vDefaultColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vDefaultColor(fn, "_vDefaultColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDefaultColor", (DefaultValue, base::math::CVector3D{0.06772459f, 0.44232294f, 0.09151835f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vCooldownColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eab270);
+    DREAD_REFLECTED_FUNCTION_OF("_vCooldownColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_vCooldownColor);
     DREAD_REFLECTED_FUNCTION("_vCooldownColor_SetterFunction")
-        fn_7100e846a4(fn, "_vCooldownColor_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_vCooldownColor(fn, "_vCooldownColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCooldownColor", (DefaultValue, base::math::CVector3D{0.10114516f, 0.21951972f, 1.0f}));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCameraLimitsColor", offsetof(CTunableMinimapManager, vCameraLimitsColor), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHighlightColor", offsetof(CTunableMinimapManager, vHighlightColor), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
@@ -146,45 +146,45 @@ void CMinimapManager::CTunableMinimapManager::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vSanctuaryColor", offsetof(CTunableMinimapManager, vSanctuaryColor), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.46474114f}));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vShipyardColor", offsetof(CTunableMinimapManager, vShipyardColor), (DefaultValue, base::math::CVector3D{0.8355278f, 0.3111805f, 0.07176145f}));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vSkyColor", offsetof(CTunableMinimapManager, vSkyColor), (DefaultValue, base::math::CVector3D{0.0f, 0.12752979f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_fMinimapViewAlpha_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eab404);
+    DREAD_REFLECTED_FUNCTION_OF("_fMinimapViewAlpha_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fMinimapViewAlpha);
     DREAD_REFLECTED_FUNCTION("_fMinimapViewAlpha_SetterFunction")
-        fn_7100e84820(fn, "_fMinimapViewAlpha_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fMinimapViewAlpha(fn, "_fMinimapViewAlpha_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinimapViewAlpha", (DefaultValue, 0.86f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMinimapViewZoom_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eab58c);
+    DREAD_REFLECTED_FUNCTION_OF("_fMinimapViewZoom_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fMinimapViewZoom);
     DREAD_REFLECTED_FUNCTION("_fMinimapViewZoom_SetterFunction")
-        fn_7100e8499c(fn, "_fMinimapViewZoom_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fMinimapViewZoom(fn, "_fMinimapViewZoom_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinimapViewZoom", (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapSnapVelMult_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eab714);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapSnapVelMult_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapSnapVelMult);
     DREAD_REFLECTED_FUNCTION("_fAreaMapSnapVelMult_SetterFunction")
-        fn_7100e84b18(fn, "_fAreaMapSnapVelMult_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapSnapVelMult(fn, "_fAreaMapSnapVelMult_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapSnapVelMult", (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapMoveVel_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eab89c);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapMoveVel_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapMoveVel);
     DREAD_REFLECTED_FUNCTION("_fAreaMapMoveVel_SetterFunction")
-        fn_7100e84c94(fn, "_fAreaMapMoveVel_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapMoveVel(fn, "_fAreaMapMoveVel_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapMoveVel", (DefaultValue, 60.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapFastMoveVel_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eaba24);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapFastMoveVel_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapFastMoveVel);
     DREAD_REFLECTED_FUNCTION("_fAreaMapFastMoveVel_SetterFunction")
-        fn_7100e84e10(fn, "_fAreaMapFastMoveVel_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapFastMoveVel(fn, "_fAreaMapFastMoveVel_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapFastMoveVel", (DefaultValue, 120.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eabbac);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapZoomMin);
     DREAD_REFLECTED_FUNCTION("_fAreaMapZoomMin_SetterFunction")
-        fn_7100e84f8c(fn, "_fAreaMapZoomMin_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapZoomMin(fn, "_fAreaMapZoomMin_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapZoomMin", (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eabd34);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapZoomMax);
     DREAD_REFLECTED_FUNCTION("_fAreaMapZoomMax_SetterFunction")
-        fn_7100e85108(fn, "_fAreaMapZoomMax_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapZoomMax(fn, "_fAreaMapZoomMax_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapZoomMax", (DefaultValue, 8.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomDefault_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eabebc);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomDefault_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapZoomDefault);
     DREAD_REFLECTED_FUNCTION("_fAreaMapZoomDefault_SetterFunction")
-        fn_7100e85284(fn, "_fAreaMapZoomDefault_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapZoomDefault(fn, "_fAreaMapZoomDefault_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapZoomDefault", (DefaultValue, 4.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomVel_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eac044);
+    DREAD_REFLECTED_FUNCTION_OF("_fAreaMapZoomVel_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_fAreaMapZoomVel);
     DREAD_REFLECTED_FUNCTION("_fAreaMapZoomVel_SetterFunction")
-        fn_7100e85400(fn, "_fAreaMapZoomVel_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_fAreaMapZoomVel(fn, "_fAreaMapZoomVel_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAreaMapZoomVel", (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_bAutoFadeEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByConstReference, fn_7100eac1cc);
+    DREAD_REFLECTED_FUNCTION_OF("_bAutoFadeEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByConstReference, CTunableMinimapManager_InvokeGetter_bAutoFadeEnabled);
     DREAD_REFLECTED_FUNCTION("_bAutoFadeEnabled_SetterFunction")
-        fn_7100e8557c(fn, "_bAutoFadeEnabled_SetterFunction");
+        CTunableMinimapManager_DescribeSetter_bAutoFadeEnabled(fn, "_bAutoFadeEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoFadeEnabled", (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_minimap_manager, "MinimapManager");
 }

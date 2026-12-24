@@ -9,34 +9,30 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CCooldownXBossAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCooldownXBossAIComponent.h"
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCooldownXBossAIComponent
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CCooldownXBossAIComponent::refl_AddAttributes(CClass*) {}
 void CCooldownXBossAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpWindTunnelDamageTrigger", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x15690, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpLavaCarpetFloorFX", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x156d0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpCoolShinesparkTrigger", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x15710, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpDeathCutscenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x15790, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpWindTunnelDamageTrigger", true), &g_type_CGameLink_CEntity, 0x15690, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpLavaCarpetFloorFX", true), &g_type_CGameLink_CEntity, 0x156d0, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpCoolShinesparkTrigger", true), &g_type_CGameLink_CEntity, 0x15710, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("wpDeathCutscenePlayer", true), &g_type_CGameLink_CEntity, 0x15790, -1, -1);
     field3->attrs.Add<const char*>(base::reflection::attr::DisplayName(), "Death Cutscene Player");
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field4 = AddReflectedField(cls, CStrId("wpDeathFromGrabCutscenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x157d0, -1, -1);
+    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field4 = AddReflectedField(cls, CStrId("wpDeathFromGrabCutscenePlayer", true), &g_type_CGameLink_CEntity, 0x157d0, -1, -1);
     field4->attrs.Add<const char*>(base::reflection::attr::DisplayName(), "Death From Grab Cutscene Player");
-    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
 }
 bool CCooldownXBossAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCooldownXBossAIComponent::refl_Hash() { return -1; }

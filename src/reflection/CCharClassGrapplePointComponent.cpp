@@ -19,15 +19,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassGrapplePointComponent
-base::reflection::CTypedValue fn_7100816d34(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008169ac(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassGrapplePointComponent_InvokeGetter_m_bAutoEnableGlow(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassGrapplePointComponent_DescribeSetter_m_bAutoEnableGlow(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGrapplePointComponent::refl_AddAttributes(CClass*) {}
 void CCharClassGrapplePointComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoEnableGlow_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100816d34);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoEnableGlow_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassGrapplePointComponent_InvokeGetter_m_bAutoEnableGlow);
     DREAD_REFLECTED_FUNCTION("_m_bAutoEnableGlow_SetterFunction")
-        fn_71008169ac(fn, "_m_bAutoEnableGlow_SetterFunction");
+        CCharClassGrapplePointComponent_DescribeSetter_m_bAutoEnableGlow(fn, "_m_bAutoEnableGlow_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoEnableGlow", (DefaultValue, true), (Description, "Auto enable glow fx?"));
     DREAD_REFLECTED_FIELD(CStrId, "sGrappleDragWide", offsetof(CCharClassGrapplePointComponent, sGrappleDragWide), (DefaultValue, ""), (Description, "Grapple Draw Animation Override"));
 }

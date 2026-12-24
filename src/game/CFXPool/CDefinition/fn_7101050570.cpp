@@ -27,7 +27,7 @@ void fn_71002d7658(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71729fd4b0[];
 extern char g_unk_71729fd4b1[];
 UnkEnumType* fn_71002d77dc();
-extern UnkEnumType g_unk_71729fd4b8;
+extern UnkEnumType g_type_CRntVector_CFXPool_CDefinition;
 void fn_71002d78b8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729fd628[];
 extern char g_unk_71729fd629[];
@@ -61,10 +61,10 @@ void CDefinition_InitStatics() {
     fn_710009ec00(g_unk_71729fd4b1, fn_710104d254());
     {
         CStrId n("base::global::CRntVector<CFXPool::CDefinition>", true);
-        fn_710104d330(&g_unk_71729fd4b8, n, nullptr, nullptr);
+        fn_710104d330(&g_type_CRntVector_CFXPool_CDefinition, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729fd4b8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729fd628, &g_unk_71729fd4b8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CFXPool_CDefinition, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729fd628, &g_type_CRntVector_CFXPool_CDefinition);
     fn_710104d52c();
     fn_710009ec00(g_unk_71729fd629, g_unk_71729fda70.field_0x160);
 }

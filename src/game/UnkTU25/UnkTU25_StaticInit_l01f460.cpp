@@ -47,7 +47,7 @@ class CClass;
 }
 
 // The reflected types and the lists they are noted in.
-extern char g_unk_7101d4d998[];  // base::core::AssetName
+extern char g_type_base_core_AssetName[];  // base::core::AssetName
 extern char g_unk_7101d4dad0[];
 extern char g_unk_7101d4dc10[];
 extern char g_unk_7101d4dc11[];
@@ -103,10 +103,10 @@ void InitAssetNameAndAssetIdStatics() {
     new (&HeaderIds().binaries) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &HeaderIds().binaries, g_unk_7101a19000);
 
-    InitClass(AsUnk(g_unk_7101d4d998), "base::core::AssetName", fn_7100018bc4, AsInit(fn_7100018a44));
-    fn_710009ec00(g_unk_7101d4dad0, g_unk_7101d4d998);
-    InitClass(AsUnk(&g_unk_7101d4dad8), "base::core::AssetID", fn_7100018ec8, AsInit(fn_7100018d48));
-    fn_710009ec00(g_unk_7101d4dc10, &g_unk_7101d4dad8);
+    InitClass(AsUnk(g_type_base_core_AssetName), "base::core::AssetName", fn_7100018bc4, AsInit(fn_7100018a44));
+    fn_710009ec00(g_unk_7101d4dad0, g_type_base_core_AssetName);
+    InitClass(AsUnk(&g_type_base_core_AssetID), "base::core::AssetID", fn_7100018ec8, AsInit(fn_7100018d48));
+    fn_710009ec00(g_unk_7101d4dc10, &g_type_base_core_AssetID);
     fn_710009ec00(g_unk_7101d4dc11, const_cast<base::reflection::CType*>(fn_710001904c()));
     fn_710009ec00(g_unk_7101d4dc12, const_cast<base::reflection::CType*>(fn_7100019128()));
     InitClass(AsUnk(g_unk_7101d4dc18),
@@ -124,11 +124,11 @@ void InitAssetNameAndAssetIdStatics() {
     InitVector(AsUnk(g_unk_7101d4de98), "base::global::CRntVector<base::core::AssetName>", fn_7100019dcc);
     fn_710009ec00(g_unk_7101d4e008, g_unk_7101d4de98);
 
-    InitConverterFrom(g_unk_7101d4e010, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,
+    InitConverterFrom(g_unk_7101d4e010, AsUnk(&g_type_base_core_AssetID), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,
                       reinterpret_cast<base::reflection::TypeConverter::Function>(AssignAssetIdFromString));
-    InitConverterFrom(g_unk_7101d4e030, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>,
+    InitConverterFrom(g_unk_7101d4e030, AsUnk(&g_type_base_core_AssetID), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>,
                       reinterpret_cast<base::reflection::TypeConverter::Function>(fn_710001f1c8));
-    InitConverterTo(g_unk_7101d4e050, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>, fn_710001ca14);
+    InitConverterTo(g_unk_7101d4e050, AsUnk(&g_type_base_core_AssetID), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>, fn_710001ca14);
 
     new (&g_unk_7101d4e070) UnkResRegistry_l01f460();
     fn_7100000250(fn_7100004b94, &g_unk_7101d4e070, g_unk_7101a19000);

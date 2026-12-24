@@ -19,29 +19,25 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/ReflectedFields.h"
-#include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace gameeditor { enum class EPersistenceTarget : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
-namespace sound::CSoundEventsDef { class TSoundEventRules; }
-template <> base::reflection::CType base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object asm("g_unk_71729f8d30");
 namespace base::global { class TRntString128; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::TRntString128>::Get();
 namespace sound { class CAudioPresets; }
 extern template const base::reflection::CType* base::reflection::PointerType<sound::CAudioPresets*>::Get();
 
 // sound::CSoundEventsDef
+extern base::reflection::CType g_type_sound_CSoundEventsDef_TSoundEventRules;
 base::reflection::CTypedValue fn_7101028a7c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7101028aa4(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace sound::CSoundEventsDef {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);
 }
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_aSoundEventRules_GetterFunction", &base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object, ByReference, fn_7101028a7c);
-    CVariable* field0 = AddReflectedField(cls, CStrId("aSoundEventRules", true), &base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_aSoundEventRules_GetterFunction", &g_type_sound_CSoundEventsDef_TSoundEventRules, ByReference, fn_7101028a7c);
+    CVariable* field0 = AddReflectedField(cls, CStrId("aSoundEventRules", true), &g_type_sound_CSoundEventsDef_TSoundEventRules, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterRulesDeserialization");
-    DREAD_REFLECTED_FUNCTION_OF("AfterRulesDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_7101028aa4);
+    DREAD_REFLECTED_FUNCTION_OF("AfterRulesDeserialization", &g_type_void, ByValue, fn_7101028aa4);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }
@@ -95,12 +91,13 @@ DREAD_REFLECTED_ROOT_CLASS(sound::CSoundEventsDef::SSoundEventsSelector);
 
 // sound::CSoundManager
 base::reflection::CTypedValue fn_7101028f4c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_gameeditor_EPersistenceTarget;
 namespace sound::CSoundManager {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_pAudioPresets_GetterFunction", base::reflection::PointerType<sound::CAudioPresets*>::Get(), ByValue, fn_7101028f4c);
     CVariable* field0 = AddReflectedField(cls, CStrId("pAudioPresets", true), base::reflection::PointerType<sound::CAudioPresets*>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 8);
+    field0->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &g_type_gameeditor_EPersistenceTarget, 8);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

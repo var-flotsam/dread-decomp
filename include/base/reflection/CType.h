@@ -16,7 +16,7 @@ struct UnkHashed;
 u32 CType_ComputeBaseHash(UnkHashed* self);
 void fn_710009cc04(char*);
 // The void type.
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
+template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_type_void");
 // The attribute stored under `key`, as a reflected value (empty when absent).
 base::reflection::UnkReflValue CType_GetAttributeValue(UnkVersionEntry* self, const base::reflection::AttributeKey& key);
 // The reflected value's copy-assignment.

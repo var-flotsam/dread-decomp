@@ -18,7 +18,7 @@ struct UnkButtonTUData_l1c1530 {
 
 extern UnkButtonTUData_l1c1530 g_unk_7172a0d320 __attribute__((visibility("hidden")));
 namespace GUI::CButton { enum class TextAlign : s32; }
-template <> UnkReflType base::reflection::TypeObject<GUI::CButton::TextAlign, UnkReflType>::object asm("g_unk_7172a0d1b8");
+template <> UnkReflType base::reflection::TypeObject<GUI::CButton::TextAlign, UnkReflType>::object asm("g_type_GUI_CButton_TextAlign");
 extern char g_unk_7172a0d2d0;
 extern base::reflection::TypeConverter g_unk_7172a0d2d8;
 extern base::reflection::TypeConverter g_unk_7172a0d2f8;

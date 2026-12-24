@@ -220,6 +220,16 @@ def keyed_getters() -> dict[str, int]:
     return out
 
 
+def objects_by_address(text: str) -> str:
+    """A source's text with each type object data/global_names.csv names (g_type_<Type>) as its address,
+    g_unk_<addr>, which the reads below take the object's name from."""
+    from dread import global_names
+
+    by_name = global_names.mapped().by_name
+    return re.sub(r"\bg_type_\w+", lambda m: global_names.placeholder(by_name[m.group(0)])
+                  if m.group(0) in by_name else m.group(0), text)
+
+
 def type_name(expr: str, getters: dict[int, str], objects: dict[int, str]) -> str:
     m = re.fullmatch(r"fn_(71[0-9a-f]{8})\(\)", expr)
     if m:
@@ -383,7 +393,7 @@ def main() -> int:
     objects = returned_objects(args.version, getters) if args.version else {}
     found = []
     for p in sorted((ROOT / "src" / "reflection").glob("*.cpp")):
-        found += members(p.read_text(encoding="utf-8"))
+        found += members(objects_by_address(p.read_text(encoding="utf-8")))
     # A class whose member-field function is hand-written (outside the generated sources), for a class
     # the generated ones register no field of.
     generated_classes = {r[0] for r in found}
@@ -392,7 +402,7 @@ def main() -> int:
     for p in sorted((ROOT / "src").rglob("*.cpp")):
         if p.relative_to(ROOT / "src").parts[0] in GENERATED:
             continue
-        text = p.read_text(encoding="utf-8")
+        text = objects_by_address(p.read_text(encoding="utf-8"))
         if "AddReflectedField(cls, " in text:
             handwritten += handwritten_members(text, add_fields)
             partial |= unread(text, add_fields)

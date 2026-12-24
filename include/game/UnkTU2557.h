@@ -20,7 +20,7 @@ extern void* g_unk_71727c0708;  // A render object the loading screen keeps (poo
 extern char g_unk_71727c0828;
 extern UnkLoadingScreenData g_unk_71727c0870 __attribute__((visibility("hidden")));
 enum class ELoadingScreen : s32;
-template <> UnkReflType base::reflection::TypeObject<ELoadingScreen, UnkReflType>::object asm("g_unk_71727c0710");
+template <> UnkReflType base::reflection::TypeObject<ELoadingScreen, UnkReflType>::object asm("g_type_ELoadingScreen");
 extern base::reflection::TypeConverter g_unk_71727c0830;
 extern base::reflection::TypeConverter g_unk_71727c0850;
 void fn_7100e0f4d4(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

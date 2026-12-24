@@ -20,19 +20,19 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CDroppableMissileComponent
-base::reflection::CTypedValue fn_71007bc918(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007bc318(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007bca98(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007bc494(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDroppableMissileComponent_InvokeGetter_sItemMax(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDroppableMissileComponent_DescribeSetter_sItemMax(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDroppableMissileComponent_InvokeGetter_sItemCurrent(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDroppableMissileComponent_DescribeSetter_sItemCurrent(CFunction* fn, const char* name);
 void CDroppableMissileComponent::refl_AddAttributes(CClass*) {}
 void CDroppableMissileComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sItemMax_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007bc918);
+    DREAD_REFLECTED_FUNCTION_OF("_sItemMax_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CDroppableMissileComponent_InvokeGetter_sItemMax);
     DREAD_REFLECTED_FUNCTION("_sItemMax_SetterFunction")
-        fn_71007bc318(fn, "_sItemMax_SetterFunction");
+        CDroppableMissileComponent_DescribeSetter_sItemMax(fn, "_sItemMax_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sItemMax", (DefaultValue, ""), (Description, "Inventory item max"));
-    DREAD_REFLECTED_FUNCTION_OF("_sItemCurrent_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007bca98);
+    DREAD_REFLECTED_FUNCTION_OF("_sItemCurrent_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CDroppableMissileComponent_InvokeGetter_sItemCurrent);
     DREAD_REFLECTED_FUNCTION("_sItemCurrent_SetterFunction")
-        fn_71007bc494(fn, "_sItemCurrent_SetterFunction");
+        CDroppableMissileComponent_DescribeSetter_sItemCurrent(fn, "_sItemCurrent_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sItemCurrent", (DefaultValue, ""), (Description, "Inventory item current"));
 }
 bool CDroppableMissileComponent::refl_Equals(const void*, const void*) { return false; }

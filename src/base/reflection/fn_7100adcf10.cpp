@@ -66,8 +66,8 @@ void fn_7100adcf10() {
 
 void fn_7100ad28e0() {
     InitHeader(g_unk_71727568f8);
-    InitClass(&g_unk_7172755e70, "SWorldGraphNode", fn_7100ace28c, fn_7100acd79c);
-    fn_710009ec00(&g_unk_7172755fa8, &g_unk_7172755e70);
+    InitClass(&g_type_SWorldGraphNode, "SWorldGraphNode", fn_7100ace28c, fn_7100acd79c);
+    fn_710009ec00(&g_unk_7172755fa8, &g_type_SWorldGraphNode);
     fn_710009ec00(&g_unk_7172755fa9, fn_7100ace884());
     fn_710009ec00(&g_unk_7172755faa, fn_7100ace960());
     InitClass(&g_unk_7172755fb0,
@@ -82,17 +82,17 @@ void fn_7100ad28e0() {
               fn_7100acf3a4, fn_7100acf020, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172756228, &g_unk_71727560f0);
     fn_710009ec00(&g_unk_7172756229, fn_7100acf528());
-    InitVector(&g_unk_7172756230, "base::global::CRntVector<SWorldGraphNode>", fn_7100acf604);
-    fn_710009ec00(&g_unk_71727563a0, &g_unk_7172756230);
+    InitVector(&g_type_CRntVector_SWorldGraphNode, "base::global::CRntVector<SWorldGraphNode>", fn_7100acf604);
+    fn_710009ec00(&g_unk_71727563a0, &g_type_CRntVector_SWorldGraphNode);
     fn_710009ec00(&g_unk_71727563a1, fn_7100acf7f8());
 }
 
 void fn_7100aef910() {
     InitHeader(g_unk_717275bf40);
-    InitClass(&g_unk_717275b580, "CGameBBPropID", fn_7100ae96e8, fn_7100ae963c);
-    fn_710009ec00(&g_unk_717275b6b8, &g_unk_717275b580);
-    InitConverterTo(g_unk_717275b6c0, &g_unk_717275b580, refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_7100aebf80);
-    InitConverterFrom(g_unk_717275b6e0, &g_unk_717275b580, refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7100aec000));
+    InitClass(&g_type_CGameBBPropID, "CGameBBPropID", fn_7100ae96e8, fn_7100ae963c);
+    fn_710009ec00(&g_unk_717275b6b8, &g_type_CGameBBPropID);
+    InitConverterTo(g_unk_717275b6c0, &g_type_CGameBBPropID, refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_7100aebf80);
+    InitConverterFrom(g_unk_717275b6e0, &g_type_CGameBBPropID, refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7100aec000));
     fn_7100ae9e7c();
     fn_710009ec00(&g_unk_717275b700, &g_unk_717275bf60);
     fn_710009ec00(&g_unk_717275b701, fn_7100aea26c());
@@ -109,10 +109,10 @@ void fn_7100aef910() {
               fn_7100aead8c, fn_7100aeaa08, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717275b980, &g_unk_717275b848);
     fn_710009ec00(&g_unk_717275b981, fn_7100aeaf10());
-    InitVector(&g_unk_717275b988,
+    InitVector(&g_type_CRntSmallDictionary_CStrId_CGameBlackboard_TPropDeltaValues,
                "base::global::CRntSmallDictionary< base::global::CStrId, CGameBlackboard::TPropDeltaValues >",
                fn_7100aeafec);
-    fn_710009ec00(&g_unk_717275baf8, &g_unk_717275b988);
+    fn_710009ec00(&g_unk_717275baf8, &g_type_CRntSmallDictionary_CStrId_CGameBlackboard_TPropDeltaValues);
 }
 
 void fn_7100b0a100() {
@@ -135,8 +135,8 @@ void fn_7100b0a100() {
               fn_7100b0606c, fn_7100b05ce8, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717275e478, &g_unk_717275e340);
     fn_710009ec00(&g_unk_717275e479, fn_7100b061f0());
-    InitVector(&g_unk_717275e480, "base::global::CRntVector<GUI::CDisplayObjectDef*>", fn_7100b062cc);
-    fn_710009ec00(&g_unk_717275e5f0, &g_unk_717275e480);
+    InitVector(&g_type_CRntVector_GUI_CDisplayObjectDef_ptr, "base::global::CRntVector<GUI::CDisplayObjectDef*>", fn_7100b062cc);
+    fn_710009ec00(&g_unk_717275e5f0, &g_type_CRntVector_GUI_CDisplayObjectDef_ptr);
 }
 
 extern UnkReflType g_unk_717275ef50;
@@ -160,8 +160,8 @@ void fn_7100b0d6c0() {
               fn_7100b0b4c8, fn_7100b0b144, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717275f308, &g_unk_717275f1d0);
     fn_710009ec00(&g_unk_717275f309, fn_7100b0b64c());
-    InitVector(&g_unk_717275f310, "base::global::CRntVector<GUI::CDisplayObjectStateDef*>", fn_7100b0b728);
-    fn_710009ec00(&g_unk_717275f480, &g_unk_717275f310);
+    InitVector(&g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr, "base::global::CRntVector<GUI::CDisplayObjectStateDef*>", fn_7100b0b728);
+    fn_710009ec00(&g_unk_717275f480, &g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr);
 }
 
 void fn_7100b797e0() {
@@ -183,8 +183,8 @@ void fn_7100b797e0() {
               fn_7100b76eac, fn_7100b76b28, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727664e8, &g_unk_71727663b0);
     fn_710009ec00(&g_unk_71727664e9, fn_7100b77030());
-    InitVector(&g_unk_71727664f0, "base::global::CRntVector<GUI::CSkin*>", fn_7100b7710c);
-    fn_710009ec00(&g_unk_7172766660, &g_unk_71727664f0);
+    InitVector(&g_type_CRntVector_GUI_CSkin_ptr, "base::global::CRntVector<GUI::CSkin*>", fn_7100b7710c);
+    fn_710009ec00(&g_unk_7172766660, &g_type_CRntVector_GUI_CSkin_ptr);
 }
 
 void fn_7100b81290() {
@@ -206,9 +206,9 @@ void fn_7100b81290() {
               fn_7100b7e47c, fn_7100b7e0f8, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727673b8, &g_unk_7172767280);
     fn_710009ec00(&g_unk_71727673b9, fn_7100b7e600());
-    InitVector(&g_unk_71727673c0, "base::global::CRntDictionary<base::global::CStrId, GUI::CSpriteSheet*>",
+    InitVector(&g_type_CRntDictionary_CStrId_GUI_CSpriteSheet_ptr, "base::global::CRntDictionary<base::global::CStrId, GUI::CSpriteSheet*>",
                fn_7100b7e6dc);
-    fn_710009ec00(&g_unk_7172767530, &g_unk_71727673c0);
+    fn_710009ec00(&g_unk_7172767530, &g_type_CRntDictionary_CStrId_GUI_CSpriteSheet_ptr);
 }
 
 void fn_7100b84970() {
@@ -232,8 +232,8 @@ void fn_7100b84970() {
               fn_7100b82660, fn_7100b822dc, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727680a8, &g_unk_7172767f70);
     fn_710009ec00(&g_unk_71727680a9, fn_7100b827e4());
-    InitVector(&g_unk_71727680b0, "base::global::CRntVector<GUI::CSpriteSheetItem*>", fn_7100b828c0);
-    fn_710009ec00(&g_unk_7172768220, &g_unk_71727680b0);
+    InitVector(&g_type_CRntVector_GUI_CSpriteSheetItem_ptr, "base::global::CRntVector<GUI::CSpriteSheetItem*>", fn_7100b828c0);
+    fn_710009ec00(&g_unk_7172768220, &g_type_CRntVector_GUI_CSpriteSheetItem_ptr);
 }
 
 void fn_7100c92b10() {
@@ -256,8 +256,8 @@ void fn_7100c92b10() {
               fn_7100c8430c, fn_7100c83f7c, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172793348, &g_unk_7172793210);
     fn_710009ec00(&g_unk_7172793349, fn_7100c84490());
-    InitVector(&g_unk_7172793350, "base::global::CRntVector<CCutSceneDef::CActorDef>", fn_7100c8456c);
-    fn_710009ec00(&g_unk_71727934c0, &g_unk_7172793350);
+    InitVector(&g_type_CRntVector_CCutSceneDef_CActorDef, "base::global::CRntVector<CCutSceneDef::CActorDef>", fn_7100c8456c);
+    fn_710009ec00(&g_unk_71727934c0, &g_type_CRntVector_CCutSceneDef_CActorDef);
     fn_7100c84768();
     fn_710009ec00(&g_unk_71727934c1, const_cast<base::reflection::CType*>(&g_unk_7172794d40));
     fn_710009ec00(&g_unk_71727934c2, fn_7100c84da4());
@@ -274,10 +274,10 @@ void fn_7100c92b10() {
               fn_7100c858dc, fn_7100c8554c, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172793740, &g_unk_7172793608);
     fn_710009ec00(&g_unk_7172793741, fn_7100c85a60());
-    InitVector(&g_unk_7172793748,
+    InitVector(&g_type_CRntSmallDictionary_CStrId_CCutSceneDef_CAnimationLayerDef,
                "base::global::CRntSmallDictionary<base::global::CStrId, CCutSceneDef::CAnimationLayerDef>",
                fn_7100c85b3c);
-    fn_710009ec00(&g_unk_71727938b8, &g_unk_7172793748);
+    fn_710009ec00(&g_unk_71727938b8, &g_type_CRntSmallDictionary_CStrId_CCutSceneDef_CAnimationLayerDef);
     fn_7100c85d3c();
     fn_710009ec00(&g_unk_71727938b9, AsUnk(&g_unk_7172794e78));
     fn_710009ec00(&g_unk_71727938ba, fn_7100c868ec());
@@ -294,8 +294,8 @@ void fn_7100c92b10() {
               fn_7100c87424, fn_7100c87094, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172793b38, &g_unk_7172793a00);
     fn_710009ec00(&g_unk_7172793b39, fn_7100c875a8());
-    InitVector(&g_unk_7172793b40, "base::global::CRntVector<CCutSceneDef::CTakeDef>", fn_7100c87684);
-    fn_710009ec00(&g_unk_7172793cb0, &g_unk_7172793b40);
+    InitVector(&g_type_CRntVector_CCutSceneDef_CTakeDef, "base::global::CRntVector<CCutSceneDef::CTakeDef>", fn_7100c87684);
+    fn_710009ec00(&g_unk_7172793cb0, &g_type_CRntVector_CCutSceneDef_CTakeDef);
     fn_710009ec00(&g_unk_7172793cb1, fn_7100c8787c());
 }
 
@@ -364,8 +364,8 @@ void fn_7100da1ce0() {
               fn_7100d9e650, fn_7100d9e2cc, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727bac18, &g_unk_71727baae0);
     fn_710009ec00(&g_unk_71727bac19, fn_7100d9e7d4());
-    InitVector(&g_unk_71727bac20, "base::global::CRntVector<CLightInfo>", fn_7100d9e8b0);
-    fn_710009ec00(&g_unk_71727bad90, &g_unk_71727bac20);
+    InitVector(&g_type_CRntVector_CLightInfo, "base::global::CRntVector<CLightInfo>", fn_7100d9e8b0);
+    fn_710009ec00(&g_unk_71727bad90, &g_type_CRntVector_CLightInfo);
     fn_710009ec00(&g_unk_71727bad91, fn_7100d9eaa4());
     fn_710009ec00(&g_unk_71727bad92, fn_7100d9eb80());
 }
@@ -399,9 +399,9 @@ void fn_7100e0ecb0() {
               fn_7100e090d0, fn_7100e08d4c, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71727bfc30, &g_unk_71727bfaf8);
     fn_710009ec00(&g_unk_71727bfc31, fn_7100e09254());
-    InitVector(&g_unk_71727bfc38, "base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>",
+    InitVector(&g_type_CRntDictionary_CFilePathStrId_CLightsDef, "base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>",
                fn_7100e09330);
-    fn_710009ec00(&g_unk_71727bfda8, &g_unk_71727bfc38);
+    fn_710009ec00(&g_unk_71727bfda8, &g_type_CRntDictionary_CFilePathStrId_CLightsDef);
     fn_710009ec00(&g_unk_71727bfda9, AsUnk(fn_7100ad6568()));
     fn_710009ec00(&g_unk_71727bfdaa, fn_7100e09500());
     fn_710009ec00(&g_unk_71727bfdab, fn_7100e095dc());
@@ -434,8 +434,8 @@ void fn_7100e7c980() {
     fn_710009ec00(&g_unk_71727c9201, fn_7100e7773c());
     InitVector(&g_unk_71727c9208, "minimapGrid::TMinimapVisMap", fn_7100e77818);
     fn_710009ec00(&g_unk_71727c9378, &g_unk_71727c9208);
-    InitClass(&g_unk_71727c9380, "CMinimapGrid::SGridDef", fn_7100e77d68, fn_7100e77a0c);
-    fn_710009ec00(&g_unk_71727c94b8, &g_unk_71727c9380);
+    InitClass(&g_type_CMinimapGrid_SGridDef, "CMinimapGrid::SGridDef", fn_7100e77d68, fn_7100e77a0c);
+    fn_710009ec00(&g_unk_71727c94b8, &g_type_CMinimapGrid_SGridDef);
     InitPropertyExVtableFirst(&g_unk_71727c94c0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc,
                    "MINIMAP_VISIBILITY", &g_unk_71727c9208,
                    reinterpret_cast<void (*)(UnkPropertyEx<>*)>(fn_71004fd2cc), fn_71004fa3b8);
@@ -477,8 +477,8 @@ void fn_7100ca6150() {
     InitClass(&g_unk_71727966a0, "CBreakableTileManager", fn_7100ca3e50, fn_7100ca3c84);
     fn_710009ec00(&g_unk_71727967d8, &g_unk_71727966a0);
     fn_710009ec00(&g_unk_71727967d9, fn_7100ca3fb0());
-    InitClass(&g_unk_71727967e0, "CBreakableTileManager::STileGroupGroup", fn_7100ca4090, fn_7100ca408c);
-    fn_710009ec00(&g_unk_7172796918, &g_unk_71727967e0);
+    InitClass(&g_type_CBreakableTileManager_STileGroupGroup, "CBreakableTileManager::STileGroupGroup", fn_7100ca4090, fn_7100ca408c);
+    fn_710009ec00(&g_unk_7172796918, &g_type_CBreakableTileManager_STileGroupGroup);
     fn_710009ec00(&g_unk_7172796919, fn_7100ca4214());
     fn_7100ca42f4();
     fn_710009ec00(&g_unk_717279691a, &g_unk_7172797480);
@@ -491,8 +491,8 @@ void fn_7100ca6150() {
     InitClass(&g_unk_7172796ab8, "base::reflection::CollectionTypeMapper<base::global::CRntPooledDictionary<base::global::CStrId, CBreakableTileManager::STileGroupGroup>>::TKeyElementConstIterator::value_type", fn_7100ca5a24, fn_7100ca56a0, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172796bf0, &g_unk_7172796ab8);
     fn_710009ec00(&g_unk_7172796bf1, fn_7100ca5ba8());
-    InitVector(&g_unk_7172796bf8, "base::global::CRntPooledDictionary<base::global::CStrId, CBreakableTileManager::STileGroupGroup>", fn_7100ca5c84);
-    fn_710009ec00(&g_unk_7172796d68, &g_unk_7172796bf8);
+    InitVector(&g_type_CRntPooledDictionary_CStrId_CBreakableTileManager_STileGroupGroup, "base::global::CRntPooledDictionary<base::global::CStrId, CBreakableTileManager::STileGroupGroup>", fn_7100ca5c84);
+    fn_710009ec00(&g_unk_7172796d68, &g_type_CRntPooledDictionary_CStrId_CBreakableTileManager_STileGroupGroup);
     new (&g_unk_7172796d70[0]) CFilePathStrId("maps/blocks/breakable_block_undefined/breakable_block_undefined.bcmdl", true);
     new (&g_unk_7172796d70[1]) CFilePathStrId("maps/blocks/breakable_block_powerbeam/breakable_block_powerbeam.bcmdl", true);
     new (&g_unk_7172796d70[2]) CFilePathStrId("maps/blocks/breakable_block_bomb/breakable_block_bomb.bcmdl", true);

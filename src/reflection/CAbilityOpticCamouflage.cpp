@@ -18,12 +18,7 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
-namespace CAbilityOpticCamouflage { enum class ESelectionMode : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<CAbilityOpticCamouflage::ESelectionMode>::object asm("g_unk_71726afcf8");
-namespace CAbilityOpticCamouflage { enum class ESelectionInput : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<CAbilityOpticCamouflage::ESelectionInput>::object asm("g_unk_71726afe58");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CAbilityOpticCamouflage
@@ -56,6 +51,8 @@ DREAD_REFLECTED_CLASS(CAbilityOpticCamouflage, CAbility);
 
 // CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage
 namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { extern bool fields_added; }
+extern base::reflection::CType g_type_CAbilityOpticCamouflage_ESelectionMode;
+extern base::reflection::CType g_type_CAbilityOpticCamouflage_ESelectionInput;
 extern base::tunable::CTunable g_tunable_ability_optic_camouflage;
 namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage {
@@ -70,7 +67,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDamagePerSecondMoving", 0x34, (DefaultValue, 10.0f), (ShowInConfig, true), (Description, "Damage per second moving"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 0.5f), (InternalTag, "OpticCamouflage"));
     DREAD_REFLECTED_FIELD(s32, "iMode", 0x38, (DefaultValue, 0));
     CVariable* field3 = AddReflectedField(cls, CStrId("iSelectionMode", true), &base::reflection::PrimitiveType<int>::Get(), 0x84, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CAbilityOpticCamouflage::ESelectionMode>::object, 0);
+    field3->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CAbilityOpticCamouflage_ESelectionMode, 0);
     field3->attrs.Add<const char*>(base::reflection::attr::Description(), "Which action should player do with input to activate/deactivate");
     field3->attrs.Add<bool>(base::reflection::attr::ShowInConfig(), true);
     field3->attrs.Add<const char*>(base::reflection::attr::InternalTag(), "OpticCamouflage");
@@ -78,7 +75,7 @@ void refl_AddFields(CClass* cls) {
     field3->attrs.Add<s32>(base::reflection::attr::MaxValueI(), 1);
     field3->attrs.Add<s32>(base::reflection::attr::ControlIntStep(), 1);
     CVariable* field4 = AddReflectedField(cls, CStrId("iSelectionInput", true), &base::reflection::PrimitiveType<int>::Get(), 0x88, -1, -1);
-    field4->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CAbilityOpticCamouflage::ESelectionInput>::object, 0);
+    field4->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CAbilityOpticCamouflage_ESelectionInput, 0);
     field4->attrs.Add<const char*>(base::reflection::attr::Description(), "Which input to use when activating ability");
     field4->attrs.Add<bool>(base::reflection::attr::ShowInConfig(), true);
     field4->attrs.Add<const char*>(base::reflection::attr::InternalTag(), "OpticCamouflage");

@@ -41,7 +41,7 @@ void fn_710060fd38(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726f5278[];
 extern char g_unk_71726f5279[];
 UnkEnumType* fn_710060febc();
-extern UnkEnumType g_unk_71726f5280;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CShootDCBones;
 void fn_710060ff98(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726f53f0[];
 extern TypeConverter g_unk_71726f53f8;
@@ -88,7 +88,7 @@ void fn_71006125c0(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726f5ab8[];
 extern char g_unk_71726f5ab9[];
 UnkEnumType* fn_7100612744();
-extern UnkEnumType g_unk_71726f5ac0;
+extern UnkEnumType g_type_TPatterns;
 void fn_7100612820(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726f5c30[];
 extern char g_unk_71726f5c31[];
@@ -112,7 +112,7 @@ void fn_7100613d40(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726f5eb0[];
 extern char g_unk_71726f5eb1[];
 UnkEnumType* fn_7100613ec4();
-extern UnkEnumType g_unk_71726f5eb8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CPattern;
 void fn_7100613fa0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726f6028[];
 extern TypeConverter g_unk_71726f6030;
@@ -143,10 +143,10 @@ void InitShootDCBonesOffsetPatternCollectionTypeStatics() {
     fn_710009ec00(g_unk_71726f5279, fn_710060febc());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CShootDCBones>>", true);
-        fn_710060ff98(&g_unk_71726f5280, n, nullptr, nullptr);
+        fn_710060ff98(&g_type_CRntVector_std_unique_ptr_CShootDCBones, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726f5280, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726f53f0, &g_unk_71726f5280);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CShootDCBones, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726f53f0, &g_type_CRntVector_std_unique_ptr_CShootDCBones);
     InitConversion(&g_unk_71726f53f8, fn_710060f13c, fn_710060f060, fn_7100616470);
     fn_710061017c();
     fn_710009ec00(g_unk_71726f5418, g_unk_71726f77b8.field_0x178);
@@ -193,10 +193,10 @@ void InitShootDCBonesOffsetPatternCollectionTypeStatics() {
     fn_710009ec00(g_unk_71726f5ab9, fn_7100612744());
     {
         CStrId n("TPatterns", true);
-        fn_7100612820(&g_unk_71726f5ac0, n, nullptr, nullptr);
+        fn_7100612820(&g_type_TPatterns, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726f5ac0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726f5c30, &g_unk_71726f5ac0);
+    __cxa_atexit(fn_710009891c, &g_type_TPatterns, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726f5c30, &g_type_TPatterns);
     fn_7100612a1c();
     fn_710009ec00(g_unk_71726f5c31, g_unk_71726f77b8.field_0x2b0);
     fn_710009ec00(g_unk_71726f5c32, fn_7100613068());
@@ -219,10 +219,10 @@ void InitShootDCBonesOffsetPatternCollectionTypeStatics() {
     fn_710009ec00(g_unk_71726f5eb1, fn_7100613ec4());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CPattern>>", true);
-        fn_7100613fa0(&g_unk_71726f5eb8, n, nullptr, nullptr);
+        fn_7100613fa0(&g_type_CRntVector_std_unique_ptr_CPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726f5eb8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726f6028, &g_unk_71726f5eb8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726f6028, &g_type_CRntVector_std_unique_ptr_CPattern);
     InitConversion(&g_unk_71726f6030, fn_7100613144, fn_7100613068, fn_7100619738);
     fn_7100614184();
     fn_710009ec00(g_unk_71726f6050, g_unk_71726f77b8.field_0x3e8);

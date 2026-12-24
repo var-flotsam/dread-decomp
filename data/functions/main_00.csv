@@ -975,7 +975,7 @@ address,size,name,name_source,subsystem,status
 0x7100024ec0,12,base::core::CBaseObject::refl_Destroy,reflection,engine/base,O
 0x7100024ecc,8,base::core::CBaseObject::refl_CopyAssign,reflection,engine/base,O
 0x7100024ed4,8,base::core::CBaseObject::refl_MoveAssign,reflection,engine/base,O
-0x7100024edc,100,fn_7100024edc,unknown,engine/base?,O
+0x7100024edc,100,CBaseObject_InvokePrintTypeLists,inferred,engine/base?,O
 0x7100024f40,148,fn_7100024f40,unknown,engine/base?,O
 0x7100024fe0,128,fn_7100024fe0,unknown,engine/base?,O
 0x7100025060,4,base::core::CDefinition::refl_AddAttributes,reflection,engine/base,O
@@ -5497,8 +5497,8 @@ address,size,name,name_source,subsystem,status
 0x71000e7e54,288,fn_71000e7e54,unknown,engine/reflection?,O
 0x71000e7f74,208,fn_71000e7f74,unknown,engine/reflection?,O
 0x71000e8044,212,fn_71000e8044,unknown,engine/base?,O
-0x71000e8118,104,fn_71000e8118,unknown,unknown,O
-0x71000e8180,104,fn_71000e8180,unknown,unknown,O
+0x71000e8118,104,CVariable_SetGetterIndex,inferred,unknown,O
+0x71000e8180,104,CVariable_SetSetterIndex,inferred,unknown,O
 0x71000e81e8,192,ComputeClassFieldChecksum,inferred,engine/reflection?,O
 0x71000e82a8,980,fn_71000e82a8,unknown,engine/reflection?,O
 0x71000e8680,168,fn_71000e8680,unknown,unknown,O

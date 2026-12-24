@@ -21,8 +21,8 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassDropItemOverwriteProbabilitiesEvent
-base::reflection::CTypedValue fn_7100cb869c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100cb7a04(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDropItemOverwriteProbabilitiesEvent_InvokeGetter_sNodes(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDropItemOverwriteProbabilitiesEvent_DescribeSetter_sNodes(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassDropItemOverwriteProbabilitiesEvent::refl_AddAttributes(CClass* cls) {
@@ -61,9 +61,9 @@ void CCharClassDropItemOverwriteProbabilitiesEvent::refl_AddFields(CClass* cls) 
     DREAD_REFLECTED_FIELD(bool, "bIgnoreAttractionRadius", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, bIgnoreAttractionRadius), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bDoNotDropWithNormalMelee", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, bDoNotDropWithNormalMelee), (DefaultValue, false));
     DREAD_REFLECTED_FIELD_OF("SDropProbabilities::SType", "eType", offsetof(CCharClassDropItemOverwriteProbabilitiesEvent, eType), (DefaultValue, 1));
-    DREAD_REFLECTED_FUNCTION_OF("_sNodes_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100cb869c);
+    DREAD_REFLECTED_FUNCTION_OF("_sNodes_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassDropItemOverwriteProbabilitiesEvent_InvokeGetter_sNodes);
     DREAD_REFLECTED_FUNCTION("_sNodes_SetterFunction")
-        fn_7100cb7a04(fn, "_sNodes_SetterFunction");
+        CCharClassDropItemOverwriteProbabilitiesEvent_DescribeSetter_sNodes(fn, "_sNodes_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sNodes", (DefaultValue, CStrId(CStrId::Empty())));
 }
 bool CCharClassDropItemOverwriteProbabilitiesEvent::refl_Equals(const void* a, const void* b) { return a == b; }
