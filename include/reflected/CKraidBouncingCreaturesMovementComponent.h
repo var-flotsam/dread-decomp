@@ -29,7 +29,7 @@ public:
     ~CKraidBouncingCreaturesMovementComponent() override;
     CCharClassKraidBouncingCreaturesMovementComponent* kraid_bouncing_creatures_movement_def;  // 0x5d0
     f32 vertical_dir = -1.0f;  // 0x5d8
-    f32 squash_time = 1.0f;  // 0x5dc
+    f32 squash_progress = 1.0f;  // 0x5dc
     s32 squash_step = 0;  // 0x5e0
     // Documented unknown (data/documented_unknowns.csv)
     bool field_0x5e4 = false;  // 0x5e4
@@ -41,7 +41,7 @@ static_assert(sizeof(CKraidBouncingCreaturesMovementComponent) == 0x600, "CKraid
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, kraid_bouncing_creatures_movement_def) == 0x5d0, "CKraidBouncingCreaturesMovementComponent::kraid_bouncing_creatures_movement_def");
 static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, vertical_dir) == 0x5d8, "CKraidBouncingCreaturesMovementComponent::vertical_dir");
-static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, squash_time) == 0x5dc, "CKraidBouncingCreaturesMovementComponent::squash_time");
+static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, squash_progress) == 0x5dc, "CKraidBouncingCreaturesMovementComponent::squash_progress");
 static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, squash_step) == 0x5e0, "CKraidBouncingCreaturesMovementComponent::squash_step");
 static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, last_normal) == 0x5e8, "CKraidBouncingCreaturesMovementComponent::last_normal");
 static_assert(offsetof(CKraidBouncingCreaturesMovementComponent, bounce_velocity) == 0x5f4, "CKraidBouncingCreaturesMovementComponent::bounce_velocity");
