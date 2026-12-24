@@ -70,3 +70,4 @@ struct UnkEntityGuarded;
 void fn_7100d7b238(UnkEntityGuarded* self, void* a);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos);
+void fn_7100d7c604(void* owner, u64* path);

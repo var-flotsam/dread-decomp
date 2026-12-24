@@ -4,8 +4,10 @@
 // 0x71009714bc-0x71009754a4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/math/Vector3.h"
 #include "types.h"
 
+struct UnkUnit1444_o0309;
 struct UnkUnit1444_Event;
 void fn_7100974798(UnkUnit1444_Event* self, u32 mode);
 bool fn_7100971ee8(UnkUnit1444_Event* self);
@@ -19,3 +21,4 @@ struct UnkUnit1444_l972fd8;
 // Plays the owner's animation action that `name` names; `flag` picks the action's variants for a link taken
 // in place. Not defined by hand.
 bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const base::global::CStrId& name, bool flag);
+base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);

@@ -302,13 +302,13 @@ void fn_710074e190(void* controller, void* arg, f32 value) {
     }
 }
 
-s32 fn_710074d95c(UnkSwarmController_ovb6* self, UnkSwarmGroup_ovb6* group, void* arg, f32 a, f32 b, f32 c, f32 d,
-                  s32 first, s32 last, bool flag, void* extra);
+s32 fn_710074d95c(UnkSwarmController_ovb6* self, UnkSwarmGroup_ovb6* group, void* centre, f32 radius, f32 chance,
+                  s32 min_count, s32 max_count, f32 a, f32 b, s32 level, void* direction);
 
 struct UnkSwarmUpdate_b65a4;
 
 // When the tunables' +0xec is set, runs fn_710074d95c on every active group with a random value in
-// [150, 250], numbering on from the total it has returned so far.
+// [150, 250] as the radius, passing on the total it has returned so far.
 void fn_710074c684(UnkSwarmUpdate_b65a4* controller, void* arg) {
     UnkSwarmController_ovb6* self = reinterpret_cast<UnkSwarmController_ovb6*>(controller);
     if (!self->tunables->field_0xec)
@@ -320,7 +320,7 @@ void fn_710074c684(UnkSwarmUpdate_b65a4* controller, void* arg) {
             continue;
         f32 r = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
         f32 a = r * 100.0f + -50.0f + 200.0f;
-        total += fn_710074d95c(self, group, arg, a, 0.0f, 250.0f, 400.0f, -total, -total - 1, true, nullptr);
+        total += fn_710074d95c(self, group, arg, a, 0.0f, -total, -total - 1, 250.0f, 400.0f, 1, nullptr);
     }
 }
 

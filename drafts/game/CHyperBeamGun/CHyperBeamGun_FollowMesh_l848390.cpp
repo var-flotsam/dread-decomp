@@ -8,6 +8,7 @@
 #include "game/UnkNavMeshPoint_b0252.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
+#include "game/malloc.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
@@ -15,7 +16,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkCachedSegment2D;
-f32 fn_7100126238(UnkCachedSegment2D* self);  // the squared length
 
 // Constructs a hit from a cell, a side and a point.
 void fn_71002875d8(UnkNavMeshHit* self, u16 cell, u8 side, const CVector2D* at);

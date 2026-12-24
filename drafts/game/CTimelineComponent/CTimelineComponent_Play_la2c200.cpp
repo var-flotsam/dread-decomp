@@ -93,12 +93,12 @@ struct UnkTimelineComponent_la2c200 {
 };
 static_assert(__builtin_offsetof(UnkTimelineComponent_la2c200, tracks) == 0x68, "layout");
 
-static inline UnkBoneFilter_ovb0138* Filter(UnkTimelineTrack_ovb0089* track) {
+static inline UnkBoneFilter_ovb0138* Filter_la2c200(UnkTimelineTrack_ovb0089* track) {
     return reinterpret_cast<UnkBoneFilter_ovb0138*>(track);
 }
 
 // The track under `key`, or the end of the table.
-static inline UnkTimelineTrackPtr_ovb0089* FindTrack(UnkTimelineTrackTable_ovb0089* table, const u64& key) {
+static inline UnkTimelineTrackPtr_ovb0089* FindTrack_la2c200(UnkTimelineTrackTable_ovb0089* table, const u64& key) {
     const u64* slot = table->keys;
     for (u64 i = 0; i < table->count; ++i, ++slot) {
         if (key == *slot)
@@ -108,7 +108,7 @@ static inline UnkTimelineTrackPtr_ovb0089* FindTrack(UnkTimelineTrackTable_ovb00
 }
 
 // Adds `track` under `key` and returns where it went.
-static inline UnkTimelineTrackPtr_ovb0089* AddTrack(UnkTimelineTrackTable_ovb0089* table, u64 key,
+static inline UnkTimelineTrackPtr_ovb0089* AddTrack_la2c200(UnkTimelineTrackTable_ovb0089* table, u64 key,
                                                    UnkTimelineTrackPtr_ovb0089&& track) {
     if (table->count == table->capacity)
         fn_7100a2d678(table, table->count + table->field_0x18);
@@ -126,7 +126,7 @@ struct UnkTimelineTrackRelease_la2c200 {
 };
 
 // A new track from the unit's pool, returned to the pool when dropped.
-static inline UnkTimelineTrackPtr_ovb0089 MakeTrack() {
+static inline UnkTimelineTrackPtr_ovb0089 MakeTrack_la2c200() {
     UnkBlockArrayPool* pool = &g_unk_7172746f00;
     UnkTimelineTrack_ovb0089* track = nullptr;
     if (pool->count) {
@@ -134,7 +134,7 @@ static inline UnkTimelineTrackPtr_ovb0089 MakeTrack() {
         track = static_cast<UnkTimelineTrack_ovb0089*>(
             BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(&pool->list)));
     }
-    fn_710070d188(Filter(track));
+    fn_710070d188(Filter_la2c200(track));
     UnkTimelineTrackRelease_la2c200 release = {pool};
     return UnkTimelineTrackPtr_ovb0089(track, release);
 }
@@ -145,13 +145,13 @@ void fn_7100a2c200(UnkTimelineComponent* component, void* entry, __attribute__((
     if (!action)
         return;
     UnkTimelineTrackTable_ovb0089* table = &self->tracks;
-    UnkTimelineTrackPtr_ovb0089* it = FindTrack(table, action->cls->hash);
+    UnkTimelineTrackPtr_ovb0089* it = FindTrack_la2c200(table, action->cls->hash);
     if (it == &table->values[table->count]) {
-        UnkTimelineTrackPtr_ovb0089 track = MakeTrack();
+        UnkTimelineTrackPtr_ovb0089 track = MakeTrack_la2c200();
         if (track) {
-            fn_710070d7f0(Filter(track.get()), self->skeleton);
-            fn_710070d7e0(Filter(track.get()), self->field_0x40);
-            it = AddTrack(table, action->cls->hash, std::move(track));
+            fn_710070d7f0(Filter_la2c200(track.get()), self->skeleton);
+            fn_710070d7e0(Filter_la2c200(track.get()), self->field_0x40);
+            it = AddTrack_la2c200(table, action->cls->hash, std::move(track));
         }
     }
     if (it == &table->values[table->count])

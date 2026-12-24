@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008008b0,1224,drafts/game/CAreaFXComponent/CAreaFXComponent_Edges_l8008b0.cpp,control flow,32.8,204,lean-u,control flow: 27 vs 25 branches (likely the hit-pair loop shape and per-case branch tails); opcodes 91% in ord
+0x71008008b0,1224,drafts/game/CAreaFXComponent/CAreaFXComponent_Edges_l8008b0.cpp,registers or order,89.9,31,lanea7,same instructions; only v11; v12 and v13 rotated; all 24 orders of the four edge variables tried (x1 first gives 92.8%); the proof cannot check its two .rodata references

@@ -267,7 +267,7 @@ void fn_7101066a70(UnkCutsceneEntry_b0181* entry) {
     Matrix44 source_node = Identity();
     fn_7101179878(reinterpret_cast<UnkAnimActionSetsOwner*>(source_anim),
                   fn_710070d4e8(CAnimationComponent_FindTrackByNameHash(source_anim, kActionTrack)), 0, node,
-                  reinterpret_cast<UnkMtx44_b46a2*>(&source_node), 0, frame);
+                  frame, reinterpret_cast<UnkMtx44_b46a2*>(&source_node), 0);
 
     Matrix44 target_node = Identity();
     const CStrId& next = NextAction(self);

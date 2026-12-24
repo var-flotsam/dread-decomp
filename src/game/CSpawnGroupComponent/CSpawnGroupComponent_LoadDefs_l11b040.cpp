@@ -8,6 +8,7 @@
 #include "game/UnkRef_c3.h"
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU1102.h"
+#include "game/UnkTU2704.h"
 #include "types.h"
 
 namespace base { namespace reflection { struct ReflectedObject; } }
@@ -19,8 +20,6 @@ struct UnkSpawnDefHolder_b52 {
     base::global::CStrId type;  // 0x48
     UnkSpawnDefRef_b52 def;     // 0x50
 };
-
-void fn_710112b96c(UnkSpawnDefHolder_b52* self);
 
 struct UnkSpawnGroupComponent_l11b040 {
     u8 pad_0x0[0x68];

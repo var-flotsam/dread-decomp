@@ -236,8 +236,6 @@ void CForcedMovementAreaComponent_SetOffsetSideFromShapeTest(UnkForcedArea_ovb01
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-extern CStrId g_unk_717271fde8[2] __attribute__((visibility("hidden")));
-
 struct UnkAreaHit_ovb0124 {
     u8 pad_0x0[0x10];
     ReflectedObject* component;  // 0x10

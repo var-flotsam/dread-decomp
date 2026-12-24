@@ -2,6 +2,7 @@
 // outline's previous edge must not point behind the other's next edge. Names and layouts are placeholders.
 #include <math.h>
 
+#include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "base/math/UnkSegment2D.h"
@@ -46,7 +47,7 @@ static inline bool Faces(const UnkSegment2D& prev, const UnkVec2Result& normal) 
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_71002a25f0(void* self, const UnkTileOutline* a, u32 edge_a, const UnkTileOutline* b, u32 edge_b) {
+bool fn_71002a25f0(UnkNoArg, const UnkTileOutline* a, u32 edge_a, const UnkTileOutline* b, u32 edge_b) {
     if (a == b)
         return false;
     u32 next_a = EdgeCount(a) - 1 == edge_a ? 0 : edge_a + 1;

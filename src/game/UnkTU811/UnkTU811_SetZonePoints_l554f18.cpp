@@ -58,7 +58,7 @@ static inline void AddCellsAround(UnkEmmyAI_l554f18* self, UnkNavMesh* mesh, con
     f32 right = point.x + 200.0f;
     f32 top = point.y + 200.0f;
     UnkNavMeshBox box = {{left, bottom}, {right, top}};
-    fn_710027a92c(mesh, &box, 0x1e, 0, 1, reinterpret_cast<UnkNavMeshIdList<1024>*>(&cells));
+    fn_710027a92c(mesh, &box, 0x1e, false, true, reinterpret_cast<UnkNavMeshIdList<1024>*>(&cells));
     for (u16 id : cells) {
         UnkNavMeshCell* cell = fn_710027a33c(mesh, id);
         for (u8 side = 0; side < cell->field_0x10; ++side)

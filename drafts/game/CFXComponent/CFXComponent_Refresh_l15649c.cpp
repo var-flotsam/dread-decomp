@@ -37,12 +37,10 @@ struct UnkRefreshEffect_l15649c {
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void SetOn(bool on);  // 0x40
-    u32 flags;  // 0x8; the kind in the top byte
+    u32 flags : 24;  // 0x8
+    u32 kind : 8;  // 0xb
     u8 pad_0xc[0x10d];
     u8 on;  // 0x119
-
-    // The kind, left in the top byte.
-    u32 Kind() const { return flags & 0xff000000; }
 };
 static_assert(__builtin_offsetof(UnkRefreshEffect_l15649c, on) == 0x119, "UnkRefreshEffect_l15649c layout");
 
@@ -126,7 +124,7 @@ void fn_710115649c(UnkFXComponent_ovb51* component) {
     UnkRefreshComponent_l15649c* self = reinterpret_cast<UnkRefreshComponent_l15649c*>(component);
     StopOverlays(self);
 
-    base::global::CRntVector<void*> dropped(0x1a);
+    base::global::CRntVector<UnkRefreshEffect_l15649c*> dropped(0x1a);
     for (UnkRefreshEntry_l15649c* e = self->values; e != self->End(); ++e) {
         if (!e->switch_state) {
             dropped.PushBackCopy(e->effect);
@@ -134,7 +132,7 @@ void fn_710115649c(UnkFXComponent_ovb51* component) {
         }
         UnkRefreshEffect_l15649c* effect = e->effect;
         u8 on = e->on;
-        if (effect && effect->Kind() == 4u << 24 &&(on != 0) != (effect->on != 0)) {
+        if (effect->kind == 4 && effect && (on != 0) != (effect->on != 0)) {
             void* scene = self->owner->scene_holder->scene;
             if (on && scene)
                 fn_71001457fc(effect, scene, 1);
@@ -143,7 +141,7 @@ void fn_710115649c(UnkFXComponent_ovb51* component) {
         }
         effect->SetOn(on != 0);
     }
-    for (void* effect : dropped)
+    for (UnkRefreshEffect_l15649c* effect : dropped)
         fn_7101153c6c(self, effect);
     dropped.Free();
 }

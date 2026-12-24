@@ -2,13 +2,12 @@
 // clear, sets *steps to count + 3 and probes again along `dir` scaled by that many steps; on a hit there,
 // cuts *steps to the fraction reached, but never below `count`. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 
 // As src/game_hi/fn_7100ebfa7c.cpp defines it (its point and result types are local there).
 struct Result;
-
-extern f32 g_unk_7101a5aee0;
 
 struct UnkNavPoint_l652df0 {
     f32 x;

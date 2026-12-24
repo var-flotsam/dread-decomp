@@ -6,7 +6,9 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/InitNavQueryFromActor.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU356.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "reflected/navmesh/CDynamicSmartLinkRules.h"
 #include "types.h"
@@ -87,10 +89,6 @@ struct UnkSize2f {
     UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
     UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
 };
-
-UnkSize2f fn_7100286a0c(UnkUnit357Object* self, u32 arg);
-u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent,
-                  const UnkObject_0x100* data);
 
 // A link between two cell sides (0x100 bytes; the data a search node carries).
 struct UnkTU356Link {

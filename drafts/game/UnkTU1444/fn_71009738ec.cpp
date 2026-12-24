@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -16,7 +17,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkUnit1444_o0309;
-base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);
 void fn_7100077a60(base::math::Matrix44* mat, f32 a, f32 b, f32 c);
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 // The origin the facing matrix is built at.

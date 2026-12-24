@@ -4,12 +4,12 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkTU1111.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "types.h"
 
 struct UnkDirectionFilter;
-bool fn_71006f379c(const UnkDirectionFilter* self, const UnkSegment2D* seg);
 
 bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 neighbour_flags, u32* reason);
 

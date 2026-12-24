@@ -118,7 +118,8 @@ struct UnkInPathPatrolAction_l38c4c8;
 bool fn_710038c28c(UnkInPathPatrolAction_l38c28c* self);
 bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self);
 void fn_710038b6ec(UnkPatrol_l38bca4* self, s32* state);
-void fn_710038c8c0(UnkPatrol_l38bca4* self, f32 dt);
+struct UnkInPathPatrol_l38c8c0;
+void fn_710038c8c0(UnkInPathPatrol_l38c8c0* self, f32 dt);
 
 static inline bool ReadFlag_l38bca4(CBlackboard* blackboard, const CStrId& section, const CStrId& name, bool* out) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
@@ -262,6 +263,6 @@ u32 fn_710038bca4(UnkPatrol_l38bca4* self, f32 dt) {
     }
     if (!self->field_0x50)
         fn_710038b6ec(self, &self->state);
-    fn_710038c8c0(self, dt);
+    fn_710038c8c0(reinterpret_cast<UnkInPathPatrol_l38c8c0*>(self), dt);
     return 2;
 }

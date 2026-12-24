@@ -13,6 +13,7 @@
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
+#include "game/malloc.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
@@ -21,7 +22,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkCachedSegment2D;
-f32 fn_7100126238(UnkCachedSegment2D* self);  // the squared length
 extern CStrId g_unk_71726e2000 __attribute__((visibility("hidden")));
 
 // A path's shape: a tree of parts that ends in points.

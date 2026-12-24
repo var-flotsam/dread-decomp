@@ -8,6 +8,10 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkNavMeshQueryState;
+struct UnkObject_0x100;
+struct UnkNavSearch;
+struct UnkNavStep;
 struct UnkNavMeshState_0x5ddf0;
 void fn_71002810b0(UnkNavMeshState_0x5ddf0* self);
 
@@ -223,3 +227,21 @@ static_assert(__builtin_offsetof(UnkNavQueryState_b0202, status) == 0x5dc18, "st
 static_assert(__builtin_offsetof(UnkNavQueryState_b0202, found) == 0x5ddd8, "state");
 static_assert(__builtin_offsetof(UnkNavQueryState_b0202, field_0x5ddec) == 0x5ddec, "state");
 static_assert(sizeof(UnkNavQueryState_b0202) == 0x5ddf0, "state");
+
+// A 2D point, copied component by component.
+struct UnkPoint_l284cac {
+    f32 x, y;
+
+    UnkPoint_l284cac(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkPoint_l284cac(const UnkPoint_l284cac& other) : x(other.x), y(other.y) {}
+    UnkPoint_l284cac& operator=(const UnkPoint_l284cac& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+};
+
+// The point of a cell side a node on it stands at.
+UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
+u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent, const UnkObject_0x100* data);
+bool fn_7100283064(UnkNavSearch* self, const UnkNavStep* node);

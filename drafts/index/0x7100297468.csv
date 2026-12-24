@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100297468,1120,drafts/game/UnkTU365/fn_7100297468.cpp,operations,24.6,205,lean-r2kh,close in shape (stack frame matches; 280 vs 273 insns); open-chain dead edge temps get sp+0x48 not sp+0x18; la
