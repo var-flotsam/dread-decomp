@@ -10,7 +10,6 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/querysystem/CFilterToEvaluator.h"
-#include "base/reflection/CPointerType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,12 +17,12 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // querysystem::CFilterToEvaluator
-extern template const base::reflection::CType* base::reflection::PointerType<std::unique_ptr<querysystem::CFilter>>::Get();
+const base::reflection::CType* fn_71002bd4d8();
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void querysystem::CFilterToEvaluator::refl_AddAttributes(CClass*) {}
 void querysystem::CFilterToEvaluator::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("pFilter", true), base::reflection::PointerType<std::unique_ptr<querysystem::CFilter>>::Get(), 0x20, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("pFilter", true), fn_71002bd4d8(), 0x20, -1, -1);
     DREAD_REFLECTED_FIELD(f32, "fEvaluation", offsetof(CFilterToEvaluator, fEvaluation), (DefaultValue, 1.0f));
 }
 bool querysystem::CFilterToEvaluator::refl_Equals(const void* a, const void* b) { return a == b; }

@@ -18,7 +18,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CLogicShapeComponent
-extern template const base::reflection::CType* base::reflection::PointerType<std::unique_ptr<game::logic::collision::CShape>>::Get();
+const base::reflection::CType* fn_7100913068();
 extern template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::CShape*>::Get();
 extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue CLogicShapeComponent_InvokeAfterShapeDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -27,7 +27,7 @@ void CLogicShapeComponent_DescribeIsActorInside(CFunction* fn, const char* name)
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLogicShapeComponent::refl_AddAttributes(CClass*) {}
 void CLogicShapeComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("pLogicShape", true), base::reflection::PointerType<std::unique_ptr<game::logic::collision::CShape>>::Get(), 0x30, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("pLogicShape", true), fn_7100913068(), 0x30, -1, -1);
     field0->attrs.Add<bool>(base::reflection::attr::SetRenderItemSelectionIdCall(), true);
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "Shape");
     field0->attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);

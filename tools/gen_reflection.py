@@ -1056,7 +1056,7 @@ def pointer_getters() -> dict[int, str]:
     for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                m = re.fullmatch(r"base::reflection::refl_GetType<(.+\*|std::unique_ptr<.+>)>", r["name"])
+                m = re.fullmatch(r"base::reflection::refl_GetType<(.+\*)>", r["name"])
                 if m:
                     out[int(r["address"], 16)] = m.group(1)
     return out
