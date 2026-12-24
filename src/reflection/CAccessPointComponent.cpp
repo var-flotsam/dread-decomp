@@ -11,23 +11,19 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/tunable/CTunableManager.h"
+#include "reflected/CAccessPointComponent.h"
+#include "reflected/CAccessPointComponent/CTunableAccessPointComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "base/tunable/CTunableManager.h"
-#include "reflected/CAccessPointComponent.h"
-#include "reflected/CAccessPointComponent/CTunableAccessPointComponent.h"
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CAccessPointComponent
-void fn_7100a6bc44(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+void CAccessPointComponent_DescribeActiveDialogue(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAccessPointComponent::refl_AddAttributes(CClass*) {}
@@ -35,10 +31,10 @@ void CAccessPointComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vDoorsToChange", offsetof(CAccessPointComponent, vDoorsToChange));
     DREAD_REFLECTED_FIELD(CStrId, "sInteractionLiteralID", offsetof(CAccessPointComponent, sInteractionLiteralID), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>", "tCaptionList", offsetof(CAccessPointComponent, tCaptionList));
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpThermalDevice", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x540, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("wpThermalDevice", true), &g_type_CGameLink_CEntity, 0x540, -1, -1);
+    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FUNCTION("ActiveDialogue") {
-        fn_7100a6bc44(fn, "ActiveDialogue");
+        CAccessPointComponent_DescribeActiveDialogue(fn, "ActiveDialogue");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Active Dialogue in Access Point"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

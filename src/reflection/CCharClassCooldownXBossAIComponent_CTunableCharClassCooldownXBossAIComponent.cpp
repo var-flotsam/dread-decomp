@@ -10,15 +10,6 @@
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
-using base::global::CStrId;
-using base::reflection::CClass;
-using base::reflection::CVariable;
-using base::reflection::CFunction;
-using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-class CTentacle;
-namespace base::global { template <class> class CRntVector; }
-#include <memory>
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassCooldownXBossAIComponent.h"
 #include "reflected/CCharClassCooldownXBossAIComponent/CTunableCharClassCooldownXBossAIComponent.h"
@@ -29,7 +20,11 @@ namespace base::global { template <class> class CRntVector; }
 #include "reflected/CCharClassCooldownXBossStrongWhipAttack.h"
 #include "reflected/CCharClassCooldownXBossWindTunnelAttack.h"
 #include "reflected/CDamageSourceFactor.h"
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
+using base::global::CStrId;
+using base::reflection::CClass;
+using base::reflection::CVariable;
+using base::reflection::CFunction;
+using base::reflection::ClassDescription;
 
 // CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent
 extern CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent g_tunable_char_class_cooldown_x_boss_ai_component;
@@ -85,6 +80,7 @@ const base::reflection::CClass* CCharClassCooldownXBossAIComponent::CTunableChar
 #pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossAIComponent
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTentacle;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossAIComponent::refl_AddAttributes(CClass*) {}
@@ -95,7 +91,7 @@ void CCharClassCooldownXBossAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossStrongWhipAttack, "oCooldownXBossStrongWhipAttackDef", offsetof(CCharClassCooldownXBossAIComponent, oCooldownXBossStrongWhipAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossWindTunnelAttack, "oCooldownXBossWindTunnelAttackDef", offsetof(CCharClassCooldownXBossAIComponent, oCooldownXBossWindTunnelAttackDef));
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossLaserBiteAttack, "oCooldownXBossLaserBiteAttackDef", offsetof(CCharClassCooldownXBossAIComponent, oCooldownXBossLaserBiteAttackDef));
-    CVariable* field6 = AddReflectedField(cls, CStrId("tTentacles", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object, 0xc40, -1, -1);
+    CVariable* field6 = AddReflectedField(cls, CStrId("tTentacles", true), &g_type_CRntVector_std_unique_ptr_CTentacle, 0xc40, -1, -1);
     field6->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FIELD(f32, "fMinTimeToRelaxAction", offsetof(CCharClassCooldownXBossAIComponent, fMinTimeToRelaxAction), (DefaultValue, 30.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxTimeToRelaxAction", offsetof(CCharClassCooldownXBossAIComponent, fMaxTimeToRelaxAction), (DefaultValue, 50.0f));

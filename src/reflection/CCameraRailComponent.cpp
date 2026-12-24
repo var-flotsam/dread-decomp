@@ -9,24 +9,23 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCameraRailComponent.h"
+#include "reflected/SCameraRail.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCameraRailComponent.h"
-#include "reflected/SCameraRail.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCameraRailComponent
-base::reflection::CTypedValue fn_7100769f4c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CCameraRailComponent_InvokeAfterRailDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCameraRailComponent::refl_AddAttributes(CClass*) {}
 void CCameraRailComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(SCameraRail, "oCameraRail", offsetof(CCameraRailComponent, oCameraRail), (Description, base::global::CRntString("CameraRail")), (SetRenderItemSelectionIdCall, true), (AfterElementDeserialization, CStrId("AfterRailDeserialization", true)));
-    DREAD_REFLECTED_FUNCTION_OF("AfterRailDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_7100769f4c);
+    DREAD_REFLECTED_FUNCTION_OF("AfterRailDeserialization", &g_type_void, ByValue, CCameraRailComponent_InvokeAfterRailDeserialization);
 }
 bool CCameraRailComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCameraRailComponent::refl_Hash() { return -1; }

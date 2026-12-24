@@ -20,16 +20,16 @@ namespace base::global { class CName; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CName>::Get();
 
 // CCharClassReferenceBoneToCreateBoundingBoxTrack
-base::reflection::CTypedValue fn_7100c47e64(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100c47bb8(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassReferenceBoneToCreateBoundingBoxTrack_InvokeGetter_sBone(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassReferenceBoneToCreateBoundingBoxTrack_DescribeSetter_sBone(CFunction* fn, const char* name);
 void CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Reference Bone To Create Bounding Box");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Camera", true));
 }
 void CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sBone_GetterFunction", &base::reflection::PrimitiveType<base::global::CName>::Get(), ByConstReference, fn_7100c47e64);
+    DREAD_REFLECTED_FUNCTION_OF("_sBone_GetterFunction", &base::reflection::PrimitiveType<base::global::CName>::Get(), ByConstReference, CCharClassReferenceBoneToCreateBoundingBoxTrack_InvokeGetter_sBone);
     DREAD_REFLECTED_FUNCTION("_sBone_SetterFunction")
-        fn_7100c47bb8(fn, "_sBone_SetterFunction");
+        CCharClassReferenceBoneToCreateBoundingBoxTrack_DescribeSetter_sBone(fn, "_sBone_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CName, "sBone", (DefaultValue, base::global::CName("")));
 }
 bool CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_Equals(const void* a, const void* b) { return a == b; }

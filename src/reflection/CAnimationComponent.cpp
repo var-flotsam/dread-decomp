@@ -9,47 +9,46 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CAnimationComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CAnimationComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CAnimationComponent
-void fn_71011753bc(CFunction* fn, const char* name);
-void fn_7101175470(CFunction* fn, const char* name);
-void fn_7101175524(CFunction* fn, const char* name);
-void fn_71011755d8(CFunction* fn, const char* name);
-void fn_710117568c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710117c12c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101175740(CFunction* fn, const char* name);
+void CAnimationComponent_DescribeSetAction(CFunction* fn, const char* name);
+void CAnimationComponent_DescribeSetDefaultLoop(CFunction* fn, const char* name);
+void CAnimationComponent_DescribeHasTrack(CFunction* fn, const char* name);
+void CAnimationComponent_DescribeIsPlayingAnim(CFunction* fn, const char* name);
+void CAnimationComponent_DescribeIsPlayingAnimLike(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CAnimationComponent_InvokeClearActions(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAnimationComponent_DescribeSetActionFromEditor(CFunction* fn, const char* name);
 void CAnimationComponent::refl_AddAttributes(CClass*) {}
 void CAnimationComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetAction") {
-        fn_71011753bc(fn, "SetAction");
+        CAnimationComponent_DescribeSetAction(fn, "SetAction");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetDefaultLoop") {
-        fn_7101175470(fn, "SetDefaultLoop");
+        CAnimationComponent_DescribeSetDefaultLoop(fn, "SetDefaultLoop");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("HasTrack") {
-        fn_7101175524(fn, "HasTrack");
+        CAnimationComponent_DescribeHasTrack(fn, "HasTrack");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("IsPlayingAnim")
-        fn_71011755d8(fn, "IsPlayingAnim");
+        CAnimationComponent_DescribeIsPlayingAnim(fn, "IsPlayingAnim");
     DREAD_REFLECTED_FUNCTION("IsPlayingAnimLike")
-        fn_710117568c(fn, "IsPlayingAnimLike");
-    DREAD_REFLECTED_FUNCTION_OF("ClearActions", &base::reflection::TypeObject<void>::object, ByValue, fn_710117c12c);
+        CAnimationComponent_DescribeIsPlayingAnimLike(fn, "IsPlayingAnimLike");
+    DREAD_REFLECTED_FUNCTION_OF("ClearActions", &g_type_void, ByValue, CAnimationComponent_InvokeClearActions);
     DREAD_REFLECTED_FUNCTION("SetActionFromEditor")
-        fn_7101175740(fn, "SetActionFromEditor");
+        CAnimationComponent_DescribeSetActionFromEditor(fn, "SetActionFromEditor");
 }
 bool CAnimationComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CAnimationComponent::refl_Hash() { return -1; }

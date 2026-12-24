@@ -19,40 +19,40 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassBossAIComponent
-base::reflection::CTypedValue fn_710041a4e0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100419a2c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710041a570(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100419ba8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710041a600(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100419d24(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710041a690(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100419ea0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710041a720(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710041a01c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBossAIComponent_InvokeGetter_m_bUseIsInFrustumForBossCamera(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBossAIComponent_DescribeSetter_m_bUseIsInFrustumForBossCamera(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBossAIComponent_InvokeGetter_m_bUseAngry(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBossAIComponent_DescribeSetter_m_bUseAngry(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBossAIComponent_InvokeGetter_m_bWantsLifeFeedback(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBossAIComponent_DescribeSetter_m_bWantsLifeFeedback(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBossAIComponent_InvokeGetter_m_bRemovePlayerInputOnDeath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBossAIComponent_DescribeSetter_m_bRemovePlayerInputOnDeath(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassBossAIComponent_InvokeGetter_m_bSetPlayerInvulnerableWithReactionOnDeath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassBossAIComponent_DescribeSetter_m_bSetPlayerInvulnerableWithReactionOnDeath(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassBossAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassBossAIComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bUseIsInFrustumForBossCamera_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a4e0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bUseIsInFrustumForBossCamera_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassBossAIComponent_InvokeGetter_m_bUseIsInFrustumForBossCamera);
     DREAD_REFLECTED_FUNCTION("_m_bUseIsInFrustumForBossCamera_SetterFunction")
-        fn_7100419a2c(fn, "_m_bUseIsInFrustumForBossCamera_SetterFunction");
+        CCharClassBossAIComponent_DescribeSetter_m_bUseIsInFrustumForBossCamera(fn, "_m_bUseIsInFrustumForBossCamera_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseIsInFrustumForBossCamera", (DefaultValue, true), (Description, "Use Is In Frustum For Boss Camera"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bUseAngry_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a570);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bUseAngry_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassBossAIComponent_InvokeGetter_m_bUseAngry);
     DREAD_REFLECTED_FUNCTION("_m_bUseAngry_SetterFunction")
-        fn_7100419ba8(fn, "_m_bUseAngry_SetterFunction");
+        CCharClassBossAIComponent_DescribeSetter_m_bUseAngry(fn, "_m_bUseAngry_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseAngry", (DefaultValue, false), (Description, "Use angry?"));
     DREAD_REFLECTED_FIELD(bool, "bManuallyRemoveFromTeamManager", offsetof(CCharClassBossAIComponent, bManuallyRemoveFromTeamManager), (DefaultValue, false), (Description, "Manually remove from team manager?"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bWantsLifeFeedback_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a600);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bWantsLifeFeedback_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassBossAIComponent_InvokeGetter_m_bWantsLifeFeedback);
     DREAD_REFLECTED_FUNCTION("_m_bWantsLifeFeedback_SetterFunction")
-        fn_7100419d24(fn, "_m_bWantsLifeFeedback_SetterFunction");
+        CCharClassBossAIComponent_DescribeSetter_m_bWantsLifeFeedback(fn, "_m_bWantsLifeFeedback_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bWantsLifeFeedback", (DefaultValue, false), (Description, "Wants Life Feedback?"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bRemovePlayerInputOnDeath_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a690);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bRemovePlayerInputOnDeath_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassBossAIComponent_InvokeGetter_m_bRemovePlayerInputOnDeath);
     DREAD_REFLECTED_FUNCTION("_m_bRemovePlayerInputOnDeath_SetterFunction")
-        fn_7100419ea0(fn, "_m_bRemovePlayerInputOnDeath_SetterFunction");
+        CCharClassBossAIComponent_DescribeSetter_m_bRemovePlayerInputOnDeath(fn, "_m_bRemovePlayerInputOnDeath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bRemovePlayerInputOnDeath", (DefaultValue, true), (Description, "Remove player input on death?"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bSetPlayerInvulnerableWithReactionOnDeath_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a720);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bSetPlayerInvulnerableWithReactionOnDeath_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassBossAIComponent_InvokeGetter_m_bSetPlayerInvulnerableWithReactionOnDeath);
     DREAD_REFLECTED_FUNCTION("_m_bSetPlayerInvulnerableWithReactionOnDeath_SetterFunction")
-        fn_710041a01c(fn, "_m_bSetPlayerInvulnerableWithReactionOnDeath_SetterFunction");
+        CCharClassBossAIComponent_DescribeSetter_m_bSetPlayerInvulnerableWithReactionOnDeath(fn, "_m_bSetPlayerInvulnerableWithReactionOnDeath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSetPlayerInvulnerableWithReactionOnDeath", (DefaultValue, true), (Description, "Set Samus invulnerable with reaction on death?"));
     DREAD_REFLECTED_FIELD(bool, "bOpenDoorWhenDie", offsetof(CCharClassBossAIComponent, bOpenDoorWhenDie), (DefaultValue, true), (Description, "Opens door after death?"));
     DREAD_REFLECTED_FIELD(CStrId, "sBossBattleLabel", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));

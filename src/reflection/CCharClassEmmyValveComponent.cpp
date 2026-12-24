@@ -9,15 +9,13 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CCharClassEmmyValveComponent.h"
+#include "reflected/CEmmyValveComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassEmmyValveComponent.h"
-#include "reflected/CEmmyValveComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassEmmyValveComponent
 void CCharClassEmmyValveComponent::refl_AddAttributes(CClass*) {}
@@ -46,16 +44,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyValveComponent, CCharClassComponent
 const base::reflection::CClass* CCharClassEmmyValveComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEmmyValveComponent
-base::reflection::CTypedValue fn_71007b4bb0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100302d14(CFunction* fn);
-base::reflection::CTypedValue fn_71007b4c44(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEmmyValveComponent_InvokeSetState(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_bool(CFunction* fn);
+base::reflection::CTypedValue CEmmyValveComponent_InvokeCleanForceStateFlag(void* data, void* object, base::reflection::FunctionArguments* args);
 void CEmmyValveComponent::refl_AddAttributes(CClass*) {}
 void CEmmyValveComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetState") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetState", &base::reflection::TypeObject<void>::object, ByValue, fn_71007b4bb0);
-        fn_7100302d14(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetState", &g_type_void, ByValue, CEmmyValveComponent_InvokeSetState);
+        CFunction_AddParameters_bool_bool(fn);
     }
-    DREAD_REFLECTED_FUNCTION_OF("CleanForceStateFlag", &base::reflection::TypeObject<void>::object, ByValue, fn_71007b4c44);
+    DREAD_REFLECTED_FUNCTION_OF("CleanForceStateFlag", &g_type_void, ByValue, CEmmyValveComponent_InvokeCleanForceStateFlag);
 }
 bool CEmmyValveComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyValveComponent::refl_Hash() { return -1; }

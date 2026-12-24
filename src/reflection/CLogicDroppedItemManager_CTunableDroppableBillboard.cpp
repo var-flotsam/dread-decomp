@@ -21,10 +21,10 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CLogicDroppedItemManager::CTunableDroppableBillboard
-base::reflection::CTypedValue fn_7100e2f79c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e20c1c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100e2f894(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100e20d98(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableDroppableBillboard_InvokeGetter_m_fDefaultAttractionDistanceCm(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableDroppableBillboard_DescribeSetter_m_fDefaultAttractionDistanceCm(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableDroppableBillboard_InvokeGetter_m_fMiniXAttractionDistanceCm(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableDroppableBillboard_DescribeSetter_m_fMiniXAttractionDistanceCm(CFunction* fn, const char* name);
 extern CLogicDroppedItemManager::CTunableDroppableBillboard g_tunable_droppable_billboard;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -58,13 +58,13 @@ void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_AddFields(CClass
     DREAD_REFLECTED_FIELD(s32, "iDropsRelaxMovementAnimationFrames", offsetof(CTunableDroppableBillboard, iDropsRelaxMovementAnimationFrames), (DefaultValue, 0), (Description, "When drops move, this is the length of the animation in frames"));
     DREAD_REFLECTED_FIELD(bool, "bDropsDoRelaxMovement", offsetof(CTunableDroppableBillboard, bDropsDoRelaxMovement), (DefaultValue, false), (Description, "Whether drops perform a small movement while in place"));
     DREAD_REFLECTED_FIELD(bool, "bAbsorbDissolvingPickables", offsetof(CTunableDroppableBillboard, bAbsorbDissolvingPickables), (DefaultValue, false), (Description, "Whether player can absorb pickables that have started their dissolution process"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAttractionDistanceCm_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100e2f79c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAttractionDistanceCm_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableDroppableBillboard_InvokeGetter_m_fDefaultAttractionDistanceCm);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultAttractionDistanceCm_SetterFunction")
-        fn_7100e20c1c(fn, "_m_fDefaultAttractionDistanceCm_SetterFunction");
+        CTunableDroppableBillboard_DescribeSetter_m_fDefaultAttractionDistanceCm(fn, "_m_fDefaultAttractionDistanceCm_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDefaultAttractionDistanceCm", (DefaultValue, 800.0f), (Description, "Distance, in centimeters, from which the drop will start to be attracted"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMiniXAttractionDistanceCm_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100e2f894);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMiniXAttractionDistanceCm_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CTunableDroppableBillboard_InvokeGetter_m_fMiniXAttractionDistanceCm);
     DREAD_REFLECTED_FUNCTION("_m_fMiniXAttractionDistanceCm_SetterFunction")
-        fn_7100e20d98(fn, "_m_fMiniXAttractionDistanceCm_SetterFunction");
+        CTunableDroppableBillboard_DescribeSetter_m_fMiniXAttractionDistanceCm(fn, "_m_fMiniXAttractionDistanceCm_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMiniXAttractionDistanceCm", (DefaultValue, 100.0f), (Description, "Distance, in centimeters, from which a Mini-X will start to be attracted"));
     DREAD_REFLECTED_FIELD(f32, "fMiniXGreenMotionScale", offsetof(CTunableDroppableBillboard, fMiniXGreenMotionScale), (DefaultValue, 1.0f), (Description, "Multiplier to Green Mini-X movement"));
     DREAD_REFLECTED_FIELD(f32, "fMiniXYellowMotionScale", offsetof(CTunableDroppableBillboard, fMiniXYellowMotionScale), (DefaultValue, 1.0f), (Description, "Multiplier to Yellow Mini-X movement"));

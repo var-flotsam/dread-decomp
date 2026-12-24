@@ -49,7 +49,7 @@ const base::reflection::CClass* CCharClassStartPointComponent::refl_GetDynamicCl
 #pragma GCC diagnostic pop
 
 // CStartPointComponent
-void fn_710116b5f4(CFunction* fn, const char* name);
+void CStartPointComponent_DescribeSetSaveGameToCheckpoint(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CStartPointComponent::refl_AddAttributes(CClass*) {}
@@ -62,7 +62,7 @@ void CStartPointComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bSaveGameToCheckpoint", offsetof(CStartPointComponent, bSaveGameToCheckpoint), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bIsBossStartPoint", offsetof(CStartPointComponent, bIsBossStartPoint), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION("SetSaveGameToCheckpoint")
-        fn_710116b5f4(fn, "SetSaveGameToCheckpoint");
+        CStartPointComponent_DescribeSetSaveGameToCheckpoint(fn, "SetSaveGameToCheckpoint");
 }
 bool CStartPointComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CStartPointComponent::refl_Hash() { return -1; }

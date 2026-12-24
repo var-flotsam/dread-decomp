@@ -22,12 +22,12 @@ namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CCreditsMode::CTunableCredits
-base::reflection::CTypedValue fn_7101186130(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101183378(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011862f0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011834f4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011864b0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101183670(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableCredits_InvokeGetter_m_vColorTitle(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableCredits_DescribeSetter_m_vColorTitle(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableCredits_InvokeGetter_m_vColorSubtitle(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableCredits_DescribeSetter_m_vColorSubtitle(CFunction* fn, const char* name);
+base::reflection::CTypedValue CTunableCredits_InvokeGetter_m_vColorEntry(void* data, void* object, base::reflection::FunctionArguments* args);
+void CTunableCredits_DescribeSetter_m_vColorEntry(CFunction* fn, const char* name);
 extern CCreditsMode::CTunableCredits g_tunable_credits;
 void CCreditsMode::CTunableCredits::refl_AddAttributes(CClass*) {}
 void CCreditsMode::CTunableCredits::refl_AddFields(CClass* cls) {
@@ -36,17 +36,17 @@ void CCreditsMode::CTunableCredits::refl_AddFields(CClass* cls) {
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FUNCTION_OF("_m_vColorTitle_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_7101186130);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vColorTitle_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CTunableCredits_InvokeGetter_m_vColorTitle);
     DREAD_REFLECTED_FUNCTION("_m_vColorTitle_SetterFunction")
-        fn_7101183378(fn, "_m_vColorTitle_SetterFunction");
+        CTunableCredits_DescribeSetter_m_vColorTitle(fn, "_m_vColorTitle_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vColorTitle", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}), (Description, base::global::CRntString("Title color")));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vColorSubtitle_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_71011862f0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vColorSubtitle_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CTunableCredits_InvokeGetter_m_vColorSubtitle);
     DREAD_REFLECTED_FUNCTION("_m_vColorSubtitle_SetterFunction")
-        fn_71011834f4(fn, "_m_vColorSubtitle_SetterFunction");
+        CTunableCredits_DescribeSetter_m_vColorSubtitle(fn, "_m_vColorSubtitle_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vColorSubtitle", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}), (Description, base::global::CRntString("Subtitle color")));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vColorEntry_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_71011864b0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vColorEntry_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, CTunableCredits_InvokeGetter_m_vColorEntry);
     DREAD_REFLECTED_FUNCTION("_m_vColorEntry_SetterFunction")
-        fn_7101183670(fn, "_m_vColorEntry_SetterFunction");
+        CTunableCredits_DescribeSetter_m_vColorEntry(fn, "_m_vColorEntry_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vColorEntry", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}), (Description, base::global::CRntString("Entry color")));
     refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_credits, "CREDITS");
 }

@@ -19,15 +19,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CPlayerMovement
-base::reflection::CTypedValue fn_71010dced0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010d74bc(CFunction* fn, const char* name);
-void fn_71010d7570(CFunction* fn, const char* name);
-void fn_71010d7624(CFunction* fn, const char* name);
+base::reflection::CTypedValue CPlayerMovement_InvokeGetter_m_bForcedAnalogInput(void* data, void* object, base::reflection::FunctionArguments* args);
+void CPlayerMovement_DescribeSetRunEnabled(CFunction* fn, const char* name);
+void CPlayerMovement_DescribeStartForcedAnalogInput(CFunction* fn, const char* name);
+void CPlayerMovement_DescribeStopForcedAnalogInput(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPlayerMovement::refl_AddAttributes(CClass*) {}
 void CPlayerMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bForcedAnalogInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010dced0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bForcedAnalogInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CPlayerMovement_InvokeGetter_m_bForcedAnalogInput);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bForcedAnalogInput", (Persistence, 0));
     DREAD_REFLECTED_FIELD(f32, "fImpactImpulseX", offsetof(CPlayerMovement, fImpactImpulseX), (DefaultValue, 700.0f), (Description, "Impact impulse X"));
     DREAD_REFLECTED_FIELD(f32, "fImpactImpulseY", offsetof(CPlayerMovement, fImpactImpulseY), (DefaultValue, 1700.0f), (Description, "Impact impulse Y"));
@@ -36,17 +36,17 @@ void CPlayerMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fImpactHardImpulseY", offsetof(CPlayerMovement, fImpactHardImpulseY), (DefaultValue, 3400.0f), (Description, "Impact hard impulse Y"));
     DREAD_REFLECTED_FIELD(f32, "fImpactHardAirImpulseY", offsetof(CPlayerMovement, fImpactHardAirImpulseY), (DefaultValue, 2400.0f), (Description, "Impact hard impulse Y (on air)"));
     DREAD_REFLECTED_FUNCTION("SetRunEnabled") {
-        fn_71010d74bc(fn, "SetRunEnabled");
+        CPlayerMovement_DescribeSetRunEnabled(fn, "SetRunEnabled");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("StartForcedAnalogInput") {
-        fn_71010d7570(fn, "StartForcedAnalogInput");
+        CPlayerMovement_DescribeStartForcedAnalogInput(fn, "StartForcedAnalogInput");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("StopForcedAnalogInput") {
-        fn_71010d7624(fn, "StopForcedAnalogInput");
+        CPlayerMovement_DescribeStopForcedAnalogInput(fn, "StopForcedAnalogInput");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

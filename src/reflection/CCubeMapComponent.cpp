@@ -15,9 +15,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CCubeMapComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 namespace base::math { class CVector3D; }
@@ -26,61 +24,62 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCubeMapComponent
-base::reflection::CTypedValue fn_71007a07a0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079e864(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a088c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079e9e0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0938(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079eb5c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0a3c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079ecd8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0b28(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079ee54(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0bdc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079efd0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0cac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079f14c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0d58(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710079f2c8(CFunction* fn, const char* name);
-void fn_710079f444(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71007a0efc(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_vCubePos(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_vCubePos(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_fAttMin(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_fAttMin(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_fAttMax(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_fAttMax(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_m_vBoxBounds(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_m_vBoxBounds(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_fIntensity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_fIntensity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_bEnableCulling(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_bEnableCulling(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_sTexturePathSpecular(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_sTexturePathSpecular(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCubeMapComponent_InvokeGetter_sTexturePathDiffuse(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCubeMapComponent_DescribeSetter_sTexturePathDiffuse(CFunction* fn, const char* name);
+void CCubeMapComponent_DescribeCalculateCubemap(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CCubeMapComponent_InvokeApplyCubemap(void* data, void* object, base::reflection::FunctionArguments* args);
 void CCubeMapComponent::refl_AddAttributes(CClass*) {}
 void CCubeMapComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vCubePos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, fn_71007a07a0);
+    DREAD_REFLECTED_FUNCTION_OF("_vCubePos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, CCubeMapComponent_InvokeGetter_vCubePos);
     DREAD_REFLECTED_FUNCTION("_vCubePos_SetterFunction")
-        fn_710079e864(fn, "_vCubePos_SetterFunction");
+        CCubeMapComponent_DescribeSetter_vCubePos(fn, "_vCubePos_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCubePos");
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007a088c);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMin_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCubeMapComponent_InvokeGetter_fAttMin);
     DREAD_REFLECTED_FUNCTION("_fAttMin_SetterFunction")
-        fn_710079e9e0(fn, "_fAttMin_SetterFunction");
+        CCubeMapComponent_DescribeSetter_fAttMin(fn, "_fAttMin_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMin", (DefaultValue, 400.0f), (MaxValueProperty, CStrId("fAttMax", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007a0938);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttMax_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCubeMapComponent_InvokeGetter_fAttMax);
     DREAD_REFLECTED_FUNCTION("_fAttMax_SetterFunction")
-        fn_710079eb5c(fn, "_fAttMax_SetterFunction");
+        CCubeMapComponent_DescribeSetter_fAttMax(fn, "_fAttMax_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttMax", (DefaultValue, 500.0f), (MinValueProperty, CStrId("fAttMin", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_m_vBoxBounds_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, fn_71007a0a3c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_vBoxBounds_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, CCubeMapComponent_InvokeGetter_m_vBoxBounds);
     DREAD_REFLECTED_FUNCTION("_m_vBoxBounds_SetterFunction")
-        fn_710079ecd8(fn, "_m_vBoxBounds_SetterFunction");
+        CCubeMapComponent_DescribeSetter_m_vBoxBounds(fn, "_m_vBoxBounds_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vBoxBounds", (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}), (MinValueProperty, CStrId("m_vBoxBounds", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_fIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007a0b28);
+    DREAD_REFLECTED_FUNCTION_OF("_fIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCubeMapComponent_InvokeGetter_fIntensity);
     DREAD_REFLECTED_FUNCTION("_fIntensity_SetterFunction")
-        fn_710079ee54(fn, "_fIntensity_SetterFunction");
+        CCubeMapComponent_DescribeSetter_fIntensity(fn, "_fIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_bEnableCulling_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71007a0bdc);
+    DREAD_REFLECTED_FUNCTION_OF("_bEnableCulling_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCubeMapComponent_InvokeGetter_bEnableCulling);
     DREAD_REFLECTED_FUNCTION("_bEnableCulling_SetterFunction")
-        fn_710079efd0(fn, "_bEnableCulling_SetterFunction");
+        CCubeMapComponent_DescribeSetter_bEnableCulling(fn, "_bEnableCulling_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bEnableCulling");
-    DREAD_REFLECTED_FUNCTION_OF("_sTexturePathSpecular_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_71007a0cac);
+    DREAD_REFLECTED_FUNCTION_OF("_sTexturePathSpecular_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CCubeMapComponent_InvokeGetter_sTexturePathSpecular);
     DREAD_REFLECTED_FUNCTION("_sTexturePathSpecular_SetterFunction")
-        fn_710079f14c(fn, "_sTexturePathSpecular_SetterFunction");
+        CCubeMapComponent_DescribeSetter_sTexturePathSpecular(fn, "_sTexturePathSpecular_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sTexturePathSpecular");
-    DREAD_REFLECTED_FUNCTION_OF("_sTexturePathDiffuse_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_71007a0d58);
+    DREAD_REFLECTED_FUNCTION_OF("_sTexturePathDiffuse_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CCubeMapComponent_InvokeGetter_sTexturePathDiffuse);
     DREAD_REFLECTED_FUNCTION("_sTexturePathDiffuse_SetterFunction")
-        fn_710079f2c8(fn, "_sTexturePathDiffuse_SetterFunction");
+        CCubeMapComponent_DescribeSetter_sTexturePathDiffuse(fn, "_sTexturePathDiffuse_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sTexturePathDiffuse");
     DREAD_REFLECTED_FUNCTION("CalculateCubemap")
-        fn_710079f444(fn, "CalculateCubemap");
-    DREAD_REFLECTED_FUNCTION_OF("ApplyCubemap", &base::reflection::TypeObject<void>::object, ByValue, fn_71007a0efc);
+        CCubeMapComponent_DescribeCalculateCubemap(fn, "CalculateCubemap");
+    DREAD_REFLECTED_FUNCTION_OF("ApplyCubemap", &g_type_void, ByValue, CCubeMapComponent_InvokeApplyCubemap);
 }
 bool CCubeMapComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCubeMapComponent::refl_Hash() { return -1; }

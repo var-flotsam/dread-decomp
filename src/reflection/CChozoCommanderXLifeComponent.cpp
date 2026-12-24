@@ -9,26 +9,22 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CChozoCommanderXLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CChozoCommanderXLifeComponent.h"
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CChozoCommanderXLifeComponent
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CChozoCommanderXLifeComponent::refl_AddAttributes(CClass*) {}
 void CChozoCommanderXLifeComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpIntroductionCutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2b0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpDeathCutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2f0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpIntroductionCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x2b0, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpDeathCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x2f0, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
 }
 bool CChozoCommanderXLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CChozoCommanderXLifeComponent::refl_Hash() { return -1; }

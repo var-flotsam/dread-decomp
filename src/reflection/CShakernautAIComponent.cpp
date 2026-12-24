@@ -17,11 +17,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CShakernautAIComponent
-void fn_71006ad39c(CFunction* fn, const char* name);
+void CShakernautAIComponent_DescribeSetNavigationDir(CFunction* fn, const char* name);
 void CShakernautAIComponent::refl_AddAttributes(CClass*) {}
 void CShakernautAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetNavigationDir")
-        fn_71006ad39c(fn, "SetNavigationDir");
+        CShakernautAIComponent_DescribeSetNavigationDir(fn, "SetNavigationDir");
 }
 bool CShakernautAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CShakernautAIComponent::refl_Hash() { return -1; }

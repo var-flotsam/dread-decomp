@@ -16,26 +16,22 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CScorpiusAIComponent
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_7100698300(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CScorpiusAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpPhase2CutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x14d90, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPhase3CutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x14dd0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x14e10, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    DREAD_REFLECTED_FUNCTION_OF("NotifyAfterPresentation", &base::reflection::TypeObject<void>::object, ByValue, fn_7100698300);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpPhase2CutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14d90, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpPhase3CutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14dd0, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14e10, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FUNCTION_OF("NotifyAfterPresentation", &g_type_void, ByValue, fn_7100698300);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

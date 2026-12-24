@@ -624,7 +624,7 @@ class TypedAttributeKeys(unittest.TestCase):
                          {f"fn_{a:x}": gr.refl_attrs.ATTRIBUTE_NAMES[a] for a in gr.refl_attrs.TYPED_KEYS})
         self.assertEqual(keys["fn_710000bf80"][0], "Persistence")
         self.assertEqual(keys["fn_71000923a0"][0], "EditorModeDataFlow")
-        self.assertTrue(all(obj.endswith("::object") for _, obj in keys.values()))
+        self.assertTrue(all(obj.startswith("g_type_") for _, obj in keys.values()))
 
 
 

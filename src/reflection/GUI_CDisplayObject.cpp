@@ -15,9 +15,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/GUI/CDisplayObject.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -25,268 +23,269 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // GUI::CDisplayObject
-base::reflection::CTypedValue fn_71011d3514(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_71011d366c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008dc538(CFunction* fn);
-base::reflection::CTypedValue fn_71011d36a4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a2dbec(CFunction* fn);
-void fn_71011c8808(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d37ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c8984(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d38ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c8b00(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3954(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c8c7c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3a3c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c8df8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3b74(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c8f74(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3c04(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c90f0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3cec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c926c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3e5c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c93e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d3fa4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c9564(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4178(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c96dc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4318(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c9858(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d44c0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c99d4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4668(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c9b50(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4810(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c9ccc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d49b0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c9e48(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4b58(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011c9fc4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4d00(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ca140(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4ea8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ca2bc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d4f84(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ca438(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5084(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ca5b4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5184(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ca730(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5260(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011ca8ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5364(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011caa28(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5468(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011caba4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d556c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cad20(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5670(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cae9c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d576c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb018(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5868(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb194(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5950(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb310(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5a38(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb48c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5b20(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb608(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5c08(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb784(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5cfc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cb900(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5db8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cba7c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5ea0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cbbf8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d5f88(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cbd74(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d6070(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cbef0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d6158(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cc06c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d6238(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cc1e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011d62fc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011cc364(CFunction* fn, const char* name);
-void fn_71011cc4e0(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CDisplayObject_InvokeForceRedraw(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CDisplayObject_InvokeSetEventHandler(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CRntString_CRntString(CFunction* fn);
+base::reflection::CTypedValue CDisplayObject_InvokeSetSortKeyOverride(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_float_bool(CFunction* fn);
+void CDisplayObject_DescribeSetSceneIdx(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_sID(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_sID(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Enabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Enabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Visible(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Visible(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Focusable(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Focusable(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_DragDropEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_DragDropEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Autosize(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Autosize(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_StageID(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_StageID(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_State(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_State(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ClickableAreaShapeID(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ClickableAreaShapeID(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_X(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_X(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_LeftX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_LeftX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_RightX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_RightX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_CenterX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_CenterX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Y(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Y(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_TopY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_TopY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_BottomY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_BottomY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_CenterY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_CenterY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Depth(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Depth(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ScaleX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ScaleX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ScaleY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ScaleY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Angle(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Angle(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ColorR(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ColorR(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ColorG(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ColorG(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ColorB(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ColorB(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_ColorA(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_ColorA(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_SizeX(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_SizeX(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_SizeY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_SizeY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_BlinkColorR(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_BlinkColorR(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_BlinkColorG(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_BlinkColorG(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_BlinkColorB(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_BlinkColorB(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_BlinkColorA(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_BlinkColorA(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_Blink(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_Blink(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_TimeToDisableBlink(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_TimeToDisableBlink(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_FadeColorR(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_FadeColorR(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_FadeColorG(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_FadeColorG(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_FadeColorB(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_FadeColorB(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_FadeColorA(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_FadeColorA(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_FadeTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_FadeTime(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_FocusIdx(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_FocusIdx(CFunction* fn, const char* name);
+base::reflection::CTypedValue CDisplayObject_InvokeGetter_sSkinName(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObject_DescribeSetter_sSkinName(CFunction* fn, const char* name);
+void CDisplayObject_DescribeChangeSkinStateWithStrId(CFunction* fn, const char* name);
 void GUI::CDisplayObject::refl_AddAttributes(CClass*) {}
 void GUI::CDisplayObject::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("ForceRedraw", &base::reflection::TypeObject<void>::object, ByValue, fn_71011d3514);
+    DREAD_REFLECTED_FUNCTION_OF("ForceRedraw", &g_type_void, ByValue, CDisplayObject_InvokeForceRedraw);
     DREAD_REFLECTED_FUNCTION("SetEventHandler") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetEventHandler", &base::reflection::TypeObject<void>::object, ByValue, fn_71011d366c);
-        fn_71008dc538(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetEventHandler", &g_type_void, ByValue, CDisplayObject_InvokeSetEventHandler);
+        CFunction_AddParameters_CRntString_CRntString(fn);
     }
     DREAD_REFLECTED_FUNCTION("SetSortKeyOverride") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetSortKeyOverride", &base::reflection::TypeObject<void>::object, ByValue, fn_71011d36a4);
-        fn_7100a2dbec(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetSortKeyOverride", &g_type_void, ByValue, CDisplayObject_InvokeSetSortKeyOverride);
+        CFunction_AddParameters_float_bool(fn);
     }
     DREAD_REFLECTED_FUNCTION("SetSceneIdx")
-        fn_71011c8808(fn, "SetSceneIdx");
-    DREAD_REFLECTED_FUNCTION_OF("_sID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011d37ac);
+        CDisplayObject_DescribeSetSceneIdx(fn, "SetSceneIdx");
+    DREAD_REFLECTED_FUNCTION_OF("_sID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CDisplayObject_InvokeGetter_sID);
     DREAD_REFLECTED_FUNCTION("_sID_SetterFunction")
-        fn_71011c8984(fn, "_sID_SetterFunction");
+        CDisplayObject_DescribeSetter_sID(fn, "_sID_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sID");
-    DREAD_REFLECTED_FUNCTION_OF("_Enabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011d38ac);
+    DREAD_REFLECTED_FUNCTION_OF("_Enabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CDisplayObject_InvokeGetter_Enabled);
     DREAD_REFLECTED_FUNCTION("_Enabled_SetterFunction")
-        fn_71011c8b00(fn, "_Enabled_SetterFunction");
+        CDisplayObject_DescribeSetter_Enabled(fn, "_Enabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "Enabled");
-    DREAD_REFLECTED_FUNCTION_OF("_Visible_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011d3954);
+    DREAD_REFLECTED_FUNCTION_OF("_Visible_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CDisplayObject_InvokeGetter_Visible);
     DREAD_REFLECTED_FUNCTION("_Visible_SetterFunction")
-        fn_71011c8c7c(fn, "_Visible_SetterFunction");
+        CDisplayObject_DescribeSetter_Visible(fn, "_Visible_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "Visible", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_Focusable_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011d3a3c);
+    DREAD_REFLECTED_FUNCTION_OF("_Focusable_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CDisplayObject_InvokeGetter_Focusable);
     DREAD_REFLECTED_FUNCTION("_Focusable_SetterFunction")
-        fn_71011c8df8(fn, "_Focusable_SetterFunction");
+        CDisplayObject_DescribeSetter_Focusable(fn, "_Focusable_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "Focusable");
-    DREAD_REFLECTED_FUNCTION_OF("_DragDropEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011d3b74);
+    DREAD_REFLECTED_FUNCTION_OF("_DragDropEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CDisplayObject_InvokeGetter_DragDropEnabled);
     DREAD_REFLECTED_FUNCTION("_DragDropEnabled_SetterFunction")
-        fn_71011c8f74(fn, "_DragDropEnabled_SetterFunction");
+        CDisplayObject_DescribeSetter_DragDropEnabled(fn, "_DragDropEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "DragDropEnabled");
-    DREAD_REFLECTED_FUNCTION_OF("_Autosize_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011d3c04);
+    DREAD_REFLECTED_FUNCTION_OF("_Autosize_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CDisplayObject_InvokeGetter_Autosize);
     DREAD_REFLECTED_FUNCTION("_Autosize_SetterFunction")
-        fn_71011c90f0(fn, "_Autosize_SetterFunction");
+        CDisplayObject_DescribeSetter_Autosize(fn, "_Autosize_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "Autosize");
-    DREAD_REFLECTED_FUNCTION_OF("_StageID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011d3cec);
+    DREAD_REFLECTED_FUNCTION_OF("_StageID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CDisplayObject_InvokeGetter_StageID);
     DREAD_REFLECTED_FUNCTION("_StageID_SetterFunction")
-        fn_71011c926c(fn, "_StageID_SetterFunction");
+        CDisplayObject_DescribeSetter_StageID(fn, "_StageID_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "StageID");
-    DREAD_REFLECTED_FUNCTION_OF("_State_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011d3e5c);
+    DREAD_REFLECTED_FUNCTION_OF("_State_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CDisplayObject_InvokeGetter_State);
     DREAD_REFLECTED_FUNCTION("_State_SetterFunction")
-        fn_71011c93e8(fn, "_State_SetterFunction");
+        CDisplayObject_DescribeSetter_State(fn, "_State_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "State");
-    DREAD_REFLECTED_FUNCTION_OF("_ClickableAreaShapeID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011d3fa4);
+    DREAD_REFLECTED_FUNCTION_OF("_ClickableAreaShapeID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CDisplayObject_InvokeGetter_ClickableAreaShapeID);
     DREAD_REFLECTED_FUNCTION("_ClickableAreaShapeID_SetterFunction")
-        fn_71011c9564(fn, "_ClickableAreaShapeID_SetterFunction");
+        CDisplayObject_DescribeSetter_ClickableAreaShapeID(fn, "_ClickableAreaShapeID_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "ClickableAreaShapeID");
-    DREAD_REFLECTED_FUNCTION_OF("_X_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4178);
+    DREAD_REFLECTED_FUNCTION_OF("_X_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_X);
     DREAD_REFLECTED_FUNCTION("_X_SetterFunction")
-        fn_71011c96dc(fn, "_X_SetterFunction");
+        CDisplayObject_DescribeSetter_X(fn, "_X_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "X");
-    DREAD_REFLECTED_FUNCTION_OF("_LeftX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4318);
+    DREAD_REFLECTED_FUNCTION_OF("_LeftX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_LeftX);
     DREAD_REFLECTED_FUNCTION("_LeftX_SetterFunction")
-        fn_71011c9858(fn, "_LeftX_SetterFunction");
+        CDisplayObject_DescribeSetter_LeftX(fn, "_LeftX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "LeftX");
-    DREAD_REFLECTED_FUNCTION_OF("_RightX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d44c0);
+    DREAD_REFLECTED_FUNCTION_OF("_RightX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_RightX);
     DREAD_REFLECTED_FUNCTION("_RightX_SetterFunction")
-        fn_71011c99d4(fn, "_RightX_SetterFunction");
+        CDisplayObject_DescribeSetter_RightX(fn, "_RightX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "RightX");
-    DREAD_REFLECTED_FUNCTION_OF("_CenterX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4668);
+    DREAD_REFLECTED_FUNCTION_OF("_CenterX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_CenterX);
     DREAD_REFLECTED_FUNCTION("_CenterX_SetterFunction")
-        fn_71011c9b50(fn, "_CenterX_SetterFunction");
+        CDisplayObject_DescribeSetter_CenterX(fn, "_CenterX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CenterX");
-    DREAD_REFLECTED_FUNCTION_OF("_Y_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4810);
+    DREAD_REFLECTED_FUNCTION_OF("_Y_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_Y);
     DREAD_REFLECTED_FUNCTION("_Y_SetterFunction")
-        fn_71011c9ccc(fn, "_Y_SetterFunction");
+        CDisplayObject_DescribeSetter_Y(fn, "_Y_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "Y");
-    DREAD_REFLECTED_FUNCTION_OF("_TopY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d49b0);
+    DREAD_REFLECTED_FUNCTION_OF("_TopY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_TopY);
     DREAD_REFLECTED_FUNCTION("_TopY_SetterFunction")
-        fn_71011c9e48(fn, "_TopY_SetterFunction");
+        CDisplayObject_DescribeSetter_TopY(fn, "_TopY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "TopY");
-    DREAD_REFLECTED_FUNCTION_OF("_BottomY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4b58);
+    DREAD_REFLECTED_FUNCTION_OF("_BottomY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_BottomY);
     DREAD_REFLECTED_FUNCTION("_BottomY_SetterFunction")
-        fn_71011c9fc4(fn, "_BottomY_SetterFunction");
+        CDisplayObject_DescribeSetter_BottomY(fn, "_BottomY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "BottomY");
-    DREAD_REFLECTED_FUNCTION_OF("_CenterY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4d00);
+    DREAD_REFLECTED_FUNCTION_OF("_CenterY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_CenterY);
     DREAD_REFLECTED_FUNCTION("_CenterY_SetterFunction")
-        fn_71011ca140(fn, "_CenterY_SetterFunction");
+        CDisplayObject_DescribeSetter_CenterY(fn, "_CenterY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CenterY");
-    DREAD_REFLECTED_FUNCTION_OF("_Depth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4ea8);
+    DREAD_REFLECTED_FUNCTION_OF("_Depth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_Depth);
     DREAD_REFLECTED_FUNCTION("_Depth_SetterFunction")
-        fn_71011ca2bc(fn, "_Depth_SetterFunction");
+        CDisplayObject_DescribeSetter_Depth(fn, "_Depth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "Depth");
-    DREAD_REFLECTED_FUNCTION_OF("_ScaleX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d4f84);
+    DREAD_REFLECTED_FUNCTION_OF("_ScaleX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_ScaleX);
     DREAD_REFLECTED_FUNCTION("_ScaleX_SetterFunction")
-        fn_71011ca438(fn, "_ScaleX_SetterFunction");
+        CDisplayObject_DescribeSetter_ScaleX(fn, "_ScaleX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ScaleX");
-    DREAD_REFLECTED_FUNCTION_OF("_ScaleY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5084);
+    DREAD_REFLECTED_FUNCTION_OF("_ScaleY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_ScaleY);
     DREAD_REFLECTED_FUNCTION("_ScaleY_SetterFunction")
-        fn_71011ca5b4(fn, "_ScaleY_SetterFunction");
+        CDisplayObject_DescribeSetter_ScaleY(fn, "_ScaleY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ScaleY");
-    DREAD_REFLECTED_FUNCTION_OF("_Angle_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5184);
+    DREAD_REFLECTED_FUNCTION_OF("_Angle_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_Angle);
     DREAD_REFLECTED_FUNCTION("_Angle_SetterFunction")
-        fn_71011ca730(fn, "_Angle_SetterFunction");
+        CDisplayObject_DescribeSetter_Angle(fn, "_Angle_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "Angle");
-    DREAD_REFLECTED_FUNCTION_OF("_ColorR_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5260);
+    DREAD_REFLECTED_FUNCTION_OF("_ColorR_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_ColorR);
     DREAD_REFLECTED_FUNCTION("_ColorR_SetterFunction")
-        fn_71011ca8ac(fn, "_ColorR_SetterFunction");
+        CDisplayObject_DescribeSetter_ColorR(fn, "_ColorR_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ColorR");
-    DREAD_REFLECTED_FUNCTION_OF("_ColorG_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5364);
+    DREAD_REFLECTED_FUNCTION_OF("_ColorG_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_ColorG);
     DREAD_REFLECTED_FUNCTION("_ColorG_SetterFunction")
-        fn_71011caa28(fn, "_ColorG_SetterFunction");
+        CDisplayObject_DescribeSetter_ColorG(fn, "_ColorG_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ColorG");
-    DREAD_REFLECTED_FUNCTION_OF("_ColorB_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5468);
+    DREAD_REFLECTED_FUNCTION_OF("_ColorB_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_ColorB);
     DREAD_REFLECTED_FUNCTION("_ColorB_SetterFunction")
-        fn_71011caba4(fn, "_ColorB_SetterFunction");
+        CDisplayObject_DescribeSetter_ColorB(fn, "_ColorB_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ColorB");
-    DREAD_REFLECTED_FUNCTION_OF("_ColorA_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d556c);
+    DREAD_REFLECTED_FUNCTION_OF("_ColorA_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_ColorA);
     DREAD_REFLECTED_FUNCTION("_ColorA_SetterFunction")
-        fn_71011cad20(fn, "_ColorA_SetterFunction");
+        CDisplayObject_DescribeSetter_ColorA(fn, "_ColorA_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ColorA");
-    DREAD_REFLECTED_FUNCTION_OF("_SizeX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5670);
+    DREAD_REFLECTED_FUNCTION_OF("_SizeX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_SizeX);
     DREAD_REFLECTED_FUNCTION("_SizeX_SetterFunction")
-        fn_71011cae9c(fn, "_SizeX_SetterFunction");
+        CDisplayObject_DescribeSetter_SizeX(fn, "_SizeX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "SizeX");
-    DREAD_REFLECTED_FUNCTION_OF("_SizeY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d576c);
+    DREAD_REFLECTED_FUNCTION_OF("_SizeY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_SizeY);
     DREAD_REFLECTED_FUNCTION("_SizeY_SetterFunction")
-        fn_71011cb018(fn, "_SizeY_SetterFunction");
+        CDisplayObject_DescribeSetter_SizeY(fn, "_SizeY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "SizeY");
-    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorR_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5868);
+    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorR_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_BlinkColorR);
     DREAD_REFLECTED_FUNCTION("_BlinkColorR_SetterFunction")
-        fn_71011cb194(fn, "_BlinkColorR_SetterFunction");
+        CDisplayObject_DescribeSetter_BlinkColorR(fn, "_BlinkColorR_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "BlinkColorR");
-    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorG_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5950);
+    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorG_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_BlinkColorG);
     DREAD_REFLECTED_FUNCTION("_BlinkColorG_SetterFunction")
-        fn_71011cb310(fn, "_BlinkColorG_SetterFunction");
+        CDisplayObject_DescribeSetter_BlinkColorG(fn, "_BlinkColorG_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "BlinkColorG");
-    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorB_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5a38);
+    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorB_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_BlinkColorB);
     DREAD_REFLECTED_FUNCTION("_BlinkColorB_SetterFunction")
-        fn_71011cb48c(fn, "_BlinkColorB_SetterFunction");
+        CDisplayObject_DescribeSetter_BlinkColorB(fn, "_BlinkColorB_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "BlinkColorB");
-    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorA_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5b20);
+    DREAD_REFLECTED_FUNCTION_OF("_BlinkColorA_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_BlinkColorA);
     DREAD_REFLECTED_FUNCTION("_BlinkColorA_SetterFunction")
-        fn_71011cb608(fn, "_BlinkColorA_SetterFunction");
+        CDisplayObject_DescribeSetter_BlinkColorA(fn, "_BlinkColorA_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "BlinkColorA");
-    DREAD_REFLECTED_FUNCTION_OF("_Blink_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5c08);
+    DREAD_REFLECTED_FUNCTION_OF("_Blink_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_Blink);
     DREAD_REFLECTED_FUNCTION("_Blink_SetterFunction")
-        fn_71011cb784(fn, "_Blink_SetterFunction");
+        CDisplayObject_DescribeSetter_Blink(fn, "_Blink_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "Blink");
-    DREAD_REFLECTED_FUNCTION_OF("_TimeToDisableBlink_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5cfc);
+    DREAD_REFLECTED_FUNCTION_OF("_TimeToDisableBlink_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_TimeToDisableBlink);
     DREAD_REFLECTED_FUNCTION("_TimeToDisableBlink_SetterFunction")
-        fn_71011cb900(fn, "_TimeToDisableBlink_SetterFunction");
+        CDisplayObject_DescribeSetter_TimeToDisableBlink(fn, "_TimeToDisableBlink_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "TimeToDisableBlink");
-    DREAD_REFLECTED_FUNCTION_OF("_FadeColorR_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5db8);
+    DREAD_REFLECTED_FUNCTION_OF("_FadeColorR_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_FadeColorR);
     DREAD_REFLECTED_FUNCTION("_FadeColorR_SetterFunction")
-        fn_71011cba7c(fn, "_FadeColorR_SetterFunction");
+        CDisplayObject_DescribeSetter_FadeColorR(fn, "_FadeColorR_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "FadeColorR");
-    DREAD_REFLECTED_FUNCTION_OF("_FadeColorG_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5ea0);
+    DREAD_REFLECTED_FUNCTION_OF("_FadeColorG_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_FadeColorG);
     DREAD_REFLECTED_FUNCTION("_FadeColorG_SetterFunction")
-        fn_71011cbbf8(fn, "_FadeColorG_SetterFunction");
+        CDisplayObject_DescribeSetter_FadeColorG(fn, "_FadeColorG_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "FadeColorG");
-    DREAD_REFLECTED_FUNCTION_OF("_FadeColorB_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d5f88);
+    DREAD_REFLECTED_FUNCTION_OF("_FadeColorB_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_FadeColorB);
     DREAD_REFLECTED_FUNCTION("_FadeColorB_SetterFunction")
-        fn_71011cbd74(fn, "_FadeColorB_SetterFunction");
+        CDisplayObject_DescribeSetter_FadeColorB(fn, "_FadeColorB_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "FadeColorB");
-    DREAD_REFLECTED_FUNCTION_OF("_FadeColorA_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d6070);
+    DREAD_REFLECTED_FUNCTION_OF("_FadeColorA_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_FadeColorA);
     DREAD_REFLECTED_FUNCTION("_FadeColorA_SetterFunction")
-        fn_71011cbef0(fn, "_FadeColorA_SetterFunction");
+        CDisplayObject_DescribeSetter_FadeColorA(fn, "_FadeColorA_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "FadeColorA");
-    DREAD_REFLECTED_FUNCTION_OF("_FadeTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011d6158);
+    DREAD_REFLECTED_FUNCTION_OF("_FadeTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDisplayObject_InvokeGetter_FadeTime);
     DREAD_REFLECTED_FUNCTION("_FadeTime_SetterFunction")
-        fn_71011cc06c(fn, "_FadeTime_SetterFunction");
+        CDisplayObject_DescribeSetter_FadeTime(fn, "_FadeTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "FadeTime");
-    DREAD_REFLECTED_FUNCTION_OF("_FocusIdx_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011d6238);
+    DREAD_REFLECTED_FUNCTION_OF("_FocusIdx_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CDisplayObject_InvokeGetter_FocusIdx);
     DREAD_REFLECTED_FUNCTION("_FocusIdx_SetterFunction")
-        fn_71011cc1e8(fn, "_FocusIdx_SetterFunction");
+        CDisplayObject_DescribeSetter_FocusIdx(fn, "_FocusIdx_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "FocusIdx");
-    DREAD_REFLECTED_FUNCTION_OF("_sSkinName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011d62fc);
+    DREAD_REFLECTED_FUNCTION_OF("_sSkinName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, CDisplayObject_InvokeGetter_sSkinName);
     DREAD_REFLECTED_FUNCTION("_sSkinName_SetterFunction")
-        fn_71011cc364(fn, "_sSkinName_SetterFunction");
+        CDisplayObject_DescribeSetter_sSkinName(fn, "_sSkinName_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSkinName");
     DREAD_REFLECTED_FUNCTION("ChangeSkinStateWithStrId")
-        fn_71011cc4e0(fn, "ChangeSkinStateWithStrId");
+        CDisplayObject_DescribeChangeSkinStateWithStrId(fn, "ChangeSkinStateWithStrId");
 }
 bool GUI::CDisplayObject::refl_Equals(const void*, const void*) { return false; }
 s32 GUI::CDisplayObject::refl_Hash() { return -1; }

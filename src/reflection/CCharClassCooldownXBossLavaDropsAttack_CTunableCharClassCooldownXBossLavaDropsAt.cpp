@@ -19,7 +19,6 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassCooldownXBossLavaDropsAttack.h"
 #include "reflected/CCharClassCooldownXBossLavaDropsAttack/CTunableCharClassCooldownXBossLavaDropsAttack.h"
@@ -28,8 +27,6 @@ using base::reflection::ClassDescription;
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack
@@ -298,6 +295,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_71004b21a8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71004b21f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71004acf44(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71004b21a8);
@@ -313,6 +311,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_71004b2330(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_71004b2380(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71004ad534(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71004b2330);

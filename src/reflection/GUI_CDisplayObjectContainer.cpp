@@ -13,23 +13,22 @@
 #include "ReflectedTypes.h"
 #include "reflected/GUI/CDisplayObject.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CDisplayObjectContainer.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/GUI/CDisplayObjectContainer.h"
-#include "base/reflection/ValueOps.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // GUI::CDisplayObjectContainer
-void fn_71011d8690(CFunction* fn, const char* name);
-void fn_71011d8808(CFunction* fn, const char* name);
-void fn_71011d8980(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011dc5bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71011d8af8(CFunction* fn, const char* name);
-void fn_71011d8bac(CFunction* fn, const char* name);
+void CDisplayObjectContainer_DescribeAddChild(CFunction* fn, const char* name);
+void CDisplayObjectContainer_DescribeFindChild(CFunction* fn, const char* name);
+void CDisplayObjectContainer_DescribeFindDescendant(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CDisplayObjectContainer_InvokeAfterChildrenListDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
+void CDisplayObjectContainer_DescribeAddDisplayObj(CFunction* fn, const char* name);
+void CDisplayObjectContainer_DescribeDeleteDO(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void GUI::CDisplayObjectContainer::refl_AddAttributes(CClass* cls) {
@@ -37,16 +36,16 @@ void GUI::CDisplayObjectContainer::refl_AddAttributes(CClass* cls) {
 }
 void GUI::CDisplayObjectContainer::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddChild")
-        fn_71011d8690(fn, "AddChild");
+        CDisplayObjectContainer_DescribeAddChild(fn, "AddChild");
     DREAD_REFLECTED_FUNCTION("FindChild")
-        fn_71011d8808(fn, "FindChild");
+        CDisplayObjectContainer_DescribeFindChild(fn, "FindChild");
     DREAD_REFLECTED_FUNCTION("FindDescendant")
-        fn_71011d8980(fn, "FindDescendant");
+        CDisplayObjectContainer_DescribeFindDescendant(fn, "FindDescendant");
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sChildToFocus", offsetof(CDisplayObjectContainer, sChildToFocus), (DefaultValue, base::global::CRntString("ListComposition")));
     DREAD_REFLECTED_FIELD_OF("base::global::CPooledList<GUI::CDisplayObject*>", "lstChildren", offsetof(CDisplayObjectContainer, lstChildren), (CreateElement, CStrId("AddDisplayObj", true)), (DeleteElement, CStrId("DeleteDO", true)), (AfterElementDeserialization, CStrId("AfterChildrenListDeserialization", true)));
-    DREAD_REFLECTED_FUNCTION_OF("AfterChildrenListDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_71011dc5bc);
+    DREAD_REFLECTED_FUNCTION_OF("AfterChildrenListDeserialization", &g_type_void, ByValue, CDisplayObjectContainer_InvokeAfterChildrenListDeserialization);
     DREAD_REFLECTED_FUNCTION("AddDisplayObj") {
-        fn_71011d8af8(fn, "AddDisplayObj");
+        CDisplayObjectContainer_DescribeAddDisplayObj(fn, "AddDisplayObj");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create DO At Index");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
@@ -55,7 +54,7 @@ void GUI::CDisplayObjectContainer::refl_AddFields(CClass* cls) {
         fn->ParamAttrs(1)->Add<bool>(base::reflection::attr::Required(), true);
     }
     DREAD_REFLECTED_FUNCTION("DeleteDO") {
-        fn_71011d8bac(fn, "DeleteDO");
+        CDisplayObjectContainer_DescribeDeleteDO(fn, "DeleteDO");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Delete DO At Index");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));

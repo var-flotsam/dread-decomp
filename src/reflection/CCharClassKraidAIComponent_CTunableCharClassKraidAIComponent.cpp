@@ -81,8 +81,8 @@ const base::reflection::CClass* CCharClassKraidAIComponent::CTunableCharClassKra
 #pragma GCC diagnostic pop
 
 // CCharClassKraidAIComponent
-base::reflection::CTypedValue fn_71005faa98(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005fa5e4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassKraidAIComponent_InvokeGetter_m_fBellyButtonRadius(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassKraidAIComponent_DescribeSetter_m_fBellyButtonRadius(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassKraidAIComponent::refl_AddAttributes(CClass*) {}
@@ -104,9 +104,9 @@ void CCharClassKraidAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeToUncoverBelly", offsetof(CCharClassKraidAIComponent, fTimeToUncoverBelly), (DefaultValue, 15.0f));
     DREAD_REFLECTED_FIELD(f32, "fIgnoreOpenMouthTimeAfterCloseMouth", offsetof(CCharClassKraidAIComponent, fIgnoreOpenMouthTimeAfterCloseMouth), (DefaultValue, 0.8f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToBellyDamage", offsetof(CCharClassKraidAIComponent, fTimeToBellyDamage), (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fBellyButtonRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005faa98);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fBellyButtonRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassKraidAIComponent_InvokeGetter_m_fBellyButtonRadius);
     DREAD_REFLECTED_FUNCTION("_m_fBellyButtonRadius_SetterFunction")
-        fn_71005fa5e4(fn, "_m_fBellyButtonRadius_SetterFunction");
+        CCharClassKraidAIComponent_DescribeSetter_m_fBellyButtonRadius(fn, "_m_fBellyButtonRadius_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBellyButtonRadius", (DefaultValue, 150.0f));
     DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oGrabDamageSourceFactor", offsetof(CCharClassKraidAIComponent, oGrabDamageSourceFactor));
     DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oFierceswipeActingDamageSourceFactor", offsetof(CCharClassKraidAIComponent, oFierceswipeActingDamageSourceFactor));

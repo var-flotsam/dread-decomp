@@ -17,11 +17,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CBasicLifeComponent
-void fn_71008a3a04(CFunction* fn, const char* name);
+void CBasicLifeComponent_DescribeAddDamageSource(CFunction* fn, const char* name);
 void CBasicLifeComponent::refl_AddAttributes(CClass*) {}
 void CBasicLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDamageSource") {
-        fn_71008a3a04(fn, "AddDamageSource");
+        CBasicLifeComponent_DescribeAddDamageSource(fn, "AddDamageSource");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Damage source (POWER_BEAM, CHARGE_BEAM, ...)"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

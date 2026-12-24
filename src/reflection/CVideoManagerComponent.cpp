@@ -15,33 +15,32 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CVideoManagerComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 
 // CVideoManagerComponent
-base::reflection::CTypedValue fn_7100aa8ef8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100aa7c00(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100aa8fa0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100aa7d7c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100aa9048(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_7100aa9090(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CVideoManagerComponent_InvokeGetter_sVideoAux_1_Path(void* data, void* object, base::reflection::FunctionArguments* args);
+void CVideoManagerComponent_DescribeSetter_sVideoAux_1_Path(CFunction* fn, const char* name);
+base::reflection::CTypedValue CVideoManagerComponent_InvokeGetter_sVideoAux_2_Path(void* data, void* object, base::reflection::FunctionArguments* args);
+void CVideoManagerComponent_DescribeSetter_sVideoAux_2_Path(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CVideoManagerComponent_InvokePlayVideos(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CVideoManagerComponent_InvokeStopVideos(void* data, void* object, base::reflection::FunctionArguments* args);
 void CVideoManagerComponent::refl_AddAttributes(CClass*) {}
 void CVideoManagerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sVideo_1_Path", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sVideo_2_Path", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_sVideoAux_1_Path_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_7100aa8ef8);
+    DREAD_REFLECTED_FUNCTION_OF("_sVideoAux_1_Path_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CVideoManagerComponent_InvokeGetter_sVideoAux_1_Path);
     DREAD_REFLECTED_FUNCTION("_sVideoAux_1_Path_SetterFunction")
-        fn_7100aa7c00(fn, "_sVideoAux_1_Path_SetterFunction");
+        CVideoManagerComponent_DescribeSetter_sVideoAux_1_Path(fn, "_sVideoAux_1_Path_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sVideoAux_1_Path");
-    DREAD_REFLECTED_FUNCTION_OF("_sVideoAux_2_Path_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_7100aa8fa0);
+    DREAD_REFLECTED_FUNCTION_OF("_sVideoAux_2_Path_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CVideoManagerComponent_InvokeGetter_sVideoAux_2_Path);
     DREAD_REFLECTED_FUNCTION("_sVideoAux_2_Path_SetterFunction")
-        fn_7100aa7d7c(fn, "_sVideoAux_2_Path_SetterFunction");
+        CVideoManagerComponent_DescribeSetter_sVideoAux_2_Path(fn, "_sVideoAux_2_Path_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sVideoAux_2_Path");
-    DREAD_REFLECTED_FUNCTION_OF("PlayVideos", &base::reflection::TypeObject<void>::object, ByValue, fn_7100aa9048);
-    DREAD_REFLECTED_FUNCTION_OF("StopVideos", &base::reflection::TypeObject<void>::object, ByValue, fn_7100aa9090);
+    DREAD_REFLECTED_FUNCTION_OF("PlayVideos", &g_type_void, ByValue, CVideoManagerComponent_InvokePlayVideos);
+    DREAD_REFLECTED_FUNCTION_OF("StopVideos", &g_type_void, ByValue, CVideoManagerComponent_InvokeStopVideos);
 }
 bool CVideoManagerComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CVideoManagerComponent::refl_Hash() { return -1; }

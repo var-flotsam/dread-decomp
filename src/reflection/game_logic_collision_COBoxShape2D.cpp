@@ -25,25 +25,25 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // game::logic::collision::COBoxShape2D
-base::reflection::CTypedValue fn_7100d69010(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d67cb0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d690c4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d67e2c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d691e0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d67fa8(CFunction* fn, const char* name);
+base::reflection::CTypedValue COBoxShape2D_InvokeGetter_v2Extent(void* data, void* object, base::reflection::FunctionArguments* args);
+void COBoxShape2D_DescribeSetter_v2Extent(CFunction* fn, const char* name);
+base::reflection::CTypedValue COBoxShape2D_InvokeGetter_fDegrees(void* data, void* object, base::reflection::FunctionArguments* args);
+void COBoxShape2D_DescribeSetter_fDegrees(CFunction* fn, const char* name);
+base::reflection::CTypedValue COBoxShape2D_InvokeGetter_bOutwardsNormal(void* data, void* object, base::reflection::FunctionArguments* args);
+void COBoxShape2D_DescribeSetter_bOutwardsNormal(CFunction* fn, const char* name);
 void game::logic::collision::COBoxShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::COBoxShape2D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_v2Extent_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, fn_7100d69010);
+    DREAD_REFLECTED_FUNCTION_OF("_v2Extent_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, COBoxShape2D_InvokeGetter_v2Extent);
     DREAD_REFLECTED_FUNCTION("_v2Extent_SetterFunction")
-        fn_7100d67cb0(fn, "_v2Extent_SetterFunction");
+        COBoxShape2D_DescribeSetter_v2Extent(fn, "_v2Extent_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector2D, "v2Extent", (DefaultValue, base::math::CVector2D{400.0f, 400.0f}), (Description, base::global::CRntString("Extent")));
-    DREAD_REFLECTED_FUNCTION_OF("_fDegrees_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100d690c4);
+    DREAD_REFLECTED_FUNCTION_OF("_fDegrees_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, COBoxShape2D_InvokeGetter_fDegrees);
     DREAD_REFLECTED_FUNCTION("_fDegrees_SetterFunction")
-        fn_7100d67e2c(fn, "_fDegrees_SetterFunction");
+        COBoxShape2D_DescribeSetter_fDegrees(fn, "_fDegrees_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDegrees", (DefaultValue, 0.0f), (Description, base::global::CRntString("fDegrees")));
-    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d691e0);
+    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, COBoxShape2D_InvokeGetter_bOutwardsNormal);
     DREAD_REFLECTED_FUNCTION("_bOutwardsNormal_SetterFunction")
-        fn_7100d67fa8(fn, "_bOutwardsNormal_SetterFunction");
+        COBoxShape2D_DescribeSetter_bOutwardsNormal(fn, "_bOutwardsNormal_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOutwardsNormal", (DefaultValue, false));
 }
 bool game::logic::collision::COBoxShape2D::refl_Equals(const void* a, const void* b) { return a == b; }

@@ -17,11 +17,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CDamageComponent
-void fn_71007aecb8(CFunction* fn, const char* name);
+void CDamageComponent_DescribeDamageValues(CFunction* fn, const char* name);
 void CDamageComponent::refl_AddAttributes(CClass*) {}
 void CDamageComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("DamageValues") {
-        fn_71007aecb8(fn, "DamageValues");
+        CDamageComponent_DescribeDamageValues(fn, "DamageValues");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Initialize From File"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

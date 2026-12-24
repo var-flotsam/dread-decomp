@@ -20,22 +20,22 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassTweakConvertToMorphBallVelocityTrack
-base::reflection::CTypedValue fn_7100d2eb80(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d2e758(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d2ec10(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d2e8d4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassTweakConvertToMorphBallVelocityTrack_InvokeGetter_bUseFrontDirection(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassTweakConvertToMorphBallVelocityTrack_DescribeSetter_bUseFrontDirection(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassTweakConvertToMorphBallVelocityTrack_InvokeGetter_fVelocity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassTweakConvertToMorphBallVelocityTrack_DescribeSetter_fVelocity(CFunction* fn, const char* name);
 void CCharClassTweakConvertToMorphBallVelocityTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Tweak Convert Velocity");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Player", true));
 }
 void CCharClassTweakConvertToMorphBallVelocityTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bUseFrontDirection_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d2eb80);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseFrontDirection_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassTweakConvertToMorphBallVelocityTrack_InvokeGetter_bUseFrontDirection);
     DREAD_REFLECTED_FUNCTION("_bUseFrontDirection_SetterFunction")
-        fn_7100d2e758(fn, "_bUseFrontDirection_SetterFunction");
+        CCharClassTweakConvertToMorphBallVelocityTrack_DescribeSetter_bUseFrontDirection(fn, "_bUseFrontDirection_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseFrontDirection", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_fVelocity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100d2ec10);
+    DREAD_REFLECTED_FUNCTION_OF("_fVelocity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassTweakConvertToMorphBallVelocityTrack_InvokeGetter_fVelocity);
     DREAD_REFLECTED_FUNCTION("_fVelocity_SetterFunction")
-        fn_7100d2e8d4(fn, "_fVelocity_SetterFunction");
+        CCharClassTweakConvertToMorphBallVelocityTrack_DescribeSetter_fVelocity(fn, "_fVelocity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fVelocity", (DefaultValue, 0.0f));
 }
 bool CCharClassTweakConvertToMorphBallVelocityTrack::refl_Equals(const void* a, const void* b) { return a == b; }

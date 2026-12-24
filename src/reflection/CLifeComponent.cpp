@@ -15,78 +15,75 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CLifeComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-class CompleteInfo;
-template <> base::reflection::CType base::reflection::TypeObject<CompleteInfo>::object asm("g_unk_7101d60ff0");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CLifeComponent
-void fn_710115f078(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710116132c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710115f12c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71011613dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71000e8118(CVariable* field, u64 index);
-void fn_710115f2a8(CFunction* fn, const char* name);
-void fn_71000e8180(CVariable* field, u64 index);
-base::reflection::CTypedValue fn_7101161490(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710115f424(CFunction* fn, const char* name);
-void fn_710115f5a0(CFunction* fn, const char* name);
-void fn_710115f654(CFunction* fn, const char* name);
-void fn_710115f708(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7101161700(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100302d14(CFunction* fn);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
+void CLifeComponent_DescribeSetOnDamageCallback(CFunction* fn, const char* name);
+base::reflection::CTypedValue CLifeComponent_InvokeGetter_m_fMaxLife(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLifeComponent_DescribeSetter_m_fMaxLife(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CompleteInfo;
+base::reflection::CTypedValue CLifeComponent_InvokeGetter_m_fCurrentLife(void* data, void* object, base::reflection::FunctionArguments* args);
+void CVariable_SetGetterIndex(CVariable* field, u64 index);
+void CLifeComponent_DescribeSetter_m_fCurrentLife(CFunction* fn, const char* name);
+void CVariable_SetSetterIndex(CVariable* field, u64 index);
+base::reflection::CTypedValue CLifeComponent_InvokeGetter_m_bCurrentLifeLocked(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLifeComponent_DescribeSetter_m_bCurrentLifeLocked(CFunction* fn, const char* name);
+void CLifeComponent_DescribeSetInvulnerableWithReaction(CFunction* fn, const char* name);
+void CLifeComponent_DescribeSetInvulnerable(CFunction* fn, const char* name);
+void CLifeComponent_DescribeSetInvulnerableFor(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CLifeComponent_InvokeForceDead(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_bool_bool(CFunction* fn);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLifeComponent::refl_AddAttributes(CClass*) {}
 void CLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bWantsCameraFXPreset", offsetof(CLifeComponent, bWantsCameraFXPreset), (DefaultValue, true), (Description, "Wants Camera FX Preset"), (Persistence, 0), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetOnDamageCallback") {
-        fn_710115f078(fn, "SetOnDamageCallback");
+        CLifeComponent_DescribeSetOnDamageCallback(fn, "SetOnDamageCallback");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set on damage lua callback"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710116132c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CLifeComponent_InvokeGetter_m_fMaxLife);
     DREAD_REFLECTED_FUNCTION("_m_fMaxLife_SetterFunction")
-        fn_710115f12c(fn, "_m_fMaxLife_SetterFunction");
+        CLifeComponent_DescribeSetter_m_fMaxLife(fn, "_m_fMaxLife_SetterFunction");
     CVariable* field1 = AddReflectedField(cls, CStrId("fMaxLife", true), &base::reflection::PrimitiveType<float>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
     field1->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     field1->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("max life"));
-    field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &base::reflection::TypeObject<CompleteInfo>::object, base::reflection::UnkReflStringList(0x0, base::reflection::UnkReflList<base::global::CRntString>({""}, 0xa, nullptr, 0xf)));
+    field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &g_type_CompleteInfo, base::reflection::UnkReflStringList(0x0, base::reflection::UnkReflList<base::global::CRntString>({""}, 0xa, nullptr, 0xf)));
     field1->attrs.Add<f32>(base::reflection::attr::DefaultValue(), -1.0f);
     DREAD_REFLECTED_FIELD(f32, "fCurrentLife", offsetof(CLifeComponent, fCurrentLife), (Persistence, 0), (EditorVisible, false), (DefaultValue, -1.0f), (Description, "Current Life"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011613dc);
-    fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CLifeComponent_InvokeGetter_m_fCurrentLife);
+    CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentLife_SetterFunction")
-        fn_710115f2a8(fn, "_m_fCurrentLife_SetterFunction");
-    fn_71000e8180(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_m_bCurrentLifeLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7101161490);
+        CLifeComponent_DescribeSetter_m_fCurrentLife(fn, "_m_fCurrentLife_SetterFunction");
+    CVariable_SetSetterIndex(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bCurrentLifeLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CLifeComponent_InvokeGetter_m_bCurrentLifeLocked);
     DREAD_REFLECTED_FUNCTION("_m_bCurrentLifeLocked_SetterFunction")
-        fn_710115f424(fn, "_m_bCurrentLifeLocked_SetterFunction");
+        CLifeComponent_DescribeSetter_m_bCurrentLifeLocked(fn, "_m_bCurrentLifeLocked_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCurrentLifeLocked", (DefaultValue, false), (ShowInConfig, true), (Description, "Player life locked"), (InternalTag, "General"), (Persistence, 0), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetInvulnerableWithReaction") {
-        fn_710115f5a0(fn, "SetInvulnerableWithReaction");
+        CLifeComponent_DescribeSetInvulnerableWithReaction(fn, "SetInvulnerableWithReaction");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set invulnerability"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetInvulnerable") {
-        fn_710115f654(fn, "SetInvulnerable");
+        CLifeComponent_DescribeSetInvulnerable(fn, "SetInvulnerable");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set invulnerability"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("SetInvulnerableFor") {
-        fn_710115f708(fn, "SetInvulnerableFor");
+        CLifeComponent_DescribeSetInvulnerableFor(fn, "SetInvulnerableFor");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set invulnerable For"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("ForceDead") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceDead", &base::reflection::TypeObject<void>::object, ByValue, fn_7101161700);
-        fn_7100302d14(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceDead", &g_type_void, ByValue, CLifeComponent_InvokeForceDead);
+        CFunction_AddParameters_bool_bool(fn);
     }
 }
 bool CLifeComponent::refl_Equals(const void*, const void*) { return false; }

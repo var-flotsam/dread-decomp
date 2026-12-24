@@ -19,19 +19,14 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-template <class T> struct CGameLink;
-class CEntity;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CDoorLifeComponent
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 base::reflection::CTypedValue fn_71008dc010(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cca04(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71008dc0a8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -40,13 +35,14 @@ base::reflection::CTypedValue fn_71008dc150(void* data, void* object, base::refl
 void fn_71008cccfc(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71008dc1e0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cce78(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_71008dc34c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008dc270(CFunction* fn);
 void fn_71008ccff4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71008dc890(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100302d14(CFunction* fn);
+void CFunction_AddParameters_bool_bool(CFunction* fn);
 base::reflection::CTypedValue fn_71008dca4c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71003540d8(CFunction* fn);
+void CFunction_AddParameters_bool_CStrId(CFunction* fn);
 void fn_71008cd0a8(CFunction* fn, const char* name);
 void fn_71008cd15c(CFunction* fn, const char* name);
 void fn_71008cd210(CFunction* fn, const char* name);
@@ -55,10 +51,10 @@ namespace CDoorLifeComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMaxDistanceOpened", 0x414, (DefaultValue, 400.0f), (Description, "Max distance to be opened"));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpLeftDoorShieldEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x388, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpRightDoorShieldEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x3c8, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("wpLeftDoorShieldEntity", true), &g_type_CGameLink_CEntity, 0x388, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpRightDoorShieldEntity", true), &g_type_CGameLink_CEntity, 0x3c8, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
     DREAD_REFLECTED_FUNCTION_OF("_m_fMinTimeOpened_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008dc010);
     DREAD_REFLECTED_FUNCTION("_m_fMinTimeOpened_SetterFunction")
         fn_71008cca04(fn, "_m_fMinTimeOpened_SetterFunction");
@@ -81,19 +77,19 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_PROPERTY(s32, "iAreaRight", (DefaultValue, 0), (Description, "Area right type"));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", 0xbd8);
     DREAD_REFLECTED_FUNCTION("SetInteractionParams") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetInteractionParams", &base::reflection::TypeObject<void>::object, ByValue, fn_71008dc34c);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetInteractionParams", &g_type_void, ByValue, fn_71008dc34c);
         fn_71008dc270(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Set Interaction Params");
     }
     DREAD_REFLECTED_FUNCTION("CloseDoor")
         fn_71008ccff4(fn, "CloseDoor");
     DREAD_REFLECTED_FUNCTION("ForceDoorState") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceDoorState", &base::reflection::TypeObject<void>::object, ByValue, fn_71008dc890);
-        fn_7100302d14(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceDoorState", &g_type_void, ByValue, fn_71008dc890);
+        CFunction_AddParameters_bool_bool(fn);
     }
     DREAD_REFLECTED_FUNCTION("ForceOpenDoor") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceOpenDoor", &base::reflection::TypeObject<void>::object, ByValue, fn_71008dca4c);
-        fn_71003540d8(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceOpenDoor", &g_type_void, ByValue, fn_71008dca4c);
+        CFunction_AddParameters_bool_CStrId(fn);
     }
     DREAD_REFLECTED_FUNCTION("LockDoor") {
         fn_71008cd0a8(fn, "LockDoor");

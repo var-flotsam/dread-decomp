@@ -9,23 +9,22 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CProfessorDoorComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CProfessorDoorComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CProfessorDoorComponent
-base::reflection::CTypedValue fn_71007dde04(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71007dd7fc(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CProfessorDoorComponent_InvokeTryLaunchEvent(void* data, void* object, base::reflection::FunctionArguments* args);
+void CProfessorDoorComponent_DescribeChangeNavMeshStage(CFunction* fn, const char* name);
 void CProfessorDoorComponent::refl_AddAttributes(CClass*) {}
 void CProfessorDoorComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("TryLaunchEvent", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dde04);
+    DREAD_REFLECTED_FUNCTION_OF("TryLaunchEvent", &g_type_void, ByValue, CProfessorDoorComponent_InvokeTryLaunchEvent);
     DREAD_REFLECTED_FUNCTION("ChangeNavMeshStage")
-        fn_71007dd7fc(fn, "ChangeNavMeshStage");
+        CProfessorDoorComponent_DescribeChangeNavMeshStage(fn, "ChangeNavMeshStage");
 }
 bool CProfessorDoorComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CProfessorDoorComponent::refl_Hash() { return -1; }

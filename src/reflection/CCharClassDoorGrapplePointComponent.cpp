@@ -7,24 +7,22 @@
 // virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
-#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassDoorGrapplePointComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassDoorGrapplePointComponent.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CCharClassDoorGrapplePointComponent
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassDoorGrapplePointComponent::refl_AddAttributes(CClass*) {}
 void CCharClassDoorGrapplePointComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("sGrappleColliderNames", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x78, -1, -1);
-    field0->attrs.Add<const char*>(base::reflection::attr::Description(), "List of valid grapple collider names");
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "sGrappleColliderNames", offsetof(CCharClassDoorGrapplePointComponent, sGrappleColliderNames), (Description, "List of valid grapple collider names"));
 }
 bool CCharClassDoorGrapplePointComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassDoorGrapplePointComponent::refl_Hash() { return -1; }
@@ -48,3 +46,4 @@ struct CCharClassDoorGrapplePointComponent::refl_Description : ClassDescription 
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassDoorGrapplePointComponent, CCharClassPullableGrapplePointComponent);
 const base::reflection::CClass* CCharClassDoorGrapplePointComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop

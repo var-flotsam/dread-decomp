@@ -19,15 +19,15 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassChozoCommanderPowerPulseAttack
-base::reflection::CTypedValue fn_7100422470(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100422084(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassChozoCommanderPowerPulseAttack_InvokeGetter_fFinalAngleDeg(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassChozoCommanderPowerPulseAttack_DescribeSetter_fFinalAngleDeg(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoCommanderPowerPulseAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoCommanderPowerPulseAttack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fFinalAngleDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100422470);
+    DREAD_REFLECTED_FUNCTION_OF("_fFinalAngleDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassChozoCommanderPowerPulseAttack_InvokeGetter_fFinalAngleDeg);
     DREAD_REFLECTED_FUNCTION("_fFinalAngleDeg_SetterFunction")
-        fn_7100422084(fn, "_fFinalAngleDeg_SetterFunction");
+        CCharClassChozoCommanderPowerPulseAttack_DescribeSetter_fFinalAngleDeg(fn, "_fFinalAngleDeg_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFinalAngleDeg", (DefaultValue, 55.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeAtFinalAngle", offsetof(CCharClassChozoCommanderPowerPulseAttack, fTimeAtFinalAngle), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToReachFinalAngle", offsetof(CCharClassChozoCommanderPowerPulseAttack, fTimeToReachFinalAngle), (DefaultValue, 1.0f));

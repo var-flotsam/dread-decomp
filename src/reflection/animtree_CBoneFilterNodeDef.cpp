@@ -7,28 +7,25 @@
 // virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
-#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "base/reflection/ReflectedAttributes.h"
+#include "reflected/animtree/CBoneFilterNodeDef.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/animtree/CBoneFilterNodeDef.h"
-namespace base::global { class CStrId; }
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // animtree::CBoneFilterNodeDef
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void animtree::CBoneFilterNodeDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Bone Filter Node Definition");
 }
 void animtree::CBoneFilterNodeDef::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vBones", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
-    field0->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone filters");
-    CVariable* field1 = AddReflectedField(cls, CStrId("vBoneHierarchies", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x38, -1, -1);
-    field1->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone hierarchies filters");
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vBones", offsetof(CBoneFilterNodeDef, vBones), (Description, "List of bone filters"));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "vBoneHierarchies", offsetof(CBoneFilterNodeDef, vBoneHierarchies), (Description, "List of bone hierarchies filters"));
 }
 bool animtree::CBoneFilterNodeDef::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 animtree::CBoneFilterNodeDef::refl_Hash() { return -1; }
@@ -48,3 +45,4 @@ struct animtree::CBoneFilterNodeDef::refl_Description : ClassDescription {
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CBoneFilterNodeDef, animtree::CAnimTreeElementDef);
 const base::reflection::CClass* animtree::CBoneFilterNodeDef::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop

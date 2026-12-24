@@ -18,36 +18,30 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/SLogicPath.h"
 #include "reflected/SLogicPathNode.h"
 #include "reflected/SLogicSubPath.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
-namespace gameeditor { enum class EEditorModeDataFlow : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-class CompleteInfo;
-template <> base::reflection::CType base::reflection::TypeObject<CompleteInfo>::object asm("g_unk_7101d60ff0");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // SLogicPathNode
-base::reflection::CTypedValue fn_710105cdb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101054b10(CFunction* fn, const char* name);
+base::reflection::CTypedValue SLogicPathNode_InvokeGetter_vPos(void* data, void* object, base::reflection::FunctionArguments* args);
+void SLogicPathNode_DescribeSetter_vPos(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CompleteInfo;
+extern base::reflection::CType g_type_gameeditor_EEditorModeDataFlow;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void SLogicPathNode::refl_AddAttributes(CClass*) {}
 void SLogicPathNode::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_710105cdb4);
+    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, SLogicPathNode_InvokeGetter_vPos);
     DREAD_REFLECTED_FUNCTION("_vPos_SetterFunction")
-        fn_7101054b10(fn, "_vPos_SetterFunction");
+        SLogicPathNode_DescribeSetter_vPos(fn, "_vPos_SetterFunction");
     CVariable* field0 = AddReflectedField(cls, CStrId("vPos", true), &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &base::reflection::TypeObject<CompleteInfo>::object, base::reflection::UnkReflStringList(0x3, base::reflection::UnkReflList<base::global::CRntString>({"vPos", "vSegments:*:vPos"}, 0xa, nullptr, 0xf)));
+    field0->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &g_type_CompleteInfo, base::reflection::UnkReflStringList(0x3, base::reflection::UnkReflList<base::global::CRntString>({"vPos", "vSegments:*:vPos"}, 0xa, nullptr, 0xf)));
     field0->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Position"));
     field0->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlow(), 3);
     field0->attrs.Add<bool>(base::reflection::attr::bEditorModeDataFlowInit(), true);
@@ -75,21 +69,22 @@ const base::reflection::CClass* SLogicPathNode::refl_GetDynamicClass() const { r
 #pragma GCC diagnostic pop
 
 // SLogicSubPath
-base::reflection::CTypedValue fn_710105d0a8(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_710105d0bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7101055b34(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710105d328(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710105d188(CFunction* fn);
-void fn_7101055bf4(CFunction* fn, const char* name);
-void fn_7101055d70(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue SLogicSubPath_InvokeAfterNodesDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue SLogicSubPath_InvokeAfterSegmentDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
+void SLogicSubPath_DescribeCreateElement(CFunction* fn, const char* name);
+base::reflection::CTypedValue SLogicSubPath_InvokeInsertElement(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_u32_SLogicPathNode(CFunction* fn);
+void SLogicSubPath_DescribeEraseElement(CFunction* fn, const char* name);
+void SLogicSubPath_DescribeDeleteElement(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void SLogicSubPath::refl_AddAttributes(CClass*) {}
 void SLogicSubPath::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("AfterNodesDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d0a8);
-    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d0bc);
+    DREAD_REFLECTED_FUNCTION_OF("AfterNodesDeserialization", &g_type_void, ByValue, SLogicSubPath_InvokeAfterNodesDeserialization);
+    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &g_type_void, ByValue, SLogicSubPath_InvokeAfterSegmentDeserialization);
     DREAD_REFLECTED_FUNCTION("CreateElement") {
-        fn_7101055b34(fn, "CreateElement");
+        SLogicSubPath_DescribeCreateElement(fn, "CreateElement");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Node At Index");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
@@ -97,21 +92,21 @@ void SLogicSubPath::refl_AddFields(CClass* cls) {
         fn->ParamAttrs(1)->Add<CStrId>(base::reflection::attr::Name(), CStrId("vPos", true));
     }
     DREAD_REFLECTED_FUNCTION("InsertElement") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("InsertElement", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d328);
-        fn_710105d188(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("InsertElement", &g_type_void, ByValue, SLogicSubPath_InvokeInsertElement);
+        CFunction_AddParameters_u32_SLogicPathNode(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Insert Node At Index");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
         fn->ParamAttrs(1)->Add<CStrId>(base::reflection::attr::Name(), CStrId("rData", true));
     }
     DREAD_REFLECTED_FUNCTION("EraseElement") {
-        fn_7101055bf4(fn, "EraseElement");
+        SLogicSubPath_DescribeEraseElement(fn, "EraseElement");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Erase Node At Index");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
     }
     DREAD_REFLECTED_FUNCTION("DeleteElement") {
-        fn_7101055d70(fn, "DeleteElement");
+        SLogicSubPath_DescribeDeleteElement(fn, "DeleteElement");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Delete Node At Index");
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
@@ -165,8 +160,8 @@ const base::reflection::CClass* SLogicPath::refl_GetDynamicClass() const { retur
 #pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_71010561fc();
-const base::reflection::CType* fn_71010568c8();
 const base::reflection::CType* fn_710105718c();
+const base::reflection::CType* fn_71010568c8();
 const base::reflection::CType* fn_7101057858();
 void fn_710105a6b8();
 void fn_710105a720();
@@ -352,6 +347,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_710105db6c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_710105dbbc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010563b4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105db6c);
@@ -367,6 +363,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_710105dd24(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_710105dd74(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010569a4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105dd24);
@@ -382,6 +379,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_710105ea20(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_710105ea70(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101057344(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105ea20);
@@ -397,6 +395,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_710105ec80(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_710105ecd0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101057934(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105ec80);

@@ -15,10 +15,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CBaseLightComponent.h"
-namespace engine::utils { enum class ELightPreset : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<engine::utils::ELightPreset>::object asm("g_unk_716e5992a0");
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 namespace base::math { class CVector4D; }
@@ -27,91 +24,92 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CBaseLightComponent
-base::reflection::CTypedValue fn_71008ef0bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008edb54(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef184(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008edcd0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef23c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ede4c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef2f4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008edfc8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef3ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ee144(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef468(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ee2c0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef524(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ee43c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef5e0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ee5b8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef69c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ee734(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef758(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008ee8b0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef810(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008eea24(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef8cc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008eeba0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008ef988(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008eed1c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71008efa44(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008eee98(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_vLightPos(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_vLightPos(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_fIntensity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_fIntensity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_fVIntensity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_fVIntensity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_fFIntensity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_fFIntensity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_vAmbient(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_vAmbient(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_vDiffuse(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_vDiffuse(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_vSpecular0(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_vSpecular0(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_vSpecular1(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_vSpecular1(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_bVertexLight(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_bVertexLight(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_engine_utils_ELightPreset;
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_eLightPreset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_eLightPreset(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_vLightPresetParams(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_vLightPresetParams(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_bSubstractive(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_bSubstractive(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_bUseFaceCull(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_bUseFaceCull(CFunction* fn, const char* name);
+base::reflection::CTypedValue CBaseLightComponent_InvokeGetter_bUseSpecular(void* data, void* object, base::reflection::FunctionArguments* args);
+void CBaseLightComponent_DescribeSetter_bUseSpecular(CFunction* fn, const char* name);
 void CBaseLightComponent::refl_AddAttributes(CClass*) {}
 void CBaseLightComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vLightPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, fn_71008ef0bc);
+    DREAD_REFLECTED_FUNCTION_OF("_vLightPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, CBaseLightComponent_InvokeGetter_vLightPos);
     DREAD_REFLECTED_FUNCTION("_vLightPos_SetterFunction")
-        fn_71008edb54(fn, "_vLightPos_SetterFunction");
+        CBaseLightComponent_DescribeSetter_vLightPos(fn, "_vLightPos_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vLightPos");
-    DREAD_REFLECTED_FUNCTION_OF("_fIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ef184);
+    DREAD_REFLECTED_FUNCTION_OF("_fIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CBaseLightComponent_InvokeGetter_fIntensity);
     DREAD_REFLECTED_FUNCTION("_fIntensity_SetterFunction")
-        fn_71008edcd0(fn, "_fIntensity_SetterFunction");
+        CBaseLightComponent_DescribeSetter_fIntensity(fn, "_fIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_fVIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ef23c);
+    DREAD_REFLECTED_FUNCTION_OF("_fVIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CBaseLightComponent_InvokeGetter_fVIntensity);
     DREAD_REFLECTED_FUNCTION("_fVIntensity_SetterFunction")
-        fn_71008ede4c(fn, "_fVIntensity_SetterFunction");
+        CBaseLightComponent_DescribeSetter_fVIntensity(fn, "_fVIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fVIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_fFIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ef2f4);
+    DREAD_REFLECTED_FUNCTION_OF("_fFIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CBaseLightComponent_InvokeGetter_fFIntensity);
     DREAD_REFLECTED_FUNCTION("_fFIntensity_SetterFunction")
-        fn_71008edfc8(fn, "_fFIntensity_SetterFunction");
+        CBaseLightComponent_DescribeSetter_fFIntensity(fn, "_fFIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_vAmbient_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef3ac);
+    DREAD_REFLECTED_FUNCTION_OF("_vAmbient_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CBaseLightComponent_InvokeGetter_vAmbient);
     DREAD_REFLECTED_FUNCTION("_vAmbient_SetterFunction")
-        fn_71008ee144(fn, "_vAmbient_SetterFunction");
+        CBaseLightComponent_DescribeSetter_vAmbient(fn, "_vAmbient_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vAmbient");
-    DREAD_REFLECTED_FUNCTION_OF("_vDiffuse_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef468);
+    DREAD_REFLECTED_FUNCTION_OF("_vDiffuse_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CBaseLightComponent_InvokeGetter_vDiffuse);
     DREAD_REFLECTED_FUNCTION("_vDiffuse_SetterFunction")
-        fn_71008ee2c0(fn, "_vDiffuse_SetterFunction");
+        CBaseLightComponent_DescribeSetter_vDiffuse(fn, "_vDiffuse_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vDiffuse", (DefaultValue, base::math::CVector4D{1.0f, 1.0f, 1.0f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vSpecular0_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef524);
+    DREAD_REFLECTED_FUNCTION_OF("_vSpecular0_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CBaseLightComponent_InvokeGetter_vSpecular0);
     DREAD_REFLECTED_FUNCTION("_vSpecular0_SetterFunction")
-        fn_71008ee43c(fn, "_vSpecular0_SetterFunction");
+        CBaseLightComponent_DescribeSetter_vSpecular0(fn, "_vSpecular0_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vSpecular0");
-    DREAD_REFLECTED_FUNCTION_OF("_vSpecular1_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef5e0);
+    DREAD_REFLECTED_FUNCTION_OF("_vSpecular1_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CBaseLightComponent_InvokeGetter_vSpecular1);
     DREAD_REFLECTED_FUNCTION("_vSpecular1_SetterFunction")
-        fn_71008ee5b8(fn, "_vSpecular1_SetterFunction");
+        CBaseLightComponent_DescribeSetter_vSpecular1(fn, "_vSpecular1_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vSpecular1");
-    DREAD_REFLECTED_FUNCTION_OF("_bVertexLight_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ef69c);
+    DREAD_REFLECTED_FUNCTION_OF("_bVertexLight_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CBaseLightComponent_InvokeGetter_bVertexLight);
     DREAD_REFLECTED_FUNCTION("_bVertexLight_SetterFunction")
-        fn_71008ee734(fn, "_bVertexLight_SetterFunction");
+        CBaseLightComponent_DescribeSetter_bVertexLight(fn, "_bVertexLight_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bVertexLight");
-    DREAD_REFLECTED_FUNCTION_OF("_eLightPreset_GetterFunction", &base::reflection::TypeObject<engine::utils::ELightPreset>::object, ByValue, fn_71008ef758);
+    DREAD_REFLECTED_FUNCTION_OF("_eLightPreset_GetterFunction", &g_type_engine_utils_ELightPreset, ByValue, CBaseLightComponent_InvokeGetter_eLightPreset);
     DREAD_REFLECTED_FUNCTION("_eLightPreset_SetterFunction")
-        fn_71008ee8b0(fn, "_eLightPreset_SetterFunction");
-    CVariable* field9 = AddReflectedField(cls, CStrId("eLightPreset", true), &base::reflection::TypeObject<engine::utils::ELightPreset>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_vLightPresetParams_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef810);
+        CBaseLightComponent_DescribeSetter_eLightPreset(fn, "_eLightPreset_SetterFunction");
+    CVariable* field9 = AddReflectedField(cls, CStrId("eLightPreset", true), &g_type_engine_utils_ELightPreset, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_FUNCTION_OF("_vLightPresetParams_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, CBaseLightComponent_InvokeGetter_vLightPresetParams);
     DREAD_REFLECTED_FUNCTION("_vLightPresetParams_SetterFunction")
-        fn_71008eea24(fn, "_vLightPresetParams_SetterFunction");
+        CBaseLightComponent_DescribeSetter_vLightPresetParams(fn, "_vLightPresetParams_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vLightPresetParams");
-    DREAD_REFLECTED_FUNCTION_OF("_bSubstractive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ef8cc);
+    DREAD_REFLECTED_FUNCTION_OF("_bSubstractive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CBaseLightComponent_InvokeGetter_bSubstractive);
     DREAD_REFLECTED_FUNCTION("_bSubstractive_SetterFunction")
-        fn_71008eeba0(fn, "_bSubstractive_SetterFunction");
+        CBaseLightComponent_DescribeSetter_bSubstractive(fn, "_bSubstractive_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSubstractive");
-    DREAD_REFLECTED_FUNCTION_OF("_bUseFaceCull_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ef988);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseFaceCull_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CBaseLightComponent_InvokeGetter_bUseFaceCull);
     DREAD_REFLECTED_FUNCTION("_bUseFaceCull_SetterFunction")
-        fn_71008eed1c(fn, "_bUseFaceCull_SetterFunction");
+        CBaseLightComponent_DescribeSetter_bUseFaceCull(fn, "_bUseFaceCull_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseFaceCull");
-    DREAD_REFLECTED_FUNCTION_OF("_bUseSpecular_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008efa44);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseSpecular_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CBaseLightComponent_InvokeGetter_bUseSpecular);
     DREAD_REFLECTED_FUNCTION("_bUseSpecular_SetterFunction")
-        fn_71008eee98(fn, "_bUseSpecular_SetterFunction");
+        CBaseLightComponent_DescribeSetter_bUseSpecular(fn, "_bUseSpecular_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseSpecular");
 }
 bool CBaseLightComponent::refl_Equals(const void*, const void*) { return false; }

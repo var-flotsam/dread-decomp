@@ -17,11 +17,9 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/TypeObject.h"
-namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
 
 // CThermalDeviceComponent
+extern base::reflection::CType g_type_CThermalDeviceComponent_EPipeGroup;
 base::reflection::CTypedValue fn_7100a94804(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a90798(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100a94890(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -35,16 +33,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sOnSetupUseStateLuaCallback", 0x580, (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sUseEndActionOverride", 0x590, (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bCheckpointBeforeUsage", 0x59c, (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_m_ePipeGroup1_GetterFunction", &base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object, ByValue, fn_7100a94804);
+    DREAD_REFLECTED_FUNCTION_OF("_m_ePipeGroup1_GetterFunction", &g_type_CThermalDeviceComponent_EPipeGroup, ByValue, fn_7100a94804);
     DREAD_REFLECTED_FUNCTION("_m_ePipeGroup1_SetterFunction")
         fn_7100a90798(fn, "_m_ePipeGroup1_SetterFunction");
-    CVariable* field6 = AddReflectedField(cls, CStrId("ePipeGroup1", true), &base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field6->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object, 0);
-    DREAD_REFLECTED_FUNCTION_OF("_m_ePipeGroup2_GetterFunction", &base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object, ByValue, fn_7100a94890);
+    CVariable* field6 = AddReflectedField(cls, CStrId("ePipeGroup1", true), &g_type_CThermalDeviceComponent_EPipeGroup, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    field6->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CThermalDeviceComponent_EPipeGroup, 0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_ePipeGroup2_GetterFunction", &g_type_CThermalDeviceComponent_EPipeGroup, ByValue, fn_7100a94890);
     DREAD_REFLECTED_FUNCTION("_m_ePipeGroup2_SetterFunction")
         fn_7100a9090c(fn, "_m_ePipeGroup2_SetterFunction");
-    CVariable* field7 = AddReflectedField(cls, CStrId("ePipeGroup2", true), &base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field7->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object, 0);
+    CVariable* field7 = AddReflectedField(cls, CStrId("ePipeGroup2", true), &g_type_CThermalDeviceComponent_EPipeGroup, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    field7->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CThermalDeviceComponent_EPipeGroup, 0);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

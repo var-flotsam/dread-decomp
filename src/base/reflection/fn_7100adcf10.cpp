@@ -160,8 +160,8 @@ void fn_7100b0d6c0() {
               fn_7100b0b4c8, fn_7100b0b144, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717275f308, &g_unk_717275f1d0);
     fn_710009ec00(&g_unk_717275f309, fn_7100b0b64c());
-    InitVector(&g_unk_717275f310, "base::global::CRntVector<GUI::CDisplayObjectStateDef*>", fn_7100b0b728);
-    fn_710009ec00(&g_unk_717275f480, &g_unk_717275f310);
+    InitVector(&g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr, "base::global::CRntVector<GUI::CDisplayObjectStateDef*>", fn_7100b0b728);
+    fn_710009ec00(&g_unk_717275f480, &g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr);
 }
 
 void fn_7100b797e0() {
@@ -256,8 +256,8 @@ void fn_7100c92b10() {
               fn_7100c8430c, fn_7100c83f7c, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172793348, &g_unk_7172793210);
     fn_710009ec00(&g_unk_7172793349, fn_7100c84490());
-    InitVector(&g_unk_7172793350, "base::global::CRntVector<CCutSceneDef::CActorDef>", fn_7100c8456c);
-    fn_710009ec00(&g_unk_71727934c0, &g_unk_7172793350);
+    InitVector(&g_type_CRntVector_CCutSceneDef_CActorDef, "base::global::CRntVector<CCutSceneDef::CActorDef>", fn_7100c8456c);
+    fn_710009ec00(&g_unk_71727934c0, &g_type_CRntVector_CCutSceneDef_CActorDef);
     fn_7100c84768();
     fn_710009ec00(&g_unk_71727934c1, const_cast<base::reflection::CType*>(&g_unk_7172794d40));
     fn_710009ec00(&g_unk_71727934c2, fn_7100c84da4());
@@ -274,10 +274,10 @@ void fn_7100c92b10() {
               fn_7100c858dc, fn_7100c8554c, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172793740, &g_unk_7172793608);
     fn_710009ec00(&g_unk_7172793741, fn_7100c85a60());
-    InitVector(&g_unk_7172793748,
+    InitVector(&g_type_CRntSmallDictionary_CStrId_CCutSceneDef_CAnimationLayerDef,
                "base::global::CRntSmallDictionary<base::global::CStrId, CCutSceneDef::CAnimationLayerDef>",
                fn_7100c85b3c);
-    fn_710009ec00(&g_unk_71727938b8, &g_unk_7172793748);
+    fn_710009ec00(&g_unk_71727938b8, &g_type_CRntSmallDictionary_CStrId_CCutSceneDef_CAnimationLayerDef);
     fn_7100c85d3c();
     fn_710009ec00(&g_unk_71727938b9, AsUnk(&g_unk_7172794e78));
     fn_710009ec00(&g_unk_71727938ba, fn_7100c868ec());
@@ -294,8 +294,8 @@ void fn_7100c92b10() {
               fn_7100c87424, fn_7100c87094, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172793b38, &g_unk_7172793a00);
     fn_710009ec00(&g_unk_7172793b39, fn_7100c875a8());
-    InitVector(&g_unk_7172793b40, "base::global::CRntVector<CCutSceneDef::CTakeDef>", fn_7100c87684);
-    fn_710009ec00(&g_unk_7172793cb0, &g_unk_7172793b40);
+    InitVector(&g_type_CRntVector_CCutSceneDef_CTakeDef, "base::global::CRntVector<CCutSceneDef::CTakeDef>", fn_7100c87684);
+    fn_710009ec00(&g_unk_7172793cb0, &g_type_CRntVector_CCutSceneDef_CTakeDef);
     fn_710009ec00(&g_unk_7172793cb1, fn_7100c8787c());
 }
 

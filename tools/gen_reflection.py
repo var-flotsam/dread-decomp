@@ -1050,33 +1050,34 @@ def type_objects_by_label(text: str, label=asmdiff.global_names.label) -> str:
                   lambda m: label(int(m.group(1), 16)) if m.group(0) in declared else m.group(0), text)
 
 
-def function_names_for_calls() -> dict[int, str]:
-    """{address: name} of the functions a generated source can call by name: the free functions data/names.csv
-    names, and the type getters data/functions/ calls base::reflection::refl_GetType<T>."""
-    out = {int(r["address"], 16): r["name"] for r in name_map.read() if "::" not in r["name"]}
+def pointer_getters() -> dict[int, str]:
+    """{address: T} of the type getters data/functions/ calls base::reflection::refl_GetType<T> for a pointer type T."""
+    out = {}
     for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
         with f.open(newline="", encoding="utf-8") as fh:
-            out.update((int(r["address"], 16), r["name"]) for r in csv.DictReader(fh)
-                       if r["name"].startswith("base::reflection::refl_GetType<"))
+            for r in csv.DictReader(fh):
+                m = re.fullmatch(r"base::reflection::refl_GetType<(.+\*|std::unique_ptr<.+>)>", r["name"])
+                if m:
+                    out[int(r["address"], 16)] = m.group(1)
     return out
 
 
-GETTER_TEMPLATE = "namespace base::reflection { template <class T> const CType* refl_GetType(); }"
-
-
-def functions_by_name(text: str, by_address: dict[int, str]) -> str:
-    """`text` with each function it still declares by address (a reflected function's invoker or initialiser, a
-    type getter) written by its name (function_names_for_calls); one without a name keeps its address."""
-    lines = []
+def functions_by_name(text: str, names: dict[int, str], getters: dict[int, str]) -> str:
+    """`text` with each function it still declares by address written by name: a reflected function's invoker or
+    initialiser by the free function's name in `names` (data/names.csv), a type getter of `getters`
+    (pointer_getters) as base/reflection/CPointerType.h's PointerType<T>::Get. One without a name keeps its address."""
+    lines, named = [], dict(names)
     for line in text.split(chr(10)):
         m = GETTER_DECL_RE.fullmatch(line)
-        if m and "<" in by_address.get(int(m.group(1), 16), ""):
-            line = GETTER_TEMPLATE
-        if line != GETTER_TEMPLATE or line not in lines:
-            lines.append(line)
-    return chr(10).join(line if "asm(" in line else
-                        re.sub(r"\bfn_([0-9a-f]{10})\b", lambda m: by_address.get(int(m.group(1), 16), m.group(0)), line)
-                        for line in lines)
+        t = getters.get(int(m.group(1), 16)) if m else None
+        if t:
+            named[int(m.group(1), 16)] = f"base::reflection::PointerType<{t}>::Get"
+            line = f"extern template const base::reflection::CType* base::reflection::PointerType<{t}>::Get();"
+        lines.append(line)
+    out = chr(10).join(line if "asm(" in line else
+                       re.sub(r"\bfn_([0-9a-f]{10})\b", lambda m: named.get(int(m.group(1), 16), m.group(0)), line)
+                       for line in lines)
+    return with_include(out, '#include "base/reflection/CPointerType.h"') if len(named) > len(names) else out
 
 
 def type_objects_in_tiers(text: str, tiers: list[dict[str, tuple[str, str]]], built: dict[str, tuple[str, str]],
@@ -2378,10 +2379,15 @@ def main() -> int:
         pointers_by_type = sum(pool.map(by_pointer_type, sorted(OUT.glob("*.cpp"))))
     print(f"pointer types of a local class keyed by type: {pointers_by_type} of {len(local_keyed)} whose name and "
           f"slots allow it")
-    by_address = function_names_for_calls()
+    # The functions data/names.csv names, by name. A pointer type's getter too, where the file builds with it (it may
+    # not declare the type).
+    free = {int(r["address"], 16): r["name"] for r in name_map.read() if "::" not in r["name"]}
+    getters = pointer_getters()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
-        new = functions_by_name(old, by_address)
+        plain, new = functions_by_name(old, free, {}), functions_by_name(old, free, getters)
+        if new != plain and not builds(f, new):
+            new = plain
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))
     missed = unconverted_classes([f.read_text(encoding="utf-8") for f in OUT.glob("*.cpp")], declared[0])

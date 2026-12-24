@@ -12,83 +12,10 @@ using base::reflection::CFunction;
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
-namespace base::core { class AssetName; }
-template <> base::reflection::CType base::reflection::TypeObject<base::core::AssetName>::object asm("g_unk_7101d4d998");
-namespace base::core { class AssetID; }
-template <> base::reflection::CType base::reflection::TypeObject<base::core::AssetID>::object asm("g_unk_7101d4dad8");
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::reflection { class CVariable; }
-template <> base::reflection::CType base::reflection::TypeObject<base::reflection::CVariable>::object asm("g_unk_7101d67598");
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-namespace base::spatial { class CEditorSegment; }
-template <> base::reflection::CType base::reflection::TypeObject<base::spatial::CEditorSegment>::object asm("g_unk_7108b6d7b0");
-namespace base::spatial { class CPolygon2D; }
-template <> base::reflection::CType base::reflection::TypeObject<base::spatial::CPolygon2D>::object asm("g_unk_7108b6d8f0");
-namespace base::spatial { class SSegmentData; }
-template <> base::reflection::CType base::reflection::TypeObject<base::spatial::SSegmentData>::object asm("g_unk_7108b6da30");
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::spatial::CPolygon2D>>::object asm("g_unk_7108b6ddf0");
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::spatial::SSegmentData>>::object asm("g_unk_7108b6e1e8");
-namespace base::global { class CRntString; }
-namespace base::tunable { class CTunable; }
-namespace base::global { template <class, class> class CRntSmallDictionary; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>>::object asm("g_unk_710b371338");
-namespace engine::scene { class CSceneSlot; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<engine::scene::CSceneSlot*>>::object asm("g_unk_716e598500");
-class CActor;
-namespace base::global { template <class> class CWeakPtr; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CWeakPtr<CActor>>>::object asm("g_unk_717269adc0");
-namespace base::global { class CStrId; }
-namespace base::global { template <class, class> class CRntDictionary; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntDictionary<base::global::CStrId, CActor*>>::object asm("g_unk_717269b1b8");
-template <class T> struct CGameLink;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-template <class> class CGameLink;
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object asm("g_unk_717269bf08");
-class CActorLayer;
-template <> base::reflection::CType base::reflection::TypeObject<CActorLayer>::object asm("g_unk_71726a07a0");
-class CActorSublayer;
-template <> base::reflection::CType base::reflection::TypeObject<CActorSublayer>::object asm("g_unk_71726a1cd8");
-namespace navmesh::CFixedDynamicSmartLinkRule { class SMask; }
-template <> base::reflection::CType base::reflection::TypeObject<navmesh::CFixedDynamicSmartLinkRule::SMask>::object asm("g_unk_71726a39b8");
-class SLaunchPatternStep;
-template <> base::reflection::CType base::reflection::TypeObject<SLaunchPatternStep>::object asm("g_unk_71726a7610");
-class TLaunchPattern;
-template <> base::reflection::CType base::reflection::TypeObject<TLaunchPattern>::object asm("g_unk_71726a79d0");
-class SLaunchConfig;
-template <> base::reflection::CType base::reflection::TypeObject<SLaunchConfig>::object asm("g_unk_71726a7b48");
-namespace CPlaythrough::SCheckpointData { class SValidationInfo; }
-template <> base::reflection::CType base::reflection::TypeObject<CPlaythrough::SCheckpointData::SValidationInfo>::object asm("g_unk_71726ac9b8");
-class SBigkranXSpitLaunchPatternStep;
-template <> base::reflection::CType base::reflection::TypeObject<SBigkranXSpitLaunchPatternStep>::object asm("g_unk_71726c1960");
-class TBigkranXSpitLaunchPattern;
-template <> base::reflection::CType base::reflection::TypeObject<TBigkranXSpitLaunchPattern>::object asm("g_unk_71726c1d20");
-class CCooldownXBossLavaCarpetDef;
-#include <memory>
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>::object asm("g_unk_71726d2360");
-class CCooldownXBossFireWallDef;
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>::object asm("g_unk_71726d5aa8");
-class CAcidBlobsLaunchPattern;
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>::object asm("g_unk_71726ed360");
-class CBouncingCreaturesLaunchPattern;
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>::object asm("g_unk_71726eee58");
-class CKraidSpinningNailsDef;
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>::object asm("g_unk_71726f1088");
-namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType>::object asm("g_unk_71726fdc20");
-namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType>::object asm("g_unk_71726fee48");
-namespace CBreakableTileGroupComponent { class STileInfo; }
-template <> base::reflection::CType base::reflection::TypeObject<CBreakableTileGroupComponent::STileInfo>::object asm("g_unk_71727115d0");
-namespace CBreakableTileGroupComponent { class SMinimapTileState; }
-template <> base::reflection::CType base::reflection::TypeObject<CBreakableTileGroupComponent::SMinimapTileState>::object asm("g_unk_7172711710");
-namespace CBreakableTileGroupComponent { class TMinimapTileStates; }
-template <> base::reflection::CType base::reflection::TypeObject<CBreakableTileGroupComponent::TMinimapTileStates>::object asm("g_unk_7172711ec8");
-namespace gameeditor { enum class EPersistenceTarget : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
-enum class EBreakableTileType : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EBreakableTileType>::object asm("g_unk_7172795ca8");
+namespace CCharClassRodomithonXAIComponent { class SFirePillarConfig; }
+template <> base::reflection::CType base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig>::object asm("g_unk_71726fdd80");
+namespace CCharClassRodotukAIComponent { class SAbsorbConfig; }
+template <> base::reflection::CType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig>::object asm("g_unk_71726fefa8");
 class CActorComponent;
 extern template const base::reflection::CType* base::reflection::PointerType<CActorComponent*>::Get();
 namespace base::global { class CFilePathStrId; }
@@ -123,9 +50,12 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<u
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned short>::Get();
 
 base::reflection::CTypedValue fn_710001d83c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
+extern base::reflection::CType g_type_base_core_AssetName;
 base::reflection::CTypedValue fn_710001d88c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710001db50(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710001dba0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_core_AssetID;
 base::reflection::CTypedValue fn_7100027244(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100026684(CFunction* fn, const char* name);
 void fn_710007bdd8(CFunction* fn, const char* name);
@@ -183,6 +113,7 @@ base::reflection::CTypedValue fn_71000da7d4(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71000daa50(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71000daaa0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71000dbcc4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_reflection_CVariable;
 base::reflection::CTypedValue fn_71000dbd14(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71000dbe0c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71000dbe5c(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -220,19 +151,23 @@ base::reflection::CTypedValue fn_710011d59c(void* data, void* object, base::refl
 void fn_71001111ec(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710011dcc4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710011242c(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_710011dd98(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710011ddac(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_spatial_SSegmentData;
 base::reflection::CTypedValue fn_710011df5c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710011ddc0(CFunction* fn);
 base::reflection::CTypedValue fn_710011e1e8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710011e050(CFunction* fn);
 void fn_71001125a8(CFunction* fn, const char* name);
 void fn_7100112724(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CRntVector_base_spatial_SSegmentData;
 base::reflection::CTypedValue fn_710011e3b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71001128a0(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710011e5d4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100112ddc(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710011ea18(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_spatial_CPolygon2D;
 base::reflection::CTypedValue fn_710011ea68(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710011ec0c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710011ec5c(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -245,9 +180,11 @@ base::reflection::CTypedValue fn_7100120b68(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_7100120d90(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100120de0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71001217f0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_spatial_CEditorSegment;
 base::reflection::CTypedValue fn_7100121840(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100121a08(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100121a58(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_base_spatial_CPolygon2D;
 base::reflection::CTypedValue fn_710012580c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100125670(CFunction* fn);
 base::reflection::CTypedValue fn_7100138424(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -255,6 +192,7 @@ const base::reflection::CType* fn_7100135da0();
 base::reflection::CTypedValue fn_7100138474(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100138668(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71001386b8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntSmallDictionary_CRntString_base_tunable_CTunable_ptr;
 base::reflection::CTypedValue fn_710013f310(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710013f360(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710013f4f8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -264,6 +202,7 @@ base::reflection::CTypedValue fn_71001f1ea0(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71001f2038(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71001f2088(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71001fa6d0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_engine_scene_CSceneSlot_ptr;
 base::reflection::CTypedValue fn_71001fe510(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002048f8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100204b94(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -294,15 +233,18 @@ base::reflection::CTypedValue fn_7100243598(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_7100243710(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100243760(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100244a24(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_CWeakPtr_CActor;
 base::reflection::CTypedValue fn_7100244a74(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100244c78(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100244cc8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710022f78c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100245f70(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CGameLink_CActor;
 base::reflection::CTypedValue fn_7100245fc0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710024646c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002464bc(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100247e88(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 base::reflection::CTypedValue fn_7100247ed8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100248140(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100248190(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -311,14 +253,18 @@ base::reflection::CTypedValue fn_7100251484(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71002516ac(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002516fc(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710025f4b0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CActorSublayer;
 base::reflection::CTypedValue fn_710025f500(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710025f66c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710025f6bc(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100260d40(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CActorLayer;
 base::reflection::CTypedValue fn_7100260d90(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100260e88(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100260ed8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntDictionary_CStrId_CActor_ptr;
 base::reflection::CTypedValue fn_7100263e80(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_gameeditor_EPersistenceTarget;
 void fn_710026264c(CFunction* fn, const char* name);
 void fn_7100262700(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71002643b8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -329,6 +275,7 @@ base::reflection::CTypedValue fn_710026bb20(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_710026bcb8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710026bd08(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100272fa0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_navmesh_CFixedDynamicSmartLinkRule_SMask;
 base::reflection::CTypedValue fn_7100272ff0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002730e8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100273138(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -343,10 +290,13 @@ base::reflection::CTypedValue fn_71002c0138(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71002c029c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002c02ec(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002cb7ec(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_SLaunchPatternStep;
 base::reflection::CTypedValue fn_71002cb83c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002cb924(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002cb974(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_TLaunchPattern;
 base::reflection::CTypedValue fn_71002cce9c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_SLaunchConfig;
 base::reflection::CTypedValue fn_71002cceec(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002cd0e8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002cd138(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -355,6 +305,7 @@ const base::reflection::CType* fn_71002dbffc();
 base::reflection::CTypedValue fn_71002de4d8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002de63c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71002de68c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CPlaythrough_SCheckpointData_SValidationInfo;
 base::reflection::CTypedValue fn_71002eec04(void* data, void* object, base::reflection::FunctionArguments* args);
 const base::reflection::CType* fn_71002ea7d8();
 base::reflection::CTypedValue fn_71002eec54(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -371,9 +322,11 @@ base::reflection::CTypedValue fn_7100368004(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_7100368168(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71003681b8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71003eda40(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_SBigkranXSpitLaunchPatternStep;
 base::reflection::CTypedValue fn_71003eda90(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71003edb74(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71003edbc4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_TBigkranXSpitLaunchPattern;
 base::reflection::CTypedValue fn_7100460754(void* data, void* object, base::reflection::FunctionArguments* args);
 const base::reflection::CType* fn_710045d29c();
 base::reflection::CTypedValue fn_71004607a4(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -385,6 +338,7 @@ base::reflection::CTypedValue fn_71004a780c(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71004a7970(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004a79c0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004a8900(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef;
 base::reflection::CTypedValue fn_71004a8950(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004a8b44(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004a8b94(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -399,6 +353,7 @@ base::reflection::CTypedValue fn_71004bda58(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71004bdbbc(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004bdc0c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004be918(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef;
 base::reflection::CTypedValue fn_71004be968(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004beb5c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71004bebac(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -433,6 +388,7 @@ base::reflection::CTypedValue fn_71005d9364(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71005d94c8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005d9518(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005da224(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern;
 base::reflection::CTypedValue fn_71005da274(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005da468(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005da4b8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -442,6 +398,7 @@ base::reflection::CTypedValue fn_71005e23b0(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71005e2514(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005e2564(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005e34a4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern;
 base::reflection::CTypedValue fn_71005e34f4(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005e36e8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005e3738(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -451,6 +408,7 @@ base::reflection::CTypedValue fn_71005ed3dc(void* data, void* object, base::refl
 base::reflection::CTypedValue fn_71005ed540(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005ed590(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005ee4d0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef;
 base::reflection::CTypedValue fn_71005ee520(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005ee714(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71005ee764(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -469,13 +427,13 @@ const base::reflection::CType* fn_7100613144();
 base::reflection::CTypedValue fn_710061dbb4(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710061dd18(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710061dd68(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CCharClassRodomithonXAIComponent_SFirePillarConfig_EType;
 base::reflection::CTypedValue fn_7100667a90(void* data, void* object, base::reflection::FunctionArguments* args);
-extern base::reflection::CType g_unk_71726fdd80;
 base::reflection::CTypedValue fn_7100667ae0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100667bc8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100667c18(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CCharClassRodotukAIComponent_SAbsorbConfig_EType;
 base::reflection::CTypedValue fn_7100670c40(void* data, void* object, base::reflection::FunctionArguments* args);
-extern base::reflection::CType g_unk_71726fefa8;
 base::reflection::CTypedValue fn_7100670c90(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100670da8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100670df8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -484,17 +442,21 @@ const base::reflection::CType* fn_7100708c50();
 base::reflection::CTypedValue fn_710070c178(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710070c2dc(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710070c32c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_EBreakableTileType;
 base::reflection::CTypedValue fn_710075db34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100754db8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710075df98(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CBreakableTileGroupComponent_STileInfo;
 base::reflection::CTypedValue fn_710075dfe8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075e160(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075e1b0(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075eb1c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CBreakableTileGroupComponent_SMinimapTileState;
 base::reflection::CTypedValue fn_710075eb6c(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075ec54(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075eca4(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075fcc4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CBreakableTileGroupComponent_TMinimapTileStates;
 base::reflection::CTypedValue fn_710075fd14(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710075fff8(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100760048(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -522,8 +484,8 @@ void fn_7100019204(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710001d83c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::core::AssetName>::object, ByReference, fn_710001d88c);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::core::AssetName>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_core_AssetName, ByReference, fn_710001d88c);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_core_AssetName, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -531,17 +493,17 @@ void fn_71000197e8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710001db50);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::core::AssetName>::object, ByConstReference, fn_710001dba0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::core::AssetName>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_core_AssetName, ByConstReference, fn_710001dba0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_core_AssetName, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
 void fn_71000262b8(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::sSerializationType(), "base::global::CRntString");
-    DREAD_REFLECTED_FUNCTION_OF("_assetID_GetterFunction", &base::reflection::TypeObject<base::core::AssetID>::object, ByConstReference, fn_7100027244);
+    DREAD_REFLECTED_FUNCTION_OF("_assetID_GetterFunction", &g_type_base_core_AssetID, ByConstReference, fn_7100027244);
     DREAD_REFLECTED_FUNCTION("_assetID_SetterFunction")
         fn_7100026684(fn, "_assetID_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("assetID", true), &base::reflection::TypeObject<base::core::AssetID>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("assetID", true), &g_type_base_core_AssetID, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
 }
 
 void fn_7100065d24(CClass* cls) {
@@ -824,8 +786,8 @@ void fn_71000b4c00(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CName>::Get(), ByConstReference, fn_71000dbcc4);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CName>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::reflection::CVariable>::object, ByReference, fn_71000dbd14);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::reflection::CVariable>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_reflection_CVariable, ByReference, fn_71000dbd14);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_reflection_CVariable, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -833,8 +795,8 @@ void fn_71000b51e4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CName>::Get(), ByConstReference, fn_71000dbe0c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CName>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::reflection::CVariable>::object, ByConstReference, fn_71000dbe5c);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::reflection::CVariable>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_reflection_CVariable, ByConstReference, fn_71000dbe5c);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_reflection_CVariable, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -842,8 +804,8 @@ void fn_71000b5b78(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71000dc580);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::reflection::CVariable>::object, ByReference, fn_71000dc5d0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::reflection::CVariable>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_reflection_CVariable, ByReference, fn_71000dc5d0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_reflection_CVariable, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -851,8 +813,8 @@ void fn_71000b615c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71000dc73c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::reflection::CVariable>::object, ByConstReference, fn_71000dc78c);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::reflection::CVariable>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_reflection_CVariable, ByConstReference, fn_71000dc78c);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_reflection_CVariable, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -981,10 +943,10 @@ void fn_7100111368(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("bClosed", true), &base::reflection::PrimitiveType<bool>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field0->attrs.Add<bool>(base::reflection::attr::DefaultValue(), false);
     field0->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
-    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDataDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710011dd98);
-    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710011ddac);
+    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDataDeserialization", &g_type_void, ByValue, fn_710011dd98);
+    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &g_type_void, ByValue, fn_710011ddac);
     DREAD_REFLECTED_FUNCTION("CreateElement") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateElement", &base::reflection::TypeObject<base::spatial::SSegmentData>::object, ByConstReference, fn_710011df5c);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateElement", &g_type_base_spatial_SSegmentData, ByConstReference, fn_710011df5c);
         fn_710011ddc0(fn);
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
@@ -992,7 +954,7 @@ void fn_7100111368(CClass* cls) {
         fn->ParamAttrs(1)->Add<CStrId>(base::reflection::attr::Name(), CStrId("vPos", true));
     }
     DREAD_REFLECTED_FUNCTION("InsertElement") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("InsertElement", &base::reflection::TypeObject<void>::object, ByValue, fn_710011e1e8);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("InsertElement", &g_type_void, ByValue, fn_710011e1e8);
         fn_710011e050(fn);
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
@@ -1008,7 +970,7 @@ void fn_7100111368(CClass* cls) {
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
     }
-    CVariable* field1 = AddReflectedField(cls, CStrId("oSegmentData", true), &base::reflection::TypeObject<base::global::CRntVector<base::spatial::SSegmentData>>::object, 0x0, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("oSegmentData", true), &g_type_CRntVector_base_spatial_SSegmentData, 0x0, -1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateElement", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::InsertElement(), CStrId("InsertElement", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::EraseElement(), CStrId("EraseElement", true));
@@ -1033,8 +995,8 @@ void fn_71001131ec(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710011ea18);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::spatial::CPolygon2D>::object, ByReference, fn_710011ea68);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::spatial::CPolygon2D>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_spatial_CPolygon2D, ByReference, fn_710011ea68);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_spatial_CPolygon2D, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1042,8 +1004,8 @@ void fn_71001137d0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710011ec0c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::spatial::CPolygon2D>::object, ByConstReference, fn_710011ec5c);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::spatial::CPolygon2D>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_spatial_CPolygon2D, ByConstReference, fn_710011ec5c);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_spatial_CPolygon2D, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1051,8 +1013,8 @@ void fn_7100114160(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100120070);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::spatial::SSegmentData>::object, ByReference, fn_71001200c0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::spatial::SSegmentData>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_spatial_SSegmentData, ByReference, fn_71001200c0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_spatial_SSegmentData, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1060,8 +1022,8 @@ void fn_7100114744(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71001201c4);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::spatial::SSegmentData>::object, ByConstReference, fn_7100120214);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::spatial::SSegmentData>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_spatial_SSegmentData, ByConstReference, fn_7100120214);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_spatial_SSegmentData, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1087,8 +1049,8 @@ void fn_7100116024(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71001217f0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::spatial::CEditorSegment>::object, ByReference, fn_7100121840);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::spatial::CEditorSegment>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_spatial_CEditorSegment, ByReference, fn_7100121840);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_spatial_CEditorSegment, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1096,16 +1058,16 @@ void fn_7100116608(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100121a08);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::spatial::CEditorSegment>::object, ByConstReference, fn_7100121a58);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::spatial::CEditorSegment>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_base_spatial_CEditorSegment, ByConstReference, fn_7100121a58);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_base_spatial_CEditorSegment, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
 void fn_71001239b0(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vPolys", true), &base::reflection::TypeObject<base::global::CRntVector<base::spatial::CPolygon2D>>::object, 0x0, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("vPolys", true), &g_type_CRntVector_base_spatial_CPolygon2D, 0x0, -1, -1);
     field0->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewPolyAt", true));
     DREAD_REFLECTED_FUNCTION("AddNewPolyAt") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddNewPolyAt", &base::reflection::TypeObject<base::spatial::CPolygon2D>::object, ByReference, fn_710012580c);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddNewPolyAt", &g_type_base_spatial_CPolygon2D, ByReference, fn_710012580c);
         fn_7100125670(fn);
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
@@ -1134,7 +1096,7 @@ void fn_7100136618(CClass* cls) {
 
 void fn_71001395b8(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x800200u);
-    CVariable* field0 = AddReflectedField(cls, CStrId("hashTunables", true), &base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>>::object, 0x0, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("hashTunables", true), &g_type_CRntSmallDictionary_CRntString_base_tunable_CTunable_ptr, 0x0, -1, -1);
 }
 
 void fn_7100139a70(CClass* cls) {
@@ -1212,8 +1174,8 @@ void fn_71001f95b0(CClass* cls) {
 }
 
 void fn_71001fba88(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vSlots_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<engine::scene::CSceneSlot*>>::object, ByConstReference, fn_71001fe510);
-    CVariable* field0 = AddReflectedField(cls, CStrId("vSlots", true), &base::reflection::TypeObject<base::global::CRntVector<engine::scene::CSceneSlot*>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_vSlots_GetterFunction", &g_type_CRntVector_engine_scene_CSceneSlot_ptr, ByConstReference, fn_71001fe510);
+    CVariable* field0 = AddReflectedField(cls, CStrId("vSlots", true), &g_type_CRntVector_engine_scene_CSceneSlot_ptr, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1336,8 +1298,8 @@ void fn_710022e7cc(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100244a24);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<base::global::CWeakPtr<CActor>>>::object, ByReference, fn_7100244a74);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<base::global::CWeakPtr<CActor>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_CWeakPtr_CActor, ByReference, fn_7100244a74);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_CWeakPtr_CActor, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1345,8 +1307,8 @@ void fn_710022edb0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100244c78);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<base::global::CWeakPtr<CActor>>>::object, ByConstReference, fn_7100244cc8);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<base::global::CWeakPtr<CActor>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_CWeakPtr_CActor, ByConstReference, fn_7100244cc8);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_CWeakPtr_CActor, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1359,8 +1321,8 @@ void fn_710022fac0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100245f70);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, ByReference, fn_7100245fc0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CGameLink_CActor, ByReference, fn_7100245fc0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CGameLink_CActor, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1368,8 +1330,8 @@ void fn_71002300a4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710024646c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, ByConstReference, fn_71002464bc);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CGameLink_CActor, ByConstReference, fn_71002464bc);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CGameLink_CActor, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1377,8 +1339,8 @@ void fn_7100230a34(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100247e88);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, ByReference, fn_7100247ed8);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_CGameLink_CActor, ByReference, fn_7100247ed8);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_CGameLink_CActor, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1386,8 +1348,8 @@ void fn_7100231018(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100248140);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, ByConstReference, fn_7100248190);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_CGameLink_CActor, ByConstReference, fn_7100248190);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_CGameLink_CActor, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1413,8 +1375,8 @@ void fn_7100257528(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710025f4b0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CActorSublayer>::object, ByReference, fn_710025f500);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CActorSublayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CActorSublayer, ByReference, fn_710025f500);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CActorSublayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1422,8 +1384,8 @@ void fn_7100257b0c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710025f66c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CActorSublayer>::object, ByConstReference, fn_710025f6bc);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CActorSublayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CActorSublayer, ByConstReference, fn_710025f6bc);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CActorSublayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1431,8 +1393,8 @@ void fn_7100259c20(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned long>::Get(), ByConstReference, fn_7100260d40);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned long>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CActorLayer>::object, ByReference, fn_7100260d90);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CActorLayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CActorLayer, ByReference, fn_7100260d90);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CActorLayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1440,21 +1402,21 @@ void fn_710025a204(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned long>::Get(), ByConstReference, fn_7100260e88);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned long>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CActorLayer>::object, ByConstReference, fn_7100260ed8);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CActorLayer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CActorLayer, ByConstReference, fn_7100260ed8);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CActorLayer, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
 void fn_7100261c94(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("sName", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x8, -1, -1);
-    DREAD_REFLECTED_FUNCTION_OF("_m_dctActors_GetterFunction", (&base::reflection::TypeObject<base::global::CRntDictionary<base::global::CStrId, CActor*>>::object), ByReference, fn_7100263e80);
-    CVariable* field1 = AddReflectedField(cls, CStrId("dctActors", true), &base::reflection::TypeObject<base::global::CRntDictionary<base::global::CStrId, CActor*>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_m_dctActors_GetterFunction", &g_type_CRntDictionary_CStrId_CActor_ptr, ByReference, fn_7100263e80);
+    CVariable* field1 = AddReflectedField(cls, CStrId("dctActors", true), &g_type_CRntDictionary_CStrId_CActor_ptr, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateNewActor", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteActorByName", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sName", true));
     field1->attrs.Add<bool>(base::reflection::attr::SetRenderItemSelectionIdCall(), true);
     field1->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field1->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 1);
+    field1->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &g_type_gameeditor_EPersistenceTarget, 1);
     field1->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewActor") {
         fn_710026264c(fn, "CreateNewActor");
@@ -1470,7 +1432,7 @@ void fn_7100261c94(CClass* cls) {
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("sName", true));
     }
     DREAD_REFLECTED_FUNCTION("AfterActorDeserialization") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AfterActorDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_71002643b8);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AfterActorDeserialization", &g_type_void, ByValue, fn_71002643b8);
         fn_710026421c(fn);
     }
 }
@@ -1497,8 +1459,8 @@ void fn_710026dc90(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100272fa0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<navmesh::CFixedDynamicSmartLinkRule::SMask>::object, ByReference, fn_7100272ff0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<navmesh::CFixedDynamicSmartLinkRule::SMask>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_navmesh_CFixedDynamicSmartLinkRule_SMask, ByReference, fn_7100272ff0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_navmesh_CFixedDynamicSmartLinkRule_SMask, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1506,8 +1468,8 @@ void fn_710026e274(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002730e8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<navmesh::CFixedDynamicSmartLinkRule::SMask>::object, ByConstReference, fn_7100273138);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<navmesh::CFixedDynamicSmartLinkRule::SMask>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_navmesh_CFixedDynamicSmartLinkRule_SMask, ByConstReference, fn_7100273138);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_navmesh_CFixedDynamicSmartLinkRule_SMask, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1566,8 +1528,8 @@ void fn_71002c781c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002cb7ec);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<SLaunchPatternStep>::object, ByReference, fn_71002cb83c);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<SLaunchPatternStep>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_SLaunchPatternStep, ByReference, fn_71002cb83c);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_SLaunchPatternStep, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1575,8 +1537,8 @@ void fn_71002c7e00(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002cb924);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<SLaunchPatternStep>::object, ByConstReference, fn_71002cb974);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<SLaunchPatternStep>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_SLaunchPatternStep, ByConstReference, fn_71002cb974);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_SLaunchPatternStep, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1585,7 +1547,7 @@ void fn_71002c85d8(CClass* cls) {
     field0->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 0.2f);
     CVariable* field1 = AddReflectedField(cls, CStrId("fCombatMaxTimeBetweenBalls", true), &base::reflection::PrimitiveType<float>::Get(), 0x34, -1, -1);
     field1->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 0.3f);
-    CVariable* field2 = AddReflectedField(cls, CStrId("tPattern", true), &base::reflection::TypeObject<TLaunchPattern>::object, 0x0, -1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("tPattern", true), &g_type_TLaunchPattern, 0x0, -1, -1);
     CVariable* field3 = AddReflectedField(cls, CStrId("sName", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x28, -1, -1);
     field3->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(CStrId::Empty()));
     CVariable* field4 = AddReflectedField(cls, CStrId("fFloorMinAngleDegs", true), &base::reflection::PrimitiveType<float>::Get(), 0x38, -1, -1);
@@ -1602,8 +1564,8 @@ void fn_71002c8e88(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002cce9c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<SLaunchConfig>::object, ByReference, fn_71002cceec);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<SLaunchConfig>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_SLaunchConfig, ByReference, fn_71002cceec);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_SLaunchConfig, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1611,8 +1573,8 @@ void fn_71002c946c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71002cd0e8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<SLaunchConfig>::object, ByConstReference, fn_71002cd138);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<SLaunchConfig>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_SLaunchConfig, ByConstReference, fn_71002cd138);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_SLaunchConfig, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1637,7 +1599,7 @@ void fn_71002dc874(CClass* cls) {
 void fn_71002ea1d0(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("sCheckpointDefID", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x8, -1, -1);
     field0->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
-    CVariable* field1 = AddReflectedField(cls, CStrId("oValidationInfo", true), &base::reflection::TypeObject<CPlaythrough::SCheckpointData::SValidationInfo>::object, 0x10, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("oValidationInfo", true), &g_type_CPlaythrough_SCheckpointData_SValidationInfo, 0x10, -1, -1);
 }
 
 void fn_71002ea494(CClass* cls) {
@@ -1717,8 +1679,8 @@ void fn_71003ebba0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71003eda40);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<SBigkranXSpitLaunchPatternStep>::object, ByReference, fn_71003eda90);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<SBigkranXSpitLaunchPatternStep>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_SBigkranXSpitLaunchPatternStep, ByReference, fn_71003eda90);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_SBigkranXSpitLaunchPatternStep, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1726,13 +1688,13 @@ void fn_71003ec184(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71003edb74);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<SBigkranXSpitLaunchPatternStep>::object, ByConstReference, fn_71003edbc4);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<SBigkranXSpitLaunchPatternStep>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_SBigkranXSpitLaunchPatternStep, ByConstReference, fn_71003edbc4);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_SBigkranXSpitLaunchPatternStep, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
 void fn_71003ec95c(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("tPattern", true), &base::reflection::TypeObject<TBigkranXSpitLaunchPattern>::object, 0x0, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("tPattern", true), &g_type_TBigkranXSpitLaunchPattern, 0x0, -1, -1);
     CVariable* field1 = AddReflectedField(cls, CStrId("sName", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x28, -1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(CStrId::Empty()));
 }
@@ -1777,8 +1739,8 @@ void fn_71004a3e04(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71004a8900);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>::object, ByReference, fn_71004a8950);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, ByReference, fn_71004a8950);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1786,8 +1748,8 @@ void fn_71004a43e8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71004a8b44);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>::object, ByConstReference, fn_71004a8b94);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, ByConstReference, fn_71004a8b94);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1831,8 +1793,8 @@ void fn_71004b7090(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71004be918);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>::object, ByReference, fn_71004be968);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef, ByReference, fn_71004be968);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1840,8 +1802,8 @@ void fn_71004b7674(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71004beb5c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>::object, ByConstReference, fn_71004bebac);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef, ByConstReference, fn_71004bebac);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1957,8 +1919,8 @@ void fn_71005d4e70(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71005da224);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>::object, ByReference, fn_71005da274);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern, ByReference, fn_71005da274);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1966,8 +1928,8 @@ void fn_71005d5454(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71005da468);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>::object, ByConstReference, fn_71005da4b8);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern, ByConstReference, fn_71005da4b8);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -1993,8 +1955,8 @@ void fn_71005de3d4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71005e34a4);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>::object, ByReference, fn_71005e34f4);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, ByReference, fn_71005e34f4);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2002,8 +1964,8 @@ void fn_71005de9b8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71005e36e8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>::object, ByConstReference, fn_71005e3738);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, ByConstReference, fn_71005e3738);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2029,8 +1991,8 @@ void fn_71005e99ec(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71005ee4d0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>::object, ByReference, fn_71005ee520);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef, ByReference, fn_71005ee520);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2038,8 +2000,8 @@ void fn_71005e9fd0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71005ee714);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>::object, ByConstReference, fn_71005ee764);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef, ByConstReference, fn_71005ee764);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2098,8 +2060,8 @@ void fn_71006139bc(CClass* cls) {
 }
 
 void fn_71006656c4(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("eType", true), &base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType>::object, 0x0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType>::object, 2147483647);
+    CVariable* field0 = AddReflectedField(cls, CStrId("eType", true), &g_type_CCharClassRodomithonXAIComponent_SFirePillarConfig_EType, 0x0, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CCharClassRodomithonXAIComponent_SFirePillarConfig_EType, 2147483647);
     CVariable* field1 = AddReflectedField(cls, CStrId("fFirePillarLength", true), &base::reflection::PrimitiveType<float>::Get(), 0x8, -1, -1);
     field1->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 500.0f);
     CVariable* field2 = AddReflectedField(cls, CStrId("fFirePillarWidth", true), &base::reflection::PrimitiveType<float>::Get(), 0x4, -1, -1);
@@ -2112,8 +2074,8 @@ void fn_7100665cc0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100667a90);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_unk_71726fdd80, ByReference, fn_7100667ae0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_unk_71726fdd80, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig>::object, ByReference, fn_7100667ae0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2121,14 +2083,14 @@ void fn_71006662a4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100667bc8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_unk_71726fdd80, ByConstReference, fn_7100667c18);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_unk_71726fdd80, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig>::object, ByConstReference, fn_7100667c18);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
 void fn_710066e1d4(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("eType", true), &base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType>::object, 0x0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType>::object, 2147483647);
+    CVariable* field0 = AddReflectedField(cls, CStrId("eType", true), &g_type_CCharClassRodotukAIComponent_SAbsorbConfig_EType, 0x0, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_CCharClassRodotukAIComponent_SAbsorbConfig_EType, 2147483647);
     CVariable* field1 = AddReflectedField(cls, CStrId("fBaseAbsorbDistance", true), &base::reflection::PrimitiveType<float>::Get(), 0x8, -1, -1);
     field1->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 600.0f);
     CVariable* field2 = AddReflectedField(cls, CStrId("fAngryAbsorbDistance", true), &base::reflection::PrimitiveType<float>::Get(), 0x24, -1, -1);
@@ -2157,8 +2119,8 @@ void fn_710066ecec(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100670c40);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_unk_71726fefa8, ByReference, fn_7100670c90);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_unk_71726fefa8, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig>::object, ByReference, fn_7100670c90);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2166,8 +2128,8 @@ void fn_710066f2d0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100670da8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_unk_71726fefa8, ByConstReference, fn_7100670df8);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_unk_71726fefa8, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig>::object, ByConstReference, fn_7100670df8);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2190,8 +2152,8 @@ void fn_71007094c8(CClass* cls) {
 }
 
 void fn_7100754738(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("eTileType", true), &base::reflection::TypeObject<EBreakableTileType>::object, 0x0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<EBreakableTileType>::object, 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("eTileType", true), &g_type_EBreakableTileType, 0x0, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_EBreakableTileType, 1);
     field0->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
     DREAD_REFLECTED_FUNCTION_OF("_vGridCoords_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByConstReference, fn_710075db34);
     DREAD_REFLECTED_FUNCTION("_vGridCoords_SetterFunction")
@@ -2204,7 +2166,7 @@ void fn_7100754738(CClass* cls) {
     CVariable* field3 = AddReflectedField(cls, CStrId("bIsHidingSecret", true), &base::reflection::PrimitiveType<bool>::Get(), 0x40, -1, -1);
     field3->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
     field3->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
-    CVariable* field4 = AddReflectedField(cls, CStrId("aVignettes", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x18, -1, -1);
+    CVariable* field4 = AddReflectedField(cls, CStrId("aVignettes", true), &g_type_CRntVector_CGameLink_CActor, 0x18, -1, -1);
 }
 
 void fn_7100754f34(CClass* cls) {
@@ -2212,7 +2174,7 @@ void fn_7100754f34(CClass* cls) {
     field0->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
     CVariable* field1 = AddReflectedField(cls, CStrId("fY", true), &base::reflection::PrimitiveType<float>::Get(), 0x4, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
-    CVariable* field2 = AddReflectedField(cls, CStrId("eTileType", true), &base::reflection::TypeObject<EBreakableTileType>::object, 0x8, -1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("eTileType", true), &g_type_EBreakableTileType, 0x8, -1, -1);
     field2->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
     CVariable* field3 = AddReflectedField(cls, CStrId("uState", true), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xc, -1, -1);
     field3->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
@@ -2222,8 +2184,8 @@ void fn_7100755530(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710075df98);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CBreakableTileGroupComponent::STileInfo>::object, ByReference, fn_710075dfe8);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CBreakableTileGroupComponent::STileInfo>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CBreakableTileGroupComponent_STileInfo, ByReference, fn_710075dfe8);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CBreakableTileGroupComponent_STileInfo, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2231,8 +2193,8 @@ void fn_7100755b14(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710075e160);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CBreakableTileGroupComponent::STileInfo>::object, ByConstReference, fn_710075e1b0);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CBreakableTileGroupComponent::STileInfo>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CBreakableTileGroupComponent_STileInfo, ByConstReference, fn_710075e1b0);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CBreakableTileGroupComponent_STileInfo, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2240,8 +2202,8 @@ void fn_7100756570(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710075eb1c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CBreakableTileGroupComponent::SMinimapTileState>::object, ByReference, fn_710075eb6c);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CBreakableTileGroupComponent::SMinimapTileState>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CBreakableTileGroupComponent_SMinimapTileState, ByReference, fn_710075eb6c);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CBreakableTileGroupComponent_SMinimapTileState, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2249,8 +2211,8 @@ void fn_7100756b54(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710075ec54);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CBreakableTileGroupComponent::SMinimapTileState>::object, ByConstReference, fn_710075eca4);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CBreakableTileGroupComponent::SMinimapTileState>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CBreakableTileGroupComponent_SMinimapTileState, ByConstReference, fn_710075eca4);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CBreakableTileGroupComponent_SMinimapTileState, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2258,8 +2220,8 @@ void fn_71007574e4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710075fcc4);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CBreakableTileGroupComponent::TMinimapTileStates>::object, ByReference, fn_710075fd14);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CBreakableTileGroupComponent::TMinimapTileStates>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CBreakableTileGroupComponent_TMinimapTileStates, ByReference, fn_710075fd14);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CBreakableTileGroupComponent_TMinimapTileStates, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 
@@ -2267,8 +2229,8 @@ void fn_7100757ac8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710075fff8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &base::reflection::TypeObject<CBreakableTileGroupComponent::TMinimapTileStates>::object, ByConstReference, fn_7100760048);
-    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &base::reflection::TypeObject<CBreakableTileGroupComponent::TMinimapTileStates>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", &g_type_CBreakableTileGroupComponent_TMinimapTileStates, ByConstReference, fn_7100760048);
+    CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), &g_type_CBreakableTileGroupComponent_TMinimapTileStates, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
 

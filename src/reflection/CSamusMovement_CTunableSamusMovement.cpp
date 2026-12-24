@@ -84,19 +84,19 @@ const base::reflection::CClass* CSamusMovement::CTunableSamusMovement::refl_GetD
 #pragma GCC diagnostic pop
 
 // CSamusMovement
-base::reflection::CTypedValue fn_71009f0f38(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_71009f0f7c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009df12c(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSamusMovement_InvokeGetter_m_bIsMorphBall(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CSamusMovement_InvokeGetter_m_bIsSamus(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSamusMovement_DescribeForceDetachGrapple(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusMovement::refl_AddAttributes(CClass*) {}
 void CSamusMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009f0f38);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSamusMovement_InvokeGetter_m_bIsMorphBall);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009f0f7c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSamusMovement_InvokeGetter_m_bIsSamus);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("ForceDetachGrapple") {
-        fn_71009df12c(fn, "ForceDetachGrapple");
+        CSamusMovement_DescribeForceDetachGrapple(fn, "ForceDetachGrapple");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Force detach grapple"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

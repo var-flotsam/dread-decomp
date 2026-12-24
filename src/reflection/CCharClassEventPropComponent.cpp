@@ -9,15 +9,13 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CCharClassEventPropComponent.h"
+#include "reflected/CEventPropComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassEventPropComponent.h"
-#include "reflected/CEventPropComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassEventPropComponent
 void CCharClassEventPropComponent::refl_AddAttributes(CClass*) {}
@@ -46,10 +44,11 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEventPropComponent, CCharClassComponent
 const base::reflection::CClass* CCharClassEventPropComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEventPropComponent
-base::reflection::CTypedValue fn_71007dcd08(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEventPropComponent_InvokeLaunchEvent(void* data, void* object, base::reflection::FunctionArguments* args);
 void CEventPropComponent::refl_AddAttributes(CClass*) {}
 void CEventPropComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("LaunchEvent", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dcd08);
+    DREAD_REFLECTED_FUNCTION_OF("LaunchEvent", &g_type_void, ByValue, CEventPropComponent_InvokeLaunchEvent);
 }
 bool CEventPropComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEventPropComponent::refl_Hash() { return -1; }

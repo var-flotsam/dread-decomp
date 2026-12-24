@@ -24,11 +24,11 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // GUI::CHUD
-void fn_71011dd184(CFunction* fn, const char* name);
+void CHUD_DescribeOnItemCreation(CFunction* fn, const char* name);
 void GUI::CHUD::refl_AddAttributes(CClass*) {}
 void GUI::CHUD::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("OnItemCreation")
-        fn_71011dd184(fn, "OnItemCreation");
+        CHUD_DescribeOnItemCreation(fn, "OnItemCreation");
 }
 bool GUI::CHUD::refl_Equals(const void*, const void*) { return false; }
 s32 GUI::CHUD::refl_Hash() { return -1; }

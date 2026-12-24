@@ -15,30 +15,23 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CSpawnGroupComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
-class CSpawnPointComponent;
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CSpawnPointComponent>>>::object asm("g_unk_7172a07250");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CSpawnGroupComponent
-base::reflection::CTypedValue fn_710111fc58(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_710111fcf8(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_710111fd34(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CSpawnGroupComponent_InvokeEnableSpawnGroup(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CSpawnGroupComponent_InvokeDisableSpawnGroup(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+base::reflection::CTypedValue CSpawnGroupComponent_InvokeGetter_m_iNumDeaths(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_CRntVector_CGameLink_CSpawnPointComponent;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSpawnGroupComponent::refl_AddAttributes(CClass*) {}
 void CSpawnGroupComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("EnableSpawnGroup", &base::reflection::TypeObject<void>::object, ByValue, fn_710111fc58);
-    DREAD_REFLECTED_FUNCTION_OF("DisableSpawnGroup", &base::reflection::TypeObject<void>::object, ByValue, fn_710111fcf8);
+    DREAD_REFLECTED_FUNCTION_OF("EnableSpawnGroup", &g_type_void, ByValue, CSpawnGroupComponent_InvokeEnableSpawnGroup);
+    DREAD_REFLECTED_FUNCTION_OF("DisableSpawnGroup", &g_type_void, ByValue, CSpawnGroupComponent_InvokeDisableSpawnGroup);
     DREAD_REFLECTED_FIELD(bool, "bIsGenerator", offsetof(CSpawnGroupComponent, bIsGenerator), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bIsInfinite", offsetof(CSpawnGroupComponent, bIsInfinite), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(s32, "iMaxToGenerate", offsetof(CSpawnGroupComponent, iMaxToGenerate), (DefaultValue, 0));
@@ -59,20 +52,20 @@ void CSpawnGroupComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bSpawnPointsNotInFrustrum", offsetof(CSpawnGroupComponent, bSpawnPointsNotInFrustrum), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bGenerateEntitiesByOrder", offsetof(CSpawnGroupComponent, bGenerateEntitiesByOrder), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(CStrId, "sLogicCollisionShapeID", offsetof(CSpawnGroupComponent, sLogicCollisionShapeID), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field20 = AddReflectedField(cls, CStrId("wpAreaOfInterest", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xb8, -1, -1);
-    field20->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
-    CVariable* field21 = AddReflectedField(cls, CStrId("wpAreaOfInterestEnd", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xf8, -1, -1);
-    field21->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
+    CVariable* field20 = AddReflectedField(cls, CStrId("wpAreaOfInterest", true), &g_type_CGameLink_CActor, 0xb8, -1, -1);
+    field20->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    CVariable* field21 = AddReflectedField(cls, CStrId("wpAreaOfInterestEnd", true), &g_type_CGameLink_CActor, 0xf8, -1, -1);
+    field21->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
     DREAD_REFLECTED_FIELD(f32, "fDropAmmoProb", offsetof(CSpawnGroupComponent, fDropAmmoProb), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(s32, "iInitToGenerate", offsetof(CSpawnGroupComponent, iInitToGenerate), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(CStrId, "sArenaId", offsetof(CSpawnGroupComponent, sArenaId), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bCheckActiveDrops", offsetof(CSpawnGroupComponent, bCheckActiveDrops), (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_m_iNumDeaths_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_710111fd34);
+    DREAD_REFLECTED_FUNCTION_OF("_m_iNumDeaths_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CSpawnGroupComponent_InvokeGetter_m_iNumDeaths);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iNumDeaths", (DefaultValue, 0), (Persistence, 0));
-    CVariable* field27 = AddReflectedField(cls, CStrId("vectSpawnPoints", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CSpawnPointComponent>>>::object, 0x68, -1, -1);
+    CVariable* field27 = AddReflectedField(cls, CStrId("vectSpawnPoints", true), &g_type_CRntVector_CGameLink_CSpawnPointComponent, 0x68, -1, -1);
     field27->attrs.Add<bool>(base::reflection::attr::DisableListAdd(), true);
     field27->element_attrs.Add<bool>(base::reflection::attr::bWeakLink(), true);
-    field27->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    field27->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
     field27->element_attrs.Add<const char*>(base::reflection::attr::eActorLinkToComponentLinkTransform(), "SPAWNPOINT");
 }
 bool CSpawnGroupComponent::refl_Equals(const void*, const void*) { return false; }

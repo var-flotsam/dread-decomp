@@ -17,7 +17,6 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/CEnvironmentData/SAmbientTransition.h"
 #include "reflected/CEnvironmentData/SBloomTransition.h"
 #include "reflected/CEnvironmentData/SCubeMapTransition.h"
@@ -33,34 +32,32 @@ using base::reflection::ClassDescription;
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CEnvironmentData::SFogTransition
-base::reflection::CTypedValue fn_7100f5c7ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f1b6f4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f5c88c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f1b870(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f5c96c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f1b9ec(CFunction* fn, const char* name);
+base::reflection::CTypedValue SFogTransition_InvokeGetter_fColorInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SFogTransition_DescribeSetter_fColorInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SFogTransition_InvokeGetter_fScaleInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SFogTransition_DescribeSetter_fScaleInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SFogTransition_InvokeGetter_fRangeInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SFogTransition_DescribeSetter_fRangeInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SFogTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SFogTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SFogTransition, sPreset));
-    DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f5c7ac);
+    DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SFogTransition_InvokeGetter_fColorInterp);
     DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-        fn_7100f1b6f4(fn, "_fColorInterp_SetterFunction");
+        SFogTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
-    DREAD_REFLECTED_FUNCTION_OF("_fScaleInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f5c88c);
+    DREAD_REFLECTED_FUNCTION_OF("_fScaleInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SFogTransition_InvokeGetter_fScaleInterp);
     DREAD_REFLECTED_FUNCTION("_fScaleInterp_SetterFunction")
-        fn_7100f1b870(fn, "_fScaleInterp_SetterFunction");
+        SFogTransition_DescribeSetter_fScaleInterp(fn, "_fScaleInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fScaleInterp");
-    DREAD_REFLECTED_FUNCTION_OF("_fRangeInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f5c96c);
+    DREAD_REFLECTED_FUNCTION_OF("_fRangeInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SFogTransition_InvokeGetter_fRangeInterp);
     DREAD_REFLECTED_FUNCTION("_fRangeInterp_SetterFunction")
-        fn_7100f1b9ec(fn, "_fRangeInterp_SetterFunction");
+        SFogTransition_DescribeSetter_fRangeInterp(fn, "_fRangeInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRangeInterp");
     DREAD_REFLECTED_FIELD(f32, "fWaveInterp", offsetof(SFogTransition, fWaveInterp), (DefaultValue, 1.0f), (MinValue, 0.0f));
 }
@@ -84,17 +81,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SFogTransition, STransition);
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SAmbientTransition
-base::reflection::CTypedValue fn_7100f5ed10(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f1dc40(CFunction* fn, const char* name);
+base::reflection::CTypedValue SAmbientTransition_InvokeGetter_fColorInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SAmbientTransition_DescribeSetter_fColorInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SAmbientTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SAmbientTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SAmbientTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f5ed10);
+        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SAmbientTransition_InvokeGetter_fColorInterp);
         DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-            fn_7100f1dc40(fn, "_fColorInterp_SetterFunction");
+            SAmbientTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
 }
@@ -118,17 +115,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SAmbientTransition, STransition
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SDepthTintTransition
-base::reflection::CTypedValue fn_7100f613ec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f21598(CFunction* fn, const char* name);
+base::reflection::CTypedValue SDepthTintTransition_InvokeGetter_fTintInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SDepthTintTransition_DescribeSetter_fTintInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SDepthTintTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SDepthTintTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SDepthTintTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fTintInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f613ec);
+        DREAD_REFLECTED_FUNCTION_OF("_fTintInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SDepthTintTransition_InvokeGetter_fTintInterp);
         DREAD_REFLECTED_FUNCTION("_fTintInterp_SetterFunction")
-            fn_7100f21598(fn, "_fTintInterp_SetterFunction");
+            SDepthTintTransition_DescribeSetter_fTintInterp(fn, "_fTintInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fTintInterp");
 }
@@ -152,25 +149,25 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SDepthTintTransition, STransiti
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SMaterialTintTransition
-base::reflection::CTypedValue fn_7100f636dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f240f0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f637bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f2426c(CFunction* fn, const char* name);
+base::reflection::CTypedValue SMaterialTintTransition_InvokeGetter_fColorInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SMaterialTintTransition_DescribeSetter_fColorInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SMaterialTintTransition_InvokeGetter_fBlendInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SMaterialTintTransition_DescribeSetter_fBlendInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SMaterialTintTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SMaterialTintTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SMaterialTintTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f636dc);
+        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SMaterialTintTransition_InvokeGetter_fColorInterp);
         DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-            fn_7100f240f0(fn, "_fColorInterp_SetterFunction");
+            SMaterialTintTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fBlendInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f637bc);
+        DREAD_REFLECTED_FUNCTION_OF("_fBlendInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SMaterialTintTransition_InvokeGetter_fBlendInterp);
         DREAD_REFLECTED_FUNCTION("_fBlendInterp_SetterFunction")
-            fn_7100f2426c(fn, "_fBlendInterp_SetterFunction");
+            SMaterialTintTransition_DescribeSetter_fBlendInterp(fn, "_fBlendInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fBlendInterp");
 }
@@ -194,25 +191,25 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SMaterialTintTransition, STrans
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SPlayerLightTransition
-base::reflection::CTypedValue fn_7100f65e18(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f274cc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f65ef8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f27648(CFunction* fn, const char* name);
+base::reflection::CTypedValue SPlayerLightTransition_InvokeGetter_fColorInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SPlayerLightTransition_DescribeSetter_fColorInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SPlayerLightTransition_InvokeGetter_fAttenuationInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SPlayerLightTransition_DescribeSetter_fAttenuationInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SPlayerLightTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SPlayerLightTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SPlayerLightTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f65e18);
+        DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SPlayerLightTransition_InvokeGetter_fColorInterp);
         DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-            fn_7100f274cc(fn, "_fColorInterp_SetterFunction");
+            SPlayerLightTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fAttenuationInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f65ef8);
+        DREAD_REFLECTED_FUNCTION_OF("_fAttenuationInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SPlayerLightTransition_InvokeGetter_fAttenuationInterp);
         DREAD_REFLECTED_FUNCTION("_fAttenuationInterp_SetterFunction")
-            fn_7100f27648(fn, "_fAttenuationInterp_SetterFunction");
+            SPlayerLightTransition_DescribeSetter_fAttenuationInterp(fn, "_fAttenuationInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fAttenuationInterp");
 }
@@ -236,25 +233,25 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SPlayerLightTransition, STransi
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SHemisphericalLightTransition
-base::reflection::CTypedValue fn_7100f68298(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f2a1a4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f68378(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f2a320(CFunction* fn, const char* name);
+base::reflection::CTypedValue SHemisphericalLightTransition_InvokeGetter_fColorUpInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SHemisphericalLightTransition_DescribeSetter_fColorUpInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SHemisphericalLightTransition_InvokeGetter_fColorDownInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SHemisphericalLightTransition_DescribeSetter_fColorDownInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SHemisphericalLightTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SHemisphericalLightTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SHemisphericalLightTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorUpInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f68298);
+        DREAD_REFLECTED_FUNCTION_OF("_fColorUpInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SHemisphericalLightTransition_InvokeGetter_fColorUpInterp);
         DREAD_REFLECTED_FUNCTION("_fColorUpInterp_SetterFunction")
-            fn_7100f2a1a4(fn, "_fColorUpInterp_SetterFunction");
+            SHemisphericalLightTransition_DescribeSetter_fColorUpInterp(fn, "_fColorUpInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorUpInterp");
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fColorDownInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f68378);
+        DREAD_REFLECTED_FUNCTION_OF("_fColorDownInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SHemisphericalLightTransition_InvokeGetter_fColorDownInterp);
         DREAD_REFLECTED_FUNCTION("_fColorDownInterp_SetterFunction")
-            fn_7100f2a320(fn, "_fColorDownInterp_SetterFunction");
+            SHemisphericalLightTransition_DescribeSetter_fColorDownInterp(fn, "_fColorDownInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorDownInterp");
 }
@@ -278,17 +275,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SHemisphericalLightTransition, 
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SBloomTransition
-base::reflection::CTypedValue fn_7100f6a4b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f2c58c(CFunction* fn, const char* name);
+base::reflection::CTypedValue SBloomTransition_InvokeGetter_fBloomInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SBloomTransition_DescribeSetter_fBloomInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SBloomTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SBloomTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SBloomTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fBloomInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6a4b4);
+        DREAD_REFLECTED_FUNCTION_OF("_fBloomInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SBloomTransition_InvokeGetter_fBloomInterp);
         DREAD_REFLECTED_FUNCTION("_fBloomInterp_SetterFunction")
-            fn_7100f2c58c(fn, "_fBloomInterp_SetterFunction");
+            SBloomTransition_DescribeSetter_fBloomInterp(fn, "_fBloomInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fBloomInterp");
 }
@@ -312,40 +309,40 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SBloomTransition, STransition);
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SVerticalFogTransition
-base::reflection::CTypedValue fn_7100f6d1dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f31bd0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f6d2bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f31d4c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f6d39c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f31ec8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f6d47c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f32044(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100f6d55c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f321c0(CFunction* fn, const char* name);
+base::reflection::CTypedValue SVerticalFogTransition_InvokeGetter_fColorInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SVerticalFogTransition_DescribeSetter_fColorInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SVerticalFogTransition_InvokeGetter_fBaseInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SVerticalFogTransition_DescribeSetter_fBaseInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SVerticalFogTransition_InvokeGetter_fNearInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SVerticalFogTransition_DescribeSetter_fNearInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SVerticalFogTransition_InvokeGetter_fFarInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SVerticalFogTransition_DescribeSetter_fFarInterp(CFunction* fn, const char* name);
+base::reflection::CTypedValue SVerticalFogTransition_InvokeGetter_fAttInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SVerticalFogTransition_DescribeSetter_fAttInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SVerticalFogTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SVerticalFogTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SVerticalFogTransition, sPreset));
-    DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6d1dc);
+    DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SVerticalFogTransition_InvokeGetter_fColorInterp);
     DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
-        fn_7100f31bd0(fn, "_fColorInterp_SetterFunction");
+        SVerticalFogTransition_DescribeSetter_fColorInterp(fn, "_fColorInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
-    DREAD_REFLECTED_FUNCTION_OF("_fBaseInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6d2bc);
+    DREAD_REFLECTED_FUNCTION_OF("_fBaseInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SVerticalFogTransition_InvokeGetter_fBaseInterp);
     DREAD_REFLECTED_FUNCTION("_fBaseInterp_SetterFunction")
-        fn_7100f31d4c(fn, "_fBaseInterp_SetterFunction");
+        SVerticalFogTransition_DescribeSetter_fBaseInterp(fn, "_fBaseInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBaseInterp");
-    DREAD_REFLECTED_FUNCTION_OF("_fNearInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6d39c);
+    DREAD_REFLECTED_FUNCTION_OF("_fNearInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SVerticalFogTransition_InvokeGetter_fNearInterp);
     DREAD_REFLECTED_FUNCTION("_fNearInterp_SetterFunction")
-        fn_7100f31ec8(fn, "_fNearInterp_SetterFunction");
+        SVerticalFogTransition_DescribeSetter_fNearInterp(fn, "_fNearInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fNearInterp");
-    DREAD_REFLECTED_FUNCTION_OF("_fFarInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6d47c);
+    DREAD_REFLECTED_FUNCTION_OF("_fFarInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SVerticalFogTransition_InvokeGetter_fFarInterp);
     DREAD_REFLECTED_FUNCTION("_fFarInterp_SetterFunction")
-        fn_7100f32044(fn, "_fFarInterp_SetterFunction");
+        SVerticalFogTransition_DescribeSetter_fFarInterp(fn, "_fFarInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFarInterp");
-    DREAD_REFLECTED_FUNCTION_OF("_fAttInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6d55c);
+    DREAD_REFLECTED_FUNCTION_OF("_fAttInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SVerticalFogTransition_InvokeGetter_fAttInterp);
     DREAD_REFLECTED_FUNCTION("_fAttInterp_SetterFunction")
-        fn_7100f321c0(fn, "_fAttInterp_SetterFunction");
+        SVerticalFogTransition_DescribeSetter_fAttInterp(fn, "_fAttInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttInterp");
     DREAD_REFLECTED_FIELD(f32, "fWaveInterp", offsetof(SVerticalFogTransition, fWaveInterp), (DefaultValue, 1.0f), (MinValue, 0.0f));
 }
@@ -369,17 +366,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SVerticalFogTransition, STransi
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SCubeMapTransition
-base::reflection::CTypedValue fn_7100f6fda0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f34874(CFunction* fn, const char* name);
+base::reflection::CTypedValue SCubeMapTransition_InvokeGetter_fCubeMapInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SCubeMapTransition_DescribeSetter_fCubeMapInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SCubeMapTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SCubeMapTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SCubeMapTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fCubeMapInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6fda0);
+        DREAD_REFLECTED_FUNCTION_OF("_fCubeMapInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SCubeMapTransition_InvokeGetter_fCubeMapInterp);
         DREAD_REFLECTED_FUNCTION("_fCubeMapInterp_SetterFunction")
-            fn_7100f34874(fn, "_fCubeMapInterp_SetterFunction");
+            SCubeMapTransition_DescribeSetter_fCubeMapInterp(fn, "_fCubeMapInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fCubeMapInterp");
 }
@@ -403,17 +400,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SCubeMapTransition, STransition
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SSSAOTransition
-base::reflection::CTypedValue fn_7100f71f0c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f37520(CFunction* fn, const char* name);
+base::reflection::CTypedValue SSSAOTransition_InvokeGetter_fInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SSSAOTransition_DescribeSetter_fInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SSSAOTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SSSAOTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SSSAOTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f71f0c);
+        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SSSAOTransition_InvokeGetter_fInterp);
         DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
-            fn_7100f37520(fn, "_fInterp_SetterFunction");
+            SSSAOTransition_DescribeSetter_fInterp(fn, "_fInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
@@ -437,17 +434,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SSSAOTransition, STransition);
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SToneMappingTransition
-base::reflection::CTypedValue fn_7100f746cc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f3b1ec(CFunction* fn, const char* name);
+base::reflection::CTypedValue SToneMappingTransition_InvokeGetter_fInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SToneMappingTransition_DescribeSetter_fInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SToneMappingTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SToneMappingTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SToneMappingTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f746cc);
+        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SToneMappingTransition_InvokeGetter_fInterp);
         DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
-            fn_7100f3b1ec(fn, "_fInterp_SetterFunction");
+            SToneMappingTransition_DescribeSetter_fInterp(fn, "_fInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
@@ -471,17 +468,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SToneMappingTransition, STransi
 #pragma GCC diagnostic pop
 
 // CEnvironmentData::SIBLAttenuationTransition
-base::reflection::CTypedValue fn_7100f768ec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100f3dc00(CFunction* fn, const char* name);
+base::reflection::CTypedValue SIBLAttenuationTransition_InvokeGetter_fInterp(void* data, void* object, base::reflection::FunctionArguments* args);
+void SIBLAttenuationTransition_DescribeSetter_fInterp(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnvironmentData::SIBLAttenuationTransition::refl_AddAttributes(CClass*) {}
 void CEnvironmentData::SIBLAttenuationTransition::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SIBLAttenuationTransition, sPreset));
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f768ec);
+        DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, SIBLAttenuationTransition_InvokeGetter_fInterp);
         DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
-            fn_7100f3dc00(fn, "_fInterp_SetterFunction");
+            SIBLAttenuationTransition_DescribeSetter_fInterp(fn, "_fInterp_SetterFunction");
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
@@ -505,28 +502,28 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SIBLAttenuationTransition, STra
 #pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_7100f1bb68();
-const base::reflection::CType* fn_7100f1c234();
 const base::reflection::CType* fn_7100f1ddbc();
-const base::reflection::CType* fn_7100f1e488();
 const base::reflection::CType* fn_7100f21714();
-const base::reflection::CType* fn_7100f21de0();
 const base::reflection::CType* fn_7100f243e8();
-const base::reflection::CType* fn_7100f24ab4();
 const base::reflection::CType* fn_7100f277c4();
-const base::reflection::CType* fn_7100f27e90();
 const base::reflection::CType* fn_7100f2a49c();
-const base::reflection::CType* fn_7100f2ab68();
 const base::reflection::CType* fn_7100f2c708();
-const base::reflection::CType* fn_7100f2cdd4();
 const base::reflection::CType* fn_7100f3233c();
-const base::reflection::CType* fn_7100f32a08();
 const base::reflection::CType* fn_7100f349f0();
-const base::reflection::CType* fn_7100f350bc();
 const base::reflection::CType* fn_7100f3769c();
-const base::reflection::CType* fn_7100f37d68();
 const base::reflection::CType* fn_7100f3b368();
-const base::reflection::CType* fn_7100f3ba34();
 const base::reflection::CType* fn_7100f3dd7c();
+const base::reflection::CType* fn_7100f1c234();
+const base::reflection::CType* fn_7100f1e488();
+const base::reflection::CType* fn_7100f21de0();
+const base::reflection::CType* fn_7100f24ab4();
+const base::reflection::CType* fn_7100f27e90();
+const base::reflection::CType* fn_7100f2ab68();
+const base::reflection::CType* fn_7100f2cdd4();
+const base::reflection::CType* fn_7100f32a08();
+const base::reflection::CType* fn_7100f350bc();
+const base::reflection::CType* fn_7100f37d68();
+const base::reflection::CType* fn_7100f3ba34();
 const base::reflection::CType* fn_7100f3e448();
 void fn_7100f4906c();
 void fn_7100f490d4();
@@ -1602,6 +1599,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f5ced0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f5cf20(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f1bd20(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f5ced0);
@@ -1617,6 +1615,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f5d138(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f5d188(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f1c310(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f5d138);
@@ -1632,6 +1631,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f5f20c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f5f25c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f1df74(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f5f20c);
@@ -1647,6 +1647,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f5f474(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f5f4c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f1e564(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f5f474);
@@ -1662,6 +1663,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f618e8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f61938(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f218cc(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f618e8);
@@ -1677,6 +1679,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f61b50(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f61ba0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f21ebc(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f61b50);
@@ -1692,6 +1695,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f63d20(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f63d70(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f245a0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f63d20);
@@ -1707,6 +1711,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f63f88(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f63fd8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f24b90(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f63f88);
@@ -1722,6 +1727,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f6645c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f664ac(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2797c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f6645c);
@@ -1737,6 +1743,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f666c4(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f66714(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f27f6c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f666c4);
@@ -1752,6 +1759,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f688dc(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f6892c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2a654(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f688dc);
@@ -1767,6 +1775,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f68b44(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f68b94(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2ac44(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f68b44);
@@ -1782,6 +1791,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f6a9b0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f6aa00(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2c8c0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f6a9b0);
@@ -1797,6 +1807,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f6ac18(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f6ac68(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2ceb0(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f6ac18);
@@ -1812,6 +1823,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f6dae0(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f6db30(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f324f4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f6dae0);
@@ -1827,6 +1839,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f6dd58(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f6dda8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f32ae4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f6dd58);
@@ -1842,6 +1855,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f7029c(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f702ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f34ba8(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f7029c);
@@ -1857,6 +1871,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f70504(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f70554(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f35198(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f70504);
@@ -1872,6 +1887,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f72408(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f72458(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f37854(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f72408);
@@ -1887,6 +1903,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f72670(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f726c0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f37e44(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f72670);
@@ -1902,6 +1919,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f74bc8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f74c18(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f3b520(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f74bc8);
@@ -1917,6 +1935,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f74e30(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f74e80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f3bb10(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f74e30);
@@ -1932,6 +1951,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f76de8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f76e38(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f3df34(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f76de8);
@@ -1947,6 +1967,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 base::reflection::CTypedValue fn_7100f77050(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 base::reflection::CTypedValue fn_7100f770a0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f3e524(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100f77050);

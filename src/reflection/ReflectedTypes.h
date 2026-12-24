@@ -11,15 +11,18 @@
 #include <string_view>
 
 extern base::reflection::CType g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget;
+extern base::reflection::CType g_type_base_core_CAssetLink;
 extern base::reflection::CType g_type_timeline_TLayers;
 extern base::reflection::CType g_type_base_input_ERumbleType;
 extern base::reflection::CType g_type_base_math_ETransformSpace;
 extern base::reflection::CType g_type_base_math_EMaxAxis;
+extern base::reflection::CType g_type_CRntVector_CStrId;
 extern base::reflection::CType g_type_CRntVector_CFilePathStrId;
 extern base::reflection::CType g_type_CRntVector_float32;
 extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CStrId;
 extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CFilePathStrId;
 extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_float;
+extern base::reflection::CType g_type_CRntVector_bool;
 extern base::reflection::CType g_type_base_snd_ESndType;
 extern base::reflection::CType g_type_base_snd_EAttenuationCurve;
 extern base::reflection::CType g_type_base_snd_EReverbIntensity;
@@ -27,6 +30,7 @@ extern base::reflection::CType g_type_base_snd_ELowPassFilter;
 extern base::reflection::CType g_type_base_snd_EPositionalType;
 extern base::reflection::CType g_type_base_snd_ESndPlayerId;
 extern base::reflection::CType g_type_base_snd_ESndLogicId;
+extern base::reflection::CType g_type_base_spatial_CAABox;
 extern base::reflection::CType g_type_base_spatial_CPolygonCollection2D;
 extern base::reflection::CType g_type_msapi_api_shdr_EShaderType;
 extern base::reflection::CType g_type_msapi_api_types_blendOp_EBlendOp;
@@ -168,6 +172,7 @@ extern base::reflection::CType g_type_CEmmyStateOverrideLogicAction_EMode;
 extern base::reflection::CType g_type_navmesh_ENavMeshGroup;
 extern base::reflection::CType g_type_CForbiddenEdgesLogicAction_EState;
 extern base::reflection::CType g_type_CPerceptionModifierLogicAction_EMode;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerLogicAction;
 extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition;
 extern base::reflection::CType g_type_CRntDictionary_CStrId_CRntVector_CStrId;
 extern base::reflection::CType g_type_CElectricGeneratorComponent_EBlackOutZone;
@@ -177,6 +182,11 @@ extern base::reflection::CType g_type_CRntVector_SDoorInfo;
 extern base::reflection::CType g_type_CThermalDeviceComponent_EPipeGroup;
 extern base::reflection::CType g_type_ETrainDirection;
 extern base::reflection::CType g_type_CCharClassProjectileMovement_EProjectileMeleeHitReaction;
+extern base::reflection::CType g_type_CRntVector_SWorldGraphNode;
+extern base::reflection::CType g_type_CGameBBPropID;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CGameBlackboard_TPropDeltaValues;
+extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectDef_ptr;
+extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr;
 extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey;
 extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey;
 extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey;
@@ -186,6 +196,9 @@ extern base::reflection::CType g_type_CRntVector_SCameraRailNode;
 extern base::reflection::CType g_type_CRntVector_SCameraSubRail;
 extern base::reflection::CType g_type_EWings;
 extern base::reflection::CType g_type_game_logic_collision_EColMat;
+extern base::reflection::CType g_type_CRntVector_CCutSceneDef_CActorDef;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CCutSceneDef_CAnimationLayerDef;
+extern base::reflection::CType g_type_CRntVector_CCutSceneDef_CTakeDef;
 extern base::reflection::CType g_type_cutscene_EDevelopmentState;
 extern base::reflection::CType g_type_EInFrustumMode;
 extern base::reflection::CType g_type_CCharClassSetCameraNearEvent_EDir;
@@ -196,9 +209,11 @@ extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
 extern base::reflection::CType g_type_EFXType;
 extern base::reflection::CType g_type_ELinkType;
+extern base::reflection::CType g_type_CRntVector_CLightInfo;
 extern base::reflection::CType g_type_IPath_EType;
 extern base::reflection::CType g_type_CAIManager_EAIGroup;
 extern base::reflection::CType g_type_CAIManager_EBumpMode;
+extern base::reflection::CType g_type_CRntDictionary_CFilePathStrId_CLightsDef;
 extern base::reflection::CType g_type_ELoadingScreen;
 extern base::reflection::CType g_type_SGeoData;
 extern base::reflection::CType g_type_CRntVector_SGeoData;
@@ -212,6 +227,7 @@ extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_ST
 extern base::reflection::CType g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData;
 extern base::reflection::CType g_type_CMinimapDef_TMapIconDefs;
 extern base::reflection::CType g_type_CMinimapDef_TMapLabelDefs;
+extern base::reflection::CType g_type_CMinimapGrid_SGridDef;
 extern base::reflection::CType g_type_CSubAreaManager_ETransitionType;
 extern base::reflection::CType g_type_SMusicPriority;
 extern base::reflection::CType g_type_EMusicFadeType;
@@ -323,6 +339,8 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CFreezeRoomConfig;
     if (name == "CFreezeRoomCoolConfig")
         return &g_type_CFreezeRoomCoolConfig;
+    if (name == "CGameBBPropID")
+        return &g_type_CGameBBPropID;
     if (name == "CGameLink<CActor>")
         return &g_type_CGameLink_CActor;
     if (name == "CGameLink<CEntity>")
@@ -347,6 +365,8 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CMinimapDef_TMapIconDefs;
     if (name == "CMinimapDef::TMapLabelDefs")
         return &g_type_CMinimapDef_TMapLabelDefs;
+    if (name == "CMinimapGrid::SGridDef")
+        return &g_type_CMinimapGrid_SGridDef;
     if (name == "CPerceptionModifierLogicAction::EMode")
         return &g_type_CPerceptionModifierLogicAction_EMode;
     if (name == "CPlaythrough::TDictCheckpointDatas")
@@ -491,12 +511,20 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_TShinesparkTravellingDirectionFlagSet;
     if (name == "animtree::CAnimatedNodeDef::EAnimNodeType")
         return &g_type_animtree_CAnimatedNodeDef_EAnimNodeType;
+    if (name == "base::core::CAssetLink")
+        return &g_type_base_core_CAssetLink;
     if (name == "base::global::CArray<sound::CAudioMaterial, EnumClass<base::snd::EMaterial>::Count, base::snd::EMaterial>")
         return &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial;
     if (name == "base::global::CPooledList<GUI::CDisplayObject*>")
         return &g_type_CPooledList_GUI_CDisplayObject;
+    if (name == "base::global::CRntDictionary<base::global::CFilePathStrId, CLightsDef>")
+        return &g_type_CRntDictionary_CFilePathStrId_CLightsDef;
     if (name == "base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>")
         return &g_type_CRntDictionary_CStrId_CRntVector_CStrId;
+    if (name == "base::global::CRntSmallDictionary< base::global::CStrId, CGameBlackboard::TPropDeltaValues >")
+        return &g_type_CRntSmallDictionary_CStrId_CGameBlackboard_TPropDeltaValues;
+    if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CCutSceneDef::CAnimationLayerDef>")
+        return &g_type_CRntSmallDictionary_CStrId_CCutSceneDef_CAnimationLayerDef;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SDoorData>")
         return &g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SEntityData>")
@@ -529,6 +557,10 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CRntVector_CCooldownXBossFireBallDef;
     if (name == "base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>")
         return &g_type_CRntVector_CCooldownXBossLavaDropsMovementDef;
+    if (name == "base::global::CRntVector<CCutSceneDef::CActorDef>")
+        return &g_type_CRntVector_CCutSceneDef_CActorDef;
+    if (name == "base::global::CRntVector<CCutSceneDef::CTakeDef>")
+        return &g_type_CRntVector_CCutSceneDef_CTakeDef;
     if (name == "base::global::CRntVector<CFXPool::CDefinition>")
         return &g_type_CRntVector_CFXPool_CDefinition;
     if (name == "base::global::CRntVector<CGameLink<CActor>>")
@@ -537,6 +569,8 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CRntVector_CGameLink_CEntity;
     if (name == "base::global::CRntVector<CGameLink<CSpawnPointComponent>>")
         return &g_type_CRntVector_CGameLink_CSpawnPointComponent;
+    if (name == "base::global::CRntVector<CLightInfo>")
+        return &g_type_CRntVector_CLightInfo;
     if (name == "base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>")
         return &g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData;
     if (name == "base::global::CRntVector<CSpawnerActorBlueprint>")
@@ -549,6 +583,10 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CRntVector_ECoolShinesparkSituation;
     if (name == "base::global::CRntVector<EShinesparkTravellingDirection>")
         return &g_type_CRntVector_EShinesparkTravellingDirection;
+    if (name == "base::global::CRntVector<GUI::CDisplayObjectDef*>")
+        return &g_type_CRntVector_GUI_CDisplayObjectDef_ptr;
+    if (name == "base::global::CRntVector<GUI::CDisplayObjectStateDef*>")
+        return &g_type_CRntVector_GUI_CDisplayObjectStateDef_ptr;
     if (name == "base::global::CRntVector<GUI::CDisplayObjectTrack<base::global::CRntString>::SKey>")
         return &g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey;
     if (name == "base::global::CRntVector<GUI::CDisplayObjectTrack<bool>::SKey>")
@@ -575,6 +613,8 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CRntVector_SLogicPathNode;
     if (name == "base::global::CRntVector<SLogicSubPath>")
         return &g_type_CRntVector_SLogicSubPath;
+    if (name == "base::global::CRntVector<SWorldGraphNode>")
+        return &g_type_CRntVector_SWorldGraphNode;
     if (name == "base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>")
         return &g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef;
     if (name == "base::global::CRntVector<base::animation::CBlendSpaceResource::SBlendTarget>")
@@ -591,8 +631,12 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef;
     if (name == "base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>")
         return &g_type_CRntVector_CRntVector_std_unique_ptr_CKraidSpinningNailsDef;
+    if (name == "base::global::CRntVector<base::global::CStrId>")
+        return &g_type_CRntVector_CStrId;
     if (name == "base::global::CRntVector<base::global::CWeakPtr<game::logic::collision::CCollider>>")
         return &g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider;
+    if (name == "base::global::CRntVector<bool>")
+        return &g_type_CRntVector_bool;
     if (name == "base::global::CRntVector<float32>")
         return &g_type_CRntVector_float32;
     if (name == "base::global::CRntVector<navmesh::CDynamicSmartLinkGroup::SDynamicSmartLinkRulesSet>")
@@ -623,6 +667,8 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_CRntVector_std_unique_ptr_CTentacle;
     if (name == "base::global::CRntVector<std::unique_ptr<CTriggerComponent::SActivationCondition>>")
         return &g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition;
+    if (name == "base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>")
+        return &g_type_CRntVector_std_unique_ptr_CTriggerLogicAction;
     if (name == "base::global::CRntVector<std::unique_ptr<CXParasiteBehavior>>")
         return &g_type_CRntVector_std_unique_ptr_CXParasiteBehavior;
     if (name == "base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>")
@@ -653,6 +699,8 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_type_base_snd_ESndPlayerId;
     if (name == "base::snd::ESndType")
         return &g_type_base_snd_ESndType;
+    if (name == "base::spatial::CAABox")
+        return &g_type_base_spatial_CAABox;
     if (name == "base::spatial::CPolygonCollection2D")
         return &g_type_base_spatial_CPolygonCollection2D;
     if (name == "behaviortree::CParallel::EPolicy")

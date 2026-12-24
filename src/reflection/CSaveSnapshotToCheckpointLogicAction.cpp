@@ -9,28 +9,24 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CSaveSnapshotToCheckpointLogicAction.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CSaveSnapshotToCheckpointLogicAction.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSaveSnapshotToCheckpointLogicAction
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSaveSnapshotToCheckpointLogicAction::refl_AddAttributes(CClass*) {}
 void CSaveSnapshotToCheckpointLogicAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sSnapshotId", offsetof(CSaveSnapshotToCheckpointLogicAction, sSnapshotId), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(CStrId, "sCheckpointKey", offsetof(CSaveSnapshotToCheckpointLogicAction, sCheckpointKey), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x20, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
+    CVariable* field2 = AddReflectedField(cls, CStrId("wpStartPoint", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
+    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
     DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CSaveSnapshotToCheckpointLogicAction, bForce), (DefaultValue, false));
 }
 bool CSaveSnapshotToCheckpointLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }

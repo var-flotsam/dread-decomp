@@ -11,28 +11,24 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCentralUnitWeightedEdges.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CCentralUnitWeightedEdges.h"
-#include "base/reflection/ValueOps.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCentralUnitWeightedEdges
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCentralUnitWeightedEdges::refl_AddAttributes(CClass*) {}
 void CCentralUnitWeightedEdges::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(CCentralUnitWeightedEdges, sId), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("pLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x10, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
+    CVariable* field1 = AddReflectedField(cls, CStrId("pLogicShape", true), &g_type_CGameLink_CActor, 0x10, -1, -1);
+    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
     DREAD_REFLECTED_FIELD(f32, "fFactorToAdd", offsetof(CCentralUnitWeightedEdges, fFactorToAdd), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fFactorToMultiply", offsetof(CCentralUnitWeightedEdges, fFactorToMultiply), (DefaultValue, 1.0f));
 }

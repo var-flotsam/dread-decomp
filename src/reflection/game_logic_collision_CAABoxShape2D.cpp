@@ -24,25 +24,25 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // game::logic::collision::CAABoxShape2D
-base::reflection::CTypedValue fn_7100d5ed18(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d5db88(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d5edcc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d5dd04(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100d5ee80(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100d5de80(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAABoxShape2D_InvokeGetter_v2Min(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAABoxShape2D_DescribeSetter_v2Min(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAABoxShape2D_InvokeGetter_v2Max(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAABoxShape2D_DescribeSetter_v2Max(CFunction* fn, const char* name);
+base::reflection::CTypedValue CAABoxShape2D_InvokeGetter_bOutwardsNormal(void* data, void* object, base::reflection::FunctionArguments* args);
+void CAABoxShape2D_DescribeSetter_bOutwardsNormal(CFunction* fn, const char* name);
 void game::logic::collision::CAABoxShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CAABoxShape2D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_v2Min_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, fn_7100d5ed18);
+    DREAD_REFLECTED_FUNCTION_OF("_v2Min_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, CAABoxShape2D_InvokeGetter_v2Min);
     DREAD_REFLECTED_FUNCTION("_v2Min_SetterFunction")
-        fn_7100d5db88(fn, "_v2Min_SetterFunction");
+        CAABoxShape2D_DescribeSetter_v2Min(fn, "_v2Min_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector2D, "v2Min", (DefaultValue, base::math::CVector2D{-200.0f, -200.0f}), (Description, base::global::CRntString("Min Point")));
-    DREAD_REFLECTED_FUNCTION_OF("_v2Max_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, fn_7100d5edcc);
+    DREAD_REFLECTED_FUNCTION_OF("_v2Max_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, CAABoxShape2D_InvokeGetter_v2Max);
     DREAD_REFLECTED_FUNCTION("_v2Max_SetterFunction")
-        fn_7100d5dd04(fn, "_v2Max_SetterFunction");
+        CAABoxShape2D_DescribeSetter_v2Max(fn, "_v2Max_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector2D, "v2Max", (DefaultValue, base::math::CVector2D{200.0f, 200.0f}), (Description, base::global::CRntString("Max Point")));
-    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d5ee80);
+    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAABoxShape2D_InvokeGetter_bOutwardsNormal);
     DREAD_REFLECTED_FUNCTION("_bOutwardsNormal_SetterFunction")
-        fn_7100d5de80(fn, "_bOutwardsNormal_SetterFunction");
+        CAABoxShape2D_DescribeSetter_bOutwardsNormal(fn, "_bOutwardsNormal_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOutwardsNormal", (DefaultValue, false));
 }
 bool game::logic::collision::CAABoxShape2D::refl_Equals(const void* a, const void* b) { return a == b; }

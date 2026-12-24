@@ -9,34 +9,34 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CLogicShapeComponent.h"
+#include "base/reflection/CPointerType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CLogicShapeComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CLogicShapeComponent
-const base::reflection::CType* fn_7100913068();
-const base::reflection::CType* fn_71009155a8();
-base::reflection::CTypedValue fn_71009158dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100913144(CFunction* fn, const char* name);
+extern template const base::reflection::CType* base::reflection::PointerType<std::unique_ptr<game::logic::collision::CShape>>::Get();
+extern template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::CShape*>::Get();
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CLogicShapeComponent_InvokeAfterShapeDeserialization(void* data, void* object, base::reflection::FunctionArguments* args);
+void CLogicShapeComponent_DescribeIsActorInside(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLogicShapeComponent::refl_AddAttributes(CClass*) {}
 void CLogicShapeComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("pLogicShape", true), fn_7100913068(), 0x30, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("pLogicShape", true), base::reflection::PointerType<std::unique_ptr<game::logic::collision::CShape>>::Get(), 0x30, -1, -1);
     field0->attrs.Add<bool>(base::reflection::attr::SetRenderItemSelectionIdCall(), true);
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "Shape");
     field0->attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    field0->attrs.AddTyped<s64, &fn_71009155a8>(base::reflection::attr::DefaultValue(), 0);
+    field0->attrs.AddTyped<s64, &base::reflection::PointerType<game::logic::collision::CShape*>::Get>(base::reflection::attr::DefaultValue(), 0);
     field0->attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterShapeDeserialization", true));
     DREAD_REFLECTED_FIELD(bool, "bWantsToGenerateNavMeshEdges", offsetof(CLogicShapeComponent, bWantsToGenerateNavMeshEdges), (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("AfterShapeDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_71009158dc);
+    DREAD_REFLECTED_FUNCTION_OF("AfterShapeDeserialization", &g_type_void, ByValue, CLogicShapeComponent_InvokeAfterShapeDeserialization);
     DREAD_REFLECTED_FUNCTION("IsActorInside")
-        fn_7100913144(fn, "IsActorInside");
+        CLogicShapeComponent_DescribeIsActorInside(fn, "IsActorInside");
 }
 bool CLogicShapeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CLogicShapeComponent::refl_Hash() { return -1; }

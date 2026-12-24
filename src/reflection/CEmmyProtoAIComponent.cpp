@@ -9,26 +9,25 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CEmmyProtoAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CEmmyProtoAIComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEmmyProtoAIComponent
-void fn_71004fa958(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71004fd4d8(void* data, void* object, base::reflection::FunctionArguments* args);
+void CEmmyProtoAIComponent_DescribeStandStillFor(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CEmmyProtoAIComponent_InvokeOnPresentationCutsceneEnd(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEmmyProtoAIComponent::refl_AddAttributes(CClass*) {}
 void CEmmyProtoAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sDirtMaterialConstantId", offsetof(CEmmyProtoAIComponent, sDirtMaterialConstantId), (DefaultValue, "vDirtColor"), (Description, "Dirt effect constant id"));
     DREAD_REFLECTED_FUNCTION("StandStillFor")
-        fn_71004fa958(fn, "StandStillFor");
-    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &base::reflection::TypeObject<void>::object, ByValue, fn_71004fd4d8);
+        CEmmyProtoAIComponent_DescribeStandStillFor(fn, "StandStillFor");
+    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &g_type_void, ByValue, CEmmyProtoAIComponent_InvokeOnPresentationCutsceneEnd);
 }
 bool CEmmyProtoAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyProtoAIComponent::refl_Hash() { return -1; }

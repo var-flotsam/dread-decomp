@@ -9,26 +9,25 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CPoisonFlyAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CPoisonFlyAIComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CPoisonFlyAIComponent
-base::reflection::CTypedValue fn_7100639afc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100639960(CFunction* fn);
-base::reflection::CTypedValue fn_7100639bc8(void* data, void* object, base::reflection::FunctionArguments* args);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CPoisonFlyAIComponent_InvokeAddAttackOffset(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_float_float(CFunction* fn);
+base::reflection::CTypedValue CPoisonFlyAIComponent_InvokeStopAddingAttackOffsets(void* data, void* object, base::reflection::FunctionArguments* args);
 void CPoisonFlyAIComponent::refl_AddAttributes(CClass*) {}
 void CPoisonFlyAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddAttackOffset") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddAttackOffset", &base::reflection::TypeObject<void>::object, ByValue, fn_7100639afc);
-        fn_7100639960(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddAttackOffset", &g_type_void, ByValue, CPoisonFlyAIComponent_InvokeAddAttackOffset);
+        CFunction_AddParameters_float_float(fn);
     }
-    DREAD_REFLECTED_FUNCTION_OF("StopAddingAttackOffsets", &base::reflection::TypeObject<void>::object, ByValue, fn_7100639bc8);
+    DREAD_REFLECTED_FUNCTION_OF("StopAddingAttackOffsets", &g_type_void, ByValue, CPoisonFlyAIComponent_InvokeStopAddingAttackOffsets);
 }
 bool CPoisonFlyAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CPoisonFlyAIComponent::refl_Hash() { return -1; }

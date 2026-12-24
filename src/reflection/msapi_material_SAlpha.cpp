@@ -20,7 +20,6 @@ using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
 using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "reflected/msapi/material/CMaterial.h"
 #include "reflected/msapi/material/SAlpha.h"
 #include "reflected/msapi/material/SBlend.h"
@@ -30,8 +29,6 @@ using base::reflection::Destroy;
 #include "reflected/msapi/material/SStage.h"
 #include "reflected/msapi/material/SStencil.h"
 #include "reflected/msapi/material/STexture.h"
-namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<char>::Get();
 
 // msapi::material::SAlpha
@@ -248,6 +245,7 @@ const base::reflection::CClass* msapi::material::SFill::refl_GetDynamicClass() c
 #pragma GCC diagnostic pop
 
 // msapi::material::SConstant
+extern base::reflection::CType g_type_base_serialization_EPersistence;
 const base::reflection::CType* fn_7100008500();
 namespace msapi::material::SConstant {
 void refl_AddAttributes(CClass* cls) {

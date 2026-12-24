@@ -22,22 +22,22 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CComponent
-base::reflection::CTypedValue fn_71010c57bc(void* data, void* object, base::reflection::FunctionArguments* args);
-base::reflection::CTypedValue fn_71010c580c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010c2d24(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71010c58b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71010c2ea0(CFunction* fn, const char* name);
+base::reflection::CTypedValue CComponent_InvokeGetter_bEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue CComponent_InvokeGetter_bWantsEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CComponent_DescribeSetter_bWantsEnabled(CFunction* fn, const char* name);
+base::reflection::CTypedValue CComponent_InvokeGetter_bUseDefaultValues(void* data, void* object, base::reflection::FunctionArguments* args);
+void CComponent_DescribeSetter_bUseDefaultValues(CFunction* fn, const char* name);
 void CComponent::refl_AddAttributes(CClass*) {}
 void CComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010c57bc);
+    DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CComponent_InvokeGetter_bEnabled);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bEnabled", (DefaultValue, true), (Persistence, 0), (EditorVisible, false), (Description, base::global::CRntString("Enabled?")));
-    DREAD_REFLECTED_FUNCTION_OF("_bWantsEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010c580c);
+    DREAD_REFLECTED_FUNCTION_OF("_bWantsEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CComponent_InvokeGetter_bWantsEnabled);
     DREAD_REFLECTED_FUNCTION("_bWantsEnabled_SetterFunction")
-        fn_71010c2d24(fn, "_bWantsEnabled_SetterFunction");
+        CComponent_DescribeSetter_bWantsEnabled(fn, "_bWantsEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bWantsEnabled", (DefaultValue, true), (Description, base::global::CRntString("States if the component should be enabled at the begining")));
-    DREAD_REFLECTED_FUNCTION_OF("_bUseDefaultValues_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010c58b4);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseDefaultValues_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CComponent_InvokeGetter_bUseDefaultValues);
     DREAD_REFLECTED_FUNCTION("_bUseDefaultValues_SetterFunction")
-        fn_71010c2ea0(fn, "_bUseDefaultValues_SetterFunction");
+        CComponent_DescribeSetter_bUseDefaultValues(fn, "_bUseDefaultValues_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseDefaultValues", (DefaultValue, true), (Description, base::global::CRntString("Use charclass values instead of specific values")));
 }
 bool CComponent::refl_Equals(const void*, const void*) { return false; }

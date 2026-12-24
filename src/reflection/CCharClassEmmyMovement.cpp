@@ -20,343 +20,343 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassEmmyMovement
-base::reflection::CTypedValue fn_710052d8f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100527ee0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052d9f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052805c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052daf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005281d8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052dbf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100528354(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052dcf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005284d0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052ddf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052864c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052def8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005287c8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052dff8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100528944(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e0f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100528ac0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e1f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100528c3c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e2f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100528db8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e3f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100528f34(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e4f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005290b0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e5f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052922c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e6f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005293a8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e7f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100529524(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e8f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71005296a0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052e9f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052981c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052eaf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100529998(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052ebf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100529b14(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052ecf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100529c90(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052edf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100529e0c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052eef8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100529f88(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052eff8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a104(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f0f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a280(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f1f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a3fc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f2f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a578(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f3f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a6f4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f4f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a870(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f5f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052a9ec(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f6f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052ab68(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f7f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052ace4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f8f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052ae60(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052f9f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052afdc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052faf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052b158(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052fbf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052b2d4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052fcf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052b450(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052fdf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052b5cc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052fef8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052b748(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710052fff8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052b8c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005300f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052ba40(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005301f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052bbbc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005302f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052bd38(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005303f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052beb4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005304f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c030(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005305f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c1ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005306f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c328(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005307f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c4a4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005308f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c620(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71005309f8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c79c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100530af8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052c918(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100530bf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052ca94(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100530cf8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052cc10(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100530df8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052cd8c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100530ef8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052cf08(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100530ff8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710052d084(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelBackEndAnim(CFunction* fn, const char* name);
 void CCharClassEmmyMovement::refl_AddAttributes(CClass*) {}
 void CCharClassEmmyMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052d8f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpRelaxAnim_SetterFunction")
-        fn_7100527ee0(fn, "_m_sWalkingWallUpRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpRelaxAnim(fn, "_m_sWalkingWallUpRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052d9f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontAnim_SetterFunction")
-        fn_710052805c(fn, "_m_sWalkingWallUpFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpFrontAnim(fn, "_m_sWalkingWallUpFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052daf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackAnim_SetterFunction")
-        fn_71005281d8(fn, "_m_sWalkingWallUpBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpBackAnim(fn, "_m_sWalkingWallUpBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dbf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontInitAnim_SetterFunction")
-        fn_7100528354(fn, "_m_sWalkingWallUpFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpFrontInitAnim(fn, "_m_sWalkingWallUpFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dcf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackInitAnim_SetterFunction")
-        fn_71005284d0(fn, "_m_sWalkingWallUpBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpBackInitAnim(fn, "_m_sWalkingWallUpBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ddf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontEndAnim_SetterFunction")
-        fn_710052864c(fn, "_m_sWalkingWallUpFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpFrontEndAnim(fn, "_m_sWalkingWallUpFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052def8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackEndAnim_SetterFunction")
-        fn_71005287c8(fn, "_m_sWalkingWallUpBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpBackEndAnim(fn, "_m_sWalkingWallUpBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dff8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownRelaxAnim_SetterFunction")
-        fn_7100528944(fn, "_m_sWalkingWallDownRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownRelaxAnim(fn, "_m_sWalkingWallDownRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e0f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontAnim_SetterFunction")
-        fn_7100528ac0(fn, "_m_sWalkingWallDownFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownFrontAnim(fn, "_m_sWalkingWallDownFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e1f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackAnim_SetterFunction")
-        fn_7100528c3c(fn, "_m_sWalkingWallDownBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownBackAnim(fn, "_m_sWalkingWallDownBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e2f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontInitAnim_SetterFunction")
-        fn_7100528db8(fn, "_m_sWalkingWallDownFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownFrontInitAnim(fn, "_m_sWalkingWallDownFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e3f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackInitAnim_SetterFunction")
-        fn_7100528f34(fn, "_m_sWalkingWallDownBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownBackInitAnim(fn, "_m_sWalkingWallDownBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e4f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontEndAnim_SetterFunction")
-        fn_71005290b0(fn, "_m_sWalkingWallDownFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownFrontEndAnim(fn, "_m_sWalkingWallDownFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e5f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackEndAnim_SetterFunction")
-        fn_710052922c(fn, "_m_sWalkingWallDownBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownBackEndAnim(fn, "_m_sWalkingWallDownBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e6f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilRelaxAnim_SetterFunction")
-        fn_71005293a8(fn, "_m_sWalkingCeilRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilRelaxAnim(fn, "_m_sWalkingCeilRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e7f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontAnim_SetterFunction")
-        fn_7100529524(fn, "_m_sWalkingCeilFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilFrontAnim(fn, "_m_sWalkingCeilFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e8f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackAnim_SetterFunction")
-        fn_71005296a0(fn, "_m_sWalkingCeilBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilBackAnim(fn, "_m_sWalkingCeilBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e9f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontInitAnim_SetterFunction")
-        fn_710052981c(fn, "_m_sWalkingCeilFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilFrontInitAnim(fn, "_m_sWalkingCeilFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eaf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackInitAnim_SetterFunction")
-        fn_7100529998(fn, "_m_sWalkingCeilBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilBackInitAnim(fn, "_m_sWalkingCeilBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ebf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontEndAnim_SetterFunction")
-        fn_7100529b14(fn, "_m_sWalkingCeilFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilFrontEndAnim(fn, "_m_sWalkingCeilFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ecf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackEndAnim_SetterFunction")
-        fn_7100529c90(fn, "_m_sWalkingCeilBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilBackEndAnim(fn, "_m_sWalkingCeilBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052edf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolRelaxAnim_SetterFunction")
-        fn_7100529e0c(fn, "_m_sWalkingPatrolRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolRelaxAnim(fn, "_m_sWalkingPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eef8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontAnim_SetterFunction")
-        fn_7100529f88(fn, "_m_sWalkingPatrolFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolFrontAnim(fn, "_m_sWalkingPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eff8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackAnim_SetterFunction")
-        fn_710052a104(fn, "_m_sWalkingPatrolBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolBackAnim(fn, "_m_sWalkingPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f0f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontInitAnim_SetterFunction")
-        fn_710052a280(fn, "_m_sWalkingPatrolFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolFrontInitAnim(fn, "_m_sWalkingPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f1f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackInitAnim_SetterFunction")
-        fn_710052a3fc(fn, "_m_sWalkingPatrolBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolBackInitAnim(fn, "_m_sWalkingPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f2f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontEndAnim_SetterFunction")
-        fn_710052a578(fn, "_m_sWalkingPatrolFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolFrontEndAnim(fn, "_m_sWalkingPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f3f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingPatrolBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackEndAnim_SetterFunction")
-        fn_710052a6f4(fn, "_m_sWalkingPatrolBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingPatrolBackEndAnim(fn, "_m_sWalkingPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f4f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction")
-        fn_710052a870(fn, "_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolRelaxAnim(fn, "_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f5f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontAnim_SetterFunction")
-        fn_710052a9ec(fn, "_m_sWalkingWallUpPatrolFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolFrontAnim(fn, "_m_sWalkingWallUpPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f6f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackAnim_SetterFunction")
-        fn_710052ab68(fn, "_m_sWalkingWallUpPatrolBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolBackAnim(fn, "_m_sWalkingWallUpPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f7f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction")
-        fn_710052ace4(fn, "_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolFrontInitAnim(fn, "_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f8f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction")
-        fn_710052ae60(fn, "_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolBackInitAnim(fn, "_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f9f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction")
-        fn_710052afdc(fn, "_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolFrontEndAnim(fn, "_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052faf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallUpPatrolBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction")
-        fn_710052b158(fn, "_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallUpPatrolBackEndAnim(fn, "_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fbf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction")
-        fn_710052b2d4(fn, "_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolRelaxAnim(fn, "_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fcf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontAnim_SetterFunction")
-        fn_710052b450(fn, "_m_sWalkingWallDownPatrolFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolFrontAnim(fn, "_m_sWalkingWallDownPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fdf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackAnim_SetterFunction")
-        fn_710052b5cc(fn, "_m_sWalkingWallDownPatrolBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolBackAnim(fn, "_m_sWalkingWallDownPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fef8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction")
-        fn_710052b748(fn, "_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolFrontInitAnim(fn, "_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fff8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction")
-        fn_710052b8c4(fn, "_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolBackInitAnim(fn, "_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005300f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction")
-        fn_710052ba40(fn, "_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolFrontEndAnim(fn, "_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005301f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingWallDownPatrolBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction")
-        fn_710052bbbc(fn, "_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingWallDownPatrolBackEndAnim(fn, "_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005302f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolRelaxAnim_SetterFunction")
-        fn_710052bd38(fn, "_m_sWalkingCeilPatrolRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolRelaxAnim(fn, "_m_sWalkingCeilPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005303f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontAnim_SetterFunction")
-        fn_710052beb4(fn, "_m_sWalkingCeilPatrolFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolFrontAnim(fn, "_m_sWalkingCeilPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005304f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackAnim_SetterFunction")
-        fn_710052c030(fn, "_m_sWalkingCeilPatrolBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolBackAnim(fn, "_m_sWalkingCeilPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005305f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction")
-        fn_710052c1ac(fn, "_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolFrontInitAnim(fn, "_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005306f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackInitAnim_SetterFunction")
-        fn_710052c328(fn, "_m_sWalkingCeilPatrolBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolBackInitAnim(fn, "_m_sWalkingCeilPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005307f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction")
-        fn_710052c4a4(fn, "_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolFrontEndAnim(fn, "_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005308f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingCeilPatrolBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackEndAnim_SetterFunction")
-        fn_710052c620(fn, "_m_sWalkingCeilPatrolBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingCeilPatrolBackEndAnim(fn, "_m_sWalkingCeilPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005309f8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelRelaxAnim_SetterFunction")
-        fn_710052c79c(fn, "_m_sWalkingTunnelRelaxAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelRelaxAnim(fn, "_m_sWalkingTunnelRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530af8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontAnim_SetterFunction")
-        fn_710052c918(fn, "_m_sWalkingTunnelFrontAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelFrontAnim(fn, "_m_sWalkingTunnelFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530bf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackAnim_SetterFunction")
-        fn_710052ca94(fn, "_m_sWalkingTunnelBackAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelBackAnim(fn, "_m_sWalkingTunnelBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530cf8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontInitAnim_SetterFunction")
-        fn_710052cc10(fn, "_m_sWalkingTunnelFrontInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelFrontInitAnim(fn, "_m_sWalkingTunnelFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530df8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackInitAnim_SetterFunction")
-        fn_710052cd8c(fn, "_m_sWalkingTunnelBackInitAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelBackInitAnim(fn, "_m_sWalkingTunnelBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530ef8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontEndAnim_SetterFunction")
-        fn_710052cf08(fn, "_m_sWalkingTunnelFrontEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelFrontEndAnim(fn, "_m_sWalkingTunnelFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530ff8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEmmyMovement_InvokeGetter_m_sWalkingTunnelBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackEndAnim_SetterFunction")
-        fn_710052d084(fn, "_m_sWalkingTunnelBackEndAnim_SetterFunction");
+        CCharClassEmmyMovement_DescribeSetter_m_sWalkingTunnelBackEndAnim(fn, "_m_sWalkingTunnelBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
 }
 bool CCharClassEmmyMovement::refl_Equals(const void*, const void*) { return false; }

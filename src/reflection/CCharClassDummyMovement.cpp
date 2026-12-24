@@ -19,13 +19,13 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassDummyMovement
-base::reflection::CTypedValue fn_710078ef60(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710078ed14(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassDummyMovement_InvokeGetter_m_bCanFall(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassDummyMovement_DescribeSetter_m_bCanFall(CFunction* fn, const char* name);
 void CCharClassDummyMovement::refl_AddAttributes(CClass*) {}
 void CCharClassDummyMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710078ef60);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassDummyMovement_InvokeGetter_m_bCanFall);
     DREAD_REFLECTED_FUNCTION("_m_bCanFall_SetterFunction")
-        fn_710078ed14(fn, "_m_bCanFall_SetterFunction");
+        CCharClassDummyMovement_DescribeSetter_m_bCanFall(fn, "_m_bCanFall_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCanFall", (DefaultValue, true), (Description, "Can Fall"));
 }
 bool CCharClassDummyMovement::refl_Equals(const void*, const void*) { return false; }

@@ -21,83 +21,83 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CSmartObjectComponent
-base::reflection::CTypedValue fn_7100a04d10(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a01964(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a04e10(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a01ae0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a04f10(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a01c5c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a05010(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a01dd8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a05110(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a01f54(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a051b8(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a020d0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100a05260(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100a0224c(CFunction* fn, const char* name);
-void fn_7100a023c8(CFunction* fn, const char* name);
-void fn_7100a02540(CFunction* fn, const char* name);
-void fn_7100a025f4(CFunction* fn, const char* name);
-void fn_7100a026a8(CFunction* fn, const char* name);
-void fn_7100a0275c(CFunction* fn, const char* name);
-void fn_7100a02810(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_sOnUseStart(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_sOnUseStart(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_sOnUseFailure(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_sOnUseFailure(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_sOnUseSuccess(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_sOnUseSuccess(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_sUsableEntity(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_sUsableEntity(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_sDefaultUseAction(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_sDefaultUseAction(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_sDefaultAbortAction(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_sDefaultAbortAction(CFunction* fn, const char* name);
+base::reflection::CTypedValue CSmartObjectComponent_InvokeGetter_m_bStartEnabled(void* data, void* object, base::reflection::FunctionArguments* args);
+void CSmartObjectComponent_DescribeSetter_m_bStartEnabled(CFunction* fn, const char* name);
+void CSmartObjectComponent_DescribeOnLevelChangeUse(CFunction* fn, const char* name);
+void CSmartObjectComponent_DescribeSetUseState(CFunction* fn, const char* name);
+void CSmartObjectComponent_DescribeOnUseAccepted(CFunction* fn, const char* name);
+void CSmartObjectComponent_DescribeOnUseDeclined(CFunction* fn, const char* name);
+void CSmartObjectComponent_DescribeOnUseContinued(CFunction* fn, const char* name);
+void CSmartObjectComponent_DescribeRefreshUsableEntity(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSmartObjectComponent::refl_AddAttributes(CClass*) {}
 void CSmartObjectComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sOnUseStart_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a04d10);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sOnUseStart_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSmartObjectComponent_InvokeGetter_m_sOnUseStart);
     DREAD_REFLECTED_FUNCTION("_m_sOnUseStart_SetterFunction")
-        fn_7100a01964(fn, "_m_sOnUseStart_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_sOnUseStart(fn, "_m_sOnUseStart_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sOnUseStart", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sOnUseFailure_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a04e10);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sOnUseFailure_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSmartObjectComponent_InvokeGetter_m_sOnUseFailure);
     DREAD_REFLECTED_FUNCTION("_m_sOnUseFailure_SetterFunction")
-        fn_7100a01ae0(fn, "_m_sOnUseFailure_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_sOnUseFailure(fn, "_m_sOnUseFailure_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sOnUseFailure", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sOnUseSuccess_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a04f10);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sOnUseSuccess_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSmartObjectComponent_InvokeGetter_m_sOnUseSuccess);
     DREAD_REFLECTED_FUNCTION("_m_sOnUseSuccess_SetterFunction")
-        fn_7100a01c5c(fn, "_m_sOnUseSuccess_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_sOnUseSuccess(fn, "_m_sOnUseSuccess_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sOnUseSuccess", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sUsableEntity_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a05010);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sUsableEntity_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSmartObjectComponent_InvokeGetter_m_sUsableEntity);
     DREAD_REFLECTED_FUNCTION("_m_sUsableEntity_SetterFunction")
-        fn_7100a01dd8(fn, "_m_sUsableEntity_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_sUsableEntity(fn, "_m_sUsableEntity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sUsableEntity", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultUseAction_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a05110);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultUseAction_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSmartObjectComponent_InvokeGetter_m_sDefaultUseAction);
     DREAD_REFLECTED_FUNCTION("_m_sDefaultUseAction_SetterFunction")
-        fn_7100a01f54(fn, "_m_sDefaultUseAction_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_sDefaultUseAction(fn, "_m_sDefaultUseAction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDefaultUseAction", (DefaultValue, CStrId("useinit", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultAbortAction_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100a051b8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultAbortAction_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CSmartObjectComponent_InvokeGetter_m_sDefaultAbortAction);
     DREAD_REFLECTED_FUNCTION("_m_sDefaultAbortAction_SetterFunction")
-        fn_7100a020d0(fn, "_m_sDefaultAbortAction_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_sDefaultAbortAction(fn, "_m_sDefaultAbortAction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDefaultAbortAction", (DefaultValue, CStrId("useabort", true)));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bStartEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100a05260);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bStartEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSmartObjectComponent_InvokeGetter_m_bStartEnabled);
     DREAD_REFLECTED_FUNCTION("_m_bStartEnabled_SetterFunction")
-        fn_7100a0224c(fn, "_m_bStartEnabled_SetterFunction");
+        CSmartObjectComponent_DescribeSetter_m_bStartEnabled(fn, "_m_bStartEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bStartEnabled", (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fInterpolationTime", offsetof(CSmartObjectComponent, fInterpolationTime), (DefaultValue, 1.0f), (Description, "Interpolation time"));
     DREAD_REFLECTED_FUNCTION("OnLevelChangeUse")
-        fn_7100a023c8(fn, "OnLevelChangeUse");
+        CSmartObjectComponent_DescribeOnLevelChangeUse(fn, "OnLevelChangeUse");
     DREAD_REFLECTED_FUNCTION("SetUseState") {
-        fn_7100a02540(fn, "SetUseState");
+        CSmartObjectComponent_DescribeSetUseState(fn, "SetUseState");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Use State"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("OnUseAccepted") {
-        fn_7100a025f4(fn, "OnUseAccepted");
+        CSmartObjectComponent_DescribeOnUseAccepted(fn, "OnUseAccepted");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Use Accepted"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("OnUseDeclined") {
-        fn_7100a026a8(fn, "OnUseDeclined");
+        CSmartObjectComponent_DescribeOnUseDeclined(fn, "OnUseDeclined");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Use Declined"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("OnUseContinued") {
-        fn_7100a0275c(fn, "OnUseContinued");
+        CSmartObjectComponent_DescribeOnUseContinued(fn, "OnUseContinued");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Use Continued"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("RefreshUsableEntity") {
-        fn_7100a02810(fn, "RefreshUsableEntity");
+        CSmartObjectComponent_DescribeRefreshUsableEntity(fn, "RefreshUsableEntity");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Refresh Usable Entity"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }

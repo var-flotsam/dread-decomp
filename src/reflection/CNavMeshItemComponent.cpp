@@ -9,53 +9,48 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CNavMeshItemComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CNavMeshItemComponent.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-class CEntity;
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object asm("g_unk_71727b6630");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CNavMeshItemComponent
-void fn_71009be10c(CFunction* fn, const char* name);
-void fn_71009be288(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009c29f0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100500260(CFunction* fn);
-base::reflection::CTypedValue fn_71009c2b04(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009be404(CFunction* fn, const char* name);
-void fn_71009be580(CFunction* fn, const char* name);
-void fn_71009be6fc(CFunction* fn, const char* name);
+void CNavMeshItemComponent_DescribeAddDefaultCollider(CFunction* fn, const char* name);
+void CNavMeshItemComponent_DescribeCreateStage(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
+base::reflection::CTypedValue CNavMeshItemComponent_InvokeAddStageCollider(void* data, void* object, base::reflection::FunctionArguments* args);
+void CFunction_AddParameters_CStrId_CStrId(CFunction* fn);
+base::reflection::CTypedValue CNavMeshItemComponent_InvokeSetStageSide(void* data, void* object, base::reflection::FunctionArguments* args);
+void CNavMeshItemComponent_DescribeChangeStage(CFunction* fn, const char* name);
+void CNavMeshItemComponent_DescribeOverrideInitialStage(CFunction* fn, const char* name);
+void CNavMeshItemComponent_DescribeSetStage(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
 void CNavMeshItemComponent::refl_AddAttributes(CClass*) {}
 void CNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDefaultCollider")
-        fn_71009be10c(fn, "AddDefaultCollider");
+        CNavMeshItemComponent_DescribeAddDefaultCollider(fn, "AddDefaultCollider");
     DREAD_REFLECTED_FUNCTION("CreateStage")
-        fn_71009be288(fn, "CreateStage");
+        CNavMeshItemComponent_DescribeCreateStage(fn, "CreateStage");
     DREAD_REFLECTED_FUNCTION("AddStageCollider") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageCollider", &base::reflection::TypeObject<void>::object, ByValue, fn_71009c29f0);
-        fn_7100500260(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageCollider", &g_type_void, ByValue, CNavMeshItemComponent_InvokeAddStageCollider);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
     DREAD_REFLECTED_FUNCTION("SetStageSide") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetStageSide", &base::reflection::TypeObject<void>::object, ByValue, fn_71009c2b04);
-        fn_7100500260(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetStageSide", &g_type_void, ByValue, CNavMeshItemComponent_InvokeSetStageSide);
+        CFunction_AddParameters_CStrId_CStrId(fn);
     }
     DREAD_REFLECTED_FUNCTION("ChangeStage")
-        fn_71009be404(fn, "ChangeStage");
+        CNavMeshItemComponent_DescribeChangeStage(fn, "ChangeStage");
     DREAD_REFLECTED_FUNCTION("OverrideInitialStage")
-        fn_71009be580(fn, "OverrideInitialStage");
+        CNavMeshItemComponent_DescribeOverrideInitialStage(fn, "OverrideInitialStage");
     DREAD_REFLECTED_FUNCTION("SetStage")
-        fn_71009be6fc(fn, "SetStage");
-    CVariable* field0 = AddReflectedField(cls, CStrId("tForbiddenEdgesSpawnPoints", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x188, -1, -1);
+        CNavMeshItemComponent_DescribeSetStage(fn, "SetStage");
+    CVariable* field0 = AddReflectedField(cls, CStrId("tForbiddenEdgesSpawnPoints", true), &g_type_CRntVector_CGameLink_CEntity, 0x188, -1, -1);
     field0->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Spawn points to set forbidden edges"));
-    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
 }
 bool CNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CNavMeshItemComponent::refl_Hash() { return -1; }

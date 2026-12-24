@@ -20,16 +20,16 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassLightingComponent
-base::reflection::CTypedValue fn_71008e8694(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71008e70f4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassLightingComponent_InvokeGetter_bOverrideDisableInEditor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassLightingComponent_DescribeSetter_bOverrideDisableInEditor(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassLightingComponent::refl_AddAttributes(CClass*) {}
 void CCharClassLightingComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sLightsDefPath", offsetof(CCharClassLightingComponent, sLightsDefPath));
-    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008e8694);
+    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassLightingComponent_InvokeGetter_bOverrideDisableInEditor);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
-        fn_71008e70f4(fn, "_bOverrideDisableInEditor_SetterFunction");
+        CCharClassLightingComponent_DescribeSetter_bOverrideDisableInEditor(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));
 }
 bool CCharClassLightingComponent::refl_Equals(const void*, const void*) { return false; }

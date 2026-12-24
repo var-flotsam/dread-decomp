@@ -9,30 +9,24 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CXParasiteGoTransformBehavior.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-#include "base/reflection/TypeObject.h"
-#include "reflected/CXParasiteGoTransformBehavior.h"
-template <class T> struct CGameLink;
-class CActor;
-template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-template <class> class CGameLink;
-namespace base::global { template <class> class CRntVector; }
-template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object asm("g_unk_717269bf08");
-namespace SLinkType { enum class ELinkType : u32; }
-template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CXParasiteGoTransformBehavior
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_SLinkType_ELinkType;
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 void CXParasiteGoTransformBehavior::refl_AddAttributes(CClass*) {}
 void CXParasiteGoTransformBehavior::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpFromSpawnPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x20, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
-    CVariable* field1 = AddReflectedField(cls, CStrId("tToSpawnPoints", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x60, -1, -1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpFromSpawnPoint", true), &g_type_CGameLink_CActor, 0x20, -1, -1);
+    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
+    CVariable* field1 = AddReflectedField(cls, CStrId("tToSpawnPoints", true), &g_type_CRntVector_CGameLink_CActor, 0x60, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
 }
 bool CXParasiteGoTransformBehavior::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CXParasiteGoTransformBehavior::refl_Hash() { return -1; }

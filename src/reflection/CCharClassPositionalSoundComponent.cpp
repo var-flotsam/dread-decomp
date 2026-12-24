@@ -19,13 +19,13 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassPositionalSoundComponent
-base::reflection::CTypedValue fn_7100795488(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100795238(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassPositionalSoundComponent_InvokeGetter_bOverrideDisableInEditor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassPositionalSoundComponent_DescribeSetter_bOverrideDisableInEditor(CFunction* fn, const char* name);
 void CCharClassPositionalSoundComponent::refl_AddAttributes(CClass*) {}
 void CCharClassPositionalSoundComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100795488);
+    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassPositionalSoundComponent_InvokeGetter_bOverrideDisableInEditor);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
-        fn_7100795238(fn, "_bOverrideDisableInEditor_SetterFunction");
+        CCharClassPositionalSoundComponent_DescribeSetter_bOverrideDisableInEditor(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));
 }
 bool CCharClassPositionalSoundComponent::refl_Equals(const void*, const void*) { return false; }

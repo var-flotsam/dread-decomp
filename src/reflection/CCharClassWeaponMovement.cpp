@@ -23,30 +23,30 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassWeaponMovement
-base::reflection::CTypedValue fn_7100ab3a44(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100ab342c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100ab3af0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100ab35a8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100ab3bb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100ab3724(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassWeaponMovement_InvokeGetter_m_sDamageID(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassWeaponMovement_DescribeSetter_m_sDamageID(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassWeaponMovement_InvokeGetter_m_sDamageSource(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassWeaponMovement_DescribeSetter_m_sDamageSource(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassWeaponMovement_InvokeGetter_sCollisionMask(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassWeaponMovement_DescribeSetter_sCollisionMask(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassWeaponMovement::refl_AddAttributes(CClass*) {}
 void CCharClassWeaponMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageID_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, fn_7100ab3a44);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageID_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, CCharClassWeaponMovement_InvokeGetter_m_sDamageID);
     DREAD_REFLECTED_FUNCTION("_m_sDamageID_SetterFunction")
-        fn_7100ab342c(fn, "_m_sDamageID_SetterFunction");
+        CCharClassWeaponMovement_DescribeSetter_m_sDamageID(fn, "_m_sDamageID_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageID");
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, fn_7100ab3af0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, CCharClassWeaponMovement_InvokeGetter_m_sDamageSource);
     DREAD_REFLECTED_FUNCTION("_m_sDamageSource_SetterFunction")
-        fn_7100ab35a8(fn, "_m_sDamageSource_SetterFunction");
+        CCharClassWeaponMovement_DescribeSetter_m_sDamageSource(fn, "_m_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource");
     DREAD_REFLECTED_FIELD_OF("EDamageType", "eDamageType", offsetof(CCharClassWeaponMovement, eDamageType), (DefaultValue, EDamageType::UNKNOWN), (Description, base::global::CRntString("")));
     DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassWeaponMovement, eDamageStrength), (DefaultValue, EDamageStrength::DEFAULT), (Description, base::global::CRntString("")));
     DREAD_REFLECTED_FIELD(f32, "fSpeed", offsetof(CCharClassWeaponMovement, fSpeed), (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_sCollisionMask_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100ab3bb4);
+    DREAD_REFLECTED_FUNCTION_OF("_sCollisionMask_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassWeaponMovement_InvokeGetter_sCollisionMask);
     DREAD_REFLECTED_FUNCTION("_sCollisionMask_SetterFunction")
-        fn_7100ab3724(fn, "_sCollisionMask_SetterFunction");
+        CCharClassWeaponMovement_DescribeSetter_sCollisionMask(fn, "_sCollisionMask_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollisionMask", (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bWantsProcessBreakableTileHit", offsetof(CCharClassWeaponMovement, bWantsProcessBreakableTileHit), (DefaultValue, true));
     DREAD_REFLECTED_FIELD_OF("EForcedDamageMode", "eForcedDamageMode", offsetof(CCharClassWeaponMovement, eForcedDamageMode), (DefaultValue, EForcedDamageMode::NOT_FORCED));

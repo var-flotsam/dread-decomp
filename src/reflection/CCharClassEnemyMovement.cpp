@@ -24,357 +24,357 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CCharClassEnemyMovement
-base::reflection::CTypedValue fn_7100965124(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095f1d4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009651b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095f350(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009652b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095f4cc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009653b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095f648(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009654b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095f7c4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009655b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095f940(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009656b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095fabc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009657b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095fc38(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009658b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095fdb4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009659b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710095ff30(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100965ab4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009600ac(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100965bb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960228(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100965cb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009603a4(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100965db4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960520(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100965eb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710096069c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100965fb4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960818(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009660b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960994(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009661b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960b10(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009662b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960c8c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009663b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960e08(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009664b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100960f84(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009665b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100961100(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009666b4(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710096127c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966744(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009613f8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966830(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100961574(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096691c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009616f0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966a1c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710096186c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966b1c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009619e8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966c1c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100961b64(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966cac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100961ce0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966d3c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100961e5c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966dcc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100961fd8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966e5c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100962154(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966eec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009622d0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100966f7c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710096244c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967068(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009625c8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967154(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100962744(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967240(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009628c0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096732c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100962a3c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009673bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100962bb8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009674bc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100962d34(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096754c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100962eb0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096764c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710096302c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009676dc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009631a8(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096776c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963324(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009677fc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009634a0(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096788c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_710096361c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_710096791c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963798(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_71009679ac(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963914(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967a3c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963a90(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967acc(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963c0c(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967b5c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963d88(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967bec(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100963f04(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967c7c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100964080(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967d0c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009641fc(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967d9c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100964378(CFunction* fn, const char* name);
-base::reflection::CTypedValue fn_7100967e2c(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_71009644f4(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bCanFall(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bCanFall(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sIdleAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sIdleAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkingBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingFrontAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingBackAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingUpAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingDownAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingFrontInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingBackInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingUpInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingDownInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingFrontEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingBackEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingUpEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sFlyingDownEndAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownEndAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fFlyingStateChangeBlendTime(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingStateChangeBlendTime(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fFlyingUpStartAng(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingUpStartAng(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fFlyingDownStartAng(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingDownStartAng(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sSideRelaxAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sSideRelaxAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sSideWalkAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sSideWalkAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sSideWalkInitAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sSideWalkInitAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_iNumScenarioCollisionSteps(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_iNumScenarioCollisionSteps(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bOnLastCollisionStepHitResetTickVelocities(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bOnLastCollisionStepHitResetTickVelocities(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bUseCurrentScenarioCollisionScene(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseCurrentScenarioCollisionScene(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bRotateWhenMoving(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bRotateWhenMoving(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fMinSpeedToRotate(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fMinSpeedToRotate(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fMaxSpeedToRotate(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxSpeedToRotate(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fMaxAngleRotationY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxAngleRotationY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fDefaultAngleRotationY(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fDefaultAngleRotationY(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fMaxAngleRotationZ(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxAngleRotationZ(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fDefaultAngleRotationZ(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fDefaultAngleRotationZ(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fSpeedToRotateFallingFromPath(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fSpeedToRotateFallingFromPath(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkUpAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkUpAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fWalkUpExitBlend(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fWalkUpExitBlend(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_sWalkDownAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_sWalkDownAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fWalkDownExitBlend(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fWalkDownExitBlend(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fStickyDistanceToAnticipateCornerAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fStickyDistanceToAnticipateCornerAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fStickyDistanceToQuitCornerAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fStickyDistanceToQuitCornerAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bUseDistanceModeToChangeCornerAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseDistanceModeToChangeCornerAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bSynchronizeUpAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bSynchronizeUpAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bSynchronizeDownAnim(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bSynchronizeDownAnim(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fFlyingAngleAccumulativeInterpolationSpeedFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fFlyingAngleAccumulativeInterpolationSpeedFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bInPathMode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bInPathMode(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fMaxDistanceToExecuteRule(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fMaxDistanceToExecuteRule(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bUseBreakableTileBlockerCollidersOnSmartLink(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bUseBreakableTileBlockerCollidersOnSmartLink(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_fSupportedOnFloorTolerance(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_fSupportedOnFloorTolerance(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bBipedMode(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bBipedMode(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bRelocateOnFrozen(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bRelocateOnFrozen(CFunction* fn, const char* name);
+base::reflection::CTypedValue CCharClassEnemyMovement_InvokeGetter_m_bForceNextTransformCharClassScale(void* data, void* object, base::reflection::FunctionArguments* args);
+void CCharClassEnemyMovement_DescribeSetter_m_bForceNextTransformCharClassScale(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEnemyMovement::refl_AddAttributes(CClass*) {}
 void CCharClassEnemyMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100965124);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bCanFall);
     DREAD_REFLECTED_FUNCTION("_m_bCanFall_SetterFunction")
-        fn_710095f1d4(fn, "_m_bCanFall_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bCanFall(fn, "_m_bCanFall_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCanFall", (DefaultValue, true), (Description, "Can fall? (set fall animation is IsOnAir change)"));
     DREAD_REFLECTED_FIELD(bool, "bShouldMakeExtraMove", offsetof(CCharClassEnemyMovement, bShouldMakeExtraMove), (DefaultValue, false), (Description, "Should make an extra movement tick after collision?"));
     DREAD_REFLECTED_FIELD_OF("EAIAnimationStates", "eInitialState", offsetof(CCharClassEnemyMovement, eInitialState), (DefaultValue, EAIAnimationStates::Idle), (Description, "Walking or Flying"));
     DREAD_REFLECTED_FIELD_OF("CCharClassEnemyMovement::ETurn180Mode", "eTurn180Mode", offsetof(CCharClassEnemyMovement, eTurn180Mode), (DefaultValue, CCharClassEnemyMovement::ETurn180Mode::AxisY), (Description, "AxisX, AxisY or Dot"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sIdleAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009651b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sIdleAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sIdleAnim);
     DREAD_REFLECTED_FUNCTION("_m_sIdleAnim_SetterFunction")
-        fn_710095f350(fn, "_m_sIdleAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sIdleAnim(fn, "_m_sIdleAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sIdleAnim", (DefaultValue, CStrId("relax", true)), (Description, "Idle animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009652b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingRelaxAnim_SetterFunction")
-        fn_710095f4cc(fn, "_m_sWalkingRelaxAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingRelaxAnim(fn, "_m_sWalkingRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingRelaxAnim", (DefaultValue, CStrId("relax", true)), (Description, "Walking relax animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009653b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingFrontAnim_SetterFunction")
-        fn_710095f648(fn, "_m_sWalkingFrontAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontAnim(fn, "_m_sWalkingFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingFrontAnim", (DefaultValue, CStrId("walk", true)), (Description, "Walking front animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009654b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingBackAnim_SetterFunction")
-        fn_710095f7c4(fn, "_m_sWalkingBackAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackAnim(fn, "_m_sWalkingBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingBackAnim", (DefaultValue, CStrId("back", true)), (Description, "Walking back animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009655b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingFrontInitAnim_SetterFunction")
-        fn_710095f940(fn, "_m_sWalkingFrontInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontInitAnim(fn, "_m_sWalkingFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingFrontInitAnim", (DefaultValue, CStrId("walkinit", true)), (Description, "Walking front init animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009656b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingBackInitAnim_SetterFunction")
-        fn_710095fabc(fn, "_m_sWalkingBackInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackInitAnim(fn, "_m_sWalkingBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingBackInitAnim", (DefaultValue, CStrId("backinit", true)), (Description, "Walking back init animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009657b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingFrontEndAnim_SetterFunction")
-        fn_710095fc38(fn, "_m_sWalkingFrontEndAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingFrontEndAnim(fn, "_m_sWalkingFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingFrontEndAnim", (DefaultValue, CStrId("walkend", true)), (Description, "Walking front end animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009658b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkingBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkingBackEndAnim_SetterFunction")
-        fn_710095fdb4(fn, "_m_sWalkingBackEndAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkingBackEndAnim(fn, "_m_sWalkingBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingBackEndAnim", (DefaultValue, CStrId("backend", true)), (Description, "Walking back end animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009659b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingRelaxAnim_SetterFunction")
-        fn_710095ff30(fn, "_m_sFlyingRelaxAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingRelaxAnim(fn, "_m_sFlyingRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingRelaxAnim", (DefaultValue, CStrId("relax", true)), (Description, "Flying relax animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100965ab4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingFrontAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingFrontAnim_SetterFunction")
-        fn_71009600ac(fn, "_m_sFlyingFrontAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontAnim(fn, "_m_sFlyingFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingFrontAnim", (DefaultValue, CStrId("", true)), (Description, "Flying front animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100965bb4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingBackAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingBackAnim_SetterFunction")
-        fn_7100960228(fn, "_m_sFlyingBackAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackAnim(fn, "_m_sFlyingBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingBackAnim", (DefaultValue, CStrId("", true)), (Description, "Flying back animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingUpAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100965cb4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingUpAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingUpAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingUpAnim_SetterFunction")
-        fn_71009603a4(fn, "_m_sFlyingUpAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpAnim(fn, "_m_sFlyingUpAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingUpAnim", (DefaultValue, CStrId("", true)), (Description, "Flying up animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingDownAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100965db4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingDownAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingDownAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingDownAnim_SetterFunction")
-        fn_7100960520(fn, "_m_sFlyingDownAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownAnim(fn, "_m_sFlyingDownAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingDownAnim", (DefaultValue, CStrId("", true)), (Description, "Flying down animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100965eb4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingFrontInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingFrontInitAnim_SetterFunction")
-        fn_710096069c(fn, "_m_sFlyingFrontInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontInitAnim(fn, "_m_sFlyingFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingFrontInitAnim", (DefaultValue, CStrId("", true)), (Description, "Flying front init animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100965fb4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingBackInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingBackInitAnim_SetterFunction")
-        fn_7100960818(fn, "_m_sFlyingBackInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackInitAnim(fn, "_m_sFlyingBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingBackInitAnim", (DefaultValue, CStrId("", true)), (Description, "Flying back init animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingUpInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009660b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingUpInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingUpInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingUpInitAnim_SetterFunction")
-        fn_7100960994(fn, "_m_sFlyingUpInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpInitAnim(fn, "_m_sFlyingUpInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingUpInitAnim", (DefaultValue, CStrId("", true)), (Description, "Flying up init animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingDownInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009661b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingDownInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingDownInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingDownInitAnim_SetterFunction")
-        fn_7100960b10(fn, "_m_sFlyingDownInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownInitAnim(fn, "_m_sFlyingDownInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingDownInitAnim", (DefaultValue, CStrId("", true)), (Description, "Flying down init animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009662b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingFrontEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingFrontEndAnim_SetterFunction")
-        fn_7100960c8c(fn, "_m_sFlyingFrontEndAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingFrontEndAnim(fn, "_m_sFlyingFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingFrontEndAnim", (DefaultValue, CStrId("", true)), (Description, "Flying front end animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009663b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingBackEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingBackEndAnim_SetterFunction")
-        fn_7100960e08(fn, "_m_sFlyingBackEndAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingBackEndAnim(fn, "_m_sFlyingBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingBackEndAnim", (DefaultValue, CStrId("", true)), (Description, "Flying back end animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingUpEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009664b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingUpEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingUpEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingUpEndAnim_SetterFunction")
-        fn_7100960f84(fn, "_m_sFlyingUpEndAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingUpEndAnim(fn, "_m_sFlyingUpEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingUpEndAnim", (DefaultValue, CStrId("", true)), (Description, "Flying up end animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingDownEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009665b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sFlyingDownEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sFlyingDownEndAnim);
     DREAD_REFLECTED_FUNCTION("_m_sFlyingDownEndAnim_SetterFunction")
-        fn_7100961100(fn, "_m_sFlyingDownEndAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sFlyingDownEndAnim(fn, "_m_sFlyingDownEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sFlyingDownEndAnim", (DefaultValue, CStrId("", true)), (Description, "Flying down end animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingStateChangeBlendTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71009666b4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingStateChangeBlendTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fFlyingStateChangeBlendTime);
     DREAD_REFLECTED_FUNCTION("_m_fFlyingStateChangeBlendTime_SetterFunction")
-        fn_710096127c(fn, "_m_fFlyingStateChangeBlendTime_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fFlyingStateChangeBlendTime(fn, "_m_fFlyingStateChangeBlendTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFlyingStateChangeBlendTime", (DefaultValue, -1.0f), (Description, "Flying State Change Blend Time"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingUpStartAng_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100966744);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingUpStartAng_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fFlyingUpStartAng);
     DREAD_REFLECTED_FUNCTION("_m_fFlyingUpStartAng_SetterFunction")
-        fn_71009613f8(fn, "_m_fFlyingUpStartAng_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fFlyingUpStartAng(fn, "_m_fFlyingUpStartAng_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFlyingUpStartAng", (DefaultValue, 28.0f), (Description, "Flying State Change Blend Time"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingDownStartAng_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100966830);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingDownStartAng_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fFlyingDownStartAng);
     DREAD_REFLECTED_FUNCTION("_m_fFlyingDownStartAng_SetterFunction")
-        fn_7100961574(fn, "_m_fFlyingDownStartAng_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fFlyingDownStartAng(fn, "_m_fFlyingDownStartAng_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFlyingDownStartAng", (DefaultValue, 28.0f), (Description, "Flying State Change Blend Time"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSideRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710096691c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSideRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sSideRelaxAnim);
     DREAD_REFLECTED_FUNCTION("_m_sSideRelaxAnim_SetterFunction")
-        fn_71009616f0(fn, "_m_sSideRelaxAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sSideRelaxAnim(fn, "_m_sSideRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSideRelaxAnim", (DefaultValue, CStrId("relax", true)), (Description, "Side relax animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSideWalkAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100966a1c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSideWalkAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sSideWalkAnim);
     DREAD_REFLECTED_FUNCTION("_m_sSideWalkAnim_SetterFunction")
-        fn_710096186c(fn, "_m_sSideWalkAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sSideWalkAnim(fn, "_m_sSideWalkAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSideWalkAnim", (DefaultValue, CStrId("walk", true)), (Description, "Side walk animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSideWalkInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100966b1c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSideWalkInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sSideWalkInitAnim);
     DREAD_REFLECTED_FUNCTION("_m_sSideWalkInitAnim_SetterFunction")
-        fn_71009619e8(fn, "_m_sSideWalkInitAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sSideWalkInitAnim(fn, "_m_sSideWalkInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSideWalkInitAnim", (DefaultValue, CStrId("walkinit", true)), (Description, "Side walk init animation"));
     DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideLeftTag", offsetof(CCharClassEnemyMovement, eSideLeftTag), (DefaultValue, EAnimationTag::left), (Description, "Side left prefix (left,right,water,charge...)"));
     DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideRightTag", offsetof(CCharClassEnemyMovement, eSideRightTag), (DefaultValue, EAnimationTag::right), (Description, "Side right prefix (left,right,water,charge...)"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_iNumScenarioCollisionSteps_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100966c1c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_iNumScenarioCollisionSteps_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_iNumScenarioCollisionSteps);
     DREAD_REFLECTED_FUNCTION("_m_iNumScenarioCollisionSteps_SetterFunction")
-        fn_7100961b64(fn, "_m_iNumScenarioCollisionSteps_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_iNumScenarioCollisionSteps(fn, "_m_iNumScenarioCollisionSteps_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iNumScenarioCollisionSteps", (DefaultValue, 2), (Description, "Num scenario collision steps"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bOnLastCollisionStepHitResetTickVelocities_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100966cac);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bOnLastCollisionStepHitResetTickVelocities_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bOnLastCollisionStepHitResetTickVelocities);
     DREAD_REFLECTED_FUNCTION("_m_bOnLastCollisionStepHitResetTickVelocities_SetterFunction")
-        fn_7100961ce0(fn, "_m_bOnLastCollisionStepHitResetTickVelocities_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bOnLastCollisionStepHitResetTickVelocities(fn, "_m_bOnLastCollisionStepHitResetTickVelocities_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOnLastCollisionStepHitResetTickVelocities", (DefaultValue, false), (Description, "On Last Collision Step Hit Reset Tick Velocities"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bUseCurrentScenarioCollisionScene_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100966d3c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bUseCurrentScenarioCollisionScene_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bUseCurrentScenarioCollisionScene);
     DREAD_REFLECTED_FUNCTION("_m_bUseCurrentScenarioCollisionScene_SetterFunction")
-        fn_7100961e5c(fn, "_m_bUseCurrentScenarioCollisionScene_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bUseCurrentScenarioCollisionScene(fn, "_m_bUseCurrentScenarioCollisionScene_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseCurrentScenarioCollisionScene", (DefaultValue, true), (Description, "Use Current Scenario Collision Scene"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bRotateWhenMoving_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100966dcc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bRotateWhenMoving_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bRotateWhenMoving);
     DREAD_REFLECTED_FUNCTION("_m_bRotateWhenMoving_SetterFunction")
-        fn_7100961fd8(fn, "_m_bRotateWhenMoving_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bRotateWhenMoving(fn, "_m_bRotateWhenMoving_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bRotateWhenMoving", (DefaultValue, false), (Description, "Whether it should rotate in movement"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMinSpeedToRotate_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100966e5c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMinSpeedToRotate_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fMinSpeedToRotate);
     DREAD_REFLECTED_FUNCTION("_m_fMinSpeedToRotate_SetterFunction")
-        fn_7100962154(fn, "_m_fMinSpeedToRotate_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fMinSpeedToRotate(fn, "_m_fMinSpeedToRotate_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinSpeedToRotate", (DefaultValue, 0.0f), (Description, "Min speed to rotate"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxSpeedToRotate_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100966eec);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxSpeedToRotate_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fMaxSpeedToRotate);
     DREAD_REFLECTED_FUNCTION("_m_fMaxSpeedToRotate_SetterFunction")
-        fn_71009622d0(fn, "_m_fMaxSpeedToRotate_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fMaxSpeedToRotate(fn, "_m_fMaxSpeedToRotate_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxSpeedToRotate", (DefaultValue, 100.0f), (Description, "Max speed to rotate"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxAngleRotationY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100966f7c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxAngleRotationY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fMaxAngleRotationY);
     DREAD_REFLECTED_FUNCTION("_m_fMaxAngleRotationY_SetterFunction")
-        fn_710096244c(fn, "_m_fMaxAngleRotationY_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fMaxAngleRotationY(fn, "_m_fMaxAngleRotationY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxAngleRotationY", (DefaultValue, 0.5235988f), (Description, "Max angle to rotate in Y"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAngleRotationY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100967068);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAngleRotationY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fDefaultAngleRotationY);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultAngleRotationY_SetterFunction")
-        fn_71009625c8(fn, "_m_fDefaultAngleRotationY_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fDefaultAngleRotationY(fn, "_m_fDefaultAngleRotationY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDefaultAngleRotationY", (DefaultValue, 0.0f), (Description, "Default angle to rotate in Y"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxAngleRotationZ_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100967154);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxAngleRotationZ_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fMaxAngleRotationZ);
     DREAD_REFLECTED_FUNCTION("_m_fMaxAngleRotationZ_SetterFunction")
-        fn_7100962744(fn, "_m_fMaxAngleRotationZ_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fMaxAngleRotationZ(fn, "_m_fMaxAngleRotationZ_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxAngleRotationZ", (DefaultValue, 0.5235988f), (Description, "Max angle to rotate in Z"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAngleRotationZ_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100967240);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAngleRotationZ_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fDefaultAngleRotationZ);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultAngleRotationZ_SetterFunction")
-        fn_71009628c0(fn, "_m_fDefaultAngleRotationZ_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fDefaultAngleRotationZ(fn, "_m_fDefaultAngleRotationZ_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDefaultAngleRotationZ", (DefaultValue, 0.0f), (Description, "Default angle to rotate in Z"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fSpeedToRotateFallingFromPath_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710096732c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fSpeedToRotateFallingFromPath_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fSpeedToRotateFallingFromPath);
     DREAD_REFLECTED_FUNCTION("_m_fSpeedToRotateFallingFromPath_SetterFunction")
-        fn_7100962a3c(fn, "_m_fSpeedToRotateFallingFromPath_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fSpeedToRotateFallingFromPath(fn, "_m_fSpeedToRotateFallingFromPath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSpeedToRotateFallingFromPath", (DefaultValue, 1.0f), (Description, "Speed to rotate when falling from path"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkUpAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009673bc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkUpAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkUpAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkUpAnim_SetterFunction")
-        fn_7100962bb8(fn, "_m_sWalkUpAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkUpAnim(fn, "_m_sWalkUpAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkUpAnim", (DefaultValue, CStrId("walk", true)), (Description, "walk up animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fWalkUpExitBlend_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71009674bc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fWalkUpExitBlend_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fWalkUpExitBlend);
     DREAD_REFLECTED_FUNCTION("_m_fWalkUpExitBlend_SetterFunction")
-        fn_7100962d34(fn, "_m_fWalkUpExitBlend_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fWalkUpExitBlend(fn, "_m_fWalkUpExitBlend_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fWalkUpExitBlend", (DefaultValue, -1.0f), (Description, "Blending when exiting from the walk up animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkDownAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710096754c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkDownAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CCharClassEnemyMovement_InvokeGetter_m_sWalkDownAnim);
     DREAD_REFLECTED_FUNCTION("_m_sWalkDownAnim_SetterFunction")
-        fn_7100962eb0(fn, "_m_sWalkDownAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_sWalkDownAnim(fn, "_m_sWalkDownAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkDownAnim", (DefaultValue, CStrId("walk", true)), (Description, "walk down animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fWalkDownExitBlend_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710096764c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fWalkDownExitBlend_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fWalkDownExitBlend);
     DREAD_REFLECTED_FUNCTION("_m_fWalkDownExitBlend_SetterFunction")
-        fn_710096302c(fn, "_m_fWalkDownExitBlend_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fWalkDownExitBlend(fn, "_m_fWalkDownExitBlend_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fWalkDownExitBlend", (DefaultValue, -1.0f), (Description, "Blending when exiting from the walk down animation"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fStickyDistanceToAnticipateCornerAnim_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71009676dc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fStickyDistanceToAnticipateCornerAnim_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fStickyDistanceToAnticipateCornerAnim);
     DREAD_REFLECTED_FUNCTION("_m_fStickyDistanceToAnticipateCornerAnim_SetterFunction")
-        fn_71009631a8(fn, "_m_fStickyDistanceToAnticipateCornerAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fStickyDistanceToAnticipateCornerAnim(fn, "_m_fStickyDistanceToAnticipateCornerAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fStickyDistanceToAnticipateCornerAnim", (DefaultValue, 50.0f), (Description, "Distance to next corner to set the corner animation in sticky enemies"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fStickyDistanceToQuitCornerAnim_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710096776c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fStickyDistanceToQuitCornerAnim_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fStickyDistanceToQuitCornerAnim);
     DREAD_REFLECTED_FUNCTION("_m_fStickyDistanceToQuitCornerAnim_SetterFunction")
-        fn_7100963324(fn, "_m_fStickyDistanceToQuitCornerAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fStickyDistanceToQuitCornerAnim(fn, "_m_fStickyDistanceToQuitCornerAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fStickyDistanceToQuitCornerAnim", (DefaultValue, 75.0f), (Description, "Distance to previous corner to quit the corner animation in sticky enemies"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bUseDistanceModeToChangeCornerAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009677fc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bUseDistanceModeToChangeCornerAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bUseDistanceModeToChangeCornerAnim);
     DREAD_REFLECTED_FUNCTION("_m_bUseDistanceModeToChangeCornerAnim_SetterFunction")
-        fn_71009634a0(fn, "_m_bUseDistanceModeToChangeCornerAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bUseDistanceModeToChangeCornerAnim(fn, "_m_bUseDistanceModeToChangeCornerAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseDistanceModeToChangeCornerAnim", (DefaultValue, true), (Description, "Whether it should use distances to change corner anims"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bSynchronizeUpAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710096788c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bSynchronizeUpAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bSynchronizeUpAnim);
     DREAD_REFLECTED_FUNCTION("_m_bSynchronizeUpAnim_SetterFunction")
-        fn_710096361c(fn, "_m_bSynchronizeUpAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bSynchronizeUpAnim(fn, "_m_bSynchronizeUpAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSynchronizeUpAnim", (DefaultValue, true), (Description, "Whether it should synchronize up corner anim"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bSynchronizeDownAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710096791c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bSynchronizeDownAnim_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bSynchronizeDownAnim);
     DREAD_REFLECTED_FUNCTION("_m_bSynchronizeDownAnim_SetterFunction")
-        fn_7100963798(fn, "_m_bSynchronizeDownAnim_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bSynchronizeDownAnim(fn, "_m_bSynchronizeDownAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSynchronizeDownAnim", (DefaultValue, true), (Description, "Whether it should synchronize down corner anim"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingAngleAccumulativeInterpolationSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71009679ac);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFlyingAngleAccumulativeInterpolationSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fFlyingAngleAccumulativeInterpolationSpeedFactor);
     DREAD_REFLECTED_FUNCTION("_m_fFlyingAngleAccumulativeInterpolationSpeedFactor_SetterFunction")
-        fn_7100963914(fn, "_m_fFlyingAngleAccumulativeInterpolationSpeedFactor_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fFlyingAngleAccumulativeInterpolationSpeedFactor(fn, "_m_fFlyingAngleAccumulativeInterpolationSpeedFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFlyingAngleAccumulativeInterpolationSpeedFactor", (DefaultValue, 3.0f), (Description, "Flying angle accumulative interpolation speed factor"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967a3c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor);
     DREAD_REFLECTED_FUNCTION("_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor_SetterFunction")
-        fn_7100963a90(fn, "_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor(fn, "_m_bUseFlyingAngleAccumulativeInterpolationSpeedFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseFlyingAngleAccumulativeInterpolationSpeedFactor", (DefaultValue, false), (Description, "Whether to use the flying angle accumulative interpolation speed factor"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bInPathMode_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967acc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bInPathMode_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bInPathMode);
     DREAD_REFLECTED_FUNCTION("_m_bInPathMode_SetterFunction")
-        fn_7100963c0c(fn, "_m_bInPathMode_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bInPathMode(fn, "_m_bInPathMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bInPathMode", (DefaultValue, false), (Description, "Whether it should use in path mode"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxDistanceToExecuteRule_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100967b5c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxDistanceToExecuteRule_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fMaxDistanceToExecuteRule);
     DREAD_REFLECTED_FUNCTION("_m_fMaxDistanceToExecuteRule_SetterFunction")
-        fn_7100963d88(fn, "_m_fMaxDistanceToExecuteRule_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fMaxDistanceToExecuteRule(fn, "_m_fMaxDistanceToExecuteRule_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxDistanceToExecuteRule", (DefaultValue, 0.0f), (Description, "Distance to execute smart link rule"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bUseBreakableTileBlockerCollidersOnSmartLink_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967bec);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bUseBreakableTileBlockerCollidersOnSmartLink_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bUseBreakableTileBlockerCollidersOnSmartLink);
     DREAD_REFLECTED_FUNCTION("_m_bUseBreakableTileBlockerCollidersOnSmartLink_SetterFunction")
-        fn_7100963f04(fn, "_m_bUseBreakableTileBlockerCollidersOnSmartLink_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bUseBreakableTileBlockerCollidersOnSmartLink(fn, "_m_bUseBreakableTileBlockerCollidersOnSmartLink_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseBreakableTileBlockerCollidersOnSmartLink", (DefaultValue, true), (Description, "Allows use of BREAKABLE_TILE_BLOCK colliders along the smartlink"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fSupportedOnFloorTolerance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100967c7c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fSupportedOnFloorTolerance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_fSupportedOnFloorTolerance);
     DREAD_REFLECTED_FUNCTION("_m_fSupportedOnFloorTolerance_SetterFunction")
-        fn_7100964080(fn, "_m_fSupportedOnFloorTolerance_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_fSupportedOnFloorTolerance(fn, "_m_fSupportedOnFloorTolerance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSupportedOnFloorTolerance", (DefaultValue, 65.0f), (Description, "Supported On Floor Tolerance"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bBipedMode_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967d0c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bBipedMode_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bBipedMode);
     DREAD_REFLECTED_FUNCTION("_m_bBipedMode_SetterFunction")
-        fn_71009641fc(fn, "_m_bBipedMode_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bBipedMode(fn, "_m_bBipedMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bBipedMode", (DefaultValue, false), (Description, "Whether it should be always stand"));
     DREAD_REFLECTED_FIELD(bool, "bIgnoreOpenCorner", offsetof(CCharClassEnemyMovement, bIgnoreOpenCorner), (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bRelocateOnFrozen_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967d9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bRelocateOnFrozen_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bRelocateOnFrozen);
     DREAD_REFLECTED_FUNCTION("_m_bRelocateOnFrozen_SetterFunction")
-        fn_7100964378(fn, "_m_bRelocateOnFrozen_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bRelocateOnFrozen(fn, "_m_bRelocateOnFrozen_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bRelocateOnFrozen", (DefaultValue, false), (Description, "Whether it should be always stand"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bForceNextTransformCharClassScale_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967e2c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bForceNextTransformCharClassScale_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CCharClassEnemyMovement_InvokeGetter_m_bForceNextTransformCharClassScale);
     DREAD_REFLECTED_FUNCTION("_m_bForceNextTransformCharClassScale_SetterFunction")
-        fn_71009644f4(fn, "_m_bForceNextTransformCharClassScale_SetterFunction");
+        CCharClassEnemyMovement_DescribeSetter_m_bForceNextTransformCharClassScale(fn, "_m_bForceNextTransformCharClassScale_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bForceNextTransformCharClassScale", (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fAngularSpeed", offsetof(CCharClassEnemyMovement, fAngularSpeed), (DefaultValue, 10.0f));
     DREAD_REFLECTED_FIELD(f32, "fSteeringAcceleration", offsetof(CCharClassEnemyMovement, fSteeringAcceleration), (DefaultValue, 1.0f));

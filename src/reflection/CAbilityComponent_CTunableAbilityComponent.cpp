@@ -18,9 +18,7 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
-template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CAbilityComponent::CTunableAbilityComponent
@@ -76,13 +74,14 @@ DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CAbilityComponent::CTunableAbilityCom
 // CAbilityComponent
 base::reflection::CTypedValue fn_7100302530(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002fc5c0(CFunction* fn, const char* name);
+extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue fn_71003028f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003025c0(CFunction* fn);
 void fn_71002fc73c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100302aa4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002fc8b4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100302eb0(void* data, void* object, base::reflection::FunctionArguments* args);
-void fn_7100302d14(CFunction* fn);
+void CFunction_AddParameters_bool_bool(CFunction* fn);
 namespace CAbilityComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -91,7 +90,7 @@ void refl_AddFields(CClass* cls) {
         fn_71002fc5c0(fn, "_m_bAccurateAiming_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAccurateAiming", (DefaultValue, false), (Description, "Accurate aiming of the energy wave"));
     DREAD_REFLECTED_FUNCTION("SetAbilityUnlocked") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetAbilityUnlocked", &base::reflection::TypeObject<void>::object, ByValue, fn_71003028f0);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetAbilityUnlocked", &g_type_void, ByValue, fn_71003028f0);
         fn_71003025c0(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Set Ability Unlocked");
     }
@@ -108,8 +107,8 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Try to set an ability");
     }
     DREAD_REFLECTED_FUNCTION("DeactivateAllAbilities") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DeactivateAllAbilities", &base::reflection::TypeObject<void>::object, ByValue, fn_7100302eb0);
-        fn_7100302d14(fn);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DeactivateAllAbilities", &g_type_void, ByValue, fn_7100302eb0);
+        CFunction_AddParameters_bool_bool(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "deactivate all abilities");
     }
     DREAD_REFLECTED_FIELD(CStrId, "sBlockSyncFX", 0xf8, (DefaultValue, "blocksync"), (Description, "Synch block fx id"));
