@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ca2f9c,1276,drafts/game/CBreakableTileGroup/fn_7100ca2f9c.cpp,control flow,3.4,298,lean-r2ke,control flow: original keeps the is-tile result as a zero phi and tests same-kind with orn/orr on every path;
+0x7100ca2f9c,1276,drafts/game/CBreakableTileGroup/CBreakableTileGroup_FloodFill_lca2f9c.cpp,control flow,26.3,230,lanec15,same-kind test solved; the solid path differs

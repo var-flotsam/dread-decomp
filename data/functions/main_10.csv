@@ -4234,7 +4234,7 @@ address,size,name,name_source,subsystem,status
 0x71010d00a4,8,CFakePhysicsMovement::refl_Equals,reflection,game,O
 0x71010d00ac,8,CFakePhysicsMovement::refl_Hash,reflection,game,O
 0x71010d00b4,28,CFakePhysicsMovement::refl_TypeOf,reflection,game,O
-0x71010d00d0,348,CFakePhysicsMovement::refl_Construct,reflection,game,U
+0x71010d00d0,348,CFakePhysicsMovement::refl_Construct,reflection,game,O
 0x71010d022c,4,CFakePhysicsMovement::refl_CopyConstruct,reflection,game,O
 0x71010d0230,4,CFakePhysicsMovement::refl_MoveConstruct,reflection,game,O
 0x71010d0234,12,CFakePhysicsMovement::refl_Destroy,reflection,game,O
