@@ -964,7 +964,7 @@ address,size,name,name_source,subsystem,status
 0x7100221b00,60,fn_7100221b00,unknown,media?,O
 0x7100221b3c,524,fn_7100221b3c,unknown,media?,O
 0x7100221d48,1400,fn_7100221d48,unknown,media?,U
-0x71002222c0,1380,fn_71002222c0,unknown,media?,U
+0x71002222c0,1380,fn_71002222c0,unknown,media?,O
 0x7100222824,36,fn_7100222824,unknown,media?,O
 0x7100222848,36,fn_7100222848,unknown,media?,O
 0x710022286c,28,media::CMovieAudioStreamNx::refl_GetDynamicClass,reflection,media,O

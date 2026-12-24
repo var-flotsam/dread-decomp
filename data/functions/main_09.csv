@@ -1559,7 +1559,7 @@ address,size,name,name_source,subsystem,status
 0x71009438e8,244,fn_71009438e8,unknown,game?,O
 0x71009439dc,1376,fn_71009439dc,unknown,game?,U
 0x7100943f3c,3428,fn_7100943f3c,unknown,game?,U
-0x7100944ca0,872,fn_7100944ca0,unknown,game?,U
+0x7100944ca0,872,fn_7100944ca0,unknown,game?,m
 0x7100945008,560,fn_7100945008,unknown,game?,m
 0x7100945238,360,CMorphBallMovement_DampVectorComponentAlongDir,inferred,game?,O
 0x71009453a0,380,fn_71009453a0,unknown,game?,O

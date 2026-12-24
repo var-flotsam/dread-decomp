@@ -165,7 +165,7 @@ address,size,name,name_source,subsystem,status
 0x710030bf8c,308,fn_710030bf8c,unknown,game?,O
 0x710030c0c0,148,fn_710030c0c0,unknown,game?,O
 0x710030c154,108,fn_710030c154,unknown,game?,O
-0x710030c1c0,384,fn_710030c1c0,unknown,game?,U
+0x710030c1c0,384,fn_710030c1c0,unknown,game?,O
 0x710030c340,700,fn_710030c340,unknown,game?,O
 0x710030c5fc,428,fn_710030c5fc,unknown,game?,m
 0x710030c7a8,1860,fn_710030c7a8,unknown,game?,O

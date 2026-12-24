@@ -2026,7 +2026,7 @@ address,size,name,name_source,subsystem,status
 0x7100d3678c,672,fn_7100d3678c,unknown,game/core?,O
 0x7100d36a2c,152,fn_7100d36a2c,unknown,unknown,O
 0x7100d36ac4,152,fn_7100d36ac4,unknown,unknown,O
-0x7100d36b5c,468,fn_7100d36b5c,unknown,game?,U
+0x7100d36b5c,468,fn_7100d36b5c,unknown,game?,m
 0x7100d36d30,116,fn_7100d36d30,unknown,game/components?,O
 0x7100d36da4,128,CCollider_SetShape,inferred,unknown,O
 0x7100d36e24,120,fn_7100d36e24,unknown,game/components?,O
