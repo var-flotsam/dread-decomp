@@ -11,18 +11,21 @@ static inline const base::math::CVector2D& Pt(const UnkPolyPoint108* p) {
 }
 
 // Typed as include/game/UnkTU108.h declares it.
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100117aa8(UnkPolygon109* polygon, void* query, f32 tolerance) {
     UnkPolygon108* poly = reinterpret_cast<UnkPolygon108*>(polygon);
     const f32* value = static_cast<const f32*>(query);
     bool hit = false;
-    for (u64 i = 0; !hit && i < poly->EdgeCount(); ++i) {
+    for (u64 i = 0; !(hit | (i >= poly->EdgeCount())); ++i) {
         UnkPolyPoint108* start = poly->points + i;
-        UnkPolyPoint108* end = (i == poly->count - 1) ? poly->points : start + 1;
+        UnkPolyPoint108* end = start + 1;
+        if (i == poly->count - 1)
+            end = poly->points;
         UnkSegment2D seg(Pt(start), Pt(end));
-        f32 lo = seg.start.x < seg.end.x ? seg.start.x : seg.end.x;
         f32 hi = seg.start.x > seg.end.x ? seg.start.x : seg.end.x;
-        hit = lo <= *value + tolerance && hi >= *value - tolerance;
+        f32 lo = seg.start.x < seg.end.x ? seg.start.x : seg.end.x;
+        bool below = lo <= *value + tolerance;
+        bool above = hi >= *value - tolerance;
+        hit = above & below;
     }
     return hit;
 }
