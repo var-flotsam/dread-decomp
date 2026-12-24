@@ -2473,7 +2473,7 @@ address,size,name,name_source,subsystem,status
 0x7100592050,244,behaviortree::CIsGooplotOnThePath::refl_GetClass,reflection,ai/behaviortree,O
 0x7100592144,380,behaviortree::CIsGooplotOnThePath::refl_AddFields,reflection,ai/behaviortree,O
 0x71005922c0,388,behaviortree::CIsGooplotOnThePath::refl_InitClass,reflection,ai/behaviortree,O
-0x7100592444,684,fn_7100592444,unknown,ai/behaviortree?,U
+0x7100592444,684,fn_7100592444,unknown,ai/behaviortree?,O
 0x71005926f0,16,fn_71005926f0,unknown,ai/behaviortree?,O
 0x7100592700,28,behaviortree::CIsGooplotOnThePath::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x710059271c,36,fn_710059271c,unknown,ai/behaviortree?,O

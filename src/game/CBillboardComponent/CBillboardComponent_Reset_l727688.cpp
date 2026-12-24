@@ -11,6 +11,7 @@
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1159.h"
+#include "game/UnkTU1160.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2560.h"
 #include "types.h"
@@ -25,7 +26,6 @@ struct UnkTU1161Holder;
 struct UnkUnit2560;
 struct UnkBillboardCallbacks_b54;
 struct UnkBillboard_l728df0;
-void fn_7100745994(UnkTransition* self, UnkTransitionTarget* target, u32 frames, u32 mode, f32 value);
 void* fn_7100e1cbdc(void* self_, u64* outer, void* inner_);
 void fn_7100745bdc(UnkTU1161Holder* self);
 void fn_7100745bc4(UnkRecord_A5_b65* self, u32 id, void* a, void* b, void* c);
@@ -241,15 +241,19 @@ static inline void StartEffect_l727688(UnkBillboard_l727688* self, CStrId UnkBil
     if ((self->char_class->*name).data == &g_string_pool->empty)
         return;
     void* manager = BillboardManager_l727688();
-    u64 outer = self->char_class->effects->key;
-    u64 inner = (self->char_class->*name).data->string.key;
-    auto* found = static_cast<UnkEffectList_l727688*>(fn_7100e1cb50(manager, &outer, &inner));
+    UnkEffectList_l727688* found;
+    {
+        u64 outer = self->char_class->effects->key;
+        u64 inner = (self->char_class->*name).data->string.key;
+        found = static_cast<UnkEffectList_l727688*>(fn_7100e1cb50(manager, &outer, &inner));
+    }
     if (!found)
         return;
     member->effect = found;
     fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(member), found, RandomBelow_l727688(found->count));
 }
 
+// CLEANUP(steering): fixed-store: the owner list's items are copied and zeroed as raw bytes
 void fn_7100727688(UnkBillboard_l727688* self) {
     fn_7100728df0(reinterpret_cast<UnkBillboard_l728df0*>(self));
     for (s32 i = 0; i < self->group_count; ++i)

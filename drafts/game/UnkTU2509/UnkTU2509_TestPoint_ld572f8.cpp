@@ -15,12 +15,12 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* polygons, const UnkPoint2D_d52bd
 
 // The tester's result as the unit's queries build it: the bits alone.
 inline UnkShapeHit_A5_b68::UnkShapeHit_A5_b68(const UnkShapeHit_A5_b68& other) : flags(other.flags) {}
-static inline const UnkShapeHit_A5_b68& AsHit(const UnkFlags_d56604& result) {
+inline const UnkShapeHit_A5_b68& AsHit_ld572f8(const UnkFlags_d56604& result) {
     return reinterpret_cast<const UnkShapeHit_A5_b68&>(result);
 }
 
 // A point of the shape's plane (z 0) moved by `b`.
-static inline Vec3_d56604 Add(const CVector2D& a, const CVector3D& b) {
+inline Vec3_d56604 Add_ld572f8(const CVector2D& a, const CVector3D& b) {
     return Vec3_d56604(a.x + b.x, a.y + b.y, 0.0f + b.z);
 }
 
@@ -49,7 +49,7 @@ struct UnkCollection_ld572f8 : UnkShape_ld572f8 {
     }
 };
 
-static inline UnkCollection_ld572f8* AsCollection(UnkShape_ld572f8* shape) {
+inline UnkCollection_ld572f8* AsCollection_ld572f8(UnkShape_ld572f8* shape) {
     return shape->GetType() == 0x10 ? static_cast<UnkCollection_ld572f8*>(shape) : nullptr;
 }
 
@@ -78,13 +78,13 @@ struct UnkPointSink_ld572f8 {
 };
 
 // The hit at `pos` moved by `offset`: only marked in the result without a sink.
-static inline void Report(UnkFlags_d56604& result, const CVector2D* pos, const CVector3D* offset,
+inline void Report_ld572f8(UnkFlags_d56604& result, const CVector2D* pos, const CVector3D* offset,
                           UnkPointSink_ld572f8* sink) {
     if (!sink) {
         result.bits |= 3;
         return;
     }
-    result = sink->vf_0x10(UnkPointHit_ld572f8(-1, Add(*pos, *offset), 0x38));
+    result = sink->vf_0x10(UnkPointHit_ld572f8(-1, Add_ld572f8(*pos, *offset), 0x38));
 }
 
 // `flags` is the sink the hit is reported to (the callers pass none).
@@ -93,15 +93,15 @@ UnkShapeHit_A5_b68 fn_7100d572f8(UnkShapeTester_A5_b68* tester, void* shape_arg,
     UnkShape_ld572f8* shape = static_cast<UnkShape_ld572f8*>(shape_arg);
     UnkPointSink_ld572f8* sink = reinterpret_cast<UnkPointSink_ld572f8*>(flags);
     if (!shape)
-        return AsHit(NoFlags_d56604());
+        return AsHit_ld572f8(NoFlags_d56604());
     UnkFlags_d56604 result = NoFlags_d56604();
     if (shape->GetType() == 0x10) {
-        UnkCollection_ld572f8* collection = AsCollection(shape);
+        UnkCollection_ld572f8* collection = AsCollection_ld572f8(shape);
         result = NoFlags_d56604();
         if (collection->ContainsPoint(pos))
-            Report(result, pos, offset, sink);
+            Report_ld572f8(result, pos, offset, sink);
     } else if (shape->Contains(pos)) {
-        Report(result, pos, offset, sink);
+        Report_ld572f8(result, pos, offset, sink);
     }
-    return AsHit(result);
+    return AsHit_ld572f8(result);
 }

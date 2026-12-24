@@ -27,10 +27,6 @@ struct UnkSwarmSlot_l74e028;
 
 UnkOwnedList* fn_710073d630(base::global::CRntVector<UnkOwnedList>* self, u32 index);
 UnkPair_l73ca30* fn_710073ca30(base::global::CRntVector<UnkPair_l73ca30>* self, u32 index);
-bool fn_7100749ebc(UnkSwarmController_l74e028* self, UnkSwarmSlot_l74e028* slot);
-f32 fn_710074bc40(UnkSwarmController_710074bc40* self, const UnkSwarmPathPos_710074bc40& a, f32 fa,
-                  const UnkSwarmPathPos_710074bc40& b, f32 fb);
-void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
 
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73cd88 {
@@ -218,6 +214,7 @@ static inline f32 FaceAlong(UnkSwarmMember_l73cd88* member, const CVector3D& way
     return length;
 }
 
+// NON_MATCHING(minor): x8 and x9 are swapped in the stores to the exit record.
 void fn_710073cd88(UnkFlockingSwarm_l73cd88* self) {
     s32 group = -1;
     f32 nearest = 122500.0f;
@@ -238,9 +235,9 @@ void fn_710073cd88(UnkFlockingSwarm_l73cd88* self) {
             UnkSwarmNodeKey_l73cd88* key = reinterpret_cast<UnkSwarmNodeKey_l73cd88*>(fn_710073ca30(
                 reinterpret_cast<base::global::CRntVector<UnkPair_l73ca30>*>(self->Exits(member_group)), j));
             const CVector3D* place = self->Node(key)->Pos();
-            f32 x = place->x;
-            f32 z = place->z;
             f32 y = place->y;
+            f32 z = place->z;
+            f32 x = place->x;
             if (!self->IsFree(key))
                 continue;
             UnkVec3Result at = Position(member);

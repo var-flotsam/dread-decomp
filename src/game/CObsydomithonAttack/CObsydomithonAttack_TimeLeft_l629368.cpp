@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassObsydomithonAttack.h"
+#include "game/CObsydomithonAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1134.h"
@@ -14,11 +15,10 @@
 
 using base::global::CStrId;
 
-extern f32 g_unk_7101a57428;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f8e00;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f8e08;
 
-UnkTrack* fn_7101177b68(UnkAnimationComponent* self, u64 key);
+UnkTrack* fn_7101177b68(void* handle, u64 key);
 
 // The Obsydomithon tunable's value this file reads.
 struct UnkObsydomithonTunable_l629368 {
@@ -72,78 +72,79 @@ struct UnkObsydomithonAttack_l629368 {
 static const u64 kTrackKind = 0xf4061ff25a2163d6;
 static const f32 kEpsilon = 0.001f;
 
-inline bool HasName(const CStrId& id) {
+inline bool HasName_l629368(const CStrId& id) {
     return id.data != &g_string_pool->empty;
 }
 
-static inline const CStrId& CurrentTrackName(UnkAnimationComponent* animation) {
+inline const CStrId& CurrentTrackName_l629368(UnkAnimationComponent* animation) {
     auto* entry = static_cast<UnkTrackEntry_l629368*>(fn_7101177d2c(animation, kTrackKind));
     return entry ? entry->name : g_empty_str_id;
 }
 
-static inline UnkActionEntry_l629368* FindAction(UnkAnimationComponent* animation, const CStrId& id) {
+inline UnkActionEntry_l629368* FindAction_l629368(UnkAnimationComponent* animation, const CStrId& id) {
     return static_cast<UnkActionEntry_l629368*>(fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                                                               reinterpret_cast<void*>(id.data->Key())));
 }
 
-static inline UnkAnimationComponent* Animation(UnkActor* actor) {
+inline UnkAnimationComponent* Animation_l629368(UnkActor* actor) {
     return actor ? static_cast<UnkAnimationComponent*>(actor->field_0x220) : nullptr;
 }
 
-static inline f32 Length(const UnkActionEntry_l629368* action) {
+inline f32 Length_l629368(const UnkActionEntry_l629368* action) {
     return action ? action->length : 0.0f;
 }
 
-static inline void AddLength(f32& total, const UnkActionEntry_l629368* action) {
+inline void AddLength_l629368(f32& total, const UnkActionEntry_l629368* action) {
     if (action)
         total += action->length;
 }
 
-static inline void AddPositive(f32& total, f32 time) {
+inline void AddPositive_l629368(f32& total, f32 time) {
     if (time > kEpsilon)
         total += time;
 }
 
 // The attack before it starts: its two actions and the delays after them.
-static inline f32 WholeLength(UnkObsydomithonAttack_l629368* self, UnkAnimationComponent* animation) {
+inline f32 WholeLength_l629368(UnkObsydomithonAttack_l629368* self, UnkAnimationComponent* animation) {
     f32 total = 0.0f;
     const CStrId& id = self->vf_0xb0();
-    if (HasName(id))
-        total += Length(FindAction(animation, id));
-    AddLength(total, FindAction(animation, g_unk_71726f8e00));
-    AddPositive(total, reinterpret_cast<UnkObsydomithonTunable_l629368&>(g_tunable_char_class_obsydomithon_attack)
+    if (HasName_l629368(id))
+        total += Length_l629368(FindAction_l629368(animation, id));
+    AddLength_l629368(total, FindAction_l629368(animation, g_unk_71726f8e00));
+    AddPositive_l629368(total, reinterpret_cast<UnkObsydomithonTunable_l629368&>(g_tunable_char_class_obsydomithon_attack)
                            .field_0x2c);
-    AddPositive(total, g_unk_7101a57428);
+    AddPositive_l629368(total, g_unk_7101a57428);
     return total;
 }
 
-f32 fn_7100629368(UnkObsydomithonAttack_l629368* self) {
+f32 fn_7100629368(UnkObsydomithonAttack_b39* attack) {
+    auto* self = reinterpret_cast<UnkObsydomithonAttack_l629368*>(attack);
     f32 result = -1.0f;
-    UnkAnimationComponent* animation = Animation(self->owner);
+    UnkAnimationComponent* animation = Animation_l629368(self->owner);
     bool found = false;
     const CStrId* current = &g_empty_str_id;
     if (animation) {
-        current = &CurrentTrackName(animation);
+        current = &CurrentTrackName_l629368(animation);
         found = true;
     }
     CStrId name = *current;
 
     if (found) {
         UnkTrack* track = fn_7101177b68(animation, kTrackKind);
-        bool named = HasName(name);
+        bool named = HasName_l629368(name);
         if (track && named && self->field_0x28) {
             if (fn_710117b348(animation, fn_7100ceda9c())) {
                 if (fn_710117ae38(animation, 0x7640910a55220b1b, false)) {
                     result = 0.0f;
-                    AddPositive(result, self->time);
-                    AddPositive(result, g_unk_7101a57428);
+                    AddPositive_l629368(result, self->time);
+                    AddPositive_l629368(result, g_unk_7101a57428);
                 } else if (fn_710117ae38(animation, g_unk_71726f8e08.data->Key(), false)) {
                     result = 0.0f;
                     if (g_unk_7101a57428 > kEpsilon)
                         result = g_unk_7101a57428 - fn_710070d890(track);
                 }
             } else {
-                result = WholeLength(self, animation);
+                result = WholeLength_l629368(self, animation);
             }
         }
     }

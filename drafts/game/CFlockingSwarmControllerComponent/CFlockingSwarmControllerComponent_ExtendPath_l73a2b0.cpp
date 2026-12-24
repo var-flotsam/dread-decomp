@@ -29,7 +29,6 @@ struct UnkFlockingSwarm_l73f888;
 struct UnkSwarmController_A5_b68;
 struct UnkSwarmMember_l73f888;
 
-void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
 f32 fn_71007399c4(UnkFlockingSwarm_fsc* self, const CVector2D* pos);
 // The original's unit defines it, so the compiler knows it doesn't keep the two addresses; noescape says so here.
 void fn_710073a0e4(UnkSwarmUpdate_b65a4* update, __attribute__((noescape)) u32* out_rank,

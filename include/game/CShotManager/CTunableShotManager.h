@@ -4,8 +4,10 @@
 // 0x7100ecfb5c-0x7100edf654). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkShot;
 struct UnkCollisionObject;
 struct UnkHyperBeamSoundHandle;
 struct UnkObj290_b43a3;
@@ -23,3 +25,4 @@ UnkHyperBeamSoundHandle fn_7100ed6910(void* player, const base::math::CVector3D*
 void fn_7100ed77b8(void* player, UnkCollisionObject* object);
 extern void* g_unk_7101ca9fe0[];
 void* fn_7100ed77a0(void* player);
+UnkShot** fn_7100ed4b68(base::global::CRntVector<UnkShot*>* self, u32 i);

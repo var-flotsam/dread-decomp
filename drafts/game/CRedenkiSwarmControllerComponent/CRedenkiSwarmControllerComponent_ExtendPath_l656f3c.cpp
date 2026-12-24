@@ -64,33 +64,33 @@ bool fn_71006580e0(UnkRedenkiSwarm_l6580e0* self, const Vec2* from, const Vec2* 
 // As src/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_b39.cpp defines it.
 void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkFlockingSwarm_fsc* self, u32 index, UnkSwarmList_fsc* list);
 
-static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
+inline Vector3 operator+(const Vector3& a, const Vector3& b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-static inline Vector3 operator-(const Vector3& a, const Vector3& b) {
+inline Vector3 operator-(const Vector3& a, const Vector3& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-static inline Vector3 operator*(const Vector3& a, f32 s) {
+inline Vector3 operator*(const Vector3& a, f32 s) {
     return Vector3(a.x * s, a.y * s, a.z * s);
 }
-static inline Vector3 operator-(const Vector3& a) {
+inline Vector3 operator-(const Vector3& a) {
     return Vector3(-a.x, -a.y, -a.z);
 }
-static inline f32 Dot_l656f3c(const Vector3& a, const Vector3& b) {
+inline f32 Dot_l656f3c(const Vector3& a, const Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline bool IsNear_l656f3c(f32 a, f32 b) {
+inline bool IsNear_l656f3c(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;
 }
 
-static inline bool Sweep_l656f3c(UnkDaivoSwarm_b0012* self, const Vector3& from, const Vector3& to, f32 radius, f32 limit,
+inline bool Sweep_l656f3c(UnkDaivoSwarm_b0012* self, const Vector3& from, const Vector3& to, f32 radius, f32 limit,
                                  UnkSweepHit_l656f3c* hit) {
     return fn_71006580e0(reinterpret_cast<UnkRedenkiSwarm_l6580e0*>(self), reinterpret_cast<const Vec2*>(&from),
                          reinterpret_cast<const Vec2*>(&to), radius, limit, reinterpret_cast<UnkProbeContact_l6580e0*>(hit));
 }
 
-static inline void AddPoint_l656f3c(UnkDaivoSwarm_b0012* self, UnkRedenkiPath_ovb0084* path, const Vector3& point) {
+inline void AddPoint_l656f3c(UnkDaivoSwarm_b0012* self, UnkRedenkiPath_ovb0084* path, const Vector3& point) {
     fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path), reinterpret_cast<const CVector3D*>(&point));
     CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(reinterpret_cast<UnkFlockingSwarm_fsc*>(self), path->Count() - 1,
                                                                    reinterpret_cast<UnkSwarmList_fsc*>(path));
@@ -106,12 +106,12 @@ void fn_7100656f3c(UnkDaivoSwarm_b0012* self, UnkSwarmPath_b0012* swarm_path, co
     const Vector3& along = *reinterpret_cast<const Vector3*>(dir_in);
 
     Vector3 from = *path->Point(path->Count() - 1)->Position();
-    Vector3 current(from.x, from.y, from.z);
     f32 length = sqrtf(dir_in->x * dir_in->x + dir_in->y * dir_in->y + dir_in->z * dir_in->z);
+    Vector3 dir = along * (1.0f / (length + 0.0001f));
+    Vector3 current(from.x, from.y, from.z);
     if (!(*remaining > 0.0f))
         return;
 
-    Vector3 dir = along * (1.0f / (length + 0.0001f));
     s32 stuck = 0;
     bool can_retry = true;
     while (*remaining > 0.0f) {
@@ -150,7 +150,7 @@ void fn_7100656f3c(UnkDaivoSwarm_b0012* self, UnkSwarmPath_b0012* swarm_path, co
         }
         // Slide along the surface, sideways to the facing in the horizontal plane.
         Vector3 side(hit.facing.y, -hit.facing.x, 0.0f);
-        if (Dot_l656f3c(hit.normal, side) < 0.0f)
+        if (hit.normal.x * side.x + hit.normal.y * side.y + hit.normal.z * side.z < 0.0f)
             dir = -side;
         else
             dir = side;
