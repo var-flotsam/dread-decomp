@@ -5,19 +5,13 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAimComponent.h"
 #include "game/UnkTU365.h"
+#include "game/UnkVisitResult_b0040.h"
 #include "types.h"
 
 #include <new>
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
-
-struct UnkVisitResult_b0040 {
-    s32 value;
-    UnkVisitResult_b0040(s32 v) : value(v) {}
-    UnkVisitResult_b0040(const UnkVisitResult_b0040& other) = default;
-    ~UnkVisitResult_b0040() {}
-};
 
 static inline UnkVisitResult_b0040 Skip_l98de6c() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {
@@ -29,14 +23,14 @@ static inline UnkVisitResult_b0040 Skip_l98de6c() {
     return g_unk_71726a4778;
 }
 
-// A fixed-capacity list: a count, then room for N elements.
+// A fixed-capacity list: a count, then the bytes of up to N elements.
 template <typename T, int N>
 struct UnkFixedList_l98de6c {
     u32 count;
     u8 storage[N * sizeof(T)];
 
-    T* begin() { return reinterpret_cast<T*>(storage); }
-    T* end() { return begin() + count; }
+    T* begin() { return reinterpret_cast<T*>(&storage); }
+    T* end() { return reinterpret_cast<T*>(storage + count * sizeof(T)); }
 };
 
 struct UnkTargetSet_l98de6c {
@@ -63,15 +57,15 @@ static inline bool Same_l98de6c(const UnkAimTarget& kept, const UnkAimTarget* ta
 }
 
 UnkVisitResult_b0040 fn_710098de6c(UnkTargetSet_l98de6c* self, const UnkAimTarget* target) {
-    for (UnkAimTarget* kept = self->targets.begin(); kept != self->targets.end(); ++kept) {
-        if (Same_l98de6c(*kept, target))
+    UnkFixedList_l98de6c<UnkAimTarget, 4>& targets = self->targets;
+    for (UnkAimTarget& kept : targets) {
+        if (Same_l98de6c(kept, target))
             return Skip_l98de6c();
     }
-    u32 count = self->targets.count;
-    s32 free = 4 - count;
+    s32 free = 4 - targets.count;
     if (free > 0) {
-        new (&self->targets.begin()[count]) UnkAimTarget(*target);
-        ++self->targets.count;
+        new (targets.end()) UnkAimTarget(*target);
+        ++targets.count;
         return free == 1 ? 3 : 1;
     }
     return 2;

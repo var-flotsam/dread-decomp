@@ -6,9 +6,15 @@
 #include "game/UnkTU852.h"
 #include "game_s2/WeakHandle.h"
 
+// An entry of the list: a counted reference to a weak handle.
+struct UnkTargetNode_59d3ec {
+    WeakHandle* ref;
+    UnkTargetNode_59d3ec* next;
+};
+
 struct UnkTargetRecord_59d3ec {
     u8 pad_0x0[0x8];
-    UnkRefList_l59cecc targets;
+    base::UnkVtableList<UnkTargetNode_59d3ec> targets;
     u8 pad_0x38[0xe8 - 0x38];
     UnkRefObject* current;  // 0xe8, a WeakHandle
 };
@@ -52,11 +58,11 @@ static inline UnkRefPtr WeakRefTo(UnkWeakTarget* actor) {
     return ref;
 }
 
-static inline s32 IndexOf(UnkRefList_l59cecc* list, UnkWeakTarget* actor) {
+static inline s32 IndexOf(base::UnkVtableList<UnkTargetNode_59d3ec>* list, UnkWeakTarget* actor) {
     UnkHeldWeakRef_59d3ec ref(GetWeakHandle(actor));
     s32 index = 0;
-    for (UnkRefNode_l59cecc* node = list->head; node; node = node->next, ++index) {
-        if (RefTarget(node->ref) == (ref.handle ? ref.handle->target : nullptr))
+    for (UnkTargetNode_59d3ec* node = list->head; node; node = node->next, ++index) {
+        if (TargetOf(node->ref) == (ref.handle ? ref.handle->target : nullptr))
             return index;
     }
     return -1;
@@ -68,9 +74,9 @@ static inline void RemoveTarget(UnkTargetRecord_59d3ec* self, UnkWeakTarget* act
     fn_710059cecc(reinterpret_cast<UnkHandleList*>(&self->targets), WeakRefTo(actor));
 
     if (TargetOf(self->current) == actor && self->targets.count != 0) {
-        UnkRefNode_l59cecc* first = self->targets.head;
-        if (&self->current != &first->ref.ptr) {
-            UnkWeakTarget* target = TargetOf(first->ref.ptr);
+        UnkTargetNode_59d3ec* first = self->targets.head;
+        if (&self->current != reinterpret_cast<UnkRefObject**>(&first->ref)) {
+            UnkWeakTarget* target = first->ref ? first->ref->target : nullptr;
             AssignRef(&self->current, target ? HandleOf(target) : nullptr);
         }
     } else if (self->targets.count == 0) {

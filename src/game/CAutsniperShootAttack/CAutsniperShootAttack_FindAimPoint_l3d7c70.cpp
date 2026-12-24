@@ -20,10 +20,9 @@
 #include "game/UnkTU55.h"
 #include "types.h"
 
-#include "../../../src/game_s7/UnkIter.h"
-
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 
 // The groups a collider is in: a count and, right after it, room for the pointers. Copied by value.
 struct UnkGroupList_l3d7c70 {
@@ -34,12 +33,9 @@ struct UnkGroupList_l3d7c70 {
         memcpy(storage, other.storage, other.count * sizeof(void*));
         count = other.count;
     }
-    UnkIter<void*> begin() { return {reinterpret_cast<void**>(storage)}; }
-    UnkIter<void*> end() { return begin() + count; }
-    bool Contains(void* group) {
-        void** last = end().p;
-        return std::find(begin().p, last, group) != last;
-    }
+    void** begin() { return reinterpret_cast<void**>(&count + 1); }
+    void** end() { return begin() + count; }
+    bool Contains(void* group) { return std::find(begin(), end(), group) != end(); }
 };
 
 struct UnkHitCollider_l3d7c70 {
@@ -107,26 +103,43 @@ struct UnkSegmentQuery_l3d7c70 {
     ~UnkSegmentQuery_l3d7c70() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// A point on the plane, copied word by word as base::math::Vector3 is.
-struct UnkPlanePoint_l3d7c70 {
-    f32 x, y;
+// The attack as fn_71003d7348, which calls this unit's function, declares it.
+struct UnkAutsniperLaser_l3d7348;
 
-    UnkPlanePoint_l3d7c70(f32 x_, f32 y_) : x(x_), y(y_) {}
-    explicit UnkPlanePoint_l3d7c70(const CVector3D& v) { fn_710007b430(reinterpret_cast<CVector2D*>(this), &v); }
-    UnkPlanePoint_l3d7c70(const UnkPlanePoint_l3d7c70& o) { *this = o; }
-    UnkPlanePoint_l3d7c70& operator=(const UnkPlanePoint_l3d7c70& o) {
-        reinterpret_cast<a_u32*>(this)[0] = reinterpret_cast<const a_u32*>(&o)[0];
-        reinterpret_cast<a_u32*>(this)[1] = reinterpret_cast<const a_u32*>(&o)[1];
+// A point in the plane, copied component by component.
+struct UnkLaserPoint_l3d7348 {
+    f32 x;
+    f32 y;
+
+    UnkLaserPoint_l3d7348(const UnkLaserPoint_l3d7348& o) : x(o.x), y(o.y) {}
+    // The projection of a point in space.
+    explicit UnkLaserPoint_l3d7348(const Vector3& v) {
+        fn_710007b430(reinterpret_cast<CVector2D*>(this), reinterpret_cast<const CVector3D*>(&v));
+    }
+    UnkLaserPoint_l3d7348& operator=(const UnkLaserPoint_l3d7348& o) {
+        x = o.x;
+        y = o.y;
         return *this;
     }
 };
 
+// The same point, made from its components too.
+struct UnkPlanePoint_l3d7c70 {
+    f32 x, y;
+
+    UnkPlanePoint_l3d7c70(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkPlanePoint_l3d7c70(const UnkLaserPoint_l3d7348& o) : x(o.x), y(o.y) {}
+    explicit UnkPlanePoint_l3d7c70(const CVector3D& v) { fn_710007b430(reinterpret_cast<CVector2D*>(this), &v); }
+    UnkPlanePoint_l3d7c70(const UnkPlanePoint_l3d7c70& o) : x(o.x), y(o.y) {}
+    operator const UnkLaserPoint_l3d7348&() const { return reinterpret_cast<const UnkLaserPoint_l3d7348&>(*this); }
+};
+
 // The point `distance` from `start` along `dir`, on the plane.
-static inline UnkPlanePoint_l3d7c70 PointAlong_l3d7c70(const CVector3D& start, const UnkPlanePoint_l3d7c70& dir,
+static inline UnkPlanePoint_l3d7c70 PointAlong_l3d7c70(const CVector3D& start, const UnkLaserPoint_l3d7348& dir,
                                                        f32 distance) {
     UnkPlanePoint_l3d7c70 from(start);
-    f32 reach_y = dir.y * distance;
     f32 reach_x = dir.x * distance;
+    f32 reach_y = dir.y * distance;
     return UnkPlanePoint_l3d7c70(reach_x + from.x, reach_y + from.y);
 }
 
@@ -168,8 +181,9 @@ static inline bool IsNear_l3d7c70(const CVector3D& v, const CVector3D& center, f
     return false;
 }
 
-UnkPlanePoint_l3d7c70 fn_71003d7c70(UnkSniperShootAttack_l3d7c70* self, bool* hit_target,
-                                    UnkPlanePoint_l3d7c70* out_dir) {
+UnkLaserPoint_l3d7348 fn_71003d7c70(UnkAutsniperLaser_l3d7348* attack, bool* hit_target,
+                                    UnkLaserPoint_l3d7348* out_dir) {
+    UnkSniperShootAttack_l3d7c70* self = reinterpret_cast<UnkSniperShootAttack_l3d7c70*>(attack);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
 
     base::math::Matrix44 bone;
@@ -177,7 +191,9 @@ UnkPlanePoint_l3d7c70 fn_71003d7c70(UnkSniperShootAttack_l3d7c70* self, bool* hi
     CVector3D up = UpAxis_l3d7c70(bone);
     f32 inv = InvLengthEps(up);
     CVector3D dir;
-    up = CVector3D{inv * up.x, inv * up.y, inv * up.z};
+    up.x = inv * up.x;
+    up.y = inv * up.y;
+    up.z = inv * up.z;
     dir = self->target - self->start;
     inv = InvLengthEps(dir);
     dir = CVector3D{inv * dir.x, inv * dir.y, inv * dir.z};
@@ -186,7 +202,7 @@ UnkPlanePoint_l3d7c70 fn_71003d7c70(UnkSniperShootAttack_l3d7c70* self, bool* hi
     else
         fn_710007b444(out_dir, reinterpret_cast<const UnkVec3*>(&up));
 
-    UnkPlanePoint_l3d7c70 result = PointAlong_l3d7c70(self->start, *out_dir, 2500.0f);
+    UnkLaserPoint_l3d7348 result = PointAlong_l3d7c70(self->start, *out_dir, 2500.0f);
     UnkSegment_l3d7c70 segment(UnkPlanePoint_l3d7c70(self->start), result);
 
     if (void* body = fn_71010d7a6c(fn_7100d7c990(self->owner)->field_0x200)) {
@@ -202,6 +218,6 @@ UnkPlanePoint_l3d7c70 fn_71003d7c70(UnkSniperShootAttack_l3d7c70* self, bool* hi
 
     UnkSegmentQuery_l3d7c70 query(self->start);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
-        result = UnkPlanePoint_l3d7c70(query.hit.point);
+        result = UnkLaserPoint_l3d7348(reinterpret_cast<const Vector3&>(query.hit.point));
     return result;
 }

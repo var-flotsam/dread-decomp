@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003ddeec,1440,drafts/game/CBatalloonAIComponent/CBatalloonAIComponent_TurnAtLimit_l3ddeec.cpp,operations,51.9,168,laneb5,355 vs 360 instructions; same calls; branches and frame; everything outside the vector arithmetic lines up. Le

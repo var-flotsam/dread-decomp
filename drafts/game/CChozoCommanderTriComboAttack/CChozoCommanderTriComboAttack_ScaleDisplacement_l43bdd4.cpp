@@ -59,7 +59,8 @@ static inline bool IsActive(UnkTriComboAbility* ability) {
 
 // `from` below `start`, `to` from `start + range` on, linear between.
 static inline f32 Ramp(f32 x, f32 start, f32 range, f32 from, f32 to) {
-    f32 t = (x - start) / range;
+    f32 past = x - start;
+    f32 t = past / range;
     t = !(t <= 0.0f) ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
     if (t >= 1.0f)
         return to;
@@ -82,10 +83,9 @@ void fn_710043bdd4(UnkTriComboAttack* self, UnkTriComboDisplacement* displacemen
         UnkTriComboAbility* ability = reinterpret_cast<UnkTriComboAbility*>(fn_7100df554c(g_unk_7101d47310));
         if (ability && fn_7100309568(reinterpret_cast<UnkAbility*>(ability)) - 3 < 4) {
             f32 side = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->field_0x38)).m[2]);
-            if (ability->field_0x438 != 1)
-                side = -side;
-            f32 reach = IsActive(ability) ? ability->field_0x46c : 0.0f;
-            f32 scale = Ramp(ahead + side * reach * facing, 800.0f, 500.0f, 0.5f, 2.0f);
+            f32 offset = ability->field_0x438 == 1 ? side : -side;
+            offset *= IsActive(ability) ? ability->field_0x46c : 0.0f;
+            f32 scale = Ramp(ahead + offset * facing, 800.0f, 500.0f, 0.5f, 2.0f);
             f32 current = self->field_0x5c;
             self->field_0x5c = current > scale ? current : scale;
         }

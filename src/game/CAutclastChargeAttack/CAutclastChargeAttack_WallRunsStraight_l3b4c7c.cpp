@@ -37,9 +37,6 @@ struct UnkPoint_l3b4c7c {
         y = v.y;
         return *this;
     }
-    UnkPoint_l3b4c7c operator-(const UnkPoint_l3b4c7c& v) const { return UnkPoint_l3b4c7c(x - v.x, y - v.y); }
-    f32 Length() const { return sqrtf(x * x + y * y); }
-    const CVector2D* AsVector() const { return reinterpret_cast<const CVector2D*>(this); }
 };
 
 // CTunableCharClassAutclastAIComponent's value read here.
@@ -90,26 +87,16 @@ struct UnkChargeAttack_l3b4c7c {
             ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()) ? ai : nullptr;
         return fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai_component));
     }
-
-    // The cell and side past the corner at the back or front end of `side`; false when there is none.
-    bool NextSide(u16 cell, const u8& side, bool forward, u16* next_cell, u8* next_side) {
-        u32 flags = NavFlags();
-        return fn_710027c460(mesh, cell, side, forward, UnkPoint_l3b4c7c(100.0f, 100.0f).AsVector(), flags, next_cell,
-                             next_side);
-    }
 };
 
 static inline f32 Dot(const UnkVec2Result& a, const UnkVec2f_A5& b) {
     return a.x * b.x + a.y * b.y;
 }
 
-// Steps onto the wall along `side` of `cell`, at its near end; how much that wall faces along `facing`.
-static inline f32 StepOnto(UnkChargeAttack_l3b4c7c* self, u16 cell, u8* side, bool forward, const UnkVec2f_A5& facing,
-                           UnkPoint_l3b4c7c* position) {
-    UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->mesh, cell), side);
-    UnkSegment2D wall(self->Vertex(ends.a), self->Vertex(ends.b));
-    *position = forward ? wall.start : wall.end;
-    return Dot(fn_7100125e78(&wall), facing);
+inline f32 Distance(const CVector2D& a, const UnkPoint_l3b4c7c& b) {
+    f32 dx = a.x - b.x;
+    f32 dy = a.y - b.y;
+    return sqrtf(dx * dx + dy * dy);
 }
 
 static inline f32 Reach() {
@@ -129,21 +116,34 @@ bool fn_71003b4c7c(CAttack* self_) {
     u16 cell = start_cell;
     u8 side = start_side;
     for (f32 remaining = Reach(); remaining > 0.0f;) {
-        bool straight = true;
+        bool straight = false;
         {
             UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
             UnkSegment2D wall(self->Vertex(ends.a), self->Vertex(ends.b));
-            f32 to_corner = (UnkPoint_l3b4c7c(wall.start) - position).Length();
+            f32 to_corner = Distance(wall.start, position);
             if (to_corner >= remaining)
                 break;
             u8 next_side;
             u16 next_cell;
-            if (self->NextSide(cell, side, false, &next_cell, &next_side)) {
-                side = next_side;
-                cell = next_cell;
-                if (!(StepOnto(self, cell, &side, false, facing, &position) > 0.99f))
-                    straight = false;
-            }
+            f32 along;  // how much the wall past the corner faces the way the autclast does
+            u32 flags = self->NavFlags();
+            do {
+                if (fn_710027c460(self->mesh, cell, side, false,
+                                  &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell,
+                                  &next_side)) {
+                    side = next_side;
+                    cell = next_cell;
+                    {
+                        UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
+                        UnkSegment2D next(self->Vertex(next_ends.a), self->Vertex(next_ends.b));
+                        position = next.end;
+                        along = Dot(fn_7100125e78(&next), facing);
+                    }
+                    if (!(along > 0.99f))
+                        break;
+                }
+                straight = true;
+            } while (false);
             remaining -= to_corner;
         }
         if (!straight)
@@ -155,21 +155,34 @@ bool fn_71003b4c7c(CAttack* self_) {
     cell = start_cell;
     side = start_side;
     for (f32 remaining = Reach(); remaining > 0.0f;) {
-        bool straight = true;
+        bool straight = false;
         {
             UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
             UnkSegment2D wall(self->Vertex(ends.a), self->Vertex(ends.b));
-            f32 to_corner = (UnkPoint_l3b4c7c(wall.end) - position).Length();
+            f32 to_corner = Distance(wall.end, position);
             if (to_corner >= remaining)
                 break;
             u8 next_side;
             u16 next_cell;
-            if (self->NextSide(cell, side, true, &next_cell, &next_side)) {
-                side = next_side;
-                cell = next_cell;
-                if (!(StepOnto(self, cell, &side, true, facing, &position) > 0.99f))
-                    straight = false;
-            }
+            f32 along;  // how much the wall past the corner faces the way the autclast does
+            u32 flags = self->NavFlags();
+            do {
+                if (fn_710027c460(self->mesh, cell, side, true,
+                                  &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell,
+                                  &next_side)) {
+                    side = next_side;
+                    cell = next_cell;
+                    {
+                        UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
+                        UnkSegment2D next(self->Vertex(next_ends.a), self->Vertex(next_ends.b));
+                        position = next.start;
+                        along = Dot(fn_7100125e78(&next), facing);
+                    }
+                    if (!(along > 0.99f))
+                        break;
+                }
+                straight = true;
+            } while (false);
             remaining -= to_corner;
         }
         if (!straight)
