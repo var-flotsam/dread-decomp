@@ -17,3 +17,5 @@ bool fn_71002af6fc(UnkRegion_710027a41c* region, u32 flags);
 bool fn_71002b007c(UnkNavMeshCell* cell);
 // Sets the cell's flag, telling its mesh when it changes (src/game/UnkNavMeshCell_SetFlag.cpp).
 void fn_71002af93c(UnkNavMeshCell* self, bool flag);
+// Whether the cell's edge on side `*index` lets `flags` across (fn_71002afcd8 of that edge).
+bool fn_71002afc84(UnkNavMeshCell* cell, const u8* index, u32 flags);

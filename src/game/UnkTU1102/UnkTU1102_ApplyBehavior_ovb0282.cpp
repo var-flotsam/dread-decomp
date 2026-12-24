@@ -28,7 +28,6 @@ struct UnkParasiteBehavior_b0282 : base::reflection::ReflectedObject {
 };
 
 struct UnkXParasiteMode_A3_b75;
-void fn_71006ea584(UnkXParasiteAI* self, void* inner);
 CStrId fn_71007cd398(void* behavior);
 
 void fn_71006ea210(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior) {

@@ -13,7 +13,6 @@
 #include "types.h"
 
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
-void fn_7100108c24(UnkSoundMgr* self, u32 group);
 
 // As src/game/CAudioComponent/CAudioComponent_b50.cpp defines them.
 // A counted reference kept 4-aligned in the record's small array.

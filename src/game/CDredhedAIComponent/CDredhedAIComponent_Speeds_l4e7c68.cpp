@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -91,7 +92,6 @@ struct UnkTree;
 struct UnkBox;
 struct UnkUnit108List_A1_b73;
 struct UnkUnit108Point_A1_b73;
-bool fn_7100118b1c(const UnkUnit108List_A1_b73* self, const UnkUnit108Point_A1_b73* p, f32 r);
 
 // The AI's path: its points (12-byte entries) and whether it closes on itself.
 struct UnkPath_l4e7c68 {

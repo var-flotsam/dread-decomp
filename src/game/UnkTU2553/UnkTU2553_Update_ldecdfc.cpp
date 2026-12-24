@@ -84,7 +84,6 @@ bool fn_71011b7504(char* p0);
 u32 fn_7100219780(UnkRenderManager* self);
 u32 fn_7100219744(UnkRenderManager* self);
 char* fn_71002197bc(char* p0, u32 p1, u32 p2, char* p3, u32 p4, char* p5, u32 p6, u32 p7);
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 void fn_7101053aa4(f32 dt, UnkScreenFade_01053aa4* self);
 void fn_7100c9c014(UnkTimedTint* self, f32 dt);
 void fn_7101062004(char* p0, f32 f0);

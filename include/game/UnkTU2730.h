@@ -40,3 +40,4 @@ void fn_7101196bf4(UnkOwner_b0188* self, bool release);
 void fn_7101198e88(UnkNoArg, u32 from_index, u32 replacement, u32 to_index, u32 match);
 UnkPackRef_b0163 fn_7101199f08(UnkPackManager_b0163* self, const base::global::CFilePathStrId& path);
 void fn_7101198c0c(void* gui);
+void fn_7101199544(void* gui, u32 id, void* target);

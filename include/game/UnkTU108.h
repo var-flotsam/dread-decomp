@@ -8,6 +8,8 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkUnit108List_A1_b73;
+struct UnkUnit108Point_A1_b73;
 struct UnkMatrix44_7100078c9c;
 struct UnkStruct_0x48;
 struct UnkPolygon108;
@@ -49,3 +51,4 @@ struct UnkProbePoint_l9e6684 {
 };
 UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* polygon, f32 step, const base::math::CVector2D& origin, const base::math::CVector2D& dir, const UnkMatrix44_7100078c9c& xf);
 f32 fn_7100110ca8(char* point, char* plane);
+bool fn_7100118b1c(const UnkUnit108List_A1_b73* self, const UnkUnit108Point_A1_b73* p, f32 r);

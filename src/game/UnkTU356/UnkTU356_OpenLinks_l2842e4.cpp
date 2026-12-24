@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkObject_0x100.h"
+#include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "reflected/navmesh/CDynamicSmartLinkRules.h"
 #include "types.h"
 
@@ -73,9 +74,6 @@ struct UnkSmartLinkEntry_ovb0128 {
     UnkLinkPath_ovb0128 path;
     UnkSmartLinkRef_ovb0128 object;
 };
-
-void fn_71002681a8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self,
-                   const base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* other);
 
 struct UnkNavLink;
 struct UnkNavMesh;
@@ -178,7 +176,6 @@ struct UnkTU356LinkSource {
     u8 pad_0x0[0x88];
     bool use_cell_links;  // 0x88
 };
-const CRntVector<UnkSmartLinkEntry_ovb0128>* fn_710026626c(UnkTU356LinkSource* self);
 
 struct UnkTU356Owner {
     u8 pad_0x0[0x220];

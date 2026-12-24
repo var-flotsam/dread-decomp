@@ -94,7 +94,7 @@ void fn_710051857c(UnkEmmySearchingAction_b0068* self) {
 
 struct UnkEmmySearch_l519cec;
 bool fn_7100519cec(UnkEmmySearch_l519cec* self, bool flag);
-bool fn_710051a00c(UnkEmmySearchingAction_b0068* self);
+struct UnkEmmySearch_l51a00c;  // the action with the members the path check reads
 struct UnkEmmySearch_l51aaec;
 void fn_710051aaec(UnkEmmySearch_l51aaec* self);
 s32 fn_71005193a0(UnkEmmySearchingAction_b0068* self, bool a, bool b);
@@ -112,7 +112,7 @@ void CEmmySearchingAction_TryStartSearch(UnkEmmySearchingAction_b0068* self, boo
         }
     }
     UnkEmmySearchState_b0068* state = &self->state;
-    if (fn_710051a00c(self))
+    if (fn_710051a00c(reinterpret_cast<UnkEmmySearch_l51a00c*>(self)))
         fn_710051aaec(reinterpret_cast<UnkEmmySearch_l51aaec*>(self));
     if (!state->field_0x12b08) {
         fn_710051857c(self);

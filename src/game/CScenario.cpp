@@ -29,6 +29,7 @@
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTUProperty.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 
@@ -255,7 +256,6 @@ static inline void Setup(UnkGuiRoot* root, UnkGuiDisplayObject* object, const CS
 struct UnkStruct_71011ebdb4;
 
 void fn_7100e148a0(void* self);
-void fn_710027a24c(UnkNavMesh* navmesh);
 void fn_71002326d0(void* object);
 
 void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {

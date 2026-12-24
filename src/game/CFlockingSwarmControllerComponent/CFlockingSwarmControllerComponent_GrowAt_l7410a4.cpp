@@ -7,12 +7,12 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CFlockingSwarmControllerComponent.h"
+#include "game/CRedenkiSwarmControllerComponent.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
 struct UnkRedenkiNamedList_ovb0084;
-void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, u32 n);
 
 struct UnkSwarmGroup_l7410a4 {
     base::global::CRntVector<u32> members{0xf};

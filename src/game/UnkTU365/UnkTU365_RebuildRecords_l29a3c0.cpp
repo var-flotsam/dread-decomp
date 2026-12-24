@@ -4,6 +4,7 @@
 #include <new>
 
 #include "UnkClone.h"
+#include "base/UnkNoArg.h"
 #include "base/UnkCloneRecords.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
@@ -423,7 +424,7 @@ static inline void ResetItems_710029a3c0() {
     }
 }
 
-void fn_710029a3c0(UnkNavGenerator_ovb0229* self, UnkNavMesh* navmesh) {
+void fn_710029a3c0(UnkNoArg, UnkNavMesh* navmesh) {
     UnkMesh_l29a3c0* mesh = reinterpret_cast<UnkMesh_l29a3c0*>(navmesh);
     GetDefaultAllocator()->GetFreeSize();
     for (UnkCellTable_l29a3c0* table = mesh->cell_records.begin(); table != mesh->cell_records.end(); ++table) {

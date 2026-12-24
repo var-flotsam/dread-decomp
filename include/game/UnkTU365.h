@@ -8,8 +8,17 @@
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
+#include "base/UnkNoArg.h"
 #include "types.h"
 
+struct UnkNavRegions_ovb0229;
+struct UnkCollisionObject;
+struct UnkListA_l291390;
+struct UnkEntry;
+struct UnkSegment2D;
+struct UnkPolygonArray_l295550;
+struct UnkPolygon_l295550;
+struct UnkPart_l291390;
 struct UnkList_l289ec0;
 struct UnkNameRef_l289ec0;
 struct UnkObj_l289ec0;
@@ -49,3 +58,11 @@ void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* pa
 void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region, u8* part, const base::global::CStrId& name, f32 value);
 extern char g_unk_7101a20ff0[];
 extern char g_unk_7101a21010[];
+u8* fn_71002970ec(UnkNavRegions_ovb0229* regions, u32 index);
+void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, UnkListA_l291390* list, void* extra, f32 value);
+bool fn_7100293b58(const UnkSegment2D* segment, UnkEntry* entry);
+UnkPolygon_l295550* fn_7100295550(UnkPolygonArray_l295550* self, u32 index);
+void fn_7100295d28(UnkNoArg, UnkPart_l291390* part, UnkNavRegions_ovb0229* regions);
+extern char g_unk_7101a20f00[];
+extern void* g_unk_7101a21030[];
+extern char g_unk_7101a21080[] __attribute__((visibility("hidden")));

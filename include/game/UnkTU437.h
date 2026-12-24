@@ -6,8 +6,11 @@
 #include "base/UnkDestructors.h"
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
+#include "base/math/Vector3.h"
+#include "game/ActionInsertRequest.h"
 #include "types.h"
 
+struct UnkAimCtrl_l3525a4;
 struct UnkAim_7100343ca8;
 struct UnkAimKeyListOwner;
 struct UnkAimUpdate_l351830;
@@ -46,3 +49,6 @@ f32 fn_71003460ec(UnkAimUpdate_b49* self, void* aim, u32 mode, f32 dt);
 void fn_710034a170(UnkAimUpdate_l351830* self, f32 dt, u32 mode);
 void fn_7100343ca8(UnkAim_7100343ca8* self, bool request);
 void fn_7100343eb4(UnkAim_7100343ca8* self);
+bool fn_71003451c8(UnkAimCtrl_l3525a4* ctrl, base::math::Vector3* point);
+f32 fn_7100345464(UnkAimCtrl_l3525a4* ctrl, bool flipped);
+ActionInsertRequest fn_7100346c38(UnkAimUpdate_l351830* self, u32* kind, u32 keep, u32* angle);

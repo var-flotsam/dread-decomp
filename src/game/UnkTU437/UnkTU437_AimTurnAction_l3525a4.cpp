@@ -11,6 +11,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU437.h"
 #include "types.h"
 
 // A probe result, constructed by fn_71002878dc and destroyed by fn_7100287954.
@@ -59,9 +60,6 @@ struct UnkAimTurn_l3525a4 {
     s32* state;                // 0x8
     f32** angle_out;           // 0x10
 };
-
-bool fn_71003451c8(UnkAimCtrl_l3525a4* ctrl, base::math::Vector3* point);
-f32 fn_7100345464(UnkAimCtrl_l3525a4* ctrl, bool flipped);
 
 static inline const CGameBBPropID& GetQualifiedId_l3525a4(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);

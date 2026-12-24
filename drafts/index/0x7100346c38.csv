@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100346c38,2312,drafts/game/UnkTU437/UnkTU437_PickRequest_l346c38.cpp,match,100.0,0,lanea5-ceiling,byte match; needs a relocation ceiling of 5; own-static (its own s_near and the guard; check.py's class)

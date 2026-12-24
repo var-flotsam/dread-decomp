@@ -3,9 +3,8 @@
 // its address point. Names and layouts are placeholders.
 #include <new>
 
+#include "game/UnkTU365.h"
 #include "types.h"
-
-extern char g_unk_7101a21080[] __attribute__((visibility("hidden")));
 
 struct UnkNavGenCapture {
     struct Pair {

@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
+struct UnkFxList_l78f9a8;
 struct UnkFxHandle_ovb0103;
 struct UnkFxCache;
 struct UnkFxObject_ovb0041;
@@ -22,3 +23,4 @@ void fn_71011aa5a4(UnkFxCache* cache, const base::global::CFilePathStrId* path);
 void fn_71011aa898(UnkModelManager* self, u64* model);
 UnkFxHandle_ovb0103* fn_71011a9c2c(UnkModelManager* self, u32 id, const base::global::CFilePathStrId* path, u32 kind, u32 flags);
 void fn_71011aa0d4(void* unused, u32 kind, const base::global::CFilePathStrId* path, u32 count, bool flag);
+UnkFxList_l78f9a8* fn_71011a7fcc(const base::global::CFilePathStrId* path);

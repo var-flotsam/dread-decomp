@@ -18,6 +18,7 @@ inline namespace __1 {
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTU57.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -26,13 +27,10 @@ using base::global::CRntString;
 using base::math::CVector2D;
 
 extern const f32 g_unk_7101648c88;  // the size of a grid cell
-extern char g_unk_7101a21030[];
 extern char g_unk_7101a21050[];
 
 struct UnkEntry;
-bool fn_7100293b58(const UnkSegment2D* segment, UnkEntry* entry);
 struct UnkVec4fE;
-bool fn_7100125b70(const UnkVec4fE* a, const UnkVec4fE* b);
 void fn_7100126550(const UnkSegment2D* seg1, const UnkSegment2D* seg2, f32* dist, f32* s, f32* t,
                    CVector2D* closest1, CVector2D* closest2);
 struct UnkReporter_2a9170;

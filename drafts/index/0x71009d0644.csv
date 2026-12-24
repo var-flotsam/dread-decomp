@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009d0644,2004,drafts/game/CPickableItemComponent/CPickableItemComponent_Give_l9d0644.cpp,registers or order,47.9,261,lanea5,the same instructions; only the block that destroys the item's id handle sits right after the no-inventory block here and near the end in the original; 20 forms of the null check gave the same

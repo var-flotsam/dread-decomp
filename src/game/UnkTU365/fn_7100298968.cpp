@@ -1,6 +1,8 @@
 // Unit 365 (tools/tu_map.py, hint navmesh::CNavMeshGenerator): links the shared edges of a list of polygons:
 // clears every polygon's edge links, then for each pair whose bounds (grown by 50) overlap, joins each edge
-// with the first edge of the other running the opposite way within a unit. Names and layouts are placeholders.
+// with the first edge of the other running the opposite way within a unit. Neither its first argument, which the
+// caller leaves unloaded, nor its last is read. Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU108.h"
@@ -95,7 +97,7 @@ static inline bool IsNear(f32 a, f32 b) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_7100298968(void* self, UnkNavPolygonList_l298968* polygons) {
+void fn_7100298968(UnkNoArg, UnkNavPolygonList_l298968* polygons, bool) {
     for (UnkNavPolygonList_l298968::Node* node = polygons->head; node; node = node->next) {
         UnkNavPolygon_l298968* polygon = node->value;
         for (u32 i = 0; i < polygon->count; ++i)
