@@ -30,9 +30,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimationResource() override;
-    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58: the buffer the .bcskla file was loaded into, which the resource owns
-    base::animation::AnimationFile* animation;  // 0x60: the contents of the loaded .bcskla file: its header and its tracks
-    base::animation::AnimationTrack* root_motion_track;  // 0x68: the file's DC_RootMotion track, the motion of the animated object as a whole rather than of one bone
+    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58
+    base::animation::AnimationFile* animation;  // 0x60
+    base::animation::AnimationTrack* root_motion_track;  // 0x68
 };
 }  // namespace base::animation
 static_assert(sizeof(base::animation::CAnimationResource) == 0x70, "base::animation::CAnimationResource size");

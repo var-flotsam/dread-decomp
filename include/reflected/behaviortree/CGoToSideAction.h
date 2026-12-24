@@ -31,8 +31,8 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGoToSideAction() override;
     base::global::CStrId sDesiredClockwise;  // 0x30
-    bool desired_clockwise;  // 0x38: the value of the blackboard entry sDesiredClockwise names; unset in the original until has_desired_clockwise is set
-    bool has_desired_clockwise = false;  // 0x39: whether desired_clockwise was read from the blackboard
+    bool desired_clockwise;  // 0x38
+    bool has_desired_clockwise = false;  // 0x39
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CGoToSideAction) == 0x40, "behaviortree::CGoToSideAction size");

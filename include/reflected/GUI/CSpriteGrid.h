@@ -32,23 +32,23 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSpriteGrid() override;
-    bool cells_stale = false;  // 0x189: the scene grid must be given the image, the cells and the colour again
-    SceneSpriteGrid* scene_grid = nullptr;  // 0x190: the scene object that shows the cells (its class's name is inferred too)
+    bool cells_stale = false;  // 0x189
+    SceneSpriteGrid* scene_grid = nullptr;  // 0x190
     base::global::CFilePathStrId Image;  // 0x198
-    GUI::CSpriteSheetItem* cell_default_item = nullptr;  // 0x1a0: the image each cell shows, as the reflected property CellDefaultSpriteSheetItem names it (GUI::CSpriteSheetItem is the class reflection names in GUI::CSpriteSheetItem*)
+    GUI::CSpriteSheetItem* cell_default_item = nullptr;  // 0x1a0
     f32 CellSizeX;  // 0x1a8
     f32 CellSizeY;  // 0x1ac
-    base::color::CColor4F cell_color;  // 0x1b0: the colour each cell is given
-    base::math::CVector2D texture_position = {0.0f, 0.0f};  // 0x1c0: where in the texture the part a cell shows starts
-    base::math::CVector2D texture_size = {0.0f, 0.0f};  // 0x1c8: the size of the part of the texture a cell shows
-    // Documented unknown: cleared by the constructor and the reset, and nothing found reads it (data/documented_unknowns.csv)
+    base::color::CColor4F cell_color;  // 0x1b0
+    base::math::CVector2D texture_position = {0.0f, 0.0f};  // 0x1c0
+    base::math::CVector2D texture_size = {0.0f, 0.0f};  // 0x1c8
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x1d0 = 0;  // 0x1d0
     s32 GridSizeX;  // 0x1d4
     s32 GridSizeY;  // 0x1d8
-    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x1dc: the value of the reflected property BlendMode
-    bool flip_x = false;  // 0x1e0: each cell shows its image mirrored left to right (named after GUI::CSprite's FlipX)
-    bool flip_y = false;  // 0x1e1: each cell shows its image mirrored top to bottom (named after GUI::CSprite's FlipY)
-    bool nine_cells = false;  // 0x1e2: the grid is three by three: a frame whose corners keep their size
+    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x1dc
+    bool flip_x = false;  // 0x1e0
+    bool flip_y = false;  // 0x1e1
+    bool nine_cells = false;  // 0x1e2
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CSpriteGrid) == 0x1e8, "GUI::CSpriteGrid size");

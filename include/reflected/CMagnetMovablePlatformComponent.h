@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagnetMovablePlatformComponent() override;
-    WeakHandle* magnet_sliding_block = nullptr;  // 0x250: the CMagnetSlidingBlockComponent of the object the platform was given
+    WeakHandle* magnet_sliding_block = nullptr;  // 0x250
 };
 static_assert(sizeof(CMagnetMovablePlatformComponent) == 0x258, "CMagnetMovablePlatformComponent size");
 #pragma GCC diagnostic push

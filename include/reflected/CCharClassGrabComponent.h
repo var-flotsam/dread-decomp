@@ -31,7 +31,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassGrabComponent() override;
-    GrabDescriptionList grabs;  // 0x58: the grabs the character can do
+    GrabDescriptionList grabs;  // 0x58
     base::global::CStrId sFireCameraFXPreset;  // 0x88
     base::global::timeline::TLayers oAnimationLayers;  // 0x90
 };

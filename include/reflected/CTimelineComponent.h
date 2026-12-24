@@ -37,7 +37,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTimelineComponent() override;
     u8 pad_0x3d[0x16b];
-    CCharClassTimelineComponent* timeline_def;  // 0x1a8: the component's definition, or null when it is of another class
+    CCharClassTimelineComponent* timeline_def;  // 0x1a8
 };
 static_assert(sizeof(CTimelineComponent) == 0x1b0, "CTimelineComponent size");
 #pragma GCC diagnostic push

@@ -30,17 +30,17 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMissileMovement() override;
     bool at_full_speed = false;  // 0x5d0: whether the missile has stopped speeding up
-    f32 flight_time = 0.0f;  // 0x5d4: the flight time counted: not while caught_by_fan is set, nor in CMissileMovement's own update once at_full_speed is set
+    f32 flight_time = 0.0f;  // 0x5d4
     base::global::CStrId sTrailFX;  // 0x5d8
     base::global::CStrId sBurstFX;  // 0x5e0
     base::global::CStrId sIgnitionFX;  // 0x5e8
-    CCharClassMissileMovement* missile_movement_def;  // 0x5f0: the component's definition, or null when it is of another class
+    CCharClassMissileMovement* missile_movement_def;  // 0x5f0
     bool special_rocket = false;  // 0x5f8: whether the missile is a special rocket (named after the tunable fSpecialRocketSpeed)
-    bool keep_update_angles = true;  // 0x5f9: update_angles as it was when the update last aimed the missile, put back once the missile is not aimed
+    bool keep_update_angles = true;  // 0x5f9
     base::global::CFilePathStrId sSPRNoDamageFX;  // 0x600
     bool caught_by_fan = false;  // 0x608: whether a fan's wind has caught the missile
-    SceneEffect* effect = nullptr;  // 0x610: an effect of the missile, taken off the render manager's layer by slot 0x68; nothing was found that sets it
-    // Pointee's class not known yet: the area whose shape the missile may not leave (no RTTI, reflection or declaration ties a class to it)
+    SceneEffect* effect = nullptr;  // 0x610
+    // Pointee's class not known yet
     void* bounds = nullptr;  // 0x618
 };
 static_assert(sizeof(CMissileMovement) == 0x620, "CMissileMovement size");

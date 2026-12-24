@@ -449,6 +449,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x710074e028,a3:6ed5838d2a56e23e1b5d8de622170e02,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100758b14,a3:d96bddec218e7c78861e7baa0b09749d,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100763fc0,a3:0ae4f91b0363afc6926b4399f1666aa9,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
+0x7100764a50,a3:e580e11a096c881a19711686050c71e4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x710077a1b0,a3:75517f21907933bac165ad0eeac84579,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71007a6b58,a3:d2cdfd2898954597855ffe6cca6fb7f4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71007b1094,a3:1fa96d6217dfb3a4e6334783db3a0b0f,behaves,13,8 of 8 mutants rejected; similarity 1.7%; operations; mutants 53 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
@@ -677,6 +678,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100e1cbdc,a3:dc37fd5a7d6f02746d18f4e74dbc0754,behaves,13,8 of 8 mutants rejected; similarity 94.6%; operations; mutants 17 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7100e211cc,a3:9bb6211a01333dd89a99d4c8b6fa3530,tested,13,tested (symbolic proof refused: events: the block at +0x380; the stores before call or barrier 1: the stores d,,
 0x7100e2d39c,a3:0f241e936ec4d988c84ba0c31f74bafd,behaves,13,8 of 9 mutants rejected; similarity 95.2%; operations; mutants 45 made; 9 tried; 8 rejected; 1 unjudged; 0 sam,,
+0x7100e2dad4,a3:5e4efeea3e40fffc2fbaca053f681ae2,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x7100e2eef8,a3:a1e9c3dc9a2fc3e0ffb0375c4b03d1c8,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x7100e3c6a0,a3:fbd7dbd612ef04178734cbf4dbfde583,inconclusive,13,a register only the bound holds: call 1 to 0x71000803a4: argument register v2 (0x5000 vs 0xc2480000); which th,,
 0x7100e3cee0,a3:71d703aa55752947e5c7f73fe9c81bfd,inconclusive,13,a register only the bound holds: call 2 to 0x71000803a4: argument register v2 (0x43960000 vs 0x0); which the c,,

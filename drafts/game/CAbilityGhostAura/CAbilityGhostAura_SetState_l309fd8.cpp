@@ -198,6 +198,30 @@ static inline const base::global::CStrId& GhostAuraId_l309fd8() {
     return s_id;
 }
 
+// The movement's state with the given id, or null.
+static inline UnkGhostAuraMoveState_l309fd8* StateOf_l309fd8(UnkGhostAuraMovement_l309fd8* movement, s32 id) {
+    UnkGhostAuraMoveState_l309fd8** states = movement->states.begin();
+    for (s64 i = 0; states + i != movement->states.end(); ++i) {
+        if (states[i]->id == id)
+            return states[i];
+    }
+    return nullptr;
+}
+
+// The same search, giving the slot.
+static inline s64 IndexOf_l309fd8(UnkGhostAuraMovement_l309fd8* movement, s32 id) {
+    for (s64 i = 0; movement->states.begin() + i != movement->states.end(); ++i) {
+        if (movement->states.begin()[i]->id == id)
+            return i;
+    }
+    return -1;
+}
+
+static inline UnkGhostAuraMoveState_l309fd8* StateAt_l309fd8(UnkGhostAuraMovement_l309fd8* movement, s32 id) {
+    s64 index = IndexOf_l309fd8(movement, id);
+    return index >= 0 ? movement->states.begin()[index] : nullptr;
+}
+
 static inline void Send_l309fd8(UnkGhostAuraMovement_l309fd8* movement, void* params) {
     fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(movement), params);
 }
@@ -262,7 +286,7 @@ void fn_7100309fd8(UnkGhostAura_A2_b70* aura, u32 state_arg, u32 apply) {
             fn_710030b448(reinterpret_cast<UnkGhostAura_b0040*>(self), self->next_state, movement->in_air);
             if (self->next_state == 5 || self->next_state == 6) {
                 if (self->ends_in_hang) {
-                    UnkGhostAuraMoveState_l309fd8* air = base::FindState(movement->states, 1);
+                    UnkGhostAuraMoveState_l309fd8* air = StateOf_l309fd8(movement, 1);
                     if (air && self->point_count) {
                         u64 last = self->point_count - 1;
                         UnkGhostAuraPoint_l309fd8* points = self->points;
@@ -278,7 +302,7 @@ void fn_7100309fd8(UnkGhostAura_A2_b70* aura, u32 state_arg, u32 apply) {
                         }
                     }
                 } else if (self->ends_on_magnet) {
-                    UnkGhostAuraMoveState_l309fd8* air = base::FindState(movement->states, 1);
+                    UnkGhostAuraMoveState_l309fd8* air = StateAt_l309fd8(movement, 1);
                     if (air && self->point_count) {
                         u64 last = self->point_count - 1;
                         UnkGhostAuraPoint_l309fd8* points = self->points;

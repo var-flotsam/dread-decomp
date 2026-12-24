@@ -26,9 +26,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSluggerAcidBallMovementComponent() override;
-    CCharClassSluggerAcidBallMovementComponent* slugger_acid_ball_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    f32 time_meleeable;  // 0x5d8: the time left in which the ball can be hit with the melee (the definition's fTimeMeleeable)
-    f32 time_abortable;  // 0x5dc: the time left in which the ball can be aborted (the definition's fTimeAbortable)
+    CCharClassSluggerAcidBallMovementComponent* slugger_acid_ball_movement_def;  // 0x5d0
+    f32 time_meleeable;  // 0x5d8
+    f32 time_abortable;  // 0x5dc
 };
 static_assert(sizeof(CSluggerAcidBallMovementComponent) == 0x5e0, "CSluggerAcidBallMovementComponent size");
 #pragma GCC diagnostic push

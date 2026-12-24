@@ -36,7 +36,7 @@ public:
     ~CAudioPreset() override;
     base::global::CStrId sUniqueId;  // 0x58
     base::global::CStrId sNodeToAttach;  // 0x60
-    std::array<sound::CAudioMaterial, 16> arrMatFiles;  // 0x68: the preset's files for each material
+    std::array<sound::CAudioMaterial, 16> arrMatFiles;  // 0x68
     base::snd::ESndPlayerId ePlayerId;  // 0x568
     base::snd::ESndLogicId eLogicId;  // 0x56c
     base::snd::EAttenuationCurve eAttCurve;  // 0x570

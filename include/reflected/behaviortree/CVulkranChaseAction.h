@@ -35,20 +35,20 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CVulkranChaseAction() override;
-    CVulkranAIComponent* ai;  // 0x30: the owner's AI component as a CVulkranAIComponent, or null when it is not one; unset in the original until the first start
-    CCharClassVulkranAIComponent* ai_def;  // 0x38: ai's definition as a CCharClassVulkranAIComponent, or null when it is not one; unset in the original until the first start
-    base::global::CStrId start_anim;  // 0x40: the animation the owner starts the chase with, by whether it attacks and must turn
-    bool has_goal = false;  // 0x48: whether goal was found
-    bool desired_clockwise;  // 0x49: the way round the path the owner is to go; unset in the original until the first start
-    base::math::CVector3D goal = {};  // 0x4c: the point of the path the owner chases the target to
-    // Documented unknown: a flag the start sets; nothing found reads it (data/documented_unknowns.csv)
+    CVulkranAIComponent* ai;  // 0x30
+    CCharClassVulkranAIComponent* ai_def;  // 0x38
+    base::global::CStrId start_anim;  // 0x40
+    bool has_goal = false;  // 0x48
+    bool desired_clockwise;  // 0x49
+    base::math::CVector3D goal = {};  // 0x4c
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x58;  // 0x58
-    bool anim_started = false;  // 0x59: whether start_anim has been sent
-    bool chasing = false;  // 0x5a: whether start_anim is over and the owner chases
-    bool first_attack = true;  // 0x5b: whether the chase has not attacked yet
-    f32 attack_time_left = -1.0f;  // 0x5c: the time the attack still lasts, or -1
-    f32 time_to_next_attack = -1.0f;  // 0x60: the time left until the next attack, or -1
-    AnimationListener animation_listener;  // 0x68: listens to the owner's animation component for the end of start_anim
+    bool anim_started = false;  // 0x59
+    bool chasing = false;  // 0x5a
+    bool first_attack = true;  // 0x5b
+    f32 attack_time_left = -1.0f;  // 0x5c
+    f32 time_to_next_attack = -1.0f;  // 0x60
+    AnimationListener animation_listener;  // 0x68
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CVulkranChaseAction) == 0x88, "behaviortree::CVulkranChaseAction size");

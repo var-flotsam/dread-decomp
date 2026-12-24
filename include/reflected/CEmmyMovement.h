@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyMovement() override;
-    CCharClassEmmyMovement* emmy_movement_def;  // 0x1c20: the component's definition, or null when it is of another class
+    CCharClassEmmyMovement* emmy_movement_def;  // 0x1c20
 };
 static_assert(sizeof(CEmmyMovement) == 0x1c28, "CEmmyMovement size");
 #pragma GCC diagnostic push

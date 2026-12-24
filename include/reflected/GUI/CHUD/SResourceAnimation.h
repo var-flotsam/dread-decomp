@@ -30,11 +30,11 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~SResourceAnimation();
-    GUI::CHUD* hud;  // 0x8: the HUD whose counter it moves
-    f32 duration;  // 0x10: how long the animation takes
-    f32 elapsed_time;  // 0x14: how much of duration has gone
-    f32 speed;  // 0x18: how fast elapsed_time goes
-    bool finished;  // 0x1c: the animation is over
+    GUI::CHUD* hud;  // 0x8
+    f32 duration;  // 0x10
+    f32 elapsed_time;  // 0x14
+    f32 speed;  // 0x18
+    bool finished;  // 0x1c
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CHUD::SResourceAnimation) == 0x20, "GUI::CHUD::SResourceAnimation size");

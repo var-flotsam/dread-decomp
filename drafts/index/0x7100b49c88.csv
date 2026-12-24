@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100b49c88,4880,drafts/game/UnkTU1691/UnkTU1691_Setup_lb49c88.cpp,match,100.0,0,laneb11,byte match; held: 1 reference to the vtable of the std::function holder of its std::bind; class other in check.py; which data/reloc_classes.csv does not approve

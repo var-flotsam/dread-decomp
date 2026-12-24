@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDebugMenuEntryItemRenderer() override;
-    GUI::CButton* text_button = nullptr;  // 0x230: the button that shows the entry's text
-    GUI::CButton* value_button = nullptr;  // 0x238: the button that shows the entry's value
+    GUI::CButton* text_button = nullptr;  // 0x230
+    GUI::CButton* value_button = nullptr;  // 0x238
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDebugMenuEntryItemRenderer) == 0x240, "GUI::CDebugMenuEntryItemRenderer size");

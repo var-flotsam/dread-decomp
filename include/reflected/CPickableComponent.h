@@ -35,14 +35,14 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPickableComponent() override;
     base::global::CStrId on_picked_up_callback;  // 0x40: the script function called when the owner is picked up
-    // Documented unknown: a second id from the file, which nothing found reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CStrId field_0x48;  // 0x48
-    f32 living_time = -1.0f;  // 0x50: how long the owner stays; set to zero or less, for ever (the name is the property key's)
+    f32 living_time = -1.0f;  // 0x50
     base::global::CFilePathStrId sOnPickFX;  // 0x58
     base::snd::SoundHandle sound;  // 0x60: the sound the owner makes while it waits
     ActorQuery can_be_picked = {};  // 0x70: who else decides whether an actor may pick the owner up
     ActorQuery on_picked = {};  // 0x80: who is told that the owner was picked up
-    CCharClassPickableComponent* pickable_def = nullptr;  // 0x90: the component's definition, or null when it is of another class
+    CCharClassPickableComponent* pickable_def = nullptr;  // 0x90
 };
 static_assert(sizeof(CPickableComponent) == 0x98, "CPickableComponent size");
 #pragma GCC diagnostic push

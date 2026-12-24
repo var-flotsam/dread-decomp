@@ -26,9 +26,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFrozenPlatformComponent() override;
-    base::DeferredCallback<bool> cooldown_callback;  // 0x40: told when the cooldown flag changes (named after SetCooldownFlag)
+    base::DeferredCallback<bool> cooldown_callback;  // 0x40
     CGameLink<CEntity> wpWeightPlatform;  // 0x58
-    // Documented unknown: the last bytes of the class, their type unknown (u64 stands for them); nothing found touches them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x98;  // 0x98
 };
 static_assert(sizeof(CFrozenPlatformComponent) == 0xa0, "CFrozenPlatformComponent size");

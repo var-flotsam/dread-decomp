@@ -30,16 +30,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFireComponent() override;
-    CGun* pending_gun = nullptr;  // 0x40: the gun whose shot waits for the animation
-    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
+    CGun* pending_gun = nullptr;  // 0x40
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x48 = false;  // 0x48
-    s32 shot_kind = 0;  // 0x4c: what kind of shot waits
-    bool shot_charged = false;  // 0x50: whether the shot that waits is a fully charged one
-    // Documented unknown: the third part of the pending shot, which nothing found reads (data/documented_unknowns.csv)
+    s32 shot_kind = 0;  // 0x4c
+    bool shot_charged = false;  // 0x50
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x51 = false;  // 0x51
-    // Documented unknown: four bytes after the pending shot; nothing found touches them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x54;  // 0x54
-    f32 time_since_fire;  // 0x58: the time since the last shot
+    f32 time_since_fire;  // 0x58
 };
 static_assert(sizeof(CFireComponent) == 0x60, "CFireComponent size");
 #pragma GCC diagnostic push

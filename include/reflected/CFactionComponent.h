@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFactionComponent() override;
-    base::global::CRntString faction_name;  // 0x40: the name of the owner's faction
-    u32 faction = 0;  // 0x70: the owner's faction, 0 for none yet
+    base::global::CRntString faction_name;  // 0x40
+    u32 faction = 0;  // 0x70
 };
 static_assert(sizeof(CFactionComponent) == 0x78, "CFactionComponent size");
 #pragma GCC diagnostic push

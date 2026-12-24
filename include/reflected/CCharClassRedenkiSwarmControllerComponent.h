@@ -47,7 +47,7 @@ public:
     f32 fBackDistanceWidth;  // 0x4b0
     f32 fAttackCooldown;  // 0x4b4
     f32 fAngleLimitDeg;  // 0x4b8
-    f32 angle_limit_rad;  // 0x4bc: fAngleLimitDeg in radians, worked out when the definition is loaded
+    f32 angle_limit_rad;  // 0x4bc
     f32 fMinDistForAngleLimit;  // 0x4c0
     base::global::CRntString sCombatSoundSmallGroup;  // 0x4c8
     base::global::CRntString sCombatSoundMediumGroup;  // 0x4f8
@@ -61,18 +61,18 @@ public:
     base::global::CRntString sCollisionWithWallSoundSmallGroup;  // 0x678
     base::global::CRntString sCollisionWithWallSoundMediumGroup;  // 0x6a8
     base::global::CRntString sCollisionWithWallSoundLargeGroup;  // 0x6d8
-    base::core::CAssetLink combat_sound_small;  // 0x708: the asset sCombatSoundSmallGroup names, resolved when the definition is loaded
-    base::core::CAssetLink combat_sound_medium;  // 0x720: the asset sCombatSoundMediumGroup names, resolved when the definition is loaded
-    base::core::CAssetLink combat_sound_large;  // 0x738: the asset sCombatSoundLargeGroup names, resolved when the definition is loaded
-    base::core::CAssetLink preparation_sound_small;  // 0x750: the asset sPreparationSoundSmallGroup names, resolved when the definition is loaded
-    base::core::CAssetLink preparation_sound_medium;  // 0x768: the asset sPreparationSoundMediumGroup names, resolved when the definition is loaded
-    base::core::CAssetLink preparation_sound_large;  // 0x780: the asset sPreparationSoundLargeGroup names, resolved when the definition is loaded
-    base::core::CAssetLink start_charge_sound_small;  // 0x798: the asset sStartChargeSoundSmallGroup names, resolved when the definition is loaded
-    base::core::CAssetLink start_charge_sound_medium;  // 0x7b0: the asset sStartChargeSoundMediumGroup names, resolved when the definition is loaded
-    base::core::CAssetLink start_charge_sound_large;  // 0x7c8: the asset sStartChargeSoundLargeGroup names, resolved when the definition is loaded
-    base::core::CAssetLink collision_with_wall_sound_small;  // 0x7e0: the asset sCollisionWithWallSoundSmallGroup names, resolved when the definition is loaded
-    base::core::CAssetLink collision_with_wall_sound_medium;  // 0x7f8: the asset sCollisionWithWallSoundMediumGroup names, resolved when the definition is loaded
-    base::core::CAssetLink collision_with_wall_sound_large;  // 0x810: the asset sCollisionWithWallSoundLargeGroup names, resolved when the definition is loaded
+    base::core::CAssetLink combat_sound_small;  // 0x708
+    base::core::CAssetLink combat_sound_medium;  // 0x720
+    base::core::CAssetLink combat_sound_large;  // 0x738
+    base::core::CAssetLink preparation_sound_small;  // 0x750
+    base::core::CAssetLink preparation_sound_medium;  // 0x768
+    base::core::CAssetLink preparation_sound_large;  // 0x780
+    base::core::CAssetLink start_charge_sound_small;  // 0x798
+    base::core::CAssetLink start_charge_sound_medium;  // 0x7b0
+    base::core::CAssetLink start_charge_sound_large;  // 0x7c8
+    base::core::CAssetLink collision_with_wall_sound_small;  // 0x7e0
+    base::core::CAssetLink collision_with_wall_sound_medium;  // 0x7f8
+    base::core::CAssetLink collision_with_wall_sound_large;  // 0x810
 };
 static_assert(sizeof(CCharClassRedenkiSwarmControllerComponent) == 0x828, "CCharClassRedenkiSwarmControllerComponent size");
 #pragma GCC diagnostic push

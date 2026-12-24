@@ -41,9 +41,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassAIComponent() override;
     base::global::CRntVector<std::unique_ptr<CEnemyPreset>> tPresets;  // 0x58
-    // Documented unknown: a string the constructor builds and the destructor releases; nothing else found touches it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntString field_0x80;  // 0x80
-    bool can_pass_path_ends = true;  // 0xb0: whether the AI's movement may go past the ends of its path by more than path_end_margin when no track lets it
+    bool can_pass_path_ends = true;  // 0xb0
     f32 path_end_margin = 0.0f;  // 0xb4: how far past the ends of its path the AI may move when it may not pass them
     // Documented unknown: three subclasses set it and nothing found reads it (data/documented_unknowns.csv)
     bool field_0xb8 = false;  // 0xb8
@@ -59,7 +59,7 @@ public:
     bool field_0xd0 = false;  // 0xd0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     f32 field_0xd4 = 0.16f;  // 0xd4
-    bool bumps_by_world_side = false;  // 0xd8: whether the owner's bumped action, played when its attack has hurt someone, is picked by the side its target is on, left or right, not by whether it is in front or behind
+    bool bumps_by_world_side = false;  // 0xd8
     base::global::CStrId sDefeatedEnemyClass;  // 0xe0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     bool field_0xe8 = true;  // 0xe8
@@ -103,8 +103,8 @@ public:
     base::math::CVector3D vCrazyFXPositionOffset = {};  // 0x180
     base::math::CVector3D vCrazyFXRotationOffset = {};  // 0x18c
     bool bWantsRotateOnMeleeCrazy = true;  // 0x198
-    bool melee_only_from_front = false;  // 0x199: narrows the area in which a melee attack reaches the AI to the side the attacker faces; nothing was found that sets it
-    bool hanging_melee_only_from_front = false;  // 0x19a: as melee_only_from_front, for an AI that flies and an attacker in a CCharClassHangTrack (but for one state of the attacker's, whose name was not found); nothing was found that sets it
+    bool melee_only_from_front = false;  // 0x199
+    bool hanging_melee_only_from_front = false;  // 0x19a
     bool bMeleeBigAIReaction = false;  // 0x19b
     bool bAllowMultipleMeleeHits;  // 0x19c
     f32 hanging_target_extra_path_distance = 0.0f;  // 0x1a0: extra distance from its path at which a hanging target still counts as reachable
@@ -165,9 +165,9 @@ public:
     bool bEndCanSeeThroughOpticCamo = false;  // 0x39a
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     f32 field_0x39c = 2.0f;  // 0x39c
-    // Documented unknown: gates the AI component's lookup of its spawn point's navigable shape in a table of the navigation mesh that has no name (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x3a0 = true;  // 0x3a0
-    bool splits_navmesh_edges = false;  // 0x3a1: whether the navigation mesh's generator adds a point every 100 units to some of the edges that touch the navigable shape of this actor's spawn point
+    bool splits_navmesh_edges = false;  // 0x3a1
     base::math::CVector2D vNavMeshAStarExtraSize = {};  // 0x3a4
     f32 aim_angle_range = 6.2831855f;  // 0x3ac: the angle span the aim animation covers, in radians
     bool bAllowsTrespass;  // 0x3b0
@@ -229,7 +229,7 @@ public:
     f32 debug_label_scale = 0.8f;  // 0x4e0: the scale of the AI manager's label for this AI
     bool bAllowBlindAttackOnPush = false;  // 0x4e4
     base::global::CStrId sBlindAttackName;  // 0x4e8
-    bool stops_attack_on_subarea_change = true;  // 0x4f0: whether a subarea change may stop the AI's running attack
+    bool stops_attack_on_subarea_change = true;  // 0x4f0
     bool bComputeSupportOnPath = true;  // 0x4f1
     f32 fMinBackSpaceToOverrideMeleeAction = -1.0f;  // 0x4f4
     f32 fMinDist2TargetToOverrideMeleeAction = -1.0f;  // 0x4f8

@@ -40,7 +40,7 @@ public:
     f32 fDamageToCloseMouth;  // 0x52c
     f32 fBellyLife;  // 0x530
     f32 fBellyButtonRadius;  // 0x534
-    f32 belly_button_radius_squared;  // 0x538: the square of fBellyButtonRadius
+    f32 belly_button_radius_squared;  // 0x538
     f32 fMinTimeToRelaxAction;  // 0x53c
     f32 fMaxTimeToRelaxAction;  // 0x540
     f32 fTimeToUncoverBelly;  // 0x544

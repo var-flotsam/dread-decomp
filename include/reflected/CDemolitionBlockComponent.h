@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDemolitionBlockComponent() override;
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80: what the blackboard keeps of the block
-    bool destroyed;  // 0xb8: whether the block was destroyed before
-    bool intact;  // 0xb9: whether the block still stands
-    AnimationListener animation_listener;  // 0xc0: its registration with the owner's animation component
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80
+    bool destroyed;  // 0xb8
+    bool intact;  // 0xb9
+    AnimationListener animation_listener;  // 0xc0
     base::global::CRntVector<CGameLink<CEntity>> vObjsToEnable;  // 0xe0
     base::global::CRntVector<CGameLink<CEntity>> vObjsToDisable;  // 0x108
 };

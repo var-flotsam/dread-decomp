@@ -34,7 +34,7 @@ public:
     base::global::CStrId sPos;  // 0x30
     base::global::CStrId sClockwise;  // 0x38
     base::global::CStrId sUsePos;  // 0x40
-    base::math::CVector3D last_attack_pos = {};  // 0x48: the last attack position found too close to go to
+    base::math::CVector3D last_attack_pos = {};  // 0x48
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CScourgeComputeAttackPositionAction) == 0x58, "behaviortree::CScourgeComputeAttackPositionAction size");

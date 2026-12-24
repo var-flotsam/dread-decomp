@@ -33,17 +33,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CText() override;
-    SceneText* scene_text = nullptr;  // 0x190: the scene object that shows the text (its class's name is inferred too)
-    base::math::CVector2D text_size = {0.0f, 0.0f};  // 0x198: the size of the text as laid out
-    base::math::CVector2D text_offset = {0.0f, 0.0f};  // 0x1a0: where the text starts in the object
+    SceneText* scene_text = nullptr;  // 0x190
+    base::math::CVector2D text_size = {0.0f, 0.0f};  // 0x198
+    base::math::CVector2D text_offset = {0.0f, 0.0f};  // 0x1a0
     base::global::CStrId Font;  // 0x1a8
-    GUI::Font* font = nullptr;  // 0x1b0: the font Font names, once it is loaded (its class's name is inferred too)
-    GUI::TextAlignment text_alignment = GUI::TextAlignment::Left;  // 0x1b8: the value of the reflected property TextAlignment
+    GUI::Font* font = nullptr;  // 0x1b0
+    GUI::TextAlignment text_alignment = GUI::TextAlignment::Left;  // 0x1b8
     base::global::CRntString TextAlignment;  // 0x1c0
-    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x1f0: how the text is blended, as GUI::CSprite's BlendMode
-    base::WideString source_text;  // 0x1f8: the text as it was given
-    base::WideString text;  // 0x218: the text shown
-    bool text_stale = true;  // 0x238: the scene text must be made again
+    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x1f0
+    base::WideString source_text;  // 0x1f8
+    base::WideString text;  // 0x218
+    bool text_stale = true;  // 0x238
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CText) == 0x240, "GUI::CText size");

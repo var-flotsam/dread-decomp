@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusDefensiveSpikeBallPrickAttack() override;
-    CCharClassScorpiusDefensiveSpikeBallPrickAttack* scorpius_defensive_spike_ball_prick_char_class;  // 0x30: char_class as the attack's own type
-    AnimationListener animation_listener;  // 0x38: listens to the owner's animation component while the attack runs
+    CCharClassScorpiusDefensiveSpikeBallPrickAttack* scorpius_defensive_spike_ball_prick_char_class;  // 0x30
+    AnimationListener animation_listener;  // 0x38
 };
 static_assert(sizeof(CScorpiusDefensiveSpikeBallPrickAttack) == 0x58, "CScorpiusDefensiveSpikeBallPrickAttack size");
 #pragma GCC diagnostic push

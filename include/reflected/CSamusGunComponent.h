@@ -38,9 +38,9 @@ public:
     // Documented unknown: a sound handle that stays empty: nothing found stores a sound in it or reads it (data/documented_unknowns.csv)
     base::snd::SoundHandle field_0x370;  // 0x370
     bool show_missile = true;  // 0x380: the missile may be seen in the cannon
-    f32 secondary_fire_time = 0.0f;  // 0x384: how much longer the cannon keeps the look of the secondary gun's shot
+    f32 secondary_fire_time = 0.0f;  // 0x384
     bool has_central_unit_energy = false;  // 0x388: the player has the energy of the central units
-    bool autofocus_aiming = false;  // 0x389: the camera is the one of the autofocus aim and a flag of that camera is clear
+    bool autofocus_aiming = false;  // 0x389
     bool fully_charged = false;  // 0x38a: the gun is fully charged
 };
 static_assert(sizeof(CSamusGunComponent) == 0x390, "CSamusGunComponent size");

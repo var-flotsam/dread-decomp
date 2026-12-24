@@ -32,10 +32,10 @@ public:
     ~CSetAnimationForImpact() override;
     base::global::CStrId sFrontImpact;  // 0x30
     base::global::CStrId sBackImpact;  // 0x38
-    base::global::CStrId impact_anim;  // 0x40: the impact animation chosen for the hit
+    base::global::CStrId impact_anim;  // 0x40
     bool bWaitAnimEnd;  // 0x48
     bool bWaitIfFrozen;  // 0x49
-    bool anim_started = false;  // 0x4a: whether the start got impact_anim playing
+    bool anim_started = false;  // 0x4a
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSetAnimationForImpact) == 0x50, "behaviortree::CSetAnimationForImpact size");

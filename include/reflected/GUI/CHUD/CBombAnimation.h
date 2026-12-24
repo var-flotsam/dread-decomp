@@ -29,9 +29,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBombAnimation() override;
-    s32 from_value;  // 0x20: the number the counter starts from
-    s32 to_value;  // 0x24: the number the counter ends at
-    f32 shown_value;  // 0x28: the number the counter shows now
+    s32 from_value;  // 0x20
+    s32 to_value;  // 0x24
+    f32 shown_value;  // 0x28
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CHUD::CBombAnimation) == 0x30, "GUI::CHUD::CBombAnimation size");

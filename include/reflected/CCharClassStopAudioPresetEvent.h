@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassStopAudioPresetEvent() override;
     base::global::CStrId sPresetID;  // 0x10
-    base::core::CAssetLink preset_link;  // 0x18: the preset sPresetID names, resolved when the event first runs
+    base::core::CAssetLink preset_link;  // 0x18
     f32 fFadeOut;  // 0x30
     f32 fDelayed;  // 0x34
 };

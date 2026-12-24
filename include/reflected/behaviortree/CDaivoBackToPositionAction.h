@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDaivoBackToPositionAction() override;
-    base::math::CVector3D goal = {};  // 0x2c: the end of the platform the owner is sent to
-    base::math::CVector3D goal_facing = {};  // 0x38: the direction the owner is to face at goal
-    NavigationCallback arrival_callback = {};  // 0x48: called by the navigation when the owner has got to goal
-    // Documented unknown: twelve bytes the constructor and the start zero; nothing found reads them (data/documented_unknowns.csv)
+    base::math::CVector3D goal = {};  // 0x2c
+    base::math::CVector3D goal_facing = {};  // 0x38
+    NavigationCallback arrival_callback = {};  // 0x48
+    // Documented unknown (data/documented_unknowns.csv)
     base::math::CVector3D field_0x58 = {};  // 0x58
 };
 }  // namespace behaviortree

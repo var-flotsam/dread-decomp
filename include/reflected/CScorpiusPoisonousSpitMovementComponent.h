@@ -26,10 +26,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusPoisonousSpitMovementComponent() override;
-    CCharClassScorpiusPoisonousSpitMovementComponent* scorpius_poisonous_spit_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    bool impacted = false;  // 0x5d8: whether the spit has hit something
-    bool end_started = false;  // 0x5d9: whether the last timeline has been started
-    f32 time_since_impact = 0.0f;  // 0x5dc: the time since the impact
+    CCharClassScorpiusPoisonousSpitMovementComponent* scorpius_poisonous_spit_movement_def;  // 0x5d0
+    bool impacted = false;  // 0x5d8
+    bool end_started = false;  // 0x5d9
+    f32 time_since_impact = 0.0f;  // 0x5dc
 };
 static_assert(sizeof(CScorpiusPoisonousSpitMovementComponent) == 0x5e0, "CScorpiusPoisonousSpitMovementComponent size");
 #pragma GCC diagnostic push

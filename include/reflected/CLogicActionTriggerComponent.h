@@ -27,7 +27,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLogicActionTriggerComponent() override;
     base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>> vLogicActions;  // 0x40
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x68: the blackboard ids of the unit's registered properties, under the owner's name
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x68
 };
 static_assert(sizeof(CLogicActionTriggerComponent) == 0xa0, "CLogicActionTriggerComponent size");
 #pragma GCC diagnostic push

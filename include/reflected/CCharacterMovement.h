@@ -38,13 +38,13 @@ public:
     WeakHandle* field_0x278;  // 0x278
     MovementStep step;  // 0x280: the step the owner makes in this update
     WeakHandle* raising_platform;  // 0x398: the weight-activated platform that is raising the owner
-    CCharClassCharacterMovement* character_movement_def;  // 0x3a0: the component's definition, or null when it is of another class
+    CCharClassCharacterMovement* character_movement_def;  // 0x3a0
     bool on_ground;  // 0x3a8: the owner stands on the ground
     bool was_on_ground;  // 0x3a9: on_ground as of the step before
     bool fall_end_pending;  // 0x3aa: the owner has landed and has yet to play the end of its fall
     f32 ignore_floor_time;  // 0x3ac: how much longer the floor the owner touches does not hold it
     CharacterSweep sweep;  // 0x3b0: what moves the owner through the level
-    game::logic::collision::CCollider* collider;  // 0x3b8: the collider the owner moves with while changed_collider is null
+    game::logic::collision::CCollider* collider;  // 0x3b8
     game::logic::collision::CCollider* changed_collider;  // 0x3c0: the collider a track has the owner move with in place of its own, or null
     u32 sweep_mask = 1;  // 0x3c8: the collision layers a sweep stops at
     u32 probe_mask = 1;  // 0x3cc: the collision layers a look for free room finds
@@ -54,10 +54,10 @@ public:
     base::global::CRntVector<IgnoredObject> ignored_objects;  // 0x3f8: the objects the owner passes through for a time
     s16 nav_cell = -1;  // 0x420: the cell of the navigation mesh the owner is in, or -1
     s32 nav_cell_frame = -1;  // 0x424: the frame nav_cell was looked up in
-    base::NamedValues left_forward_distance;  // 0x428: the distance to the edge ahead of the owner looking left, when a logic action sets it (named after fLeftForwardDistance)
-    base::NamedValues left_backward_distance;  // 0x4d8: the distance to the edge behind the owner looking left, when a logic action sets it (named after fLeftBackwardDistance)
-    base::NamedValues right_forward_distance;  // 0x588: the distance to the edge ahead of the owner looking right, when a logic action sets it (named after fRightForwardDistance)
-    base::NamedValues right_backward_distance;  // 0x638: the distance to the edge behind the owner looking right, when a logic action sets it (named after fRightBackwardDistance)
+    base::NamedValues left_forward_distance;  // 0x428
+    base::NamedValues left_backward_distance;  // 0x4d8
+    base::NamedValues right_forward_distance;  // 0x588
+    base::NamedValues right_backward_distance;  // 0x638
 };
 static_assert(sizeof(CCharacterMovement) == 0x6e8, "CCharacterMovement size");
 #pragma GCC diagnostic push

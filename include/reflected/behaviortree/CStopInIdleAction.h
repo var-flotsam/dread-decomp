@@ -32,13 +32,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStopInIdleAction() override;
-    CAINavigationComponent* navigation = nullptr;  // 0x30: the owner's navigation component
-    bool in_smart_link = false;  // 0x38: set when the action starts with the owner in a smart link, or with the AI component's flag at +0x14676 set
-    bool reacting_to_shot = false;  // 0x39: whether the owner was reacting to a shot, or the AI component's flag at +0x14677 (its meaning is not known) was set, in the smart link, so that it is still to be stopped after it
-    bool turning = false;  // 0x3a: whether the owner was turning when the action started
-    bool waits_for_anim = true;  // 0x3b: whether the action lasts as long as the idle animation, not fTimeWaitting
+    CAINavigationComponent* navigation = nullptr;  // 0x30
+    bool in_smart_link = false;  // 0x38
+    bool reacting_to_shot = false;  // 0x39
+    bool turning = false;  // 0x3a
+    bool waits_for_anim = true;  // 0x3b
     f32 fTimeWaitting;  // 0x3c
-    f32 time_waited = 0.0f;  // 0x40: the time waited since the start
+    f32 time_waited = 0.0f;  // 0x40
     base::global::CStrId sAnim;  // 0x48
     base::global::CStrId sAnimProp;  // 0x50
 };

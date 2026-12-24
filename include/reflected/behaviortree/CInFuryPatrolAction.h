@@ -36,21 +36,21 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInFuryPatrolAction() override;
-    CAIComponent* ai = nullptr;  // 0x30: the owner's AI component
-    CAINavigationComponent* navigation = nullptr;  // 0x38: the owner's navigation component
-    NavigationCallback arrival_callback = {};  // 0x40: called by the navigation when the owner has got to goal
-    bool going_to_goal = false;  // 0x50: whether the owner is on its way to goal
-    s32 goal_choice = 2;  // 0x54: how the AI component chooses the next goal: 1 the end of the path farther from the owner, once the last was reached, 2 the end ahead of it
-    base::math::CVector3D goal = {};  // 0x58: the point the patrol sent the owner to
+    CAIComponent* ai = nullptr;  // 0x30
+    CAINavigationComponent* navigation = nullptr;  // 0x38
+    NavigationCallback arrival_callback = {};  // 0x40
+    bool going_to_goal = false;  // 0x50
+    s32 goal_choice = 2;  // 0x54
+    base::math::CVector3D goal = {};  // 0x58
     f32 fReachedDistance;  // 0x64
     bool bStopInAbort;  // 0x68
-    AnimationListener animation_listener;  // 0x70: listens to the owner's animation component; its callback does nothing
+    AnimationListener animation_listener;  // 0x70
     base::global::CStrId sAnim;  // 0x90
     base::global::CStrId sReturnActionDisp;  // 0x98
-    bool anim_started;  // 0xa0: whether the abort got sAnim playing; unset in the original until the first start
-    f32 anim_displacement;  // 0xa4: how far sAnim moves the owner forward; unset in the original until the first start
-    bool plays_anim_on_abort;  // 0xa8: whether the abort may still play sAnim; unset in the original until the first start
-    bool in_smart_link;  // 0xa9: whether the owner is still in the smart link it was in when the action started; unset in the original until the first start
+    bool anim_started;  // 0xa0
+    f32 anim_displacement;  // 0xa4
+    bool plays_anim_on_abort;  // 0xa8
+    bool in_smart_link;  // 0xa9
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CInFuryPatrolAction) == 0xb0, "behaviortree::CInFuryPatrolAction size");

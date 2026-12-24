@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFXComponent() override;
-    base::global::CRntVector<FXPreload> preloads;  // 0x58: the effects loaded with the character
+    base::global::CRntVector<FXPreload> preloads;  // 0x58
 };
 static_assert(sizeof(CCharClassFXComponent) == 0x80, "CCharClassFXComponent size");
 #pragma GCC diagnostic push

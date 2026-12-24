@@ -35,9 +35,10 @@ struct UnkVariableAngleLaunch_ovb0138 {
     u8 field_0x50[8];
 };
 
-bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::Vector3* target, const base::math::Vector3* direction,
-                   const base::math::Vector3* origin, void* out_a, void* out_b, bool c, bool a, bool b, f32 f0, f32 speed,
-                   f32 min_angle, f32 max_angle, f32 value, f32 f8);
+bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::Vector3* origin,
+                   const base::math::Vector3* target, const base::math::Vector3* angles, f32 gravity, f32 speed,
+                   void* out_angle, f32 min_angle, f32 max_angle, void* out_hit, bool clamps, bool must_hit_player,
+                   bool checks_radius, f32 check_radius, f32 max_hit_vertical_speed);
 
 static inline f32 Lerp(f32 t, f32 a, f32 b) {
     if (t >= 1.0f)
@@ -70,8 +71,8 @@ bool CShotVariableAngleLaunchConfig_SetUpLaunch(UnkVariableAngleConfig_ovb0138* 
     }
     f32 min_angle = (f32)((f64)self->min_angle * 3.14159265358979323846 / 180.0);
     f32 max_angle = (f32)((f64)self->max_angle * 3.14159265358979323846 / 180.0);
-    if (!fn_71009fed3c(self, target, direction, origin, out->field_0x24, out->field_0x50, true, a, b,
-                       f18, out->speed, min_angle, max_angle, value, self->fMaxHitVerticalSpeed))
+    if (!fn_71009fed3c(self, target, direction, origin, f18, out->speed, out->field_0x24, min_angle, max_angle,
+                       out->field_0x50, true, a, b, value, self->fMaxHitVerticalSpeed))
         return false;
     out->launched = true;
     return true;

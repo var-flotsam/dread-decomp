@@ -32,8 +32,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPositionalSoundComponent() override;
-    SoundListener sound_listener;  // 0x40: hears that the sounds are over
-    s32 sound_count;  // 0x48: how many sounds there is room for
+    SoundListener sound_listener;  // 0x40
+    s32 sound_count;  // 0x48
     base::global::CFilePathStrId sSound1;  // 0x50
     base::global::CFilePathStrId sSound2;  // 0x58
     base::global::CFilePathStrId sSound3;  // 0x60
@@ -43,19 +43,19 @@ public:
     f32 fLaunchEvery;  // 0x78
     f32 fVol;  // 0x7c
     f32 fPitch;  // 0x80
-    f32 launch_timer;  // 0x84: the time counted towards the next sound when the sound does not loop
-    base::snd::SoundHandle loop_sound;  // 0x88: the looping sound that is playing
-    base::snd::SoundHandle single_sound;  // 0x98: the last sound played when the sound does not loop
+    f32 launch_timer;  // 0x84
+    base::snd::SoundHandle loop_sound;  // 0x88
+    base::snd::SoundHandle single_sound;  // 0x98
     bool bLoop;  // 0xa8
-    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0xa9;  // 0xa9
-    base::global::CStrId node_name;  // 0xb0: the model node the sound is placed at, empty for the owner's position
+    base::global::CStrId node_name;  // 0xb0
     f32 fFadeInTime;  // 0xb8
     f32 fFadeOutTime;  // 0xbc
     f32 fHorizontalMult;  // 0xc0
     f32 fVerticalMult;  // 0xc4
-    WeakHandle* node_entity;  // 0xc8: the entity whose node the sound is placed at
-    // Documented unknown: a word the constructor zeroes; nothing else found touches it (data/documented_unknowns.csv)
+    WeakHandle* node_entity;  // 0xc8
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0xd0;  // 0xd0
 };
 static_assert(sizeof(CPositionalSoundComponent) == 0xd8, "CPositionalSoundComponent size");

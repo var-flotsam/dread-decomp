@@ -32,18 +32,18 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIf() override;
-    behaviortree::CBehavior* condition = nullptr;  // 0x58: the child whose status chooses the branch
-    behaviortree::CBehavior* then_branch = nullptr;  // 0x60: the child run when the condition succeeds
-    behaviortree::CBehavior* else_branch = nullptr;  // 0x68: the child run when the condition fails
-    behaviortree::SStatus::Enum condition_result;  // 0x70: the status of the condition that chose the branch
-    behaviortree::SStatus::Enum last_condition_status;  // 0x74: the status the condition last finished with
-    behaviortree::SStatus::Enum branch_status;  // 0x78: the status of the branch being run, which the node returns
-    bool condition_running = false;  // 0x7c: whether the tree is running the condition
-    bool branch_running = false;  // 0x7d: whether the tree is running the branch
-    bool aborting = false;  // 0x7e: whether the node is being aborted
-    bool branch_aborting = false;  // 0x7f: whether the update is waiting for the branch to be aborted
-    bool condition_aborting = false;  // 0x80: set when the update has to wait for the condition to be aborted; the next start clears it
-    bool condition_confirmed = false;  // 0x81: whether the condition has just given the same result again
+    behaviortree::CBehavior* condition = nullptr;  // 0x58
+    behaviortree::CBehavior* then_branch = nullptr;  // 0x60
+    behaviortree::CBehavior* else_branch = nullptr;  // 0x68
+    behaviortree::SStatus::Enum condition_result;  // 0x70
+    behaviortree::SStatus::Enum last_condition_status;  // 0x74
+    behaviortree::SStatus::Enum branch_status;  // 0x78
+    bool condition_running = false;  // 0x7c
+    bool branch_running = false;  // 0x7d
+    bool aborting = false;  // 0x7e
+    bool branch_aborting = false;  // 0x7f
+    bool condition_aborting = false;  // 0x80
+    bool condition_confirmed = false;  // 0x81
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CIf) == 0x88, "behaviortree::CIf size");

@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFlyingChaseTargetAction() override;
-    base::math::CVector2D area_min = {3.40282347e+38f, 3.40282347e+38f};  // 0xdc: the low corner of the area of the owner's spawn point, whose y is the ground
-    base::math::CVector2D area_max = {-3.40282347e+38f, -3.40282347e+38f};  // 0xe4: the high corner of the area of the owner's spawn point
+    base::math::CVector2D area_min = {3.40282347e+38f, 3.40282347e+38f};  // 0xdc
+    base::math::CVector2D area_max = {-3.40282347e+38f, -3.40282347e+38f};  // 0xe4
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CFlyingChaseTargetAction) == 0xf0, "behaviortree::CFlyingChaseTargetAction size");
