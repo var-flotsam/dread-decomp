@@ -145,22 +145,10 @@ static inline f32 Max_led7270(f32 a, f32 b) {
     return a > b ? a : b;
 }
 
-// The look of a shot type's light, or null for a type that has none.
-static inline const UnkLightLook_led7270* ShotLook_led7270(s32 type) {
-    switch (type) {
-        case 0:
-            return &g_unk_71729da44c.shots[0];
-        case 1:
-            return &g_unk_71729da44c.shots[1];
-        case 2:
-            return &g_unk_71729da44c.shots[2];
-        case 3:
-            return &g_unk_71729da44c.shots[3];
-        default:
-            return nullptr;
-    }
-}
+// The looks of the first four shot types: the addresses of g_unk_71729da44c's `shots`.
+extern const UnkLightLook_led7270* const g_unk_7101caa128[4] __attribute__((visibility("hidden")));
 
+// NON_MATCHING(minor): one product (the charge times the light's first value) sits in s1 instead of s0.
 void fn_7100ed7270(UnkShotManager* manager, f32 dt) {
     UnkShotLights_led7270* self = reinterpret_cast<UnkShotLights_led7270*>(manager);
     CRntVector<UnkListedObj*>& lights = self->lights;
@@ -170,7 +158,9 @@ void fn_7100ed7270(UnkShotManager* manager, f32 dt) {
         self->lights_on = shot_count;
         for (u32 i = 0; i < shot_count; ++i) {
             UnkLight_led7270* light = Light_led7270(lights, i);
-            if (const UnkLightLook_led7270* look = ShotLook_led7270(self->Shot(i)->type)) {
+            s32 type = self->Shot(i)->type;
+            if (static_cast<u32>(type) < 4) {
+                const UnkLightLook_led7270* look = g_unk_7101caa128[type];
                 light->Show(true);
                 Vector3 position = self->ShotPosition(i);
                 position.z = 0.0f;

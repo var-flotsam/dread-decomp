@@ -68,12 +68,12 @@ struct UnkScorpiusTunables_l6943c0 {
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the two husks' names
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704200;
 
-static inline const UnkScorpiusTunables_l6943c0* Tunables() {
+inline const UnkScorpiusTunables_l6943c0* Tunables_l6943c0() {
     return reinterpret_cast<const UnkScorpiusTunables_l6943c0*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
 // The manager's object of this name.
-static inline UnkScorpiusActor_l6943c0* FindLandmark(const char* name) {
+inline UnkScorpiusActor_l6943c0* FindLandmark_l6943c0(const char* name) {
     UnkGameManager* manager = g_unk_7101d47310;
     u32 value = g_unk_71727bebb8;
     u64 id = StringCrc64(name, __builtin_strlen(name));
@@ -82,11 +82,11 @@ static inline UnkScorpiusActor_l6943c0* FindLandmark(const char* name) {
 }
 
 // The id of the action that follows a cutscene.
-static inline u64 AfterCutsceneAction() {
+inline u64 AfterCutsceneAction_l6943c0() {
     return GameManagerIdTable().field_0x1d78.data->Key();
 }
 
-static inline void MakeBreakable(const CStrId& name) {
+inline void MakeBreakable_l6943c0(const CStrId& name) {
     UnkGameManager* manager = g_unk_7101d47310;
     u64 hash = name.data->Key();
     u32 value = g_unk_71727bebb8;
@@ -97,43 +97,43 @@ static inline void MakeBreakable(const CStrId& name) {
 }
 
 // The patrol's range, from the path's first and last points and the side the owner faces.
-static inline void UpdateRange(UnkScorpiusAI_l6943c0* self) {
+inline void UpdateRange_l6943c0(UnkScorpiusAI_l6943c0* self) {
     u32 last = self->SegmentCount();
     if (last != 0) {
         f32* out = self->range;
         Vector3 end = self->points[last];
         Vector3 start = self->points[0];
         if (self->owner->transform.GetMatrix().m[2] > 0.0f) {
-            out[0] = start.x + Tunables()->field_0x50;
-            out[1] = end.x - Tunables()->field_0x4c;
+            out[0] = start.x + Tunables_l6943c0()->field_0x50;
+            out[1] = end.x - Tunables_l6943c0()->field_0x4c;
         } else {
-            out[0] = end.x - Tunables()->field_0x50;
-            out[1] = start.x + Tunables()->field_0x4c;
+            out[0] = end.x - Tunables_l6943c0()->field_0x50;
+            out[1] = start.x + Tunables_l6943c0()->field_0x4c;
         }
     }
 }
 
 void fn_71006943c0(UnkScorpiusAI_l6943c0* self) {
-    if (UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterCutscene")) {
+    if (UnkScorpiusActor_l6943c0* landmark = FindLandmark_l6943c0("LM_ScorpiusAfterCutscene")) {
         self->owner->vf_0xd0(landmark->transform.GetTranslation(), true);
         self->owner->vf_0xd8(landmark->transform.GetAngle(), true);
     }
     if (self->owner->animation) {
-        UnkSendAction(self->owner->animation, AfterCutsceneAction(), 0xf4061ff25a2163d6, 2,
+        UnkSendAction(self->owner->animation, AfterCutsceneAction_l6943c0(), 0xf4061ff25a2163d6, 2,
                       g_action_blend_time_zero, g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
-        UnkSendAction(self->owner->animation, AfterCutsceneAction(), 0x722b01c64fe0ffe0, 2,
+        UnkSendAction(self->owner->animation, AfterCutsceneAction_l6943c0(), 0x722b01c64fe0ffe0, 2,
                       g_action_blend_time_zero, g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
     }
     self->field_0x14cd4 = 0;
 
     UnkScorpiusActor_l6943c0* samus = reinterpret_cast<UnkScorpiusActor_l6943c0*>(fn_7100dec788(g_unk_7101d47310));
-    UnkScorpiusActor_l6943c0* samus_landmark = FindLandmark("LM_ScorpiusAfterCutsceneSamus");
+    UnkScorpiusActor_l6943c0* samus_landmark = FindLandmark_l6943c0("LM_ScorpiusAfterCutsceneSamus");
     if (samus && samus_landmark) {
         samus->vf_0xd0(samus_landmark->transform.GetTranslation(), true);
         samus->vf_0xd8(samus_landmark->transform.GetAngle(), true);
     }
     if (samus && samus->animation)
-        UnkSendAction(samus->animation, AfterCutsceneAction(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
+        UnkSendAction(samus->animation, AfterCutsceneAction_l6943c0(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
                       g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
 
     if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
@@ -142,24 +142,24 @@ void fn_71006943c0(UnkScorpiusAI_l6943c0* self) {
     }
 
     if (self->phase == 2) {
-        if (UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterDeactivateOCCutscene")) {
+        if (UnkScorpiusActor_l6943c0* landmark = FindLandmark_l6943c0("LM_ScorpiusAfterDeactivateOCCutscene")) {
             self->owner->vf_0xd0(landmark->transform.GetTranslation(), true);
             self->owner->vf_0xd8(landmark->transform.GetAngle(), true);
         }
         if (self->owner->animation)
             fn_710069409c(reinterpret_cast<UnkScorpiusAI_b59a4*>(self),
                           reinterpret_cast<const UnkScorpiusKey_b59a4*>(&g_unk_7172704200), true, 0.0f, -1.0f);
-        UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterDeactivateOCCutsceneSamus");
+        UnkScorpiusActor_l6943c0* landmark = FindLandmark_l6943c0("LM_ScorpiusAfterDeactivateOCCutsceneSamus");
         if (samus && landmark) {
             samus->vf_0xd0(landmark->transform.GetTranslation(), true);
             samus->vf_0xd8(landmark->transform.GetAngle(), true);
         }
         if (samus && samus->animation)
-            UnkSendAction(samus->animation, AfterCutsceneAction(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
+            UnkSendAction(samus->animation, AfterCutsceneAction_l6943c0(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
                           g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
         for (const CStrId& name : g_unk_7172704208)
-            MakeBreakable(name);
-        UpdateRange(self);
+            MakeBreakable_l6943c0(name);
+        UpdateRange_l6943c0(self);
     }
     self->field_0x14cd0 = true;
 }

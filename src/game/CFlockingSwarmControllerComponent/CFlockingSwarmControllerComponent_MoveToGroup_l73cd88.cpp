@@ -218,6 +218,7 @@ static inline f32 FaceAlong(UnkSwarmMember_l73cd88* member, const CVector3D& way
     return length;
 }
 
+// NON_MATCHING(minor): x8 and x9 are swapped in the stores to the exit record.
 void fn_710073cd88(UnkFlockingSwarm_l73cd88* self) {
     s32 group = -1;
     f32 nearest = 122500.0f;
@@ -238,9 +239,9 @@ void fn_710073cd88(UnkFlockingSwarm_l73cd88* self) {
             UnkSwarmNodeKey_l73cd88* key = reinterpret_cast<UnkSwarmNodeKey_l73cd88*>(fn_710073ca30(
                 reinterpret_cast<base::global::CRntVector<UnkPair_l73ca30>*>(self->Exits(member_group)), j));
             const CVector3D* place = self->Node(key)->Pos();
-            f32 x = place->x;
-            f32 z = place->z;
             f32 y = place->y;
+            f32 z = place->z;
+            f32 x = place->x;
             if (!self->IsFree(key))
                 continue;
             UnkVec3Result at = Position(member);

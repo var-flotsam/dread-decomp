@@ -107,7 +107,7 @@ static inline bool InRange_l592444(const UnkActor* a, const UnkActor* b, f32 rad
 }
 
 // Whether the other actor lies ahead of the owner along its path, turned back unless `reversed` is set.
-static inline bool Ahead_l592444(CIsGooplotOnThePath_l592444* self, UnkActor* other, f32 dir_x, f32 dir_y) {
+inline bool Ahead_l592444(CIsGooplotOnThePath_l592444* self, UnkActor* other, f32 dir_x, f32 dir_y) {
     f32 side_x = dir_x;
     f32 side_y = dir_y;
     if (!self->reversed) {

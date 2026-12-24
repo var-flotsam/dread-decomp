@@ -73,8 +73,19 @@ inline void Normalize_l2a4e74(f32& x, f32& y) {
     }
 }
 
-// The angle (0 to 2 pi) from the segment's start to the point `far()` gives, swept round the segment's end
-// in the direction of its normal.
+// The angle (0 to 2 pi) between the unit directions `back` and `out`, more than pi when `out` points against the
+// normal.
+inline f32 AngleBetween_l2a4e74(f32 back_x, f32 back_y, f32 out_x, f32 out_y, const UnkVec2Result& normal) {
+    f32 cosine = back_x * out_x + back_y * out_y;
+    f32 clamped = !(cosine <= -1.0f) ? (!(cosine >= 1.0f) ? cosine : 1.0f) : -1.0f;
+    f32 angle = acosf(clamped);
+    if (out_x * normal.x + out_y * normal.y < 0.0f)
+        angle = 6.2831855f - angle;
+    return angle;
+}
+
+// The angle from the segment's start to the point `far()` gives, swept round the segment's end in the direction of
+// its normal.
 template <class Far>
 inline f32 TurnAngle_l2a4e74(const UnkSegment2D& segment, const UnkVec2Result& normal, Far far) {
     f32 back_x = segment.start.x - segment.end.x;
@@ -84,14 +95,23 @@ inline f32 TurnAngle_l2a4e74(const UnkSegment2D& segment, const UnkVec2Result& n
     f32 out_x = p.x - segment.end.x;
     f32 out_y = p.y - segment.end.y;
     Normalize_l2a4e74(out_x, out_y);
-    f32 cosine = back_x * out_x + back_y * out_y;
-    f32 clamped = !(cosine <= -1.0f) ? (!(cosine >= 1.0f) ? cosine : 1.0f) : -1.0f;
-    f32 angle = acosf(clamped);
-    if (out_x * normal.x + out_y * normal.y < 0.0f)
-        angle = 6.2831855f - angle;
-    return angle;
+    return AngleBetween_l2a4e74(back_x, back_y, out_x, out_y, normal);
 }
 
+// The same for a side of the polygon's portals.
+template <class Far>
+inline f32 SideAngle_l2a4e74(const UnkSegment2D& segment, const UnkVec2Result& normal, Far far) {
+    f32 back_x = segment.start.x - segment.end.x;
+    f32 back_y = segment.start.y - segment.end.y;
+    Normalize_l2a4e74(back_x, back_y);
+    CVector2D out = far();
+    out.x -= segment.end.x;
+    out.y -= segment.end.y;
+    Normalize_l2a4e74(out.x, out.y);
+    return AngleBetween_l2a4e74(back_x, back_y, out.x, out.y, normal);
+}
+
+// NON_MATCHING(minor): w9 and w10, and s11 and s12, are swapped where the next edge's angle is worked out before the loop.
 UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkNavPolygon_l2a554c* polygon, u32 edge,
                                      u32 next_edge, const CVector2D* from, const CVector2D* to,
                                      const UnkPortalList_l2a4e74* portals, const UnkNavPortal_l2a554c* exclude, bool) {
@@ -105,14 +125,14 @@ UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkNavPolygon_l2a554c* poly
                 continue;
             if (node->polygon_a == polygon && node->edge_a == edge) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
-                f32 angle = TurnAngle_l2a4e74(segment, normal, [&] { return node->PointB(); });
+                f32 angle = SideAngle_l2a4e74(segment, normal, [&] { return node->PointB(); });
                 if (best_angle >= angle) {
                     best_angle = angle;
                     best = node;
                 }
             } else if (node->polygon_b == polygon && node->edge_b == edge) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
-                f32 angle = TurnAngle_l2a4e74(segment, normal, [&] { return node->PointA(); });
+                f32 angle = SideAngle_l2a4e74(segment, normal, [&] { return node->PointA(); });
                 if (best_angle >= angle) {
                     best_angle = angle;
                     best = node;

@@ -3650,10 +3650,10 @@ address,size,name,name_source,subsystem,status
 0x71002a3b0c,688,fn_71002a3b0c,unknown,ai/navmesh?,m
 0x71002a3dbc,500,fn_71002a3dbc,unknown,ai/navmesh?,m
 0x71002a3fb0,1564,fn_71002a3fb0,unknown,ai/navmesh?,U
-0x71002a45cc,584,fn_71002a45cc,unknown,ai/navmesh?,U
+0x71002a45cc,584,fn_71002a45cc,unknown,ai/navmesh?,m
 0x71002a4814,1608,fn_71002a4814,unknown,ai/navmesh?,O
 0x71002a4e5c,24,fn_71002a4e5c,unknown,ai/navmesh?,O
-0x71002a4e74,1752,fn_71002a4e74,unknown,ai/navmesh?,U
+0x71002a4e74,1752,fn_71002a4e74,unknown,ai/navmesh?,m
 0x71002a554c,1072,fn_71002a554c,unknown,ai/navmesh?,O
 0x71002a597c,220,fn_71002a597c,unknown,ai/navmesh?,O
 0x71002a5a58,220,fn_71002a5a58,unknown,ai/navmesh?,O

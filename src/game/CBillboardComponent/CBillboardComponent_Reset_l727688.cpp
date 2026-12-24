@@ -241,9 +241,12 @@ static inline void StartEffect_l727688(UnkBillboard_l727688* self, CStrId UnkBil
     if ((self->char_class->*name).data == &g_string_pool->empty)
         return;
     void* manager = BillboardManager_l727688();
-    u64 outer = self->char_class->effects->key;
-    u64 inner = (self->char_class->*name).data->string.key;
-    auto* found = static_cast<UnkEffectList_l727688*>(fn_7100e1cb50(manager, &outer, &inner));
+    UnkEffectList_l727688* found;
+    {
+        u64 outer = self->char_class->effects->key;
+        u64 inner = (self->char_class->*name).data->string.key;
+        found = static_cast<UnkEffectList_l727688*>(fn_7100e1cb50(manager, &outer, &inner));
+    }
     if (!found)
         return;
     member->effect = found;
