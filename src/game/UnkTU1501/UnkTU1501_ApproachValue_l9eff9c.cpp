@@ -28,7 +28,7 @@ struct UnkModes_l9eff9c {
     bool field_0x10c;
 };
 
-inline f32 MoveToward(const f32& value, const f32& target, f32 step) {
+static inline f32 MoveToward(const f32& value, const f32& target, f32 step) {
     if (target > value) {
         const f32 next = step + value;
         return target < next ? target : next;

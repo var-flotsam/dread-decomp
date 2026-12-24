@@ -75,7 +75,7 @@ inline bool IsNear(f32 value, f32 target) {
     return value - 0.001f <= target && value + 0.001f >= target;
 }
 
-inline s32 Sign(f32 value) {
+static inline s32 Sign(f32 value) {
     return (value > 0.0f) - (value < 0.0f);
 }
 

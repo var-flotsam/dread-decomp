@@ -427,7 +427,7 @@ address,size,name,name_source,subsystem,status
 0x7100516e20,232,fn_7100516e20,unknown,ai/behaviortree?,O
 0x7100516f08,112,fn_7100516f08,unknown,ai/behaviortree?,O
 0x7100516f78,36,fn_7100516f78,unknown,ai/behaviortree?,O
-0x7100516f9c,1348,fn_7100516f9c,unknown,ai/behaviortree?,U
+0x7100516f9c,1348,fn_7100516f9c,unknown,ai/behaviortree?,O
 0x71005174e0,292,fn_71005174e0,unknown,ai/behaviortree?,O
 0x7100517604,3728,fn_7100517604,unknown,ai/behaviortree?,U
 0x7100518494,232,CEmmySearchingAction_ShouldDeferSearchStart,inferred,ai/behaviortree?,O
