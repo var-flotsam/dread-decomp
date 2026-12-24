@@ -66,7 +66,7 @@ struct UnkRevealStep_lf167c0 {
 
 __attribute__((visibility("hidden"))) extern UnkRevealStep_lf167c0 g_unk_710164bf80[7];
 
-struct UnkLabelScroller_b0035;
+struct UnkLabelTyper_b0035;
 
 static inline u8* Timer() {
     u8* t = g_unk_71726bc558;
@@ -97,7 +97,7 @@ void fn_7100f167c0(UnkRewardsMode_b0242* self, f32 dt) {
         case 3:
         case 4:
         case 5:
-            fn_71011ef574(static_cast<UnkLabelScroller_b0035*>(panel));
+            fn_71011ef574(static_cast<UnkLabelTyper_b0035*>(panel));
             break;
         }
     }
