@@ -126,7 +126,7 @@ struct UnkCutscene_l197e90 {
 static_assert(__builtin_offsetof(UnkCutscene_l197e90, snap_to_frames) == 0xb11, "layout");
 
 void fn_7101197e90(UnkCutscene_l197e90* self, f32 time) {
-    auto* camera = static_cast<UnkCamera_l197e90*>(fn_7100defcec(g_unk_7101d47310)->field_0x40);
+    auto* camera = static_cast<UnkCamera_l197e90*>(fn_7100defcec(g_unk_7101d47310)->camera);
     self->cam_pos = fn_7100206154(&camera->node);
     self->cam_dir = camera->def->dir;
     self->cam_fov = camera->def->fov;

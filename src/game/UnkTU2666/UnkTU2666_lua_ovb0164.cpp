@@ -481,14 +481,14 @@ s32 OverrideSoundListener(lua_State* L) {
     if (fn_71010c0270(L, "s", &name)) {
         if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
             if (CRntString_EqualsCString(UseStr(GameManagerIdTable().field_0x1a90), name)) {
-                holder->field_0xc28 = true;
-                holder->field_0xc2c = 1;
+                holder->sound_listener_overridden = true;
+                holder->sound_listener_override = 1;
             } else if (CRntString_EqualsCString(UseStr(GameManagerIdTable().field_0x1b18), name)) {
-                holder->field_0xc28 = true;
-                holder->field_0xc2c = 2;
+                holder->sound_listener_overridden = true;
+                holder->sound_listener_override = 2;
             } else if (CRntString_EqualsCString(UseStr(GameManagerIdTable().field_0xd80), name)) {
-                holder->field_0xc28 = true;
-                holder->field_0xc2c = 0;
+                holder->sound_listener_overridden = true;
+                holder->sound_listener_override = 0;
             }
         }
     }

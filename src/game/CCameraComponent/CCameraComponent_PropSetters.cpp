@@ -1,7 +1,7 @@
 // CCameraComponent unit (tools/tu_map.py, the name from reflection): two Vec3 property setters. The
 // Vec3 picked from the argument's holder (none when the argument has no type; inline, or behind a pointer
-// for 9 or more entries or kind 1) goes to the camera the component's +0x60 slot holds, when there is
-// one: to +0x38, then its vf_0xa0 with the value (fn_71010e717c), or to +0x44 and vf_0xa8 (fn_71010e7278). Each
+// for 9 or more entries or kind 1) goes to the current controller, the first of the component's
+// list at +0x50, when there is one: to +0x38, then its vf_0xa0 with the value (fn_71010e717c), or to +0x44 and vf_0xa8 (fn_71010e7278). Each
 // returns an empty result of kind 2. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "reflected/CCameraComponent.h"
@@ -77,8 +77,8 @@ static inline UnkResult_0x18_ccc Done_ccc() {
 UnkResult_0x18_ccc fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
     CCameraComponent* target = owner->target;
     const CVector3D* v = PickArg_ccc(*source);
-    if (target->field_0x50.first) {
-        if (auto* camera = reinterpret_cast<UnkCamera_ccc*>(target->field_0x50.first->value)) {
+    if (target->ctrls_by_priority.first) {
+        if (auto* camera = reinterpret_cast<UnkCamera_ccc*>(target->ctrls_by_priority.first->value)) {
             camera->field_0x38.x = v->x;
             camera->field_0x38.y = v->y;
             camera->field_0x38.z = v->z;
@@ -91,8 +91,8 @@ UnkResult_0x18_ccc fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkV
 UnkResult_0x18_ccc fn_71010e7278(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
     CCameraComponent* target = owner->target;
     const CVector3D* v = PickArg_ccc(*source);
-    if (target->field_0x50.first) {
-        if (auto* camera = reinterpret_cast<UnkCamera_ccc*>(target->field_0x50.first->value)) {
+    if (target->ctrls_by_priority.first) {
+        if (auto* camera = reinterpret_cast<UnkCamera_ccc*>(target->ctrls_by_priority.first->value)) {
             camera->field_0x44.x = v->x;
             camera->field_0x44.y = v->y;
             camera->field_0x44.z = v->z;

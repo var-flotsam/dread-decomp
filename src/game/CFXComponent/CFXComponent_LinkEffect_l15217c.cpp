@@ -107,7 +107,7 @@ static inline UnkFxAnchor_l15217c* ModelAnchor(UnkFxActor_l15217c* actor) {
 }
 
 static inline UnkFxAnchor_l15217c* CameraAnchor() {
-    return static_cast<UnkFxAnchor_l15217c*>(fn_7100decab0(g_unk_7101d47310)->field_0x248->field_0x40);
+    return static_cast<UnkFxAnchor_l15217c*>(fn_7100decab0(g_unk_7101d47310)->field_0x248->camera);
 }
 
 static inline bool HasCamera() { return fn_7100decab0(g_unk_7101d47310) && CameraAnchor(); }

@@ -208,15 +208,15 @@ void fn_7100eee1f8(void* manager, CStrId* subArea, const CStrId* setup, bool a, 
     if (entry != self->current || !entry->loaded)
         return;
     CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
-    if (!holder || !holder->field_0xc38 || !holder->field_0xc38->target)
+    if (!holder || !holder->camera_collision || !holder->camera_collision->target)
         return;
-    UnkSubAreaEntry_leee1f8* area = FindSubArea(self, &ObjectOf(holder->field_0xc38)->id);
+    UnkSubAreaEntry_leee1f8* area = FindSubArea(self, &ObjectOf(holder->camera_collision)->id);
     if (!area) {
         if (!g_unk_7101d47310->field_0x608)
             return;
         base::math::CVector2D point;
         fn_710007b430(&point, static_cast<const base::math::CVector3D*>(fn_71010e537c(holder)));
-        UnkAreaObject_leee1f8* object = FindAreaObjectAt(self, point, ObjectOf(holder->field_0xc38));
+        UnkAreaObject_leee1f8* object = FindAreaObjectAt(self, point, ObjectOf(holder->camera_collision));
         if (!object)
             return;
         area = FindSubArea(self, &object->id);

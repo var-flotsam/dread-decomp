@@ -118,7 +118,7 @@ inline base::math::CVector3D TargetPosition_l54bcb8(UnkActor* owner) {
     return pos;
 }
 
-// Whether the camera sees the owner within the current detection range.
+// Whether any of the sphere around the owner, as wide as the current detection range, may be in the camera's view.
 static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, CCameraComponent* camera) {
     f32 range;
     if (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self))) {
@@ -136,7 +136,7 @@ static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, CCameraComponent* camera) {
     UnkActor* owner = self->owner;
     UnkVec3Bits center = UnkVec3Bits::CopyBits(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     fn_710021688c(range, reinterpret_cast<UnkScaledRecord*>(&sphere), reinterpret_cast<const u32*>(&center));
-    s32 side = fn_71001bab30(static_cast<UnkCamera_l54bcb8*>(camera->field_0x40)->frustum,
+    s32 side = fn_71001bab30(static_cast<UnkCamera_l54bcb8*>(camera->camera)->frustum,
                               reinterpret_cast<UnkBoundSphere*>(&sphere), nullptr);
     fn_7100216934(reinterpret_cast<char*>(&sphere));
     return side != 1;

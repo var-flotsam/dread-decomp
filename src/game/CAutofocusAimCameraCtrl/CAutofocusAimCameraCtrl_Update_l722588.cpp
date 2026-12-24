@@ -150,7 +150,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     UnkMetroidCamera_l722588* camera = self->metroid->camera;
     if (!camera)
         return;
-    f32 fov = self->holder->view->field_0xe4;
+    f32 fov = self->holder->view->default_fov;
     if (!fn_710009d50c(camera->vf_0x0(), fn_7100932fa4()))
         return;
     f32 half_fov = ToRadians(fov) * 0.5f;

@@ -94,7 +94,7 @@ inline bool IsKindOf(ReflectedObject* object) {
 
 inline s32 TestSphere(const CCameraComponent* view, f32 radius, const CVector3D& center) {
     UnkViewSphere_lda9990 sphere(center, radius);
-    return fn_71001bab30(static_cast<const UnkCamera_lda9990*>(view->field_0x40)->frustum,
+    return fn_71001bab30(static_cast<const UnkCamera_lda9990*>(view->camera)->frustum,
                          reinterpret_cast<UnkBoundSphere*>(&sphere.record), nullptr);
 }
 

@@ -632,7 +632,7 @@ bool fn_71005091d4(UnkNavQuery_ovb0014* query, UnkNavMeshCell* cell, const UnkNa
     if (!(Upness(side) >= 0.99f))
         return false;
     if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310)) {
-        if (WeakHandle* boundary = camera->field_0xc38) {
+        if (WeakHandle* boundary = camera->camera_collision) {
             if (auto* link = reinterpret_cast<UnkScenarioLink_ovb0014*>(boundary->target)) {
                 UnkAreaObject_ovb0014* object = link->field_0x158;
                 UnkAreaObject_ovb0014* area = object->Kind() == 16 ? object : nullptr;

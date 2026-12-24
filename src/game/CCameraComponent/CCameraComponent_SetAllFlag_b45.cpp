@@ -15,7 +15,7 @@ static inline void SetFlag(CCameraCtrl* entry, bool value) {
 }
 
 void fn_71010e380c(CCameraComponent* self, bool value) {
-    auto& list = self->field_0x80;
+    auto& list = self->ctrls;
     for (CCameraCtrl** it = list.values; it != list.values + list.count; ++it)
         SetFlag(*it, value);
 }

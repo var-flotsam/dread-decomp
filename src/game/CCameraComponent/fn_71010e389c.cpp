@@ -7,5 +7,5 @@
 
 UnkCameraCtrl* fn_71010e389c(CCameraComponent* holder, void* key) {
     return reinterpret_cast<UnkCameraCtrl*>(
-        UnkParallelFind(&holder->field_0x80, *static_cast<const base::global::CStrId*>(key)));
+        UnkParallelFind(&holder->ctrls, *static_cast<const base::global::CStrId*>(key)));
 }

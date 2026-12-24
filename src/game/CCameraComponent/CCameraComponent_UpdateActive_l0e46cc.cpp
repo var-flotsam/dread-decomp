@@ -42,7 +42,7 @@ static inline UnkCamObject_l0e46cc* Next(const base::LinkedList<CCameraCtrl*>& l
 }
 
 void fn_71010e46cc(CCameraComponent* self, bool flag) {
-    auto* first = self->field_0x50.first;
+    auto* first = self->ctrls_by_priority.first;
     if (!first)
         return;
     UnkCamObject_l0e46cc* object = Object(first);
@@ -57,7 +57,7 @@ void fn_71010e46cc(CCameraComponent* self, bool flag) {
         previous = object;
         object->vf_0x48(0.0f, flag);
         if (object->vf_0x60()) {
-            object = Next(self->field_0x50);
+            object = Next(self->ctrls_by_priority);
             if (!object)
                 return;
         }

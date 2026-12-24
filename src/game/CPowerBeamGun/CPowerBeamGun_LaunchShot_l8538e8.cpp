@@ -150,7 +150,7 @@ static inline void* AreaAt(const Vector3& position) {
     if (UnkAreaObject_b189* area = fn_7100eeb730(reinterpret_cast<UnkAreaMgr_b189*>(manager), &point))
         return area;
     CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
-    return camera && camera->field_0xc38 ? camera->field_0xc38->target : nullptr;
+    return camera && camera->camera_collision ? camera->camera_collision->target : nullptr;
 }
 
 bool fn_71008538e8(UnkPowerBeamGun_ovb0138* gun, UnkBeamShot_ovb0138* params, const UnkBeamVec_ovb0138& pos,

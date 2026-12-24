@@ -162,7 +162,7 @@ void fn_7100a21140(UnkSyncBlockCamera_la21140* self) {
 
     const UnkPoint_la21140 middle = frame.Middle();
     const f32 extent_x = (frame.max.x - frame.min.x) * 0.5f;
-    const f32 half_fov = DegToRad(self->owner->settings->field_0xe4) * 0.5f;
+    const f32 half_fov = DegToRad(self->owner->settings->default_fov) * 0.5f;
     const f32 distance_x = extent_x / tanf(half_fov);
     const f32 extent_y = (frame.max.y - frame.min.y) * 0.5f;
     const f32 scale = fn_7100132fa0();

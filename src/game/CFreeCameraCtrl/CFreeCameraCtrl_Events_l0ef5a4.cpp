@@ -96,7 +96,7 @@ void fn_71010ef5a4(UnkFreeCameraCtrl_l0ef5a4* self) {
                          Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758df0)),
                          base::reflection::ValueType<bool>, true);
                 fn_71010ef7b8(self);
-                self->holder->target->field_0x270 = false;
+                self->holder->target->use_free_camera = false;
             }
         }
         if (ev.kind == 2 && ev.code == 0x200)

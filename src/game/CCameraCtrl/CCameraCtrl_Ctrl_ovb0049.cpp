@@ -127,7 +127,7 @@ void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
         fn_7100000790(name ? name : g_empty_text, "o", self);
         self->on_reset = base::global::CStrId::Empty();
     }
-    if (reinterpret_cast<CCameraComponent*>(self->handle->target)->field_0xc40 > 0.0f)
+    if (reinterpret_cast<CCameraComponent*>(self->handle->target)->timed_interp_time > 0.0f)
         fn_71010e6470(self->Target(), reinterpret_cast<UnkCamTarget_ovb5*>(self), true, self->interp_speed, -1.0f);
 }
 

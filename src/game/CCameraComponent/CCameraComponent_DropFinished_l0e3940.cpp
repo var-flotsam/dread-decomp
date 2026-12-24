@@ -64,7 +64,7 @@ static inline CtrlList::Node* Erase(CtrlList* list, CtrlList::Node* node) {
 }
 
 void fn_71010e3940(CCameraComponent* self) {
-    CtrlList& list = self->field_0x50;
+    CtrlList& list = self->ctrls_by_priority;
     bool removed = false;
     CtrlList::Node* node = list.first;
     while (node) {
@@ -75,7 +75,7 @@ void fn_71010e3940(CCameraComponent* self) {
         }
         if (!camera->vf_0x60()) {
             if (removed)
-                fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(camera), self->field_0x40, true);
+                fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(camera), self->camera, true);
             return;
         }
         if (!removed)

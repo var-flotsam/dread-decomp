@@ -22,7 +22,7 @@ void fn_71010e48d0(CCameraComponent* self, UnkCamListed_l0e48d0* object) {
     using List = base::LinkedList<CCameraFX*>;
     if (!object)
         return;
-    List& list = self->field_0xa8;
+    List& list = self->effects;
     List::Node* node = list.first;
     for (; node; node = node->next) {
         if (reinterpret_cast<UnkCamListed_l0e48d0*>(node->value) == object)

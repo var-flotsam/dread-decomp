@@ -94,7 +94,7 @@ f32 fn_710074f2f0(UnkBossCameraCtrl_ovb0008* ctrl) {
             f32 extent = height > width ? height : width;
             f32 min_distance = self->boss->settings->min_distance;
             f32 max_distance = self->boss->settings->max_distance;
-            f32 fit = extent / tanf(self->camera->settings->field_0xe4 * 0.5f * 0.017453292f);
+            f32 fit = extent / tanf(self->camera->settings->default_fov * 0.5f * 0.017453292f);
             distance = fit <= min_distance ? min_distance : (fit >= max_distance ? max_distance : fit);
             self->target_distance = distance;
         }

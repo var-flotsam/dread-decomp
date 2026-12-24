@@ -1,6 +1,6 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the component's constructor. Builds the base
-// component, two node lists and a keyed id table, two interpolated slots and the camera state, then
-// resets both slots to their start values. Names and layouts are placeholders.
+// component, the lists of controllers in play and of playing effects, the controllers by id, the near and far
+// distances set by name and the input listener, then sets the two distances' defaults (100 and 60000). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CCameraComponent.h"
 #include "game/CComponent.h"
@@ -23,54 +23,54 @@ static inline void InitList(base::LinkedList<T>* list, char* vtable) {
 void fn_71010e19ac(CCameraComponent* self) {
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     *reinterpret_cast<char**>(self) = g_unk_7101cb1390 + 0x10;
-    self->field_0x40 = nullptr;
-    self->field_0x48 = -1.0f;
-    self->field_0x4c = -1.0f;
+    self->camera = nullptr;
+    self->depth = -1.0f;
+    self->target_depth_override = -1.0f;
 
-    InitList(&self->field_0x50, g_unk_7101cb1510);
+    InitList(&self->ctrls_by_priority, g_unk_7101cb1510);
 
-    self->field_0x80.values = nullptr;
-    self->field_0x80.keys = nullptr;
-    self->field_0x80.count = 0;
-    self->field_0x80.capacity = 0;
-    self->field_0x80.step = 10;
-    self->field_0x80.flags = 5;
-    self->field_0x80.allocator = GetDefaultAllocator();
-    fn_71010e7a04(&self->field_0x80, 10);
+    self->ctrls.values = nullptr;
+    self->ctrls.keys = nullptr;
+    self->ctrls.count = 0;
+    self->ctrls.capacity = 0;
+    self->ctrls.step = 10;
+    self->ctrls.flags = 5;
+    self->ctrls.allocator = GetDefaultAllocator();
+    fn_71010e7a04(&self->ctrls, 10);
 
-    InitList(&self->field_0xa8, g_unk_7101cb1530);
+    InitList(&self->effects, g_unk_7101cb1530);
 
-    self->field_0xd8 = 45.0f;
-    self->field_0xdc = 100.0f;
-    self->field_0xe0 = 60000.0f;
-    self->field_0xe4 = 45.0f;
-    self->field_0xe8 = 0.0f;
+    self->setup_fov = 45.0f;
+    self->setup_near = 100.0f;
+    self->setup_far = 60000.0f;
+    self->default_fov = 45.0f;
+    self->default_roll = 0.0f;
     self->fDefaultNear = 100.0f;
-    fn_71000309ac(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->field_0xf0));
+    fn_71000309ac(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->near_values));
     self->fDefaultFar = 60000.0f;
-    fn_71000309ac(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->field_0x1a8));
+    fn_71000309ac(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->far_values));
 
     self->fDefaultInterp = 1.0f;
     self->fCurrentInterp = 1.0f;
-    self->field_0x260 = 1.0f;
+    self->ctrl_update_timer = 1.0f;
     self->fCurrentInterpChangeSpeed = -1.0f;
-    self->field_0x268 = 0.0f;
-    self->field_0x26c = 0.0f;
-    self->field_0x270 = false;
-    self->field_0x278 = 500.0f;
-    fn_71009ca9fc(&self->field_0x280, "CameraComponent", 0xc003f0);
+    self->override_interp = 0.0f;
+    self->override_interp_time = 0.0f;
+    self->use_free_camera = false;
+    self->target_depth_margin = 500.0f;
+    fn_71009ca9fc(&self->input_listener, "CameraComponent", 0xc003f0);
     self->bIgnoreSlomo = false;
-    self->field_0xc24 = -1.0f;
-    self->field_0xc28 = false;
-    self->field_0xc2c = 0;
-    self->field_0xc30 = nullptr;
-    self->field_0xc38 = nullptr;
-    self->field_0xc40 = 0.0f;
-    self->field_0xc48 = nullptr;
-    self->field_0x280.heard_while_paused = true;
+    self->disable_timer = -1.0f;
+    self->sound_listener_overridden = false;
+    self->sound_listener_override = 0;
+    self->previous_camera_collision = nullptr;
+    self->camera_collision = nullptr;
+    self->timed_interp_time = 0.0f;
+    self->timed_interp_ctrl = nullptr;
+    self->input_listener.heard_while_paused = true;
 
-    fn_7100030ce0(&self->field_0xf0);
-    fn_7100030fc0(&self->field_0xf0, g_unk_7172a045f0, 100.0f);
-    fn_7100030ce0(&self->field_0x1a8);
-    fn_7100030fc0(&self->field_0x1a8, g_unk_7172a045f0 + 8, 60000.0f);
+    fn_7100030ce0(&self->near_values);
+    fn_7100030fc0(&self->near_values, g_unk_7172a045f0, 100.0f);
+    fn_7100030ce0(&self->far_values);
+    fn_7100030fc0(&self->far_values, g_unk_7172a045f0 + 8, 60000.0f);
 }

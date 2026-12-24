@@ -66,7 +66,7 @@ static inline UnkFlags_d56604 Cast(UnkShapeTester_A5_b68* tester, const UnkRay_l
 
 bool fn_71010e6680(CCameraComponent* self, const CVector3D* position, const f32* facing, f32* ahead, f32* behind,
                    f32* width) {
-    WeakHandle* area = self->field_0xc38;
+    WeakHandle* area = self->camera_collision;
     if (area) {
         auto* collider = reinterpret_cast<UnkCameraCollider_l0e6680*>(area->target);
         if (collider) {

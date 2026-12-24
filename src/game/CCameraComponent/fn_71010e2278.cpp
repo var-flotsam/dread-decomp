@@ -1,5 +1,5 @@
-// Sets up a state machine: creates its scene object, then creates its 18 states, each named by
-// a key from the id table, and adds them to the machine's keyed list. Names and layouts are
+// Sets the camera component up: creates its camera, then its 18 controllers, each named by a key from
+// the id table, and adds them to its controllers by id. Names and layouts are
 // placeholders.
 #include "../../game_s7/UnkHandleS7.h"
 #include "../../game_s7/UnkPropS7.h"
@@ -35,7 +35,7 @@ struct UnkState_71010e2278 {
               UnkArg2_71010e2278* a2, f32 f0, f32 f1, f32 f2);  // fn_71010ed5d4
 };
 
-// The states, one type per constructor; the sizes are what the setup allocates.
+// The controllers, one type per constructor; the sizes are what the setup allocates.
 #define STATE(ctor, size, extra)                                    \
     struct UnkState_##ctor : UnkState_71010e2278 {                   \
         u8 unk_0x28[size - 0x28];                                    \
@@ -70,7 +70,7 @@ struct UnkSceneXform_71010e2278 {
     void Set(f32 x, f32 y, f32 z, UnkArg1_71010e2278* a1);
 };
 
-// The scene object the machine drives.
+// The camera the component drives.
 struct UnkSceneObj_71010e2278 : UnkSceneBase_71010e2278, UnkSceneNode {
     UnkSceneXform_71010e2278 xform;
 };
@@ -81,22 +81,22 @@ static inline T* Create(CCameraComponent* self, CStrId UnkGameManagerIdTable::*n
     T* s = new (AllocateObject(sizeof(T), 5)) T;
     if (s)
         s->vf_0x18();
-    s->Init(self, &(GameManagerIdTable().*name), a1, a2, self->field_0xe4, self->field_0xe8, self->field_0x48);
+    s->Init(self, &(GameManagerIdTable().*name), a1, a2, self->default_fov, self->default_roll, self->depth);
     return s;
 }
 
 static inline void Add(CCameraComponent* self, UnkState_71010e2278* s) {
-    auto& states = self->field_0x80;
-    if (states.count == states.capacity)
-        fn_71010e7a04(&states, states.count + states.step);
+    auto& controllers = self->ctrls;
+    if (controllers.count == controllers.capacity)
+        fn_71010e7a04(&controllers, controllers.count + controllers.step);
     // The name is copied as raw bytes, then retained: the original reloads the count after
     // the copy on both paths.
-    CStrId* k = &states.keys[states.count];
+    CStrId* k = &controllers.keys[controllers.count];
     __builtin_memcpy(k, &s->name, sizeof(*k));
     if (&g_string_pool->empty != k->data)
         ++k->data->ref_count;
-    states.values[states.count] = reinterpret_cast<CCameraCtrl*>(s);
-    ++states.count;
+    controllers.values[controllers.count] = reinterpret_cast<CCameraCtrl*>(s);
+    ++controllers.count;
 }
 
 void CCameraComponent_CreateSceneObjectAndControllers(CCameraComponent* self, UnkArg1_71010e2278* a1,
@@ -105,17 +105,17 @@ void CCameraComponent_CreateSceneObjectAndControllers(CCameraComponent* self, Un
     UnkSceneObj_71010e2278* scene = nullptr;
     fn_7100e13928(mgr->field_0x218, nullptr, &scene, &base::global::CStrId::Empty());
     fn_7100219ae0(mgr, scene, 0);
-    self->field_0x40 = scene;
+    self->camera = scene;
     scene->xform.Set(x, y, z, a1);
-    fn_71001453c4(static_cast<UnkSceneObj_71010e2278*>(self->field_0x40), a2);
-    self->field_0xe4 = x;
-    self->field_0xe8 = 0.0f;
-    fn_7100030fc0(&self->field_0xf0, g_unk_7172a045f0, y);
-    fn_7100030fc0(&self->field_0x1a8, g_unk_7172a045f0 + 8, z);
-    self->field_0xd8 = x;
-    self->field_0xdc = y;
-    self->field_0xe0 = z;
-    fn_7100219bb4(g_unk_7101d47300, static_cast<UnkSceneObj_71010e2278*>(self->field_0x40), 0);
+    fn_71001453c4(static_cast<UnkSceneObj_71010e2278*>(self->camera), a2);
+    self->default_fov = x;
+    self->default_roll = 0.0f;
+    fn_7100030fc0(&self->near_values, g_unk_7172a045f0, y);
+    fn_7100030fc0(&self->far_values, g_unk_7172a045f0 + 8, z);
+    self->setup_fov = x;
+    self->setup_near = y;
+    self->setup_far = z;
+    fn_7100219bb4(g_unk_7101d47300, static_cast<UnkSceneObj_71010e2278*>(self->camera), 0);
 
     auto* first = Create<UnkState_7100934724>(self, &UnkGameManagerIdTable::field_0x17e0, a1, a2);
     first->SetField26c(85.0f);
@@ -131,7 +131,7 @@ void CCameraComponent_CreateSceneObjectAndControllers(CCameraComponent* self, Un
     Add(self, Create<UnkState_71007af56c>(self, &UnkGameManagerIdTable::field_0xd78, a1, a2));
     {
         auto* s = Create<UnkState_7100722124>(self, &UnkGameManagerIdTable::field_0x868, a1, a2);
-        // Shares the first state's handle, creating it if needed.
+        // Shares the first controller's handle, creating it if needed.
         SetRef(s->Field228(), Handle(first));
         Add(self, s);
     }

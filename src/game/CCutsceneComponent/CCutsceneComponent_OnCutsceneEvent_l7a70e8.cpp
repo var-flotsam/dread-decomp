@@ -299,7 +299,7 @@ void fn_71007a70e8(UnkCutsceneComponent_l7a70e8* self, UnkCutscene_l7a70e8* cuts
             auto* camera = fn_7100defcec(g_unk_7101d47310);
             Vector3 view(-1550.6f, 10720.0f, 2630.0f);
             fn_71010e530c(camera, reinterpret_cast<char*>(&view));
-            fn_7100145388(camera->field_0x40, &view);
+            fn_7100145388(camera->camera, &view);
             CallFloat_l7a70e8(camera, 0x98, 0.1f);
             CallFloat_l7a70e8(camera, 0xa8, 0.1f);
         } else if (self->cutscene->IsNamed("0003firstcomunicationfakeadam")) {

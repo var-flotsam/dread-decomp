@@ -1,10 +1,11 @@
-// CCameraComponent's unit (tools/tu_map.py, the name from reflection). The component's target
-// (+0xc48, a weak handle to the object whose +0xc4 it sets) with its timer (+0xc40, counted down to
-// -1) and the values at +0x25c/+0x264; the lookup of an entry by id in the parallel arrays at
-// +0x80/+0x88/+0x90 (with fn_71010e41e0 when the entry's flag is set); the clean-up of the
-// listener list (+0xa8), the entries and the counted object at +0xc38; the depth margin to the
-// player (zero depth while its character class tracks CCharClassForceCameraDetphEntityPositionZeroTrack);
-// the switch to the camera controller a name gives (fn_7100df2404 of the game manager, then
+// CCameraComponent's unit (tools/tu_map.py, the name from reflection). The controller whose
+// interpolation speed (its +0xc4) is set for a time (+0xc48, through its weak handle) with the time left (+0xc40,
+// counted down to -1) and the values at +0x25c/+0x264; the lookup of an entry by id in the parallel arrays at
+// +0x80/+0x88/+0x90 (with fn_71010e41e0 when the entry's flag is set); the clean-up that
+// takes off the playing effects (+0xa8), calls slot 0x68 of every controller and drops the reference to the camera
+// collision (+0xc38, a weak handle); the depth distance to a target less a margin (the target's z counts as 0 while
+// the player's character class tracks CCharClassForceCameraDetphEntityPositionZeroTrack);
+// applying the logic camera a name gives (fn_7100df2404 of the game manager, then
 // fn_71010e5da4), also as a reflected function; the CAnimatedCameraCtrl entry under the id table's
 // id at +0x7c8 (fn_71010ea4fc); and the shutdown step that unregisters +0x280 and drops the entries
 // and their ids. Names and layouts are placeholders.
@@ -42,13 +43,13 @@ struct UnkCamTarget_ovb5 {
 };
 
 static inline UnkCamTarget_ovb5* Current(CCameraComponent* self) {
-    return self->field_0xc48 ? reinterpret_cast<UnkCamTarget_ovb5*>(self->field_0xc48->target) : nullptr;
+    return self->timed_interp_ctrl ? reinterpret_cast<UnkCamTarget_ovb5*>(self->timed_interp_ctrl->target) : nullptr;
 }
 
 void fn_71010e6470(CCameraComponent* self, UnkCamTarget_ovb5* target, bool both, f32 a, f32 b) {
     if (Current(self) != target)
         return;
-    self->field_0xc40 = -1.0f;
+    self->timed_interp_time = -1.0f;
     target->target_interp_speed = a;
     if (both)
         self->fCurrentInterp = a;
@@ -58,12 +59,12 @@ void fn_71010e6470(CCameraComponent* self, UnkCamTarget_ovb5* target, bool both,
 bool fn_71010e63ec(CCameraComponent* self, UnkCamTarget_ovb5* target, f32 a, f32, f32 dt) {
     if (Current(self) != target)
         return false;
-    f32 t = self->field_0xc40 - dt;
-    self->field_0xc40 = !(t <= -1.0f) ? t : -1.0f;
-    if (self->field_0xc40 > 0.0f)
+    f32 t = self->timed_interp_time - dt;
+    self->timed_interp_time = !(t <= -1.0f) ? t : -1.0f;
+    if (self->timed_interp_time > 0.0f)
         return false;
     if (Current(self) == target) {
-        self->field_0xc40 = -1.0f;
+        self->timed_interp_time = -1.0f;
         target->target_interp_speed = a;
         self->fCurrentInterpChangeSpeed = -1.0f;
     }
@@ -88,14 +89,14 @@ struct UnkCamListener_ovb5 {
 };
 
 void fn_71010e4168(CCameraComponent* self, const CStrId* id, bool flag) {
-    CCameraCtrl** slot = UnkParallelFindSlot(&self->field_0x80, *id);
-    if (slot != self->field_0x80.End() && (*slot)->bEnabled)
+    CCameraCtrl** slot = UnkParallelFindSlot(&self->ctrls, *id);
+    if (slot != self->ctrls.End() && (*slot)->bEnabled)
         fn_71010e41e0(self, *slot, flag);
 }
 
 void fn_71010e20b0(CCameraComponent* self) {
     using List = base::LinkedList<CCameraFX*>;
-    List& list = self->field_0xa8;
+    List& list = self->effects;
     for (List::Node* it = list.first; it; it = it->next)
         reinterpret_cast<UnkCamListener_ovb5*>(it->value)->vf_0x48();
     for (List::Node* it = list.first; it;) {
@@ -105,9 +106,9 @@ void fn_71010e20b0(CCameraComponent* self) {
     }
     list.count = 0;
     list.first = list.last = nullptr;
-    for (CCameraCtrl** it = self->field_0x80.values; it != self->field_0x80.values + self->field_0x80.count; ++it)
+    for (CCameraCtrl** it = self->ctrls.values; it != self->ctrls.values + self->ctrls.count; ++it)
         reinterpret_cast<UnkCamListener_ovb5*>(*it)->vf_0x68();
-    ResetRef(&self->field_0xc38);
+    ResetRef(&self->camera_collision);
 }
 
 struct UnkPlayer;
@@ -122,12 +123,12 @@ struct UnkPlayerView_ovb5 {
 
 f32 CCameraComponent_GetTargetDepthDistance(CCameraComponent* self, UnkPlayer* target, const CVector3D* pos,
                                             f32 margin) {
-    if (!(self->field_0x4c < 0.0f))
-        return self->field_0x4c;
+    if (!(self->target_depth_override < 0.0f))
+        return self->target_depth_override;
     if (!target)
         return 0.0f;
     if (!(margin >= 0.0f))
-        margin = self->field_0x278;
+        margin = self->target_depth_margin;
     f32 z = reinterpret_cast<const CVector3D*>(fn_7100d7c9f4(target))->z;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310)) {
         if (UnkAnimationComponent* cls = reinterpret_cast<UnkPlayerView_ovb5*>(player)->field_0x220) {
@@ -141,7 +142,7 @@ f32 CCameraComponent_GetTargetDepthDistance(CCameraComponent* self, UnkPlayer* t
 
 void fn_71010e51e4(CCameraComponent* self) {
     auto* ctrl = reinterpret_cast<UnkCameraCtrl*>(
-        UnkParallelFind(&self->field_0x80, GameManagerIdTable().field_0x7c8));
+        UnkParallelFind(&self->ctrls, GameManagerIdTable().field_0x7c8));
     if (ctrl && ctrl->vf_0x0() == fn_71010e7f90())
         fn_71010ea4fc(ctrl);
 }
@@ -184,12 +185,12 @@ struct UnkCamTarget2_ovb5 : UnkWeakTarget {
 };
 
 void fn_71010e6278(CCameraComponent* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time) {
-    UnkCamTarget2_ovb5* cur = self->field_0xc48 ? static_cast<UnkCamTarget2_ovb5*>(self->field_0xc48->target) : nullptr;
+    UnkCamTarget2_ovb5* cur = self->timed_interp_ctrl ? static_cast<UnkCamTarget2_ovb5*>(self->timed_interp_ctrl->target) : nullptr;
     if (cur && cur != target)
         cur->target_interp_speed = cur->interp_speed;
     WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
-    AssignRef(&self->field_0xc48, handle);
-    self->field_0xc40 = time;
+    AssignRef(&self->timed_interp_ctrl, handle);
+    self->timed_interp_time = time;
     target->target_interp_speed = a;
     if (b < 0.0f)
         self->fCurrentInterp = a;
@@ -215,16 +216,16 @@ void fn_71010e1ef4(CCameraComponent* self) {
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }
-    fn_710119ae24(g_unk_7172729910, &self->field_0x280, true);
-    if (self->field_0x50.first) {
-        if (auto* first = reinterpret_cast<UnkCamObj_ovb5*>(self->field_0x50.first->value))
+    fn_710119ae24(g_unk_7172729910, &self->input_listener, true);
+    if (self->ctrls_by_priority.first) {
+        if (auto* first = reinterpret_cast<UnkCamObj_ovb5*>(self->ctrls_by_priority.first->value))
             first->vf_0x38();
     }
     UnkRenderManager* render = g_unk_7101d47300;
-    char* object = static_cast<char*>(self->field_0x40);
+    char* object = static_cast<char*>(self->camera);
     fn_71002199d8(render, reinterpret_cast<UnkItemBase_71011a91c4*>(object ? object + 8 : nullptr), 0);
-    self->field_0x40 = nullptr;
-    auto& ctrls = self->field_0x80;
+    self->camera = nullptr;
+    auto& ctrls = self->ctrls;
     for (CCameraCtrl** it = ctrls.values; it != ctrls.values + ctrls.count; ++it) {
         if (*it)
             reinterpret_cast<UnkCamObj_ovb5*>(*it)->vf_0x10();
@@ -234,7 +235,7 @@ void fn_71010e1ef4(CCameraComponent* self) {
             ctrls.keys[i].Reset();
     }
     ctrls.count = 0;
-    fn_7100030ce0(&self->field_0xf0);
-    fn_7100030ce0(&self->field_0x1a8);
+    fn_7100030ce0(&self->near_values);
+    fn_7100030ce0(&self->far_values);
     fn_71010c4230(reinterpret_cast<UnkHandleOwner_71010c4230*>(self));
 }

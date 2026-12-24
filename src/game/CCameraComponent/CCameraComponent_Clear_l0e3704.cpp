@@ -31,7 +31,7 @@ static inline UnkCamListed_l0e3704* Listed(const CtrlList::Node* node) {
 }
 
 void CCameraComponent_RemoveAllQueuedCameras(CCameraComponent* self) {
-    CtrlList& list = self->field_0x50;
+    CtrlList& list = self->ctrls_by_priority;
     CtrlList::Node* node = list.first;
     while (node) {
         if (node->value)

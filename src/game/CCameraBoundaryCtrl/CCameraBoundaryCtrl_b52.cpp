@@ -44,9 +44,9 @@ static inline UnkSubAreaManagerView* SubAreaManager() {
 
 void fn_7100766934(UnkCameraBoundaryCtrl* self) {
     CCameraComponent* object = self->owner->object;
-    if (!object->field_0xc30 || !object->field_0xc30->target)
+    if (!object->previous_camera_collision || !object->previous_camera_collision->target)
         return;
-    WeakHandle* named = object->field_0xc38;
+    WeakHandle* named = object->camera_collision;
     CStrId name(named && named->target
                     ? reinterpret_cast<UnkCameraBoundaryNamed*>(named->target)->name
                     : base::global::CStrId::Empty());

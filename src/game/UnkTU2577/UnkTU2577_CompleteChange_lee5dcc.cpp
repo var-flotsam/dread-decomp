@@ -168,8 +168,8 @@ void fn_7100ee5dcc(CSubAreaManager* manager) {
         fn_71000303c0(&self->field_0x88, &value);
     }
     if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310)) {
-        cameras->field_0x268 = cameras->fDefaultInterp;
-        cameras->field_0x26c = -1.0f;
+        cameras->override_interp = cameras->fDefaultInterp;
+        cameras->override_interp_time = -1.0f;
         fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(cameras), true);
         if (UnkCameraCtrl* camera = fn_71010e2080(cameras))
             Place(camera, 0.0f, true);

@@ -22,7 +22,7 @@ bool fn_71010e4804(CCameraComponent* self, UnkListener_71010e4804* obj) {
     if (!obj)
         return false;
     CCameraFX* effect = reinterpret_cast<CCameraFX*>(obj);
-    base::LinkedList<CCameraFX*>& effects = self->field_0xa8;
+    base::LinkedList<CCameraFX*>& effects = self->effects;
     for (auto* n = effects.first; n; n = n->next) {
         if (n->value == effect) {
             obj->vf_0x48();

@@ -40,7 +40,7 @@ UnkReflValue fn_71010e7860(char* self, void*, UnkReflValue* const* args) {
 }
 
 static inline CCameraCtrl** Find_b40a3(CCameraComponent* self, const u64* id) {
-    auto& entries = self->field_0x80;
+    auto& entries = self->ctrls;
     for (CStrId* k = entries.keys; k != entries.keys + entries.count; ++k) {
         if (*reinterpret_cast<const u64*>(k) == *id)
             return entries.values + (k - entries.keys);
@@ -53,7 +53,7 @@ UnkReflValue fn_71010e791c(void*, char* obj, UnkReflValue* const* args) {
     auto* target = *reinterpret_cast<CCameraComponent**>(obj + 8);
     const u64* id = static_cast<const u64*>(ArgPtr_b40a3(a));
     CCameraCtrl** it = Find_b40a3(target, id);
-    CCameraCtrl* v = it == target->field_0x80.End() ? nullptr : *it;
+    CCameraCtrl* v = it == target->ctrls.End() ? nullptr : *it;
     const base::reflection::CType* type = fn_71010df6c0();
     UnkReflValue r;
     r.kind = 2;

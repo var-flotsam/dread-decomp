@@ -55,19 +55,19 @@ void fn_71010edeb4(UnkCameraCtrl_l0edeb4* self, f32 dt) {
     self->clock += dt;
     bool update = true;
     if (self->mode == 0) {
-        self->follow->followed->field_0x260 += dt;
-        if (self->follow->followed->field_0x260 < self->period) {
+        self->follow->followed->ctrl_update_timer += dt;
+        if (self->follow->followed->ctrl_update_timer < self->period) {
             update = false;
         } else {
-            self->follow->followed->field_0x260 -= self->period;
-            self->progress = self->follow->followed->field_0x260;
+            self->follow->followed->ctrl_update_timer -= self->period;
+            self->progress = self->follow->followed->ctrl_update_timer;
         }
     } else if (self->mode == 1) {
-        self->follow->followed->field_0x260 += dt;
-        if (self->follow->followed->field_0x260 < self->period)
+        self->follow->followed->ctrl_update_timer += dt;
+        if (self->follow->followed->ctrl_update_timer < self->period)
             update = false;
         else
-            self->follow->followed->field_0x260 = 0.0f;
+            self->follow->followed->ctrl_update_timer = 0.0f;
     }
     if (update)
         self->vf_0x48(dt, false);

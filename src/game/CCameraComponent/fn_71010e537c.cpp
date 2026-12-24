@@ -10,7 +10,7 @@ extern const u8 g_unk_710164cf20[] __attribute__((visibility("hidden")));
 // +0x44); an inline helper would merge the two default returns.
 #define UNK_CAMERA_OBJECT(name, at)                                     \
     const void* name(CCameraComponent* holder) {                        \
-        if (auto* ref = holder->field_0x50.first) {                     \
+        if (auto* ref = holder->ctrls_by_priority.first) {              \
             if (u8* object = reinterpret_cast<u8*>(ref->value))         \
                 return object + at;                                     \
             return g_unk_710164cf20;                                    \

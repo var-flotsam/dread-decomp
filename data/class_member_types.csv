@@ -535,6 +535,6 @@ TrackQuery,0x18,0x8,game/TrackQuery.h,What an animation component is asked for (
 base::global::CRntVector<SpinAttackHit>,0x28,0x8,game/GunMembers.h,What Samus's spinning body has hit (CSamusGunComponent's `spin_attack_hits`).
 LavaDropPattern,0x40,0x8,game/LavaDropPattern.h,"One pattern of the Cooldown X boss's lava drops, a CCooldownXBossLavaDropsDef, which has no header of its own yet (CCharClassCooldownXBossLavaDropsAttack's field_0x128)."
 base::global::CRntVector<std::unique_ptr<LavaDropPattern>>,0x28,0x8,game/LavaDropPattern.h,The owned patterns the lava drops attack chooses from (CCharClassCooldownXBossLavaDropsAttack::patterns); the collection base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaDropsDef>>.
-base::LinkedList<CCameraCtrl*>,0x30,0x8,game/CameraLists.h,"A camera component's controllers in order, the current one first (CCameraComponent's `field_0x50`)."
-base::LinkedList<CCameraFX*>,0x30,0x8,game/CameraLists.h,The camera effects playing on a camera component (CCameraComponent's `field_0xa8`).
-"base::global::CRntSmallDictionary<base::global::CStrId, CCameraCtrl*>",0x28,0x8,game/CameraLists.h,"A camera component's controllers by name (CCameraComponent's `field_0x80`)."
+base::LinkedList<CCameraCtrl*>,0x30,0x8,game/CameraLists.h,"A camera component's controllers in order, the current one first (CCameraComponent's `ctrls_by_priority`)."
+base::LinkedList<CCameraFX*>,0x30,0x8,game/CameraLists.h,The camera effects playing on a camera component (CCameraComponent's `effects`).
+"base::global::CRntSmallDictionary<base::global::CStrId, CCameraCtrl*>",0x28,0x8,game/CameraLists.h,"A camera component's controllers by name (CCameraComponent's `ctrls`)."

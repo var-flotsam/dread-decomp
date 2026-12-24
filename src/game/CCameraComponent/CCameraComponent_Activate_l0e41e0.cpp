@@ -98,11 +98,11 @@ void fn_71010e41e0(CCameraComponent* self, CCameraCtrl* entry, bool flag) {
     UnkCamCtrl_l0e41e0*& ctrl = reinterpret_cast<UnkCamCtrl_l0e41e0*&>(entry);
     bool now = flag || fn_7101053a0c(g_unk_7101d47310->field_0x1040) ||
                fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.0f);
-    for (CCameraCtrl** it = self->field_0x80.values; it != self->field_0x80.values + self->field_0x80.count; ++it)
+    for (CCameraCtrl** it = self->ctrls.values; it != self->ctrls.values + self->ctrls.count; ++it)
         reinterpret_cast<UnkCamCtrl_l0e41e0*>(*it)->inactive = true;
 
-    CtrlList& stack = self->field_0x50;
-    UnkSceneCam_l0e41e0*& scene = reinterpret_cast<UnkSceneCam_l0e41e0*&>(self->field_0x40);
+    CtrlList& stack = self->ctrls_by_priority;
+    UnkSceneCam_l0e41e0*& scene = reinterpret_cast<UnkSceneCam_l0e41e0*&>(self->camera);
     if (stack.first && Ctrl(stack.first) == ctrl) {
         if (!now) {
             fn_71010ee048(ctrl);

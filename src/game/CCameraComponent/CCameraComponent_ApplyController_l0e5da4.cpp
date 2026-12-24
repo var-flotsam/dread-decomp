@@ -1,6 +1,7 @@
-// CCameraComponent's unit (tools/tu_map.py): applies a camera description to the controller its id
-// names (offsets, the values at +0xe4/+0x258) and, when asked, makes that controller the current one
-// unless it already is and is active. Names and layouts are placeholders.
+// CCameraComponent's unit (tools/tu_map.py): applies a logic camera (CLogicCamera) to the controller
+// its sControllerID names (its v3Position and v3Dir when bStatic), its fFovX to the component and, when asked, its
+// fDefaultInterp too. When asked, it then has that controller, if enabled, take its place by priority
+// (fn_71010e41e0), unless it is already the current one and enabled. Names and layouts are placeholders.
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -14,11 +15,11 @@ using base::global::CStrId;
 
 using base::math::CVector3D;
 
-// The description fn_7100df2404 of the game manager finds by name.
+// The logic camera fn_7100df2404 of the game manager finds by name.
 struct UnkCamCtrl_ovb5 {
     u8 pad_0x0[0x18];
     CStrId id;                      // 0x18
-    bool hasOffsets;                // 0x20
+    bool bStatic;                   // 0x20
     CVector3D field_0x24;  // 0x24
     CVector3D field_0x30;  // 0x30
     f32 field_0x3c;
@@ -66,7 +67,7 @@ struct UnkCamObject_l0e5da4 {
 
 // The component's current controller, or null without one.
 static inline CCameraCtrl* Current(const CCameraComponent* self) {
-    return self->field_0x50.first ? self->field_0x50.first->value : nullptr;
+    return self->ctrls_by_priority.first ? self->ctrls_by_priority.first->value : nullptr;
 }
 
 // The id of the current controller, the empty id without one.
@@ -80,12 +81,12 @@ static inline bool SameId(const CStrId& a, const CStrId& b) {
 }
 
 void fn_71010e5da4(CCameraComponent* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b) {
-    CCameraCtrl* object = UnkParallelFind(&self->field_0x80, ctrl->id);
-    if (ctrl->hasOffsets && object) {
+    CCameraCtrl* object = UnkParallelFind(&self->ctrls, ctrl->id);
+    if (ctrl->bStatic && object) {
         reinterpret_cast<UnkCamObject_l0e5da4*>(object)->vf_0xa0(&ctrl->field_0x24);
         reinterpret_cast<UnkCamObject_l0e5da4*>(object)->vf_0xa8(&ctrl->field_0x30);
     }
-    self->field_0xe4 = ctrl->field_0x3c;
+    self->default_fov = ctrl->field_0x3c;
     if (a)
         self->fDefaultInterp = ctrl->field_0x48;
     if (object)
@@ -93,15 +94,15 @@ void fn_71010e5da4(CCameraComponent* self, UnkCamCtrl_ovb5* ctrl, bool flag, boo
 
     const CStrId& currentId = CurrentId(self);
     CCameraCtrl* current = Current(self);
-    bool noCurrent = !self->field_0x50.first || !self->field_0x50.first->value;
+    bool noCurrent = !self->ctrls_by_priority.first || !self->ctrls_by_priority.first->value;
     if (!b)
         return;
-    // Already current: nothing to do while it is active, except for the table's id at +0x7c8.
+    // Already current: nothing to do while it is enabled, except for the "ANIMATED" one (the table's id at +0x7c8).
     if (!noCurrent && SameId(currentId, ctrl->id)) {
         if (!SameId(currentId, GameManagerIdTable().field_0x7c8) && current->bEnabled)
             return;
     }
-    CCameraCtrl** slot = UnkParallelFindSlot(&self->field_0x80, ctrl->id);
-    if (slot != self->field_0x80.End() && (*slot)->bEnabled)
+    CCameraCtrl** slot = UnkParallelFindSlot(&self->ctrls, ctrl->id);
+    if (slot != self->ctrls.End() && (*slot)->bEnabled)
         fn_71010e41e0(self, *slot, flag);
 }

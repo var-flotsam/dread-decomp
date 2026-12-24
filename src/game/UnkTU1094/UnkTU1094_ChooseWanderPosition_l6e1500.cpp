@@ -110,7 +110,7 @@ void fn_71006e1500(UnkWander_l6e1500* self) {
     if (found || !CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), g_unk_717270aea0, &pos)) {
         CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
         if (holder) {
-            auto* node = reinterpret_cast<UnkWanderNode_l6e1500*>(holder->field_0xc38);
+            auto* node = reinterpret_cast<UnkWanderNode_l6e1500*>(holder->camera_collision);
             UnkWanderArea_l6e1500* area = reinterpret_cast<UnkWanderArea_l6e1500*>(node);
             if (node)
                 area = node->area;

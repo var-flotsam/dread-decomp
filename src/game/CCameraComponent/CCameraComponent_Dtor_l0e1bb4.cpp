@@ -34,14 +34,14 @@ static inline void DestroyList(base::LinkedList<T>* list, char* vtable) {
 
 void fn_71010e1bb4(CCameraComponent* self) {
     *reinterpret_cast<char**>(self) = g_unk_7101cb1390 + 0x10;
-    Release(self->field_0xc48);
-    Release(self->field_0xc38);
-    Release(self->field_0xc30);
-    fn_710119ad3c(&self->field_0x280);
-    fn_7100030a50(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->field_0x1a8));
-    fn_7100030a50(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->field_0xf0));
-    DestroyList(&self->field_0xa8, g_unk_7101cb1530);
-    fn_71010e1d70(reinterpret_cast<UnkKeyedStrIds*>(&self->field_0x80));
-    DestroyList(&self->field_0x50, g_unk_7101cb1510);
+    Release(self->timed_interp_ctrl);
+    Release(self->camera_collision);
+    Release(self->previous_camera_collision);
+    fn_710119ad3c(&self->input_listener);
+    fn_7100030a50(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->far_values));
+    fn_7100030a50(reinterpret_cast<UnkMoveSlot_0xb0*>(&self->near_values));
+    DestroyList(&self->effects, g_unk_7101cb1530);
+    fn_71010e1d70(reinterpret_cast<UnkKeyedStrIds*>(&self->ctrls));
+    DestroyList(&self->ctrls_by_priority, g_unk_7101cb1510);
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

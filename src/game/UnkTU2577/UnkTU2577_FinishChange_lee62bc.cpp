@@ -130,8 +130,8 @@ void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
         SubArea_ApplyCameraSettings(UnkSubAreaTag(), reinterpret_cast<UnkSubArea*>(self->field_0x3f0), true);
         if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310)) {
             if (self->field_0x3f0->field_0x181) {
-                cameras->field_0x268 = cameras->fDefaultInterp;
-                cameras->field_0x26c = -1.0f;
+                cameras->override_interp = cameras->fDefaultInterp;
+                cameras->override_interp_time = -1.0f;
             }
             fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(cameras), true);
             if (UnkCameraCtrl* camera = fn_71010e2080(cameras)) {

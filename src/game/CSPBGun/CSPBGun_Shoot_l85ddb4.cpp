@@ -114,7 +114,7 @@ static inline UnkAreaObject_b189* AreaAt(UnkManager* manager, const UnkBeamVec_o
 
 static inline UnkAreaObject_b189* CameraArea() {
     CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
-    return camera && camera->field_0xc38 ? reinterpret_cast<UnkAreaObject_b189*>(camera->field_0xc38->target)
+    return camera && camera->camera_collision ? reinterpret_cast<UnkAreaObject_b189*>(camera->camera_collision->target)
                                          : nullptr;
 }
 

@@ -63,7 +63,7 @@ void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, v
     if (!bag)
         return;
     auto* ctrl = reinterpret_cast<UnkAnimatedCtrl_l0e560c*>(
-        UnkParallelFind(&receiver->field_0x80, GameManagerIdTable().field_0x7c8));
+        UnkParallelFind(&receiver->ctrls, GameManagerIdTable().field_0x7c8));
     if (!ctrl || ctrl->vf_0x0() != fn_71010e7f90())
         return;
     if (ctrl->field_0x34) {

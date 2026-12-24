@@ -175,7 +175,7 @@ struct UnkCameraLink_l92e83c {
 };
 
 static inline const UnkXformNode* Node_710092e83c(const CCameraComponent* component) {
-    return &static_cast<const UnkCameraEntity_l92e83c*>(component->field_0x40)->node;
+    return &static_cast<const UnkCameraEntity_l92e83c*>(component->camera)->node;
 }
 
 struct UnkMeleeCamera_l92e83c {
@@ -314,7 +314,7 @@ void fn_710092e83c(void* component) {
     }
     if (camera) {
         camera->field_0x28f = true;
-        camera->position = static_cast<const UnkCameraLink_l92e83c*>(holder->field_0x40)->target->position;
+        camera->position = static_cast<const UnkCameraLink_l92e83c*>(holder->camera)->target->position;
         camera->distance = view.z + 80.0f;
         camera->field_0x30c = 53.0f;
         camera->field_0x310 = 0.96f;

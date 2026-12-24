@@ -126,7 +126,7 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
     UnkCameraCtrl* ctrl = fn_71010e2080(component);
     if (!ctrl || !fn_710009d50c(ctrl->vf_0x0(), fn_7100763c7c()))
         return;
-    auto* ref = reinterpret_cast<UnkActorRef_leed550*>(component->field_0xc38);
+    auto* ref = reinterpret_cast<UnkActorRef_leed550*>(component->camera_collision);
     if (!ref)
         return;
     UnkActor_leed550* boundary = ref->actor;

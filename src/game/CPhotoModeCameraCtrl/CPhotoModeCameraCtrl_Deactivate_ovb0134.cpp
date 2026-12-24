@@ -66,7 +66,7 @@ void fn_71009cb260(UnkPhotoModeCameraCtrl_ovb0134* self) {
                       reinterpret_cast<UnkArg2_71010e2278*>(self->saved_b));
     }
     fn_71010edd64(reinterpret_cast<UnkGrabCameraCtrl*>(self));
-    self->angle = self->owner->target->field_0xe4;
+    self->angle = self->owner->target->default_fov;
     if (fn_7100decc5c(g_unk_7101d47310))
         fn_7100decc74(g_unk_7101d47310);
     if (!g_unk_7172729910) {

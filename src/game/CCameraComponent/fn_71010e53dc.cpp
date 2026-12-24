@@ -16,15 +16,15 @@ struct UnkCamTarget_l0e53dc {
 };
 
 bool fn_71010e53dc(CCameraComponent* self, UnkCameraViewBox* box) {
-    if (!self->field_0x50.first)
+    if (!self->ctrls_by_priority.first)
         return false;
-    auto* target = reinterpret_cast<UnkCamTarget_l0e53dc*>(self->field_0x50.first->value);
+    auto* target = reinterpret_cast<UnkCamTarget_l0e53dc*>(self->ctrls_by_priority.first->value);
     if (!target)
         return false;
     base::math::CVector2D center;
     base::math::Vector3 position = target->position;
     f32 z = position.z;
-    f32 half_fov = static_cast<f32>(self->field_0xe4 * 3.14159265358979323846 / 180.0) * 0.5f;
+    f32 half_fov = static_cast<f32>(self->default_fov * 3.14159265358979323846 / 180.0) * 0.5f;
     f32 half_width = tanf(half_fov) * z;
     f32 scale = fn_7100132fa0();
     f32 adjusted = fn_7100217ee0(static_cast<f32>(half_fov * 180.0f / 3.14159265358979323846), scale);

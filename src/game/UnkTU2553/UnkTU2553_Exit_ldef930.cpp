@@ -76,8 +76,8 @@ struct UnkExitHandle {
 };
 
 static inline void Reset(CCameraComponent* camera) {
-    camera->field_0xc28 = false;
-    camera->field_0xc2c = 0;
+    camera->sound_listener_overridden = false;
+    camera->sound_listener_override = 0;
     reinterpret_cast<void (***)(CCameraComponent*)>(camera)[0][0x168 / 8](camera);
 }
 

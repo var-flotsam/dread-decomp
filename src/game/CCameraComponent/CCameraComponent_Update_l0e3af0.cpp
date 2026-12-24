@@ -1,6 +1,6 @@
 // CCameraComponent (unit 2691): the component's update. Drops the finished controllers at the front of its list,
-// moves its interp towards the front controller's, updates that controller and gives its view, as the camera
-// effects change it, to the scene camera. Names and layouts are placeholders.
+// sets its interpolation speed from the front controller's, or its own when that has none, updates that controller
+// and gives its view, as the camera effects change it, to the scene camera. Names and layouts are placeholders.
 #include "base/math/Vector3.h"
 #include "game/CActorComponent.h"
 #include "game/CCameraComponent.h"
@@ -111,7 +111,7 @@ static inline UnkCamCtrlSlots_l0e3af0* Slots(CCameraCtrl* ctrl) {
 }
 
 static inline UnkSceneCam_l0e3af0* Scene(const CCameraComponent* self) {
-    return static_cast<UnkSceneCam_l0e3af0*>(self->field_0x40);
+    return static_cast<UnkSceneCam_l0e3af0*>(self->camera);
 }
 
 static inline Vector3 Copy(const CVector3D& v) {
@@ -122,8 +122,8 @@ static inline Vector3 Copy(const CVector3D& v) {
     return copy;
 }
 
-static inline f32 StepTowards(f32 from, f32 to, f32 step) {
-    f32 t = step <= 0.0f ? 0.0f : step >= 1.0f ? 1.0f : step;
+static inline f32 Lerp(f32 from, f32 to, f32 amount) {
+    f32 t = amount <= 0.0f ? 0.0f : amount >= 1.0f ? 1.0f : amount;
     return from + t * (to - from);
 }
 
@@ -163,25 +163,25 @@ static inline typename base::LinkedList<T>::Node* Erase(base::LinkedList<T>* lis
 void fn_71010e3af0(CCameraComponent* self, f32 dt) {
     if (!fn_710024fbc8(self))
         return;
-    if (self->field_0xc24 > 0.0f) {
-        self->field_0xc24 -= dt;
-        if (self->field_0xc24 <= 0.0f) {
+    if (self->disable_timer > 0.0f) {
+        self->disable_timer -= dt;
+        if (self->disable_timer <= 0.0f) {
             fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(self), false);
             return;
         }
     }
     if (self->bIgnoreSlomo)
         dt /= reinterpret_cast<const UnkTimeScaled_l0e3af0*>(g_unk_7101d47310)->time_scale;
-    if (!self->field_0x40)
+    if (!self->camera)
         return;
 
-    if (self->field_0x270) {
-        CCameraCtrl** found = self->field_0x80.Find(GameManagerIdTable().field_0x1080);
-        if (found != self->field_0x80.End() && (*found)->bEnabled)
+    if (self->use_free_camera) {
+        CCameraCtrl** found = self->ctrls.Find(GameManagerIdTable().field_0x1080);
+        if (found != self->ctrls.End() && (*found)->bEnabled)
             fn_71010e41e0(self, *found, false);
     }
 
-    CtrlList& list = self->field_0x50;
+    CtrlList& list = self->ctrls_by_priority;
     CCameraCtrl* ctrl = nullptr;
     bool removed = false;
     CtrlList::Node* node = list.first;
@@ -190,7 +190,7 @@ void fn_71010e3af0(CCameraComponent* self, f32 dt) {
         if (ctrl) {
             if (!Slots(ctrl)->vf_0x60()) {
                 if (removed)
-                    fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(ctrl), self->field_0x40, false);
+                    fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(ctrl), self->camera, false);
                 break;
             }
             if (ctrl->camera) {
@@ -219,20 +219,20 @@ void fn_71010e3af0(CCameraComponent* self, f32 dt) {
     if (!ctrl)
         return;
 
-    self->field_0x26c -= dt;
+    self->override_interp_time -= dt;
     f32 interp;
     if (ctrl->target_interp_speed > 0.0f) {
         interp = ctrl->target_interp_speed;
-    } else if (self->field_0x26c > 0.0f) {
-        interp = self->field_0x268;
+    } else if (self->override_interp_time > 0.0f) {
+        interp = self->override_interp;
     } else if (Slots(ctrl)->vf_0xb8() > 0.0f) {
         interp = Slots(ctrl)->vf_0xb8();
     } else {
         interp = self->fDefaultInterp;
-        self->field_0x26c = 0.0f;
+        self->override_interp_time = 0.0f;
     }
     if (self->fCurrentInterpChangeSpeed >= 0.0f) {
-        interp = StepTowards(self->fCurrentInterp, interp, dt * self->fCurrentInterpChangeSpeed);
+        interp = Lerp(self->fCurrentInterp, interp, dt * self->fCurrentInterpChangeSpeed);
     }
     self->fCurrentInterp = interp;
 
@@ -252,7 +252,7 @@ void fn_71010e3af0(CCameraComponent* self, f32 dt) {
     f32 roll = ctrl->view.roll;
     f32 target_distance = ctrl->view.target_distance;
 
-    FXList& effects = self->field_0xa8;
+    FXList& effects = self->effects;
     if (effects.count != 0) {
         FXList::Node* fx_node = effects.first;
         while (fx_node) {
@@ -269,8 +269,8 @@ void fn_71010e3af0(CCameraComponent* self, f32 dt) {
 
     if (Scene(self)->params->field_0x27e)
         return;
-    Scene(self)->SetView(fov, fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(&self->field_0xf0)),
-                         fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(&self->field_0x1a8)), position);
+    Scene(self)->SetView(fov, fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(&self->near_values)),
+                         fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(&self->far_values)), position);
     fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(Scene(self)),
                   reinterpret_cast<UnkArg2_71010e2278*>(&direction));
     Scene(self)->params->up = up;

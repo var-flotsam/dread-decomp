@@ -31,10 +31,10 @@ void SetWeakRefAt0ToObjectHandle(UnkWeakRefAt<0>* self, UnkWeakTarget* other) { 
 
 void fn_71010e6038(CCameraComponent* self, UnkWeakTarget* other) {
     WeakHandle* handle = other ? GetWeakHandle(other) : nullptr;
-    AssignRef(&self->field_0xc30, handle);
+    AssignRef(&self->previous_camera_collision, handle);
 }
 
 void fn_71010e6158(CCameraComponent* self, UnkWeakTarget* other) {
     WeakHandle* handle = other ? GetWeakHandle(other) : nullptr;
-    AssignRef(&self->field_0xc38, handle);
+    AssignRef(&self->camera_collision, handle);
 }

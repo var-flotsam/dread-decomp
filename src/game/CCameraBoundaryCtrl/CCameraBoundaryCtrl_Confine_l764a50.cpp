@@ -46,7 +46,7 @@ struct UnkArea_l764a50 {
 };
 
 static inline UnkArea_l764a50* AreaOf(const CCameraComponent* object) {
-    return object->field_0xc38 ? reinterpret_cast<UnkArea_l764a50*>(object->field_0xc38->target) : nullptr;
+    return object->camera_collision ? reinterpret_cast<UnkArea_l764a50*>(object->camera_collision->target) : nullptr;
 }
 
 struct UnkCameraOwner_l764a50 {

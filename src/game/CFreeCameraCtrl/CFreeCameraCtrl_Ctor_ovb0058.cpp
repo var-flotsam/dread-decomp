@@ -246,7 +246,7 @@ void fn_71010ef41c(UnkFreeCameraCtrl_b0058* self) {
         fn_7100eecf7c(manager, false, &event);
     }
     self->field_0x248 = -1;
-    self->field_0xc10 = self->owner->target->field_0xe4;
+    self->field_0xc10 = self->owner->target->default_fov;
     fn_7100decc74(g_unk_7101d47310);
     if (!g_unk_7172729910) {
         void* p = AllocateObject(0x2208, 0x3f);

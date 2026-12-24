@@ -151,8 +151,8 @@ void fn_7100763fc0(UnkCameraBoundaryCtrl_l763fc0* self) {
         return;
 
     CCameraComponent* object = self->owner->object;
-    UnkBoundaryCollider_l763fc0* first = Target(object->field_0xc30);
-    UnkBoundaryCollider_l763fc0* second = Target(object->field_0xc38);
+    UnkBoundaryCollider_l763fc0* first = Target(object->previous_camera_collision);
+    UnkBoundaryCollider_l763fc0* second = Target(object->camera_collision);
     if (!second || !first)
         return;
 

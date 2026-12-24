@@ -1,7 +1,8 @@
-// CCameraComponent's unit (tools/tu_map.py unit 2691): the property handler. The front camera
-// gets the first look at the property; then the component sets itself up from three floats and
-// two objects, switches a named state, or reads or writes two floats and a flag. Other keys go
-// to the base handler (fn_71010c4250). Names and layouts are placeholders.
+// CCameraComponent's unit (tools/tu_map.py unit 2691): the property handler. The current
+// controller gets the first look at the property; then the component sets itself up from three floats and two
+// objects (Init), has a named controller, if enabled, take its place by priority (ChangeCameraMode), stops the camera
+// animation (StopCameraAnimation), gives or sets two floats (Depth, DefaultInterp) or sets a flag (IgnoreSlomo).
+// Other keys go to the base handler (fn_71010c4250). Names and layouts are placeholders.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
@@ -36,7 +37,7 @@ struct UnkCamera_l0e4ab8 {
 };
 
 u32 CCameraComponent_HandleProperty(CCameraComponent* self, UnkProp* p) {
-    if (auto* front = self->field_0x50.first) {
+    if (auto* front = self->ctrls_by_priority.first) {
         if (auto* camera = reinterpret_cast<UnkCamera_l0e4ab8*>(front->value)) {
             s32 result = camera->OnProperty(p);
             if (result != -1)
@@ -57,8 +58,8 @@ u32 CCameraComponent_HandleProperty(CCameraComponent* self, UnkProp* p) {
         CRntFile_ReadFormat(p->stream, "sb", buf, &flag);
         CStrId id(buf, true);
         bool on = flag;
-        CCameraCtrl** it = self->field_0x80.Find(id);
-        if (it != self->field_0x80.End() && (*it)->bEnabled)
+        CCameraCtrl** it = self->ctrls.Find(id);
+        if (it != self->ctrls.End() && (*it)->bEnabled)
             fn_71010e41e0(self, *it, on);
         return true;
     }
@@ -67,9 +68,9 @@ u32 CCameraComponent_HandleProperty(CCameraComponent* self, UnkProp* p) {
         return true;
     }
     if (!p->set && Is(p, GameManagerIdTable().field_0xdc0))
-        return CRntFile_WriteFormat(p->stream, "f", (f64)self->field_0x48) != 0;
+        return CRntFile_WriteFormat(p->stream, "f", (f64)self->depth) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0xdc0))
-        return CRntFile_ReadFormat(p->stream, "f", &self->field_0x48) != 0;
+        return CRntFile_ReadFormat(p->stream, "f", &self->depth) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0xda0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->fDefaultInterp) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0xda0))
