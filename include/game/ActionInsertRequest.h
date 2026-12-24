@@ -7,6 +7,8 @@
 // CAnimationComponent_SendActionRequestRecordToTrack (0x7101176ea8) sends one to a track unless its id is -1.
 // Its default (as 0x710098db28 builds it): no action (-1), the time at 0x710164b958, the start at
 // 0x7172769740, no insert flags and the mask of all timeline layers.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/global/timeline/TLayers.h"
 #include "game/AnimTime.h"
 #include "game/TActionInsertFlagset.h"

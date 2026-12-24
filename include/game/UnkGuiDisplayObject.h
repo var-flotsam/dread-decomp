@@ -5,6 +5,8 @@
 // after GUI::CDisplayObject): the class getter in vtable slot 0, the derived flags at +0x74 and +0x76, the
 // flags the setters keep at +0xb4, +0xb5 and +0x181..+0x185, and a container's sChildToFocus at +0x190. Only
 // the members the callers share are spelled out; the names and the layout are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiAnchor.h"

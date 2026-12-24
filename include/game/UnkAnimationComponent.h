@@ -7,6 +7,8 @@
 // weight is above zero at +0xf0. An entry's track object is at its +0x70, and the action the track plays
 // (fn_7100426c7c tests one against CAIAimAction) is at the track's +0x28. Only the members the callers share
 // are spelled out; the names and the layout are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

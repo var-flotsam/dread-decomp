@@ -21,6 +21,8 @@
 //   - enabled and visible are what the Enabled and Visible properties read (fn_71011d38ac, fn_71011d3954);
 //     the composition keeps each only where both the object and its parent have it;
 //   - in_root_tree: see the member.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/math/CVector.h"
 #include "types.h"

@@ -11,6 +11,8 @@
 // src/game/UnkTU2685/UnkTU2685_ValueSet_ovb0225.cpp) constructs (fn_71010c7284) and destroys it
 // (fn_71010c7328). The class's name is inferred, from the Lua binding that sends one ("SendMsgToEntity");
 // the member names are inferred.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

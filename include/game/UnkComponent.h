@@ -6,6 +6,8 @@
 // fn_71010c4250 is the base property handler (it reads or writes a named setting of the component
 // through a property record and falls back to fn_710024fc10 for unknown keys). The names and the
 // layout are placeholders; the classes derived from it start their own members at 0x40.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "types.h"
 

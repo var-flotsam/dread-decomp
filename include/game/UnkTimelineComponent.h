@@ -6,6 +6,8 @@
 // and a timed list of delayed additions. The functions are defined in src/game/CTimelineComponent/,
 // fn_7100a2c13c and fn_7100d7c828 (which reaches the component through the actor) in src/game_hi/. Only the
 // members the sources share are spelled out; the names and the layout are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"

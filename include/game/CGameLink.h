@@ -12,6 +12,8 @@
 // CBaseGameLink, is reflection's name: it registers the class "CBaseGameLink" (fn_7100da54b0) and gives its
 // type as the base of every CGameLink<T> it registers (CActor, CEntity, CLogicCamera, CSpawnPointComponent). The member names
 // are inferred.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

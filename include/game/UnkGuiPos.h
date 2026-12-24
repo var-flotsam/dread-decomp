@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1412)
+
 #include "game/UnkGuiFrames.h"
 #include "types.h"
 

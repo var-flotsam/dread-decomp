@@ -5,6 +5,8 @@
 // SetKeyEntryInListSortedByValueDesc (unit 1135). One declaration per function: include this instead of
 // declaring one.
 // Names and layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"

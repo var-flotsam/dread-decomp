@@ -2,6 +2,8 @@
 
 // Starts an action on a track of an animation component (an actor's +0x220) with mode 0, the default blend
 // time, the action's first frame and all timeline layers (fn_7101176690).
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"

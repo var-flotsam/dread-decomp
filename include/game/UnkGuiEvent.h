@@ -4,6 +4,8 @@
 // display object (through the object's handle slot, vf_0x28), an event kind and an optional
 // property bag, and fn_7101202488 destroys it (it frees an owned bag). The GUI root sends it
 // (fn_71011b6e0c, game/UnkGuiRoot.h). The name and the layout are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

@@ -5,6 +5,8 @@
 // reference to the focused object at +0x230), and a list of keys at +0xca8 the menus register with.
 // tools/tu_map.py puts its functions in the unit of gui/scripts/guimanager.lua. The name and the layout are
 // placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"

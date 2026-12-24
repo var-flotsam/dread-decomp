@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1412)
+
 #include <new>
 #include "base/global/CRntVector.h"
 #include "game/UnkPoint_ovb0229.h"

@@ -6,6 +6,8 @@
 // (fn_71011f5b9c). The helpers next to the GUI manager (src/game/GUI/CGUIManager/fn_71011b7f48.cpp) find
 // a frame by key (it must exist: they don't check) and scale a 2D value by it. Names and layouts are
 // placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "types.h"
 

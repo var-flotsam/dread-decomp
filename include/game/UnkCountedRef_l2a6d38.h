@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1412)
+
 #include "base/core/CAsset.h"
 
 // A counted reference whose move constructor starts empty and takes a new reference to the other's

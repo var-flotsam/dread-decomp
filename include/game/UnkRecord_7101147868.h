@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1412)
+
 #include "base/UnkDestructors.h"
 #include "types.h"
 

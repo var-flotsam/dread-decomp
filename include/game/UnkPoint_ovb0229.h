@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1412)
+
 #include "types.h"
 
 // A 2D point: x and y hold floats, copied here as words.

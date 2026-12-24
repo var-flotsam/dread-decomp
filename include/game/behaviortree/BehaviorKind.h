@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1412)
+
 #include "types.h"
 
 // Which base class a behaviour-tree node was built as: the word behaviortree::CBehavior keeps at +0x28 (its
