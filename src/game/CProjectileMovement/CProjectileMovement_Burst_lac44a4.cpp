@@ -1,6 +1,6 @@
 // CProjectileMovement's unit (tools/tu_map.py, unit 1623): spawns the movement's burst effect (+0x488, or the
 // given path when it is set) through the model manager at a point raised by 20, sets its node's scale to fFXScl
-// times the given direction and sets a scaled record on it, then sends the definition's event (+0x5c8, +0xf0) if it
+// times the given scale and sets a scaled record on it, then sends the definition's event (+0x5c8, +0xf0) if it
 // has one. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -67,7 +67,7 @@ static inline UnkModelManager* ModelManager() {
 }
 
 void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4* self, const base::math::Vector3* at, const base::math::Vector3* angle,
-                   const base::math::Vector3* dir, const UnkBurstPath_lac44a4* path) {
+                   const base::math::Vector3* fx_scale_mult, const UnkBurstPath_lac44a4* path) {
     if (self->effect.data != &g_file_path_pool->empty) {
         base::math::Vector3 angles = *angle;
         angles.z += self->fFXAngZOffset;
@@ -91,7 +91,7 @@ void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4*
             UnkXformNode* node = &reinterpret_cast<UnkBurstFx_lac44a4*>(fx)->node;
             {
                 f32 scale = self->fFXScl;
-                base::math::Vector3 fx_scale(scale * dir->x, scale * dir->y, scale * dir->z);
+                base::math::Vector3 fx_scale(scale * fx_scale_mult->x, scale * fx_scale_mult->y, scale * fx_scale_mult->z);
                 fn_7100208fa4(node, &fx_scale);
             }
             UnkScaledRecord record;

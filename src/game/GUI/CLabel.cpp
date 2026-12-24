@@ -175,11 +175,10 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
 // its own text (the characters with their spacing commands) and the glyphs of the tags it shows;
 // a line ends at a line break ('\n', or '|' when +0x2fc is set) or where the text no longer fits
 // the width (the label's +0x2a8, or its derived width when +0x185 is clear and that is smaller),
-// the text then going back to the last space. The text's own syntax: "{cN}" sets the line's colour
-// digit, a byte 1-9 is a control character passed on with the next character, and "@...]" (with
-// +0x2fc set) is a tag: "@N<hex>]" a glyph of font N by code, "@name:scale]" a sprite looked up by
-// name (with EmbeddedSpritesSuffix appended first, then as written). Names and layouts are
-// placeholders.
+// the text then going back to the last space. The text's own syntax: "{cN}" sets the colour
+// digit the page's following lines start with, a byte 1-9 is a control character passed on with the next character,
+// and "@...]" (with +0x2fc set) is a tag: "@N<hex>]" a glyph of font N by code, "@name:scale]" a sprite looked up by
+// name (with EmbeddedSpritesSuffix appended first, then as written). Names and layouts are placeholders.
 
 #include <new>
 

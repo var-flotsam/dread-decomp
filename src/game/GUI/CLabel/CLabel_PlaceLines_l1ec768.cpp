@@ -245,7 +245,7 @@ struct UnkLabel_l1ec768 : UnkGuiDisplayObject {
     u8 pad_0x2fc[0x4];
     u32 first_line;  // 0x300: the first line shown
     u8 pad_0x304[0x8];
-    s32 shown;   // 0x30c: the characters shown
+    s32 char_count;  // 0x30c: the characters of the lines on show
     s32 reveal;  // 0x310: the characters to show, all when negative
     u8 pad_0x314[0x1c];
     bool field_0x330;
@@ -326,7 +326,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
         UnkLabelVec2 scaled = FrameSize(g_unk_717271e8f8, state->frame, space_width, line_height);
         UnkVec2Result local = fn_71011cf1b4(self, reinterpret_cast<const UnkVec2Result&>(scaled));
 
-        self->shown = 0;
+        self->char_count = 0;
         bool placed = false;
         s32 left = self->reveal;
         u32 page_index = 0;
@@ -350,7 +350,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                 }
 
                 s32 length = line->object->text->length;
-                self->shown += length;
+                self->char_count += length;
                 if (reveal < 0) {
                     line->object->text->layer->shown = length;
                 } else if (left < length) {
@@ -447,7 +447,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
         }
         self->vf_0x68();
         if (reveal < 0 && placed)
-            self->reveal = self->shown;
+            self->reveal = self->char_count;
     }
     self->vf_0x90();
 }

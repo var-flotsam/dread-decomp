@@ -1,7 +1,7 @@
 // CCharClassSetCutsceneActorVolumeOverrideEvent's unit (tools/tu_map.py): the event's fire. The sound group's
 // id (+0x20, the id table's default at +0xd90 when empty) picks a bit (fn_7100106820 of its text), and
-// the GUI (g_unk_7101d47330) gets the actor's name (+0x10), that bit mask, the volume (+0x18) and the fade time (+0x1c)
-// through fn_7101199ac4. Names and layouts are placeholders.
+// the cutscene manager (g_unk_7101d47330) gets the actor's name (+0x10), that bit mask, the volume (+0x18) and the
+// fade time (+0x1c) through fn_7101199ac4. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -23,11 +23,11 @@ struct UnkVolumeIdData_ovb0114 {
     };
 };
 
-// The GUI's volume override for the actors in `mask`.
+// Sets the named actor's volume for the sound groups in `mask`.
 static inline void SetVolume(void* target, u32 mask, f32 a, f32 b) {
-    void* gui = g_unk_7101d47330;
+    void* cutscenes = g_unk_7101d47330;
     alignas(8) u32 bits = mask;
-    fn_7101199ac4(gui, target, &bits, a, b);
+    fn_7101199ac4(cutscenes, target, &bits, a, b);
 }
 
 struct UnkVolumeOverrideEvent_ovb0114 {

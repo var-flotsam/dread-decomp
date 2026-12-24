@@ -1,8 +1,8 @@
 // CMorphBallLauncherComponent's unit (tools/tu_map.py, unit 1343): the per-frame update. While the launch
 // timer runs, the launched body (and, when the launcher is activated by hand, the nearest bomb's) is eased from its
-// start to above the launcher; then a delay timer fires a timeline event, a blend timer drives a track value
-// through a named curve, and when the last timer runs out the state machine is asked for state 4.
-// Names and layouts are placeholders.
+// start to the launcher's position, keeping its own z; then a delay timer fires a timeline event, a blend timer
+// drives a track value through a named curve, and when the last timer runs out the state machine is asked for state
+// 4. Names and layouts are placeholders.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
@@ -130,7 +130,7 @@ static inline void RequestState_l887d0c(UnkLauncherMachine_l887d0c* self, s32 id
     self->pending = 5;
 }
 
-// Where the launcher stands, on the ground.
+// The launcher's position with z 0.
 static inline Vector3 GroundPosition_l887d0c(const UnkActor* owner) {
     return Vector3(owner->field_0x44, owner->field_0x54, 0.0f);
 }

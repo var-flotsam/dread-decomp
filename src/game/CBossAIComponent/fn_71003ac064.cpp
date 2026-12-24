@@ -1,6 +1,6 @@
 // CBossAIComponent unit: the constructor. The behaviour-tree base constructor (fn_710036932c), the
 // vtable, then the boss's members from +0x146c8: an empty array, two landmark names, the landmark
-// positions, five callback sets, timers and flags, the life bar (fn_710035d4e0) and an empty string id.
+// positions, five game links, timers and flags, the life bar (fn_710035d4e0) and an empty string id.
 // Names and layouts are placeholders.
 #include <new>
 
@@ -18,23 +18,23 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkBossCallbackSetBase_l3ac064 {
+struct UnkBossGameLinkBase_l3ac064 {
     void** vtable;
     OwnedErasedValueVector callables;
     u32 field_0x30;
 
-    UnkBossCallbackSetBase_l3ac064() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
+    UnkBossGameLinkBase_l3ac064() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
 };
 
-struct UnkBossCallbackSet_l3ac064 : UnkBossCallbackSetBase_l3ac064 {
+struct UnkBossGameLink_l3ac064 : UnkBossGameLinkBase_l3ac064 {
     void* owner;
 
-    UnkBossCallbackSet_l3ac064() {
+    UnkBossGameLink_l3ac064() {
         vtable = g_unk_7101a20950 + 2;
         owner = nullptr;
     }
 };
-static_assert(sizeof(UnkBossCallbackSet_l3ac064) == 0x40, "layout");
+static_assert(sizeof(UnkBossGameLink_l3ac064) == 0x40, "layout");
 
 struct UnkBossAI_l3ac064 {
     void** vtable;
@@ -48,7 +48,9 @@ struct UnkBossAI_l3ac064 {
     bool landmark_found_1;
     base::math::CVector3D landmark_pos_1;
     f32 near_limit_time;                          // 0x14724
-    UnkBossCallbackSet_l3ac064 callbacks_a[3];    // 0x14728
+    UnkBossGameLink_l3ac064 wpBossCamera;         // 0x14728
+    UnkBossGameLink_l3ac064 wpBossCameraFloorLandmark;
+    UnkBossGameLink_l3ac064 wpBossCameraCeilingLandmark;
     bool field_0x147e8;
     bool field_0x147e9;
     f32 field_0x147ec;
@@ -70,9 +72,9 @@ struct UnkBossAI_l3ac064 {
     u8 pad_0x148ec[0x4];
     u8 life_bar[0x18];                         // 0x148f0
     void* field_0x14908;
-    UnkBossCallbackSet_l3ac064 callbacks_b;    // 0x14910
+    UnkBossGameLink_l3ac064 wpStartCombatCheckpointStartPoint;    // 0x14910
     UnkEmptyStrId id;                 // 0x14950
-    UnkBossCallbackSet_l3ac064 callbacks_c;    // 0x14958
+    UnkBossGameLink_l3ac064 wpDeadCheckpointStartPoint;    // 0x14958
     bool bSaveGameOnAfterDead;
 };
 static_assert(__builtin_offsetof(UnkBossAI_l3ac064, near_limit_time) == 0x14724, "layout");
@@ -92,9 +94,9 @@ void fn_71003ac064(UnkBossAI_l3ac064* self) {
     self->landmark_found_1 = false;
     self->landmark_pos_1 = {};
     self->near_limit_time = 0.0f;
-    new (&self->callbacks_a[0]) UnkBossCallbackSet_l3ac064;
-    new (&self->callbacks_a[1]) UnkBossCallbackSet_l3ac064;
-    new (&self->callbacks_a[2]) UnkBossCallbackSet_l3ac064;
+    new (&self->wpBossCamera) UnkBossGameLink_l3ac064;
+    new (&self->wpBossCameraFloorLandmark) UnkBossGameLink_l3ac064;
+    new (&self->wpBossCameraCeilingLandmark) UnkBossGameLink_l3ac064;
     self->field_0x147e8 = true;
     self->field_0x147e9 = false;
     self->field_0x147ec = 0.0f;
@@ -113,8 +115,8 @@ void fn_71003ac064(UnkBossAI_l3ac064* self) {
     self->field_0x148e8 = 0;
     fn_710035d4e0(self->life_bar);
     self->field_0x14908 = nullptr;
-    new (&self->callbacks_b) UnkBossCallbackSet_l3ac064;
+    new (&self->wpStartCombatCheckpointStartPoint) UnkBossGameLink_l3ac064;
     new (&self->id) UnkEmptyStrId;
-    new (&self->callbacks_c) UnkBossCallbackSet_l3ac064;
+    new (&self->wpDeadCheckpointStartPoint) UnkBossGameLink_l3ac064;
     self->bSaveGameOnAfterDead = true;
 }

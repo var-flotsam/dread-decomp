@@ -21,7 +21,7 @@ struct UnkScourgeAI_sca;
 void* AllocateObject(u64 size, u32 flags);
 bool fn_71006a07e0(UnkScourgeAI_sca* self);
 bool fn_71006a0884(CScourgeAIComponent* self);
-bool fn_71006a1238(void* state, UnkActor* actor, bool* moving, Vector3* pos, bool* mode);
+bool fn_71006a1238(void* state, UnkActor* actor, bool* moving, Vector3* pos, bool* clockwise);
 bool fn_71006a249c(void* list, UnkActor* actor, bool flag);
 
 struct UnkScourgeAI_l69d8c4 : base::reflection::ReflectedObject {
@@ -50,7 +50,7 @@ struct UnkScourgeAttackPos_l69d8c4 {
     UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     base::global::CStrId position_key;  // 0x30
-    base::global::CStrId mode_key;      // 0x38
+    base::global::CStrId sClockwise;    // 0x38
     base::global::CStrId sUsePos;       // 0x40
     Vector3 last_rejected;              // 0x48
 };
@@ -105,8 +105,8 @@ s32 fn_710069d8c4(UnkScourgeAttackPos_l69d8c4* self) {
         start.y = point.y;
     }
     Vector3 pos = start;
-    bool mode = component->mode;
-    if (!ai || !fn_71006a1238(ai->field_0x14750, self->owner, &moving, &pos, &mode))
+    bool clockwise = component->mode;
+    if (!ai || !fn_71006a1238(ai->field_0x14750, self->owner, &moving, &pos, &clockwise))
         return 6;
     bool use_pos;
     if (fn_71006a07e0(reinterpret_cast<UnkScourgeAI_sca*>(ai)) &&
@@ -126,8 +126,8 @@ s32 fn_710069d8c4(UnkScourgeAttackPos_l69d8c4* self) {
     }
     if (self->sUsePos.data != &g_string_pool->empty)
         fn_7100395474(reinterpret_cast<UnkSelf*>(self), &self->sUsePos, use_pos);
-    if (self->mode_key.data != &g_string_pool->empty)
-        fn_7100395474(reinterpret_cast<UnkSelf*>(self), &self->mode_key, mode);
+    if (self->sClockwise.data != &g_string_pool->empty)
+        fn_7100395474(reinterpret_cast<UnkSelf*>(self), &self->sClockwise, clockwise);
     if (self->position_key.data != &g_string_pool->empty)
         SetPosition(reinterpret_cast<UnkSelf*>(self), &self->position_key, pos);
     return 2;

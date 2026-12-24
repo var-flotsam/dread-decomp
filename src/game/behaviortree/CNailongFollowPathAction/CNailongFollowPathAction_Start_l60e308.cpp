@@ -91,8 +91,8 @@ struct UnkFollowPathRequest_l60e308 {
     UnkOptPath_l5a5b98 path;                     // 0x38
     UnkOpt_l5a5b98<u32> path_index;              // 0x44
     UnkOpt_l5a5b98<f32> field_0x4c;
-    UnkOpt_l5a5b98<f32> min_distance;            // 0x54
-    UnkOpt_l5a5b98<f32> max_distance;            // 0x5c
+    UnkOpt_l5a5b98<f32> hare_distance;            // 0x54
+    UnkOpt_l5a5b98<f32> acceleration;            // 0x5c
     UnkOpt_l5a5b98<f32> field_0x64;
     UnkOpt_l5a5b98<f32> field_0x6c;
     UnkOpt_l5a5b98<f32> field_0x74;
@@ -126,8 +126,8 @@ struct UnkFollowPathRequest_l60e308 {
         path.has = false;
         path_index.has = false;
         field_0x4c.has = false;
-        min_distance.has = false;
-        max_distance.has = false;
+        hare_distance.has = false;
+        acceleration.has = false;
         field_0x64.has = false;
         field_0x6c.has = false;
         field_0x74.has = false;
@@ -315,7 +315,7 @@ void fn_710060e308(UnkNailongFollowPath_l60e308* self) {
     request.field_0x139.Set(true);
     request.field_0x13b.Set(true);
     if (fn_7100622194(ai)) {
-        request.max_distance.Set(CharClass_l60e308(ai)->alerted_0x764);
+        request.acceleration.Set(CharClass_l60e308(ai)->alerted_0x764);
         request.field_0x16c.Set(CharClass_l60e308(ai)->alerted_0x760);
         request.field_0x148 = CharClass_l60e308(ai)->alerted_0x768;
         request.has_0x148 = true;
@@ -324,7 +324,7 @@ void fn_710060e308(UnkNailongFollowPath_l60e308* self) {
         request.field_0x164 = CharClass_l60e308(ai)->alerted_0x75c;
         request.has_0x168 = true;
     } else {
-        request.max_distance.Set(CharClass_l60e308(ai)->calm_0x74c);
+        request.acceleration.Set(CharClass_l60e308(ai)->calm_0x74c);
         request.field_0x16c.Set(CharClass_l60e308(ai)->calm_0x748);
         request.field_0x148 = CharClass_l60e308(ai)->calm_0x750;
         request.has_0x148 = true;

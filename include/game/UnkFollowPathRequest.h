@@ -97,8 +97,8 @@ struct UnkFollowPathRequest {
     UnkRequestPath path;  // 0x38
     UnkRequestValue<u32> path_index;  // 0x44
     UnkRequestValue<f32> field_0x4c;
-    UnkRequestValue<f32> min_distance;  // 0x54
-    UnkRequestValue<f32> max_distance;  // 0x5c
+    UnkRequestValue<f32> hare_distance;  // 0x54
+    UnkRequestValue<f32> acceleration;  // 0x5c
     UnkRequestValue<f32> field_0x64;
     UnkRequestValue<f32> field_0x6c;
     UnkRequestValue<f32> field_0x74;
@@ -132,8 +132,8 @@ struct UnkFollowPathRequest {
         path.has = false;
         path_index.has = false;
         field_0x4c.has = false;
-        min_distance.has = false;
-        max_distance.has = false;
+        hare_distance.has = false;
+        acceleration.has = false;
         field_0x64.has = false;
         field_0x6c.has = false;
         field_0x74.has = false;
