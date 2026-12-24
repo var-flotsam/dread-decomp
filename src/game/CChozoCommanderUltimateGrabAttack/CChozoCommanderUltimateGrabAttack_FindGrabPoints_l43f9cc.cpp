@@ -51,13 +51,13 @@ struct UnkGrabAI_l43f9cc {
     }
 };
 
-struct UnkUltimateGrab_l43f048 {
+struct UnkUltimateGrab_l43f9cc {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
 };
 
 // Where the grab happens.
-struct UnkGrabPoints_l43f048 {
+struct UnkGrabPoints_l43f9cc {
     bool valid;
     bool snap;
     Vector3 origin;       // 0x4
@@ -69,7 +69,7 @@ struct UnkGrabPoints_l43f048 {
     Vector3 owner_hold;   // 0x4c
     Vector3 forward;      // 0x58
 };
-static_assert(__builtin_offsetof(UnkGrabPoints_l43f048, forward) == 0x58, "layout");
+static_assert(__builtin_offsetof(UnkGrabPoints_l43f9cc, forward) == 0x58, "layout");
 
 // A sweep over the navigation mesh's plane: its ends and the step from one to the other.
 struct UnkGrabSweepPoint_l43f9cc {
@@ -129,8 +129,15 @@ static inline UnkNavMeshManager* NavMeshManager() {
     return manager;
 }
 
+// The attack and the points as the caller (CChozoCommanderUltimateGrabAttack_Begin_l43f048.cpp) lays them out.
+struct UnkUltimateGrab_l43f048;
+struct UnkGrabPoints_l43f048;
+
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_710043f9cc(UnkUltimateGrab_l43f048* self, UnkGrabPoints_l43f048* out, UnkNoArg, f32 distance, UnkNoArg, bool) {
+void fn_710043f9cc(UnkUltimateGrab_l43f048* attack, UnkGrabPoints_l43f048* points, UnkNoArg, f32 distance, UnkNoArg,
+                   bool) {
+    UnkUltimateGrab_l43f9cc* self = reinterpret_cast<UnkUltimateGrab_l43f9cc*>(attack);
+    UnkGrabPoints_l43f9cc* out = reinterpret_cast<UnkGrabPoints_l43f9cc*>(points);
     UnkGrabAI_l43f9cc* ai = static_cast<UnkGrabAI_l43f9cc*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
         ai = nullptr;
