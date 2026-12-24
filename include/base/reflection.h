@@ -1,7 +1,8 @@
 #pragma once
 
-// reflection: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2525,
-// 0x7100d8c56c-0x7100d911d8). One declaration per function: include this instead of declaring one.
+// reflection: functions and globals that other files use, of unit 2525 (tools/tu_map.py,
+// 0x7100d8c56c-0x7100d911d8) and of 15 more units, most of them hinted base::reflection there. One
+// declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/reflection/UnkReflValue.h"
 #include "base/reflection/CClass.h"
@@ -44,7 +45,7 @@ struct UnkItem;
 struct UnkScene;
 struct UnkSceneItem;
 struct UnkTextBuffer200;
-void fn_7100d8ced8(void* self);  // Constructor.
+void fn_7100d8ced8(void* self);  // The environment manager's constructor.
 void fn_71000a1ba4(UnkAssignedRecord_a1ba4* self, const UnkAssignedRecord_a1ba4* other);
 bool fn_71000a1ed4(const UnkCompared_0x18* a, const UnkCompared_0x18* b);
 void fn_7100d8e0a0(void* manager);
@@ -140,9 +141,11 @@ base::reflection::UnkReflValue fn_71000a1774(const base::reflection::TypedValueR
 const base::reflection::CType* fn_7100ad62d4();  // base::reflection::refl_GetType<CEnvironmentManager*>.
 const base::reflection::CType* fn_7100ad6644();  // base::reflection::refl_GetType<sound::CMusicManager*>.
 const base::global::CStrId* fn_7100d8efc8(UnkEnvironmentManager* self);
-// Builds a reflected value for an object (by reference when by_ref is 1).
+// Builds a reflected value for an object (by reference when by_ref is 1, else a copy); `kind` is the flags
+// the copy is allocated with.
 void fn_71000a1828(base::reflection::UnkReflValue* out, const UnkTypedObject* object, u32 by_ref, u32 kind);
-// The value a typed reference holds, as a reflected value.
+// The value a typed reference holds, as a reflected value (by reference when `a` is 1, else a copy
+// allocated with the flags `b`).
 void fn_71000a1ae4(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* ref, u32 a, u32 b);
 void fn_7100b7710c(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 void fn_7100b7e6dc(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);

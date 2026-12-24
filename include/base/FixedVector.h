@@ -5,7 +5,7 @@
 // The name is inferred: no reflection type, RTTI name or string names a fixed-capacity collection (the
 // collections the reflection registers by name are CRntVector, CRntDictionary, CRntSmallDictionary,
 // CRntPooledDictionary, CPooledList and CArray, whose capacity is an enum's count, none of this layout).
-// Holders: the Hecathon plankton component's emitters (ten) and each emitter's points, the Chozombie
+// Some holders: the Hecathon plankton component's emitters (ten) and each emitter's points, the Chozombie
 // component's ten trails, and CCharClassSwarmControllerComponent's three lists of up to ten string ids
 // (0x54 bytes each: a 32-bit count and ten ids), which the swarm controller's destructor
 // (fn_7100736e4c) empties element by element.

@@ -1,7 +1,7 @@
 #pragma once
 
 // A cell of the navigation mesh (the objects fn_710027a328 of navmesh::CNavMesh hands out). Its
-// functions are tools/tu_map.py unit 367, fn_71002af630 to fn_71002b106c, the unit after
+// functions are tools/tu_map.py unit 367, fn_71002af630 to fn_71002b0fb0, the unit after
 // navmesh::SNavMeshPath's. A cell is a polygon: the vertex ids at +0x8 (count at +0x10) and a table
 // of 0x38-byte edge records at +0x30 (count at +0x38), each tagged with the index of the side it is
 // on. The functions here look an edge up by that index; fn_71002afc84, fn_71002afcd8 (the
@@ -44,8 +44,7 @@ static_assert(__builtin_offsetof(UnkNavMeshCell, edges) == 0x30, "UnkNavMeshCell
 static_assert(__builtin_offsetof(UnkNavMeshCell, edge_count) == 0x38, "UnkNavMeshCell placeholder layout");
 static_assert(__builtin_offsetof(UnkNavMeshCell, flag) == 0x60, "UnkNavMeshCell placeholder layout");
 
-// The record the lookups return when a cell has no edge for the side (the same object for every
-// cell, so callers compare the pointer).
+// The record the lookups return when a cell has no edge for the side.
 extern UnkNavMeshEdge g_unk_71726a4ae8;
 
 // The cell's edge on side `*index`, or g_unk_71726a4ae8. Defined in src/game/UnkNavMeshCell.cpp,
@@ -72,7 +71,7 @@ struct UnkNavMeshSidePair {
 // The vertex pair of side `*index` (src/game/UnkNavMeshCell.cpp).
 UnkNavMeshSidePair fn_71002afe60(UnkNavMeshCell* cell, u8* index);
 
-// A test on a cell (unit 367 too); callers skip cells it rejects.
+// Bit 0 of the word at +0x120 of what the cell holds at +0x68, false without one (unit 367 too).
 bool fn_71002b005c(UnkNavMeshCell* cell);
 
 // The mesh's cell for a key (navmesh::CNavMesh, next to fn_710027a328), growing its tables to reach it

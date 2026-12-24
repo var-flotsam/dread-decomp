@@ -18,7 +18,8 @@ void fn_7100025a88(char* p);
 namespace base {
 
 // The callees of one copy (each kind uses some of): call(...), get(self), base(self),
-// member(p), vtable(), base_vtable(), mid_vtable(), cls(), type(), dflt().
+// member(p), vtable(), base_vtable(), mid_vtable(), cls(), type(), dflt(), reserve(self, n),
+// copy(dst, src).
 template <class Tag>
 struct UnkCallTraits;
 
@@ -46,8 +47,9 @@ void refl_SetFlagVirtual(char* self, bool v) {
     reinterpret_cast<void (**)(char*, bool)>(*reinterpret_cast<char**>(self))[12](self, true);
 }
 
-// Passes get(self) to the child at +0x220 of the object at `Offset`, or returns false when
-// there is none (fn_7100551548 and its copies).
+// Whether the CAnimationComponent (+0x220) of the entity at `Offset` plays an action with a track of the
+// class get() returns: call() is fn_710117b348 in every copy. False without the component
+// (fn_7100551548 and its copies).
 template <class Tag, u32 Offset>
 bool refl_CallWithOwnerChild(char* self) {
     char* p = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self + Offset) + 0x220);
@@ -141,10 +143,11 @@ void refl_CopyCtor3(char* self, const char* other) {
     __builtin_memcpy(self + 0x30, other + 0x30, 8);
 }
 
-// A pointer and a u32 with a link to them and a state (1 and 2 are reset to 0); assignment
-// links the copy when the pointer is set (fn_710023655c and its identical copies). The two
-// resets are written differently, as the original's code differs: a range check, and a switch
-// read through the raw offset (a shared access would be hoisted above the branch).
+// The assignment of a reflected CPooledList's TKeyElementIterator (fn_710023655c, CPooledList<CActor*>'s, and
+// its identical copies): the list node `p` and its index `b`, then the pair the iterator yields, a pointer to
+// the index (`link`) and the node (`p2`), with state 2; state 0 when there is no node. The two resets are
+// written differently, as the original's code differs: a range check, and a switch read through the raw
+// offset (a shared access would be hoisted above the branch).
 template <class Tag>
 struct UnkLinkSlot {
     char* p;
@@ -194,8 +197,8 @@ reflection::UnkReflValue refl_GetLookupF32(void*, char* obj) {
     return r;
 }
 
-// refl_SetFlagNotify for the flag at 0xf8, testing the flags the other way round
-// (fn_71001f32b0 and its identical copies).
+// refl_SetFlagNotify for the flag at 0xf8, reported through fn_71001eef58, testing the flags the other way
+// round (fn_71001f32b0 and its identical copies).
 template <class Tag>
 void refl_SetFlagNotifyB(char* self, bool v) {
     if (*reinterpret_cast<bool*>(self + 0xf8) == v)
@@ -224,8 +227,8 @@ void refl_SetFlagCall(char* self, bool v) {
         fn_7100025a88(self + Next);
 }
 
-// Releases a refcounted object (count at +8; virtual slot 0x10 when it reaches zero)
-// (fn_7100234ef0 and its identical copies).
+// Releases a refcounted object (count at +8; virtual slot 0x10 when it reaches zero): the destructor of
+// the reflected CWeakPtr types (fn_7100234ef0, CWeakPtr<CActor>'s, and its identical copies).
 template <class Tag>
 struct UnkRefOwner {
     char* p;
@@ -250,9 +253,10 @@ void refl_CopyCtor2(char* self, const char* other) {
     __builtin_memcpy(self + 0x28, other + 0x28, 8);
 }
 
-// A reflected property of an object three pointers away (+0x58, `Mid`, +0x78 from the one `obj`
-// points to at +8): writes its u32 at `Offset` from the argument (fn_71008f1fb4 and its copies)
-// or returns it as a value of type() (fn_71008f20d8 and its copies).
+// A reflected property of the light components, kept in an object three pointers away (+0x58, `Mid`, +0x78
+// from the component `obj` points to at +8): writes the T at `Offset` from the argument (fn_71008f1fb4 and
+// its copies) or returns it as a value of type() (fn_71008f20d8 and its copies). The properties are f32
+// (fAttMin, fShadowBias, ...), moved here as u32, or bool.
 template <class Tag, u32 Mid, u32 Offset, class T = u32>
 reflection::UnkReflValue refl_SetDeepU32(void*, char* obj, reflection::UnkReflValue* const* args) {
     char* t = *reinterpret_cast<char**>(obj + 8);
@@ -289,8 +293,9 @@ reflection::UnkReflValue refl_GetFalse(void*) {
     return r;
 }
 
-// Parallel arrays of values and keys of the same width: stores *value at the key's slot when
-// the key is present (fn_7100251a10 and its copies).
+// Parallel arrays of values and keys, the first fields of base::global::CRntSmallDictionary. refl_KeyedSet,
+// for keys and values of the same width, stores *value under the key when the key is present
+// (fn_7100251a10 and its copies).
 template <class Tag, class K, class V>
 struct UnkKeyedArray {
     V* values;
@@ -313,16 +318,16 @@ void refl_KeyedSet(UnkKeyedArray<Tag, T, T>* a, const T* key, const T* value) {
         *p = *value;
 }
 
-// A keyed array's copy constructor: values of `Size` bytes copied with copy() after reserve(),
-// then the string-id keys retained (fn_71000dcabc and its copies). The key is stored as bytes,
-// so the count is reloaded after it as in the original.
+// CRntSmallDictionary<CStrId, V>'s copy constructor: values of `Size` bytes copied with copy() after
+// reserve(), then the string-id keys copied and retained (fn_71000dcabc and its copies). The key is stored as
+// bytes, so the count is reloaded after it as in the original.
 template <class Tag, u64 Size>
 struct UnkKeyedCopyArray {
     UnkCloneBlock<Tag, Size>* values;
     global::StringPoolEntry** keys;
     u32 count;
     u32 capacity;
-    u32 field_0x18;
+    u32 field_0x18;  // CRntSmallDictionary's step
     u32 flags;
     IAllocator* allocator;
 };

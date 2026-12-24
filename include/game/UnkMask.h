@@ -2,9 +2,10 @@
 
 // A set of bits passed by value. Its copy constructor makes a caller pass the address of a copy, which is
 // what the original's callers do. UnkMaskOf<Tag> is a kind's empty set and its full set (nine bits), each a
-// static built on first use. The music manager takes it twice: a request's kind (one bit, such as 1 << the
-// stack mode) and the mask it applies under (fn_7100fd7b44, fn_7100fd7c3c, fn_7100fd82dc; the loading screen
-// and the music events pass both). Names are placeholders.
+// static built on first use. The music manager takes two to stop music (fn_7100fd7b44, fn_7100fd7c3c,
+// fn_7100fd82dc): the stack modes to apply (1 << PLAY_NEXT, CLEAR_STACK or REMOVE_MUSIC_FROM_STACK, often
+// two at once) and what they apply to, a bit for each of the nine names fn_7101097578 numbers (NONE, LOWEST,
+// ENVIRONMENT to LOADING). Names are placeholders.
 #include "types.h"
 
 struct UnkMask {

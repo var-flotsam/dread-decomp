@@ -9,10 +9,10 @@
 
 // base::global::CCollectionKeyElementRefBase, the base class of the collections' key/element types.
 extern base::reflection::CType g_unk_7101d5e2e0;
-// Hidden: the original addresses this global directly (adrp/add on its own address), not through a
-// GOT slot like the other globals here.
+// CCutSceneDef::CTakeDef (its getter fn_7100c85d3c). Hidden: the original addresses this global directly
+// (adrp/add on its own address), not through a GOT slot like the other globals here.
 extern base::reflection::CType g_unk_7172794e78 __attribute__((visibility("hidden")));
-// The type unit 108's registrations answer with (built by that unit's static initialiser).
+// base::spatial::CPolygon2D (built by unit 108's static initialiser, fn_7100122e30).
 extern base::reflection::CType g_type_base_spatial_CPolygon2D;
 // The type of the CBaseGameLink class.
 extern base::reflection::CType g_unk_71727bbe68;

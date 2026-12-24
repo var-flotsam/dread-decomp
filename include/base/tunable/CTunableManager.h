@@ -1,6 +1,6 @@
 #pragma once
 
-// base::tunable::CTunableManager, the global every CTunable* class registers its tunable object with (the
+// base::tunable::CTunableManager, the global every class derived from CTunable registers its object with (the
 // class's reflection names it, and its one reflected member, hashTunables). It is created on first use: 0x58
 // bytes, its reflected size, from the allocation function with flags 0x3f, then constructed by
 // CTunableManager_Construct (data/names.csv), which every user calls as a plain function.
@@ -26,7 +26,7 @@ namespace base::tunable {
 class CTunable;
 
 struct CTunableManager {
-    // The registered tunables by "<category>|<short class name>".
+    // The registered tunables by "<category>|<short class name>", or the short name alone without a category.
     global::CRntSmallDictionary<global::CRntString, CTunable*> hashTunables;
     u64 field_0x28;  // unset by the constructor
     // The callbacks to call when a property of a tunable changes, by the tunable's key: each is given the

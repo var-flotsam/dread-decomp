@@ -84,8 +84,8 @@ inline void InitConversion(TypeConverter* c, UnkEnumType* (*from_type)(),
 
 namespace unk_static_init {
 
-// The type object behind a named value: its hooks to set up a value (given the value's name) and
-// to tear one down. Layout is a placeholder.
+// The type object behind a typed value (base::reflection::CType): its copy-construct (+0x30), move-construct
+// (+0x38, `init` here) and destroy (+0x40) functions.
 struct UnkValueType {
     u8 pad_0x0[0x30];
     void (*copy)(void* value, const void* from);
@@ -93,8 +93,8 @@ struct UnkValueType {
     void (*destroy)(void* value);
 };
 
-// A named value static: its type is fetched, any previous type's teardown is run, then the new
-// type's set-up gets the name. Layout is a placeholder.
+// A static value held in place with its type (base::reflection::InlineValue's layout), here a string id such
+// as "Min" or "pShape": its type is fetched, any previous value destroyed, then the id moved in.
 struct UnkNamedValue {
     u64 field_0x0;
     UnkValueType* type;
@@ -121,7 +121,7 @@ inline void InitNamedValue(UnkNamedValue* v, const char* name,
 
 namespace unk_static_init {
 
-// A temporary copy of a named value, handed to an object's constructor.
+// A temporary copy of such a value, handed to an object's constructor.
 struct UnkNamedValueTmp {
     u64 field_0x0;
     UnkValueType* type;
@@ -142,8 +142,8 @@ struct UnkNamedValueTmp {
     }
 };
 
-// An object built from a named value of this unit (through a temporary copy) by its own
-// constructor, which takes the values and how many there are, with its destructor registered.
+// An object built from such a value of this unit (through a temporary copy) by its own constructor, which
+// takes the values and how many there are; its destructor is passed to __cxa_atexit.
 template <class T>
 inline void InitFromNamedValue(T* obj, const UnkNamedValue& from,
                                void (*ctor)(T*, UnkNamedValueTmp*, u64),
@@ -155,20 +155,22 @@ inline void InitFromNamedValue(T* obj, const UnkNamedValue& from,
     fn_7100000250(dtor, obj, g_unk_7101a19000);
 }
 
-// A static of 0x80 bytes: three floats, a string (base::global::CRntString) whose inline storage
-// starts at +0x40 (filled with "as"), and a few cleared words. Layout and roles are placeholders.
+// The parameters of a timed curve (base/UnkTimedCurve.h), 0x80 bytes: the values it runs between, its
+// duration, its modifier letters ("as"), a base::global::CRntString with 0x20 bytes of inline storage, and
+// whether it repeats. The map menu copies them to +0x50 of the object that runs the curve (fn_7100eb7358
+// turns it on and off, fn_7100eb7470 advances it).
 struct UnkBufferParam {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
+    f32 field_0x0;  // the off value
+    f32 field_0x4;  // the on value
+    f32 field_0x8;  // the duration
     u8 pad_0xc[4];
-    u8 field_0x10[0x30];
-    void** field_0x40;
-    u8 pad_0x48[0x20];
-    u64 field_0x68;
-    u32 field_0x70;
+    u8 field_0x10[0x30];  // the CRntString
+    void** field_0x40;    // the string's allocator object: its vtable,
+    u8 pad_0x48[0x20];    // the storage,
+    u64 field_0x68;       // the end of what is in use
+    u32 field_0x70;       // and the number of allocations
     u8 pad_0x74[4];
-    u32 field_0x78;
+    u32 field_0x78;  // 0: runs once, 1: starts again at the end, 2: runs back and forth
 };
 
 inline void InitBufferParam(UnkBufferParam* p, f32 a, f32 b, f32 c, void** vtable,
@@ -191,7 +193,7 @@ inline void InitBufferParam(UnkBufferParam* p, f32 a, f32 b, f32 c, void** vtabl
 namespace unk_static_init {
 
 // An empty string id (the pool's empty string): built in place (an element of an array of them),
-// or on its own with its destructor registered.
+// or on its own with its destructor passed to __cxa_atexit.
 inline void MakeEmptyId(StrIdBase* id) {
     id->data = nullptr;
     if (!::g_string_pool)
@@ -253,8 +255,8 @@ struct UnkIdValue {
 
 namespace unk_static_init {
 
-// A string id built through fn_7100de8f78 from a class name held in a function-local static
-// (built on first use, guarded).
+// A string id built through fn_7100de8f78 from a component's name ("LIFE", "SPAWNPOINT", "INVENTORY") held in
+// a function-local static (built on first use, guarded).
 inline void InitClassIdFrom(StrIdBase* id, const CStrId& name) {
     new (id) CStrId(fn_7100de8f78(name));
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);

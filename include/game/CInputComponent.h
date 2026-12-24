@@ -15,7 +15,7 @@ bool fn_710087238c(UnkInputComponent*);
 bool fn_7100872860(UnkEnergyWaveTargetComp_b49* comp, void* link);
 void fn_7100872268(UnkInputComponent* self);
 void fn_7100872858(void* p, void* q);
-extern void* g_unk_7172729910;  // The item list singleton.
+extern void* g_unk_7172729910;  // What input listeners register with (base/input/InputListener.h).
 void fn_7100874460(void* list, UnkWeakTarget** item);
 void fn_7100872908(void*, void*);
 void fn_71008724b4(f32 time, UnkInputComponent* self, void* arg, bool reset);

@@ -28,7 +28,8 @@ struct UnkIdValueList_l0f41a0 {
 };
 // Fills the table of ten pairs from the list; a longer list is ignored.
 void fn_71010f41a0(UnkIdValueTable_l0f41a0* self, UnkIdValueList_l0f41a0 items);
-// The component's path ends: the higher (fn_71010fc5fc) and the lower (fn_71010fc554) height.
+// The distance along x from the owner to its path's first point (fn_71010fc5fc) and to the end of its last
+// segment (fn_71010fc554); false when the path has no segment.
 bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
@@ -154,15 +155,17 @@ void fn_7101105e14(UnkQuetzoaDodgeAI_A3_b76* self, f32 value);
 void fn_710110bc0c(void* self, void* arg, u32 id, u32 kind, s32 amount);
 void fn_71010fa790(void* ai);
 struct UnkResetAI_l0fa940;  // an AI component, as its reset reads it
-void fn_71010fa940(UnkResetAI_l0fa940* self);  // resets the AI's placement state
+void fn_71010fa940(UnkResetAI_l0fa940* self);  // clears the AI's path (once skipped by +0x16e6)
 struct UnkBoundsSelf_l1063a4;  // an AI component, as its bounds read it
 struct UnkBox_l1063a4;
-void fn_71011063a4(UnkBoundsSelf_l1063a4* self, UnkBox_l1063a4* out);  // the owner's bounds box
+// A box of the owner's size at the player's z.
+void fn_71011063a4(UnkBoundsSelf_l1063a4* self, UnkBox_l1063a4* out);
 void fn_71011065bc(UnkMeleeSelf_l1065bc* self, s32 mode, UnkMeleeRequest_l1065bc* request, bool* out);
 void fn_710110f744(void* self, void* object);
 extern UnkStatics_7101116680 g_unk_7172a062c0 __attribute__((visibility("hidden")));
 void fn_710110f97c(void* emmy, void* block);
-// The AI component's base update: two virtual steps (slots 0x398 and 0x3a0), each passed the same arguments.
+// The AI component's slot 0x390: clears the word at +0x13dc, then calls slots 0x398 and 0x3a0 with its
+// arguments.
 void fn_71011088ec(void* self, void* arg0, void* arg1);
 bool fn_710110c83c(void* object);
 bool fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const base::global::CStrId* anim, const UnkAnimKey_l38ce9c* key, const UnkAnimFlags_l38ce9c* flags, f32 a, f32 b);
@@ -180,7 +183,7 @@ void* fn_71010ffe3c(UnkAICall_b0143* self, UnkAIResult_b0143* arg, bool flag);
 bool fn_710110592c(char* p0, char* p1);
 u64 fn_710110f224(char* p0);
 u64 fn_710110f230(char* p0);
-// Whether any slot of the component's slot set has both of its ids set.
+// Whether the flags at +0x19c0 and +0x19d0 are set and a slot of the set at +0x19d8 has both of its ids set.
 struct UnkSlotSelf_l10a0a4;
 bool fn_710110a0a4(UnkSlotSelf_l10a0a4* self);
 bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point, UnkAIPathCandidates* candidates);

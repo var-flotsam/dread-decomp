@@ -79,10 +79,10 @@ public:
     u32 field_0xd0;
     bool field_0xd4;
     bool field_0xd5;  // true after a reset
-    u64 field_0xd8;   // the constructor zeroes 0xd8 to 0xf0; neither a reset nor a copy touches them
+    u64 field_0xd8;   // both constructors zero 0xd8 to 0xf0; only the assignment copies them
     u64 field_0xe0;
     u64 field_0xe8;
-    u8 pad_0xf0[0x4];  // nothing touches these bytes
+    u8 pad_0xf0[0x4];  // of the functions above, only the assignment touches them
     bool field_0xf4;
     bool field_0xf5;  // true after a reset
     bool field_0xf6;

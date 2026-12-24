@@ -16,8 +16,8 @@ struct UnkCommanderLife_A5_b63;
 struct UnkLifeHolder;
 void fn_710115f7bc(void* self);
 void fn_710115fc5c(char*);
-// The object the holder's cached weak handle (game/UnkLifeHolder.h) refers to, looked up through the owner's spawn
-// id the first time.
+// The spawn point the holder's cached weak handle (game/UnkLifeHolder.h) refers to, looked up by the id
+// fn_7100d7ba84 gives for the owner when there is no handle or its target is gone.
 void* fn_710115fe20(UnkLifeHolder* self);
 void fn_7101160078(UnkCommanderLife_A5_b63* self, f32 dt);
 bool fn_7101160348(void* object, f32 duration);
@@ -27,7 +27,8 @@ bool fn_7101160408(UnkCharacterLife_b0050* self);
 bool fn_7101161088(void* object);
 void fn_710116179c(void* signal, UnkLifeChange_ovb0000* change);
 
-// Takes (fn_7101160214) or adds (fn_71011603a4) `fraction` of the maximum life; whether the life changed.
+// Takes (0x7101160214) or adds (fn_71011603a4) `fraction` of the maximum life through slot 0x168; false when
+// there is nothing to take or add.
 struct UnkLifeValues_b49;
 bool CLifeComponent_RemoveLifePct(UnkLifeValues_b49* self, f32 fraction);
 bool fn_71011603a4(UnkLifeValues_b49* self, f32 fraction);

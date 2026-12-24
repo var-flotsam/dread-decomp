@@ -46,11 +46,11 @@ struct UnkStrIdPairRecord {
     }
 };
 
-// A copy constructor of a class derived from a polymorphic base copied out of line
-// (fn_7100067ebc): the middle class's vtable, string ids at 0x10, 0x30 and 0x60, a file path
-// at 0x20 and plain fields between them, then the class's own field at 0x68 and vtable
-// (fn_7100ba10d4 and its copies, one per class). UnkCopyCtorTraits names mid_vtable() and
-// vtable().
+// A copy constructor of a class derived from a polymorphic base whose constructor is out of line
+// (fn_7100067ebc sets the base's vtable and a zero u32 at 8, and copies nothing): the middle class's vtable,
+// string ids at 0x10, 0x30 and 0x60, a file path at 0x20 and plain fields between them, then the class's own
+// field at 0x68 and vtable (fn_7100ba10d4 and its copies, two per class). UnkCopyCtorTraits names
+// mid_vtable() and vtable().
 template <class Tag>
 void refl_PathRecordCopyCtor(char* self, const char* other) {
     using Traits = UnkCopyCtorTraits<Tag>;
@@ -112,7 +112,7 @@ struct UnkStrIdVec {
 
 // A copy constructor through three vtables: the base's with 0x20 bytes from 8, the middle
 // class's with a string-id vector at 0x28 and 0x10 bytes from 0x50, then the class's with a
-// word at 0x60 (fn_71005b4d50 and its copies, one per class). UnkCopyCtorTraits names
+// word at 0x60 (fn_71005b4d50 and its copies, two per class). UnkCopyCtorTraits names
 // base_vtable(), mid_vtable() and vtable().
 template <class Tag>
 void refl_StrIdVecRecordCopyCtor(char* self, const char* other) {
@@ -148,9 +148,10 @@ void refl_AddFunctionHolder(void* a0, void* a1, const std::function<void()>& f, 
     fn_71011cf394(a0, a1, new UnkFunctionHolder<Tag>(f), a3, a4);
 }
 
-// Parallel arrays of byte vectors and string-id keys; Clear releases the keys (leaving the
-// empty id), frees the vectors and empties the array (fn_710027e494 and its identical copies).
-// The vector loop counts in u32, as the original does.
+// Parallel arrays of vectors and string-id keys; Clear releases the keys (leaving the empty id), frees the
+// vectors and empties the array (fn_710027e494 and its identical copies). The vectors' elements need no
+// destructor; their type isn't shown, u8 stands in for it. The vector loop counts in u32, as the original
+// does.
 template <class Tag>
 struct UnkKeyedVecArray {
     global::CRntVector<u8>* values;
@@ -168,17 +169,17 @@ struct UnkKeyedVecArray {
     }
 };
 
-// A keyed array (values of `Size` bytes with an out-of-line destructor, string-id keys) moved
-// into: the keys are released and the values destroyed (the old arrays are not freed, as in
-// CRntVector's move assignment), then other's fields are taken (fn_71000d8428 and its copies).
-// Clear alone is out of line too (fn_71000d78ec and its copies).
+// A CRntSmallDictionary<CStrId, V> (values of `Size` bytes with an out-of-line destructor) moved into: the
+// keys are released and the values destroyed (the old arrays are not freed, as in CRntVector's move
+// assignment), then other's fields are taken (fn_71000d8428 and its copies). Clear alone is out of line too
+// (fn_71000d78ec and its copies).
 template <class Tag, u64 Size>
 struct UnkKeyedMoveArray {
     UnkCloneDtorElem<Tag, Size>* values;
     UnkStrIdMember* keys;
     u32 count;
     u32 capacity;
-    u32 field_0x18;
+    u32 field_0x18;  // CRntSmallDictionary's step
     u32 flags;
     IAllocator* allocator;
 
@@ -208,9 +209,10 @@ struct UnkKeyedMoveArray {
     }
 };
 
-// A variant of a string id and a byte vector (state 1) or a pair of words (state 2), and the
-// same after an 8-byte key; Reset destroys the id and frees the vector (fn_710075c9d4 and its
-// copies).
+// The pair a reflected dictionary's TKeyElementIterator yields: a string-id key and a vector of its own
+// (state 1; u8 stands in for the element type) or pointers to a key and a value (state 2, `pair`).
+// UnkKeyedStrIdVecVariant is the pooled dictionary's iterator, with the pointer to its node in front (`key`,
+// which is not a key). Reset destroys the id and frees the vector (fn_710075c9d4 and its copies).
 template <class Tag>
 struct UnkStrIdVecVariant {
     struct Pair {
@@ -247,8 +249,9 @@ struct UnkKeyedStrIdVecVariant {
     void Reset() { value.Reset(); }
 };
 
-// A callback list and a string id, with or without a key in front; only the destructor is
-// out of line (fn_71008933d4 and its copies). UnkCallbackTraits names the list's vtables.
+// A callback list and a string id, alone or as an iterator's pair, with the entry's index in front (`key`, a
+// u32); only the destructor is out of line (fn_7100894000, and fn_71008933d4 for the pair, and their
+// copies). UnkCallbackTraits names the list's vtables.
 template <class Tag>
 struct UnkCallbackEntry {
     UnkCallbackListShort<Tag> list;

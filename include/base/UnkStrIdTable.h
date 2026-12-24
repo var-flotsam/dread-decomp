@@ -2,9 +2,9 @@
 
 // String ids in two parallel arrays: 16-byte values whose first word is a string id, and the
 // string-id keys, with a shared count (+0x10; what fn_71004f11f8 reads) and, from its callers'
-// layouts (fn_71004f0428), the allocator at +0x20.
-// tools/tu_map.py puts fn_71004f11f8 in the unit it names after CEmmyCaveAIComponent. The names
-// and the layout are placeholders.
+// layouts (fn_71004f0428), the allocator at +0x20. Where the class is known it is the small dictionary
+// from property names to blackboard ids (base/reflection/PropertyBlackboardIds.h, ids), which has the
+// capacity, the growth step and the allocation flags in unk_0x14. The names are placeholders.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -29,7 +29,7 @@ static_assert(sizeof(UnkStrIdTable) == 0x28, "UnkStrIdTable placeholder layout")
 // such a member).
 struct UnkOwnedStrIdTable;
 
-// Resets every id in both arrays to the empty id and clears the count. Not decompiled yet.
+// Resets every id in both arrays to the empty id and clears the count (src/game_aca57c/fn_7100e4ee60.cpp).
 void fn_71004f11f8(UnkStrIdTable* self);
 
 struct UnkOwnedStrIdTable : UnkStrIdTable {

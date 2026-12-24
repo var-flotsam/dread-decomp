@@ -1,9 +1,9 @@
 #pragma once
 
-// The descriptor of a collection type (CollectionTypeMapper<C>: CRntVector<T> and other
-// containers): CType plus the key and element types, the iterator and const-iterator pointer
-// types and the collection's accessor functions. The descriptors are globals built by static
-// initialisers, through a constructor instantiated per type (like CEnumType).
+// The descriptor of a collection type (CollectionTypeMapper<C>: CRntVector<T> and other containers):
+// CType plus the key and element types, the types of its two iterators and the collection's accessor
+// functions. The descriptors are globals built by static initialisers, through a constructor instantiated
+// per type (like CEnumType).
 
 #include "base/reflection/CClass.h"
 
@@ -20,27 +20,27 @@ public:
     CCollectionType(const base::global::CStrId& name, T* extra, void* extra2);
     ~CCollectionType() override;
 
-    u32 m_kind;               // 1: indexed by position (the key is u32); 2: keyed (a map)
-    const CType* m_key;       // the index type (u32 for arrays)
+    u32 m_kind;               // 1: indexed by position (the key is u32, or a CArray's enum); 2: keyed (a map)
+    const CType* m_key;       // the key's type (u32 or an enum for kind 1)
     const CType* m_element;
     const CType* m_iterator;        // pointer type of TElementIterator
-    const CType* m_const_iterator;  // pointer type of TElementConstIterator
+    const CType* m_const_iterator;  // pointer type of TKeyElementIterator
     // Accessors, read from the slot functions the generated descriptors name. Separate members,
     // not arrays: an all-constant array initialiser would be copied from a table instead of
     // loaded through the GOT. The two pairs after m_iterator and m_const_iterator are set in
     // the constructor's body, after those types.
     SlotFn m_count;       // the element count
     SlotFn m_clear;
-    SlotFn m_add_copy;    // insert a value at a key (an array's index, or appended to a map);
-    SlotFn m_add_move;    // copy and move by analogy with m_set_copy and m_set_move
+    SlotFn m_add_copy;    // insert a value at a key (a vector's index, or appended to a map)
+    SlotFn m_add_move;    // the same, moving the value out of the caller's
     SlotFn m_erase;       // by key
-    SlotFn m_at;          // the element at a position, unchecked
+    SlotFn m_at;          // the element at a position (unchecked in arrays, else null past the end)
     SlotFn m_find;        // the element at a key, or null
     SlotFn m_set_copy;    // assign the value at a key
     SlotFn m_set_move;
     SlotFn m_begin;       // write an iterator to the first, or past the last, element
     SlotFn m_end;
-    SlotFn m_const_begin;
+    SlotFn m_const_begin;  // the same with a TKeyElementIterator
     SlotFn m_const_end;
 };
 static_assert(sizeof(CCollectionType) == 0x170, "CCollectionType layout");

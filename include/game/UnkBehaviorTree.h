@@ -1,15 +1,15 @@
 #pragma once
 
 // Behaviour-tree objects as the hand-written sources see them. tools/tu_map.py puts fn_71003944e8
-// in the unit it names after behaviortree::CBaseCondition (the base constructor of a tree node:
+// in the unit it names after behaviortree::CBaseCondition (the base constructor of a condition node:
 // it sets the node's vtable and its first fields) and fn_71003695b8 in the unit of
-// CBehaviorTreeAIComponent (it runs the component's update steps, the last through its vtable).
+// CBehaviorTreeAIComponent (the component's reset, whose last step goes through its vtable).
 // The names and the layouts are placeholders.
 
 #include "types.h"
 
-// The base update of the behaviour-tree AI components (src/game/CBehaviorTreeAIComponent/fn_7100369650.cpp),
-// on the component, which the derived updates pass on.
+// The base start of the behaviour-tree AI components (src/game/CBehaviorTreeAIComponent/fn_7100369650.cpp;
+// slot 0x58 of their vtable), which the derived starts call.
 void fn_7100369650(char* self);
 
 // The base initialisation step of the behaviour-tree AI components, with the argument (x1) the
@@ -53,8 +53,8 @@ struct UnkBehaviorTreeAI {
     void* field_0x30;
 };
 
-// Runs the component's update steps (the unit of CBehaviorTreeAIComponent): fn_71010fe740, then
-// fn_7100417068 on the word at +0x146b8 and the address +0x1260, then slot 0x718 of its vtable. Called
+// The component's reset (the unit of CBehaviorTreeAIComponent; slot 0x40 of the vtable): fn_71010fe740, then
+// fn_7100417068 on the class data at +0x146b8 and the address +0x1260, then slot 0x718 of its vtable. Called
 // first by the reset functions of the components (fn_71003ad278, fn_7100403a18).
 void fn_71003695b8(UnkBehaviorTreeAI* self);
 
@@ -64,8 +64,8 @@ void fn_71003695b8(UnkBehaviorTreeAI* self);
 void fn_71003944e8(UnkBehaviorTreeNode* self);
 // The base constructor of an action node (the unit behaviortree::CBaseAction): runs the node base
 // constructor fn_7100394a88, stores its vtable and sets +0x28 to 4. Called first by the
-// constructors of the concrete action nodes (src/game_s2/).
+// constructors of the concrete action nodes (src/game/behaviortree/).
 void fn_7100393e68(UnkBehaviorTreeNodeBase* self);
-// Empty (the unit behaviortree::CBehavior); called first by the node routines of src/game_s2/
+// Empty (the unit behaviortree::CBehavior); called first by node routines in src/game/behaviortree/
 // (fn_710037b524, fn_7100381764 ...).
 void fn_7100394bd4(void* self);

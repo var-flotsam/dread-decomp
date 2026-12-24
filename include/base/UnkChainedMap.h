@@ -1,9 +1,10 @@
 #pragma once
 
-// The chained hash map's header and its 11-bucket start, as base/UnkHashMap.h describes the
-// layout: an allocator at +0, the flags word 0xe at +8, the entry count at +0xc, the bucket array
-// (an CRntVector with flags 0xe) at +0x10 and the first and last node at +0x38 and +0x40. Placeholder
-// names inferred from fn_7100e1bca4 and fn_71011a870c.
+// The chained hash map's header, the layout of base::global::CRntDictionary (base/global/CRntDictionary.h):
+// the nodes' allocator at +0, the flags word 0xe at +8, the entry count at +0xc, the bucket array (a
+// CRntVector with flags 0xe) at +0x10, the list's last node at +0x38 and its first at +0x40: `head` is the
+// last and `tail` the first (fn_710109dd6c, fn_71008ebca8). Placeholder names inferred from fn_7100e1bca4
+// and fn_71011a870c.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -62,7 +62,8 @@ struct CSpawnPointComponent : UnkBaseComponent {
     // The blackboard properties by name: the keys are the properties' name ids, each value's id the
     // property's (fn_71011269c0, fn_7101126af4).
     UnkOwnedStrIdTable field_0x290;
-    bool field_0x2b8;  // cleared when a spawn finds the field_0x60 object's +0x13a set
+    // Cleared by a spawn with iMaxNumToGenerate below 0 while field_0x60's object has +0x13a set.
+    bool field_0x2b8;
     u8 pad_0x2b9[0x3];
     f32 fSpawnFromXCellProbability;            // 0x2bc
     f32 fSpawnFromXCellProbabilityAfterFirst;  // 0x2c0
@@ -123,5 +124,5 @@ static_assert(__builtin_offsetof(CSpawnPointComponent, voActorBlueprint) == 0x39
 static_assert(sizeof(CSpawnPointComponent) == 0x3b8, "CSpawnPointComponent layout");
 
 // Whether the spawn point may spawn now (`time` is checked against fTimeToActivate; a negative one passes),
-// the check a derived spawn point's own check passes on (drafted in drafts/game/UnkTU2704/fn_710112a558.cpp).
+// the check a derived spawn point's own check passes on (src/game/UnkTU2704/fn_710112a558.cpp).
 bool fn_710112a558(CSpawnPointComponent* self, f32 time);

@@ -7,7 +7,7 @@
 
 #include "types.h"
 
-// Refines a type descriptor for an object (applied twice by the original).
+// The object's dynamic type, from the type's type-of function (CType+0x68), or null when it has none.
 char* fn_710009dcd8(char* type, void* obj);
 
 namespace base::reflection {
@@ -62,5 +62,6 @@ UnkReflTypedPtr refl_PointeeTyped(void* const* p) {
 }  // namespace base::reflection
 
 struct UnkReflField;
-// The member object a field of `obj` holds.
+// The member of `obj` a field describes, with its dynamic type; for a field with no offset, the value its
+// accessor returns.
 base::reflection::UnkReflTypedPtr GetReflectedFieldTypedPtr(UnkReflField* field, const base::reflection::UnkReflTypedPtr* obj);

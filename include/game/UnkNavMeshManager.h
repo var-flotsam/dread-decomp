@@ -2,15 +2,15 @@
 
 // The navigation-mesh manager singleton (reached through the GOT): a 0x62ec8-byte object the AI
 // sources create on first use with fn_71000839a0(0x62ec8, 0x3f) and its constructor fn_7100ebf278
-// (game_hi/fn_7100ebfa7c.cpp, its unit). It holds the current navigation mesh at +0x0 (the object
-// the functions of the navmesh::CNavMesh unit take: cells and vertices for game_hi/fn_7100ebfa7c,
-// the per-entity 0x70-byte entries fn_710027a33c grows at its +0x290 for game_s2/fn_7100569f34,
-// and the key/value table at its +0x338 that game_lo/fn_7100286798 reads), a 0x5ddf0-byte query
+// (src/game/UnkTU2568/UnkNavMeshManager.cpp). It holds the current navigation mesh at +0x0 (the object
+// the functions of the navmesh::CNavMesh unit take: its vertices, its 0x70-byte cells at +0x290, which
+// fn_710027a33c grows, and the key/value table at +0x338 that fn_7100286798 reads), a 0x5ddf0-byte query
 // state (fn_71002810b0 constructs it), a 0x5038-byte reachability tester (fn_71002b4934 constructs
-// it; fn_7100ec1454 asks it whether two entries can reach each other for game_aca57c/fn_7100ad0294)
-// and, at the end, a registry of navmesh::CDynamicSmartLinkGroup objects keyed by string id
-// (fn_7100ec0d20 looks one up for game_s2/fn_7100413ef8, creating it on demand): a dictionary
-// whose 0x18-byte nodes come from the block pool after it (the UnkPoolList shape of
+// it; fn_7100ec1454 asks it whether one can get from what one cell holds at +0x68 to what another
+// does), a dictionary of two objects per string id at +0x62e30, filled from the names of the mesh's
+// path records when the mesh is set (fn_7100ebf67c), and at the end a list of counted resources, which
+// fn_7100ec0d20 looks up by name as navmesh::CDynamicSmartLinkGroup objects (fn_7100ec0ec4 adds a
+// missing one) and whose 0x18-byte nodes come from the list's own block pool (the UnkPoolList shape of
 // base/UnkCloneHelpers.h; fn_7100ebf2fc constructs it with 100 nodes). Names and layouts are
 // placeholders; only what the hand-written files touch is spelled out.
 
@@ -33,7 +33,8 @@ struct UnkNavMeshState_0x5ddf0 {
     u8 pad_0xc[0x258c - 0xc];
     u32 closed_count;  // +0x258c
     u8 pad_0x2590[0x4b10 - 0x2590];
-    // The node pool: free node pointers, then the node records.
+    // The nodes taken off the open list whose kind is neither 1 nor 2 (fn_71002814e8), which `free_count`
+    // counts, then the node records.
     u32 free_count;  // +0x4b10
     u8 pad_0x4b14[0x7094 - 0x4b14];
     u32 node_count;  // +0x7094
@@ -42,12 +43,12 @@ struct UnkNavMeshState_0x5ddf0 {
     u32 status;  // +0x5dc18
     u8 pad_0x5dc1c[4];
     u8 query[0x1b8];  // +0x5dc20
-    void* field_0x5ddd8;
-    u16 cell;  // +0x5dde0
-    u8 side;   // +0x5dde2
+    void* field_0x5ddd8;  // what the search found: a point (two floats),
+    u16 cell;             // +0x5dde0, its cell
+    u8 side;              // +0x5dde2, and its side
     u8 pad_0x5dde3;
-    f32 point[2];  // +0x5dde4
-    f32 field_0x5ddec;
+    f32 point[2];       // +0x5dde4, no point: the length and the x of the vector from the goal to the start
+    f32 field_0x5ddec;  // the vector's y
 };
 static_assert(__builtin_offsetof(UnkNavMeshState_0x5ddf0, closed_count) == 0x258c, "layout");
 static_assert(__builtin_offsetof(UnkNavMeshState_0x5ddf0, node_count) == 0x7094, "layout");
@@ -56,7 +57,7 @@ static_assert(sizeof(UnkNavMeshState_0x5ddf0) == 0x5ddf0, "layout");
 struct UnkNavMeshReach_0x5038 {  // the reachability tester, constructed by fn_71002b4934
     u8 pad_0x0[0x5038];
 };
-struct UnkNavMeshNodePool_0x70 {  // the registry's node pool, constructed by fn_7100ebf2fc
+struct UnkNavMeshNodePool_0x70 {  // the resource list with its node pool, constructed by fn_7100ebf2fc
     u8 pad_0x0[0x70];
 };
 
@@ -64,9 +65,9 @@ struct UnkNavMeshManager {
     UnkNavMesh* navmesh;            // the current mesh; null until one is set
     UnkNavMeshState_0x5ddf0 state;  // +0x8
     UnkNavMeshReach_0x5038 reach;   // +0x5ddf8
-    void* field_0x62e30;            // the smart-link group registry: three pointers,
-    void* field_0x62e38;            // a growth step and allocation flags, then its allocator
-    void* field_0x62e40;
+    void* field_0x62e30;            // the dictionary: the pairs of objects, the string ids,
+    void* field_0x62e38;            // the count and the capacity (one word each), a growth
+    void* field_0x62e40;            // step and allocation flags, then its allocator
     u32 field_0x62e48;              // 10
     u32 field_0x62e4c;              // 0x57
     base::IAllocator* allocator;  // +0x62e50, the default allocator
@@ -74,8 +75,9 @@ struct UnkNavMeshManager {
 };
 static_assert(__builtin_offsetof(UnkNavMeshManager, reach) == 0x5ddf8, "UnkNavMeshManager placeholder layout");
 
-// The two pointers of the smart-link group registered under `name` (the first, and the group
-// itself), or null (src/game_hi/fn_7100ebfa7c.cpp).
+// The first and the second object the dictionary holds under `name`, or null: the first a table of the
+// mesh's cell sides that fn_7100ec1278 makes on demand, the second the tracker of the mesh's path records
+// of that name (fn_7100ebf67c).
 void* fn_7100ec1344(UnkNavMeshManager* self, const base::global::CStrId* name);
 void* fn_7100ec13cc(UnkNavMeshManager* self, const base::global::CStrId* name);
 static_assert(__builtin_offsetof(UnkNavMeshManager, field_0x62e30) == 0x62e30, "UnkNavMeshManager placeholder layout");
@@ -83,7 +85,7 @@ static_assert(__builtin_offsetof(UnkNavMeshManager, pool) == 0x62e58, "UnkNavMes
 static_assert(sizeof(UnkNavMeshManager) == 0x62ec8, "UnkNavMeshManager placeholder layout");
 
 extern UnkNavMeshManager* g_unk_71726a4510;  // the instance; null until first use
-void fn_7100ebf278(UnkNavMeshManager* self);  // constructor (game_hi/fn_7100ebfa7c.cpp)
+void fn_7100ebf278(UnkNavMeshManager* self);  // constructor
 
 // The index of the mesh's cell (0x70-byte entry at +0x290) that contains `point`, found through the
 // bounding-box tree at +0x400 when there is one, if the cell accepts `flags`; 0xffff otherwise.

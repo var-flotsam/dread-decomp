@@ -1,10 +1,10 @@
 #pragma once
 
-// Static initialisers of reflected component units: each unit has its own copy of two
-// header-defined string ids (after a u32, 6), then its own statics (string ids built from the
-// class name through fn_7100de8f78, or directly from strings), each destructor registered with
-// __cxa_atexit, and a registration of the class (its getter called, then fn_710009ec00 adding
-// an entry to a list). Names and layouts are placeholders.
+// Static initialisers of units with reflected types: each unit has its own copy of two header-defined
+// string ids (after a u32, 6), then its own statics (string ids built from strings, some through
+// fn_7100de8f78), each destructor passed to __cxa_atexit (which registers nothing in this build:
+// base/UnkAtExit.h), and a registration of its classes (the getter called, then fn_710009ec00 adding the type
+// to the global list of types). Names and layouts are placeholders.
 
 #include <new>
 
@@ -32,7 +32,8 @@ inline void InitHeaderIds(HeaderIds* ids) {
     fn_7100000250(CStrId_Destroy, &ids->field_0x10, g_unk_7101a19000);
 }
 
-// A string id built from a class name through fn_7100de8f78.
+// A string id built through fn_7100de8f78, which also keeps each id once in a list of its own. Many are
+// component names ("EmmyWaveMovementComponent", "TRIGGERS"), not all ("SmallExplosion").
 inline void InitClassId(StrIdBase* id, const char* name) {
     {
         CStrId n(name, true);
@@ -48,7 +49,7 @@ inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
 }
 
 // A temporary string id (an element of an initializer list) whose release decrements and tests
-// the count in two steps; fn_710058a070 builds a vector of ids from such a list.
+// the count in two steps; fn_710058a070 builds a pair of ids from such a list (empty ids if it has over two).
 struct UnkStrIdTmp : StrIdBase {
     using StrIdBase::StrIdBase;
     ~UnkStrIdTmp() {
@@ -73,17 +74,16 @@ inline void InitId(StrIdBase* id, const char* str) {
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }
 
-// A reflected enum's type object (a global shared between units, so reached through the GOT),
-// built from its name by its own constructor, then two conversions registered with
-// fn_71000a16c4: from the enum to int and back. Layouts are placeholders.
+// A type's name: its entry in the string pool.
 struct UnkTypeInfo {
     u8 pad_0x0[0x30];
     u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
 };
 
+// A reflected type of any kind (base::reflection::CType), not only an enum's.
 struct UnkEnumType {
     void* vtable;
-    UnkTypeInfo* field_0x8;
+    UnkTypeInfo* field_0x8;  // CType::sName
 };
 
 // The conversion record and fn_71000a16c4 are declared in base/reflection/TypeConverter.h.
@@ -103,6 +103,9 @@ inline UnkEnumType* TypeOf() {
 
 namespace unk_static_init {
 
+// A reflected enum's type object (a global shared between units, so reached through the GOT), built from its
+// name by its own constructor, then two conversions registered with fn_71000a16c4: from the enum to int and
+// back.
 template <class Ctor, class Factory>
 inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
                      Factory factory, char* list, TypeConverter* to_int,

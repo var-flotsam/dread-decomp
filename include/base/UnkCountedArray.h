@@ -30,7 +30,7 @@ static inline bool FindStateSlot(u8* storage, u32 count, s32 id, State**& slot) 
     return false;
 }
 
-// The first state with the given id, or null: the search every copy of the engine's state machine makes.
+// The first state with the given id, or null: the search the engine's state machines make.
 template <class State, u32 Capacity>
 static inline State* FindState(UnkCountedArray<State*, Capacity>& states, s32 id) {
     State** slot;

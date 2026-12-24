@@ -30,7 +30,7 @@ struct UnkBossAI_l3ac064;
 void fn_71003ac064(UnkBossAI_l3ac064* self);  // The constructor; derived classes call it as their base's.
 struct UnkBossAI_l3ac388;
 void fn_71003ac388(UnkBossAI_l3ac388* self);  // The destructor; derived classes call it as their base's.
-void fn_71003ad414(void* self);  // An empty base step (a lone return) that derived classes call first.
+void fn_71003ad414(void* self);  // Slot 0x290: goes on to the AI component's own (fn_7101106490).
 void fn_71003ad45c(UnkSelf_71003ad45c* self, const void* event);  // The base event handler (it reads only the object).
 void fn_71003acb5c(UnkCoreXAI_A2_b73*);
 u32 fn_71003adaf8(UnkQuetzoaXAI_b58*, UnkQuetzoaXMessage_b58*);

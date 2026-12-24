@@ -2,10 +2,10 @@
 
 // The pack sets object of unit 66 (tools/tu_map.py: 0x7100089284-0x710008b6d4, whose reflected
 // class is base::file::CPackManagerDevice; this object is 0x1348 bytes, far larger than that
-// class's reflected size 0x88, so it is another class of the unit). It holds a ring of 128 load
-// requests, the pack manager it mounts packs on and the "PackLoaderThread" that serves the ring
-// (src/base/file/CPackManagerDevice.cpp). Its vtable is at GOT 0x7101cbc488. Names and layout
-// are placeholders.
+// class's reflected size 0x88, so it is another class of the unit). It holds a CPackSetManager, a ring of 128
+// load requests, the pack manager it mounts packs on and the "PackLoaderThread" that serves the ring
+// (src/base/file/CPackManagerDevice.cpp). Its vtable (GOT 0x7101cbc488) has only the destructors. Names and
+// layout are placeholders.
 
 #include <new>
 
@@ -20,55 +20,57 @@ namespace base::file {
 
 struct CPackManagerDevice;
 
-// A load request's two words (zero for a pack set's packs).
+// What a request calls once it is served: an object, and a function given it and whether the loads since the
+// loader woke all succeeded (zero for a pack set's packs: no call).
 struct UnkPathRequestArgs {
-    u64 field_0x0;
-    u64 field_0x8;
+    u64 field_0x0;  // the object
+    u64 field_0x8;  // the function
 };
 
-// A load request: a path id with a flag byte, a value (9 when empty) and two words (0x20 bytes).
-// The path is released and assigned in two steps (base/UnkDestructors.h).
+// A load request (0x20 bytes): the pack's path id (the empty one mounts nothing and only makes the call), a
+// flag byte and a value the loader copies but doesn't read, and the call. The path is released and assigned
+// in two steps (base/UnkDestructors.h).
 struct UnkPathSlot {
     UnkStrIdMemberOf<g_file_path_pool> path;  // +0x0, built as a CFilePathStrId from the empty string
     u8 field_0x8;
     u8 pad_0x9[3];
-    u32 field_0xc;  // 9
+    u32 field_0xc;  // 9 at first and for a pack, 0x7fffffff for a request with the empty path
     UnkPathRequestArgs args;  // +0x10
 };
 static_assert(sizeof(UnkPathSlot) == 0x20, "UnkPathSlot placeholder layout");
 
 struct UnkFileDevice {
     void* vtable;       // +0x0
-    u8 base_0x8[0xb0];  // a base object built by fn_710008b88c
-    u8 field_0xb8;
+    u8 base_0x8[0xb0];  // a base::file::CPackSetManager (a base or a member), built by fn_710008b88c
+    u8 field_0xb8;  // when set, nothing is mounted and a load counts as failed
     u8 pad_0xb9[7];
     UnkPathSlot slots[128];  // +0xc0: the request ring
-    u32 queued;              // +0x10c0: requests added
-    u32 field_0x10c4;
+    u32 queued;              // +0x10c0: requests waiting
+    u32 field_0x10c4;        // the slot of the next request to serve
     u32 next;  // +0x10c8: the slot the next request goes to
     u8 pad_0x10cc[4];
     nn::os::MutexType mutex;        // +0x10d0: guards the ring
-    nn::os::MutexType mutex_0x10f0;  // +0x10f0
+    nn::os::MutexType mutex_0x10f0;  // +0x10f0: held while the ring is served
     CPackManagerDevice* packs;      // +0x1110
     union {
         u16 field_0x1118;  // the constructor clears both flags at once
         struct {
             bool running;  // +0x1118: the loader thread is started
-            u8 field_0x1119;
+            u8 field_0x1119;  // +0x1119: set while the ring is served
         };
     };
     u8 pad_0x111a[6];
-    nn::os::MutexType mutex_0x1120;  // +0x1120
+    nn::os::MutexType mutex_0x1120;  // +0x1120: guards field_0x1119
     u8 thread[0x1e4];               // +0x1140: the loader thread (src/base/UnkEngineThread.cpp)
-    u8 tail_0x1324[0x14];           // zeroed by overlapping word stores
-    nn::os::LightEventType event;   // +0x1338: signalled when there is work
+    u8 tail_0x1324[0x14];           // the rest of the thread: its state, its stack and a word
+    nn::os::LightEventType event;   // +0x1338: signalled by fn_7100089a90 to have the ring served
     u8 pad_0x1344[4];
 };
 static_assert(sizeof(UnkFileDevice) == 0x1348, "UnkFileDevice placeholder layout");
 
 }  // namespace base::file
 
-// Its vtable (GOT 0x7101cbc488) and the constructor of its base object.
+// Its vtable (GOT 0x7101cbc488) and the constructor of the CPackSetManager in it.
 extern char g_unk_7101a1b0e8[];
 void fn_710008b88c(void* base_object);
 

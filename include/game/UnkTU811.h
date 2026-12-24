@@ -69,7 +69,8 @@ void fn_7100546a30(UnkEmmyRelaxAI_b59* self, u32 state, UnkActor* other, void* a
 extern base::global::CStrId g_unk_71726e1f68 __attribute__((visibility("hidden")));
 base::global::CRntVector<UnkListedItem*>* fn_7100552d7c();
 void fn_71005479a0(UnkEmmyRelaxAI_b59* self);
-// Hands the game manager the string id for the barrier state (the barrier or no-barrier name, or the default).
+// Hands the game manager the string id for the barrier state (the barrier or no-barrier name, or the empty
+// id).
 void PassEmmyBarrierStrIdToManager(UnkEmmyAI2_b57a3* self);
 void fn_7100540dd0(char* self);
 UnkLuaDoorTarget* fn_710055b104(void* object);
@@ -87,7 +88,7 @@ base::math::UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
 extern void* g_unk_7101a49310[];
 void fn_7100546654(UnkEmmyAI3_ovb0001* ai);
 bool fn_7100544fb8(UnkEmmyAI_l544fb8* self, bool force);
-struct UnkEmmyAI_l552a34;  // the E.M.M.I. AI component as its quiet flag's setter reads it
+struct UnkEmmyAI_l552a34;  // the E.M.M.I. AI component as the setter of bTargetInsideEmmyZone reads it
 void fn_7100552a34(UnkEmmyAI_l552a34* self, bool value, bool force);
 void fn_7100545138(UnkEmmyActor_b55* self);
 void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
@@ -101,11 +102,12 @@ struct UnkEmmyAI_l559518;
 // Clears the detection state and marks the player detected when it stands within the range of the current mode.
 void fn_7100559518(UnkEmmyAI_l559518* self);
 bool fn_71005472bc(UnkEmmyAI_b0068* ai);
-struct UnkFarAI_l558bcc;      // the E.M.M.I. AI component as its reaction to a near target reads it
-struct UnkFarEntity_l558bcc;  // the event's target
+struct UnkFarAI_l558bcc;      // the E.M.M.I. AI component as its reaction to a door shield near it reads it
+struct UnkFarEntity_l558bcc;  // the shield's CDoorShieldLifeComponent
 void fn_7100558bcc(UnkFarAI_l558bcc* self, UnkFarEntity_l558bcc* entity);
 struct UnkEmmyLabAI_A2_b70;
-// Writes the distance to the target, where one can be measured.
+// Writes the distance to where the E.M.M.I. is heading, the nearer of its path's end and a navigation target
+// straight ahead (0 in movement state 4), and returns whether there is one. `flag` is not read.
 bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
 extern const base::global::CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));
 // A direction in the plane, returned in memory. Constructed without a value, or as a 3D vector's projection.
@@ -127,7 +129,8 @@ struct UnkHeading2D : base::math::CVector2D {
 UnkHeading2D fn_710055657c(UnkEmmyAI_l51aaec* self, const base::math::CVector2D* from, const base::math::CVector2D* to,
                            bool arriving);
 
-// A set of the two sides (a bit each) the E.M.M.I. reaches, returned in memory.
+// A set of two sides of the E.M.M.I., returned in memory: a bit each, bit 1 the one towards +x where
+// fn_710054fcd4 reads it.
 struct UnkSides_l54efb0 {
     u32 value;
     UnkSides_l54efb0() { value = 0; }
@@ -137,5 +140,5 @@ struct UnkSides_l54efb0 {
     void Remove(u32 side) { value = value & ~(1u << side); }
 };
 struct UnkStaggerAI_l54efb0;  // the E.M.M.I. AI component as its stagger reads it
-UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);  // the sides no wall blocks
+UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);  // the sides no contact blocks
 char* fn_710054abc4(char* p0, UnkActor* actor);

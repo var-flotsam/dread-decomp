@@ -23,8 +23,8 @@ extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, i
 
 namespace base::global {
 
-// The hash a key's bucket comes from (taken modulo the bucket count). A string id (CStrId, CFilePathStrId,
-// base::UnkStrIdMemberOf): the two halves of its string's 64-bit hash xored.
+// The hash a key's bucket comes from (taken modulo the bucket vector's capacity). A string id
+// (CStrId, CFilePathStrId, base::UnkStrIdMemberOf): the two halves of its string's 64-bit hash xored.
 template <class K>
 struct CRntDictionaryHash {
     static u32 Of(const K& key) { return key.data->Hash(); }
@@ -174,8 +174,8 @@ struct CRntDictionary {
         return Link(bucket, key, static_cast<V&&>(value));
     }
 
-    // Insert, with the bucket vector's bounds check (the assertion of its operator[]); the original's
-    // inserts of objects into pools use it (fn_7100169e28).
+    // Insert, with the bucket vector's bounds check (the assertion of its operator[]), as in fn_7100169e28,
+    // which files a new object under its own address.
     TNode* InsertChecked(const K& key, const V& value) {
         TNode** bucket = nullptr;
         if (buckets.count != 0) {
