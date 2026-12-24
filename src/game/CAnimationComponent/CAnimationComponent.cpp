@@ -3,10 +3,10 @@
 // key and the id -1; null when none does. CAnimationComponent's unit; the action set's lookup is
 // src/game/CActionSet.cpp's. Names and layouts are placeholders.
 #include "game/CActionSet.h"
+#include "game/UnkTU365.h"
 #include "types.h"
 
 struct UnkActionSetMap;
-u64 fn_71002a6bdc(u32 value);
 
 struct UnkAnimIdNode {
     u32 value;

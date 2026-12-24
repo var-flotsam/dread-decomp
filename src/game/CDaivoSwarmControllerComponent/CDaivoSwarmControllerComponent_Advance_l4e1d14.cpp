@@ -4,6 +4,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/SLogicPathNode.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkZeroVec_b0012.h"
 #include "types.h"
@@ -15,11 +16,6 @@ struct UnkSwarmPath_b0012;
 struct UnkRedenkiSwarm_ovb0084;
 struct UnkRedenkiPath_ovb0084;
 struct UnkPathPointVec;
-
-// As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_Swarm_ovb0084.cpp defines it.
-bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, bool flag);
-// As src/game/SLogicPathNode/fn_7101059a58.cpp defines it.
-void fn_7101059a58(UnkPathPointVec* self, u32 index);
 
 // A node of the swarm's graph; its position comes from vf_0x18.
 struct UnkSwarmNode_l4e1d14 {
@@ -91,8 +87,6 @@ public:
 };
 
 #undef UNK_VF8
-
-void fn_71010590c0(UnkPathPoint_l4e1d14* point, const UnkVec3Result* position);
 
 // The node of the base controller's graph with that key.
 static inline UnkSwarmNode_l4e1d14* FindNode(UnkDaivoSwarm_l4e1d14* self, UnkNodeKey_l4e1d14* key) {

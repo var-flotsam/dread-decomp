@@ -5,6 +5,7 @@
 
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CDroppableComponent.h"
 #include "game/CGunComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkAbility.h"
@@ -16,7 +17,6 @@
 
 using base::global::CStrId;
 
-void* fn_71007bad34(void* object);
 char* fn_710084087c(char* p0);
 
 // The keys the table is written under.

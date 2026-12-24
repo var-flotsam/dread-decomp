@@ -28,7 +28,7 @@ struct UnkSamusAimAction_ovb0115 {
 };
 
 bool fn_7100c9adbc(UnkSamusAimAction_ovb0115* self, f32* angle, const base::math::Matrix44* frame, const u64* boneId,
-                   const base::math::CVector3D* target, bool flag) {
+                   const base::math::CVector3D* target, bool flag, bool) {
     u64 hash = self->anim->type->hash;
     if (hash == 0x56ffaa4887b8e2e8ull || hash == 0x46cb3337bfed7326ull) {
         UnkAimBlendSpace_b8fb48* blend = self->blend;

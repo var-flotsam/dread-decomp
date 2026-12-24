@@ -925,11 +925,11 @@ address,size,name,name_source,subsystem,status
 0x7100347a70,360,fn_7100347a70,unknown,game/components?,O
 0x7100347bd8,1032,fn_7100347bd8,unknown,game/components?,m
 0x7100347fe0,5112,fn_7100347fe0,unknown,game/components?,U
-0x71003493d8,1688,fn_71003493d8,unknown,game/components?,U
+0x71003493d8,1688,fn_71003493d8,unknown,game/components?,O
 0x7100349a70,192,fn_7100349a70,unknown,game/components?,O
 0x7100349b30,1016,fn_7100349b30,unknown,game/components?,O
 0x7100349f28,584,TurnAimAngleTowardTargetWithBandSpeed,inferred,game/components?,O
-0x710034a170,1604,fn_710034a170,unknown,game/components?,U
+0x710034a170,1604,fn_710034a170,unknown,game/components?,O
 0x710034a7b4,612,fn_710034a7b4,unknown,game/components?,O
 0x710034aa18,12916,fn_710034aa18,unknown,game/components?,U
 0x710034dc8c,200,fn_710034dc8c,unknown,game/components?,M
@@ -954,7 +954,7 @@ address,size,name,name_source,subsystem,status
 0x710034f54c,908,fn_710034f54c,unknown,game/components?,O
 0x710034f8d8,4,fn_710034f8d8,unknown,game/components?,O
 0x710034f8dc,88,fn_710034f8dc,unknown,game/components?,O
-0x710034f934,1616,fn_710034f934,unknown,game/components?,U
+0x710034f934,1616,fn_710034f934,unknown,game/components?,O
 0x710034ff84,3288,fn_710034ff84,unknown,game/components?,O
 0x7100350c5c,324,fn_7100350c5c,unknown,game/components?,O
 0x7100350da0,1404,fn_7100350da0,unknown,game/components?,O
@@ -965,7 +965,7 @@ address,size,name,name_source,subsystem,status
 0x7100351610,168,fn_7100351610,unknown,game/components?,O
 0x71003516b8,376,fn_71003516b8,unknown,game/components?,O
 0x7100351830,400,fn_7100351830,unknown,game/components?,O
-0x71003519c0,1300,fn_71003519c0,unknown,game/components?,U
+0x71003519c0,1300,fn_71003519c0,unknown,game/components?,O
 0x7100351ed4,268,CAimComponent_GetActorTargetPosition,inferred,game/components?,O
 0x7100351fe0,220,fn_7100351fe0,unknown,game/components?,O
 0x71003520bc,388,fn_71003520bc,unknown,game/components?,O
@@ -2179,7 +2179,7 @@ address,size,name,name_source,subsystem,status
 0x710037fca0,376,behaviortree::CGoToPointAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710037fe18,236,fn_710037fe18,unknown,ai/behaviortree?,O
 0x710037ff04,108,fn_710037ff04,unknown,ai/behaviortree?,O
-0x710037ff70,1576,fn_710037ff70,unknown,ai/behaviortree?,U
+0x710037ff70,1576,fn_710037ff70,unknown,ai/behaviortree?,O
 0x7100380598,192,fn_7100380598,unknown,ai/behaviortree?,O
 0x7100380658,8,fn_7100380658,unknown,ai/behaviortree?,O
 0x7100380660,500,fn_7100380660,unknown,ai/behaviortree?,O
@@ -2334,7 +2334,7 @@ address,size,name,name_source,subsystem,status
 0x71003854c8,388,behaviortree::CFleeInPathAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710038564c,216,fn_710038564c,unknown,ai/behaviortree?,O
 0x7100385724,116,fn_7100385724,unknown,ai/behaviortree?,O
-0x7100385798,1344,fn_7100385798,unknown,ai/behaviortree?,U
+0x7100385798,1344,fn_7100385798,unknown,ai/behaviortree?,O
 0x7100385cd8,220,fn_7100385cd8,unknown,ai/behaviortree?,O
 0x7100385db4,388,fn_7100385db4,unknown,ai/behaviortree?,O
 0x7100385f38,144,fn_7100385f38,unknown,ai/behaviortree?,O
@@ -2358,7 +2358,7 @@ address,size,name,name_source,subsystem,status
 0x7100386598,1676,behaviortree::CFlyingFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x7100386c24,388,behaviortree::CFlyingFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
 0x7100386da8,252,fn_7100386da8,unknown,ai/behaviortree?,O
-0x7100386ea4,1388,fn_7100386ea4,unknown,ai/behaviortree?,U
+0x7100386ea4,1388,fn_7100386ea4,unknown,ai/behaviortree?,O
 0x7100387410,76,fn_7100387410,unknown,ai/behaviortree?,O
 0x710038745c,4,fn_710038745c,unknown,ai/behaviortree?,O
 0x7100387460,544,fn_7100387460,unknown,ai/behaviortree?,O
@@ -2456,7 +2456,7 @@ address,size,name,name_source,subsystem,status
 0x710038b470,636,fn_710038b470,unknown,ai/behaviortree?,O
 0x710038b6ec,872,fn_710038b6ec,unknown,ai/behaviortree?,U
 0x710038ba54,592,fn_710038ba54,unknown,ai/behaviortree?,O
-0x710038bca4,1512,fn_710038bca4,unknown,ai/behaviortree?,U
+0x710038bca4,1512,fn_710038bca4,unknown,ai/behaviortree?,O
 0x710038c28c,572,fn_710038c28c,unknown,ai/behaviortree?,O
 0x710038c4c8,1016,fn_710038c4c8,unknown,ai/behaviortree?,O
 0x710038c8c0,1180,fn_710038c8c0,unknown,ai/behaviortree?,U
@@ -3748,7 +3748,7 @@ address,size,name,name_source,subsystem,status
 0x71003ac8f4,120,fn_71003ac8f4,unknown,game/ai?,O
 0x71003ac96c,124,fn_71003ac96c,unknown,game/ai?,O
 0x71003ac9e8,4,fn_71003ac9e8,unknown,game/ai?,O
-0x71003ac9ec,368,fn_71003ac9ec,unknown,game/ai?,U
+0x71003ac9ec,368,fn_71003ac9ec,unknown,game/ai?,O
 0x71003acb5c,688,fn_71003acb5c,unknown,game/ai?,O
 0x71003ace0c,520,fn_71003ace0c,unknown,game/ai?,O
 0x71003ad014,352,fn_71003ad014,unknown,game/ai?,O
@@ -3889,11 +3889,11 @@ address,size,name,name_source,subsystem,status
 0x71003b2eb0,376,behaviortree::CAutclastComputeAttackPositionAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71003b3028,352,fn_71003b3028,unknown,ai/behaviortree?,O
 0x71003b3188,256,fn_71003b3188,unknown,ai/behaviortree?,O
-0x71003b3288,1396,fn_71003b3288,unknown,ai/behaviortree?,U
+0x71003b3288,1396,fn_71003b3288,unknown,ai/behaviortree?,O
 0x71003b37fc,4,fn_71003b37fc,unknown,ai/behaviortree?,O
 0x71003b3800,20,CAutclastComputeAttackPositionAction_GetStatus,inferred,ai/behaviortree?,O
 0x71003b3814,8,fn_71003b3814,unknown,ai/behaviortree?,O
-0x71003b381c,1524,fn_71003b381c,unknown,ai/behaviortree?,U
+0x71003b381c,1524,fn_71003b381c,unknown,ai/behaviortree?,m
 0x71003b3e10,588,fn_71003b3e10,unknown,ai/behaviortree?,O
 0x71003b405c,28,behaviortree::CAutclastComputeAttackPositionAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71003b4078,200,fn_71003b4078,unknown,ai/behaviortree?,O
@@ -3943,7 +3943,7 @@ address,size,name,name_source,subsystem,status
 0x71003b7698,12,CAutclastChargeAttack::refl_Destroy,reflection,game/ai,O
 0x71003b76a4,48,CAutclastChargeAttack::refl_CopyAssign,reflection,game/ai,O
 0x71003b76d4,48,CAutclastChargeAttack::refl_MoveAssign,reflection,game/ai,O
-0x71003b7704,372,fn_71003b7704,unknown,game/ai?,U
+0x71003b7704,372,fn_71003b7704,unknown,game/ai?,O
 0x71003b7878,128,fn_71003b7878,unknown,game/ai?,O
 0x71003b78f8,364,fn_71003b78f8,unknown,game/ai?,O
 0x71003b7a64,240,fn_71003b7a64,unknown,game/ai?,O
@@ -4524,7 +4524,7 @@ address,size,name,name_source,subsystem,status
 0x71003d3a74,644,fn_71003d3a74,unknown,game/ai?,O
 0x71003d3cf8,248,fn_71003d3cf8,unknown,game/ai?,O
 0x71003d3df0,304,fn_71003d3df0,unknown,game/ai?,O
-0x71003d3f20,572,fn_71003d3f20,unknown,game/ai?,U
+0x71003d3f20,572,fn_71003d3f20,unknown,game/ai?,O
 0x71003d415c,420,fn_71003d415c,unknown,game/ai?,O
 0x71003d4300,1380,fn_71003d4300,unknown,game/ai?,U
 0x71003d4864,396,fn_71003d4864,unknown,game/ai?,O
@@ -4936,7 +4936,7 @@ address,size,name,name_source,subsystem,status
 0x71003e60e0,4,fn_71003e60e0,unknown,game/ai?,O
 0x71003e60e4,1100,fn_71003e60e4,unknown,game/ai?,O
 0x71003e6530,1204,fn_71003e6530,unknown,game/ai?,m
-0x71003e69e4,544,fn_71003e69e4,unknown,game/ai?,U
+0x71003e69e4,544,fn_71003e69e4,unknown,game/ai?,O
 0x71003e6c04,124,fn_71003e6c04,unknown,game/ai?,O
 0x71003e6c80,76,fn_71003e6c80,unknown,game/ai?,O
 0x71003e6ccc,408,fn_71003e6ccc,unknown,game/ai?,O

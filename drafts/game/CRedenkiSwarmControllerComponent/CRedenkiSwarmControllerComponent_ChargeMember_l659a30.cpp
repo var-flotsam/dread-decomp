@@ -38,7 +38,6 @@ extern const Vector3 g_unk_710164a3fc __attribute__((visibility("hidden")));
 
 void fn_710065b2f0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 void fn_710065b578(UnkRedenkiSlotArray_ovb0084* self, u32 n);
-u8 fn_71007452a4(UnkTarget* target);
 bool fn_71002b006c(UnkNavMeshCell* cell);
 
 struct UnkGroup_l659a30 {

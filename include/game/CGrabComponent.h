@@ -26,3 +26,5 @@ extern UnkGrabList_ovb0057 g_unk_7172a090b8;
 void fn_710113cb74(void* component, UnkTeleporterActor_b0233* actor, void* unused, UnkMatrix4_b0233* matrix);
 void fn_710113b8cc(UnkGrabComponent_ovb0057* self);
 void fn_710113da34(UnkCooldownXPart_ovb0088* part, void* arg);
+void fn_710113bf5c(UnkGrabComponent_ovb0057* self, bool flag);
+void fn_710113c060(UnkGrabComponent_ovb0057* self);

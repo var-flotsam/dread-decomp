@@ -1,67 +1,78 @@
-// Unit 2506: builds a takumaku request from a source's settings, taking each position triple from the
-// other one where the flags say so. Names and layouts are placeholders.
+// Unit 2506: builds a request (fn_71006d4d4c) from a hit's settings, with the direction and the normal each
+// taken from the other one where the flags say that only that one is there. Names and layouts are placeholders.
 #include "base/UnkNoArg.h"
+#include "base/math/Vector3.h"
+#include "game/CTakumakuAIComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkTakumakuRequest;
-struct UnkTakumakuSettings;
-void fn_71006d4d4c(UnkTakumakuRequest* self, UnkWeakTarget* owner, const UnkTakumakuSettings* src,
-                   UnkWeakTarget* other);
+using base::math::Vector3;
 
-struct UnkTriple_d4a138 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
-
-struct UnkTakumakuSettings {
-    u32 id;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    UnkTriple_d4a138 first;   // 0x10
-    UnkTriple_d4a138 second;  // 0x1c
+// The settings of a hit, as fn_71006d4d4c copies them.
+struct UnkHitSettings_ld4a138 {
+    s32 kind;
+    Vector3 origin;     // 0x4
+    Vector3 direction;  // 0x10
+    Vector3 normal;     // 0x1c
     u32 field_0x28;
     u32 flags;
+
+    UnkHitSettings_ld4a138(s32 kind_, Vector3 origin_, Vector3 direction_, Vector3 normal_, u32 field_0x28_,
+                           u32 flags_)
+        : kind(kind_),
+          origin(origin_),
+          direction(direction_),
+          normal(normal_),
+          field_0x28(field_0x28_),
+          flags(flags_) {}
 };
 
-struct UnkTakumakuRequest {
-    WeakHandle* owner;
-    WeakHandle* other;
-    u8 settings[0x38];
-};
-
-struct UnkTakumakuHolder_d4a138 {
+struct UnkHitLink_ld4a138 {
     u8 pad_0x0[0x10];
     UnkWeakTarget* target;  // 0x10
 };
 
-struct UnkTakumakuSource_d4a138 {
-    UnkTakumakuHolder_d4a138* other;  // 0x0
-    UnkTakumakuHolder_d4a138* owner;  // 0x8
-    UnkTakumakuSettings settings;     // 0x10
+struct UnkHit_ld4a138 {
+    UnkHitLink_ld4a138* other;        // 0x0
+    UnkHitLink_ld4a138* owner;        // 0x8
+    UnkHitSettings_ld4a138 settings;  // 0x10
 };
 
-UnkTakumakuRequest fn_7100d4a138(UnkNoArg, const UnkTakumakuSource_d4a138* src) {
-    const UnkTakumakuSettings& in = src->settings;
-    UnkTakumakuSettings settings = in;
-    settings.id = 0xffffffffu;
-    if (in.flags & 0x10) {
-        settings.first = in.second;
-        settings.flags |= 0x20;
+// What fn_71006d4d4c builds: weak references to the two objects, and the settings.
+struct UnkRequest_ld4a138 {
+    WeakHandle* owner;
+    WeakHandle* other;
+    u8 settings[0x30];
+    u32 field_0x40;
+
+    UnkRequest_ld4a138(UnkWeakTarget* owner_, const UnkHitSettings_ld4a138& settings_, UnkWeakTarget* other_) {
+        fn_71006d4d4c(reinterpret_cast<UnkTakumakuRequest*>(this), owner_,
+                      reinterpret_cast<const UnkTakumakuSettings*>(&settings_), other_);
     }
+};
+
+UnkRequest_ld4a138 fn_7100d4a138(UnkNoArg, const UnkHit_ld4a138* hit) {
+    const UnkHitSettings_ld4a138& in = hit->settings;
+    const bool only_normal = in.flags & 0x10;
+    const f32 direction_x = in.direction.x;
+    const Vector3 direction(only_normal ? in.normal.x : direction_x, only_normal ? in.normal.y : in.direction.y,
+                            only_normal ? in.normal.z : in.direction.z);
+    u32 flags = only_normal ? in.flags | 0x20 : in.flags;
+    f32 normal_x = in.normal.x;
+    f32 normal_y = in.normal.y;
+    f32 normal_z = in.normal.z;
     if (in.flags & 0x20) {
-        settings.second = in.first;
-        settings.flags |= 0x10;
+        flags |= 0x10;
+        normal_x = direction_x;
+        normal_y = in.direction.y;
+        normal_z = in.direction.z;
     }
-    settings.flags |= in.flags & 0x200;
+    UnkHitSettings_ld4a138 settings(-1, in.origin, direction, Vector3(normal_x, normal_y, normal_z), in.field_0x28,
+                                    (in.flags & 0x200) | flags);
     if (in.flags & 1) {
         settings.flags |= 1;
-        settings.id = in.id;
+        settings.kind = in.kind;
     }
-    UnkTakumakuRequest request;
-    fn_71006d4d4c(&request, src->owner ? src->owner->target : nullptr, &settings,
-                  src->other ? src->other->target : nullptr);
-    return request;
+    return UnkRequest_ld4a138(hit->owner ? hit->owner->target : nullptr, settings,
+                              hit->other ? hit->other->target : nullptr);
 }

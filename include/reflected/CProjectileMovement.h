@@ -58,18 +58,18 @@ public:
     base::math::CVector3D cast_back_limit_pos = {};  // 0x510: a point of the line behind which the hit check is not started; nothing was found that sets it
     f32 cast_back_dist = 0.0f;  // 0x51c: how far back the hit check is started; nothing was found that sets it
     f32 life_time_left = -1.0f;  // 0x520: the time left of fMaxLifeTime
-    bool impact_timeline_started = false;  // 0x524: whether an impact or the projectile's end has started its timeline, so that a later impact starts none
+    bool impact_timeline_started = false;  // 0x524: whether an impact or the projectile's end has started its timeline; later ones then start none, but for a hit on an actor's onimpact
     bool hit_blocked = false;  // 0x525: whether a hit has been answered as a blocked one, which shows sNoDamageFX
-    CollisionHit last_hit;  // 0x528: the hit the projectile went by last
+    CollisionHit last_hit;  // 0x528: the last hit the hit check took up, also when it then let it pass
     bool follow_shooter = true;  // 0x570: whether the drift is raised to the velocity of a shooter that is the player, when that is faster and the flight is level or upright
-    bool update_angles = true;  // 0x571: whether the update turns the owner
+    bool update_angles = true;  // 0x571: whether the update turns the owner the way it flies; some classes clear it and spin the owner themselves
     bool check_overlap = false;  // 0x572: whether the hit check, unasked, looks for overlaps in the layers of overlap_mask before it casts a move; nothing was found that sets it
     u32 overlap_mask = 0;  // 0x574: the collision layers of the overlaps check_overlap asks for; nothing was found that sets it
-    bool stopped = false;  // 0x578: while set, the update no longer moves or turns the projectile
-    bool in_liquid = false;  // 0x579: whether the projectile is in a liquid
-    CLiquidPoolBaseComponent::ELiquidType liquid_type = {};  // 0x57c: which liquid the projectile is in
+    bool stopped = false;  // 0x578: while set, the base class's update no longer moves or turns the projectile
+    bool in_liquid = false;  // 0x579: whether the projectile is in a liquid; an ice missile leaves it clear
+    CLiquidPoolBaseComponent::ELiquidType liquid_type = {};  // 0x57c: which liquid the projectile is in; an ice missile leaves it at 0
     base::core::CAssetLink liquid_splash_sound;  // 0x580: the sound of the projectile entering or leaving a liquid (the name is its preset's, liquidsplash)
-    base::global::CStrId timeline_id;  // 0x598: the id of the timeline started last
+    base::global::CStrId timeline_suffix;  // 0x598: an ending joined to the names of the timelines the projectile starts, where one of the joined name exists; empty unless a missile gun sets it
     SubAreaCallback sub_area_callback;  // 0x5a0: its registration for changes of the sub-area
     f32 launch_dir_y;  // 0x5b8: the size of the y of the direction the parabola starts in
     f32 launch_dir_x;  // 0x5bc: the size of the x of the direction the parabola starts in
@@ -111,7 +111,7 @@ static_assert(offsetof(CProjectileMovement, stopped) == 0x578, "CProjectileMovem
 static_assert(offsetof(CProjectileMovement, in_liquid) == 0x579, "CProjectileMovement::in_liquid");
 static_assert(offsetof(CProjectileMovement, liquid_type) == 0x57c, "CProjectileMovement::liquid_type");
 static_assert(offsetof(CProjectileMovement, liquid_splash_sound) == 0x580, "CProjectileMovement::liquid_splash_sound");
-static_assert(offsetof(CProjectileMovement, timeline_id) == 0x598, "CProjectileMovement::timeline_id");
+static_assert(offsetof(CProjectileMovement, timeline_suffix) == 0x598, "CProjectileMovement::timeline_suffix");
 static_assert(offsetof(CProjectileMovement, sub_area_callback) == 0x5a0, "CProjectileMovement::sub_area_callback");
 static_assert(offsetof(CProjectileMovement, launch_dir_y) == 0x5b8, "CProjectileMovement::launch_dir_y");
 static_assert(offsetof(CProjectileMovement, launch_dir_x) == 0x5bc, "CProjectileMovement::launch_dir_x");

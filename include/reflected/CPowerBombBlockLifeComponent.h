@@ -28,8 +28,8 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerBombBlockLifeComponent() override;
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x240: what the blackboard keeps of the block
-    TimelineListener timeline_listener;  // 0x278: its registration with the owner's timeline component
-    AnimationListener animation_listener;  // 0x298: its registration with the owner's animation component
+    TimelineListener timeline_listener;  // 0x278: a registration with the owner's timeline component; nothing was found that makes it
+    AnimationListener animation_listener;  // 0x298: a registration with the owner's animation component; nothing was found that makes it
 };
 static_assert(sizeof(CPowerBombBlockLifeComponent) == 0x2b8, "CPowerBombBlockLifeComponent size");
 #pragma GCC diagnostic push

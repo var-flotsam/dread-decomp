@@ -9,9 +9,8 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU437.h"
 #include "types.h"
-
-extern char g_unk_7101a23ca8[];
 
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_l9a0984() {

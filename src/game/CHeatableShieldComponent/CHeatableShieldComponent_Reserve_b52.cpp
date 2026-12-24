@@ -4,6 +4,7 @@
 // Names are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
+#include "game/CHeatableShieldComponent.h"
 #include "game/UnkTU1323.h"
 #include "types.h"
 
@@ -13,8 +14,6 @@ using base::global::StringPool;
 struct UnkHeatableValue_0xd0 {
     u8 raw[0xd0];
 };
-
-void fn_710086dbb0(UnkHeatableValue_0xd0* self, const UnkHeatableValue_0xd0* other);  // copy constructor
 
 void fn_710086da20(UnkPropertyArrays* self, u32 capacity) {
     if (self->capacity < capacity) {

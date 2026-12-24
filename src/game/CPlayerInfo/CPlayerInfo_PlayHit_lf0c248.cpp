@@ -43,7 +43,7 @@ bool fn_71001c2c70(UnkSlots* self, f32 duration, u32 id, u32 kind, const CColor4
 
 extern const u64 g_unk_710164bf28;
 extern const u64 g_unk_710164bf30;
-extern const u32 g_unk_71729db954 __attribute__((visibility("hidden")));             // the sound groups to fade
+extern u32 g_unk_71729db954 __attribute__((visibility("hidden")));             // the sound groups to fade
 extern const CFilePathStrId g_unk_71729db980 __attribute__((visibility("hidden")));  // the ordinary effect
 extern const CFilePathStrId g_unk_71729db9a0 __attribute__((visibility("hidden")));  // mode 2's effect
 extern const CFilePathStrId g_unk_71729db9a8 __attribute__((visibility("hidden")));  // mode 2's glow

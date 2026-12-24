@@ -64,7 +64,6 @@ struct UnkWordObject {
     UnkObject_0x100 object;
 };
 struct UnkLinkRecord_2a6f34;
-void fn_71002a1778(base::global::CRntVector<UnkWordObject>* self, const UnkWordObject* value);
 bool fn_71002a6f34(const UnkLinkRecord_2a6f34* a, const UnkLinkRecord_2a6f34* b);
 
 using UnkRecords_l29a3c0 = CRntVector<UnkWordObject>;

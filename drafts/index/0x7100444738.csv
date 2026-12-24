@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100444738,4076,drafts/game/CChozoCommanderZeroLaserAttack/CChozoCommanderZeroLaserAttack_StartLaser_l444738.cpp,registers or order,99.8,2,laneb10,Same instructions in the same order; one value is left in another register: the centre's z half (dir.z * lengt

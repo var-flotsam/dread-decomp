@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkTU1119: functions of this translation unit that other files call (tools/tu_map.py unit 1119,
+// UnkTU1119: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1119,
 // 0x71006ff6ec-0x710070104c), and the layout its own files share. One declaration per symbol: include this
 // instead of declaring one. Names and layouts are placeholders.
 #include "base/math/CVector.h"
@@ -103,3 +103,4 @@ static_assert(__builtin_offsetof(UnkTU1119_l6ff9c4, steer_point) == 0x12e30, "la
 
 // Picks the point to steer at and sets the direction toward it (UnkTU1119_Steer_l7003b4.cpp).
 void fn_71007003b4(UnkTU1119_l6ff9c4* self, base::math::CVector2D* pos);
+extern void* g_unk_7101a6ba70[];  // a vtable

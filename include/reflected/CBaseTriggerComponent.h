@@ -34,7 +34,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBaseTriggerComponent() override;
-    u32 collision_flags = 0x1090;  // 0x80: the collision flags its collider gets
+    u32 collision_flags = 0x1090;  // 0x80: the collision flags its collider gets when it is made from a logic shape
     game::logic::collision::CCollider* collider = nullptr;  // 0x88: the collider that has the trigger's shape (the name is its class's)
     game::logic::collision::CShape* shape;  // 0x90: the trigger's shape (the name is its class's)
     u32 entity_collider_flags = 0;  // 0x98: the collision flags of the colliders by which an entity other than the player is taken to be inside, when it has any; else, or at zero, those the trigger's collider meets count
@@ -50,7 +50,7 @@ public:
     // Documented unknown: twelve bytes the constructor zeroes, typed as a vector by their size; nothing else found touches them (data/documented_unknowns.csv)
     base::math::CVector3D field_0x9c0 = {};  // 0x9c0
     CGameLink<CActor> shape_actor;  // 0x9d0: the actor whose shape the trigger has, when it is not the owner
-    base::NamedHolds disable_holds;  // 0xa10: the names DisableLogic holds the trigger disabled under (named after DisableLogic)
+    base::NamedHolds disable_holds;  // 0xa10: the names DisableLogic holds the trigger disabled under, once nothing is inside it (named after DisableLogic)
 };
 static_assert(sizeof(CBaseTriggerComponent) == 0xac0, "CBaseTriggerComponent size");
 #pragma GCC diagnostic push

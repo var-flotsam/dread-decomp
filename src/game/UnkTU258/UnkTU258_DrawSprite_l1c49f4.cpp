@@ -91,7 +91,7 @@ void fn_71001c49f4(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     if (!sprite->ready)
         return;
     if (sprite->programKey != self->field_0x317af78)
-        fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 1, 1, sprite->programKey);
+        fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), true, true, sprite->programKey);
     if (self->field_0x3183650 != (s32)sprite->stateId) {
         u32 enabled = sprite->blendEnabled;
         u32 source = sprite->blendSource;
@@ -194,7 +194,7 @@ void fn_71001c49f4(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
         fn_7100160890(0, 0, 1);
     }
     if (self->field_0x317af78) {
-        fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 1, 1, 0);
+        fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), true, true, 0);
     } else if (fn_71001aa0b4(self->field_0x317af70, 1, 0x5a, &location)) {
         base::math::CVector4D color = g_unk_7101647c0c;
         fn_710015e1f0(self->field_0x317af68, 1, location, 4, &color.x);

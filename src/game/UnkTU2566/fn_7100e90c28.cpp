@@ -19,16 +19,17 @@ void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan
 
 // The render manager's node of a scene object, after the object's vtable.
 static inline UnkSceneNode* NodeOf(UnkSceneObject* object) {
-    return object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<u8*>(object) + 8) : nullptr;
+    return object ? &object->field_0x8 : nullptr;
 }
 
-// Creates a scene object in the render pool and puts it on `layer`.
-static inline UnkSceneObject* CreateOnLayer(u32 layer) {
+// Creates a scene object in the render pool, puts it on `layer` and hands it over to `out`.
+static inline void CreateOnLayer(UnkSceneObject*& out, u32 layer) {
     UnkRenderManager* render = g_unk_7101d47300;
     UnkSceneObject* created = nullptr;
     fn_7100149930(render->field_0x218, nullptr, &created, &g_empty_str_id);
     fn_7100219ae0(render, NodeOf(created), layer);
-    return created;
+    out = created;
+    created = nullptr;
 }
 
 // A colour (red, green, blue, alpha).
@@ -89,7 +90,6 @@ static inline UnkSceneObject*& AddObject(CRntVector<UnkSceneObject*>& objects) {
     return n ? end[-1] : *end;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e90c28(UnkMinimapScene_le90c28* self) {
     CRntVector<UnkSceneObject*>& objects = self->objects;
     for (UnkSceneObject** it = objects.data, **end = it + objects.count; it != end; ++it) {
@@ -104,11 +104,9 @@ void fn_7100e90c28(UnkMinimapScene_le90c28* self) {
     UnkColor_le90c28 color(0.0f, 0.0f, 0.0f, 0.5f);
     for (UnkMinimapShape_le90c28 *shape = map->shapes, *end = shape + map->shape_count; shape != end; ++shape) {
         UnkSceneObject*& object = AddObject(objects);
-        object = CreateOnLayer(6);
-        UnkSceneSpan points = {shape->points.data, shape->points.count};
-        UnkSceneSpan colors = {&color, 1};
-        UnkSceneSpan indices = {shape->indices.data, shape->indices.count};
-        fn_7100148128(object, 6, 1, points, colors, indices);
+        CreateOnLayer(object, 6);
+        fn_7100148128(object, 6, 1, UnkSceneSpan{shape->points.data, shape->points.count}, UnkSceneSpan{&color, 1},
+                      UnkSceneSpan{shape->indices.data, shape->indices.count});
         fn_7100149490(object, false);
         fn_7100149490(object, true);
         fn_71001beee4(object->field_0x130, false);

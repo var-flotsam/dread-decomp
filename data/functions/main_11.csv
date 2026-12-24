@@ -85,7 +85,7 @@ address,size,name,name_source,subsystem,status
 0x7101108280,1636,fn_7101108280,unknown,unknown,O
 0x71011088e4,8,fn_71011088e4,unknown,game/ai?,O
 0x71011088ec,80,fn_71011088ec,unknown,game/ai?,O
-0x710110893c,604,fn_710110893c,unknown,unknown,M
+0x710110893c,604,fn_710110893c,unknown,unknown,O
 0x7101108b98,260,fn_7101108b98,unknown,game/ai?,O
 0x7101108c9c,3004,fn_7101108c9c,unknown,unknown,O
 0x7101109858,764,fn_7101109858,unknown,game/components?,O
@@ -541,7 +541,7 @@ address,size,name,name_source,subsystem,status
 0x710112a3bc,412,fn_710112a3bc,unknown,game/components?,O
 0x710112a558,1456,fn_710112a558,unknown,game/components?,O
 0x710112ab08,1464,fn_710112ab08,unknown,game/components?,O
-0x710112b0c0,1476,fn_710112b0c0,unknown,game/components?,U
+0x710112b0c0,1476,fn_710112b0c0,unknown,game/components?,m
 0x710112b684,320,fn_710112b684,unknown,game/components?,O
 0x710112b7c4,420,fn_710112b7c4,unknown,game/components?,O
 0x710112b968,4,fn_710112b968,unknown,game/components?,O
@@ -934,7 +934,7 @@ address,size,name,name_source,subsystem,status
 0x71011362e4,36,fn_71011362e4,unknown,game/components?,O
 0x7101136308,8,fn_7101136308,unknown,game/components?,O
 0x7101136310,4,fn_7101136310,unknown,game/components?,O
-0x7101136314,1420,fn_7101136314,unknown,game/components?,U
+0x7101136314,1420,fn_7101136314,unknown,game/components?,O
 0x71011368a0,788,fn_71011368a0,unknown,game/components?,O
 0x7101136bb4,884,fn_7101136bb4,unknown,game/components?,O
 0x7101136f28,4,fn_7101136f28,unknown,game/components?,O
@@ -1039,10 +1039,10 @@ address,size,name,name_source,subsystem,status
 0x710113b6ac,128,CGrabComponent_SetTarget,inferred,game/components?,O
 0x710113b72c,164,CGrabComponent_AddToGrabComponentList,inferred,game/components?,O
 0x710113b7d0,252,CGrabComponent_RemoveFromGrabComponentList,inferred,game/components?,O
-0x710113b8cc,1680,fn_710113b8cc,unknown,game/components?,U
+0x710113b8cc,1680,fn_710113b8cc,unknown,game/components?,O
 0x710113bf5c,260,fn_710113bf5c,unknown,game/components?,O
 0x710113c060,676,fn_710113c060,unknown,game/components?,O
-0x710113c304,1880,fn_710113c304,unknown,game/components?,U
+0x710113c304,1880,fn_710113c304,unknown,game/components?,O
 0x710113ca5c,280,fn_710113ca5c,unknown,game/components?,O
 0x710113cb74,968,fn_710113cb74,unknown,game/components?,M
 0x710113cf3c,484,CGrabComponent_ProbeTargetColliderPosition,inferred,game/components?,O
@@ -1180,7 +1180,7 @@ address,size,name,name_source,subsystem,status
 0x710114be24,4,fn_710114be24,unknown,game/components?,O
 0x710114be28,388,CPositionalSoundComponent_PickRandomSoundPath,inferred,game/components?,O
 0x710114bfac,188,fn_710114bfac,unknown,game/components?,m
-0x710114c068,1456,fn_710114c068,unknown,game/components?,U
+0x710114c068,1456,fn_710114c068,unknown,game/components?,O
 0x710114c618,608,fn_710114c618,unknown,game/components?,O
 0x710114c878,984,CPositionalSoundComponent_ReadProperty,inferred,game/components?,O
 0x710114cc50,128,fn_710114cc50,unknown,game/components?,O
@@ -1337,7 +1337,7 @@ address,size,name,name_source,subsystem,status
 0x7101158d78,440,fn_7101158d78,unknown,game/characters?,O
 0x7101158f30,20,fn_7101158f30,unknown,game/characters?,O
 0x7101158f44,92,fn_7101158f44,unknown,game/characters?,O
-0x7101158fa0,616,fn_7101158fa0,unknown,game/characters?,U
+0x7101158fa0,616,fn_7101158fa0,unknown,game/characters?,O
 0x7101159208,28,CCharacterLifeComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x7101159224,132,fn_7101159224,unknown,game/characters?,O
 0x71011592a8,8,CCharacterLifeComponent::refl_Equals,reflection,game/characters,O
@@ -2081,7 +2081,7 @@ address,size,name,name_source,subsystem,status
 0x710118fd2c,4,fn_710118fd2c,unknown,unknown,O
 0x710118fd30,252,fn_710118fd30,unknown,unknown,O
 0x710118fe30,1188,fn_710118fe30,unknown,unknown,O
-0x71011902d4,664,fn_71011902d4,unknown,unknown,M
+0x71011902d4,664,fn_71011902d4,unknown,unknown,O
 0x710119056c,404,fn_710119056c,unknown,game/ai?,O
 0x7101190700,96,fn_7101190700,unknown,unknown,O
 0x7101190760,36,fn_7101190760,unknown,unknown,O
@@ -3506,7 +3506,7 @@ address,size,name,name_source,subsystem,status
 0x71011df8b8,1492,fn_71011df8b8,unknown,unknown,O
 0x71011dfe8c,36,fn_71011dfe8c,unknown,unknown,O
 0x71011dfeb0,5460,CHUD_BindLayoutChildren,inferred,gui?,O
-0x71011e1404,340,fn_71011e1404,unknown,gui?,U
+0x71011e1404,340,fn_71011e1404,unknown,gui?,O
 0x71011e1558,2296,fn_71011e1558,unknown,unknown,U
 0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,M
 0x71011e1f5c,564,fn_71011e1f5c,unknown,unknown,O
@@ -3913,7 +3913,7 @@ address,size,name,name_source,subsystem,status
 0x71011f61bc,132,fn_71011f61bc,unknown,gui?,O
 0x71011f6240,260,fn_71011f6240,unknown,gui?,M
 0x71011f6344,72,fn_71011f6344,unknown,gui?,O
-0x71011f638c,664,fn_71011f638c,unknown,gui?,U
+0x71011f638c,664,fn_71011f638c,unknown,gui?,O
 0x71011f6624,472,fn_71011f6624,unknown,gui?,O
 0x71011f6800,140,fn_71011f6800,unknown,gui?,O
 0x71011f688c,4,GUI::CSprite::refl_AddAttributes,reflection,gui,O
@@ -3997,7 +3997,7 @@ address,size,name,name_source,subsystem,status
 0x71011fd7a0,240,fn_71011fd7a0,unknown,gui?,O
 0x71011fd890,68,fn_71011fd890,unknown,gui?,O
 0x71011fd8d4,244,fn_71011fd8d4,unknown,gui?,O
-0x71011fd9c8,612,fn_71011fd9c8,unknown,gui?,U
+0x71011fd9c8,612,fn_71011fd9c8,unknown,gui?,O
 0x71011fdc2c,76,fn_71011fdc2c,unknown,gui?,O
 0x71011fdc78,108,fn_71011fdc78,unknown,gui?,O
 0x71011fdce4,84,fn_71011fdce4,unknown,gui?,O

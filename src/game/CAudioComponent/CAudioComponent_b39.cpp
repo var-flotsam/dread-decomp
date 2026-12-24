@@ -12,8 +12,6 @@
 struct UnkPlayer;
 
 struct UnkSoundMgr;
-void fn_7100108084(UnkSoundMgr* mgr, const base::math::CVector3D* pos, const base::math::CVector3D* a,
-                   const base::math::CVector3D* b);
 
 struct UnkAudioActor_acm {
     u8 pad_0x0[0x44];

@@ -60,9 +60,6 @@ static_assert(__builtin_offsetof(UnkScenarioTimers_l7e35fc, links) == 0x108, "la
 static_assert(__builtin_offsetof(UnkScenarioTimers_l7e35fc, actions) == 0x180, "layout");
 static_assert(__builtin_offsetof(UnkScenarioTimers_l7e35fc, values) == 0x1a8, "layout");
 
-UnkScenarioTimer_ovb0097& fn_71007e45dc(base::global::CRntVector<UnkScenarioTimer_ovb0097>* self, u32 index);
-u32* fn_71007e47d4(void* values, u32 index);
-
 struct UnkEventScenario_l7e2a88;
 
 void fn_71007e35fc(UnkEventScenario_l7e2a88* scenario, f32 dt) {

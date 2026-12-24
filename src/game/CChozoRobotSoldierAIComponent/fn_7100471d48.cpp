@@ -24,7 +24,6 @@ struct UnkRobotSoldierTuning_l471d48 {
     u8 pad_0x0[0x3c];
     f32 field_0x3c;  // a damage factor
 };
-struct UnkRobotSoldierTuning_ovb0002;  // CChozoRobotSoldierAIComponent_Checks_ovb0002.cpp's view of the tuning
 
 struct UnkRobotSoldierLife_l471d48 {
     u8 pad_0x0[0x54];

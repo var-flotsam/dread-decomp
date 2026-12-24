@@ -3,32 +3,32 @@
 #include "game/UnkTU2772.h"
 #include "types.h"
 
-struct UnkAtkChecked;
+struct UnkAtkCheckLink {
+    UnkAtkCheckLink* prev;
+    UnkAtkCheckLink* next;
+};
 
-struct UnkAtkCheckNode {
-    UnkAtkCheckNode* prev;
-    UnkAtkCheckNode* next;
+struct UnkAtkCheckNode : UnkAtkCheckLink {
     u8 pad_0x10[8];
-    UnkAtkChecked* object;
+    UnkAtkChecked* object;  // 0x18
 };
 
 struct UnkAtkCheckOwner {
     UnkAtkChecked* main;
     u8 pad_0x8[8];
-    UnkAtkCheckNode* listPrev;
-    UnkAtkCheckNode* listNext;
+    UnkAtkCheckLink list;  // 0x10
+
+    bool AllListedOk() {
+        bool ok = true;
+        for (UnkAtkCheckLink* link = list.next; &list != link; link = link->next)
+            ok &= fn_71012068bc(static_cast<UnkAtkCheckNode*>(link)->object);
+        return ok;
+    }
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7101211328(UnkAtkCheckOwner* self) {
-    u32 result = 0;
-    if (self->main) {
-    u32 mainOk = fn_71012068bc(self->main);
-    UnkAtkCheckNode* end = reinterpret_cast<UnkAtkCheckNode*>(&self->listPrev);
-    u32 allOk = 1;
-    for (UnkAtkCheckNode* n = self->listNext; end != n; n = n->next)
-        allOk = allOk & fn_71012068bc(n->object);
-    result = mainOk & allOk;
-    }
-    return result & 1;
+    if (!self->main)
+        return false;
+    bool mainOk = fn_71012068bc(self->main);
+    return mainOk & self->AllListedOk();
 }

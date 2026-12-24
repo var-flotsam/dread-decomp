@@ -32,7 +32,7 @@ public:
     ~CEnemyLifeComponent() override;
     u8 death_flags = 0;  // 0x248: how the owner died
     f32 damage_sound_time = -1.0f;  // 0x24c: the time since the last damage sound, negative before the first
-    f32 damage_sound_interval = 0.0f;  // 0x250: the time to the next damage sound
+    f32 damage_sound_interval = 0.0f;  // 0x250: how long after a damage sound a hit can bring the next one
     WeakHandle* frozen = nullptr;  // 0x258: the owner's CFrozenComponent
     CCharClassEnemyLifeComponent* enemy_life_def;  // 0x260: the component's definition, or null when it is of another class
     bool taking_damage = false;  // 0x268: whether a hit is being taken

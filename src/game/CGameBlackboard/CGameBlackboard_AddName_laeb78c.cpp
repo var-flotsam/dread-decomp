@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameBlackboard.h"
 #include "game/CPlaythrough.h"
+#include "game/UnkTU1645.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,7 +20,6 @@ struct UnkOwnedSet_ovb0064;
 template <class V>
 using UnkIdMap_ovb0064 = base::global::CRntSmallDictionary<UnkReleasedId_ovb0064, V>;
 void fn_7100aef764(UnkIdMap_ovb0064<UnkOwnedSet_ovb0064>* self, u32 capacity);
-void* fn_7100ae09a4(void* registry, CStrId id);
 
 // The names of a section, each with the object the registry has for it. A new set starts with 11 empty
 // buckets.

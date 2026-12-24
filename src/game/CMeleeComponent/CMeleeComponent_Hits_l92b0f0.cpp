@@ -37,7 +37,6 @@ using base::reflection::ReflectedObject;
 struct UnkMelee2_ovb0041;
 struct UnkMeleeVictim_ovb0041;
 bool fn_710092e4e8(UnkMelee2_ovb0041* self, UnkMeleeVictim_ovb0041* victim);
-const base::global::CStrId* fn_710092dfd4(bool second);
 
 struct UnkMelee_l92b738;
 struct UnkMeleeActor_l92b738;

@@ -31,10 +31,11 @@ bool fn_710121224c(UnkAtkLoader* self, void* data, void* heap, void* arg);
 bool fn_7101211438(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg) {
     if (!self->archive)
         return false;
-    const u32 ready = fn_71012068bc(reinterpret_cast<UnkAtkChecked*>(self->archive));
+    const bool ready = fn_71012068bc(reinterpret_cast<UnkAtkChecked*>(self->archive));
     if (!heap)
         return false;
-    if (id == 0xffffffff || !(ready & 1))
+    bool usable = id != 0xffffffff && ready;
+    if (!usable)
         return false;
     reinterpret_cast<UnkAtkLockedArchive*>(self->archive)->Lock();
     UnkAtkSoundDetail detail;

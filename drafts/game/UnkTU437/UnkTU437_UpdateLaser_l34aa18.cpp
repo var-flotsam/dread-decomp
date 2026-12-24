@@ -88,7 +88,6 @@ struct UnkAIGrapplePoint_b45a2;
 struct UnkEntityWithSound;
 struct UnkVec3_71003e6530;
 
-UnkAbility* fn_7100df59cc(UnkPlayer* self);
 bool fn_710031c798(UnkMultiLockon_l304c84* self);
 void fn_710034dc8c(UnkLaserAim* self);
 void fn_710034e22c(UnkAimLightSelf_l34e22c* self);

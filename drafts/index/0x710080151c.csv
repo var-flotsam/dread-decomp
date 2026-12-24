@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710080151c,1520,drafts/game/CAreaFXComponent/fn_710080151c.cpp,operations,76.3,90,pilot14o,stack slots of outline and point swapped (sp+0x58 vs 0x48); self/layer registers swapped; counter store order

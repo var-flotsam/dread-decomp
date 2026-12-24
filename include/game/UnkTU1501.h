@@ -7,6 +7,8 @@
 #include "game/ActionInsertRequest.h"
 #include "types.h"
 
+struct UnkAccessTarget_la70e48;
+struct UnkSamusMovement_b45a2;
 struct UnkSamusMovementB47;
 struct UnkMovement_l9b3df0;
 struct UnkGroundRequest_ovb0138;
@@ -49,3 +51,5 @@ ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag);
 bool fn_71009ebe04(UnkSamusMovementB47* self);
 struct UnkMagnetMovement_l9a8ba4;
 bool fn_71009e9fe0(UnkMagnetMovement_l9a8ba4* movement);
+void fn_71009e8664(UnkAccessTarget_la70e48* movement);
+void fn_71009e9acc(UnkSamusMovement_b45a2* self);

@@ -62,8 +62,8 @@ struct UnkBigFistAI_l3e60e4 {
 };
 
 // Builds the attack's outline at `position`, facing along `angle`.
-void fn_71003e69e4(UnkBigFistAI_l3e60e4* self, const UnkPlanePoint_l3e60e4* position, const Vector3* angle,
-                   UnkTileOutline* outline, f32 a, f32 b, f32 c);
+void fn_71003e69e4(UnkBigFistAI_l3e60e4* self, f32 a, f32 b, f32 c, const UnkPlanePoint_l3e60e4* position,
+                   const Vector3* angle, UnkTileOutline* outline);
 
 // A collision shape made of polygons.
 struct UnkOutlineShape_l3e60e4 {
@@ -180,7 +180,7 @@ bool fn_71003e60e4(UnkBigFistAI_l3e60e4* self, f32 a, f32 b, f32 c) {
         position = movement->destination;
     {
         const Vector3 angle = self->owner->xform.GetAngle();
-        fn_71003e69e4(self, &position, &angle, &outline, a, b, c);
+        fn_71003e69e4(self, a, b, c, &position, &angle, &outline);
     }
 
     UnkOutlineShape_l3e60e4 shape;

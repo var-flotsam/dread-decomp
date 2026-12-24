@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009f6110,1600,drafts/game/CShockWavePoolComponent/fn_71009f6110.cpp,operations,38.7,245,lean-fam0a,95.6% opcodes in order; outline address (+0x2a8) not hoisted into x20 early; model kept as &self->model in x21

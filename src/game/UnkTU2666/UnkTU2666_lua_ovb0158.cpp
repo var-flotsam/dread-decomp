@@ -14,6 +14,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CDrop.h"
+#include "game/CFXComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/CThermalReactionComponent.h"
@@ -102,7 +103,6 @@ struct UnkWeakTarget;
 struct UnkThermalComponent_ovb0097;
 struct UnkStruct_710024fa0c;
 void fn_710111b634(void* p);
-void fn_7101152008(void* p, bool value);
 
 namespace lua_bind {
 s32 OnTeleportApproached(lua_State* L) {

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ad610,388,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_InputTrack_l9ad610.cpp,operations,14.4,82,anyu1222l,input z loaded as float (ldr s0) first; original loads x; y; z as words then str w8 and fmov; shifts everythin

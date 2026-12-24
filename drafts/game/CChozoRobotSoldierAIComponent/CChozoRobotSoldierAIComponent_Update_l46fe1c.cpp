@@ -35,12 +35,6 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkRobotSoldierTuning_ovb0002 {
-    u8 pad_0x0[0x2c];
-    f32 field_0x2c;  // the timer's limit
-    u8 pad_0x30[0x20];
-    f32 field_0x50;  // a chance, 0 to 1
-};
 struct UnkRobotSoldierOnce_b60a2;
 void fn_71004738e4(UnkRobotSoldierOnce_b60a2* self);
 struct UnkRobotSoldierKey2_b60a2;
@@ -265,7 +259,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
 
     fn_71004706d4(self, dt);
     bool ready = false;
-    if (state.timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c) {
+    if (state.timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.fTimeToChargeBeam) {
         auto* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         ready = !animation || fn_710117b348(animation, fn_7100d272e8());
     }

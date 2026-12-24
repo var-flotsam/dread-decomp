@@ -69,7 +69,7 @@ struct UnkAutclastAction_ovb0088 {
     u8 to_key[8];    // 0x48
 };
 
-void fn_71003b3288(UnkAutclastAction_ovb0088* self);
+bool fn_71003b3288(UnkAutclastAction_ovb0088* self);
 
 static inline f32 DistSq(const UnkAutclastBody_ovb0088* a, const UnkAutclastBody_ovb0088* b) {
     f32 dx = a->x - b->x;

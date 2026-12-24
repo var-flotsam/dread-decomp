@@ -48,7 +48,10 @@ struct CScorpiusAIComponent {
     f32 field_0x14cd4;  // the time spent in the regenerating mask track while a defensive attack can start
     u8 pad_0x14cd8[0x24];
     f32 field_0x14cfc;  // counted up by the update while not negative (fn_710069554c)
-    u8 pad_0x14d00[0x80];
+    f32 field_0x14d00;  // the second blend's timer (fn_7100695d78)
+    f32 field_0x14d04;  // the second blend
+    s32 field_0x14d08;  // the second blend's phase
+    u8 pad_0x14d0c[0x74];
     bool field_0x14d80;  // the music is restored when a stage is entered (fn_71006935a4)
     u8 pad_0x14d81[3];
     s32 field_0x14d84;

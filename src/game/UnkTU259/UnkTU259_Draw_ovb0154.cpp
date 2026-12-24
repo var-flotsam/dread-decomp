@@ -19,7 +19,7 @@
 #include "game/UnkTU58.h"
 #include "types.h"
 
-struct UnkStruct_71001cdd74;
+struct UnkGraphicsSystem;
 struct UnkHandle;
 struct UnkEntry_71001cdba4;
 struct UnkRenderTargetA1;
@@ -389,7 +389,7 @@ void fn_71001ce704(UnkGfxJ_b0154* self, u32 value) {
     self->kind = value;
     self->bound_item = nullptr;
     g_unk_716e554938 = 0;
-    fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
+    fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), false, false, 0);
     fn_71001ce86c(reinterpret_cast<UnkCollector_l1ce86c*>(self), true);
     self->field_0x317acb8 = 0;
     self->bound_item = nullptr;
@@ -488,7 +488,7 @@ void fn_71001cf5e4(UnkGfxO_b0154* self, s32 mode) {
     fn_71001ce148(reinterpret_cast<UnkGfxN_b0154*>(self));
     self->field_0x317acc0 = 0;
     g_unk_716e554938 = 0;
-    fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
+    fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), false, false, 0);
     if (mode != 2)
         fn_71001cf790(reinterpret_cast<UnkDrawGather259*>(self), true);
     UnkDrawObject_b0154o** p = self->objects;

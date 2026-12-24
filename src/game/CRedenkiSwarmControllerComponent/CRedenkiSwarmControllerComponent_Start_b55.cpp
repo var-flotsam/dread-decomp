@@ -45,7 +45,6 @@ struct UnkRedenkiController_b55 {
 // The member type, by the name src/game/CFingSwarmControllerComponent/fn_7100579d08.cpp gives it.
 
 extern char g_unk_710164a430[];
-u8 fn_71007452a4(UnkTarget* target);
 
 void fn_7100655280(UnkRedenkiController_b55* self, UnkTarget* target) {
     target->field_0x180 = 0;

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002853a4,1716,drafts/game/UnkTU356/UnkTU356_Crossing_l2853a4.cpp,control flow,38.0,265,lanea6,88.2% of the opcodes in order; everything outside the three picks of size.x or size.y (by the steepness of an edge) lines up; the original loads size.x/size.y in the two arms of a branch for the first and third pick and selects for the second. A plain ?: folds to a select of two loads (350 of 429 opcodes); the draft's index form comes closer (378).

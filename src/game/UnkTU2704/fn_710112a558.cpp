@@ -44,7 +44,6 @@ struct UnkActor;
 
 bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
-void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
 
 // The Autector's tunable, g_tunable_char_class_autector_ai_component.
 struct UnkAutectorTunable_l12a558 : UnkTunable {

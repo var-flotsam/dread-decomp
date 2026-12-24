@@ -17,6 +17,7 @@
 #include "game/CHydrogigaPolypsAttack.h"
 #include "game/CLogicShapeComponent.h"
 #include "game/CMinimapData.h"
+#include "game/SLogicPathNode.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
@@ -237,7 +238,6 @@ struct UnkMinimapMarker;
 void fn_7100e3da0c(UnkMinimapMarker* self);
 struct UnkPathPoint_l4e1d14;
 struct UnkVec3Result;
-void fn_71010590c0(UnkPathPoint_l4e1d14* point, const UnkVec3Result* position);
 struct UnkPathElementArray;
 void fn_7101059a04(UnkPathElementArray* self, void* offset);  // Moves every point.
 void fn_7100ebcd70(void* part, void* outline, f32 a, f32 b);

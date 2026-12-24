@@ -30,3 +30,4 @@ extern char g_unk_7172a045f0[] __attribute__((visibility("hidden")));
 void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a, const UnkBagPair& b);
 void fn_71010e51e4(UnkCamComp7_ovb5* self);
 void fn_71010e530c(char* p0, char* p1);
+char* fn_71010e217c(char* p0);
