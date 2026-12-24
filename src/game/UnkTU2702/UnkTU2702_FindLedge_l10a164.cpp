@@ -111,6 +111,7 @@ static inline bool Near(f32 v, f32 target) {
     return v - 0.001f <= target && v + 0.001f >= target;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710110a164(UnkLedgeAI_l10a164* self, UnkAIPathCandidates_l10a164* out) {
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target || !target->field_0x1f8)

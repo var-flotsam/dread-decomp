@@ -9,6 +9,7 @@ static inline bool IsMore(u32 at, u32 last, u32 count, u32 max) {
     return at <= last && count < max;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100e79fa4(void* self, const UnkMinimapRect* view, u32 max, u32* count, void* out) {
     const UnkMapGrid* grid = static_cast<const UnkMapGrid*>(self);
     const UnkMapBounds* rect = reinterpret_cast<const UnkMapBounds*>(view);

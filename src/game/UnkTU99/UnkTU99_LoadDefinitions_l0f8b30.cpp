@@ -196,8 +196,8 @@ void fn_71000f8b30(UnkTunableSoundSystem_l0f8b30* self) {
         u32 len = *reinterpret_cast<u32*>(defs.data + pos);
         pos += 4;
         UnkSoundDefEntry_l0f8b30* entry = reinterpret_cast<UnkSoundDefEntry_l0f8b30*>(defs.data + pos);
-        u32 extra = entry->extra_count;
         pos += len;
+        u32 extra = entry->extra_count;
         entry->tail_data = defs.data + pos;
         entry->field_0xa8 = nullptr;
         defs.entries->Insert(&entry->id, entry);

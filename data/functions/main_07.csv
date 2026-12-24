@@ -358,7 +358,7 @@ address,size,name,name_source,subsystem,status
 0x710070dffc,956,fn_710070dffc,unknown,unknown,O
 0x710070e3b8,16,fn_710070e3b8,unknown,animation?,O
 0x710070e3c8,36,fn_710070e3c8,unknown,animation?,O
-0x710070e3ec,648,fn_710070e3ec,unknown,unknown,U
+0x710070e3ec,648,fn_710070e3ec,unknown,unknown,m
 0x710070e680,140,fn_710070e680,unknown,unknown,O
 0x710070e70c,2060,fn_710070e70c,unknown,engine/reflection?,O
 0x710070ef18,384,base::reflection::refl_InitType<CAnimationPrefix::SPrefix::Enum>,reflection,engine/reflection,O

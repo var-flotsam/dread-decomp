@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710019a684,1160,drafts/game/UnkTU221/UnkTU221_Setup_l19a684.cpp,registers or order,99.3,2,lanec5,2 instructions: the zeroing of +0x30; +0x40; +0x50 comes out as 0x50; 0x40; 0x30; the order in which the const

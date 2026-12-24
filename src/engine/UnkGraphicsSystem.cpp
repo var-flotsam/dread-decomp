@@ -642,7 +642,7 @@ void fn_71001cafa0(UnkStruct_71001cdd74* owner, s32 enable_arg, s32 refresh, s32
                 self->field_0x317af70 = nullptr;
             self->field_0x317af78 = program_key;
             self->field_0x3183650 = -1;
-            fn_71001cc608(self, fn_7100169be4(unk_710b372d68, g_unk_716e595bb8));
+            fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595bb8));
             fn_7100160810(0, 0, true);
             fn_7100160890(0, 0, true);
             fn_7100160ab0(0, 2, true);
@@ -1352,7 +1352,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
     case 3:
     case 4:
     case 5:
-        fn_71001cc608(self, fn_7100169be4(unk_710b372d68, (mode | 1) == 3 ? g_unk_716e595ba0 : g_unk_716e595ba8));
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, (mode | 1) == 3 ? g_unk_716e595ba0 : g_unk_716e595ba8));
         fn_710015a0e0(0);
         fn_710015a260(0);
         fn_710015a3e0(0);
@@ -1400,7 +1400,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         self->field_0x317af7c = false;
         break;
     case 7:
-        fn_71001cc608(self, fn_7100169be4(unk_710b372d68, g_unk_716e595bd0));
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595bd0));
         fn_710015ab00(2);
         fn_710015aa80(0);
         fn_710015a0e0(1);
@@ -1420,7 +1420,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         self->field_0x317af7c = false;
         break;
     case 8: {
-        fn_71001cc608(self, fn_7100169be4(unk_710b372d68, g_unk_716e595be8));
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595be8));
         if (fn_71001aa0b4(self->field_0x317af70, 1, 0xe0, &location))
             fn_710015e1f0(self->field_0x317af68, 1, location, 1, a);
         if (fn_71001aa0b4(self->field_0x317af70, 1, 0xe1, &location))
@@ -1479,7 +1479,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
     }
     case 9:
     case 10: {
-        fn_71001cc608(self, fn_7100169be4(unk_710b372d68, g_unk_716e595bf8));
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595bf8));
         fn_710015aa80(1);
         SetDepthCompareFunc(5);
         fn_710015a0e0(1);
@@ -1507,7 +1507,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         break;
     }
     case 12: {
-        fn_71001cc608(self, fn_7100169be4(unk_710b372d68, g_unk_716e595c10));
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595c10));
         fn_710015aa80(0);
         SetDepthCompareFunc(5);
         fn_710015a860(1);

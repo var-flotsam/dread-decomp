@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001b9f68,544,drafts/game/UnkTU244/UnkTU244_SphereVisible_l1b9f68.cpp,registers or order,89.7,14,lanec5,14 instructions of the cone test in another order or register (scalar float parameters fit the plane loop; the

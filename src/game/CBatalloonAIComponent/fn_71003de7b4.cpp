@@ -34,10 +34,13 @@ struct UnkSelf_71003de7b4 {
     UnkActor* field_0x30;
 };
 
-bool fn_710110a164(UnkSelf_71003de7b4* self, UnkOut* out);  // the base, on the same arguments
+struct UnkLedgeAI_l10a164;
+struct UnkAIPathCandidates_l10a164;
+bool fn_710110a164(UnkLedgeAI_l10a164* self, UnkAIPathCandidates_l10a164* out);  // the base, on the same arguments
 
 bool fn_71003de7b4(UnkSelf_71003de7b4* self, UnkOut* out) {
-    bool result = fn_710110a164(self, out);
+    bool result = fn_710110a164(reinterpret_cast<UnkLedgeAI_l10a164*>(self),
+                                reinterpret_cast<UnkAIPathCandidates_l10a164*>(out));
     UnkInfo* info = reinterpret_cast<UnkInfo*>(fn_7100d7c990(self->field_0x30));
     if (info && info->field_0x208 && fn_71009e12d0(info->field_0x208)) {
         u32 a = info->field_0x44;

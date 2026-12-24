@@ -38,6 +38,7 @@ static inline f32 Distance(const UnkCullPlane_l1b9f68& p, f32 x, f32 y, f32 z) {
     return p.a * x + p.b * y + p.c * z + p.d;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71001b9f68(const void* view, f32 x, f32 y, f32 z, f32 radius) {
     auto* self = static_cast<const UnkCullView_l1b9f68*>(view);
     bool visible = true;

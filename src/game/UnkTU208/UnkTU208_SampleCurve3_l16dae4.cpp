@@ -71,6 +71,7 @@ inline void UnkCurve_l16dae4::Sample(f32 time, f32& out) const {
 struct UnkVec3_710016de34;
 
 // The vector is the first member of the curve set that owns it.
+// CLEANUP(steering): integer copy: UnkCurve_l16dae4::Sample copies the last key's value as a word
 void fn_710016dae4(UnkVec3_710016de34* out, f32 time) {
     UnkCurve3_l16dae4* curve = reinterpret_cast<UnkCurve3_l16dae4*>(out);
     curve->x.Sample(time, curve->value.x);

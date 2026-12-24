@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71000f8b30,2336,drafts/game/UnkTU99/UnkTU99_LoadDefinitions_l0f8b30.cpp,registers or order,99.3,4,lanec5,last loop only: the entry's extra count and the advanced position swap w26 and w27 (4 instructions); untried:

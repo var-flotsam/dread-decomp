@@ -2209,7 +2209,7 @@ address,size,name,name_source,subsystem,status
 0x7100e796c4,1440,fn_7100e796c4,unknown,unknown,U
 0x7100e79c64,440,fn_7100e79c64,unknown,unknown,m
 0x7100e79e1c,392,fn_7100e79e1c,unknown,unknown,m
-0x7100e79fa4,364,fn_7100e79fa4,unknown,unknown,U
+0x7100e79fa4,364,fn_7100e79fa4,unknown,unknown,m
 0x7100e7a110,552,fn_7100e7a110,unknown,unknown,O
 0x7100e7a338,196,fn_7100e7a338,unknown,unknown,O
 0x7100e7a3fc,4,operator.delete,symbol,unknown,O

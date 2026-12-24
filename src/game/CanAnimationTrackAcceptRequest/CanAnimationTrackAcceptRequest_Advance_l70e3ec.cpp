@@ -10,7 +10,8 @@
 #include "types.h"
 
 bool fn_7100c95eac(char* p0);  // whether the player's time wraps
-f32 fn_710070ddf8(char* p0, char* p1, f32 f0, f32 f1);
+struct UnkUnit1134Upd_b68a4;
+f32 fn_710070ddf8(UnkUnit1134Upd_b68a4* self, void* entry, f32 value, f32 dt);
 void fn_7100b8b0dc(UnkTimeline* self, void* target, UnkMotionTracks* tracks, const u32* flags, f32 from, f32 to);
 
 constexpr f32 kEpsilon_l70e3ec = 1.1920929e-07f;
@@ -63,6 +64,7 @@ struct UnkTrack_l70e3ec {
     UnkActionPlayer_l70e3ec* player;  // 0x28
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710070e3ec(UnkTrack* track, void* target, UnkFlags_71007142e8 parts, f32 time, f32 frames) {
     auto* self = reinterpret_cast<UnkTrack_l70e3ec*>(track);
     if (!self->player || parts.bits == 0)
@@ -94,7 +96,7 @@ void fn_710070e3ec(UnkTrack* track, void* target, UnkFlags_71007142e8 parts, f32
             const bool second = (parts.bits & 4) && (next->motions & 2);
             if (!(first | second))
                 return;
-            const f32 rest = fn_710070ddf8(reinterpret_cast<char*>(self), reinterpret_cast<char*>(next), 0.0f, end - length);
+            const f32 rest = fn_710070ddf8(reinterpret_cast<UnkUnit1134Upd_b68a4*>(self), next, 0.0f, end - length);
             const f32 frame = next->FrameAt(rest);
             const f32 last = static_cast<f32>(next->frame_count);
             const f32 next_to = frame < last ? frame : last;

@@ -1,6 +1,7 @@
 // nn::atk unit 2772: copies a player's send settings (an enabled flag, one flag per bus and two tables of
 // gains sized by the output) into its voice's current state, raising the dirty flag for whatever changed.
 // Names and layouts are placeholders.
+#include "game/UnkAtkPlayer_l22db9c.h"
 #include "types.h"
 
 // A sized array of flags.
@@ -25,20 +26,7 @@ struct UnkAtkSendState_l22db9c {
     UnkAtkFlags_l22ddf0 buses;  // 0xc8
 };
 
-struct UnkAtkOutput_l22db9c {
-    virtual void vf_0x0();
-    virtual s32 GetBusCount();
-    virtual s32 GetChannelCount();
-};
-
-struct UnkAtkPlayer_l22db9c {
-    u8 pad_0x0[0x1e8];
-    u16 dirty;
-    u8 pad_0x1ea[0x96];
-    UnkAtkOutput_l22db9c* output;
-};
-static_assert(__builtin_offsetof(UnkAtkPlayer_l22db9c, output) == 0x280, "output offset");
-
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710122ddf0(UnkAtkPlayer_l22db9c* self, const UnkAtkSendA_l22db9c* a, const UnkAtkSendB_l22db9c* b,
                    UnkAtkSendState_l22db9c* state) {
     const u8 enabled = a->enabled;

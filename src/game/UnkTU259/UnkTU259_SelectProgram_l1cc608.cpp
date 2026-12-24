@@ -28,7 +28,8 @@ void BindProgramAndUniformBlocks(void* program_record, bool second, bool uniform
 bool fn_71001aa11c(void* program, u32 a);
 void fn_71001aa070(void* program, s32 variant);
 void fn_71001c7f24(UnkProgramUniforms_l1cc608* out, void* program);
-void fn_71001cd3a0(UnkGraphicsSystem* self);
+struct UnkPassSystem_l1cd3a0;
+void fn_71001cd3a0(UnkPassSystem_l1cd3a0* self);
 void fn_71001d2fc0(UnkUvSystem_l1d2fc0* self, UnkDrawItem_l1d010c* item);
 void fn_71001d3320(UnkGfx_l1d3320* self, UnkObject_l1d3320* object);
 void fn_71001d36bc(UnkGfx_l1d36bc* self, UnkObject_l1d36bc* object);
@@ -91,7 +92,7 @@ struct UnkTintColor_l1cc608 {
     f32 a;
 };
 
-struct UnkGraphicsSystem {
+struct UnkGraphicsSystem_l1cc608 {
     u8 pad_0x0[0x30];
     UnkViewSource_l1cc608* view;  // 0x30
     f32 field_0x38;
@@ -194,12 +195,13 @@ struct UnkGraphicsSystem {
             fn_710015e110(tables, 1, location, 1, &value);
     }
 };
-static_assert(__builtin_offsetof(UnkGraphicsSystem, transforms) == 0x317add8, "layout");
-static_assert(__builtin_offsetof(UnkGraphicsSystem, tables) == 0x317af68, "layout");
-static_assert(__builtin_offsetof(UnkGraphicsSystem, field_0x3183676) == 0x3183676, "layout");
-static_assert(__builtin_offsetof(UnkGraphicsSystem, blend_mode) == 0x31836fc, "layout");
+static_assert(__builtin_offsetof(UnkGraphicsSystem_l1cc608, transforms) == 0x317add8, "layout");
+static_assert(__builtin_offsetof(UnkGraphicsSystem_l1cc608, tables) == 0x317af68, "layout");
+static_assert(__builtin_offsetof(UnkGraphicsSystem_l1cc608, field_0x3183676) == 0x3183676, "layout");
+static_assert(__builtin_offsetof(UnkGraphicsSystem_l1cc608, blend_mode) == 0x31836fc, "layout");
 
-bool fn_71001cc608(UnkGraphicsSystem* self, void* program) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+bool fn_71001cc608(UnkGraphicsSystem_l1cc608* self, void* program) {
     if (self->locked || self->program == program)
         return false;
     if (program == nullptr || !fn_71001aa11c(program, 0)) {
@@ -290,7 +292,7 @@ bool fn_71001cc608(UnkGraphicsSystem* self, void* program) {
         fn_710015e020(self->tables, 0, self->shade.blend[1], second);
         fn_710015e020(self->tables, 0, self->shade.blend[2], third);
     }
-    fn_71001cd3a0(self);
+    fn_71001cd3a0(reinterpret_cast<UnkPassSystem_l1cd3a0*>(self));
     self->UploadModeValue();
     return true;
 }

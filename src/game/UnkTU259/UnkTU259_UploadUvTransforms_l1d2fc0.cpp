@@ -96,6 +96,7 @@ inline UnkUvMaterial_l1d2fc0* FindUvMaterial_l1d2fc0(UnkDrawItem_l1d010c* item) 
         fn_71001a87f8(reinterpret_cast<UnkMaterialEntryOwner*>(item), 1));
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001d2fc0(UnkUvSystem_l1d2fc0* self, UnkDrawItem_l1d010c* item) {
     if (item != nullptr) {
         if (self->locations[0] != 0) {

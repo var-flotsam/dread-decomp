@@ -94,6 +94,7 @@ static_assert(sizeof(UnkLamp_l540dd0) == 0x70, "layout");
 // CLEANUP(steering): empty asm barrier: without it the compiler copies the call that shows the lamp before `lamp`
 // into the path where the lights are off; what kept the original's calls single is not known.
 static inline UnkLamp_l540dd0* KeepSeparate(UnkLamp_l540dd0* lamp) {
+    // Keeps the call that shows the lamp after it single.
     __asm__("" : "+r"(lamp));
     return lamp;
 }
@@ -173,6 +174,7 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l540dd0, lamps) == 0x14980, "layout")
 static_assert(__builtin_offsetof(UnkEmmyAI_l540dd0, context) == 0x29ee0, "layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l540dd0, field_0x29f26) == 0x29f26, "layout");
 
+// CLEANUP(steering): empty asm barrier: KeepSeparate, which keeps the last two lamps' calls single
 void UnkEmmyAI_l540dd0::RefreshLights() {
     const base::math::UnkVector4D colour = fn_710054b4b0(reinterpret_cast<UnkEmmyAI_l54b93c*>(this));
 
@@ -228,4 +230,5 @@ void UnkEmmyAI_l540dd0::RefreshLights() {
 }
 
 // The callers know the component by its address only.
+// CLEANUP(steering): empty asm barrier: in UnkEmmyAI_l540dd0::RefreshLights
 void fn_7100540dd0(char* self) __attribute__((alias("_ZN17UnkEmmyAI_l540dd013RefreshLightsEv")));

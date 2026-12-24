@@ -72,6 +72,7 @@ struct UnkBillboardSetup {
 static_assert(__builtin_offsetof(UnkBillboardSetup, transform) == 0x64, "UnkBillboardSetup layout");
 static_assert(__builtin_offsetof(UnkBillboardSetup, flags) == 0x124, "UnkBillboardSetup layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710019a684(UnkBillboardSetup* self, const UnkBillboardDesc* desc) {
     self->field_0x0 = 0;
     self->field_0x8 = 0;

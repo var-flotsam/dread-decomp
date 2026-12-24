@@ -91,6 +91,7 @@ inline UnkMatrix44_197 LookAt_l1bad24(const Vector3& eye, const Vector3& target,
 // The matrix product (fn_71000127c8), returned as the type the point transform takes.
 using UnkMatrixProductFn_l1bad24 = UnkMat4f (*)(const Matrix44&, const Matrix44&);
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001bad24(UnkCamera_ovb0014* view_camera, const base::math::Vector3* screen,
                    const UnkScreenInfo_ovb0014* info, base::math::Vector3* out) {
     auto* camera = reinterpret_cast<const UnkCamera_l1bad24*>(view_camera);

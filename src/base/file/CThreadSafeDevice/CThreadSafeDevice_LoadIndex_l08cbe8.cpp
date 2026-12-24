@@ -112,9 +112,10 @@ bool fn_710008cbe8(void* reader, void* file) {
         u64 key;
         s32 begin;
         s32 end;
-        ok = r.Read(&key) && r.Read(&begin) && r.Read(&end);
-        if (ok)
+        if (r.Read(&key) && r.Read(&begin) && r.Read(&end))
             Insert(&self->set, key, begin, end);
+        else
+            ok = false;
     }
     if (!ok)
         Reset(self);

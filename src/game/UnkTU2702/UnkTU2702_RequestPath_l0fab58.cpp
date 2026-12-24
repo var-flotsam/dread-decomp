@@ -335,6 +335,7 @@ static inline void* Group(UnkPathAI_l0fab58* self) {
     return nullptr;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71010fab58(UnkPathAI_l0fab58* self) {
     if (!self->owner->movement)
         return;

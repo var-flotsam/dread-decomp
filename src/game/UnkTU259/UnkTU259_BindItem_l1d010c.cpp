@@ -90,7 +90,7 @@ void fn_71001d010c(UnkGfx_l1d010c* self, UnkDrawItem_l1d010c* item, bool flag) {
         return;
     if (item->kind == g_unk_716e595c98)
         self->field_0x31836ac = 0;
-    bool bound = fn_71001cc608(reinterpret_cast<UnkGraphicsSystem*>(self), program);
+    bool bound = fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), program);
     auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(program));
     fn_71001a7bfc(reinterpret_cast<UnkRenderItem_b0247*>(item), 0x7ff);
     for (UnkNamedConstant_l1d010c* constant = self->constants;
