@@ -38,7 +38,7 @@ struct UnkRockDiverSpawn_la1b2e4 : CSpawnPointComponent {
 };
 static_assert(__builtin_offsetof(UnkRockDiverSpawn_la1b2e4, position) == 0x3c4, "layout");
 
-inline CVector3D Position(const UnkActor* actor) {
+static inline CVector3D Position(const UnkActor* actor) {
     f32 x = actor->field_0x44;
     f32 y = actor->field_0x54;
     f32 z = actor->field_0x64;

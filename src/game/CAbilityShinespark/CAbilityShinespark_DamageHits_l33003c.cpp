@@ -238,7 +238,7 @@ inline base::math::Vector3 operator*(const base::math::Vector3& v, f32 s) {
 
 inline base::math::Vector3 operator-(const base::math::Vector3& v) { return base::math::Vector3(-v.x, -v.y, -v.z); }
 
-inline f32 Length(const base::math::Vector3& v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+static inline f32 Length(const base::math::Vector3& v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 
 // One of two tuned values; both are read.
 inline f32 Choose(bool first, f32 a, f32 b) { return first ? a : b; }
