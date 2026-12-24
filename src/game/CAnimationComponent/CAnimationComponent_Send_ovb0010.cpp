@@ -2,7 +2,7 @@
 // fn_7101177898 looks the pair of ids at +0x30 of two named objects up
 // in the component's action sets (+0x48, count at +0x50), then sends the result with mode 2 and the
 // track entry of hash 0xf4061ff25a2163d6 (fn_7101177044), first descriptor g_action_blend_time_zero and the
-// all-bits mask. Names and layouts are placeholders.
+// mask of all timeline layers. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CActionSet.h"
@@ -64,7 +64,7 @@ struct alignas(8) UnkFlags_7101176ea8 {
 };
 struct UnkStruct_7101176ea8;
 
-// Sends the action the pair of keys names with mode 2 and the all-bits mask.
+// Sends the action the pair of keys names with mode 2 and the mask of all timeline layers.
 static inline bool Send(UnkAnim_ovb0010* self, u64 key1, u64 key2) {
     void* r = self->Lookup(key1, key2);
     UnkMap_ovb0010* m = self->map;

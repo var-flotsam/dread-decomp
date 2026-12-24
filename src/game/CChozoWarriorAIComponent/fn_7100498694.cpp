@@ -9,10 +9,10 @@
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkTU341.h"
 
-// The callback set's base: its vtable, the callbacks and the state.
+// The callback set's base: its vtable, the path and the state.
 struct Unk1_7100498694 {
     void** vtable = g_unk_7101a20998 + 2;         // 0x0
-    base::global::CRntVector<void*> callbacks{0xf};  // 0x8
+    base::global::CRntVector<void*> path{0xf};  // 0x8
     u32 state = 0;                                // 0x30
 };
 

@@ -1,4 +1,4 @@
-// CAbilityEnergyWave unit: decides whether the life component's energy may recharge. Unless it is already
+// CAbilityEnergyWave unit: decides whether the special energy may recharge. Unless it is already
 // blocked (+0x49), the owner's state, its tracks, its melee, the player part and the multi-lockon ability can
 // block it; when nothing does the HUD is told to recharge. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -22,8 +22,8 @@ bool fn_710083eb28(UnkPlayerPart_b62a3*);
 void CHUD_SendAeionRechargeIfNotFull(UnkHud_ovb0017* self);
 CAbility* fn_7100300d8c(CAbilityComponent* self, const CStrId* id);
 
-// The life component behind the component's handle: its recharge block flag.
-struct UnkLifeFlag_l2ffcb0 {
+// The special energy component behind the component's handle: its recharge block flag.
+struct UnkSpecialEnergyFlag_l2ffcb0 {
     u8 pad_0x0[0x49];
     bool blocked;  // 0x49
 };
@@ -118,17 +118,17 @@ static inline bool IsRechargeBlocked(CAbilityComponent* self) {
 }
 
 void fn_71002ffcb0(CAbilityComponent* self) {
-    UnkLifeFlag_l2ffcb0* life = nullptr;
-    if (self->life)
-        life = reinterpret_cast<UnkLifeFlag_l2ffcb0*>(self->life->target);
-    if (life->blocked)
+    UnkSpecialEnergyFlag_l2ffcb0* energy = nullptr;
+    if (self->special_energy)
+        energy = reinterpret_cast<UnkSpecialEnergyFlag_l2ffcb0*>(self->special_energy->target);
+    if (energy->blocked)
         return;
     if (IsRechargeBlocked(self)) {
-        life->blocked = true;
+        energy->blocked = true;
     } else {
         UnkIngameMenu* menu = fn_7100deac84(g_unk_7101d47310);
         if (menu->field_0x2d0)
             CHUD_SendAeionRechargeIfNotFull(reinterpret_cast<UnkHud_ovb0017*>(menu->field_0x2d0));
-        life->blocked = false;
+        energy->blocked = false;
     }
 }

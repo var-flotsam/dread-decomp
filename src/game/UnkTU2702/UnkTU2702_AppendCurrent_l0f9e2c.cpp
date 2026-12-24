@@ -12,7 +12,7 @@
 // The callback set of vtable 0x7101a20950, with its vtables spelled out.
 struct UnkSet_l0f9e2c {
     void* vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
     UnkRefCounted* owner;
 
@@ -50,12 +50,12 @@ struct UnkAIObject_l0f9e2c {
 };
 static_assert(__builtin_offsetof(UnkAIObject_l0f9e2c, flags) == 0x13d0, "layout");
 
-// The set's copy assignment: shares the owner and copies the count and the callbacks.
+// The set's copy assignment: shares the owner and copies the count and the path.
 inline void AssignSet(UnkSet_l0f9e2c& dst, const UnkSet_l0f9e2c& src) {
     fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.owner),
                   reinterpret_cast<const base::CountedRef*>(&src.owner));
     dst.field_0x30 = src.field_0x30;
-    fn_710023b29c(&dst.callbacks, &src.callbacks);
+    fn_710023b29c(&dst.path, &src.path);
 }
 
 inline bool Contains(const UnkCallbackSetVector& list, const UnkElem_l0f9e2c& value) {

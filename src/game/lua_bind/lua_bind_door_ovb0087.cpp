@@ -1,10 +1,11 @@
-// lua_bind's unit (tools/tu_map.py): script bindings with the unit's argument reader (fn_71010c0270). An entity is
-// found by name through the game manager (fn_7100deba8c with the name id's hash and the kind g_unk_71727bebb8) and
-// its door-like logic object taken through fn_710055b104: clearing it (fn_7100fbbaa4: its 0x80-byte entries at +0x30
-// destroyed by fn_7100ad04c4, then the ids at +0x16b0 released and the 0xd0-byte objects at +0x16a8 destroyed, which
-// share the count at +0x16b8), setting a named state's flag (fn_7100acc8a8), linking a second entity (kind 2,
-// fn_7100acc5ec); a name pushed onto the id list g_unk_7172a0768c; and the AI manager's group calls (the group named
-// as a CAIManager::EAIGroup, fn_71000997b4) with or without a position. Names and layouts are placeholders.
+// lua_bind's unit (tools/tu_map.py): script bindings with the unit's argument reader (fn_71010c0270). An
+// entity is found by name through the game manager (fn_7100deba8c with the name id's hash and the flags
+// g_unk_71727bebb8) and its door-like logic object taken through fn_710055b104: clearing it (fn_7100fbbaa4:
+// its 0x80-byte entries at +0x30 destroyed by fn_7100ad04c4, then the ids at +0x16b0 released and the
+// 0xd0-byte objects at +0x16a8 destroyed, which share the count at +0x16b8), setting a named state's flag
+// (fn_7100acc8a8), linking a second entity (kind 2, fn_7100acc5ec); a name pushed onto the id list
+// g_unk_7172a0768c; and the AI manager's group calls (the group named as a CAIManager::EAIGroup,
+// fn_71000997b4) with or without a position. Names and layouts are placeholders.
 #include <new>
 
 #include "../../../lib/lua/lua.h"
@@ -72,7 +73,7 @@ int AddSpawneableCharClassInFINAL(lua_State* L) {
 
 int ClearWorldGraph(lua_State* L) {
     u64 hash;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* name;
     if (fn_71010c0270(L, "s", &name) && *name) {
         UnkGameManager* manager = g_unk_7101d47310;
@@ -82,8 +83,8 @@ int ClearWorldGraph(lua_State* L) {
             u32 k = g_unk_71727bebb8;
             u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
             hash = h;
-            kind = k;
-            object = fn_7100deba8c(manager, &hash, &kind);
+            flags = k;
+            object = fn_7100deba8c(manager, &hash, &flags);
         }
         if (object) {
             if (UnkLuaDoorTarget* target = fn_710055b104(object))
@@ -94,14 +95,14 @@ int ClearWorldGraph(lua_State* L) {
 }
 }  // namespace lua_bind
 
-static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = k;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 namespace lua_bind {

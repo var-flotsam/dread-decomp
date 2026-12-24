@@ -1,8 +1,8 @@
-// CShelmitAIComponent's unit (tools/tu_map.py): applies a fade value. When the value is 1 (within 0.001)
-// and the owner's (+0x30) timeline (+0x2e8) has the entry g_unk_710164a718 (fn_7100a2c13c), that id is
-// set to the all-flags mask (as CShelmitAIComponent_Timeline_b59.cpp); then the square of the value (not
-// below 0) goes to all four components of slot 0 of the owner's +0x228 object's (+0x50) slot table
-// (+0x138, fn_71001c2764). Names and layouts are placeholders.
+// CShelmitAIComponent's unit (tools/tu_map.py): applies a fade value. When the value is 1 (within 0.001) and
+// the owner's (+0x30) timeline (+0x2e8) has the entry g_unk_710164a718 (fn_7100a2c13c), that id is set to the
+// mask of all timeline layers (as CShelmitAIComponent_Timeline_b59.cpp); then the square of the value (not
+// below 0) goes to all four components of slot 0 of the owner's +0x228 object's (+0x50) slot table (+0x138,
+// fn_71001c2764). Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector4D.h"
 #include "game/CShelmitAIComponent.h"

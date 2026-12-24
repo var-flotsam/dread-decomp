@@ -36,7 +36,7 @@ struct UnkCentralUnitAI_l406ab0 {
 inline void* CentralUnitLinkTarget_l406ab0(UnkCallbackSet_7101a20950& link) {
     if (link.field_0x30 == 1) {
         {
-            UnkRefPtr ref = fn_710023b580(&link.callbacks);
+            UnkRefPtr ref = fn_710023b580(&link.path);
             fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link.owner),
                           reinterpret_cast<const base::CountedRef*>(&ref));
         }

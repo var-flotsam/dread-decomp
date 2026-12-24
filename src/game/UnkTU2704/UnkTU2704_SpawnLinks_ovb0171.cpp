@@ -145,7 +145,7 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
         handle.ptr = nullptr;
         if (state == 1) {
             {
-                UnkRef_c3 fresh = fn_71003df480(&callbacks);
+                UnkRef_c3 fresh = fn_71003df480(&path);
                 fn_71006eb8cc(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkCountedCamera_ovb0171*>(handle.ptr)->field_0x10)
@@ -162,8 +162,8 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
     UnkCameraCallbackSet_ovb0171& operator=(UnkCameraCallbackSet_ovb0171&& other) {
         fn_71006eb8cc(&handle, &other.handle);
         state = other.state;
-        ErasedValueVector* from = &other.callbacks;
-        fn_710023b29c(&callbacks, from);
+        ErasedValueVector* from = &other.path;
+        fn_710023b29c(&path, from);
         other.state = 0;
         fn_7100ad3588(from);
         if (base::RefCounted* p = other.handle.ptr) {
@@ -188,7 +188,7 @@ UnkCameraCallbackSet_ovb0171* fn_7101130850(UnkCameraCallbackSet_ovb0171* self,
 static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
     if (set->state == 1) {
         {
-            UnkRef_c3 fresh = fn_71003df480(&set->callbacks);
+            UnkRef_c3 fresh = fn_71003df480(&set->path);
             fn_71006eb8cc(&set->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         set->state = 2;

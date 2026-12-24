@@ -56,9 +56,9 @@ struct UnkInput_ldd8540 {
     virtual bool IsPressed(u32 button, u32 mask);
 };
 
-static inline UnkSoundHolder* SoundHolder() {
+static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
-        auto* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -170,7 +170,7 @@ void fn_7100dd8540(UnkFlow_ldd8540* self, f32 dt) {
     bool idle = self->field_0xb8 < 0.001f && self->field_0xb4 == 0;
     fn_71011cdc30(self->field_0x178, true);
     fn_71011cdc30(self->field_0x180, true);
-    auto* input = *reinterpret_cast<UnkInput_ldd8540**>(SoundHolder());
+    auto* input = *reinterpret_cast<UnkInput_ldd8540**>(InputHolder());
     bool accept = input->IsPressed(1, 0xfd);
     bool back = input->IsPressed(2, 0xfd);
     if ((accept || back) && !self->skip) {

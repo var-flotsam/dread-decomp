@@ -43,7 +43,7 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* self) {
     }
     // At function scope: none of their stack slots is shared.
     base::reflection::UnkReflTypeIdArg value;
-    // Sets the timeline value of `id` to the all-bits mask.
+    // Sets the timeline value of `id` to the mask of all timeline layers.
     auto resetTimeline = [&](UnkTimelineComponent* timeline, const u64* id) {
         value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);

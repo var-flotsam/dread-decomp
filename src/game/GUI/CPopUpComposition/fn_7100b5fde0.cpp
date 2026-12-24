@@ -130,11 +130,11 @@ bool CPopUpComposition_ShowAcceptBackPrompt(UnkGuiComposition_ovb0090* gui, cons
     self->field_0x2e1 = true;
 
     fn_71011cdce8(hidden_label, false);
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(text_label), reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(text_label), *text);
     fn_71011cdce8(back_label, true);
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(back_label), reinterpret_cast<const char32_t*>(back));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(back_label), *back);
     fn_71011cdce8(accept_label, true);
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(accept_label), reinterpret_cast<const char32_t*>(accept));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(accept_label), *accept);
 
     self->field_0x2e8 = 1;
     self->field_0x328 = base::global::CStrId::Empty();

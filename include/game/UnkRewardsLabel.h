@@ -11,5 +11,5 @@
 // Shows the text of a localization key.
 static inline void ShowText(UnkGuiLabel* label, const char* key) {
     base::global::CStrId text(key, true);
-    fn_71011ecfbc(label, reinterpret_cast<const char32_t*>(&text));
+    fn_71011ecfbc(label, text);
 }

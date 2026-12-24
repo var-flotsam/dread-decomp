@@ -18,7 +18,8 @@ void fn_7100aa01a4(UnkUsable_b0101* self);
 
 struct UnkAccessTarget_la70e48;
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_la70e48() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

@@ -28,10 +28,10 @@ struct UnkShootCallback_l890010 {
 };
 static_assert(sizeof(UnkShootCallback_l890010) == 0x40, "layout");
 
-// A callback set's base: an owned array of callbacks and a count.
+// A callback set's base: an owned array (the path) and a count.
 struct UnkShootSetBase_l890010 {  // vtable g_unk_7101a20998
     virtual void vf0();
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 };
 

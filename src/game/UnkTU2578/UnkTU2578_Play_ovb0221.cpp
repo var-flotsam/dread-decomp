@@ -1,4 +1,4 @@
-// Unit 2578 (no reflected class): the sound-id manager's (the 0x150-byte object at g_unk_7101d47320, whose
+// Unit 2578 (no reflected class): the video manager's (the 0x150-byte object at g_unk_7101d47320, whose
 // layout src/game/UnkSoundIdRegistry.cpp describes) two calls on the instance playing under an id (the list at
 // +0x80): fn_710021f950 and fn_710021fa20 of the media object (src/game/media/UnkMovieUnit324/), made while the
 // instance is held. Names and layouts are placeholders.
@@ -24,19 +24,19 @@ struct UnkSoundIdList_ovb0221 {
 struct UnkMedia324;
 u32 fn_710021fa20(UnkMedia324* self);
 
-struct UnkStruct_0x128_f020d4 {
+struct UnkVideoManager_f020d4 {
     u8 pad_0x0[0x80];
     UnkSoundIdList_ovb0221 field_0x80;
 };
 
-void fn_7100f020d4(UnkStruct_0x128_f020d4* self, u32 id) {
+void fn_7100f020d4(UnkVideoManager_f020d4* self, u32 id) {
     if (UnkSoundIdListNode* n = self->field_0x80.Find(id)) {
         UnkSoundIdRef ref = n->ref;
         fn_710021f950(reinterpret_cast<UnkMedia324*>(ref.ptr));
     }
 }
 
-void fn_7100f02170(UnkStruct_0x128_f020d4* self, u32 id) {
+void fn_7100f02170(UnkVideoManager_f020d4* self, u32 id) {
     if (UnkSoundIdListNode* n = self->field_0x80.Find(id)) {
         UnkSoundIdRef ref = n->ref;
         fn_710021fa20(reinterpret_cast<UnkMedia324*>(ref.ptr));

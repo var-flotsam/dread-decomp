@@ -456,7 +456,7 @@ static inline void SendEvent_l8c6bcc(const CStrId& event, DamageRequest* hit) {
 static inline UnkWeakTarget* LinkedObject_l8c6bcc(CGameLink<UnkWeakTarget>& link) {
     if (link.state == 1) {
         {
-            UnkRefPtr ref = fn_710023b580(&link.callbacks);
+            UnkRefPtr ref = fn_710023b580(&link.path);
             fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;

@@ -1,5 +1,5 @@
 // CGroundShockerAIComponent's unit (tools/tu_map.py): when there is an owner (+0x30) with a
-// timeline (+0x2e8), sets its fixed id (g_unk_710164a098) to the all-flags mask (as
+// timeline (+0x2e8), sets its fixed id (g_unk_710164a098) to the mask of all timeline layers (as
 // src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"

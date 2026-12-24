@@ -22,7 +22,7 @@ struct UnkCallbackSet_7101cb2880 : UnkCallbackBase {
             owner = p;
         }
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 
     UnkCallbackSet_7101cb2880(UnkCallbackSet_7101cb2880&& other);  // address not known yet

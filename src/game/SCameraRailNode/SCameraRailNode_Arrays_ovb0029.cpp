@@ -331,7 +331,7 @@ struct UnkRailNodeM_b29 {
     u32 field_0xc;
     u32 field_0x10;
     void* set_vtable;           // 0x18
-    ErasedValueVector callbacks;  // 0x20
+    ErasedValueVector path;  // 0x20
     u32 field_0x48;
     base::CountedRef owner;  // 0x50
 
@@ -340,9 +340,9 @@ struct UnkRailNodeM_b29 {
         field_0xc = other.field_0xc;
         field_0x10 = other.field_0x10;
         fn_7100234f78(&owner, &other.owner);
-        ErasedValueVector* list = &other.callbacks;
+        ErasedValueVector* list = &other.path;
         field_0x48 = other.field_0x48;
-        fn_710023b29c(&callbacks, list);
+        fn_710023b29c(&path, list);
         other.field_0x48 = 0;
         fn_7100ad3588(list);
         if (base::RefCounted* p = other.owner.ptr) {

@@ -25,7 +25,7 @@ struct UnkTarget_b0164 {
 namespace lua_bind {
 s32 TeleportEntityToRawPos(lua_State* L) {
     f32 speed;
-    u32 kind;
+    u32 flags;
     const char* name;
     f32 yaw;
     bool flag;
@@ -39,8 +39,8 @@ s32 TeleportEntityToRawPos(lua_State* L) {
             u32 k = g_unk_71727bebb8;
             u64 h = reinterpret_cast<UnkStrIdHash_b0164*>(id.data)->hash;
             key = h;
-            kind = k;
-            target = reinterpret_cast<UnkTarget_b0164*>(fn_7100debbc8(manager, &key, &kind));
+            flags = k;
+            target = reinterpret_cast<UnkTarget_b0164*>(fn_7100debbc8(manager, &key, &flags));
         }
         if (!target)
             return 1;

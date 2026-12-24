@@ -216,7 +216,7 @@ struct UnkRequest_l32d684 : UnkReqBase_l32d684 {
         params.time = insert.time;
         SetStart(insert.start);
         params.insertFlags = insert.insertFlags;
-        params.mask = insert.mask;
+        params.layers = insert.layers;
         vtable = state_vtable;
         mode = 3;
         speed = UnkReqSpeed_l32d684();

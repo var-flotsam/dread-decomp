@@ -1,7 +1,7 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): the ability set (+0x40, count +0x48), looked up by the name at
 // +0xc8 of each ability; the selected one is kept at +0x68 and handed to the owner's (+0x30) two
 // components (+0x260, +0x210). Also reflected wrappers that toggle and query abilities by name, the flags of
-// two abilities, the energy update and the firing of the selected ability. Names and layouts are
+// two abilities, the special energy update and the firing of the selected ability. Names and layouts are
 // placeholders.
 #include <new>
 #include "base/UnkNamedRegistry.h"
@@ -205,29 +205,29 @@ UnkEnergyWaveFlags_ovb22 fn_7100301c0c(CAbilityComponent* self, void* a, void* b
 
 // ---- The wave controller ----
 
-struct UnkEnergyWaveLifeValue_ovb22 {
+struct UnkSpecialEnergyValue_ovb22 {
     u8 pad_0x0[0x40];
     f32 value;  // 0x40
 };
 
-// The life component behind the component's handle (+0xe8).
-static inline UnkLifeComponent* Life(WeakHandle* handle) {
+// The special energy component behind the component's handle (+0xe8).
+static inline UnkLifeComponent* SpecialEnergy(WeakHandle* handle) {
     return reinterpret_cast<UnkLifeComponent*>(handle->target);
 }
 
-// Updates the wave without time passing, then sets the energy to its current value (+0x40).
+// Updates the wave without time passing, then sets the special energy to its current value (+0x40).
 void fn_71002fe5a0(CAbilityComponent* self) {
     fn_71002fe5f8(self, 0.0f);
-    UnkLifeComponent* life = nullptr;
+    UnkLifeComponent* energy = nullptr;
     f32 value = 0.0f;
-    if (self->life) {
-        life = Life(self->life);
-        if (life)
-            value = reinterpret_cast<UnkEnergyWaveLifeValue_ovb22*>(life)->value;
+    if (self->special_energy) {
+        energy = SpecialEnergy(self->special_energy);
+        if (energy)
+            value = reinterpret_cast<UnkSpecialEnergyValue_ovb22*>(energy)->value;
     }
     // The value is passed ahead of the flags here (same registers either way), which orders the moves.
     using SetValueFn = void (*)(UnkLifeComponent*, f32, bool, bool);
-    reinterpret_cast<SetValueFn>(&fn_7100a1fa98)(life, value, false, false);
+    reinterpret_cast<SetValueFn>(&fn_7100a1fa98)(energy, value, false, false);
 }
 
 struct UnkEnergyWaveTunables_ovb22 {
@@ -241,7 +241,7 @@ void fn_710094fa7c(UnkEnergyWaveCompB_b49* comp);
 void fn_710094f9f8(UnkEnergyWaveCompB_b49* comp);
 
 // Fires the selected ability while +0xcc is below the tunable's +0x34: a ready one (fn_71002f8da8) through
-// its slot 0xa0, else, with energy (fn_7100a1ff18) for its cost (slot 0xc0, at least 1e-5), through
+// its slot 0xa0, else, with special energy (fn_7100a1ff18) for its cost (slot 0xc0, at least 1e-5), through
 // fn_71002fa070. A failed attempt sets the hold mode to 1.
 void fn_7100300ec0(CAbilityComponent* self) {
     if (!(self->field_0xcc < g_tunable_ability_component.field_0x34))
@@ -258,7 +258,7 @@ void fn_7100300ec0(CAbilityComponent* self) {
             return;
         }
     } else {
-        f32 value = fn_7100a1ff18(self->life ? Life(self->life) : nullptr);
+        f32 value = fn_7100a1ff18(self->special_energy ? SpecialEnergy(self->special_energy) : nullptr);
         f32 cost = self->current->Virtual<f32>(0xc0);
         f32 need = cost < 1e-5f ? 1e-5f : cost;
         if (!(value >= need)) {

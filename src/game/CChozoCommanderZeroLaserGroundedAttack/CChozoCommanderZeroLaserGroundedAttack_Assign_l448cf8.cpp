@@ -18,7 +18,7 @@ CChozoCommanderZeroLaserGroundedAttack& CChozoCommanderZeroLaserGroundedAttack::
     field_0x78 = other.field_0x78;
     __builtin_memcpy(&field_0xa0.field_0x8, &other.field_0xa0.field_0x8, 0x10);
     if (this != &other)
-        CopyWeakRef(&field_0xa0.owner.ptr, other.field_0xa0.owner.ptr);
+        CopyWeakRef(&field_0xa0.source.ptr, other.field_0xa0.source.ptr);
     return *this;
 }
 

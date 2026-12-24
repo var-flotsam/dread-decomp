@@ -17,7 +17,7 @@ struct UnkCentralUnitEdges_ovb0259 {
     void** vtable;  // 0x0
     CStrId id;     // 0x8
     void** set_vtable;  // 0x10
-    OwnedErasedValueVector callbacks;  // 0x18
+    OwnedErasedValueVector path;  // 0x18
     u32 field_0x40;
     u8 pad_0x44[4];
     UnkRefCounted* owner;  // 0x48
@@ -34,6 +34,6 @@ void fn_710076a66c(UnkCentralUnitEdges_ovb0259* self) {
             p->Delete();
     }
     self->set_vtable = g_unk_7101a20998 + 2;
-    self->callbacks.~OwnedErasedValueVector();
+    self->path.~OwnedErasedValueVector();
     self->id.Reset();
 }

@@ -1,5 +1,5 @@
 // CWaterNozzleComponent's unit (tools/tu_map.py): its destructor (fn_71008a1148): the callback list at
-// +0x2b0 drops its counted reference and frees its callbacks, four value holders from +0x240 down to
+// +0x2b0 drops its counted reference and frees its path, four value holders from +0x240 down to
 // +0xf0 and the member at +0x40 are destroyed, then the component's base destructor runs
 // (fn_71010c4194). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
@@ -35,7 +35,7 @@ struct UnkCallback_l8a1148 {
 
 struct UnkCallbackList_l8a1148 {
     void** vtable;
-    base::global::CRntVector<UnkCallback_l8a1148> callbacks;  // +0x8
+    base::global::CRntVector<UnkCallback_l8a1148> path;  // +0x8
     u8 pad_0x30[0x8];
     UnkRefObject* ref;  // +0x38
 };
@@ -100,7 +100,7 @@ void fn_71008a1148(UnkWaterNozzleComponent_l8a1148* self) {
             ref->vf_0x10();
     }
     list->vtable = &g_unk_7101a20998[2];
-    list->callbacks.Free();
+    list->path.Free();
     self->field_0x240.~UnkNozzleValueHolder_l8a1148();
     self->field_0x1d0.~UnkNozzleValueHolder_l8a1148();
     self->field_0x160.~UnkNozzleValueHolder_l8a1148();

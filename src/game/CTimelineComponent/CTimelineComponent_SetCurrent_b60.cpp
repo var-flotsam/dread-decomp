@@ -1,5 +1,5 @@
 // CTimelineComponent (unit from tools/tu_map.py): when the id at +0x50 is set (not -1), sets it on
-// the component itself to the all-flags mask. Names and layouts are placeholders.
+// the component itself to the mask of all timeline layers. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"

@@ -30,24 +30,24 @@ struct UnkEmmyAI_lfbb4b0 {
     UnkLuaDoorTarget* door;  // 0x296c0
 };
 
-static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = k;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
-static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+static inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100debbc8(manager, &hash, &kind);
+    flags = k;
+    return fn_7100debbc8(manager, &hash, &flags);
 }
 
 namespace lua_bind {

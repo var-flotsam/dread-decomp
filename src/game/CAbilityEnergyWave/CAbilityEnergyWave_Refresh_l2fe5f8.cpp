@@ -1,5 +1,5 @@
-// CAbilityEnergyWave unit: counts the component's energy delay down and refreshes whether its abilities
-// may act, telling each ability when that changes. Names and layouts are placeholders.
+// CAbilityEnergyWave unit: counts the time its abilities stay blocked down and refreshes whether its
+// abilities may act, telling each ability when that changes. Names and layouts are placeholders.
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
@@ -93,9 +93,9 @@ static inline bool PlayerAbilitiesAllowed() {
 void fn_71002fe5f8(CAbilityComponent* self, f32 dt) {
     bool value;
     bool notify;
-    if (self->energy > 0) {
-        self->energy -= dt;
-        if (self->energy <= 0) {
+    if (self->blocked_time > 0) {
+        self->blocked_time -= dt;
+        if (self->blocked_time <= 0) {
             fn_71002fddd4(reinterpret_cast<char*>(self), 1);
             if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
                 fn_7100d7c828(reinterpret_cast<UnkActor*>(player), &g_unk_7101648d38, false);

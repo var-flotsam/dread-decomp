@@ -313,12 +313,12 @@ void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* t
         if (*entity) {
             UnkGameManager* manager = g_unk_7101d47310;
             u64 key;
-            u32 kind;
+            u32 flags;
             CStrId id(entity, true);
-            u32 kind_value = g_unk_71727bebb8;
+            u32 flags_value = g_unk_71727bebb8;
             key = id.data->Key();
-            kind = kind_value;
-            source = reinterpret_cast<UnkCameraSource_l0ea7cc*>(fn_7100debbc8(manager, &key, &kind));
+            flags = flags_value;
+            source = reinterpret_cast<UnkCameraSource_l0ea7cc*>(fn_7100debbc8(manager, &key, &flags));
         } else {
             source = nullptr;
         }

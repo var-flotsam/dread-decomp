@@ -82,7 +82,8 @@ void CFixedDynamicSmartLinkRule_InitStatics() {
               fn_710026e5f8, reinterpret_cast<void (*)()>(&fn_710026e274), AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71726a3d70, &g_unk_71726a3c38);
     fn_710009ec00(&g_unk_71726a3d71, AsUnk(fn_710026e77c()));
-    InitVector(AsUnk(&g_unk_71726a3d78), "base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>",
+    InitCollection(AsUnk(&g_unk_71726a3d78),
+                   "base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>",
                fn_710026e858);
     fn_710009ec00(&g_unk_71726a3ee8, &g_unk_71726a3d78);
 }

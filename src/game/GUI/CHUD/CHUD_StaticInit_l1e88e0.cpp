@@ -124,7 +124,8 @@ void CHUD_InitStatics() {
               fn_71011de9a4, fn_71011de620, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(g_unk_7172a0f510, &g_unk_7172a0f3d8);
     fn_710009ec00(g_unk_7172a0f511, fn_71011deb28());
-    InitVector(AsUnk(&g_unk_7172a0f518), "base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>>",
+    InitCollection(AsUnk(&g_unk_7172a0f518),
+                   "base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>>",
                fn_71011dec04);
     fn_710009ec00(g_unk_7172a0f688, &g_unk_7172a0f518);
     InitEnum(AsUnk(&base::reflection::TypeObject<GUI::CHUD::EForceVisibilityState>::object), "GUI::CHUD::EForceVisibilityState", fn_71011deff0, fn_71011dede4);

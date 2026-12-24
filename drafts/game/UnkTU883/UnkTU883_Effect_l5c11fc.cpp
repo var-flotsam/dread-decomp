@@ -90,7 +90,7 @@ static inline UnkModelManager* ModelManager() {
     return g_unk_71726b0cd8;
 }
 
-// Sets the timeline's value for `id` to the all-bits mask.
+// Sets the timeline's value for `id` to the mask of all timeline layers.
 static inline void SetAll(UnkTimelineComponent* timeline, const u64* id) {
     base::reflection::UnkReflTypeIdArg all;
     all.id = base::global::timeline::AllLayers().bits;

@@ -39,10 +39,10 @@ using base::global::CStrId;
 struct lua_State;
 
 inline void* FindByName_b0158(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 key = StringCrc64(name, strlen(name));
-    alignas(8) u32 kind = kind_value;
-    return fn_7100deba8c(manager, &key, &kind);
+    alignas(8) u32 flags = flags_value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 struct UnkEntityState;

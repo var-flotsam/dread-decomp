@@ -37,8 +37,8 @@ static inline PropertyRecord* FindRecord_l087650(PropertyBag& bag, const CStrId&
 inline UnkWeakTarget* FindByName_l087650(UnkGameManager* manager, const CStrId& id) {
     u32 k = g_unk_71727bebb8;
     u64 key = reinterpret_cast<UnkIdHash_l087650*>(id.data)->hash;
-    alignas(8) u32 kind = k;
-    return fn_7100debbc8(manager, &key, &kind);
+    alignas(8) u32 flags = k;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 // EXPERIMENT: the receiver's two trailing pairs passed by value as a type with its own copy constructor

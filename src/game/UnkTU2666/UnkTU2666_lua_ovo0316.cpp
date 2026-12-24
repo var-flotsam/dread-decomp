@@ -1,4 +1,4 @@
-// Unit 2666 Lua bindings: entity lookups by name (the name's string-id hash and the kind
+// Unit 2666 Lua bindings: entity lookups by name (the name's string-id hash and the flags
 // g_unk_71727bebb8), a component type check, a spawn placement, entity sound pitch/volume and the
 // in-game time preset. Names and layouts are placeholders.
 #include <string.h>
@@ -69,7 +69,7 @@ static inline s32 SetEntitySound_b0163(lua_State* L) {
         u64 key;
         CFilePathStrId path;
     } slot;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* entity_name;
     const char* sound_name;
     f32 value;
@@ -79,11 +79,11 @@ static inline s32 SetEntitySound_b0163(lua_State* L) {
     {
         UnkGameManager* manager = g_unk_7101d47310;
         CStrId id(entity_name, true);
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         u64 hash = reinterpret_cast<UnkNamedKey_b0163*>(id.data)->hash;
         slot.key = hash;
-        kind = kind_value;
-        entity = reinterpret_cast<UnkSoundOwner_b0163*>(fn_7100debbc8(manager, &slot.key, &kind));
+        flags = flags_value;
+        entity = reinterpret_cast<UnkSoundOwner_b0163*>(fn_7100debbc8(manager, &slot.key, &flags));
     }
     if (!entity)
         return 0;
@@ -119,7 +119,7 @@ s32 HasEntityComponent(lua_State* L) {
         u64 key;
         CStrId id;
     } slot;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* entity_name;
     const char* component_name;
     if (!fn_71010c0270(L, "ss", &entity_name, &component_name))
@@ -128,11 +128,11 @@ s32 HasEntityComponent(lua_State* L) {
     {
         UnkGameManager* manager = g_unk_7101d47310;
         CStrId id(entity_name, true);
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         u64 hash = reinterpret_cast<UnkNamedKey_b0163*>(id.data)->hash;
         slot.key = hash;
-        kind = kind_value;
-        entity = fn_7100deba8c(manager, &slot.key, &kind);
+        flags = flags_value;
+        entity = fn_7100deba8c(manager, &slot.key, &flags);
     }
     if (!entity)
         return 0;
@@ -151,15 +151,15 @@ s32 HasEntityComponent(lua_State* L) {
 struct UnkScenarioObject_ovb0032;
 
 inline void* FindByName_b0163(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 key = StringCrc64(name, strlen(name));
-    alignas(8) u32 kind = kind_value;
-    return fn_7100deba8c(manager, &key, &kind);
+    alignas(8) u32 flags = flags_value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 namespace lua_bind {
 s32 TeleportEntityToStartPoint(lua_State* L) {
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     const char* entity_name;
     const char* target_name;
     f32 amount;
@@ -171,11 +171,11 @@ s32 TeleportEntityToStartPoint(lua_State* L) {
         UnkGameManager* manager = g_unk_7101d47310;
         u64 key;
         CStrId id(entity_name, true);
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         u64 hash = reinterpret_cast<UnkNamedKey_b0163*>(id.data)->hash;
         key = hash;
-        kind = kind_value;
-        entity = fn_7100debbc8(manager, &key, &kind);
+        flags = flags_value;
+        entity = fn_7100debbc8(manager, &key, &flags);
     }
     if (!entity)
         return 1;

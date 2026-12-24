@@ -48,7 +48,7 @@ struct UnkRequestData_l70dffc {
     ActionBlendTime time;  // 0x10
     AnimTimeRef start;     // 0x20
     s32 idx;               // 0x2c
-    u32 mask;              // 0x30
+    u32 layers;            // 0x30
 };
 
 // The action asset a request names.
@@ -206,7 +206,7 @@ bool fn_710070dffc(UnkTrack* track, UnkAnimRequest* anim_request) {
     args.idx = request->idx;
     args.time = ActionBlendTime{kNoBoneMask, MakeTime(blend_time, blend_unit)};
     args.same_group = same_group;
-    args.layers = self->layers & request->mask;
+    args.layers = self->layers & request->layers;
     fn_7100c97324(self->current.ptr, &context, &args);
     return true;
 }

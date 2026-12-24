@@ -32,14 +32,14 @@ struct UnkSlotObject_l0907f0 {
     UnkSlotOwner_l0907f0* owner;  // 0x50
 };
 
-// The object the game manager knows under a name (its CRC64, with the kind g_unk_71727bebb8).
+// The object the game manager knows under a name (its CRC64, with the flags g_unk_71727bebb8).
 static inline void* FindByName(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 hash;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     hash = StringCrc64(name, __builtin_strlen(name));
-    kind = kind_value;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = flags_value;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 // The slot kind a script names: 1 or 2 for two ids of the id table, else 0.

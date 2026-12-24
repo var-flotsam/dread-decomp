@@ -24,7 +24,7 @@ u32 fn_7100309568(UnkAbility* ability);
 void fn_7100309fd8(UnkGhostAura_A2_b70* self, u32 a, u32 b);
 bool fn_710030b8b4(UnkSelf_710030c0c0* self, void* a2, void* zero);
 void fn_710030def0(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6);
-extern void* g_unk_7101a22d48[];  // The listener's vtable.
+extern void* g_unk_7101a22d48[];  // The vtable of a listener (UnkAttackListener in game/CAttack.h).
 extern void* g_unk_7101a22cb8[];
 extern void* g_unk_7101a22d18[];
 extern char g_unk_7101a22ce8[];

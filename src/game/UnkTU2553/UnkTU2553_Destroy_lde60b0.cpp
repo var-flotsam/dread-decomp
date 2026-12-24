@@ -224,7 +224,7 @@ static_assert(sizeof(UnkCurve_lde60b0) == 0x50, "UnkCurve_lde60b0 layout");
 struct UnkLoadList_lde60b0 {
     alignas(8) u8 storage[0xa8];
 
-    ~UnkLoadList_lde60b0() { fn_7100de8ac4(reinterpret_cast<UnkLoadResult*>(this)); }
+    ~UnkLoadList_lde60b0() { fn_7100de8ac4(reinterpret_cast<UnkProfileOpResult*>(this)); }
 };
 
 struct UnkGameBlackboard_lde60b0 {

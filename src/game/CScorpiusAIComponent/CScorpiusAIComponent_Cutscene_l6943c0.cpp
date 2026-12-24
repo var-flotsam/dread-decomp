@@ -76,8 +76,8 @@ inline UnkScorpiusActor_l6943c0* FindLandmark_l6943c0(const char* name) {
     UnkGameManager* manager = g_unk_7101d47310;
     u32 value = g_unk_71727bebb8;
     u64 id = StringCrc64(name, __builtin_strlen(name));
-    alignas(8) u32 kind = value;
-    return static_cast<UnkScorpiusActor_l6943c0*>(fn_7100deba8c(manager, &id, &kind));
+    alignas(8) u32 flags = value;
+    return static_cast<UnkScorpiusActor_l6943c0*>(fn_7100deba8c(manager, &id, &flags));
 }
 
 // The id of the action that follows a cutscene.
@@ -90,8 +90,8 @@ inline void MakeBreakable_l6943c0(const CStrId& name) {
     u64 hash = name.data->Key();
     u32 value = g_unk_71727bebb8;
     u64 key = hash;
-    alignas(8) u32 kind = value;
-    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
+    alignas(8) u32 flags = value;
+    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &flags);
     fn_7100925348(reinterpret_cast<UnkMagnetSurfaceHusk_b48*>(fn_7100692bb0(target)), true);
 }
 

@@ -119,12 +119,12 @@ bool fn_7100919254(UnkPistonPlatform_l919254* self, const UnkPistonMessage_l9192
         self->machine.Request(1);
         UnkGameManager* manager = g_unk_7101d47310;
         u64 key;
-        alignas(8) u32 kind;
-        u32 kind_value = g_unk_71727bebb8;
+        alignas(8) u32 flags;
+        u32 flags_value = g_unk_71727bebb8;
         key = g_unk_7172736a18.data->Key();
-        kind = kind_value;
+        flags = flags_value;
         UnkKraidEntity_l919254* kraid =
-            reinterpret_cast<UnkKraidEntity_l919254*>(fn_7100debbc8(manager, &key, &kind));
+            reinterpret_cast<UnkKraidEntity_l919254*>(fn_7100debbc8(manager, &key, &flags));
         if (kraid) {
             UnkKraidComponent_l919254* ai = kraid->component;
             if (ai && fn_710009d50c(ai->Type(), fn_71005fac74()))

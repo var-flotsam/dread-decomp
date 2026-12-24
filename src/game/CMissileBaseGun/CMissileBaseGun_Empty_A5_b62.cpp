@@ -1,9 +1,9 @@
-// CMissileBaseGun's unit (tools/tu_map.py unit 1309): when the game manager's current object
-// (fn_7100df5460) is in state 6 (kind 7 takes it from its +0x20 object), the owner's (+0x18) part at
-// +0x2a8 is flagged (+0x194) and the object's value at +0x3d8 is below 1, the owner's timeline gets a
-// key with the all-flags mask; then, when the gun's amount (virtual slot 0x1e0) is used up, the menu's
-// HUD gets "OnMissileEmptyPulse" (virtual slot 0x1e8) and the owner another key (fn_7100d7c828).
-// Names and layouts are placeholders.
+// CMissileBaseGun's unit (tools/tu_map.py unit 1309): when the game manager's current object (fn_7100df5460)
+// is in state 6 (kind 7 takes it from its +0x20 object), the owner's (+0x18) part at +0x2a8 is flagged
+// (+0x194) and the object's value at +0x3d8 is below 1, the owner's timeline gets a key with the mask of all
+// timeline layers; then, when the gun's amount (virtual slot 0x1e0) is used up, the menu's HUD gets
+// "OnMissileEmptyPulse" (virtual slot 0x1e8) and the owner another key (fn_7100d7c828). Names and layouts are
+// placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

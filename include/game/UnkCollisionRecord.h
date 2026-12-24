@@ -1,11 +1,14 @@
 #pragma once
 
-// A collision container (the object at +0x2a0 of an actor's owner) and the records of its array at
-// +0x48 (src/game/CCollisionComponent/fn_71008618cc.cpp registers them, fn_7100863a8c.cpp unregisters one by its
-// id, fn_7100861148.cpp resets the objects): 0x30 bytes, three string ids, two 8-byte values and
-// the collision object registered under them. CRntVector's out-of-line GrowAt over them is
-// fn_71007253b8 (src/game/CBillboardCollisionComponent/fn_71007253b8.cpp). The names and the members past the ids are
+// A collision container (an entity's CCollisionComponent, +0x2a0) and the records of its array at +0x48
+// (src/game/CCollisionComponent/fn_71008618cc.cpp refreshes them and gives the objects at +0x98 to the
+// scenario's tracker, fn_7100861148.cpp takes those off it, fn_7100863a8c.cpp removes one record by its id):
+// 0x30 bytes, three string ids, 0x10 bytes of flags and numbers and the collision object registered under
+// them. CRntVector's out-of-line GrowAt over them is fn_71007253b8
+// (src/game/CBillboardCollisionComponent/fn_71007253b8.cpp). The names and the members past the ids are
 // placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
@@ -13,7 +16,7 @@
 #include "types.h"
 
 // A collision object (a collider or a collider group), as far as the container calls it: slot
-// 0x40 takes the state value 4 when it is reset or unregistered.
+// 0x40 takes the value 4 when it is taken off the tracker.
 struct UnkCollisionObject {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -50,7 +53,8 @@ struct UnkCollisionOwner;
 // The container as fn_7100863a8c sees it: the records at +0x48 and the registered objects at +0x98.
 struct UnkCollisionContainer {
     u8 unk_0x0[0x30];
-    UnkCollisionOwner* owner;  // 0x30: the owner's transform node (src/game/CCollisionComponent/CCollisionComponent_Orient_l860c64.cpp)
+    // 0x30: the entity it belongs to (src/game/CCollisionComponent/CCollisionComponent_Orient_l860c64.cpp)
+    UnkCollisionOwner* owner;
     u8 unk_0x38[0x10];
     base::global::CRntVector<UnkCollisionRecord> records;
     u8 unk_0x70[0x28];
@@ -63,11 +67,11 @@ void fn_7100863a8c(UnkCollisionContainer* self, const base::global::CStrId* id);
 
 // Looks the object registered under the string id `name` up in the records (refreshing the record
 // through the container's vf_0x170 when its flag at +0x18 is set) and returns it. The callers reach
-// the container through their owner's +0x2a0 and look components up by name ("damage").
+// the container through their entity's +0x2a0 and look colliders up by name ("damage").
 // tools/tu_map.py puts it in the CCollisionComponent unit (src/game/CCollisionComponent/fn_71008640a4.cpp).
 UnkCollisionObject* fn_71008640a4(UnkCollisionContainer* self, const base::global::CStrId* name);
 
-// Finds `object` in the container's records and returns its index (src/game/CCollisionComponent/fn_71008640a4.cpp).
+// The index of `object`'s record in the container, or -1 (src/game/CCollisionComponent/fn_71008640a4.cpp).
 s32 fn_710086427c(UnkCollisionContainer* self, const UnkCollisionObject* object);
 
 // The same lookup by the record's second id (src/game/CCollisionComponent/fn_71008640a4.cpp).

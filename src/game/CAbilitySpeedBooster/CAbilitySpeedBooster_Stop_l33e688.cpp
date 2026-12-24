@@ -77,7 +77,7 @@ inline void SetMask(UnkTimelineComponent* timeline, const u64& id) {
     fn_7100a2cb7c(timeline, &id, &mask, false, -1.0f);
 }
 
-// Removes `id` if it is set, then sets it to the all-flags mask.
+// Removes `id` if it is set, then sets it to the mask of all timeline layers.
 inline void ResetMask(UnkTimelineComponent* timeline, const u64* id) {
     if (fn_7100a2cfe8(timeline, id))
         fn_7100a2b7b8(timeline, id);

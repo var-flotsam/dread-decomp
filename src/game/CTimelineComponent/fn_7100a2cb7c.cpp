@@ -62,7 +62,7 @@ void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* layers,
         if (!e)
             return;
         e->item.key = key;
-        e->item.value = v;
+        e->item.layers = v;
         e->delay = delay;
         e->next = nullptr;
         if (self->timed_count == 0) {

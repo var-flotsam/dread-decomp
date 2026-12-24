@@ -47,7 +47,7 @@ void fn_7100499838(UnkChozoWarriorAI_l499838* self) {
     if (!animation)
         return;
 
-    // The approach action: mode 2 with the all-bits mask.
+    // The approach action: mode 2 with the mask of all timeline layers.
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
     UnkChozoWarriorAim_l499838& aim = self->aim;

@@ -39,9 +39,9 @@ struct UnkCallbackSet_l8aa374 : UnkCallbackBase {
     UnkCallbackSet_l8aa374& operator=(UnkCallbackSet_l8aa374&& other) {
         fn_710031d208(&owner, &other.owner);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         other.field_0x30 = 0;
-        fn_7100ad3588(&other.callbacks);
+        fn_7100ad3588(&other.path);
         if (base::RefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();

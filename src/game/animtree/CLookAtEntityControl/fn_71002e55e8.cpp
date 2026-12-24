@@ -48,10 +48,10 @@ static inline base::math::Vector3 PositionOf(UnkLookAtTarget_b2e55e8* target) {
 // The entity the definition names, looked up by its id (null when there is none).
 inline UnkLookAtTarget_b2e55e8* LookAtTarget(UnkLookAtEntityControl_b2e55e8* self) {
     UnkGameManager* manager = g_unk_7101d47310;
-    u32 kind_value = g_unk_71727bebb8;  // read before the id, stored after it
+    u32 flags_value = g_unk_71727bebb8;  // read before the id, stored after it
     u64 id = self->def->field_0x40->id;
-    alignas(8) u32 kind = kind_value;
-    return static_cast<UnkLookAtTarget_b2e55e8*>(fn_7100deba8c(manager, &id, &kind));
+    alignas(8) u32 flags = flags_value;
+    return static_cast<UnkLookAtTarget_b2e55e8*>(fn_7100deba8c(manager, &id, &flags));
 }
 
 void fn_71002e55e8(UnkLookAtEntityControl_b2e55e8* self, f32 dt) {

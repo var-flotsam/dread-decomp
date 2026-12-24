@@ -2,7 +2,7 @@
 // (+0x159), after the base step (fn_7100a55ac8) and with the game manager's tutorial composition
 // (+0x2270, its +0x10): when the tutorial runs (+0x11), it follows the player's grab (the +0x1a0 object
 // of +0x1b0, a CEmmyGrabSamusAttack: state 4 closes the tutorial once, states 13 and 7 reopen it),
-// shows "#CAVE_CENTRALUNIT_TUTO_CAMERA" the first time, and once input 0x200 (sound holder
+// shows "#CAVE_CENTRALUNIT_TUTO_CAMERA" the first time, and once input 0x200 (input holder
 // g_unk_7101d47340) is pressed with the autofocus aim camera active, closes it, shows
 // "#CAVE_CENTRALUNIT_TUTO_HEATING" and logs "#MLOG_TUTO_OMEGA_STREAM" (kind 2) to the game manager's
 // +0x2128. Then, with +0x190 set, runs the inner action at +0xa0 (fn_7100a5377c). Names and layouts are
@@ -37,7 +37,7 @@ struct UnkGrabAttack_b55 {
 };
 s32 fn_710050b910(UnkGrabAttack_b55* self);
 
-struct UnkSoundHolder;
+struct UnkInputHolder;
 
 struct UnkInput_b55 {
     virtual void vf_0x0();
@@ -79,9 +79,9 @@ static inline char* At(void* p, u32 off) {
     return *reinterpret_cast<char**>(reinterpret_cast<char*>(p) + off);
 }
 
-static inline UnkSoundHolder* SoundHolder() {
+static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }
@@ -126,7 +126,7 @@ void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
             g_unk_71726e1ee8 = 2;
             self->shown = true;
         }
-        auto* input = *reinterpret_cast<UnkInput_b55**>(SoundHolder());
+        auto* input = *reinterpret_cast<UnkInput_b55**>(InputHolder());
         if (!input->IsPressed(0x200, 0xfd)) {
             self->step = -1;
         } else {

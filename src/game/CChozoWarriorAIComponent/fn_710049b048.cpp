@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): while +0x149a0 is set, counts the timer at +0x1499c
-// down; while it runs the owner's timeline gets the all-flags mask, and when it runs out the warrior leaves
-// the state (+0x14999), stops two animation ids, tells the team manager when attack 0x14ae0 is current and
-// sends the animation a one. Names and layouts are placeholders.
+// down; while it runs the owner's timeline gets the mask of all timeline layers, and when it runs out the
+// warrior leaves the state (+0x14999), stops two animation ids, tells the team manager when attack 0x14ae0 is
+// current and sends the animation a one. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"

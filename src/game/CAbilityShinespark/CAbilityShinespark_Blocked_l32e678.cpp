@@ -76,7 +76,7 @@ struct UnkContact_l32e678 {
 
 struct UnkShinespark_l32e678 {
     u8 pad_0x0[0x3ac];
-    CVector3D pos;  // 0x3ac
+    CVector3D direction;  // 0x3ac
 };
 
 struct UnkShinesparkMove_l32e678 {
@@ -98,20 +98,20 @@ inline bool IsNear_l32e678(const CVector2D& a, const CVector2D& b) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput* input, const void* table,
-                   f32 target, f32 height, f32 rate) {
+void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput* contact_, const void* dir_,
+                   f32 target, f32 max_distance, f32 min_angle) {
     UnkShinespark_l32e678* self = static_cast<UnkShinespark_l32e678*>(owner);
     UnkShinesparkMove_l32e678* move = reinterpret_cast<UnkShinesparkMove_l32e678*>(motion);
-    const UnkContact_l32e678* contact = reinterpret_cast<const UnkContact_l32e678*>(input);
-    const CVector2D* dir = static_cast<const CVector2D*>(table);
+    const UnkContact_l32e678* contact = reinterpret_cast<const UnkContact_l32e678*>(contact_);
+    const CVector2D* dir = static_cast<const CVector2D*>(dir_);
 
     // The direction's side vector.
     const CVector3D up = {0.0f, 0.0f, 1.0f};
-    const CVector3D cross = Cross(self->pos, up);
+    const CVector3D cross = Cross(self->direction, up);
     const f32 inv = 1.0f / (sqrtf(cross.z * cross.z + (cross.x * cross.x + cross.y * cross.y)) + 0.0001f);
     const CVector3D side = cross * inv;
     f32 angle = acosf(fabsf(Dot(contact->normal, side)));
-    if (!(angle >= rate))
+    if (!(angle >= min_angle))
         return;
 
     UnkPolygons_l32e678* polygons = contact->owner->shape->polygons;
@@ -129,9 +129,9 @@ void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput*
 
     UnkProbePoint_l9e6684 hit = fn_71001182bc(
         reinterpret_cast<UnkStruct_0x48*>(polygon), 0.001f, UnkPlanePoint_l32e678(contact->pos),
-        UnkPlanePoint_l32e678(self->pos),
+        UnkPlanePoint_l32e678(self->direction),
         BuildTranslationMatrixFromVec3(Translation(*contact->owner->shape->GetTransform())));
-    if (fabsf(hit.x * dir->x + hit.y * dir->y - target) > height) {
+    if (fabsf(hit.x * dir->x + hit.y * dir->y - target) > max_distance) {
         move->velocity.x = 0.0f;
         move->velocity.y = 0.0f;
         move->velocity.z = 0.0f;

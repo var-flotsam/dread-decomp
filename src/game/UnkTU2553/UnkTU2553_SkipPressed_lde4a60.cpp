@@ -29,10 +29,10 @@ struct UnkInput_e4a60 {
     virtual bool IsPressed(u32 button, u32 mask);
 };
 
-static inline UnkSoundHolder* SoundHolder_e4a60() {
-    UnkSoundHolder* holder = g_unk_7101d47340;
+static inline UnkInputHolder* InputHolder_e4a60() {
+    UnkInputHolder* holder = g_unk_7101d47340;
     if (!holder) {
-        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -45,7 +45,7 @@ bool fn_7100de4a60() {
         return false;
     if (fn_7101196fd8(g_unk_7101d47330) || !fn_710118a8d0(reinterpret_cast<UnkPlacedObj*>(mode)))
         return false;
-    auto* input = *reinterpret_cast<UnkInput_e4a60**>(SoundHolder_e4a60());
+    auto* input = *reinterpret_cast<UnkInput_e4a60**>(InputHolder_e4a60());
     if (!input || !input->IsActive())
         return false;
     if (!input->IsPressed(0x20, 0xfd) && !input->IsPressed(0x10, 0xfd) && !input->IsPressed(0x40, 0xfd) &&

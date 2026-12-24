@@ -26,9 +26,9 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
     UnkCallbackSet_7101a20950_011141e8& operator=(UnkCallbackSet_7101a20950_011141e8&& other) {
         fn_710031d208(&owner, &other.owner);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         other.field_0x30 = 0;
-        fn_7100ad3588(&other.callbacks);
+        fn_7100ad3588(&other.path);
         if (base::RefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
@@ -50,7 +50,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
         const base::CountedRef* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         return *this;
     }
 
@@ -58,7 +58,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
         owner.ptr = nullptr;
         owner.Set(other.owner.ptr);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 };
 

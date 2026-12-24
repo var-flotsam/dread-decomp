@@ -10,9 +10,9 @@
 #include "game/nn/time.h"
 #include "types.h"
 
-struct UnkSoundGroup;
-struct UnkSoundHolder {
-    UnkSoundGroup* group;
+struct UnkPadInput;
+struct UnkInputHolder {
+    UnkPadInput* input;
 };
 
 template <class T, u64 Size, void (*Ctor)(T*), u32 Flags = 0x3f>
@@ -25,7 +25,7 @@ static inline T* Singleton(T*& instance) {
     return instance;
 }
 
-// The controller source the sound holder's first word points at.
+// The controller source the input holder's first word points at.
 struct UnkPadSource_le134a4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -110,7 +110,7 @@ void fn_7100e134a4(UnkLoadingPages_le134a4* self, f32 dt) {
             self->page_time -= dt;
 
             auto* pad = reinterpret_cast<UnkPadSource_le134a4*>(
-                Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340)->group);
+                Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340)->input);
             pad->Update(dt);
             if (self->count >= 2) {
                 bool next = pad->IsPressed(kButtonNext, kAnyPad);

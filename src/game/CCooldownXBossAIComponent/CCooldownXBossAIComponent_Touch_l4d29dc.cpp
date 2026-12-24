@@ -114,11 +114,11 @@ inline UnkShapesTrack_l4d29dc* Track(const UnkTrackQuery& query) {
     return reinterpret_cast<UnkShapesTrack_l4d29dc*>(query.result);
 }
 
-// The manager's object with this key's id, of the main-camera kind.
+// The manager's object with this key's id.
 inline void* FindObject(UnkGameManager* manager, const UnkShapeKey_l4d29dc* key) {
     u64 id = key->id;
-    alignas(8) u32 kind = g_unk_71727bebb8;
-    return fn_7100deba8c(manager, &id, &kind);
+    alignas(8) u32 flags = g_unk_71727bebb8;
+    return fn_7100deba8c(manager, &id, &flags);
 }
 
 // An actor's position.

@@ -33,7 +33,8 @@ using UnkUsableListeners_laa1b08 = base::DeferredSet<base::DeferredCallback<u64>
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkUsableListeners_laa1b08*,
                                                                            const u64*);
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_laa1b08() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

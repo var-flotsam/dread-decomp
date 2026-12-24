@@ -13,13 +13,13 @@
 #include "game/nn/time.h"
 #include "types.h"
 
-// The sound holder singleton (src/engine/UnkEngineStart.cpp); its first word is a sound group.
-struct UnkSoundGroup_b0183 {
+// The input holder singleton (src/engine/UnkEngineStart.cpp); its first word is the pad input object.
+struct UnkPadInput_b0183 {
     u8 unk_0x0[0x40];
     u32 field_0x40;
 };
-struct UnkSoundHolder {
-    UnkSoundGroup_b0183* group;
+struct UnkInputHolder {
+    UnkPadInput_b0183* input;
 };
 
 // Creates the object on first use: storage from the default allocator (flags 0x3f unless given),
@@ -193,7 +193,7 @@ void fn_710002be20() {
     }
 }
 
-// The next step of the machine: asks the worker for the slot of the sound holder's group. With no
+// The next step of the machine: asks the worker for the slot the pad input object names (+0x40). With no
 // slots left it ends back in state 2; otherwise the slot's events are cleared, the next request
 // (fn_710002ccfc, fn_710002d3e0) is posted and the machine goes to state 6.
 void fn_710002ad90() {
@@ -203,15 +203,15 @@ void fn_710002ad90() {
     if (machine.field_0x21c == 2) {
         next = 0x16;
     } else {
-        u32* group_word = &machine.field_0x3c;
-        *group_word = 0;
-        UnkSoundHolder* holder = Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
+        u32* slot_word = &machine.field_0x3c;
+        *slot_word = 0;
+        UnkInputHolder* holder = Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
         u32 slot;
-        if (holder->group) {
-            slot = holder->group->field_0x40;
-            *group_word = slot;
+        if (holder->input) {
+            slot = holder->input->field_0x40;
+            *slot_word = slot;
         } else {
-            slot = *group_word;
+            slot = *slot_word;
         }
         UnkUnit36Request& request = g_unk_7101d4f508;
         char* raw = Raw(request);

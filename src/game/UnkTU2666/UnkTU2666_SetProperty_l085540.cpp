@@ -37,10 +37,10 @@ struct UnkIdHash_l085540 {
 
 // The entity with that name.
 static inline UnkWeakTarget* FindEntity_l085540(UnkGameManager* manager, const CStrId& name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 key = reinterpret_cast<UnkIdHash_l085540*>(name.data)->hash;
-    alignas(8) u32 kind = kind_value;
-    return fn_7100debbc8(manager, &key, &kind);
+    alignas(8) u32 flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
 }
 
 // Stores `value` under `name` in the section `section` names, unless the blackboard is locked.

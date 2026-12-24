@@ -276,7 +276,7 @@ void fn_7100232d4c(UnkActor_7100232d4c* self, f32 dt) {
 }
 
 
-// The callback set's base-class destructor: sets the base vtable and destroys the callbacks.
+// The callback set's base-class destructor: sets the base vtable and destroys the path.
 void fn_710023b1c0(UnkCallbackBase* self) {
     self->~UnkCallbackBase();
 }
@@ -1329,16 +1329,16 @@ struct UnkIterValue_7100245dfc {
 };
 static_assert(sizeof(UnkIterValue_7100245dfc) == 0x50, "UnkIterValue_7100245dfc layout");
 
-// The set's move assignment: shares the owner, takes the flag and the callbacks, and leaves the
+// The set's move assignment: shares the owner, takes the flag and the path, and leaves the
 // source empty.
 static inline void MoveAssign(UnkCallbackSet_7101a20950& dst, UnkCallbackSet_7101a20950& src) {
     base::CountedRef* handle = reinterpret_cast<base::CountedRef*>(&src.owner);
     fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.owner), handle);
     dst.field_0x30 = src.field_0x30;
-    ErasedValueVector* callbacks = &src.callbacks;
-    fn_710023b29c(&dst.callbacks, callbacks);
+    ErasedValueVector* path = &src.path;
+    fn_710023b29c(&dst.path, path);
     src.field_0x30 = 0;
-    fn_7100ad3588(callbacks);
+    fn_7100ad3588(path);
     if (UnkRefCounted* p = src.owner) {
         if (--p->ref_count == 0)
             p->Delete();
@@ -1374,7 +1374,7 @@ struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
         handle.ptr = nullptr;
         if (state == 1) {
             {
-                UnkRefPtr fresh = fn_710023b580(&callbacks);
+                UnkRefPtr fresh = fn_710023b580(&path);
                 fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkCountedLink_b0226*>(handle.ptr)->field_0x10)
@@ -1391,8 +1391,8 @@ struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
     UnkLinkCallbackSet_b0226& operator=(UnkLinkCallbackSet_b0226&& other) {
         fn_7100234f78(&handle, &other.handle);
         state = other.state;
-        ErasedValueVector* from = &other.callbacks;
-        fn_710023b29c(&callbacks, from);
+        ErasedValueVector* from = &other.path;
+        fn_710023b29c(&path, from);
         other.state = 0;
         fn_7100ad3588(from);
         if (base::RefCounted* p = other.handle.ptr) {

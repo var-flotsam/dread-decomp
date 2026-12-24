@@ -150,9 +150,9 @@ struct UnkModes_l1898b4 {
     bool field_0xbb;
 };
 
-struct UnkSceneState_l1898b4 {
+struct UnkVideoManager_l1898b4 {
     u8 pad_0x0[0x11c];
-    f32 field_0x11c;
+    f32 brightness;
 };
 
 struct UnkMenuFlag_ovb0168 {
@@ -312,7 +312,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
     fn_7100df6c6c(g_unk_7101d47310);
     reinterpret_cast<void (*)(char*, const CRntString*)>(fn_71011867ec)(self, mode);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* holder = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -355,9 +355,9 @@ void fn_7101187000(char* self, const CRntString* mode) {
         }
         fn_71011ed018(static_cast<UnkGuiLabel*>(s_continue_label), 1);
         fn_71011ed084(s_continue_label, 1);
-        fn_71011d968c(g_unk_717271e8f8->menu, s_continue_label);
+        fn_71011d968c(g_unk_717271e8f8->root_object, s_continue_label);
         fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_continue_label),
-                      reinterpret_cast<const char32_t*>(&s_accept_death_text));
+                      s_accept_death_text);
         fn_71011cdce8(s_continue_label, false);
         fn_71011cdc30(s_continue_label, false);
         auto* view = reinterpret_cast<UnkMenuLabelView_l187000*>(s_continue_label);
@@ -391,8 +391,8 @@ void fn_7101187000(char* self, const CRntString* mode) {
         }
         fn_71011ed018(static_cast<UnkGuiLabel*>(s_quit_label), 1);
         fn_71011ed084(s_quit_label, 1);
-        fn_71011d968c(g_unk_717271e8f8->menu, s_quit_label);
-        fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_quit_label), reinterpret_cast<const char32_t*>(&s_back_death_text));
+        fn_71011d968c(g_unk_717271e8f8->root_object, s_quit_label);
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_quit_label), s_back_death_text);
         fn_71011cdce8(s_quit_label, false);
         fn_71011cdc30(s_quit_label, false);
         auto* view = reinterpret_cast<UnkMenuLabelView_l187000*>(s_quit_label);
@@ -598,17 +598,17 @@ static inline UnkModes_l1898b4* Modes() {
     return reinterpret_cast<UnkModes_l1898b4*>(g_unk_71726bc570);
 }
 
-static inline UnkStruct_0x128* Scene() {
+static inline UnkVideoManager* VideoManager() {
     if (!g_unk_7101d47320) {
-        auto* state = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
-        fn_7100ef3494(state);
-        g_unk_7101d47320 = state;
+        auto* manager = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
+        fn_7100ef3494(manager);
+        g_unk_7101d47320 = manager;
     }
     return g_unk_7101d47320;
 }
 
-static inline UnkSceneState_l1898b4* SceneState() {
-    return reinterpret_cast<UnkSceneState_l1898b4*>(Scene());
+static inline UnkVideoManager_l1898b4* VideoView() {
+    return reinterpret_cast<UnkVideoManager_l1898b4*>(VideoManager());
 }
 
 static inline void* Music() {
@@ -637,8 +637,8 @@ static void DarkenFadeScreen(UnkGuiDisplayObjectContainer* prompt) {
     }
 }
 
-// The quit step. In boss rush it shows the rewards screen; otherwise it raises the confirm prompt (setting the
-// scene and music up the first time), shows the matching label and tints the fade screen.
+// The quit step. In boss rush it shows the rewards screen; otherwise it raises the confirm prompt (starting
+// the video and music the first time), shows the matching label and tints the fade screen.
 void fn_71011898b4(UnkMenu_l18a284* self) {
     if (Modes()->field_0xb8) {
         if (!Modes()->field_0xbb) {
@@ -661,10 +661,10 @@ void fn_71011898b4(UnkMenu_l18a284* self) {
     fn_71011cdce8(prompt, true);
 
     if (self->field_0x2b8 < 0.0f) {
-        if (!fn_7100f00a24(Scene(), 0x4c)) {
-            fn_7100f003e8(Scene(), -2002);
-            fn_7100f01838(Scene(), 0x4c);
-            SceneState()->field_0x11c = 0.0f;
+        if (!fn_7100f00a24(VideoManager(), 0x4c)) {
+            fn_7100f003e8(VideoManager(), -2002);
+            fn_7100f01838(VideoManager(), 0x4c);
+            VideoView()->brightness = 0.0f;
         }
         self->field_0x2b8 = 1.5f;
         void* music = Music();
@@ -699,7 +699,7 @@ void fn_71011898b4(UnkMenu_l18a284* self) {
         else if (fn_7100dcc0c8(reinterpret_cast<char*>(modes), static_cast<u32>(-1)))
             text = &s_restart_text;
     }
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_continue_label), reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_continue_label), *text);
     DarkenFadeScreen(prompt);
 }
 

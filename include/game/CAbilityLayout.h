@@ -150,11 +150,11 @@ struct CAbilityComponent : UnkBaseComponent {
     bool field_0xd2;  // a refresh of the abilities is pending
     bool field_0xd3;
     bool field_0xd4;
-    f32 energy;  // 0xd8; -1 when there is none
+    f32 blocked_time;  // 0xd8; how long the abilities stay blocked, counted down each update; -1 for none
     u8 pad_0xdc[0x4];
     f32 timer;  // 0xe0
     u8 pad_0xe4[0x4];
-    WeakHandle* life;  // 0xe8; its target is the actor's life component
+    WeakHandle* special_energy;  // 0xe8; its target is the actor's CSpecialEnergyComponent
     u32 field_0xf0;
     base::global::CStrId field_0xf8;
     void* field_0x100;

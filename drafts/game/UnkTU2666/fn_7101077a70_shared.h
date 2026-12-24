@@ -13,14 +13,14 @@ s32 fn_71010c0270(lua_State* L, const char* fmt, ...);
 int fn_71010c0b40(lua_State* L, const char* fmt, ...);
 extern u32 g_unk_71727bebb8;
 
-// The object the game manager knows under a name (the name's CRC64 and the kind g_unk_71727bebb8).
+// The object the game manager knows under a name (the name's CRC64 and the flags g_unk_71727bebb8).
 static inline void* FindByName(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 hash;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     hash = StringCrc64(name, __builtin_strlen(name));
-    kind = kind_value;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = flags_value;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 // A string id's pool hash (the u64 at +0x30 of its entry).
@@ -29,7 +29,7 @@ struct UnkStrIdHash_b0164 {
     u64 hash;
 };
 struct UnkWeakTarget;
-UnkWeakTarget* fn_7100debbc8(UnkGameManager* manager, const u64* key, const u32* kind);
+UnkWeakTarget* fn_7100debbc8(UnkGameManager* manager, const u64* key, const u32* flags);
 
 // A handle made from a string id (fn_7100ae986c).
 struct UnkStrIdHandle_b0164 {

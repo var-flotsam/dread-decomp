@@ -44,7 +44,7 @@ struct UnkBuiltId_l375e84 {
 };
 
 s32 CStorePosInBlcAction_StoreEntityPositionInProp(UnkStorePosInBlc_l375e84* self) {
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     UnkActor* actor = self->owner;
     UnkBlcValue_l375e84 value;
     bool useTarget;
@@ -66,10 +66,10 @@ s32 CStorePosInBlcAction_StoreEntityPositionInProp(UnkStorePosInBlc_l375e84* sel
         {
             u64 key;
             UnkBuiltId_l375e84 built(*value.Str());
-            u32 kindValue = g_unk_71727bebb8;
+            u32 flagsValue = g_unk_71727bebb8;
             key = built.id.data->Key();
-            kind = kindValue;
-            found = static_cast<UnkActor*>(fn_7100deba8c(manager, &key, &kind));
+            flags = flagsValue;
+            found = static_cast<UnkActor*>(fn_7100deba8c(manager, &key, &flags));
         }
         if (found)
             actor = found;

@@ -49,10 +49,10 @@ static_assert(__builtin_offsetof(UnkList_l084430, elements) == 0x64, "elements")
 
 // The object with that name.
 inline void* FindObject(UnkGameManager* manager, const char* name) {
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 key = StringCrc64(name, strlen(name));
-    alignas(8) u32 kind = kind_value;
-    return fn_7100deba8c(manager, &key, &kind);
+    alignas(8) u32 flags = flags_value;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 // The object as a character class, or null when it is not one.

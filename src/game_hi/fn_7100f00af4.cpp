@@ -1,6 +1,6 @@
-// Starts the sound registered under an id unless it is already playing: optionally replaces its
-// file path, asks the player for an instance, names it, keeps it in the playing list and marks the
-// id as started. Returns false when disabled or when nothing could be started.
+// The video manager loads the video registered under an id unless it is loaded or playing: optionally
+// replaces its file path, asks the player for an instance, names it, keeps it in the list of loaded ones
+// (+0x50) and marks the id as started. Returns false when disabled or when nothing could be loaded.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkPathKey.h"
@@ -82,7 +82,7 @@ struct UnkHashNode_f00af4 {
     UnkHashNode_f00af4* next;
 };
 
-struct UnkStruct_0x128 {
+struct UnkVideoManager {
     u8 pad_0x0[0x10];
     UnkHashNode_f00af4** buckets;
     u32 field_0x18;
@@ -122,7 +122,7 @@ struct UnkStruct_0x128 {
 // NON_MATCHING(minor): when the started instance is null after the name release, the original
 // skips re-storing the (still null) node pointer and re-tests the null flag before the second
 // release; ours stores it anyway (stp) and threads the second test. Same behaviour.
-bool fn_7100f00af4(UnkStruct_0x128* self, u32 id, UnkPathId* path, bool flag) {
+bool fn_7100f00af4(UnkVideoManager* self, u32 id, UnkPathId* path, bool flag) {
     if (!self->field_0x122)
         return false;
     if (self->field_0x50.Find(id))

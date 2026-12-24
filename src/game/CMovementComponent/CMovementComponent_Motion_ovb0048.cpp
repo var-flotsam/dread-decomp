@@ -508,13 +508,13 @@ bool CMovementComponent_HasOppositeSignToNamedEntity(UnkObj_71010d3508* obj, con
     UnkGameManager* manager = g_unk_7101d47310;
     UnkFoundEntity_ovb0048* entity;
     u64 key;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     {
         UnkBuiltStrId_ovb0048 built(name);
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         key = reinterpret_cast<UnkNameData_ovb0048*>(built.id.data)->hash;
-        kind = kind_value;
-        entity = reinterpret_cast<UnkFoundEntity_ovb0048*>(fn_7100debbc8(manager, &key, &kind));
+        flags = flags_value;
+        entity = reinterpret_cast<UnkFoundEntity_ovb0048*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity || !entity->field_0x1f0)
         return false;

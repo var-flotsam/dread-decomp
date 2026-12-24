@@ -80,7 +80,8 @@ void CBeamBoxComponent_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717272e548, &g_unk_717272e410);
     fn_710009ec00(&g_unk_717272e549, refl_TypeOf<fn_71008a57c8>());
-    InitVector(AsUnk(&g_type_CRntVector_SBeamBoxActivatable), "base::global::CRntVector<SBeamBoxActivatable>", fn_71008a58a4);
+    InitCollection(AsUnk(&g_type_CRntVector_SBeamBoxActivatable),
+                   "base::global::CRntVector<SBeamBoxActivatable>", fn_71008a58a4);
     fn_710009ec00(&g_unk_717272e6c0, &g_type_CRntVector_SBeamBoxActivatable);
     fn_71008a5a9c();
     fn_710009ec00(&g_unk_717272e6c1, &tu.type);

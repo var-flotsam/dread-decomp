@@ -62,7 +62,7 @@ void CActorComponent_InitStatics() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_717269f808, &g_unk_717269f6d0);
     fn_710009ec00(&g_unk_717269f809, fn_710024f2e8());
-    InitVector(&g_unk_717269f810,
+    InitCollection(&g_unk_717269f810,
                "base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>",
                fn_710024f3c4);
     fn_710009ec00(&g_unk_717269f980, &g_unk_717269f810);

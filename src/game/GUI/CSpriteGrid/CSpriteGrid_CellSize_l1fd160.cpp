@@ -65,12 +65,12 @@ UnkGridSize_ovb0043 fn_71011fd160(UnkSpriteGrid_ovb0043* self) {
     UnkGridSize_ovb0043 result(-1.0f, -1.0f);
     UnkGridSize_ovb0043 cell(-1.0f, -1.0f);
     UnkGuiObjectState* state = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self));
-    if (self->field_0x190 && state->frame != 0x7fffffff) {
+    if (self->field_0x190 && state->stage_key != 0x7fffffff) {
         UnkSpriteGridModel_ovb0043* model = self->model;
         u32 width = model->texture->width;
         u32 height = model->texture->height;
         if (width != 0 && height != 0) {
-            GetScaledTextureSize(&cell, model, width, height, state->frame);
+            GetScaledTextureSize(&cell, model, width, height, state->stage_key);
             if (cell.x >= 0.0f && cell.y >= 0.0f)
                 result = fn_71011cf214(self, &cell);
         }

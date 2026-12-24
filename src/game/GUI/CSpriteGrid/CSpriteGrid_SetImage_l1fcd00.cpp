@@ -92,7 +92,7 @@ void fn_71011fcd00(UnkSpriteGrid_l1fcd00* self, const CStrId& id) {
     if (id.data == &g_string_pool->empty) {
         if (self->field_0x190) {
             UnkGuiObjectState* state = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self));
-            const u32 frame = state->frame;
+            const u32 frame = state->stage_key;
             fn_71011bab90(g_unk_717271e8f8, self->field_0x190, frame);
             self->field_0x190 = nullptr;
         }

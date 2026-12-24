@@ -135,7 +135,7 @@ bool fn_7101190fa4(UnkMainMenu_ovb0186* self, void* arg) {
             fn_71011cf364(popup, -1);
             (*reinterpret_cast<void (***)(UnkGuiDisplayObject*, s32, bool)>(popup))[0x78 / 8](popup, -2000, true);
             fn_71011cde44(popup, 2);
-            fn_71011d968c(g_unk_717271e8f8->menu, popup);
+            fn_71011d968c(g_unk_717271e8f8->root_object, popup);
             fn_7100e02fdc(reinterpret_cast<UnkHandleOwner_0x2280*>(g_unk_7101d47310),
                           reinterpret_cast<UnkWeakTarget*>(popup));
         }

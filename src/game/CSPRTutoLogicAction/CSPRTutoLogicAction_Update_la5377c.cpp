@@ -163,9 +163,9 @@ static inline UnkTutorialComposition* Tutorial() {
     return ref ? ref->object : nullptr;
 }
 
-static inline UnkSoundHolder* SoundHolder() {
+static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }
@@ -247,7 +247,7 @@ void fn_7100a5377c(UnkSPBInner_b55* action, void* arg) {
         self->shown = true;
     }
 
-    auto* input = *reinterpret_cast<UnkInput_la5377c**>(SoundHolder());
+    auto* input = *reinterpret_cast<UnkInput_la5377c**>(InputHolder());
     if (!input->IsPressed(0x200, 0xfd)) {
         self->step = -1;
         return;

@@ -1,8 +1,8 @@
-// Per-TU static initialisers (unguarded; destructors registered with fn_7100000250, the
-// __cxa_atexit stub). Each TU first builds the same header data (a word and the "binaries" and
-// "sources" ids), then registers its reflected types: a class or enum type built from its name
-// (destroyed at exit) and noted in the TU's registry flags, and for enums a pair of converter
-// records (to and from the integer type) registered with fn_71000a16c4.
+// Per-TU static initialisers (unguarded; the destructors go to fn_7100000250, the __cxa_atexit stub, which
+// registers none). Each TU first builds the same header data (a word and the "binaries" and "sources" ids),
+// then its reflected types: a class or enum type built from its name and linked into the global list of types
+// (fn_710009ec00, which does not read the byte it is given), and for enums a pair of converter records (to
+// and from the integer type) registered with fn_71000a16c4.
 #include "base/UnkLoadingScreenData.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkClassGetters.h"

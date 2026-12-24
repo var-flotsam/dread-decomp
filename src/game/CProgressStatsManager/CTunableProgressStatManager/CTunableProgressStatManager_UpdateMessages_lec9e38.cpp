@@ -8,7 +8,7 @@
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkSingleton2595_b0225.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU223.h"
 #include "game/UnkTU2571.h"
@@ -18,12 +18,12 @@
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
-struct UnkStruct_0x128_f020d4;
-void fn_7100f020d4(UnkStruct_0x128_f020d4* self, u32 id);
+struct UnkVideoManager_f020d4;
+void fn_7100f020d4(UnkVideoManager_f020d4* self, u32 id);
 struct UnkLabelFontView_b0035;
 u32 fn_71011ef554(UnkLabelFontView_b0035* self);  // The label's line count.
-struct UnkMusicStep_lec9b60;
-void fn_7100ec9b60(UnkMusicStep_lec9b60* self);
+struct UnkVideoStep_lec9b60;
+void fn_7100ec9b60(UnkVideoStep_lec9b60* self);
 
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
@@ -36,7 +36,7 @@ static inline T* Singleton(T*& instance) {
     return p;
 }
 
-// The controller source the sound holder's first word points at.
+// The controller source the input holder's first word points at.
 struct UnkPadSource_lec9e38 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -48,11 +48,11 @@ struct UnkPadSource_lec9e38 {
     virtual bool IsPressed(u32 button, u32 pad);
 };
 
-// An entry: a sound's id, then its text.
+// An entry: a video's id, then its caption's text id.
 struct UnkMessage_lec9e38 {
-    u32 sound;
+    u32 video;
     f32 duration;
-    char32_t text[1];  // 0x8
+    base::global::CStrId text;  // 0x8
 };
 
 struct UnkBackgroundRender_lec9e38 {
@@ -131,11 +131,11 @@ void fn_7100ec9e38(UnkSingleton2595_b0225* singleton, f32 dt) {
         return;
 
     auto* pad = reinterpret_cast<UnkPadSource_lec9e38*>(
-        Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340)->group);
+        Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340)->input);
     const bool pressed = pad->IsPressed(0x400, kAnyPad) || pad->IsPressed(1, kAnyPad) ||
                          pad->IsPressed(0x800, kAnyPad) || pad->IsPressed(2, kAnyPad);
 
-    auto* list = reinterpret_cast<UnkMusicList_b0166*>(self);
+    auto* list = reinterpret_cast<UnkVideoList_b0166*>(self);
     auto* message = reinterpret_cast<UnkMessage_lec9e38*>(fn_7100ec9780(list, self->index));
     self->time_left -= dt;
     switch (self->state) {
@@ -169,16 +169,17 @@ void fn_7100ec9e38(UnkSingleton2595_b0225* singleton, f32 dt) {
         break;
     case kFadeInText:
         if (self->fade_time <= 0.151515156f) {
-            fn_7100f020d4(reinterpret_cast<UnkStruct_0x128_f020d4*>(
-                              Singleton<UnkStruct_0x128, 0x150, fn_7100ef3494>(g_unk_7101d47320)),
-                          message->sound);
+            fn_7100f020d4(reinterpret_cast<UnkVideoManager_f020d4*>(
+                              Singleton<UnkVideoManager, 0x150, fn_7100ef3494>(g_unk_7101d47320)),
+                          message->video);
         }
         self->ShowBackground(true);
         if (self->fade_time > 0.0f) {
             self->fade_time = NotNegative(self->fade_time - dt);
             const f32 fade = NotNegative(self->fade_time / kFadeDuration);
             if (self->index == 0 ||
-                reinterpret_cast<UnkMessage_lec9e38*>(fn_7100ec9780(list, self->index - 1))->sound != message->sound)
+                reinterpret_cast<UnkMessage_lec9e38*>(fn_7100ec9780(list,
+                                                                    self->index - 1))->video != message->video)
                 self->SetBackgroundAlpha((1.0f - fade) * kBackgroundAlpha);
             SetWhite(self->label, 1.0f - fade);
         } else {
@@ -229,7 +230,8 @@ void fn_7100ec9e38(UnkSingleton2595_b0225* singleton, f32 dt) {
             self->fade_time = NotNegative(self->fade_time - dt);
             const f32 alpha = NotNegative(self->fade_time / kFadeDuration);
             if (self->index >= self->count - 1 ||
-                reinterpret_cast<UnkMessage_lec9e38*>(fn_7100ec9780(list, self->index + 1))->sound != message->sound)
+                reinterpret_cast<UnkMessage_lec9e38*>(fn_7100ec9780(list,
+                                                                    self->index + 1))->video != message->video)
                 self->SetBackgroundAlpha((2.0f - alpha) * kBackgroundAlpha);
             SetWhite(self->label, alpha);
             fn_71011cfba8(self->arrow, alpha);
@@ -239,7 +241,7 @@ void fn_7100ec9e38(UnkSingleton2595_b0225* singleton, f32 dt) {
         break;
     case kNext:
         self->ShowBackground(true);
-        fn_7100ec9b60(reinterpret_cast<UnkMusicStep_lec9b60*>(self));
+        fn_7100ec9b60(reinterpret_cast<UnkVideoStep_lec9b60*>(self));
         break;
     }
 }

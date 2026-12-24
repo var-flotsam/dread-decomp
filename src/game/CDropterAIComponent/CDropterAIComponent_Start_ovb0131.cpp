@@ -1,12 +1,12 @@
-// CDropterAIComponent's unit (tools/tu_map.py unit 780): after fn_7100369d80, when the flag at +0x50c of
-// the block's object is set and the block's +0x128 flag is still clear, claims a fixed effect hash in the
-// owner's (+0x30) effect list (+0x280) and sets the timeline (+0x2e8) id g_unk_7101649cd8 to the all-flags
-// mask; then sets the +0x128 flag and runs fn_71004ee590. fn_71004ee750 handles a hit: unless the target
+// CDropterAIComponent's unit (tools/tu_map.py unit 780): after fn_7100369d80, when the flag at +0x50c of the
+// block's object is set and the block's +0x128 flag is still clear, claims a fixed effect hash in the owner's
+// (+0x30) effect list (+0x280) and sets the timeline (+0x2e8) id g_unk_7101649cd8 to the mask of all timeline
+// layers; then sets the +0x128 flag and runs fn_71004ee590. fn_71004ee750 handles a hit: unless the target
 // flag is clear, the hit has one of the flags 0x2008040 or the +0x128 flag is set (then the base handler
-// fn_710110cca4 takes it), it stores "bIsDying" in the blackboard section g_unk_71726b7cb8 (as
-// SetSectionBool in src/game/CActionSwitcherComponent/CActionSwitcherComponent_b48.cpp), turns the actor
-// upright about its y angle (vtable slot 0xd8), switches the +0x1d0 object on (slot 0x168), marks the
-// block and the message and runs fn_71004ec714. Names and layouts are placeholders.
+// fn_710110cca4 takes it), it stores "bIsDying" in the blackboard section g_unk_71726b7cb8 (as SetSectionBool
+// in src/game/CActionSwitcherComponent/CActionSwitcherComponent_b48.cpp), turns the actor upright about its y
+// angle (vtable slot 0xd8), switches the +0x1d0 object on (slot 0x168), marks the block and the message and
+// runs fn_71004ec714. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

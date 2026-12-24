@@ -1,10 +1,10 @@
 // CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py): clearing the word at +0x2ec and setting the owner's
-// (+0x8) timeline (+0x2e8) value for the id g_unk_7101649b18 to the all-bits mask (fn_71004c8330); the same for
-// the id g_unk_7101649b08 after clearing +0x2e0, then an effect from the model manager placed at +0x2f0
-// (rotation 0, scale 1), enabled, looping at speed -1 and kept at +0x320 (fn_71004c7d10); and the attack's
-// destructor (fn_71004c86cc: the vtable, the listener at +0x328 (game_5821e4/CAttackDtor.h), four value
-// holders from +0x270 down to +0x120, the member at +0x68, then CAttack's destructor). Names and layouts are
-// placeholders.
+// (+0x8) timeline (+0x2e8) value for the id g_unk_7101649b18 to the mask of all timeline layers
+// (fn_71004c8330); the same for the id g_unk_7101649b08 after clearing +0x2e0, then an effect from the model
+// manager placed at +0x2f0 (rotation 0, scale 1), enabled, looping at speed -1 and kept at +0x320
+// (fn_71004c7d10); and the attack's destructor (fn_71004c86cc: the vtable, the listener at +0x328
+// (game_5821e4/CAttackDtor.h), four value holders from +0x270 down to +0x120, the member at +0x68, then
+// CAttack's destructor). Names and layouts are placeholders.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"

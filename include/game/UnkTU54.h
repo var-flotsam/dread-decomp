@@ -3,6 +3,8 @@
 // UnkTU54: functions of this translation unit that other files call (tools/tu_map.py unit 54,
 // 0x71000769f0-0x710007b430). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 #include "base/math/Vector3.h"

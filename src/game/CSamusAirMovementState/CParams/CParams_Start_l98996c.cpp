@@ -22,7 +22,8 @@ bool fn_710098abc0(UnkAirState_l989278* self, const UnkAirWords_B71a6* words, Un
 extern void* g_unk_7101a22c88[];
 extern const base::math::CVector2D g_unk_710164b334 __attribute__((visibility("hidden")));
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_l98996c() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

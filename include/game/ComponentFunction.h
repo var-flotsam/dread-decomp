@@ -5,8 +5,8 @@
 // or reset. mercury-engine-data-structures reads the same record from a character class file (each
 // component's "functions": a name, two flags and the parameters by name), which gives the members `name`
 // and `params`; the class's name and the other members' names are inferred. Read from the file by
-// fn_71011ad60c (in CCharClassComponent's unit), made empty by fn_71011ad29c and destroyed by fn_71011ad580
-// (src/game/UnkTU2742/UnkTU2742_CharEntry_ovb0216.cpp).
+// fn_71011ad60c (unit 2742), made empty by fn_71011ad29c (CCharClassComponent's unit, 2741) and destroyed by
+// fn_71011ad580 (src/game/UnkTU2742/UnkTU2742_CharEntry_ovb0216.cpp).
 #include "base/global/CStrId.h"
 #include "game/ComponentMessage.h"
 #include "types.h"

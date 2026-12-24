@@ -46,7 +46,7 @@ void fn_7100b921e0(UnkPractice_7100b921e0* self) {
     UnkGuiRoot* root = g_unk_717271e8f8;
     self->composition = fn_71011b69d8(root, CRntString("bossrushresults")).Get();
     UnkGuiObj*& composition = self->composition;
-    fn_71011d968c(g_unk_717271e8f8->menu, composition);
+    fn_71011d968c(g_unk_717271e8f8->root_object, composition);
     fn_71011cdce8(composition, 1);
     fn_71011cf2a4(composition, 1);
     fn_71011cde44(composition, 2);
@@ -85,7 +85,7 @@ void fn_7100b921e0(UnkPractice_7100b921e0* self) {
                                                 : "#GUI_BOSSRUSH_BOSSRUSH_PRACTICE_TITLE"));
     s32 boss = stats->field_0x100;
     fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->times_defeated),
-                  reinterpret_cast<const char32_t*>(&fn_7100af4650(boss, false)));
+                  fn_7100af4650(boss, false));
     fn_71011ed084(self->times_defeated, 0);
     {
         UnkVec2f offset = {0.035f, -0.3f};

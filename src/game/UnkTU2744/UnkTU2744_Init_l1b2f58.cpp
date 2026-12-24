@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI manager's set-up. It builds its root display object,
 // adds the four named render layers and a fifth one, clears its focus state, copies two values from
-// the sound group, registers itself with the item list and runs the Lua script.
+// the pad input object, registers itself with the item list and runs the Lua script.
 // Names and layouts are placeholders.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -12,7 +12,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
-#include "game/UnkSoundHolder.h"
+#include "game/UnkInputHolder.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2669.h"
@@ -42,7 +42,7 @@ struct UnkGuiScreen_b0209;
 void fn_71011b33cc(UnkGuiScreen_b0209* self);
 void fn_71011b350c(UnkGuiScreen_b0209* self);
 
-struct UnkSoundGroup {
+struct UnkPadInput {
     u8 pad_0x0[0xc];
     u32 field_0xc;
     u32 field_0x10;
@@ -134,13 +134,13 @@ void fn_71011b2f58(UnkGuiRoot* root_object) {
     self->field_0x258 = false;
 
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* p = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }
-    UnkSoundGroup* group = reinterpret_cast<UnkSoundGroup*>(g_unk_7101d47340->group);
-    self->field_0xd5c = group->field_0xc;
-    self->field_0xd60 = group->field_0x10;
+    UnkPadInput* input = reinterpret_cast<UnkPadInput*>(g_unk_7101d47340->input);
+    self->field_0xd5c = input->field_0xc;
+    self->field_0xd60 = input->field_0x10;
 
     if (!g_unk_7172729910) {
         void* p = AllocateObject(0x2208, 0x3f);

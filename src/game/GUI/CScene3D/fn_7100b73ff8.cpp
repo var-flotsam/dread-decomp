@@ -53,24 +53,25 @@ void fn_7100b73624(UnkGuiScreen* self) {
         return;
     if (!self->field_0x120)
         return;
-    if (state->frame == 0x7fffffff)
+    if (state->stage_key == 0x7fffffff)
         return;
 
     // The parent's layer gives the area the scene's own viewport sits in.
     UnkViewport_b73624 parent_viewport;
     UnkGuiObjectState* parent_state = fn_71011cde14(self->field_0x120);
-    fn_7100219bd4(g_unk_7101d47300, &parent_viewport, parent_state->frame);
+    fn_7100219bd4(g_unk_7101d47300, &parent_viewport, parent_state->stage_key);
 
     UnkViewport_b73624 viewport;
-    UnkLabelVec2 pos = fn_71011b80b8(parent_state->frame, fn_71011f6344(&state->field_0x0));
-    UnkLabelVec2 size = fn_71011b80b8(parent_state->frame, UnkLabelVec2(state->field_0x14.x * state->field_0x1c.x,
-                                                                        state->field_0x14.y * state->field_0x1c.y));
+    UnkLabelVec2 pos = fn_71011b80b8(parent_state->stage_key, fn_71011f6344(&state->field_0x0));
+    UnkLabelVec2 size = fn_71011b80b8(parent_state->stage_key,
+                                      UnkLabelVec2(state->field_0x14.x * state->field_0x1c.x,
+                                                   state->field_0x14.y * state->field_0x1c.y));
     viewport.x = parent_viewport.x + (s32)(pos.x + 0.5f);
     viewport.y = parent_viewport.y + (s32)(pos.y + 0.5f);
     viewport.width = (s32)(size.x + 0.5f);
     viewport.height = (s32)(size.y + 0.5f);
-    fn_7100219c30(g_unk_7101d47300, &viewport, state->frame);
-    fn_7100219da4(g_unk_7101d47300, false, true, state->frame);
+    fn_7100219c30(g_unk_7101d47300, &viewport, state->stage_key);
+    fn_7100219da4(g_unk_7101d47300, false, true, state->stage_key);
 }
 
 void fn_7100b73ff8(UnkGuiScreen* self, UnkGuiEvent_b73ff8* event) {

@@ -91,7 +91,7 @@ static inline void Advance(UnkEntityBuckets* self, UnkBucketEntity* entity, f32 
     if (entity->field_0x1b4) {
         f32 time = TimeFactor(entity) * dt + entity->field_0x3a8;
         f32 limit = self->limit;
-        fn_7100d7b1c0(entity, 0, limit < time ? limit : time);
+        fn_7100d7b1c0(entity, false, limit < time ? limit : time);
     }
 }
 

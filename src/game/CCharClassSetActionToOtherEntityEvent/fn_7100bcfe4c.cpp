@@ -51,15 +51,15 @@ static inline bool IsAttackOnActor(UnkOtherActionActor& actor, UnkSetActionToOth
 void CCharClassSetActionToOtherEntityEvent_ApplyActionToEntityWithProbability(UnkSetActionToOtherEntityEvent* self) {
     if (fn_7100deac04(g_unk_7101d47310))
         return;
-    alignas(8) u32 kind;
+    alignas(8) u32 flags;
     UnkOtherActionActor* actor;
     {
         UnkGameManager* manager = g_unk_7101d47310;
-        u32 kind_value = g_unk_71727bebb8;
+        u32 flags_value = g_unk_71727bebb8;
         UnkOtherEntityRef* entity = self->entity;
         u64 key = entity->key;
-        kind = kind_value;
-        actor = reinterpret_cast<UnkOtherActionActor*>(fn_7100debbc8(manager, &key, &kind));
+        flags = flags_value;
+        actor = reinterpret_cast<UnkOtherActionActor*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!actor)
         return;

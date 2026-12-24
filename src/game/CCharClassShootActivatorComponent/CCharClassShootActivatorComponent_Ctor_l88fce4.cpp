@@ -21,10 +21,10 @@ struct UnkLifeComponent_A5_b71;
 
 u32 fn_7100896404();
 
-// A callback set's base: its vtable, an owned array of callbacks and a count.
+// A callback set's base: its vtable, an owned array (the path) and a count.
 struct UnkShootSetBase_l88fce4 {
     char* vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkShootSetBase_l88fce4()

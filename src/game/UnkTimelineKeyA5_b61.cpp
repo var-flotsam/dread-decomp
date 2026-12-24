@@ -1,8 +1,8 @@
-// Components that give their owner's timeline (owner +0x30, timeline +0x2e8) a key with the all-flags
-// mask and no delay, unless it already holds it (fn_7100a2cfe8): one key passed in
+// Components that give their owner's timeline (owner +0x30, timeline +0x2e8) a key with the mask of all
+// timeline layers and no delay, unless it already holds it (fn_7100a2cfe8): one key passed in
 // (CDoorLifeComponent's unit) or one of two fixed hashes picked by a flag (CCharClassLavaPoolComponent's
-// unit); CCharClassWaterPoolComponent's unit picks one of two keys reached through the GOT and sets
-// it without the test. Names are placeholders.
+// unit); CCharClassWaterPoolComponent's unit picks one of two keys reached through the GOT and sets it
+// without the test. Names are placeholders.
 #include "../game_s2/UnkSpitSend.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkDestructors.h"

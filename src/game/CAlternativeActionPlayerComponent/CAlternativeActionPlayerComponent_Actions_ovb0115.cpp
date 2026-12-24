@@ -175,8 +175,8 @@ struct UnkAltNamedRequest_ovb0115 {
     u64 action;
     ActionBlendTime time;  // 0x8
     AnimTimeRef start;     // 0x18
-    u32 insertFlags;      // 0x24
-    u32 mask;             // 0x28
+    u32 insertFlags;       // 0x24
+    u32 layers;           // 0x28
     u8 pad_0x2c[4];
     union {
         CStrId name;  // 0x30
@@ -208,12 +208,12 @@ __attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const
                    AnimTimeRef start) {
     u64 id = name.data->Key();
     u32 f = flags.value;
-    u32 mask = base::global::timeline::AllLayers().bits;
+    u32 layers = base::global::timeline::AllLayers().bits;
     self->action = id;
     self->time = time;
     self->start = start;
     self->insertFlags = f;
-    self->mask = mask;
+    self->layers = layers;
     self->name.data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

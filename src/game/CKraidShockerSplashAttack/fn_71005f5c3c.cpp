@@ -78,7 +78,7 @@ struct UnkSplashAttack_l5f5c3c {
 };
 
 void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
-    alignas(8) u32 flags;  // the kind the player is looked up with
+    alignas(8) u32 flags;  // the flags the player is looked up with
     UnkActorDefFactory* factory = g_unk_71726a0220;
     UnkSplashName_l5f5c3c* name = reinterpret_cast<UnkSplashName_l5f5c3c*>(g_unk_71726f3018.data);
     ++name->use_count;

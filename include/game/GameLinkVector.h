@@ -7,6 +7,8 @@
 // 0x28 bytes, CRntVector's size: CCentralUnitComponent's tEmmyForbiddenShapes and tEmmyPhase2DeactivatedActors,
 // for example), and base::global::CRntVector<CGameLink<CSpawnPointComponent>> (CSpawnGroupComponent's
 // vectSpawnPoints). A member of any needs no more of the linked class than its name.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/global/CRntVector.h"
 #include "game/CGameLink.h"
 

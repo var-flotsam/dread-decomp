@@ -177,10 +177,10 @@ void CModel3D_ResetDefaultsWithCustomCharClass(UnkGuiModel3D_ovb0109* self) {
 void fn_71011f4350(UnkGuiModel3D_ovb0109* self, f32 dt) {
     fn_71011cdfa8(Display(self), dt);
     UnkGuiObjectState* state = fn_71011cde14(Display(self));
-    if (!state->field_0x3c || state->frame == 0x7fffffff || !self->entity)
+    if (!state->field_0x3c || state->stage_key == 0x7fffffff || !self->entity)
         return;
     fn_7100d7b068(dt, reinterpret_cast<UnkEntityUpd_b0220*>(self->entity), false);
-    fn_7100d7b1c0(self->entity, 0, dt);
+    fn_7100d7b1c0(self->entity, false, dt);
     f32 speed = self->spin_speed;
     if (__builtin_fabsf(speed) > 1.1920929e-07f)
         self->angle = speed * dt + self->angle;
@@ -214,7 +214,7 @@ void fn_71011f46a0(UnkGuiModel3D_ovb0109* self) {
         fn_7100debc28(g_unk_7101d47310, reinterpret_cast<UnkRemovedValue_b60*>(self->entity));
     reinterpret_cast<UnkModelScene_ovb0109*>(g_unk_7101d47318)->vf_0x38(0, 0);
     UnkGuiObjectState* state = fn_71011cde14(Display(self));
-    if (state->frame == 0x7fffffff)
+    if (state->stage_key == 0x7fffffff)
         return;
     switch (self->mode) {
     case 0:
@@ -227,7 +227,7 @@ void fn_71011f46a0(UnkGuiModel3D_ovb0109* self) {
                 fn_7100dea8d0(g_unk_7101d47310, "Model3DMainEntity", self->char_class.ptr, false)));
             fn_71002324f0(self->entity);
             UnkModelUpdaterView_ovb0109* updater = self->entity->updater;
-            updater->frame = state->frame;
+            updater->frame = state->stage_key;
             fn_7101171a08(reinterpret_cast<UnkModelUpdater_ovb0032*>(updater), &self->model_path,
                           &g_empty_rnt_string);
             fn_71002325f8(self->entity);

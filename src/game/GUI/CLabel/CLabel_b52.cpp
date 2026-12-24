@@ -30,7 +30,8 @@ static inline UnkGuiObjectState* State(UnkLabelFontView_b52* self) {
 // The font the label's path names, looked up once in the GUI root's cache (the lookup takes the path
 // as a second argument). Null while the label has no frame or no path.
 static inline void* Font(UnkLabelFontView_b52* self) {
-    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_string_pool->empty) {
+    if (!self->font && State(self)->stage_key != 0x7fffffff &&
+        self->font_path.data != &g_string_pool->empty) {
         auto lookup = reinterpret_cast<void* (*)(UnkGuiRoot*, const base::UnkStrIdMember*)>(CGUIManager_GetOrLoadCachedByPath);
         self->font = lookup(g_unk_717271e8f8, &self->font_path);
     }
@@ -43,7 +44,7 @@ s32 CLabel_GetVisibleLineCount(UnkLabelFontView_b52* self) {
     if (self->lines >= 0)
         return self->lines;
     UnkGuiObjectState* state = State(self);
-    if (state->frame == 0x7fffffff)
+    if (state->stage_key == 0x7fffffff)
         return 1;
     void* font = Font(self);
     if (!font)
@@ -53,7 +54,7 @@ s32 CLabel_GetVisibleLineCount(UnkLabelFontView_b52* self) {
         height = fn_71001479dc(font, 0x20);
     if (height == 0)
         return 1;
-    UnkLabelVec2 size = fn_71011b800c(g_unk_717271e8f8, state->frame,
+    UnkLabelVec2 size = fn_71011b800c(g_unk_717271e8f8, state->stage_key,
                                       &state->field_0x14);
     u32 n = (u32)floorf(size.y / (f32)(u32)height);
     return n ? n : 1;

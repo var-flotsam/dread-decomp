@@ -146,7 +146,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
         fn_71011cdce8(self->field_0x130, false);
         fn_71011cdc30(self->field_0x130, false);
         fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->field_0x130),
-                      reinterpret_cast<const char32_t*>(fn_7100ddb6b0(self->field_0xd0, false)));
+                      *reinterpret_cast<const base::global::CStrId*>(fn_7100ddb6b0(self->field_0xd0, false)));
         fn_71011cdce8(self->field_0x130, true);
         fn_71011cdc30(self->field_0x130, true);
     }

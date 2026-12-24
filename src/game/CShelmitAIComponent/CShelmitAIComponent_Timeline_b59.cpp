@@ -1,6 +1,6 @@
 // CShelmitAIComponent's unit (tools/tu_map.py): two timeline setters with one body. When there is an
 // owner (+0x30) with a timeline (+0x2e8), each sets its own fixed id (g_unk_710164a720 or
-// g_unk_710164a728) to the all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// g_unk_710164a728) to the mask of all timeline layers (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CShelmitAIComponent.h"

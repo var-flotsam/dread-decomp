@@ -11,11 +11,11 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-// The part every callback set shares: its vtable (the base's while this part is built), the callbacks and a
+// The part every callback set shares: its vtable (the base's while this part is built), the path and a
 // state.
 struct UnkGrownSetBase {
     void** vtable;
-    OwnedErasedValueVector callbacks;
+    OwnedErasedValueVector path;
     u32 field_0x30;
 
     UnkGrownSetBase() : vtable(&g_unk_7101a20998[2]), field_0x30(0) {}

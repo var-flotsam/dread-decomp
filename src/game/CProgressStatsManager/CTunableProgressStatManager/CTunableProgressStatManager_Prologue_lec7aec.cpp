@@ -206,7 +206,7 @@ void fn_7100ec7aec(UnkPrologue_lec7aec* self) {
             Setup(root, label, name);
         self->text = label;
     }
-    fn_71011d968c(g_unk_717271e8f8->menu, self->text);
+    fn_71011d968c(g_unk_717271e8f8->root_object, self->text);
     fn_71011cdce8(self->text, true);
     fn_71011cdc30(self->text, true);
     fn_71011d0088(self->text, false);
@@ -230,7 +230,7 @@ void fn_7100ec7aec(UnkPrologue_lec7aec* self) {
             Setup(root, label, name);
         self->arrow = label;
     }
-    fn_71011d968c(g_unk_717271e8f8->menu, self->arrow);
+    fn_71011d968c(g_unk_717271e8f8->root_object, self->arrow);
     fn_71011d0088(self->arrow, true);
     SetFont(self->arrow);
     fn_71011ed018(self->arrow, 1);

@@ -1,14 +1,16 @@
 #pragma once
 
-// The request CBigkranXSpitAttack's functions send to the sub-object at +0x220 of their owner
-// (fn_7101176690): a mode, two global descriptors and the mask of all timeline layers, whose statics are guarded.
+// Starts an action on a track of an animation component (an actor's +0x220) with mode 0, the default blend
+// time, the action's first frame and all timeline layers (fn_7101176690).
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-// Sends a request with mode 0 under the two ids.
+// `hash` is the action, `kind` the track.
 inline void UnkSpitSend(void* target, u64 hash, u64 kind) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;

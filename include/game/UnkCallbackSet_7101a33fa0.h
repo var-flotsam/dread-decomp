@@ -22,7 +22,7 @@ struct UnkCallbackSet_7101a33fa0 : UnkCallbackBase {  // vtable g_unk_7101a33fa0
         owner.ptr = nullptr;
         owner.Set(other.owner.ptr);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 
     UnkCallbackSet_7101a33fa0(UnkCallbackSet_7101a33fa0&& other);  // fn_71007b1928
@@ -38,7 +38,7 @@ struct UnkCallbackSet_7101a33fa0 : UnkCallbackBase {  // vtable g_unk_7101a33fa0
         const base::CountedRef* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         return *this;
     }
 
@@ -46,9 +46,9 @@ struct UnkCallbackSet_7101a33fa0 : UnkCallbackBase {  // vtable g_unk_7101a33fa0
     __attribute__((always_inline)) UnkCallbackSet_7101a33fa0& operator=(UnkCallbackSet_7101a33fa0&& other) {
         fn_710031d208(&owner, &other.owner);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         other.field_0x30 = 0;
-        fn_7100ad3588(&other.callbacks);
+        fn_7100ad3588(&other.path);
         if (base::RefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();

@@ -42,7 +42,7 @@ struct UnkSceneState_lb73750 {
     f32 scale;  // 0x1c
     u8 pad_0x20[0x14];
     f32 alpha;    // 0x34
-    s32 frame;    // 0x38: 0x7fffffff for none
+    s32 stage_key;    // 0x38: 0x7fffffff for none
     bool active;  // 0x3c
     bool shown;   // 0x3d
 
@@ -262,10 +262,10 @@ static inline void EaseAngle(f32& value, const f32& target, const f32& speed, f3
 void fn_7100b73750(UnkGuiScreen* scene) {
     UnkScene3D_lb73750* self = reinterpret_cast<UnkScene3D_lb73750*>(scene);
     UnkSceneState_lb73750* state = reinterpret_cast<UnkSceneState_lb73750*>(fn_71011cde14(self));
-    if (state->frame == 0x7fffffff)
+    if (state->stage_key == 0x7fffffff)
         return;
     UnkSceneCamera_lb73750* camera =
-        reinterpret_cast<UnkSceneFrame_lb73750*>(fn_71011b7a4c(g_unk_717271e8f8, state->frame))->camera;
+        reinterpret_cast<UnkSceneFrame_lb73750*>(fn_71011b7a4c(g_unk_717271e8f8, state->stage_key))->camera;
 
     if (!(self->model_distance >= 0.0f) || !(self->distance_speed >= 0.0f))
         self->model_distance = self->model_distance_target;

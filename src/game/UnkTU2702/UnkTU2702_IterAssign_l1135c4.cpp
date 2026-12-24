@@ -6,7 +6,7 @@
 
 struct UnkAiElem_l1135c4 {
     void* vtable;
-    ErasedValueVector callbacks;  // 0x8
+    ErasedValueVector path;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     u32 field_0x40;
@@ -40,7 +40,7 @@ UnkAiIterValue_l1135c4* fn_71011135c4(UnkAiIterValue_l1135c4* self, UnkAiIterVal
     const base::CountedRef* src_owner = &src.owner;
     fn_7100234f78(&dst.owner, src_owner);
     dst.field_0x30 = src.field_0x30;
-    fn_710023b29c(&dst.callbacks, &src.callbacks);
+    fn_710023b29c(&dst.path, &src.path);
     dst.field_0x40 = src.field_0x40;
     return self;
 }

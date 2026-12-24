@@ -1,7 +1,7 @@
 // CRotationalPlatformComponent's unit (tools/tu_map.py unit 1498): its destructor (fn_71009d81cc). The
 // vtables, the link at +0xd0 taken out of its list (fn_71002aeb9c) and its two words cleared, the
 // string-id table at +0xa8 reset and freed, the string id at +0xa0 released, the callback list at +0x48
-// (its counted reference dropped, its callbacks destroyed), then the component's base destructor
+// (its counted reference dropped, its path destroyed), then the component's base destructor
 // (fn_71010c4194). Names and layouts are placeholders.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
@@ -36,7 +36,7 @@ struct UnkCallback_l9d81cc {
 
 struct UnkCallbackList_l9d81cc {
     void** vtable;
-    base::global::CRntVector<UnkCallback_l9d81cc> callbacks;  // +0x8
+    base::global::CRntVector<UnkCallback_l9d81cc> path;  // +0x8
     u8 pad_0x30[0x8];
     UnkRefObject* ref;  // +0x38
 };
@@ -75,6 +75,6 @@ void fn_71009d81cc(UnkRotationalPlatformComponent_l9d81cc* self) {
             ref->vf_0x10();
     }
     list->vtable = &g_unk_7101a20998[2];
-    list->callbacks.Free();
+    list->path.Free();
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

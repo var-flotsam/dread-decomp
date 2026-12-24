@@ -25,7 +25,7 @@ struct UnkModelState_l1f48dc {
     f32 scale;  // 0x1c
     u8 pad_0x20[0x14];
     f32 alpha;  // 0x34
-    s32 frame;  // 0x38
+    s32 stage_key;  // 0x38
     bool active;  // 0x3c
     bool shown;   // 0x3d
 };
@@ -155,7 +155,7 @@ static inline void Ease(f32& value, f32 target, f32 speed) {
 void fn_71011f48dc(UnkGuiModel3D_l1f48dc* self) {
     UnkModelState_l1f48dc* state =
         reinterpret_cast<UnkModelState_l1f48dc*>(fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self)));
-    if (state->frame == 0x7fffffff)
+    if (state->stage_key == 0x7fffffff)
         return;
 
     if (!(self->depth >= 0.0f) || !(self->depth_speed >= 0.0f))

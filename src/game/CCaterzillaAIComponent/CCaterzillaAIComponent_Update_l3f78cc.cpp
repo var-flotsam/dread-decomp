@@ -136,28 +136,28 @@ struct UnkCaterzillaAI_l3f78cc {
 };
 static_assert(__builtin_offsetof(UnkCaterzillaAI_l3f78cc, field_0x14720) == 0x14720, "AI layout");
 
-// A copy of a link (CGameLink<CActor>'s layout): an empty link given the other's handle, state and callbacks.
+// A copy of a link (CGameLink<CActor>'s layout): an empty link given the other's handle, state and path.
 struct UnkLinkCopy_l3f78cc {
     void** vtable;
-    ErasedValueVector callbacks;  // 0x8
+    ErasedValueVector path;  // 0x8
     u32 state;                    // 0x30
     base::CountedRef handle;      // 0x38
 
     explicit UnkLinkCopy_l3f78cc(const CGameLink<CActor>& other) {
-        callbacks.data = nullptr;
-        callbacks.count = 0;
-        callbacks.capacity = 0;
-        callbacks.step = 10;
-        callbacks.grow_on_access = true;
-        callbacks.flags = 0xf;
+        path.data = nullptr;
+        path.count = 0;
+        path.capacity = 0;
+        path.step = 10;
+        path.grow_on_access = true;
+        path.flags = 0xf;
         Clear(GetDefaultAllocator());
         handle.Set(other.handle.ptr);
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
     void Clear(base::IAllocator* allocator) {
         state = 0;
-        callbacks.allocator = allocator;
+        path.allocator = allocator;
         vtable = g_unk_7101a20950 + 2;
         handle.ptr = nullptr;
     }
@@ -168,17 +168,17 @@ struct UnkLinkCopy_l3f78cc {
                 p->Delete();
         }
         vtable = g_unk_7101a20998 + 2;
-        if (callbacks.data) {
-            for (u64 i = 0; i < callbacks.count; ++i) {
-                ErasedValue& v = callbacks.data[i];
+        if (path.data) {
+            for (u64 i = 0; i < path.count; ++i) {
+                ErasedValue& v = path.data[i];
                 if (v.type) {
                     v.type->m_destroy(&v);
                     v.type = nullptr;
                 }
             }
-            callbacks.count = 0;
-            callbacks.allocator->Free(callbacks.data);
-            callbacks.capacity = 0;
+            path.count = 0;
+            path.allocator->Free(path.data);
+            path.capacity = 0;
         }
     }
 
@@ -251,7 +251,7 @@ void fn_71003f78cc(UnkCaterzillaAI_l3f78cc* self, f32 dt) {
     UnkLinkCopy_l3f78cc link(*UnkCaterzillaLinksCopy_l3f78cc(self->spawn->links).At(index));
     if (link.state == 1) {
         {
-            UnkRefPtr ref = fn_710023b580(&link.callbacks);
+            UnkRefPtr ref = fn_710023b580(&link.path);
             fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;

@@ -143,10 +143,10 @@ struct UnkCentralMachine_l76e964 {
 };
 static_assert(sizeof(UnkCentralMachine_l76e964) == 0xb0, "layout");
 
-// A set of callbacks: an array under the base's vtable, a counted owner under its own.
+// A link: its path under the base's vtable, a counted owner under its own.
 struct UnkCentralSet_l76e964 {
     void** vtable;
-    CRntVector<void*> callbacks;  // 0x8
+    CRntVector<void*> path;  // 0x8
     u32 field_0x30;
     void* owner;  // 0x38
 };
@@ -232,7 +232,7 @@ static inline void InitState(UnkCentralState_l76e964* state, u32 id) {
 
 static inline void InitSet(UnkCentralSet_l76e964* set, void** vtable) {
     set->vtable = g_unk_7101a20998 + 2;
-    new (&set->callbacks) CRntVector<void*>(15);
+    new (&set->path) CRntVector<void*>(15);
     set->field_0x30 = 0;
     set->vtable = vtable;
     set->owner = nullptr;

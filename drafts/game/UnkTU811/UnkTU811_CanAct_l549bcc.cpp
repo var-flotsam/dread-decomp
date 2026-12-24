@@ -116,7 +116,7 @@ inline UnkManager_71726af468* GetManager_l549bcc() {
 inline void* Resolve_l549bcc(CGameLink<void>& link) {
     if (link.state == 1) {
         {
-            UnkRefPtr reference = fn_710023b580(&link.callbacks);
+            UnkRefPtr reference = fn_710023b580(&link.path);
             fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         link.state = 2;

@@ -65,7 +65,8 @@ void CDisplayObjectContainer_InitStatics() {
               fn_71011d76dc, fn_71011d7358, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_7172a0e920, &g_unk_7172a0e7e8);
     fn_710009ec00(&g_unk_7172a0e921, refl_TypeOf<fn_71011d7860>());
-    InitVector(&g_unk_7172a0e928, "base::global::CRntVector<GUI::CDisplayObjectContainer*>", fn_71011d793c);
+    InitCollection(&g_unk_7172a0e928, "base::global::CRntVector<GUI::CDisplayObjectContainer*>",
+                   fn_71011d793c);
     fn_710009ec00(&g_unk_7172a0ea98, &g_unk_7172a0e928);
     // The class getter builds the class kept after the header.
     fn_71011d7b84();

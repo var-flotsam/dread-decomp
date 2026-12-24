@@ -22,10 +22,10 @@ void fn_710112ef98(char* self);   // base::refl_StrIdListCtor<..>, instantiated 
 // A callback set: an array of callables after the vtable, and a word.
 struct UnkCallbackSetBase_l1258e4 {
     void** vtable;
-    CRntVector<void*> callbacks;  // 0x8
+    CRntVector<void*> path;  // 0x8
     u32 field_0x30;
 
-    UnkCallbackSetBase_l1258e4() : vtable(g_unk_7101a20998 + 2), callbacks(0xf), field_0x30(0) {}
+    UnkCallbackSetBase_l1258e4() : vtable(g_unk_7101a20998 + 2), path(0xf), field_0x30(0) {}
 };
 
 struct UnkCallbackSet_l1258e4 : UnkCallbackSetBase_l1258e4 {

@@ -20,10 +20,10 @@
 #include "types.h"
 
 // A callback set element as the iterator's cached value holds it (the UnkCallbackSetElem of
-// fn_710090dbb4.cpp): a vtable, the callbacks, a word, the owner handle and the element's own word.
+// fn_710090dbb4.cpp): a vtable, the path, a word, the owner handle and the element's own word.
 struct UnkWaterPoolElem_b0086 {
     void* vtable;
-    ErasedValueVector callbacks;  // 0x8
+    ErasedValueVector path;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     u32 field_0x40;
@@ -57,7 +57,7 @@ UnkWaterPoolIterValue_b0086* fn_710090c404(UnkWaterPoolIterValue_b0086* self, Un
     const base::CountedRef* src_owner = &src.owner;
     fn_710031d208(&dst.owner, src_owner);
     dst.field_0x30 = src.field_0x30;
-    fn_710023b29c(&dst.callbacks, &src.callbacks);
+    fn_710023b29c(&dst.path, &src.path);
     dst.field_0x40 = src.field_0x40;
     return self;
 }

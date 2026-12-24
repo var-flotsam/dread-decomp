@@ -16,10 +16,10 @@ void* fn_710115fe20(UnkLifeHolder* self) {
         const base::global::CStrId* id = fn_7100d7ba84(self->owner);
         if (reinterpret_cast<const void* const&>(*id) != &g_string_pool->empty) {
             UnkGameManager* manager = g_unk_7101d47310;
-            u32 kind_value = g_unk_71727bebb8;  // read before the key, stored after it
+            u32 flags_value = g_unk_71727bebb8;  // read before the key, stored after it
             u64 key = *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(reinterpret_cast<const void* const&>(*id)) + 0x30);
-            alignas(8) u32 kind = kind_value;
-            if (void* entry = fn_7100deba8c(manager, &key, &kind)) {
+            alignas(8) u32 flags = flags_value;
+            if (void* entry = fn_7100deba8c(manager, &key, &flags)) {
                 if (UnkSpawnRegistered_ovb0065* reg = fn_7100360044(entry))
                     handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(reg));
             }

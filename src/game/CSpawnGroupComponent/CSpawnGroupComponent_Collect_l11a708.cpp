@@ -53,7 +53,7 @@ static_assert(__builtin_offsetof(UnkSpawnGroup_l11a708, field_0x178) == 0x178, "
 static UnkSpawnTarget_l11a708* Resolve(UnkSpawnHolder* holder) {
     if (holder->state == 1) {
         {
-            UnkRef_c3 ref = fn_71003df480(&holder->callbacks);
+            UnkRef_c3 ref = fn_71003df480(&holder->path);
             fn_71006eb8cc(&holder->handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         holder->state = 2;

@@ -22,7 +22,8 @@ static inline UnkGuiObjectState* State(UnkLabelFontView_b53* self) {
 }
 
 static inline void* Font(UnkLabelFontView_b53* self) {
-    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_string_pool->empty) {
+    if (!self->font && State(self)->stage_key != 0x7fffffff &&
+        self->font_path.data != &g_string_pool->empty) {
         auto lookup = reinterpret_cast<void* (*)(UnkGuiRoot*, const base::UnkStrIdMember*)>(CGUIManager_GetOrLoadCachedByPath);
         self->font = lookup(g_unk_717271e8f8, &self->font_path);
     }
@@ -30,9 +31,9 @@ static inline void* Font(UnkLabelFontView_b53* self) {
 }
 
 // Re-lays the label's text out once its font is known, then refreshes it.
-void fn_71011ef0c8(UnkLabelFontView_b53* self, bool only_if_shown) {
+void fn_71011ef0c8(UnkLabelFontView_b53* self, bool only_if_enabled) {
     if (!Font(self))
         return;
-    fn_71011ed1e8(reinterpret_cast<UnkLabelLayout*>(self), only_if_shown);
+    fn_71011ed1e8(reinterpret_cast<UnkLabelLayout*>(self), only_if_enabled);
     fn_71011ec768(reinterpret_cast<UnkLabelLayout*>(self));
 }

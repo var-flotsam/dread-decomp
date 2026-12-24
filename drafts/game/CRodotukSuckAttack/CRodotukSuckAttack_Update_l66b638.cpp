@@ -75,7 +75,8 @@ static inline T* CastTo(ReflectedObject* object, const base::reflection::CClass*
     return object ? CastExisting(static_cast<T*>(object), get_class) : nullptr;
 }
 
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// The default request: no action, the default time and start, no insert flags and the mask of all timeline
+// layers.
 static inline ActionInsertRequest DefaultRequest_l66b638() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

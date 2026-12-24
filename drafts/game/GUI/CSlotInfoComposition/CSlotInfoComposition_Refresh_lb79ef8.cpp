@@ -134,7 +134,7 @@ static inline UnkGuiSprite* FindSprite(UnkGuiDisplayObjectContainer* parent, con
 }
 
 static inline void SetText(UnkGuiLabel* label, const CStrId& text) {
-    fn_71011ecfbc(label, reinterpret_cast<const char32_t*>(&text));
+    fn_71011ecfbc(label, text);
 }
 
 static inline void PlayFrame(UnkGuiDisplayObject* object, const char* name, bool b) {

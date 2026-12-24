@@ -38,7 +38,7 @@ static inline UnkGuiLabel*& Label(int index) {
 }
 
 void fn_7100f15e30(u32 mode) {
-    UnkGuiDisplayObject* menu = g_unk_717271e8f8->menu;
+    UnkGuiDisplayObject* root_object = g_unk_717271e8f8->root_object;
     for (int i = 0; i < 25; i++) {
         char name[0x80];
         sprintf(name, "Rewards_StatsScreen_Label_%i", i);
@@ -59,7 +59,7 @@ void fn_7100f15e30(u32 mode) {
             }
             slot = label;
         }
-        fn_71011d968c(menu, slot);
+        fn_71011d968c(root_object, slot);
         fn_71011cde44(slot, 2);
         fn_71011ed018(slot, 1);
         const UnkStatsLabelInfo_lf15e30& info = g_unk_7101caaa08[i];

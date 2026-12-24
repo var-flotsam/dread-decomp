@@ -1,12 +1,11 @@
 #pragma once
 
-// Helpers for the per-TU static initialisers (src/base/reflection/fn_7100b04900.cpp,
-// fn_7100adcf10.cpp). Destructors are registered with fn_7100000250, the __cxa_atexit stub. Each
-// TU first builds the same header data (a word and the "binaries" and "sources" ids, in some TUs
-// followed by three function records), then registers its reflected types: a class, enum,
-// flag-set or vector type built from its name (destroyed at exit) and noted in the TU's registry
-// flags, and converter records registered with fn_71000a16c4. The TU data is laid out by the
-// compiler; the structs below only mirror it.
+// Helpers for the per-TU static initialisers. Destructors are passed to fn_7100000250 (__cxa_atexit,
+// which registers nothing in this build: base/UnkAtExit.h). Most TUs first build the same header data
+// (a word and the "binaries" and "sources" ids, in some TUs followed by three function records); then
+// a TU builds its reflected types, each a class, enum, flag-set or collection type made from its name
+// and added to the global list of types (fn_710009ec00), and its converter records, registered with
+// fn_71000a16c4. The TU data is laid out by the compiler; the structs below only mirror it.
 
 #include <new>
 
@@ -21,16 +20,17 @@
 
 using base::global::CStrId;
 
-struct UnkReflTypeInfo {
+// A type's name: its entry in the string pool.
+struct UnkReflTypeName {
     u8 unk_0x0[0x30];
-    u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
+    u64 field_0x30;  // the 64-bit key of the name (a TypeConverter's from and to)
 };
 struct UnkValue;
 struct UnkReflType {
     void* vtable;
-    UnkReflTypeInfo* info;
+    UnkReflTypeName* name;  // CType::sName
     u8 unk_0x10[0x28];
-    void (*construct)(UnkValue* value, const void* src);  // copies a value of the type
+    void (*move_construct)(UnkValue* value, const void* src);  // CType::m_moveConstruct
     void (*destroy)(UnkValue* value);
 };
 
@@ -44,7 +44,7 @@ __attribute__((always_inline)) static inline UnkReflType* refl_TypeOf() {
 
 // The type objects' destructors (fn_7100096604 and the others) come from UnkReflTypeDtors.h.
 
-// The header data every TU's initialiser starts with.
+// The header data most TUs' initialisers start with.
 struct UnkTUHeader {
     u32 field_0x0;
     CStrId binaries;
@@ -88,16 +88,17 @@ __attribute__((always_inline)) static inline void InitEnum(UnkReflType* type, co
 // A converter between two types (base::reflection::TypeConverter) is registered with fn_71000a16c4: both are
 // declared in base/reflection/TypeConverter.h.
 
-// The enums' integer type is fn_7100014768 (int); the flag sets' is fn_7100005178 (unsigned).
+// The converters to and from an integer type: int (fn_7100014768) for the enums, a second pair with unsigned
+// (fn_7100005178) for EColMat, ELightType, ELightAttachment and EActorLayer; only unsigned for the flag sets.
 __attribute__((always_inline)) static inline void InitEnumConverters(UnkReflType* type,
                                                                      base::reflection::TypeConverter& to_int,
                                                                      base::reflection::TypeConverter::Function to_int_fn,
                                                                      base::reflection::TypeConverter& from_int,
                                                                      base::reflection::TypeConverter::Function from_int_fn,
                                                                      UnkReflType* (*int_type)() = refl_TypeOf<base::reflection::ValueType<s32>>) {
-    to_int = {type->info->field_0x30, int_type()->info->field_0x30, to_int_fn, nullptr};
+    to_int = {type->name->field_0x30, int_type()->name->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(&to_int);
-    from_int = {int_type()->info->field_0x30, type->info->field_0x30, from_int_fn, nullptr};
+    from_int = {int_type()->name->field_0x30, type->name->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(&from_int);
 }
 
@@ -167,10 +168,11 @@ __attribute__((always_inline)) static inline void InitHeaderFns(Header& h) {
     InitRecord(h.fns[2], fn_710000d4f4);
 }
 
-// A vector type: constructed from its name by `ctor`.
-typedef void (*UnkVectorCtor)(UnkReflType* self, const CStrId& name, void* a, void* b);
+// A collection type (a vector or a dictionary): constructed from its name by `ctor`.
+typedef void (*UnkCollectionCtor)(UnkReflType* self, const CStrId& name, void* a, void* b);
 
-__attribute__((always_inline)) static inline void InitVector(UnkReflType* type, const char* name, UnkVectorCtor ctor) {
+__attribute__((always_inline)) static inline void InitCollection(UnkReflType* type, const char* name,
+                                                                 UnkCollectionCtor ctor) {
     {
         CStrId id(name, true);
         ctor(type, id, nullptr, nullptr);
@@ -178,7 +180,7 @@ __attribute__((always_inline)) static inline void InitVector(UnkReflType* type, 
     fn_7100000250(fn_710009891c, type, &g_unk_7101a19000);
 }
 
-// A value of any reflected type: its storage and its type (destroyed at exit by fn_710010c424).
+// A value of any reflected type: its storage and its type (fn_710010c424 is its destructor).
 struct UnkValue {
     u64 storage;
     UnkReflType* type;
@@ -191,8 +193,8 @@ struct UnkValue {
             type = nullptr;
         }
         type = t;
-        if (t->construct)
-            t->construct(this, &v);
+        if (t->move_construct)
+            t->move_construct(this, &v);
     }
 };
 
@@ -200,7 +202,7 @@ struct UnkValue {
 __attribute__((always_inline)) static inline void InitConverter(base::reflection::TypeConverter& c,
                                                                 UnkReflType* (*type)(), UnkReflType* (*to)(),
                                                                 base::reflection::TypeConverter::Function fn) {
-    c = {type()->info->field_0x30, to()->info->field_0x30, fn, nullptr};
+    c = {type()->name->field_0x30, to()->name->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 
@@ -210,17 +212,18 @@ __attribute__((always_inline)) static inline UnkReflType* TUType(Header& h) {
     return reinterpret_cast<UnkReflType*>(reinterpret_cast<char*>(&h) + Offset);
 }
 
-// A converter from `type` to the type `to` returns, and back.
+// A converter from `type` to the type `to` returns; InitConverterFrom's is from the type `from` returns
+// to `type`.
 __attribute__((always_inline)) static inline void InitConverterTo(base::reflection::TypeConverter& c,
                                                                   UnkReflType* type, UnkReflType* (*to)(),
                                                                   base::reflection::TypeConverter::Function fn) {
-    c = {type->info->field_0x30, to()->info->field_0x30, fn, nullptr};
+    c = {type->name->field_0x30, to()->name->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 __attribute__((always_inline)) static inline void InitConverterFrom(base::reflection::TypeConverter& c,
                                                                     UnkReflType* type, UnkReflType* (*from)(),
                                                                     base::reflection::TypeConverter::Function fn) {
-    c = {from()->info->field_0x30, type->info->field_0x30, fn, nullptr};
+    c = {from()->name->field_0x30, type->name->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 

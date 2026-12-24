@@ -1,9 +1,9 @@
 // CBasicLifeComponent's unit (tools/tu_map.py): after the base call fn_710116064c, keeps `info` at +0x270;
-// sets one id on the owner's timeline (+0x30, +0x2e8) to the all-flags mask when the timeline holds it, and
-// another on the timeline of the actor `info` names (+0x8, +0x10) when bit 6 of +0xb4 is set; calls the
-// callback at +0x260 with its context (+0x258) and `info`; then, when the +0x268 object's flag at +0x118 is
-// set, runs fn_7100232c68 on the owner and, when fn_71004dad10 finds something and +0x270 is set, passes
-// both to fn_71007c1ce0 and clears +0x270. Names are placeholders.
+// sets one id on the owner's timeline (+0x30, +0x2e8) to the mask of all timeline layers when the timeline
+// holds it, and another on the timeline of the actor `info` names (+0x8, +0x10) when bit 6 of +0xb4 is set;
+// calls the callback at +0x260 with its context (+0x258) and `info`; then, when the +0x268 object's flag at
+// +0x118 is set, runs fn_7100232c68 on the owner and, when fn_71004dad10 finds something and +0x270 is set,
+// passes both to fn_71007c1ce0 and clears +0x270. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/CDropComponent.h"
@@ -44,7 +44,7 @@ struct UnkLife_A5_b63 {
     UnkHitInfo_A5_b63* info;                             // 0x270
 };
 
-// Sets `key` to the all-flags mask (inlined: its slot comes first in the frame).
+// Sets `key` to the mask of all timeline layers (inlined: its slot comes first in the frame).
 static inline void SetAll_A5_b63(UnkTimelineComponent* timeline, const u64* key) {
     goto start;  // the mask gets no lifetime markers and keeps its own slot
     base::reflection::UnkReflTypeIdArg mask;

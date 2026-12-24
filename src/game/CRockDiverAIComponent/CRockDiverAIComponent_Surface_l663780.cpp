@@ -64,7 +64,7 @@ struct UnkRockDiverAI_l663780 {
 
 void fn_7100663780(UnkRockDiverAI_l663780* self, UnkRockDiverHit_l663780* hit) {
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-    // The dive request: mode 0 with the all-bits mask.
+    // The dive request: mode 0 with the mask of all timeline layers.
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
     if (animation && !fn_710117ae38(animation, 0xb7b132b204e40961ull, false)) {

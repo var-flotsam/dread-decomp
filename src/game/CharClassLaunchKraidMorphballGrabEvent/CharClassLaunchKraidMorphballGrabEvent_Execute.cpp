@@ -31,11 +31,11 @@ void fn_7100600c98(UnkKraidComponent* component);
 void fn_7100bbaa5c() {
     UnkGameManager* manager = g_unk_7101d47310;
     u64 key;
-    alignas(8) u32 kind;
-    u32 kind_value = g_unk_71727bebb8;
+    alignas(8) u32 flags;
+    u32 flags_value = g_unk_71727bebb8;
     key = g_unk_7172770220->hash;
-    kind = kind_value;
-    UnkKraidEntity* entity = reinterpret_cast<UnkKraidEntity*>(fn_7100debbc8(manager, &key, &kind));
+    flags = flags_value;
+    UnkKraidEntity* entity = reinterpret_cast<UnkKraidEntity*>(fn_7100debbc8(manager, &key, &flags));
     if (!entity)
         return;
     UnkKraidComponent* component = entity->component;

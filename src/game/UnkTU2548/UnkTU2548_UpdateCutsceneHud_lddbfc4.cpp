@@ -1,6 +1,6 @@
 // Unit 2548 (tools/tu_map.py, no reliable name): the visor HUD's per-frame update while a cutscene plays. The
-// prologue shows a countdown and Adam's intro pages with their captions; the other cutscenes cue the music
-// channels by shot and set the screen's CRT effect. Names and layouts are placeholders.
+// prologue shows a countdown and Adam's intro pages with their captions; the other cutscenes cue the
+// videos by shot and set the screen's CRT effect. Names and layouts are placeholders.
 #include <stdio.h>
 
 #include "base/global/CName.h"
@@ -137,24 +137,24 @@ static inline UnkCutsceneManager_ddbfc4* Cutscenes() {
     return static_cast<UnkCutsceneManager_ddbfc4*>(g_unk_7101d47330);
 }
 
-// The music manager's volume (+0x118).
-struct UnkMusicVolume_ddbfc4 {
+// The video manager's alpha for the video shown (+0x118).
+struct UnkVideoManager_ddbfc4 {
     u8 pad_0x0[0x118];
-    f32 volume;
+    f32 alpha;
 
-    void Set(f32 value) { volume = value; }
+    void Set(f32 value) { alpha = value; }
 };
-static inline UnkStruct_0x128* Music() {
-    UnkStruct_0x128* music = g_unk_7101d47320;
-    if (!music) {
-        music = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
-        fn_7100ef3494(music);
-        g_unk_7101d47320 = music;
+static inline UnkVideoManager* VideoManager() {
+    UnkVideoManager* manager = g_unk_7101d47320;
+    if (!manager) {
+        manager = static_cast<UnkVideoManager*>(AllocateObject(0x150, 0x3f));
+        fn_7100ef3494(manager);
+        g_unk_7101d47320 = manager;
     }
-    return music;
+    return manager;
 }
-static inline UnkMusicVolume_ddbfc4* MusicVolume() {
-    return reinterpret_cast<UnkMusicVolume_ddbfc4*>(Music());
+static inline UnkVideoManager_ddbfc4* VideoAlpha() {
+    return reinterpret_cast<UnkVideoManager_ddbfc4*>(VideoManager());
 }
 
 static inline UnkLanguage* Language() {
@@ -177,17 +177,17 @@ static inline void* Captions() {
     return player;
 }
 
-// Cues a music channel by shot: queued on `first`, started on the next shot, stopped on the one after.
+// Cues a video by shot: queued on `first`, started on the next shot, stopped on the one after.
 static inline void Cue(u32 shot, u32 first, u32 channel) {
     switch (shot - first) {
     case 0:
-        fn_7100f014e8(Music(), channel);
+        fn_7100f014e8(VideoManager(), channel);
         break;
     case 1:
-        fn_7100f01838(Music(), channel);
+        fn_7100f01838(VideoManager(), channel);
         break;
     case 2:
-        fn_7100f011c4(Music(), channel);
+        fn_7100f011c4(VideoManager(), channel);
         break;
     }
 }
@@ -241,7 +241,7 @@ static void CreateTextLabel(UnkVisorHud_ddbfc4* self) {
     fn_71011ed084(self->text_label, 1);
     View(self->text_label)->SetDepth(-500000);
     fn_71011cde44(self->text_label, 2);
-    fn_71011d968c(RootAgain()->menu, self->text_label);
+    fn_71011d968c(RootAgain()->root_object, self->text_label);
     fn_71011cdce8(self->text_label, false);
     fn_71011cdc30(self->text_label, false);
     self->text_label->vf_0xa0();
@@ -270,7 +270,7 @@ static void CreateTimeLabel(UnkVisorHud_ddbfc4* self) {
     fn_71011ed084(self->time_label, 1);
     View(self->time_label)->SetDepth(-500000);
     fn_71011cde44(self->time_label, 2);
-    fn_71011d968c(RootAgain()->menu, self->time_label);
+    fn_71011d968c(RootAgain()->root_object, self->time_label);
     fn_71011cdce8(self->time_label, false);
     fn_71011cdc30(self->time_label, false);
     self->time_label->vf_0xa0();
@@ -321,23 +321,23 @@ static inline f32 ShotEnd(UnkTake_cs* take) {
     return fn_710106a818(reinterpret_cast<UnkTunable2661_l06a818*>(take));
 }
 
-// Fades the music in over the first half second of the shot being played and out over its last.
-static inline void FadeMusicWithShot() {
+// Fades the video in over the first half second of the shot being played and out over its last.
+static inline void FadeVideoWithShot() {
     UnkTake_cs* take = Cutscenes()->current->take;
     f32 time = Cutscenes()->current->time;
     f32 start = ShotStart(take);
     f32 fade_out = ShotEnd(take) - 0.5f;
     f32 in = Clamp((time - start) * 2.0f, 0.0f, 1.0f);
     f32 out = 1.0f - Clamp((time - fade_out) * 2.0f, 0.0f, 1.0f);
-    MusicVolume()->Set(in * out);
+    VideoAlpha()->Set(in * out);
 }
 
-// Takes the HUD down when the cutscene is over: the music, the labels and the screen effects.
+// Takes the HUD down when the cutscene is over: the videos, the labels and the screen effects.
 static void Stop(UnkVisorHud_ddbfc4* self) {
-    MusicVolume()->Set(1.0f);
+    VideoAlpha()->Set(1.0f);
     for (u32 channel = 0; channel < 79; ++channel) {
         if (channel != 25 && channel != 26)
-            fn_7100f00f4c(Music(), channel, true);
+            fn_7100f00f4c(VideoManager(), channel, true);
     }
     fn_710020ac34(&self->widget->toggle, false);
     if (self->text_label) {
@@ -371,7 +371,7 @@ void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
     if (!cutscene)
         return;
     u32 shot = fn_7101068c80(reinterpret_cast<UnkCutsceneObject_cs*>(cutscene), cutscene->take);
-    MusicVolume()->Set(1.0f);
+    VideoAlpha()->Set(1.0f);
 
     bool tint = false;
     bool scanline = false;
@@ -490,34 +490,34 @@ void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
         scanline = shot == 9;
         switch (shot) {
         case 0:
-            fn_7100f014e8(Music(), 0x13);
+            fn_7100f014e8(VideoManager(), 0x13);
             break;
         case 1:
-            fn_7100f01838(Music(), 0x13);
+            fn_7100f01838(VideoManager(), 0x13);
             break;
         case 2:
-            fn_7100f011c4(Music(), 0x13);
-            fn_7100f014e8(Music(), 0x14);
+            fn_7100f011c4(VideoManager(), 0x13);
+            fn_7100f014e8(VideoManager(), 0x14);
             break;
         case 3:
-            fn_7100f01838(Music(), 0x14);
+            fn_7100f01838(VideoManager(), 0x14);
             break;
         case 4:
-            fn_7100f011c4(Music(), 0x14);
-            fn_7100f014e8(Music(), 0x15);
+            fn_7100f011c4(VideoManager(), 0x14);
+            fn_7100f014e8(VideoManager(), 0x15);
             break;
         case 5:
-            fn_7100f01838(Music(), 0x15);
+            fn_7100f01838(VideoManager(), 0x15);
             break;
         case 6:
-            fn_7100f011c4(Music(), 0x15);
-            fn_7100f014e8(Music(), 0x12);
+            fn_7100f011c4(VideoManager(), 0x15);
+            fn_7100f014e8(VideoManager(), 0x12);
             break;
         case 9:
-            fn_7100f01838(Music(), 0x12);
+            fn_7100f01838(VideoManager(), 0x12);
             break;
         case 10:
-            fn_7100f011c4(Music(), 0x12);
+            fn_7100f011c4(VideoManager(), 0x12);
             break;
         }
     }
@@ -533,27 +533,27 @@ void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
         tint = shot == 0x12;
         switch (shot) {
         case 7:
-            fn_7100f014e8(Music(), 0x1b);
+            fn_7100f014e8(VideoManager(), 0x1b);
             break;
         case 8: {
-            fn_7100f01838(Music(), 0x1b);
+            fn_7100f01838(VideoManager(), 0x1b);
             UnkTake_cs* take = Cutscenes()->current->take;
             f32 time = Cutscenes()->current->time;
             f32 start = ShotStart(take);
             ShotEnd(take);
-            f32 volume = Clamp((time - start) * 2.0f, 0.0f, 1.0f);
-            MusicVolume()->Set(volume);
+            f32 alpha = Clamp((time - start) * 2.0f, 0.0f, 1.0f);
+            VideoAlpha()->Set(alpha);
             break;
         }
         case 9:
-            fn_7100f011c4(Music(), 0x1b);
-            fn_7100f014e8(Music(), 0x18);
+            fn_7100f011c4(VideoManager(), 0x1b);
+            fn_7100f014e8(VideoManager(), 0x18);
             break;
         case 0x12:
-            fn_7100f01838(Music(), 0x18);
+            fn_7100f01838(VideoManager(), 0x18);
             break;
         case 0x13:
-            fn_7100f011c4(Music(), 0x18);
+            fn_7100f011c4(VideoManager(), 0x18);
             break;
         }
     }
@@ -562,38 +562,38 @@ void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
         self->active = true;
         switch (shot) {
         case 2:
-            fn_7100f014e8(Music(), 0x1c);
+            fn_7100f014e8(VideoManager(), 0x1c);
             break;
         case 3:
-            fn_7100f01838(Music(), 0x1c);
-            FadeMusicWithShot();
+            fn_7100f01838(VideoManager(), 0x1c);
+            FadeVideoWithShot();
             break;
         case 4:
-            fn_7100f011c4(Music(), 0x1c);
-            fn_7100f014e8(Music(), 0x1d);
+            fn_7100f011c4(VideoManager(), 0x1c);
+            fn_7100f014e8(VideoManager(), 0x1d);
             break;
         case 5:
-            fn_7100f01838(Music(), 0x1d);
-            FadeMusicWithShot();
+            fn_7100f01838(VideoManager(), 0x1d);
+            FadeVideoWithShot();
             break;
         case 6:
-            fn_7100f011c4(Music(), 0x1d);
-            fn_7100f014e8(Music(), 0x1e);
+            fn_7100f011c4(VideoManager(), 0x1d);
+            fn_7100f014e8(VideoManager(), 0x1e);
             break;
         case 8:
-            fn_7100f01838(Music(), 0x1e);
-            FadeMusicWithShot();
+            fn_7100f01838(VideoManager(), 0x1e);
+            FadeVideoWithShot();
             break;
         case 9:
-            fn_7100f011c4(Music(), 0x1e);
-            fn_7100f014e8(Music(), 0x1f);
+            fn_7100f011c4(VideoManager(), 0x1e);
+            fn_7100f014e8(VideoManager(), 0x1f);
             break;
         case 0x15:
-            fn_7100f01838(Music(), 0x1f);
-            FadeMusicWithShot();
+            fn_7100f01838(VideoManager(), 0x1f);
+            FadeVideoWithShot();
             break;
         case 0x16:
-            fn_7100f011c4(Music(), 0x1f);
+            fn_7100f011c4(VideoManager(), 0x1f);
             break;
         }
     }

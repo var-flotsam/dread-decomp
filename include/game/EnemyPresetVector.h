@@ -4,6 +4,8 @@
 // (CCharClassAIComponent's tPresets, whose type object is g_unk_71726e36c8, built by CEnemyPreset_InitStatics under
 // that name): the array of owned presets. A member of it needs no more of CEnemyPreset than its name
 // (reflected/CEnemyPreset.h lays the class out).
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include <memory>
 
 #include "base/global/CRntVector.h"

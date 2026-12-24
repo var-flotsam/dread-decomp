@@ -1,8 +1,8 @@
-// Unit 2578 (no reflected class): the sound-id manager's constructor (the 0x150-byte object at g_unk_7101d47320, whose
-// layout src/game/UnkSoundIdRegistry.cpp describes, created by src/engine/UnkStartupManagers.cpp): a chained map of
-// registrations with 11 buckets, three lists of (id, instance) nodes and one of instances, each behind a vtable
-// pointer (the objects of src/game_7100ece7fc/fn_7100f02528.cpp), the two item pointers, the blend colour (1, 1),
-// the enabled flag and the stack of blend ids. Names and layouts are placeholders.
+// Unit 2578 (no reflected class): the video manager's constructor (the 0x150-byte object at g_unk_7101d47320,
+// whose layout src/game/UnkSoundIdRegistry.cpp describes, created by src/engine/UnkStartupManagers.cpp): a
+// chained map of registrations with 11 buckets, three lists of (id, instance) nodes and one of instances,
+// each behind a vtable pointer (the objects of src/game_7100ece7fc/fn_7100f02528.cpp), the two item pointers,
+// the blend colour (1, 1), the enabled flag and the stack of blend ids. Names and layouts are placeholders.
 #include "base/UnkVtableList.h"
 #include <new>
 
@@ -31,7 +31,7 @@ struct UnkMap11 : UnkChainedMap {
     inline UnkMap11() { ResizeBuckets(11); }
 };
 
-struct UnkStruct_0x128_ovb0221 {
+struct UnkVideoManager_ovb0221 {
     UnkMap11 map;
     UnkSoundIdListOwner<g_unk_7101caa208, UnkSoundIdNodeA> field_0x48;
     UnkSoundIdListOwner<g_unk_7101caa208, UnkSoundIdNodeA> field_0x78;
@@ -45,12 +45,12 @@ struct UnkStruct_0x128_ovb0221 {
     bool field_0x122;
     base::global::CRntVector<u32> field_0x128;
 
-    UnkStruct_0x128_ovb0221()
+    UnkVideoManager_ovb0221()
         : field_0x108(nullptr), field_0x110(nullptr), field_0x118(1.0f), field_0x11c(1.0f), field_0x120(0),
           field_0x122(true), field_0x128(0xf) {}
 };
-static_assert(sizeof(UnkStruct_0x128_ovb0221) == 0x150, "UnkStruct_0x128_ovb0221 layout");
+static_assert(sizeof(UnkVideoManager_ovb0221) == 0x150, "UnkVideoManager_ovb0221 layout");
 
-__attribute__((flatten)) void fn_7100ef3494(UnkStruct_0x128_ovb0221* self) {
-    new (self) UnkStruct_0x128_ovb0221;
+__attribute__((flatten)) void fn_7100ef3494(UnkVideoManager_ovb0221* self) {
+    new (self) UnkVideoManager_ovb0221;
 }

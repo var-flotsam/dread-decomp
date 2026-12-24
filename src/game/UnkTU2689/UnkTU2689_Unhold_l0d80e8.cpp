@@ -57,7 +57,7 @@ void fn_71010d80e8(UnkPlayerMovementD_b0204* movement, u32 kind) {
     base::reflection::UnkReflTypeIdArg value;
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
-    // Sets the timeline value of `id` to the all-bits mask.
+    // Sets the timeline value of `id` to the mask of all timeline layers.
     auto playTimeline = [&](UnkTimelineComponent* timeline, const u64* id) {
         value.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);

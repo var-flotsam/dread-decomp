@@ -1,5 +1,5 @@
 // CEmmyAIComponent's unit (tools/tu_map.py): once a pending flag (+0x2a01c) is cleared, sets the
-// id g_unk_7101649de0 to the all-flags mask on two timelines (+0x2e8): the one of the game
+// id g_unk_7101649de0 to the mask of all timeline layers on two timelines (+0x2e8): the one of the game
 // manager's fn_7100defcd4 object and the one of the actor at the manager's +0x29a0 +0x10 (the set
 // as src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"

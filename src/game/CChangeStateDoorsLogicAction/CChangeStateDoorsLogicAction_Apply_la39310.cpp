@@ -27,7 +27,7 @@ struct UnkDoorLinkHandle_la39310 : base::RefCounted {
 static inline void ResolveLink_la39310(UnkCallbackSet_7101a33fa0& link) {
     if (link.field_0x30 == 1) {
         {
-            base::UnkRefPtrMember fresh = fn_7100353be8(&link.callbacks);
+            base::UnkRefPtrMember fresh = fn_7100353be8(&link.path);
             fn_710031d208(&link.owner, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         link.field_0x30 = 2;

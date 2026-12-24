@@ -108,8 +108,8 @@ void fn_71002182c0(const UnkRenderSetup* setup, const CFilePathStrId* root) {
 void fn_71001fd8dc(void* passes, f32* rect, f32* x, f32* y, u32 view);
 void fn_71001fd868(void* passes, const f32* rect, u32 view, f32 x, f32 y);
 
-void fn_7100219294(UnkRenderManager* self, u64 hash, const f32* value, u32 count) {
-    fn_71001fc7bc(self->field_0x220, hash, value, count);
+void fn_7100219294(UnkRenderManager* self, u64 hash, const f32* value, u32 layer) {
+    fn_71001fc7bc(self->field_0x220, hash, value, layer);
 }
 
 // Zeroes the two pass parameters with these hashes.

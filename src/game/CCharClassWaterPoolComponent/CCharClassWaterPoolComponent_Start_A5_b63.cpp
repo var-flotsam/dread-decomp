@@ -1,7 +1,7 @@
 // CCharClassWaterPoolComponent (unit 1396), the counterpart of fn_7100909cdc
 // (CCharClassWaterPoolComponent_Reset_b51.cpp): when the two words at +0xcf8/+0xcfc differ, sets one of the
-// pool's two timeline ids (by `second`) to the all-flags mask, resolves every entry's lazily resolved
-// handle and passes what each names to fn_71007e6778, then raises +0xd48. Names and layouts are
+// pool's two timeline ids (by `second`) to the mask of all timeline layers, resolves every entry's lazily
+// resolved handle and passes what each names to fn_71007e6778, then raises +0xd48. Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"

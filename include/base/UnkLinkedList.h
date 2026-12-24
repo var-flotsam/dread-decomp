@@ -9,6 +9,8 @@
 // The count is a union member: Clang gives union accesses no type-based alias info, so it is
 // reloaded after the node links are stored, as in the original (the behaviour tree's pending
 // list, fn_71003aa8e0 and its neighbours). An empty list's first push sets the count to 1.
+//
+// Names, layouts and comments in this file: (checked #1412)
 
 #include "base/global/CRntVector.h"
 #include "types.h"

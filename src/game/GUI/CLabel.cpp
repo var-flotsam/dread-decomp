@@ -46,7 +46,7 @@ struct UnkLabelSource {
 };
 
 // An item's entry (0x30 bytes): a value that is zero until the entry is resolved, the key it is
-// looked up by and the viewport built for it, with the frame it was last refreshed in.
+// looked up by and the viewport built for it, with the GUI frame (stage) it was last refreshed for.
 struct UnkLabelEntry {
     s32 field_0x0;
     u8 unk_0x4[0x4];
@@ -120,14 +120,14 @@ static inline void SetViewSize(UnkLabelViewport* viewport, const CVector2D& size
     viewport->node.flag_0xfb = true;
 }
 
-// Refreshes every entry of every item of the label's groups for the current frame (nothing without
-// one): an item flagged at +0x10 first updates its object at +0x68; an unresolved entry gets its
-// viewport from the GUI root, placed, sized and scaled; then each viewport is shown at the label's
-// depth (field_0x140, else field_0x13c) less one. The current frame is the label's derived state's
-// (fn_71011cde14, with the label seen as the display object it is).
+// Refreshes every entry of every item of the label's groups for the GUI frame (stage) the label is drawn on
+// (nothing without one): an item flagged at +0x10 first updates its object at +0x68; an unresolved entry gets
+// its viewport from the GUI root, placed, sized and scaled; then each viewport gets the label's sort key
+// (the override field_0x140, else field_0x13c) less one. The frame is the label's derived state's (fn_71011cde14, with the
+// label seen as the display object it is).
 void fn_71011ee5a8(UnkLabel_CLabel* self) {
     UnkGuiObjectState* composition = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self));
-    if (composition->frame == 0x7fffffff)
+    if (composition->stage_key == 0x7fffffff)
         return;
     for (UnkLabelGroupNode* g = self->groups; g; g = g->next) {
         for (UnkLabelItemNode* n = g->group->items; n; n = n->next) {
@@ -141,13 +141,14 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
                 UnkLabelEntry* e = &item->entries[i];
                 if (e->field_0x0 == 0) {
                     if (UnkLabelSource* source = CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, e->key)) {
-                        fn_71011baa38(g_unk_717271e8f8, source->field_0x18 + 8, &e->viewport, composition->frame);
+                        fn_71011baa38(g_unk_717271e8f8, source->field_0x18 + 8, &e->viewport,
+                                      composition->stage_key);
                         if (e->viewport) {
                             SetViewPos(e->viewport, source->pos);
                             SetViewSize(e->viewport, source->size);
-                            s32 frame = composition->frame;
+                            s32 frame = composition->stage_key;
                             UnkLabelVec2 scaled = fn_71011b8160(frame, fn_7100b82b18(source, frame));
-                            UnkLabelVec2 scale = fn_71011b7f48(composition->frame, scaled);
+                            UnkLabelVec2 scale = fn_71011b7f48(composition->stage_key, scaled);
                             // The scale is passed by value: a copy made after the viewport is read.
                             UnkLabelViewport* viewport = e->viewport;
                             UnkLabelVec2 arg = scale;
@@ -159,7 +160,7 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
                 }
                 if (e->viewport) {
                     fn_710020ac34(&e->viewport->node, false);
-                    e->frame = composition->frame;
+                    e->frame = composition->stage_key;
                     UnkLabelViewport* viewport = e->viewport;
                     s32 depth = Depth(self) - 1;
                     fn_710020ad90(&viewport->node, depth);
@@ -415,18 +416,18 @@ static inline void AddGlyph(UnkGlyphVector* glyphs, const UnkLabelGlyph& glyph) 
 // the block order differ throughout, and one call site of fn_710119c9f4 replaces the original's two
 // (the same calls in the same order). As in the original, a font glyph tag without hex digits leaves
 // its code uninitialised.
-void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
+void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
     UnkGuiRoot** root = &g_unk_717271e8f8;
     UnkGuiDisplayObject* display = reinterpret_cast<UnkGuiDisplayObject*>(self);
     fn_71011ec314(self);
     UnkGuiObjectState* state = fn_71011cde14(display);
-    if (only_if_shown && !(state->field_0x3c && state->field_0x3e)) {
+    if (only_if_enabled && !(state->field_0x3c && state->field_0x3e)) {
         self->dirty = false;
         return;
     }
     void* font = self->font;
     if (!font) {
-        if (fn_71011cde14(display)->frame != 0x7fffffff && self->font_id.data != &g_string_pool->empty) {
+        if (fn_71011cde14(display)->stage_key != 0x7fffffff && self->font_id.data != &g_string_pool->empty) {
             font = CGUIManager_GetOrLoadCachedByPath(*root, &self->font_id);
             self->font = font;
         } else {
@@ -443,7 +444,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
     }
     self->field_0x30c = 0;
     self->field_0x310 = 0xffffffff;
-    if (state->frame == 0x7fffffff)
+    if (state->stage_key == 0x7fffffff)
         return;
 
     f32 limit = self->max_width;
@@ -459,10 +460,10 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
         CRntString_Assign(&name, &found);
     }
     CVector2D unit = {1.0f, 1.0f};
-    UnkLabelVec2 scale = fn_71011b7e7c(*root, state->frame, &unit);
+    UnkLabelVec2 scale = fn_71011b7e7c(*root, state->stage_key, &unit);
     f32 line_height = self->LineHeightOverride < 0 ? (f32)fn_71001479dc(font, ' ') : (f32)self->LineHeightOverride;
     CVector2D line_size = {0.0f, line_height};
-    UnkLabelVec2 advance = fn_71011b7e7c(*root, state->frame, &line_size);
+    UnkLabelVec2 advance = fn_71011b7e7c(*root, state->stage_key, &line_size);
 
     f32 y = 0.0f;
     f32 line_start = 0.0f;
@@ -490,7 +491,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
 
         // The line: its text object takes the label's font, and the page's first line the colour '0'.
         auto* line = static_cast<UnkLabelLine*>(AllocateObject(sizeof(UnkLabelLine), 0xc));
-        s32 frame = state->frame;
+        s32 frame = state->stage_key;
         line->frame = frame;
         fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(&line->text), "");
         line->x = 0.0f;
@@ -551,7 +552,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                             width.x += (f32)fn_7100147960(self->font, c1);
                             width.x += (f32)fn_7100147960(self->font, c2);
                             width.x += (f32)fn_7100147960(self->font, '}');
-                            UnkLabelVec2 scaled = fn_71011b7e7c(*root, state->frame, &width);
+                            UnkLabelVec2 scaled = fn_71011b7e7c(*root, state->stage_key, &width);
                             color = c2;
                             line->x = line->x - scaled.x;
                         }
@@ -622,7 +623,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                     s32 a = (s32)char_advance;
                     size.x = (f32)(self->MinCharWidth > a ? self->MinCharWidth : a);
                 }
-                UnkLabelVec2 scaled = fn_71011b7e7c(*root, state->frame, &size);
+                UnkLabelVec2 scaled = fn_71011b7e7c(*root, state->stage_key, &size);
                 f32 x = line->x + scaled.x;
                 if (x > limit && ((line->text.chars && line->text.chars[0] != 0) || line->glyphs.count != 0)) {
                     // It doesn't fit: back to the last space (unless the language breaks anywhere), else
@@ -732,8 +733,8 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                         if (!sprite)
                             sprite = CGUIManager_FindInEntryListByKey(*root, &g.id.id);
                         if (sprite) {
-                            UnkLabelVec2 sprite_size = fn_7100b82b18(sprite, state->frame);
-                            UnkLabelVec2 scaled = fn_71011b800c(*root, state->frame, &sprite_size);
+                            UnkLabelVec2 sprite_size = fn_7100b82b18(sprite, state->stage_key);
+                            UnkLabelVec2 scaled = fn_71011b800c(*root, state->stage_key, &sprite_size);
                             s32 w = (s32)scaled.x;
                             width = (u32)(w < 0xff ? w : 0xff);
                         } else {
@@ -795,6 +796,6 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
     }
     fn_71011ee5a8(reinterpret_cast<UnkLabel_CLabel*>(self));
     if (self->field_0x185)
-        self->vf_0xa8(state->frame);
+        self->vf_0xa8(state->stage_key);
     self->dirty = false;
 }

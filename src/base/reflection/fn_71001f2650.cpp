@@ -63,7 +63,7 @@ void fn_71001f2650() {
               AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_716e596de8, &g_unk_716e596cb0);
     fn_710009ec00(&g_unk_716e596de9, fn_71001ed864());
-    InitVector(&g_unk_716e596df0,
+    InitCollection(&g_unk_716e596df0,
                "base::global::CRntDictionary<base::global::CName, engine::scene::sceneItems::CSceneGroup*>",
                fn_71001ed940);
     fn_710009ec00(&g_unk_716e596f60, &g_unk_716e596df0);

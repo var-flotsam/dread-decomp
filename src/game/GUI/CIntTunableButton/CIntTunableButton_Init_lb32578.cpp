@@ -89,7 +89,8 @@ void fn_7100b32578(UnkIntTunableButton_lb32578* self) {
     if (self->options) {
         u32 index = self->value;
         const UnkIntTunableOptionText_lb32578* text = &self->options->texts[index];
-        fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label), reinterpret_cast<const char32_t*>(text));
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label),
+                      *reinterpret_cast<const base::global::CStrId*>(text));
     } else {
         CRntString text(g_empty_text);
         fn_710007f634(&text, self->value);

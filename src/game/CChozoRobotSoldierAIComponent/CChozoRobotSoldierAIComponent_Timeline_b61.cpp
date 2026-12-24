@@ -1,5 +1,5 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py): two more timeline-set callers on the owner's (+0x30)
-// timeline (+0x2e8), with the all-flags mask. Names are placeholders.
+// timeline (+0x2e8), with the mask of all timeline layers. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"

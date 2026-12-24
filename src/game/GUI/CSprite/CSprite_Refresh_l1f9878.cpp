@@ -193,12 +193,12 @@ struct UnkSpriteState_l1f9878 {
     UnkLabelVec2 scale;  // 0x1c
     f32 depth;           // 0x24
     CColor4F color;      // 0x28
-    s32 frame;           // 0x38
+    s32 stage_key;           // 0x38
     bool active;
     bool visible;
     bool shown;
 };
-static_assert(__builtin_offsetof(UnkSpriteState_l1f9878, frame) == 0x38, "UnkSpriteState_l1f9878 layout");
+static_assert(__builtin_offsetof(UnkSpriteState_l1f9878, stage_key) == 0x38, "UnkSpriteState_l1f9878 layout");
 
 enum UnkTextureFit_l1f9878 {
     TextureFit_Scale,
@@ -362,7 +362,7 @@ void fn_71011f9878(UnkGuiDisplayObject* sprite) {
                 self->batch->SetVisible(self->batch_entry, visible);
 
             if (self->autosize && ((self->change_flags & 4) || (self->sprite_change_flags & 2))) {
-                self->vf_0xa8(state->frame);
+                self->vf_0xa8(state->stage_key);
                 fn_71011cee40(sprite);
             }
 
@@ -372,11 +372,11 @@ void fn_71011f9878(UnkGuiDisplayObject* sprite) {
                 f32 half_width = size.x * 0.5f;
                 f32 half_height = size.y * 0.5f;
                 UnkLabelVec2 point = fn_71011f6344(&state->anchor);
-                SetPoint(size, fn_71011b8160(state->frame, size));
-                UnkLabelVec2 pixel_size = fn_71011b7f48(state->frame, size);
+                SetPoint(size, fn_71011b8160(state->stage_key, size));
+                UnkLabelVec2 pixel_size = fn_71011b7f48(state->stage_key, size);
                 if (state->angle != 0.0f) {
                     // The centre turns with the object, in the frame's proportions.
-                    UnkGuiFrame* frame = fn_71011b7a4c(g_unk_717271e8f8, state->frame);
+                    UnkGuiFrame* frame = fn_71011b7a4c(g_unk_717271e8f8, state->stage_key);
                     UnkVec2Result center(half_width, half_height * frame->field_0x38);
                     UnkVec2Result turned = RotateVec2ByAngle(center, state->angle);
                     f32 x = turned.x;
@@ -398,9 +398,9 @@ void fn_71011f9878(UnkGuiDisplayObject* sprite) {
                     point.x = half_width + point.x;
                     point.y = half_height + point.y;
                 }
-                SetPoint(point, fn_71011b810c(state->frame, point));
+                SetPoint(point, fn_71011b810c(state->stage_key, point));
                 UnkLabelVec2 pixels =
-                    reinterpret_cast<UnkFramePixelsFn>(fn_71011b7ec0)(state->frame, &point, false);
+                    reinterpret_cast<UnkFramePixelsFn>(fn_71011b7ec0)(state->stage_key, &point, false);
                 if (has_scene)
                     self->scene_sprite->Place(state->depth, pixels);
                 else
@@ -446,7 +446,7 @@ void fn_71011f9878(UnkGuiDisplayObject* sprite) {
                     UnkLabelVec2 texture_size(self->item->size);
                     if (self->u_sel_mode != TextureFit_Scale || self->v_sel_mode != TextureFit_Scale) {
                         CVector2D image_size = {0.0f, 0.0f};
-                        ImageSize_l1f9878(self, state->frame, image_size);
+                        ImageSize_l1f9878(self, state->stage_key, image_size);
                         UnkLabelVec2 size(state->size.x * state->scale.x, state->size.y * state->scale.y);
 #if defined(__aarch64__)
                         // Keeps the two products in the registers they are given (the width's is recoloured otherwise).

@@ -13,7 +13,7 @@
 // part is built and the set's own (g_unk_7101a20950) after.
 struct UnkOwnedSet_l246ba8 {
     void** vtable;                     // 0x0
-    OwnedErasedValueVector callbacks;  // 0x8
+    OwnedErasedValueVector path;  // 0x8
     u32 state;                         // 0x30
     base::CountedRef owner;            // 0x38
 
@@ -34,7 +34,7 @@ struct UnkOwnedSet_l246ba8 {
             owner.ptr = p;
         }
         state = other.state;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 
     // Destroys this through its vtable.

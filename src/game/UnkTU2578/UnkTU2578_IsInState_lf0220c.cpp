@@ -1,4 +1,4 @@
-// Unit 2578 (no reflected class): the sound-id manager's check of the state of the instance playing under an id
+// Unit 2578 (no reflected class): the video manager's check of the state of the instance playing under an id
 // (the list at +0x80), read while the instance is held. Names and layouts are placeholders.
 #include "game/UnkSoundIdInstance.h"
 #include "game/UnkSoundIdListNode.h"
@@ -12,13 +12,13 @@ struct UnkSoundIdList_lf0220c {
     UnkSoundIdListNode* tail;
 };
 
-// The part of the manager (UnkStruct_0x128, game/UnkTU2578.h) this function reads.
+// The part of the manager (UnkVideoManager, game/UnkTU2578.h) this function reads.
 struct UnkSoundIdOwner_lf0220c {
     u8 pad_0x0[0x80];
     UnkSoundIdList_lf0220c field_0x80;
 };
 
-bool fn_7100f0220c(UnkStruct_0x128* self, u32 id) {
+bool fn_7100f0220c(UnkVideoManager* self, u32 id) {
     auto* owner = reinterpret_cast<UnkSoundIdOwner_lf0220c*>(self);
     for (UnkSoundIdListNode* n = owner->field_0x80.head; n; n = n->next) {
         if (n->key == id) {

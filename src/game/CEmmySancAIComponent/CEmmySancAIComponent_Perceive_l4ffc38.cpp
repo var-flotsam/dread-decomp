@@ -50,14 +50,14 @@ struct UnkSancComp_l4ffc38 {
     UnkTransform_l4ffc38* owner;
 };
 
-static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
+static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 hash;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 h = reinterpret_cast<UnkLuaStrData*>(id.data)->hash;
     hash = h;
-    kind = k;
-    return fn_7100deba8c(manager, &hash, &kind);
+    flags = k;
+    return fn_7100deba8c(manager, &hash, &flags);
 }
 
 static inline UnkManager_71726af468* AIManager() {

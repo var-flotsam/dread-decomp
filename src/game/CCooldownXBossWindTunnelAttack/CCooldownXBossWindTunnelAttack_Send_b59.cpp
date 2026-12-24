@@ -1,7 +1,8 @@
-// CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py): when the owner's (+0x8) timeline (+0x2e8) has
-// an entry for a fixed id (g_unk_7101649b38), sets it to the all-bits mask; then looks up the entity named
-// by the string id g_unk_71726d8110 (fn_7100debbc8 of the game manager, with the kind g_unk_71727bebb8)
-// and sends its character class (+0x220) a request (descriptors as UnkSpitSend). Names are placeholders.
+// CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py): when the owner's (+0x8) timeline (+0x2e8) has an
+// entry for a fixed id (g_unk_7101649b38), sets it to the mask of all timeline layers; then looks up the
+// entity named by the string id g_unk_71726d8110 (fn_7100debbc8 of the game manager, with the flags
+// g_unk_71727bebb8) and sends its character class (+0x220) a request (descriptors as UnkSpitSend). Names are
+// placeholders.
 #include "base/global/CStrId.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
 #include "game/UnkGameManager.h"
@@ -47,13 +48,13 @@ void fn_71004cc644(UnkWindTunnel_b59* self) {
     }
     UnkGameManager* manager = g_unk_7101d47310;
     u64 key;
-    alignas(8) u32 kind;
-    u32 kind_value = g_unk_71727bebb8;
+    alignas(8) u32 flags;
+    u32 flags_value = g_unk_71727bebb8;
     const base::global::CRntString& name =
         reinterpret_cast<const UnkStringDataText_b59*>(g_unk_71726d8110.data)->field_0x10;
     key = name.key;
-    kind = kind_value;
-    UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &kind);
+    flags = flags_value;
+    UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &flags);
     if (!entity)
         return;
     void* anim = reinterpret_cast<UnkWindTunnelEntity_b59*>(entity)->field_0x220;

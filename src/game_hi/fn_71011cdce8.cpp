@@ -1,14 +1,16 @@
-// Two flag setters of a GUI display object (game/UnkGuiDisplayObject.h). fn_71011cdce8 sets the
-// flag at +0xb4: marks the object stale and, if its derived visibility changed, sends a change
-// event. fn_71011cf2a4 sets the flag at +0x181: when the object is shown and active and the flag
-// changed, tells the GUI root that the object gained or lost it.
+// Two flag setters of a GUI display object (game/UnkGuiDisplayObject.h). fn_71011cdce8 sets the object's own
+// Enabled (+0xb4): marks the derived flags stale and, when the object is under the root's object and its
+// derived enabled flag (+0x74) changed, sends the event Enabled or Disabled (kinds 0 and 1). fn_71011cf2a4
+// sets Focusable (+0x181): when the object is enabled under the root's object and the flag changed, adds the
+// object to the GUI root's focusable objects or takes it out.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
-static inline u8 IsShown_71011cdce8(UnkGuiDisplayObject* self) {
+// Whether the object is enabled, with every parent, under the root's object.
+static inline u8 IsEnabled_71011cdce8(UnkGuiDisplayObject* self) {
     if (!self->field_0x74)
         return 0;
     if (self->field_0x183)
@@ -28,7 +30,7 @@ void fn_71011cdce8(UnkGuiDisplayObject* self, bool value) {
         return;
     if (self->field_0x183)
         fn_71011cee40(self);
-    u8 before = IsShown_71011cdce8(self);
+    u8 before = IsEnabled_71011cdce8(self);
     self->field_0xb4 = value;
     if (!self->field_0x184) {
         self->field_0x184 = true;
@@ -37,7 +39,7 @@ void fn_71011cdce8(UnkGuiDisplayObject* self, bool value) {
     self->field_0x183 = true;
     self->field_0x144 |= 0x40;
     fn_71011cee40(self);
-    bool after = IsShown_71011cdce8(self) != 0;
+    bool after = IsEnabled_71011cdce8(self) != 0;
     if (before == after)
         return;
     if (after)
@@ -46,8 +48,8 @@ void fn_71011cdce8(UnkGuiDisplayObject* self, bool value) {
         Notify_71011cdce8(self, 1);
 }
 
-// The flag at +0x181 as the root sees it: only while the object is shown and active.
-static inline bool IsActiveFlag_71011cf2a4(UnkGuiDisplayObject* self) {
+// Focusable as the root sees it: only while the object is enabled under the root's object.
+static inline bool IsFocusable_71011cf2a4(UnkGuiDisplayObject* self) {
     return self->field_0x76 && self->field_0x74 && self->field_0x181;
 }
 
@@ -60,7 +62,7 @@ void fn_71011cf2a4(UnkGuiDisplayObject* self, bool value) {
     // that byte with the new state.
     u8 before = self->field_0x76 && self->field_0x74 ? self->field_0x181 : 0;
     self->field_0x181 = value;
-    bool after = IsActiveFlag_71011cf2a4(self);
+    bool after = IsFocusable_71011cf2a4(self);
     if (before == after)
         return;
     if (after)

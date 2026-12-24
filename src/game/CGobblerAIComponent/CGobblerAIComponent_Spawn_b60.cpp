@@ -1,8 +1,8 @@
-// CGobblerAIComponent's unit (tools/tu_map.py): runs the base handler (fn_710110cca4); when the
-// owner's (+0x30) slot +0x398 holds an object (+0x10) of class CGobblerSpawnPointComponent, calls
-// fn_7101126af4 on it and looks up its link (+0x3f8, fn_71003b0c4c). The linked actor (+0x10) gets
-// the id g_unk_7101649fa8 set to the all-flags mask on its timeline (+0x2e8) when it has one, and
-// fn_7100232c68 otherwise. Names are placeholders.
+// CGobblerAIComponent's unit (tools/tu_map.py): runs the base handler (fn_710110cca4); when the owner's
+// (+0x30) slot +0x398 holds an object (+0x10) of class CGobblerSpawnPointComponent, calls fn_7101126af4 on it
+// and looks up its link (+0x3f8, fn_71003b0c4c). The linked actor (+0x10) gets the id g_unk_7101649fa8 set to
+// the mask of all timeline layers on its timeline (+0x2e8) when it has one, and fn_7100232c68 otherwise.
+// Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -47,14 +47,14 @@ static inline const T* AddressOf(const T& value) {
     return &value;
 }
 
-static inline UnkActor* FindEntity(UnkGameManager* manager, const CStrId& name, u32 kind_value) {
+static inline UnkActor* FindEntity(UnkGameManager* manager, const CStrId& name, u32 flags_value) {
     u64 id;
-    alignas(8) u32 kind;
-    u32 k = kind_value;
+    alignas(8) u32 flags;
+    u32 k = flags_value;
     u64 key = name.data->Key();
     id = key;
-    kind = k;
-    return reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &id, &kind));
+    flags = k;
+    return reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &id, &flags));
 }
 
 static inline base::math::Vector3 Position(const UnkActor* actor) {

@@ -106,8 +106,8 @@ static inline UnkSubId_7100fc4b34 SubId(UnkMapNamedDef_ovb0203& def, const CStrI
 
 static inline void* FindActor(UnkGameManager* manager, const CStrId& name) {
     const u64 id = name.data->string.key;
-    alignas(8) const u32 kind = g_unk_71727bebb8;
-    return fn_7100deba8c(manager, &id, &kind);
+    alignas(8) const u32 flags = g_unk_71727bebb8;
+    return fn_7100deba8c(manager, &id, &flags);
 }
 
 // Whether a moved shape reaches past the view's left, right and lower edges; the caller tests the upper one.

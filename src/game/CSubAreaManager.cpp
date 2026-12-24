@@ -473,10 +473,10 @@ static inline UnkCollisionObject* ColliderOf(const UnkSubAreaColliderNode* n) {
 // Resets the main camera's controller when it is the CAnimatedCameraCtrl one.
 static inline void ResetMainCameraCtrl() {
     UnkGameManager* gm = g_unk_7101d47310;
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 name = StringCrc64("MainCamera", 10);
-    alignas(8) u32 kind = kind_value;  // stored after the hash, in an 8-byte slot
-    void* camera = fn_7100deba8c(gm, &name, &kind);
+    alignas(8) u32 flags = flags_value;  // stored after the hash, in an 8-byte slot
+    void* camera = fn_7100deba8c(gm, &name, &flags);
     bool skip = fn_7100deac04(g_unk_7101d47310);
     if (camera && !skip) {
         if (auto* component = reinterpret_cast<CCameraComponent*>(fn_7100d786c0(camera))) {
@@ -672,10 +672,10 @@ void fn_71009349b0(UnkCameraCtrl* ctrl, bool flag, const CStrId* id);
 // CMetroidCameraCtrl one.
 void SubArea_ApplyCameraSettings(UnkSubAreaTag, UnkSubArea* area, bool flag) {
     UnkGameManager* gm = g_unk_7101d47310;
-    u32 kind_value = g_unk_71727bebb8;
+    u32 flags_value = g_unk_71727bebb8;
     u64 name = StringCrc64("MainCamera", 10);
-    alignas(8) u32 kind = kind_value;  // stored after the hash, in an 8-byte slot
-    void* camera = fn_7100deba8c(gm, &name, &kind);
+    alignas(8) u32 flags = flags_value;  // stored after the hash, in an 8-byte slot
+    void* camera = fn_7100deba8c(gm, &name, &flags);
     if (!camera)
         return;
     auto* component = reinterpret_cast<CCameraComponent*>(fn_7100d786c0(camera));

@@ -38,7 +38,7 @@ struct UnkMorphRequest_l9b0f24 {
     u64 blend_kind;   // 0x18
     u32 blend_value;  // 0x20
     u32 flags;        // 0x24
-    u32 mask;         // 0x28
+    u32 layers;       // 0x28
     u8 pad_0x2c[4];
     bool announce;    // 0x30
 };
@@ -91,7 +91,7 @@ void fn_71009b0f24(UnkMorphState_l9b0f24* self) {
         request.blend_kind = kind;
         request.blend_value = value;
         request.flags = 0;
-        request.mask = mask;
+        request.layers = mask;
         request.announce = false;
         if (self->vf_0x120(&request)) {
             fn_71009e8218(reinterpret_cast<UnkMove_b152*>(self->movement),

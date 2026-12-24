@@ -25,7 +25,7 @@ struct UnkCallbackSet_7101a20950 : UnkCallbackBase {  // vtable g_unk_7101a20950
             owner = p;
         }
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
     }
 
     UnkCallbackSet_7101a20950(UnkCallbackSet_7101a20950&& other);  // fn_71002458a4

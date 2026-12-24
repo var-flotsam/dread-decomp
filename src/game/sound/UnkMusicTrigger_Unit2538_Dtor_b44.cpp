@@ -59,15 +59,15 @@ void fn_7100da62a4(UnkMusicTrigger2538Fields_b44a3* self, const base::UnkStrIdMe
         fn_7100da635c(reinterpret_cast<char*>(self));
 }
 
-struct UnkSoundHolder;
+struct UnkInputHolder;
 
-// The trigger's activation: the base's step (fn_71011867ec), the sound holder created on first use, an
+// The trigger's activation: the base's step (fn_71011867ec), the input holder created on first use, an
 // "Ingame" string id built and dropped, the two GUI objects told (fn_71011b3768, fn_71011994e0 with
 // true), then the trigger applied (fn_7100da635c).
 void fn_7100da6524(char* self) {
     fn_71011867ec(self);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        UnkInputHolder* p = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }

@@ -309,8 +309,8 @@ static inline void ReadDoorFlag(CBlackboard::CSection* section, UnkProperty& pro
 
 static inline void* FindActor_lea1d78(UnkGameManager* manager, const CStrId& name) {
     const u64 id = name.data->string.key;
-    alignas(8) const u32 kind = g_unk_71727bebb8;
-    return fn_7100deba8c(manager, &id, &kind);
+    alignas(8) const u32 flags = g_unk_71727bebb8;
+    return fn_7100deba8c(manager, &id, &flags);
 }
 
 // Whether the scenario is one of the three whose rooms change when the manager's flag is set.

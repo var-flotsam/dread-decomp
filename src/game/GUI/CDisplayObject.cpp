@@ -37,8 +37,8 @@ void fn_71011cd424(UnkGuiDisplayObject* self, const PropertyBag* properties) {
         self->vf_0x80();
 }
 
-// Sets the flag at +0x185; a change runs vf_0xa0 the first time, marks the derived flags stale and
-// sets change bit 4.
+// Sets the flag at +0x185; a change sets +0x184 and runs vf_0xa0 if that was clear, marks the derived state
+// stale and sets change bit 4.
 void fn_71011d0088(UnkGuiDisplayObject* self, bool flag) {
     if (self->field_0x185 != flag) {
         self->field_0x185 = flag;
@@ -51,9 +51,9 @@ void fn_71011d0088(UnkGuiDisplayObject* self, bool flag) {
     }
 }
 
-// The conditions an object checks (+0x100: how many, from +0x104, an unaligned array of pointers),
-// each through its vf_0x20; and its state object at +0x30. Only these fields are laid out here.
-struct UnkGuiCondition {
+// The object's effects (GUI::CDisplayObject::effects, +0x100: how many, from +0x104, an unaligned array of
+// pointers), each asked through its vf_0x20; and its state player at +0x30. Only these fields are laid out here.
+struct UnkGuiEffect {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -64,21 +64,21 @@ struct UnkGuiObjectSub_0x30 {
     u8 pad_0x0[0x11];
     bool field_0x11;
 };
-struct UnkGuiConditionView {
+struct UnkGuiEffectView {
     u8 pad_0x0[0x30];
     UnkGuiObjectSub_0x30* field_0x30;
     u8 pad_0x38[0xc8];
-    u32 condition_count;  // 0x100
-    u8 conditions[1];     // 0x104
+    u32 effect_count;  // 0x100
+    u8 effects[1];     // 0x104
 
-    UnkGuiCondition** begin() { return reinterpret_cast<UnkGuiCondition**>(conditions); }
-    UnkGuiCondition** end() { return begin() + condition_count; }
+    UnkGuiEffect** begin() { return reinterpret_cast<UnkGuiEffect**>(effects); }
+    UnkGuiEffect** end() { return begin() + effect_count; }
 };
 
-// Whether any of the object's conditions fails.
+// Whether the vf_0x20 of any of the object's effects is false.
 bool fn_71011ceac0(UnkGuiDisplayObject* self) {
-    UnkGuiConditionView* view = reinterpret_cast<UnkGuiConditionView*>(self);
-    for (UnkGuiCondition** it = view->begin(); it != view->end(); ++it)
+    UnkGuiEffectView* view = reinterpret_cast<UnkGuiEffectView*>(self);
+    for (UnkGuiEffect** it = view->begin(); it != view->end(); ++it)
         if (!(*it)->vf_0x20())
             return true;
     return false;
@@ -86,7 +86,7 @@ bool fn_71011ceac0(UnkGuiDisplayObject* self) {
 
 // Whether the object has a state object at +0x30 whose flag at +0x11 is clear.
 bool fn_71011ceb34(UnkGuiDisplayObject* self) {
-    UnkGuiConditionView* view = reinterpret_cast<UnkGuiConditionView*>(self);
+    UnkGuiEffectView* view = reinterpret_cast<UnkGuiEffectView*>(self);
     if (view->field_0x30)
         return !view->field_0x30->field_0x11;
     return false;
@@ -98,8 +98,8 @@ bool fn_71011ceb34(UnkGuiDisplayObject* self) {
 
 using base::global::CStrId;
 
-// A display state (the 0x40 bytes of src/game/UnkGuiItemState.cpp): no anchoring, no angle, unit
-// size and scale, depth 0, white, the parent's frame (INT32_MAX), active and shown.
+// A display state (GUI::DisplayState, game/GUI/DisplayState.h): no anchoring, no angle, unit size and scale,
+// depth 0, white, the parent's stage (INT32_MAX), enabled and visible, not under the root's object.
 struct UnkGuiStateInit {
     u32 anchor[4];
     f32 angle;
@@ -109,10 +109,10 @@ struct UnkGuiStateInit {
     f32 scale_y;
     f32 depth;
     f32 color[4];
-    s32 frame;
-    bool field_0x3c;
-    bool field_0x3d;
-    bool field_0x3e;
+    s32 stage_key;
+    bool enabled;
+    bool visible;
+    bool in_root_tree;
     u8 pad_0x3f;
 };
 
@@ -126,8 +126,8 @@ struct UnkGuiDisplayObjectInit {
     CStrId field_0x18;
     CStrId field_0x20;
     u64 field_0x28[2];
-    UnkGuiStateInit state;    // 0x38
-    UnkGuiStateInit derived;  // 0x78
+    UnkGuiStateInit derived;  // 0x38
+    UnkGuiStateInit local;    // 0x78
     u8 slots[0x48];           // 0xb8
     u32 field_0x100;
     u8 pad_0x104[0x1c];
@@ -166,10 +166,10 @@ static inline void InitState(UnkGuiStateInit* s) {
     s->color[1] = 1.0f;
     s->color[2] = 1.0f;
     s->color[3] = 1.0f;
-    s->frame = 0x7fffffff;
-    s->field_0x3c = true;
-    s->field_0x3d = true;
-    s->field_0x3e = false;
+    s->stage_key = 0x7fffffff;
+    s->enabled = true;
+    s->visible = true;
+    s->in_root_tree = false;
 }
 
 void fn_71011cce1c(UnkGuiDisplayObject* object) {
@@ -181,8 +181,8 @@ void fn_71011cce1c(UnkGuiDisplayObject* object) {
     new (&self->field_0x20) CStrId("", true);
     self->field_0x28[0] = 0;
     self->field_0x28[1] = 0;
-    InitState(&self->state);
     InitState(&self->derived);
+    InitState(&self->local);
     fn_7100b1df48(self->slots);
     self->field_0x100 = 0;
     self->field_0x130 = nullptr;

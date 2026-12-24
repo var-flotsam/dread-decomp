@@ -6,7 +6,7 @@
 // Three values and a callback set whose owner is a handle assigned by fn_7100234f78.
 struct UnkHandleCallbackSet {
     void* vtable;
-    ErasedValueVector callbacks;
+    ErasedValueVector path;
     u32 field_0x30;
     base::CountedRef owner;
 
@@ -14,7 +14,7 @@ struct UnkHandleCallbackSet {
         const base::CountedRef* from = &other.owner;
         fn_7100234f78(&owner, from);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         return *this;
     }
 };

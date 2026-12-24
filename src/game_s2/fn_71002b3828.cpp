@@ -76,8 +76,8 @@ void fn_71002b3828(UnkOwner_71002b3828* self) {
     for (u64 offset = 0; offset != size; offset += 24) {
         UnkEntry_2b3828* entry = reinterpret_cast<UnkEntry_2b3828*>(reinterpret_cast<char*>(record) + offset);
         u64 key = entry->field_0x128->field_0x30;
-        u32 kind = g_unk_71727bebb8;
-        UnkWeakTarget* object = fn_7100debbc8(g_unk_7101d47310, &key, &kind);
+        u32 flags = g_unk_71727bebb8;
+        UnkWeakTarget* object = fn_7100debbc8(g_unk_7101d47310, &key, &flags);
         if (!object)
             continue;
         WeakHandle* handle = GetWeakHandle(object);

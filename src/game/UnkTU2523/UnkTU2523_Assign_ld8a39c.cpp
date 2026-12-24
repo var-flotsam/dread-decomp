@@ -23,7 +23,7 @@ struct UnkHandleSet_ld8a39c : UnkCameraCallbackBase_ovb0070 {
         handle.ptr = nullptr;
         if (state == 1) {
             {
-                base::UnkRefPtrMember fresh = fn_7100353be8(&callbacks);
+                base::UnkRefPtrMember fresh = fn_7100353be8(&path);
                 fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkResolvedTarget_ld8a39c*>(handle.ptr)->field_0x10)
@@ -40,8 +40,8 @@ struct UnkHandleSet_ld8a39c : UnkCameraCallbackBase_ovb0070 {
     UnkHandleSet_ld8a39c& operator=(UnkHandleSet_ld8a39c&& other) {
         fn_710031d208(&handle, &other.handle);
         state = other.state;
-        ErasedValueVector* from = &other.callbacks;
-        fn_710023b29c(&callbacks, from);
+        ErasedValueVector* from = &other.path;
+        fn_710023b29c(&path, from);
         other.state = 0;
         fn_7100ad3588(from);
         if (base::RefCounted* p = other.handle.ptr) {

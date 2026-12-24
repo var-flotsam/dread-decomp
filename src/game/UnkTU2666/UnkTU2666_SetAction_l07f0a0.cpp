@@ -30,12 +30,12 @@ struct UnkReturnAreaEntries_la064c4 {
 // Declared as src/game/UnkTU1376 does; the callee also takes a time in s0, so this caller casts.
 typedef void UnkSetTime_l07f0a0(UnkAnimationComponent* self, f32 time, bool flag);
 
-// The entity registered under the hash of `name`; `kind` receives the lookup's kind.
-static inline void* FindEntity_l07f0a0(UnkGameManager* manager, const char* name, u32& kind) {
-    u32 main_kind = g_unk_71727bebb8;
+// The entity registered under the hash of `name`; `flags` receives the lookup's flags.
+static inline void* FindEntity_l07f0a0(UnkGameManager* manager, const char* name, u32& flags) {
+    u32 main_flags = g_unk_71727bebb8;
     u64 key = StringCrc64(name, __builtin_strlen(name));
-    kind = main_kind;
-    return fn_7100deba8c(manager, &key, &kind);
+    flags = main_flags;
+    return fn_7100deba8c(manager, &key, &flags);
 }
 
 static inline f32 Clamp_l07f0a0(f32 v, f32 lo, f32 hi) {
@@ -44,12 +44,12 @@ static inline f32 Clamp_l07f0a0(f32 v, f32 lo, f32 hi) {
 
 s32 fn_710107f0a0(lua_State* L) {
     f32 value;
-    u32 kind;
+    u32 flags;
     const char* name;
     const char* action;
     if (!fn_71010c0270(L, "ssf", &name, &action, &value))
         return 0;
-    void* entity = FindEntity_l07f0a0(g_unk_7101d47310, name, kind);
+    void* entity = FindEntity_l07f0a0(g_unk_7101d47310, name, flags);
     if (!entity)
         return 0;
     UnkAnimationComponent* animation = reinterpret_cast<UnkAnimationComponent*>(fn_71007e4924(entity));

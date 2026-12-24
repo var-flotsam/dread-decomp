@@ -1,6 +1,6 @@
 // CTimelineComponent (unit from tools/tu_map.py): in states 1 and 2 (+0x48), unless one of the
 // table's entries (their objects' class ids: the word at +0x30 of what fn_710070d7f8 returns) is
-// known (fn_7100a2be94), sets the id at +0x50 to the all-flags mask. Names and layouts are
+// known (fn_7100a2be94), sets the id at +0x50 to the mask of all timeline layers. Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkTU1134.h"
@@ -22,7 +22,7 @@ struct UnkTimelineState_b60 {
     u64 current;
 };
 
-// Sets `id` to the all-flags mask now.
+// Sets `id` to the mask of all timeline layers now.
 static inline void SetAll_b60(UnkTimelineComponent* self, const u64& id) {
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = base::global::timeline::AllLayers().bits;

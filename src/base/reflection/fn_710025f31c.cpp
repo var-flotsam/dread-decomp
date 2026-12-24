@@ -193,7 +193,7 @@ using UnkU32PolyRecordPair = UnkValuePairRef<u32, UnkIdPolyRecord>;
 // fn_710023b29c, a value and an owner reference assigned by fn_710031d208.
 struct UnkCallbackSet {
     void* vtable;
-    ErasedValueVector callbacks;
+    ErasedValueVector path;
     u32 field_0x30;
     base::CountedRef owner;
 
@@ -201,7 +201,7 @@ struct UnkCallbackSet {
         const base::CountedRef* from = &other.owner;
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(&callbacks, &other.callbacks);
+        fn_710023b29c(&path, &other.path);
         return *this;
     }
 };

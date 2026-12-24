@@ -1,5 +1,6 @@
-// CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): the destructor of the result a scenario
-// load reports (src/game/CGameManager.cpp's UnkLoadResult): finalizes its mutex and frees its entries and names.
+// CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): the destructor of a profile
+// operation's record (src/game/CGameManager.cpp's UnkProfileOpResult): finalizes its mutex and frees its entries and
+// names.
 // Names and layouts are placeholders.
 #include <nn/os.h>
 
@@ -57,7 +58,7 @@ struct UnkArray_de8ac4 : CRntVector<T> {
     }
 };
 
-struct UnkLoadResult_de8ac4 {
+struct UnkProfileOpResult_de8ac4 {
     u8 pad_0x0[0x18];
     UnkArray_de8ac4<CRntString> field_0x18;
     u8 pad_0x40[0x18];
@@ -65,11 +66,11 @@ struct UnkLoadResult_de8ac4 {
     u8 pad_0x80[0x8];
     nn::os::MutexType field_0x88;
 };
-static_assert(__builtin_offsetof(UnkLoadResult_de8ac4, field_0x88) == 0x88, "layout");
+static_assert(__builtin_offsetof(UnkProfileOpResult_de8ac4, field_0x88) == 0x88, "layout");
 
-// The destructor's body, member by member (src/game/CGameManager.cpp's ~UnkLoadResult calls it).
-void fn_7100de8ac4(UnkLoadResult* result) {
-    auto* self = reinterpret_cast<UnkLoadResult_de8ac4*>(result);
+// The destructor's body, member by member (src/game/CGameManager.cpp's ~UnkProfileOpResult calls it).
+void fn_7100de8ac4(UnkProfileOpResult* result) {
+    auto* self = reinterpret_cast<UnkProfileOpResult_de8ac4*>(result);
     fn_7100066918(&self->field_0x88);
     self->field_0x58.~UnkArray_de8ac4();
     self->field_0x18.~UnkArray_de8ac4();

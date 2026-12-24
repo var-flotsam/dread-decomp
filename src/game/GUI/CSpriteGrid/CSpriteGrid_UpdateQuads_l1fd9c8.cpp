@@ -129,8 +129,8 @@ void fn_71011fd9c8(UnkSpriteGrid_l1fcd00* grid) {
     const f32 cols = self->cols;
     const f32 rows = self->rows;
     UnkLabelVec2 cell(width / cols, height / rows);
-    SetPoint(cell, fn_71011b8160(state->frame, cell));
-    UnkLabelVec2 size = fn_71011b7f48(state->frame, cell);
+    SetPoint(cell, fn_71011b8160(state->stage_key, cell));
+    UnkLabelVec2 size = fn_71011b7f48(state->stage_key, cell);
     size.x *= 2.0f;
     size.y *= 2.0f;
     self->node->SetWidth(size.x);

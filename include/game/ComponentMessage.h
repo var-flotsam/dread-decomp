@@ -11,6 +11,8 @@
 // src/game/UnkTU2685/UnkTU2685_ValueSet_ovb0225.cpp) constructs (fn_71010c7284) and destroys it
 // (fn_71010c7328). The class's name is inferred, from the Lua binding that sends one ("SendMsgToEntity");
 // the member names are inferred.
+//
+// Names, layouts and comments in this file: (checked #1412)
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -22,12 +24,13 @@ struct ComponentFunction;
 struct ComponentMessage {
     // The name of the component it is for, as the actor's definition names its components (the character
     // class component's own name, CActorComponentDef's +0x8, when a component function builds it); empty
-    // for every component.
+    // for every component, each through its property handler only.
     base::global::CStrId component;  // 0x0
     // The name of the function called, or of the property set or read (the component function's name).
     base::global::CStrId function;  // 0x8
-    // The arguments as values: one per argument of the component function's parameters that is not a
-    // reference ('c'), made from the parameter's type (fn_71011ad60c).
+    // The arguments as values: one per parameter of the component function, except those of kind 'c' (the
+    // letter fn_7100094cf0 gives SCustomData for), made from the parameter's type (fn_71011ad60c). None when
+    // a script sends it.
     base::global::CRntVector<base::reflection::CTypedValue> args;  // 0x10
     // The arguments as written: a copy of the component function's parameter stream, or what the script
     // writes (fn_71010bf250); rewound before each send. A property handler reads a set's value from it or

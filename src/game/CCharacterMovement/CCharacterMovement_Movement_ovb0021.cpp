@@ -320,8 +320,8 @@ void fn_71009765d8(UnkHeldMovement_ovb0021* self) {
     self->vf_0x320();
 }
 
-// ----
-// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+// ---- The default request: no action, the default time and start, no insert flags and the mask of all
+// timeline layers.
 static inline ActionInsertRequest DefaultRequest_ovb0021() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                base::global::timeline::AllLayers().bits);

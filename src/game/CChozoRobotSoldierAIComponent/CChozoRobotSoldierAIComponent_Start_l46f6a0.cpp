@@ -195,7 +195,7 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
             fn_7100247340(reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(&self->links), i));
         if (link->state == 1) {
             {
-                UnkRefPtr ref = fn_710023b580(&link->callbacks);
+                UnkRefPtr ref = fn_710023b580(&link->path);
                 fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             link->state = 2;

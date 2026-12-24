@@ -3,7 +3,7 @@
 // +0x220 for fn_7100cf6ef8's class (fn_710117b08c) and sends it the hash of the found record's string
 // id with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), unless that id is the pool's empty
 // one. fn_7100846ca0 (same unit) clears bit 4 of those flags and goes on while any bit is left:
-// without input 0x800 (mask 0xfd) from the sound holder's input it clears the flag at +0x18fa;
+// without input 0x800 (mask 0xfd) from the input holder's input it clears the flag at +0x18fa;
 // otherwise, unless bit 8 of the flags is set, it does the same call, lookup and send (UnkSpitSend
 // written out, its mode declared above the query). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -28,7 +28,7 @@ struct UnkHyperBeamGun_b56 {
     u8 field_0x18fa;
 };
 
-struct UnkSoundHolder;
+struct UnkInputHolder;
 
 struct UnkInput_b56hb {
     virtual void vf_0x0();
@@ -40,9 +40,9 @@ struct UnkInput_b56hb {
     virtual bool IsPressed(u32 button, u32 mask);
 };
 
-static inline UnkSoundHolder* SoundHolder_b56() {
+static inline UnkInputHolder* InputHolder_b56() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
+        auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }
@@ -86,7 +86,7 @@ void fn_7100846ca0(UnkHyperBeamGun_b56* self) {
     }
     if (flags == 0)
         return;
-    auto* input = *reinterpret_cast<UnkInput_b56hb**>(SoundHolder_b56());
+    auto* input = *reinterpret_cast<UnkInput_b56hb**>(InputHolder_b56());
     if (!input->IsPressed(0x800, 0xfd)) {
         self->field_0x18fa = 0;
         return;

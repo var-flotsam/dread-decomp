@@ -1,7 +1,7 @@
 // CAbilitySonar's unit (tools/tu_map.py unit 434): stops the sonar. In state 5 or 6 (state 7 defers to the
-// holder at +0x20), sets one of the player's timeline ids by the holder's state and `on` to the all-flags mask
-// (state 6 also removes two more ids); then fn_71002f9460(self, 0), resets the pair at +0x3cc and calls
-// fn_7100335458. Names and layouts are placeholders.
+// holder at +0x20), sets one of the player's timeline ids by the holder's state and `on` to the mask of all
+// timeline layers (state 6 also removes two more ids); then fn_71002f9460(self, 0), resets the pair at +0x3cc
+// and calls fn_7100335458. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbility.h"
 #include "game/UnkActor.h"

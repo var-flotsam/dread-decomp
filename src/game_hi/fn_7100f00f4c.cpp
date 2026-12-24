@@ -1,5 +1,5 @@
-// Unregisters an id: unless forced, a locked id is refused; otherwise any running entries for it
-// are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
+// The video manager unregisters an id: unless forced, a locked id is refused; otherwise any running entries
+// for it are stopped (fn_7100f011c4) and its registration node is removed. Returns false if not found.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU324.h"
@@ -58,7 +58,7 @@ struct UnkHashNode_f00f4c {
     UnkHashNode_f00f4c* next;
 };
 
-struct UnkStruct_0x128 {
+struct UnkVideoManager {
     u8 pad_0x0[0x10];
     UnkHashNode_f00f4c** buckets;
     u32 field_0x18;
@@ -93,7 +93,7 @@ struct UnkStruct_0x128 {
     }
 };
 
-bool fn_7100f00f4c(UnkStruct_0x128* self, u32 id, bool force) {
+bool fn_7100f00f4c(UnkVideoManager* self, u32 id, bool force) {
     if (!force) {
         UnkHashNode_f00f4c* h = self->Find(id);
         if (h && h->field_0x1b) {
