@@ -36,7 +36,7 @@ public:
     base::global::CStrId sIgnitionFX;  // 0x5e8
     CCharClassMissileMovement* missile_movement_def;  // 0x5f0
     bool special_rocket = false;  // 0x5f8: whether the missile is a special rocket (named after the tunable fSpecialRocketSpeed)
-    bool keep_update_angles = true;  // 0x5f9
+    bool last_update_angles = true;  // 0x5f9
     base::global::CFilePathStrId sSPRNoDamageFX;  // 0x600
     bool caught_by_fan = false;  // 0x608: whether a fan's wind has caught the missile
     SceneEffect* effect = nullptr;  // 0x610
@@ -53,7 +53,7 @@ static_assert(offsetof(CMissileMovement, sBurstFX) == 0x5e0, "CMissileMovement::
 static_assert(offsetof(CMissileMovement, sIgnitionFX) == 0x5e8, "CMissileMovement::sIgnitionFX");
 static_assert(offsetof(CMissileMovement, missile_movement_def) == 0x5f0, "CMissileMovement::missile_movement_def");
 static_assert(offsetof(CMissileMovement, special_rocket) == 0x5f8, "CMissileMovement::special_rocket");
-static_assert(offsetof(CMissileMovement, keep_update_angles) == 0x5f9, "CMissileMovement::keep_update_angles");
+static_assert(offsetof(CMissileMovement, last_update_angles) == 0x5f9, "CMissileMovement::last_update_angles");
 static_assert(offsetof(CMissileMovement, sSPRNoDamageFX) == 0x600, "CMissileMovement::sSPRNoDamageFX");
 static_assert(offsetof(CMissileMovement, caught_by_fan) == 0x608, "CMissileMovement::caught_by_fan");
 static_assert(offsetof(CMissileMovement, effect) == 0x610, "CMissileMovement::effect");

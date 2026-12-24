@@ -33,7 +33,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLabel() override;
-    s32 last_top_line = 0;  // 0x18c
+    s32 max_top_line = 0;  // 0x18c
     s32 top_line = 0;  // 0x190
     base::DeferredSet<base::DeferredCallback<bool>> on_typing_finished;  // 0x198
     base::WideString text;  // 0x218
@@ -75,7 +75,7 @@ public:
 static_assert(sizeof(GUI::CLabel) == 0x340, "GUI::CLabel size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(GUI::CLabel, last_top_line) == 0x18c, "GUI::CLabel::last_top_line");
+static_assert(offsetof(GUI::CLabel, max_top_line) == 0x18c, "GUI::CLabel::max_top_line");
 static_assert(offsetof(GUI::CLabel, top_line) == 0x190, "GUI::CLabel::top_line");
 static_assert(offsetof(GUI::CLabel, on_typing_finished) == 0x198, "GUI::CLabel::on_typing_finished");
 static_assert(offsetof(GUI::CLabel, text) == 0x218, "GUI::CLabel::text");

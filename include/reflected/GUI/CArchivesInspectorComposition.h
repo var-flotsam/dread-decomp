@@ -40,7 +40,7 @@ public:
     GUI::CLabel* left_label = nullptr;  // 0x2f8
     GUI::CLabel* right_label = nullptr;  // 0x300
     bool labels_shown = true;  // 0x308
-    f32 input_hold_time = -1.0f;  // 0x30c
+    f32 input_block_time_left = -1.0f;  // 0x30c
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CArchivesInspectorComposition) == 0x310, "GUI::CArchivesInspectorComposition size");
@@ -55,5 +55,5 @@ static_assert(offsetof(GUI::CArchivesInspectorComposition, content) == 0x2f0, "G
 static_assert(offsetof(GUI::CArchivesInspectorComposition, left_label) == 0x2f8, "GUI::CArchivesInspectorComposition::left_label");
 static_assert(offsetof(GUI::CArchivesInspectorComposition, right_label) == 0x300, "GUI::CArchivesInspectorComposition::right_label");
 static_assert(offsetof(GUI::CArchivesInspectorComposition, labels_shown) == 0x308, "GUI::CArchivesInspectorComposition::labels_shown");
-static_assert(offsetof(GUI::CArchivesInspectorComposition, input_hold_time) == 0x30c, "GUI::CArchivesInspectorComposition::input_hold_time");
+static_assert(offsetof(GUI::CArchivesInspectorComposition, input_block_time_left) == 0x30c, "GUI::CArchivesInspectorComposition::input_block_time_left");
 #pragma GCC diagnostic pop

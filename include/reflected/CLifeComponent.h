@@ -52,7 +52,7 @@ public:
     base::math::CVector3D last_damage_direction;  // 0x100
     bool spawn_point_told = false;  // 0x10c: set once spawn_point, if there is one, has been told of the death
     u32 death_damage_flags = 0;  // 0x110: the flags of the hit that killed the owner
-    base::DeferredSet<LifeChangeCallback> on_life_changed;  // 0x118
+    base::DeferredSet<LifeChangeCallback> on_life_set;  // 0x118
     base::DeferredSet<ActorCallback> on_dead;  // 0x198: who is told when the owner dies
     base::global::CRntVector<DamageRequest> queued_damage;  // 0x218: the hits to be taken at the next update
 };
@@ -81,7 +81,7 @@ static_assert(offsetof(CLifeComponent, last_damage_position) == 0xf4, "CLifeComp
 static_assert(offsetof(CLifeComponent, last_damage_direction) == 0x100, "CLifeComponent::last_damage_direction");
 static_assert(offsetof(CLifeComponent, spawn_point_told) == 0x10c, "CLifeComponent::spawn_point_told");
 static_assert(offsetof(CLifeComponent, death_damage_flags) == 0x110, "CLifeComponent::death_damage_flags");
-static_assert(offsetof(CLifeComponent, on_life_changed) == 0x118, "CLifeComponent::on_life_changed");
+static_assert(offsetof(CLifeComponent, on_life_set) == 0x118, "CLifeComponent::on_life_set");
 static_assert(offsetof(CLifeComponent, on_dead) == 0x198, "CLifeComponent::on_dead");
 static_assert(offsetof(CLifeComponent, queued_damage) == 0x218, "CLifeComponent::queued_damage");
 #pragma GCC diagnostic pop

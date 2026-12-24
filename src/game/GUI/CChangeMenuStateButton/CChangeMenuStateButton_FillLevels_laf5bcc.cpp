@@ -93,7 +93,7 @@ struct UnkBossRushReport_laf5bcc {
     u8 pad_0x231[0x238 - 0x231];
     void* button_callback_context;           // 0x238
     void (*button_callback)(char* context);  // 0x240
-    bool scrolled;                           // 0x248
+    bool scroll_update_pending;              // 0x248
     u8 pad_0x249[0x24c - 0x249];
     f32 scroll_step;                          // 0x24c
     UnkLevelList_laf5bcc* list;               // 0x250
@@ -229,10 +229,10 @@ void fn_7100af5bcc(UnkWeakTarget* target, UnkBossRushCallback_lb4b26c callback) 
     self->list->vf_0x230();
     fn_71012004ac(reinterpret_cast<UnkList_ovb0059*>(self->list));
     fn_7101201558(reinterpret_cast<char*>(self->list), 0);
-    self->scrolled = self->list->count > page_size;
-    fn_71011cdc30(self->scroll_bar, self->scrolled);
-    fn_71011cdc30(self->continue_up_label, self->scrolled);
-    fn_71011cdc30(self->continue_down_label, self->scrolled);
+    self->scroll_update_pending = self->list->count > page_size;
+    fn_71011cdc30(self->scroll_bar, self->scroll_update_pending);
+    fn_71011cdc30(self->continue_up_label, self->scroll_update_pending);
+    fn_71011cdc30(self->continue_down_label, self->scroll_update_pending);
     s32 steps = self->list->count - 1;
     self->scroll_step = self->scroll_bar_track->height / (f32)steps;
     self->vf_0x58(0.0f);

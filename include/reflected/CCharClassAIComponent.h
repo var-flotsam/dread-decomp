@@ -103,8 +103,8 @@ public:
     base::math::CVector3D vCrazyFXPositionOffset = {};  // 0x180
     base::math::CVector3D vCrazyFXRotationOffset = {};  // 0x18c
     bool bWantsRotateOnMeleeCrazy = true;  // 0x198
-    bool melee_only_from_front = false;  // 0x199
-    bool hanging_melee_only_from_front = false;  // 0x19a
+    bool melee_only_in_front_of_attacker = false;  // 0x199: a victim moving against the way the attacker faces can be hit from any side
+    bool melee_only_in_front_of_hanging_attacker = false;  // 0x19a: a victim moving against the way the attacker faces can be hit from any side
     bool bMeleeBigAIReaction = false;  // 0x19b
     bool bAllowMultipleMeleeHits;  // 0x19c
     f32 hanging_target_extra_path_distance = 0.0f;  // 0x1a0: extra distance from its path at which a hanging target still counts as reachable
@@ -282,8 +282,8 @@ static_assert(offsetof(CCharClassAIComponent, sCrazyFXNode) == 0x178, "CCharClas
 static_assert(offsetof(CCharClassAIComponent, vCrazyFXPositionOffset) == 0x180, "CCharClassAIComponent::vCrazyFXPositionOffset");
 static_assert(offsetof(CCharClassAIComponent, vCrazyFXRotationOffset) == 0x18c, "CCharClassAIComponent::vCrazyFXRotationOffset");
 static_assert(offsetof(CCharClassAIComponent, bWantsRotateOnMeleeCrazy) == 0x198, "CCharClassAIComponent::bWantsRotateOnMeleeCrazy");
-static_assert(offsetof(CCharClassAIComponent, melee_only_from_front) == 0x199, "CCharClassAIComponent::melee_only_from_front");
-static_assert(offsetof(CCharClassAIComponent, hanging_melee_only_from_front) == 0x19a, "CCharClassAIComponent::hanging_melee_only_from_front");
+static_assert(offsetof(CCharClassAIComponent, melee_only_in_front_of_attacker) == 0x199, "CCharClassAIComponent::melee_only_in_front_of_attacker");
+static_assert(offsetof(CCharClassAIComponent, melee_only_in_front_of_hanging_attacker) == 0x19a, "CCharClassAIComponent::melee_only_in_front_of_hanging_attacker");
 static_assert(offsetof(CCharClassAIComponent, bMeleeBigAIReaction) == 0x19b, "CCharClassAIComponent::bMeleeBigAIReaction");
 static_assert(offsetof(CCharClassAIComponent, bAllowMultipleMeleeHits) == 0x19c, "CCharClassAIComponent::bAllowMultipleMeleeHits");
 static_assert(offsetof(CCharClassAIComponent, hanging_target_extra_path_distance) == 0x1a0, "CCharClassAIComponent::hanging_target_extra_path_distance");

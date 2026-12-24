@@ -29,7 +29,7 @@ struct UnkThermalReaction_ovb0097 {
     u8 pad_0x0[0x30];
     UnkWeakTarget* owner;  // 0x30
     u8 pad_0x38[0x20];
-    u8 was_enabled;  // 0x58
+    u8 hazard_was_enabled;  // 0x58
 };
 
 static inline void Freeze(UnkThermalReaction_ovb0097* self, UnkThermalComponent_ovb0097* component, bool frozen) {
@@ -37,10 +37,10 @@ static inline void Freeze(UnkThermalReaction_ovb0097* self, UnkThermalComponent_
         return;
     bool enable;
     if (frozen) {
-        self->was_enabled = component->enabled;
+        self->hazard_was_enabled = component->enabled;
         enable = false;
     } else {
-        enable = self->was_enabled != 0;
+        enable = self->hazard_was_enabled != 0;
     }
     fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(component), enable);
 }

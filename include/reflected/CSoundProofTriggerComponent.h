@@ -32,7 +32,7 @@ public:
     base::snd::ELowPassFilter eLowPassFilterToApply;  // 0xae8
     f32 fFadeInTime;  // 0xaec
     f32 fFadeOutTime;  // 0xaf0
-    bool player_came_in = false;  // 0xaf4
+    bool entry_pending = false;  // 0xaf4
     bool bFilterSpecificActors;  // 0xaf5
     bool bMuteActors;  // 0xaf6
 };
@@ -43,7 +43,7 @@ static_assert(offsetof(CSoundProofTriggerComponent, vActorsToIgnore) == 0xac0, "
 static_assert(offsetof(CSoundProofTriggerComponent, eLowPassFilterToApply) == 0xae8, "CSoundProofTriggerComponent::eLowPassFilterToApply");
 static_assert(offsetof(CSoundProofTriggerComponent, fFadeInTime) == 0xaec, "CSoundProofTriggerComponent::fFadeInTime");
 static_assert(offsetof(CSoundProofTriggerComponent, fFadeOutTime) == 0xaf0, "CSoundProofTriggerComponent::fFadeOutTime");
-static_assert(offsetof(CSoundProofTriggerComponent, player_came_in) == 0xaf4, "CSoundProofTriggerComponent::player_came_in");
+static_assert(offsetof(CSoundProofTriggerComponent, entry_pending) == 0xaf4, "CSoundProofTriggerComponent::entry_pending");
 static_assert(offsetof(CSoundProofTriggerComponent, bFilterSpecificActors) == 0xaf5, "CSoundProofTriggerComponent::bFilterSpecificActors");
 static_assert(offsetof(CSoundProofTriggerComponent, bMuteActors) == 0xaf6, "CSoundProofTriggerComponent::bMuteActors");
 #pragma GCC diagnostic pop
