@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/nn/time.h"
@@ -27,22 +28,6 @@ void fn_71003f18f8(UnkSpitAttack* self, bool a, bool b, const base::math::Vector
 // The navigation's facing for an owner looking forward and backward.
 extern const Vector3 g_unk_7101649374 __attribute__((visibility("hidden")));
 extern const Vector3 g_unk_7101649380 __attribute__((visibility("hidden")));
-
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-extern u32 g_unk_71726b5354;  // a shared zero, set on first use
-extern u64 g_unk_71726b5358;  // its guard
-
-static inline u32 SharedZero() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726b5358), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_71726b5358)) {
-            g_unk_71726b5354 = 0;
-            __cxa_guard_release(&g_unk_71726b5358);
-        }
-    }
-    return g_unk_71726b5354;
-}
 
 // The kind-5 block handed to the navigation (fn_71006f4b0c).
 struct UnkSpitParams_l3f1594 {
@@ -212,6 +197,6 @@ void fn_71003f1594(UnkSpitStart_l3f1594* self) {
     self->aimed = false;
     ResetRef(&self->track_a);
     ResetRef(&self->track_b);
-    self->field_0xc4 = SharedZero();
+    self->field_0xc4 = UnkGetStaticZero_71726b5354().value;
     fn_71003f18f8(reinterpret_cast<UnkSpitAttack*>(self), true, true, &angle);
 }

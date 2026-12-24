@@ -69,7 +69,7 @@ void fn_710064ac98(UnkQuetzoaAI_l646760* ai);
 void fn_710064a8cc(UnkQuetzoaAI_l64a8cc* self, f32 dt);
 
 // Moves `value` toward `target` by at most `step`.
-inline f32 MoveToward(const f32& value, const f32& target, f32 step) {
+static inline f32 MoveToward(const f32& value, const f32& target, f32 step) {
     if (target > value) {
         const f32 next = value + step;
         return target < next ? target : next;
