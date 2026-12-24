@@ -36,7 +36,8 @@ retry another spelling: rewrite it in a literal form, or stop and report.
    rules win). The context ends with the reference matches ("Reference matches" below): read them before you
    write a line. Before them there may be a prior non-matching attempt ("A prior attempt" below).
 2. Write the target file (replace `<What>` with one readable word for what the function does, e.g.
-   `src/game/CFoo/CFoo_Reset_l3a7f10.cpp`). The function is at global scope, named `fn_<addr>`.
+   `src/game/CFoo/CFoo_Reset_l3a7f10.cpp`). The function is at global scope, under the name the
+   context's first line gives it (`fn_<addr>`, or a name someone inferred: `data/names.csv` says from what).
 3. Run try.py. Revise from the diff and its KIND line (fix calls first, then control flow, then
    operations, then order and registers). The SHAPE line under KIND says how close you are apart from registers: a
    low score with opcodes 90% or more in the same order is a few instructions off, worth finishing. Each run that builds is one attempt, and the budget in your brief is a cap:
@@ -189,6 +190,8 @@ their addresses): the tools find padding by those names only. Each function of t
 
 ## Conventions (CLAUDE.md, condensed)
 
+- Names and comments in the sources are guesses unless marked `(checked #N)`: where the disassembly says otherwise, it
+  is right.
 - Unknown names: `fn_<addr>`, `g_unk_<addr>`, structs `Unk<Something>` with `field_0x<off>` and padding
   `pad_0x<off>[n]`; use `static_assert(__builtin_offsetof(...))` for deep offsets. Real names only for
   locals, parameters and helper inlines you introduce.

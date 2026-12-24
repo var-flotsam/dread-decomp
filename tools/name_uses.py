@@ -1,17 +1,21 @@
-"""List what may lean on a corrected member name or note, for the second reader to check. It writes and judges nothing.
+"""List what may lean on a corrected name or note, for the second reader to check. It writes and judges nothing.
 
 Usage: python tools/name_uses.py CLASS::MEMBER [OLD_NAME ...]    # a row of data/class_members.csv
-       python tools/name_uses.py NAME [OLD_NAME ...]             # any other identifier: a function, a type, a global
+       python tools/name_uses.py NAME [OLD_NAME ...]             # a function or global of data/names.csv or
+                                                                 # data/global_names.csv, or any other identifier
 
 Searches the tracked files a person writes (data tables, include/, src/, drafts/, not the generated ones) and prints,
 each place once:
-  names      lines and table rows with one of the names. A name with no underscore (`scrolled`) or a placeholder
-             (`field_0x2c`) is an ordinary word, so for a member only lines about its class, or a class derived from
-             it, are listed; the rest are counted
+  names      lines and table rows with one of the names, or with a function's or global's address (evidence written
+             before it had a name). A name with no underscore (`scrolled`) or a placeholder (`field_0x2c`) is an
+             ordinary word, so for a member or a name in a class only lines about its class, or a class derived from it,
+             are listed; the rest are counted
   type       member only: its type's row in data/class_member_types.csv (the type may repeat the claim)
   offset     member only: comments and declarations at its offset in files about those classes (a view's copy of it)
   functions  member only: comments and declarations of the functions its evidence cites, and their data/names.csv rows
-A place that repeats the claim in other words, naming none of these, is not found.
+A place that repeats the claim in other words, naming none of these, is not found. When a listed row's own name changes
+too, run it again on that name. The first line says whether a second reader checked the name (`(checked #N)` at the end
+of its evidence).
 """
 
 from __future__ import annotations
@@ -51,8 +55,8 @@ def family(cls: str) -> set[str]:
     return out
 
 
-def word(names) -> str:
-    return r"\b(" + "|".join(re.escape(n) for n in names) + r")\b"
+def word(names, *patterns: str) -> str:
+    return r"\b(" + "|".join([*map(re.escape, names), *patterns]) + r")\b"
 
 
 def show(title: str, hits: list[tuple[str, int, str]], pattern: str, seen: set) -> None:
@@ -73,12 +77,16 @@ def main() -> int:
     cls, _, member = a.name.rpartition("::")
     table = rows("class_members.csv")
     row = next((r for r in table if (r["class"], r["name"]) == (cls, member)), None)
-    if not row and any(r["class"] == cls for r in table):
+    own = next((r for t in ("names.csv", "global_names.csv") for r in rows(t) if r["name"] == a.name), None)
+    if not row and not own and any(r["class"] == cls for r in table):
         sys.exit(f"{cls} has no member {member} in data/class_members.csv: give its present name first, then the old one")
-    names, seen = [member if row else a.name, *a.old], set()
-    pattern = word(names)
+    names, seen = [member if row or own else a.name, *a.old], set()
+    if row or own:
+        mark = re.search(r"\(checked (#\d+)\)$", row["source"] if row else own["reason"])
+        print(f"{a.name}: " + (f"checked, {mark.group(1)}" if mark else "not checked by a second reader"))
+    pattern = word(names, *([f"(fn|g_unk)_{own['address'][2:]}"] if own and not row else []))
     hits = grep(pattern)
-    if not row:
+    if not cls or not (row or own):
         show("names", hits, pattern, seen)
         return 0
     code = ("include", "src", "drafts", WRITTEN[-1])
@@ -88,10 +96,12 @@ def main() -> int:
                                         encoding="utf-8").stdout.splitlines() if re.search(about, f)}
     plain = {n for n in names if "_" not in n or re.match(r"(field|unk)_0x", n)}
     kept = [h for h in hits if h[0] in files or re.search(about, h[2]) or
-            any(m not in plain for m in re.findall(pattern, h[2]))]
+            any(m.group(1) not in plain for m in re.finditer(pattern, h[2]))]
     show("names", kept, pattern, seen)
     if len(kept) < len(hits):
         print(f"  ({len(hits) - len(kept)} more lines use an ordinary word of these elsewhere)")
+    if not row:
+        return 0
     show("type", [h for h in grep(r"^\"?" + re.escape(row["type"]), "data/class_member_types.csv")
                   if next(csv.reader([h[2]]))[0] == row["type"]], re.escape(row["type"]), seen)
     offset = rf"(?<!->field_)(?<!\.field_)(?<![0-9a-f]){row['offset']}(?![0-9a-f])"

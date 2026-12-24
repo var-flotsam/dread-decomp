@@ -563,7 +563,8 @@ def main():
         x = int(e["addr"], 16)
         asm, syms = binary.disasm(x, e["size"], funcs)
         decls = sorted({f'#include "{hidx[s][0]}"  // {hidx[s][1]}' for s in syms if s in hidx})
-        txt = [f"fn_{e['addr']} ({e['size']} bytes), unit {e['unit']} hint '{e['hint']}'", "",
+        e["name"] = funcs[x][1]
+        txt = [f"{e['name']} (0x{e['addr']}, {e['size']} bytes), unit {e['unit']} hint '{e['hint']}'", "",
                "Disassembly (calls, globals, strings annotated; read only, never copy into src/):", asm]
         if decls:
             txt += ["", "Headers that already declare some of these symbols:", *decls]
