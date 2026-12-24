@@ -15,7 +15,6 @@
 using base::global::StringPoolEntry;
 using base::reflection::CType;
 
-// A path id and the resource loaded from it, chained in its bucket.
 struct UnkResPathNode {
     StringPoolEntry* path;
     base::core::CAsset* resource;
@@ -28,8 +27,6 @@ struct UnkResPathMapView {
     u32 modulus;
 };
 
-// A chained map of paths to resources (the registry's at +0x10, and each type node's at +0x8), laid out as
-// base::global::ChainedHashSet.
 struct UnkResLoadPathMap {
     UnkResPathMapView buckets;
     u8 pad_0x10[0x18];
@@ -42,17 +39,14 @@ struct UnkResLoadPathMap {
 };
 static_assert(sizeof(UnkResLoadPathMap) == 0x50, "path map layout");
 
-// A type's node: its name, its paths and the next node in the bucket.
 struct UnkResLoadTypeNode {
     StringPoolEntry* type;
     UnkResLoadPathMap paths;  // 0x8
     UnkResLoadTypeNode* next;  // 0x58
 };
 
-// The registry's type map, with its node pool.
 using UnkResLoadTypeMap = base::global::PooledChainedHashSet<UnkResLoadTypeNode>;
 
-// An iterator into the type map.
 struct UnkResLoadTypeIter {
     UnkResLoadTypeNode* node;
     UnkResLoadTypeNode* previous;
@@ -61,10 +55,9 @@ struct UnkResLoadTypeIter {
     u32 version;
 };
 
-// The record a type is registered with (0x90 bytes).
 struct UnkResLoadDesc {
     u8 pad_0x0[0x48];
-    const CType* type;  // 0x48, the class of what is loaded
+    const CType* type;  // 0x48
     u32 flags;  // 0x50
     void* field_0x58;
     u8 pad_0x60[0x30];
@@ -94,14 +87,12 @@ static inline u32 IdHash(const StringPoolEntry* data) {
     return s->Hash();
 }
 
-// The bucket of `key`'s path, or ~0 while the map has none.
 inline u32 PathBucketOf(const UnkResLoadPathMap* map, const UnkResKey* key) {
     if (map->buckets.count)
         return IdHash(key->path.data) % map->buckets.modulus;
     return ~0u;
 }
 
-// Links a node for `key`'s path and `resource` into `map`.
 inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, base::core::CAsset* resource) {
     ++map->version;
     UnkResPathNode* node =
@@ -125,7 +116,6 @@ inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, base::core::CA
     ++map->node_count;
 }
 
-// The record of `key`'s type, or the slot past the last one.
 static inline UnkResLoadDesc* FindDesc(UnkResLoadRegistry* self, const UnkResKey* key) {
     for (u64 i = 0; i < self->desc_count; ++i)
         if (self->names[i].data == key->type.data)
@@ -133,7 +123,6 @@ static inline UnkResLoadDesc* FindDesc(UnkResLoadRegistry* self, const UnkResKey
     return &self->descs[self->desc_count];
 }
 
-// The index of `key`'s type's record, or the count.
 static inline u64 FindDescIndex(UnkResLoadRegistry* self, const UnkResKey* key) {
     u64 i = 0;
     for (; i < self->desc_count; ++i)
@@ -142,8 +131,6 @@ static inline u64 FindDescIndex(UnkResLoadRegistry* self, const UnkResKey* key) 
     return i;
 }
 
-// Puts what the record of `key`'s type says of its loads into the request, when the type has one: `flags` unless
-// they are 1, and `arg` when there is one, stand for the record's.
 static inline void FillRequest(UnkResLoadRegistry* self, const UnkResKey* key, u32 flags, void* arg,
                                base::UnkLoadRequest* request) {
     UnkResLoadDesc* desc = FindDesc(self, key);

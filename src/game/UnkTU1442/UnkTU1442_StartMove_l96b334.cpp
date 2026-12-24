@@ -1,6 +1,5 @@
-// Unit 1442 of tools/tu_map.py: starts a walk along the AI's polygon from the point and the surface the target
-// stands on, and turns the way to go so that it runs with the way the target faces.
-// Names and layouts are placeholders.
+// Unit 1442 of tools/tu_map.py: works out the tangent of a surface's normal and turns it so that it runs with the
+// direction the object at +0x38 gives. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
@@ -32,7 +31,7 @@ struct UnkTarget_b334 {
     u8 pad_0x148[0xc];
     UnkVec3 field_0x154;
 
-    base::math::Vector3 GetFacing() {
+    base::math::Vector3 vf_0x370() {
         return reinterpret_cast<base::math::Vector3 (*)(UnkTarget_b334*)>(vtable[0x370 / 8])(this);
     }
 };
@@ -62,11 +61,10 @@ struct UnkUnit1442Start {
     u8 field_0xa8;
     u8 pad_0xa9[0x4b];
     CVector2D tangent;  // 0xf4
-    CVector2D normal;   // 0xfc
+    CVector2D normal;  // 0xfc
     u8 pad_0x104[0x39];
     u8 field_0x13d;
 
-    // The normal of the surface walked on.
     void SetNormal(const UnkVec3& surface_normal) { fn_710007b444(&normal, &surface_normal); }
 
     void vf_0xa0() { reinterpret_cast<void (*)(UnkUnit1442Start*)>(vtable[0xa0 / 8])(this); }
@@ -89,14 +87,13 @@ void fn_710096b334(UnkUnit1442Start* self) {
         if (fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(target)->refl_GetDynamicClass(), fn_710057134c()))
             fn_7100571660(reinterpret_cast<UnkEmmyMovement_A3_b66*>(target));
     }
-    base::math::Vector3 facing = self->target->GetFacing();
+    base::math::Vector3 direction = self->target->vf_0x370();
     f32 y = -self->normal.x;
     self->tangent.x = self->normal.y;
     self->tangent.y = y;
 
-    // Turn the tangent round when it runs against the way the target faces; square to it, field_0x89 decides.
     CVector2D dir;
-    fn_710007b430(&dir, reinterpret_cast<const CVector3D*>(&facing));
+    fn_710007b430(&dir, reinterpret_cast<const CVector3D*>(&direction));
     f32 dot = self->tangent.x * dir.x + self->tangent.y * dir.y;
     if (dot < -0.001f || (dot < 0.001f && dot > -0.001f && !self->field_0x89)) {
         self->tangent.x = -self->tangent.x;

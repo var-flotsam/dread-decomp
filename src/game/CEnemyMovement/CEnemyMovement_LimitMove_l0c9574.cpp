@@ -29,14 +29,12 @@ struct UnkLayered_58e24;
 struct UnkBox_58e24;
 bool fn_7100d58e24(UnkLayered_58e24* obj, const UnkBox_58e24* box, void* arg, u32 flags);
 
-// The path's settings: whether the end may be passed, and the margin kept from it.
 struct UnkPathSettings_l0c9574 {
     u8 pad_0x0[0xb0];
     bool open_ends;  // 0xb0
-    f32 margin;      // 0xb4
+    f32 margin;  // 0xb4
 };
 
-// The owner's path component: its point count and whether it closes on itself.
 struct UnkPath_l0c9574 {
     u8 pad_0x0[0x70];
     u32 count;  // 0x70
@@ -73,7 +71,6 @@ struct UnkPlayer_l0c9574 {
     UnkPlayerMovementCache* movement;  // 0x200
 };
 
-// The navigation's rule for a move: may change the target and says whether it was left alone.
 struct UnkMoveRule_l0c9574 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -86,14 +83,13 @@ struct UnkMoveRule_l0c9574 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     virtual void vf_0x50();
-    virtual bool Adjust(const CVector3D* from, const CVector3D* to, CVector3D* target);  // vf_0x58
+    virtual bool vf_0x58(const CVector3D* from, const CVector3D* to, CVector3D* target);
 };
 struct UnkMoveRuleSlot_l0c9574 {
     u8 pad_0x0[0x10];
     UnkMoveRule_l0c9574* rule;  // 0x10
 };
 
-// What the segment query calls back into: the closest hit so far, whether there is one, and the segment's origin.
 struct UnkSegmentQuery_l0c9574 {
     void** vtable;
     UnkHit_ld5b268 hit;
@@ -112,7 +108,6 @@ struct UnkSegmentQuery_l0c9574 {
 };
 static_assert(sizeof(UnkSegmentQuery_l0c9574) == 0x70, "layout");
 
-// The segment probed: its two ends and the vector between them.
 struct UnkHitSegment_l0c9574 {
     CVector2D start;
     CVector2D end;
@@ -142,7 +137,6 @@ static inline base::reflection::ReflectedObject* AsComponent(UnkPath_l0c9574* pa
     return reinterpret_cast<base::reflection::ReflectedObject*>(path);
 }
 
-// Stops `target` at the path's end when the move passes it; whether it did.
 static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const CVector3D* to,
                                  CVector3D& target) {
     if (IgnoresCantFallTrack(self->owner))
@@ -180,7 +174,6 @@ static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D
     return false;
 }
 
-
 bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const CVector3D* to, CVector3D* out) {
     if (!self->limited)
         return true;
@@ -189,7 +182,6 @@ bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const 
 
     bool unchanged = false;
     if (!StopAtPathEnd(self, from, to, target)) {
-        // Move the target back to where the player's collision cuts the move from `from`.
         UnkPlayer_l0c9574* player = reinterpret_cast<UnkPlayer_l0c9574*>(fn_7100dec788(g_unk_7101d47310));
         if (player && player->life && !fn_7101161088(player->life) && player->movement) {
             if (void* body = fn_71010d7a6c(player->movement)) {
@@ -215,7 +207,7 @@ bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const 
             if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(path))) {
                 UnkMoveRuleSlot_l0c9574* slot = *static_cast<UnkMoveRuleSlot_l0c9574**>(navigation->field_0xb0);
                 if (slot && slot->rule)
-                    unchanged = slot->rule->Adjust(from, to, &target);
+                    unchanged = slot->rule->vf_0x58(from, to, &target);
             }
         }
     }

@@ -179,7 +179,7 @@ address,size,name,name_source,subsystem,status
 0x710030d3f8,108,fn_710030d3f8,unknown,game?,O
 0x710030d464,1004,fn_710030d464,unknown,game?,U
 0x710030d850,220,fn_710030d850,unknown,game?,O
-0x710030d92c,1144,fn_710030d92c,unknown,game?,U
+0x710030d92c,1144,fn_710030d92c,unknown,game?,O
 0x710030dda4,4,fn_710030dda4,unknown,game?,O
 0x710030dda8,328,fn_710030dda8,unknown,game?,m
 0x710030def0,260,fn_710030def0,unknown,game?,O

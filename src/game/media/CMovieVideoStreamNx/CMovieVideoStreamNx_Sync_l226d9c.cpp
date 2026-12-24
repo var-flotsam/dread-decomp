@@ -1,5 +1,5 @@
-// Unit 333 (media::CMovieVideoStreamNx): checks a video frame's media time against the playback clock,
-// counting frames that are late and flagging ones that are far early. Names and layouts are placeholders.
+// Unit 333 (media::CMovieVideoStreamNx): checks a frame's time against a clock, counting the late ones and flagging
+// the ones that are far early. Names and layouts are placeholders.
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
 #include "types.h"
@@ -10,21 +10,21 @@ bool fn_71002207e8(UnkMovieClock_b50* self, s64 time, s64* out, bool pastLimit);
 
 struct UnkMovieSource_l226d9c {
     u8 pad_0x0[0xae0];
-    u8 field_0xae0[1];  // the playback clock
+    u8 field_0xae0[1];
 };
 
 struct UnkMovieVideoStreamNx_l226d9c {
     u8 pad_0x0[0x30];
     UnkMovieSource_l226d9c* field_0x30;
     u8 pad_0x38[0xc20 - 0x38];
-    s64 field_0xc20;  // the frame's media time
+    s64 field_0xc20;
     u8 pad_0xc28[0x10];
-    s64 field_0xc38;  // how far ahead of the clock the frame is
-    s64 field_0xc40;  // the system time the clock was started at
-    s32 field_0xc48;  // late frames
-    bool field_0xc4c;  // the clock has to be restarted
+    s64 field_0xc38;
+    s64 field_0xc40;
+    s32 field_0xc48;
+    bool field_0xc4c;
     u8 pad_0xc4d[3];
-    s64 field_0xc50;  // the previous frame's media time
+    s64 field_0xc50;
 };
 
 struct UnkMovieVideoStreamNx_l226b70;

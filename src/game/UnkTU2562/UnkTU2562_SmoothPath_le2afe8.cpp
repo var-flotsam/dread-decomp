@@ -1,31 +1,16 @@
-// Dropped-item manager's unit (2562): builds a smooth path through at least three points. Each inner point
-// gets an incoming and an outgoing control point along the tangent between its neighbours (scaled by
-// `tension`), the ends one each, and the path's length is summed. Names and layouts are placeholders.
+// Unit 2562 of tools/tu_map.py: builds a smooth path through at least three points: control points along the tangent
+// between each point's neighbours (scaled by `tension`), and the path's length. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkSmoothPath.h"
+#include "game/UnkTU83.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
-template <class T>
-struct UnkCopiedVector;
-struct UnkThreeWords;
-UnkCopiedVector<UnkThreeWords>* fn_71000cbcf0(UnkCopiedVector<UnkThreeWords>* self,
-                                              const UnkCopiedVector<UnkThreeWords>* other);
-
-struct UnkSmoothPath_le2afe8 {
-    f32 tension;
-    f32 length;
-    CRntVector<base::math::Vector3> points;    // 0x8: the path's points with their control points between them
-    CRntVector<base::math::Vector3> source;    // 0x30: the points it was built from
-    CRntVector<base::math::Vector3> controls;  // 0x58
-};
-static_assert(__builtin_offsetof(UnkSmoothPath_le2afe8, controls) == 0x58, "layout");
-
-// Appends a copy of `value`, growing as CRntVector::PushBackCopy does (including its hang).
 inline void Append(CRntVector<base::math::Vector3>& array, const base::math::Vector3& value) {
     u32 n = array.count;
     u32 capacity = array.capacity;
@@ -40,7 +25,7 @@ inline void Append(CRntVector<base::math::Vector3>& array, const base::math::Vec
     ++array.count;
 }
 
-bool fn_7100e2afe8(UnkSmoothPath_le2afe8* self, const CRntVector<base::math::Vector3>* input, f32 tension) {
+bool fn_7100e2afe8(UnkSmoothPath* self, const CRntVector<base::math::Vector3>* input, f32 tension) {
     if (input->count < 3)
         return false;
 

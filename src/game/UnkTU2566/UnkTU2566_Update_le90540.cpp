@@ -1,6 +1,5 @@
-// Unit 2566 (the minimap manager): advances every item of the item table (a chained hash set walked from its
-// first node, stopping when the set changes under the walk), then the transitions of two arrays of records and
-// three single ones, by `dt`. Names and layouts are placeholders.
+// Unit 2566 (the minimap manager): advances every item of the item table, then the transitions of two arrays of
+// records and three single ones, by `dt`. Names and layouts are placeholders.
 #include "base/global/ChainedHashSet.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
@@ -70,7 +69,6 @@ struct UnkMinimapManager {
     UnkMinimapItemTable table;
 };
 
-// An iteration over the set, in bucket order; it ends early once the set has changed.
 struct UnkMinimapItemIter {
     UnkMinimapItemSet* set;
     UnkMinimapItemNode* node;

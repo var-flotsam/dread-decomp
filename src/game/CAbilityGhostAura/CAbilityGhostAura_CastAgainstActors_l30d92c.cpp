@@ -1,6 +1,5 @@
-// CAbilityGhostAura unit: tests a shape against the actors that are alive and, when one it touches is nearer than
-// `*distance` along the direction, shortens `*distance` to it. Nothing is tested while the owner's own life says
-// not to. Names and layouts are placeholders.
+// CAbilityGhostAura unit: tests a shape against the actors' collision and, when one it touches is nearer than
+// `*distance` along the direction, shortens `*distance` to it. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/Matrix44.h"
@@ -21,15 +20,14 @@
 using base::math::Matrix44;
 using base::math::Vector3;
 
-extern void* g_unk_7101a22d68[];  // the ray query's vtable
-extern void* g_unk_7101a22d90[];  // the ray contact's vtable
+extern void* g_unk_7101a22d68[];
+extern void* g_unk_7101a22d90[];
 
 struct UnkMtx44;
 struct UnkCollisionContainer_l864e34;
 bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, void* filter,
                    u32 flags);
 
-// The bounds of the actor's collision, returned in memory.
 struct UnkSonarBounds_la0fbd8 {
     f32 min_x, min_y;
     f32 max_x, max_y;
@@ -69,14 +67,13 @@ struct UnkCastHit_l30d92c {
 struct UnkCastRay_l30d92c {
     bool hit;
     u8 pad_0x1[7];
-    Vector3 origin;      // 0x8
+    Vector3 origin;  // 0x8
     const Vector3* dir;  // 0x18
-    u32 mask;            // 0x20
+    u32 mask;  // 0x20
 
     UnkCastRay_l30d92c(const Vector3& o, const Vector3* d) : hit(false), origin(o), dir(d), mask(0x20000000) {}
 };
 
-// A query's nearest hit along a ray; the vtable is the derived query's.
 struct UnkCastRayHit_l30d92c {
     void** vtable;
     UnkCastHit_l30d92c hit;  // 0x8
@@ -86,14 +83,12 @@ struct UnkCastRayHit_l30d92c {
     ~UnkCastRayHit_l30d92c() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// The query, with a second copy of the ray.
 struct UnkCastQuery_l30d92c : UnkCastRayHit_l30d92c {
     UnkCastRay_l30d92c field_0x78;
 
     UnkCastQuery_l30d92c(Vector3 from, const Vector3* dir) : UnkCastRayHit_l30d92c(from, dir), field_0x78(from, dir) {}
 };
 
-// The contact a shape test reports; the vtable is the ray contact's.
 struct UnkCastContactPoint_l30d92c {
     void** vtable;
     s32 field_0x8;
@@ -110,14 +105,12 @@ struct UnkCastContactPoint_l30d92c {
     }
 };
 
-// The contact, tested against a ray.
 struct UnkCastContact_l30d92c : UnkCastContactPoint_l30d92c {
     UnkCastRay_l30d92c ray;  // 0x38
 
     UnkCastContact_l30d92c(Vector3 from, const Vector3* dir) : ray(from, dir) {}
 };
 
-// A shape: its transform follows the vtable.
 struct UnkCastShape_l30d92c {
     void* vtable;
     Matrix44 transform;
@@ -134,7 +127,7 @@ struct UnkCastBoxShape_l30d92c : UnkCastShape_l30d92c {
 
 struct UnkCastLife_l30d92c {
     u8 pad_0x0[0x70];
-    s32 state;  // 2: dead
+    s32 state;
 };
 
 struct UnkCastActor_l30d92c {
@@ -151,7 +144,6 @@ struct UnkCastActorNode_l30d92c {
     UnkCastActorNode_l30d92c* next;
 };
 
-// The manager's list of actors.
 struct UnkCastManager_l30d92c {
     u8 pad_0x0[0x20];
     UnkCastActorNode_l30d92c* actors;  // 0x20
@@ -202,7 +194,6 @@ static inline bool IsNearZero(f32 v) {
     return v - 1e-5f <= 0.0f && v + 1e-5f >= 0.0f;
 }
 
-// How far `delta` reaches along `dir`.
 static inline f32 DistanceAlong(const Vector3& dir, const Vector3& delta) {
     f32 angle = acosf(Clamp(Dot(Normalized(dir), Normalized(delta)), -1.0f, 1.0f));
     return Length(delta) * cosf(angle);

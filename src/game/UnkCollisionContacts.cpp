@@ -458,7 +458,7 @@ typedef UnkColliderResult (*UnkCollectionPairFn)(UnkShapeTester_A5_b68* self, Un
                                           u32 x6);
 UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
 UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
-UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
+UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 x6);
 UnkColliderResult fn_7100d656a0(UnkShape* self, const UnkShape8Geometry* shape, const CVector3D* dir, UnkLocalQuery* query);
 UnkColliderResult fn_7100d65200(UnkShape* self, const UnkBox2D* shape, const CVector3D* dir, UnkLocalQuery* query);
 UnkColliderResult fn_7100d64d3c(UnkShape* self, const UnkCircle2D* shape, const CVector3D* dir, UnkLocalQuery* query);

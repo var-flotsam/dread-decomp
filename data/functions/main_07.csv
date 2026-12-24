@@ -626,7 +626,7 @@ address,size,name,name_source,subsystem,status
 0x71007181e4,4,fn_71007181e4,unknown,audio?,O
 0x71007181e8,4,fn_71007181e8,unknown,audio?,O
 0x71007181ec,76,fn_71007181ec,unknown,audio?,O
-0x7100718238,336,fn_7100718238,unknown,audio?,U
+0x7100718238,336,fn_7100718238,unknown,audio?,O
 0x7100718388,60,fn_7100718388,unknown,audio?,O
 0x71007183c4,28,CSoundTrigger::refl_GetDynamicClass,reflection,audio,O
 0x71007183e0,8,CCharClassSoundTriggerComponent::refl_Equals,reflection,game/characters,O

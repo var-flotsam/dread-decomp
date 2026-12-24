@@ -12,17 +12,15 @@
 
 using base::global::CStrId;
 
-// What a section's field_0x10 points to: it is told when the section changes.
 struct UnkSectionOwner {
     u8 pad_0x0[0x60];
-    bool changed;
+    bool field_0x60;
 };
 
 static inline UnkSectionArray_b0026* Sections(CBlackboard* self) {
     return reinterpret_cast<UnkSectionArray_b0026*>(&self->sections);
 }
 
-// Removes the section at `slot` (vtable slot 0x30, not declared in CBlackboard).
 static inline void EraseSection(CBlackboard* self, CBlackboard::CSection** slot) {
     typedef void (*EraseFn)(CBlackboard*, CBlackboard::CSection**);
     (*reinterpret_cast<EraseFn**>(self))[0x30 / 8](self, slot);
@@ -42,7 +40,7 @@ static inline CBlackboard::CSection* CloneSection(CBlackboard* self, const CBlac
 static inline void MarkChanged(CBlackboard::CSection* section) {
     section->data.field_0x38 = true;
     if (section->field_0x10)
-        static_cast<UnkSectionOwner*>(section->field_0x10)->changed = true;
+        static_cast<UnkSectionOwner*>(section->field_0x10)->field_0x60 = true;
 }
 
 bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool onlyChanged, bool evenNew) {

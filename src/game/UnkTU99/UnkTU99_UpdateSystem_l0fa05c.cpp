@@ -1,6 +1,5 @@
-// Unit 99 (base::snd::CSoundSystemATK): the sound system's per-frame update. Under the system's mutex it updates
-// the voices, places the listener, moves the integer fades and the channel ramps, and queues the eight channels'
-// volumes when they changed. Names and layouts are placeholders.
+// Unit 99 (base::snd::CSoundSystemATK): under the system's mutex, moves the integer fades by `dt` and queues
+// eight values when they changed. Names and layouts are placeholders.
 #include "base/UnkDefaultAllocator.h"
 #include "base/math/UnkSimd.h"
 #include "base/snd/UnkSoundSystemATK.h"
@@ -15,19 +14,15 @@ struct UnkRamps_l0fa70c;
 bool fn_71000fa70c(UnkRamps_l0fa70c* self, f32 dt);
 void fn_71000f88b8(UnkSoundSystemATK* self);
 bool fn_71000f9450(UnkSoundSystemATK* self);
-void fn_7101206010(void* listener, const void* matrix);
-void fn_710120602c(void* listener, f32 value);
-void fn_7101206034(void* listener, f32 value);
-void fn_7101206024(void* listener, f32 value);
+void fn_7101206010(void* self, const void* matrix);
+void fn_710120602c(void* self, f32 value);
+void fn_7101206034(void* self, f32 value);
+void fn_7101206024(void* self, f32 value);
 
-// Bit 0: the sound system could not start (CSoundSystemATK.cpp's flag).
 extern const u8 g_unk_7108b6ab60 __attribute__((visibility("hidden")));
-// The engine's listener.
 extern u8 g_unk_7108b6aec0[] __attribute__((visibility("hidden")));
-// The fades to run, in order.
 extern const s32 g_unk_7101647abc[8];
 
-// An integer fading from `start` to `target` over `duration`.
 struct UnkIntFade_l0fa05c {
     s32 value;
     s32 start;
@@ -38,38 +33,36 @@ struct UnkIntFade_l0fa05c {
 
 struct UnkSystem_l0fa05c {
     u8 pad_0x0[0xc4];
-    f32 velocity[3];  // 0xc4
+    f32 field_0xc4[3];  // 0xc4
     u8 pad_0xd0[0x10];
     f32 field_0xe0;
     f32 field_0xe4;
     u8 pad_0xe8[0xc];
     UnkIntFade_l0fa05c fades[8];  // 0xf4
-    f32 volumes[8];               // 0x194
+    f32 field_0x194[8];  // 0x194
     u8 pad_0x1b4[0x40];
-    f32 scales[8];  // 0x1f4
+    f32 field_0x1f4[8];  // 0x1f4
     u8 pad_0x214[0x133];
     bool dirty;  // 0x347
     u8 pad_0x348[0x400220];
     nn::os::MutexType mutex;  // 0x400568
 };
 static_assert(__builtin_offsetof(UnkSystem_l0fa05c, mutex) == 0x400568, "layout");
-static_assert(__builtin_offsetof(UnkSystem_l0fa05c, volumes) == 0x194, "layout");
+static_assert(__builtin_offsetof(UnkSystem_l0fa05c, field_0x194) == 0x194, "layout");
 static_assert(__builtin_offsetof(UnkSystem_l0fa05c, dirty) == 0x347, "layout");
 
-// The payload of command 0x23: a player's id and its volume.
-struct UnkPlayerVolume_l0fa05c {
-    u32 player;
-    f32 volume;
+struct UnkPayload_l0fa05c {
+    u32 id;
+    f32 value;
 };
 
-// `t`, at most 1.
 static inline f32 Saturate(f32 t) {
     return !(t >= 1.0f) ? t : 1.0f;
 }
 
-static inline void PlaceListener(const UnkSystem_l0fa05c* self) {
-    base::math::simd::Vec4 velocity = {self->velocity[0], self->velocity[1], self->velocity[2], 0.0f};
-    fn_7101206010(g_unk_7108b6aec0, &velocity);
+static inline void Pass_0xc4(const UnkSystem_l0fa05c* self) {
+    base::math::simd::Vec4 value = {self->field_0xc4[0], self->field_0xc4[1], self->field_0xc4[2], 0.0f};
+    fn_7101206010(g_unk_7108b6aec0, &value);
 }
 
 void fn_71000fa05c(UnkSystem_l0fa05c* self, f32 dt) {
@@ -84,7 +77,7 @@ void fn_71000fa05c(UnkSystem_l0fa05c* self, f32 dt) {
     fn_7101206034(g_unk_7108b6aec0, 100.0f);
     fn_7101206024(g_unk_7108b6aec0, 1.0f);
     fn_71000f88b8(system);
-    PlaceListener(self);
+    Pass_0xc4(self);
     for (s32 index : g_unk_7101647abc) {
         UnkIntFade_l0fa05c& fade = self->fades[index];
         s32 value = fade.target;
@@ -105,9 +98,9 @@ void fn_71000fa05c(UnkSystem_l0fa05c* self, f32 dt) {
     if (self->dirty) {
         self->dirty = false;
         for (s32 i = 0; i < 8; ++i) {
-            UnkPlayerVolume_l0fa05c payload;
-            payload.player = 0x4000000 + i;
-            payload.volume = self->field_0xe4 * 0.7f * self->field_0xe0 * self->volumes[i] * self->scales[i];
+            UnkPayload_l0fa05c payload;
+            payload.id = 0x4000000 + i;
+            payload.value = self->field_0xe4 * 0.7f * self->field_0xe0 * self->field_0x194[i] * self->field_0x1f4[i];
             fn_71000faac4(system, 0x23, &payload);
         }
     }

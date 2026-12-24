@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): moves an action instance to a time: applies its segment's blend, fires the
-// definition's entries the instance's mask allows, runs both event walks up to the new frame and restarts
-// the instance once a one-shot action has ended. Names and layouts are placeholders.
+// definition's entries the instance's mask allows and runs both event walks up to the new frame.
+// Names and layouts are placeholders.
 #include <math.h>
 
 #include "game/UnkActionPlayback.h"
@@ -29,13 +29,13 @@ struct UnkActionDef_lc95f74 {
     f32 field_0x28;
     u8 pad_0x2c[0x16c];
     UnkActionEntry_lc976e4* entries;  // 0x198
-    u32 entry_count;          // 0x1a0
+    u32 entry_count;  // 0x1a0
 };
 static_assert(__builtin_offsetof(UnkActionDef_lc95f74, entries) == 0x198, "");
 
 struct UnkEntryCall {
     UnkActionEntry_lc976e4* entry;
-    f32 priority;
+    f32 frame;
     u64 field_0x10;
     u32 field_0x18;
 };
@@ -51,7 +51,6 @@ struct UnkRefObj_b257a {
     }
 };
 
-// What a restart hands on: the instance and how far past the end it was.
 struct UnkRestartArgs_lc95f74 {
     UnkRefObj_b257a* obj;
     f32 wrapped;
@@ -69,7 +68,6 @@ static inline f32 Clamp_lc95f74(f32 v, f32 lo, f32 hi) {
     return v <= lo ? lo : (v >= hi ? hi : v);
 }
 
-// The blend parameter's value at a frame of the segment, kept in the segment's range.
 static inline f32 ValueAt_lc95f74(const UnkPlaybackSegment* segment, f32 frame) {
     const f32 lo = segment->value;
     const f32 hi = lo + segment->length;
@@ -83,8 +81,7 @@ static inline UnkActionDef_lc95f74* Def_lc95f74(const UnkPlaybackInstance* self)
 
 struct UnkActionInstance_ovb0073;
 
-// Fires the definition's entries whose layer the instance's mask allows.
-static inline void FireEntries_lc95f74(UnkPlaybackInstance* self, f32 priority) {
+static inline void FireEntries_lc95f74(UnkPlaybackInstance* self, f32 frame) {
     UnkActionDef_lc95f74* def = Def_lc95f74(self);
     UnkActionEntry_lc976e4* end = def->entries + def->entry_count;
     for (UnkActionEntry_lc976e4* e = def->entries; e != end; ++e) {
@@ -94,7 +91,7 @@ static inline void FireEntries_lc95f74(UnkPlaybackInstance* self, f32 priority) 
             call.field_0x18 = 0;
             call.field_0x10 = reinterpret_cast<u64>(self->field_0x18);
             call.entry = e;
-            call.priority = priority;
+            call.frame = frame;
             fn_7100c79950(e->id, reinterpret_cast<char*>(&call));
         }
     }
@@ -104,7 +101,6 @@ static inline bool IsNear_lc95f74(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
 
-// The frame, or the next whole one when it is all but reached.
 static inline f32 SnapFrame_lc95f74(f32 frame) {
     const f32 next = ceilf(frame);
     return IsNear_lc95f74(frame, next, 0.01f) ? next : frame;

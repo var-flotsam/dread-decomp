@@ -1,6 +1,6 @@
-// Unit 260 (render passes): a temporal pass that rotates its three history targets, downsamples and
-// blurs two targets in two directions, then resolves into the new history slot with the inverse view and
-// projection matrices bound. Names and layouts are placeholders.
+// Unit 260 (render passes): takes the next of its three targets in turn and runs six passes: one that gets the
+// inverse view and projection matrices, two run twice each, and one into the target taken, with the matrices
+// again. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
@@ -28,12 +28,11 @@ struct UnkRenderOwner_b0237;
 extern CStrId g_unk_716e596110 __attribute__((visibility("hidden")));
 
 void fn_710015c3f0(UnkBoundTarget* target);
-void fn_710015bef0(Matrix44* view, f32 value);  // empty
+void fn_710015bef0(Matrix44* view, f32 value);
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-// The camera the pass reads its matrices from.
 struct UnkCamera_1dd3a8 {
     u8 pad_0x0[0x20];
     Matrix44 view;  // 0x20
@@ -48,7 +47,6 @@ struct UnkCameraHolder_1dd3a8 {
     UnkCamera_1dd3a8* camera;  // 0x170
 };
 
-// A viewport: origin, size and depth range.
 struct UnkViewport_1dd3a8 {
     u32 x = 0;
     u32 y = 0;
@@ -62,13 +60,11 @@ struct UnkPoint_1dd3a8 {
     u32 x, y;
 };
 
-// A rectangle: origin and size.
 struct UnkRect_1dd3a8 {
     UnkPoint_1dd3a8 origin;
     u32 w, h;
 };
 
-// The pass's owner as this function reads it.
 struct UnkRenderOwner_1dd3a8 {
     u8 pad_0x0[0xf0];
     UnkRenderTargetA1* target;  // 0xf0
@@ -80,40 +76,37 @@ struct UnkRenderOwner_1dd3a8 {
     UnkBoundTarget* slot_0x448;  // 0x448
     UnkBoundTarget* slot_0x450;  // 0x450
     u8 pad_0x458[0x18];
-    UnkBoundTarget* history[3];  // 0x470
-    u32 history_index;  // 0x488
+    UnkBoundTarget* targets[3];  // 0x470
+    u32 target_index;  // 0x488
     u8 pad_0x48c[0xc];
     UnkBoundTarget* slot_0x498;  // 0x498
     u8 pad_0x4a0[0x10c0 - 0x4a0];
-    UnkSetupSub_b0237 blur_a;  // 0x10c0
+    UnkSetupSub_b0237 pass_0x10c0;  // 0x10c0
     u8 pad_0x10c1[0x1cd0 - 0x10c1];
-    UnkSetupSub_b0237 blur_b;  // 0x1cd0
+    UnkSetupSub_b0237 pass_0x1cd0;  // 0x1cd0
     u8 pad_0x1cd1[0x8980 - 0x1cd1];
-    UnkSetupSub_b0237 resolve;  // 0x8980
+    UnkSetupSub_b0237 pass_0x8980;  // 0x8980
     u8 pad_0x8981[0x9590 - 0x8981];
-    UnkSetupSub_b0237 downsample;  // 0x9590
+    UnkSetupSub_b0237 pass_0x9590;  // 0x9590
     u8 pad_0x9591[0xa19d - 0x9591];
     u8 flag_0xa19d;  // 0xa19d
 };
-static_assert(__builtin_offsetof(UnkRenderOwner_1dd3a8, history_index) == 0x488, "UnkRenderOwner_1dd3a8 layout");
-static_assert(__builtin_offsetof(UnkRenderOwner_1dd3a8, downsample) == 0x9590, "UnkRenderOwner_1dd3a8 layout");
+static_assert(__builtin_offsetof(UnkRenderOwner_1dd3a8, target_index) == 0x488, "UnkRenderOwner_1dd3a8 layout");
+static_assert(__builtin_offsetof(UnkRenderOwner_1dd3a8, pass_0x9590) == 0x9590, "UnkRenderOwner_1dd3a8 layout");
 static_assert(__builtin_offsetof(UnkRenderOwner_1dd3a8, flag_0xa19d) == 0xa19d, "UnkRenderOwner_1dd3a8 layout");
 
-// A string id made on first use, with its guard.
 struct UnkLazyId_1dd3a8 {
     base::global::StrIdBase id;
     u64 guard;
 };
 
-// The function's statics: one block, merged by the compiler, so the guards are spelled out here.
-struct UnkBlurStatics_1dd3a8 {
+struct UnkPassStatics_1dd3a8 {
     UnkLazyId_1dd3a8 projection_inverse;
     UnkLazyId_1dd3a8 view_inverse;
 };
 
-extern UnkBlurStatics_1dd3a8 g_unk_716e5964d0 __attribute__((visibility("hidden")));
+extern UnkPassStatics_1dd3a8 g_unk_716e5964d0 __attribute__((visibility("hidden")));
 
-// Whether the caller is to make the static `guard` stands for (once in the game's run).
 static inline bool Acquire(u64& guard) {
     return __builtin_expect(!(__atomic_load_n(reinterpret_cast<const u8*>(&guard), __ATOMIC_ACQUIRE) & 1), 0) &&
            __cxa_guard_acquire(&guard);
@@ -131,12 +124,12 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
     if (!g_unk_716e596034)
         return;
     auto* self = reinterpret_cast<UnkRenderOwner_1dd3a8*>(owner);
-    UnkBlurStatics_1dd3a8& statics = g_unk_716e5964d0;
+    UnkPassStatics_1dd3a8& statics = g_unk_716e5964d0;
 
-    UnkBoundTarget* previous = self->history[self->history_index];
+    UnkBoundTarget* previous = self->targets[self->target_index];
     fn_710015c3f0(previous);
-    u32 next = self->history_index + 1;
-    self->history_index = next == 3 ? 0 : next;
+    u32 next = self->target_index + 1;
+    self->target_index = next == 3 ? 0 : next;
     void* texture = fn_710015c450(previous);
     void* previous_texture = texture;
 
@@ -161,7 +154,7 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
     fn_71001cde48(self->target);
     fn_71001cdd18(self->target);
 
-    UnkSetupSub_b0237* sub = &self->downsample;
+    UnkSetupSub_b0237* sub = &self->pass_0x9590;
     self->flag_0xa19d = 0;
     fn_710014c864(sub, self->slot_0x440, 0);
     fn_710014c864(sub, self->slot_0x448, 1);
@@ -175,11 +168,11 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
     texel[1] = 1.0f / static_cast<f32>(viewport.h);
     texel[2] = g_unk_7101a1e99c.x;
     texel[3] = g_unk_7101a1e99c.y;
-    const u32 half_x = self->rect.origin.x;
-    const u32 half_y = self->rect.origin.y;
+    const u32 x = self->rect.origin.x;
+    const u32 y = self->rect.origin.y;
     const u32 half_w = static_cast<u32>(static_cast<f32>(self->rect.w) * 0.5f);
     const u32 half_h = static_cast<u32>(static_cast<f32>(self->rect.h) * 0.5f);
-    UnkRect_1dd3a8 half = {{half_x, half_y}, half_w, half_h};
+    UnkRect_1dd3a8 half = {{x, y}, half_w, half_h};
     fn_710014d150(sub, &viewport, 1);
     fn_710014d17c(sub, reinterpret_cast<UnkSetupArg_b0237*>(&half));
 
@@ -201,57 +194,55 @@ void fn_71001dd3a8(UnkRenderOwner_b0237* owner) {
     fn_710014cff0(sub, &statics.projection_inverse.id, &projection_inv, 1);
     fn_710014cfb4(sub, 0, &g_unk_7101a1e98c.x);
     fn_710014cfb4(sub, 1, texel);
-    fn_710014d1a0(sub);
+    RunPass_b0237(sub);
 
-    // Blur the two downsampled targets, one direction after the other.
-    void* blurred[2];
+    void* textures[2];
     fn_710015c3f0(self->slot_0x440);
-    blurred[0] = fn_710015c450(self->slot_0x440);
+    textures[0] = fn_710015c450(self->slot_0x440);
     fn_710015c3f0(self->slot_0x448);
-    blurred[1] = fn_710015c450(self->slot_0x448);
-    fn_710014d150(&self->blur_a, &viewport, 1);
-    fn_710014d150(&self->blur_b, &viewport, 1);
-    fn_710014d17c(&self->blur_a, reinterpret_cast<UnkSetupArg_b0237*>(&half));
-    fn_710014d17c(&self->blur_b, reinterpret_cast<UnkSetupArg_b0237*>(&half));
-    fn_710014cfb4(&self->blur_a, 0, texel);
-    fn_710014cfb4(&self->blur_b, 0, texel);
-    base::math::UnkVector4D weights(1.0f, 0.0f, 0.0f, 0.0f);
-    fn_710014cfb4(&self->blur_a, 1, &weights.x);
-    fn_710014cfb4(&self->blur_b, 1, &weights.x);
+    textures[1] = fn_710015c450(self->slot_0x448);
+    fn_710014d150(&self->pass_0x10c0, &viewport, 1);
+    fn_710014d150(&self->pass_0x1cd0, &viewport, 1);
+    fn_710014d17c(&self->pass_0x10c0, reinterpret_cast<UnkSetupArg_b0237*>(&half));
+    fn_710014d17c(&self->pass_0x1cd0, reinterpret_cast<UnkSetupArg_b0237*>(&half));
+    fn_710014cfb4(&self->pass_0x10c0, 0, texel);
+    fn_710014cfb4(&self->pass_0x1cd0, 0, texel);
+    base::math::UnkVector4D values(1.0f, 0.0f, 0.0f, 0.0f);
+    fn_710014cfb4(&self->pass_0x10c0, 1, &values.x);
+    fn_710014cfb4(&self->pass_0x1cd0, 1, &values.x);
 
-    fn_710014c864(&self->blur_a, self->slot_0x450, 0);
-    fn_710014cb98(&self->blur_a, 0, &blurred[0], 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(&self->blur_a));
-    fn_710014c864(&self->blur_b, self->slot_0x440, 0);
-    fn_710014cb98(&self->blur_b, 0, &texture, 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(&self->blur_b));
-    fn_710014c864(&self->blur_a, self->slot_0x450, 0);
-    fn_710014cb98(&self->blur_a, 0, &blurred[1], 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(&self->blur_a));
-    fn_710014c864(&self->blur_b, self->slot_0x448, 0);
-    fn_710014cb98(&self->blur_b, 0, &texture, 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(&self->blur_b));
+    fn_710014c864(&self->pass_0x10c0, self->slot_0x450, 0);
+    fn_710014cb98(&self->pass_0x10c0, 0, &textures[0], 1, 1);
+    texture = reinterpret_cast<void*>(RunPass_b0237(&self->pass_0x10c0));
+    fn_710014c864(&self->pass_0x1cd0, self->slot_0x440, 0);
+    fn_710014cb98(&self->pass_0x1cd0, 0, &texture, 1, 1);
+    texture = reinterpret_cast<void*>(RunPass_b0237(&self->pass_0x1cd0));
+    fn_710014c864(&self->pass_0x10c0, self->slot_0x450, 0);
+    fn_710014cb98(&self->pass_0x10c0, 0, &textures[1], 1, 1);
+    texture = reinterpret_cast<void*>(RunPass_b0237(&self->pass_0x10c0));
+    fn_710014c864(&self->pass_0x1cd0, self->slot_0x448, 0);
+    fn_710014cb98(&self->pass_0x1cd0, 0, &texture, 1, 1);
+    texture = reinterpret_cast<void*>(RunPass_b0237(&self->pass_0x1cd0));
 
-    // Resolve into the new history slot.
-    UnkSetupSub_b0237* resolve = &self->resolve;
-    fn_710014c864(resolve, self->history[self->history_index], 0);
-    fn_710014cb98(resolve, 0, &previous_texture, 1, 1);
-    fn_710014cb98(resolve, 1, &blurred[0], 1, 1);
-    fn_710014cb98(resolve, 2, &blurred[1], 1, 1);
+    UnkSetupSub_b0237* last = &self->pass_0x8980;
+    fn_710014c864(last, self->targets[self->target_index], 0);
+    fn_710014cb98(last, 0, &previous_texture, 1, 1);
+    fn_710014cb98(last, 1, &textures[0], 1, 1);
+    fn_710014cb98(last, 2, &textures[1], 1, 1);
     {
         void* extra = fn_710015c450(self->slot_0x498);
-        fn_710014cb98(resolve, 3, &extra, 1, 1);
+        fn_710014cb98(last, 3, &extra, 1, 1);
     }
-    fn_710015c420(self->history[self->history_index], &viewport.w, &viewport.h);
+    fn_710015c420(self->targets[self->target_index], &viewport.w, &viewport.h);
     const UnkPoint_1dd3a8 full_origin = self->rect.origin;
     const u32 full_w = self->rect.w;
     const u32 full_h = self->rect.h;
     UnkRect_1dd3a8 full = {full_origin, full_w, full_h};
-    fn_710014d150(resolve, &viewport, 1);
-    fn_710014d17c(resolve, reinterpret_cast<UnkSetupArg_b0237*>(&full));
-    fn_710014cff0(resolve, &statics.view_inverse.id, &view_inv, 1);
-    fn_710014cff0(resolve, &statics.projection_inverse.id, &projection_inv, 1);
-    fn_710014cfb4(resolve, 0, &g_unk_7101a1e98c.x);
-    fn_710014d1a0(resolve);
+    fn_710014d150(last, &viewport, 1);
+    fn_710014d17c(last, reinterpret_cast<UnkSetupArg_b0237*>(&full));
+    fn_710014cff0(last, &statics.view_inverse.id, &view_inv, 1);
+    fn_710014cff0(last, &statics.projection_inverse.id, &projection_inv, 1);
+    fn_710014cfb4(last, 0, &g_unk_7101a1e98c.x);
+    RunPass_b0237(last);
     fn_71001cdd70(self->target);
 }

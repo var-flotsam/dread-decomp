@@ -1,6 +1,5 @@
-// CMetroidCameraCtrl unit: per-frame update that eases the controller's values towards their targets,
-// faster the further away they are, or hands over to a virtual reset when asked.
-// Names and layouts are placeholders.
+// CMetroidCameraCtrl unit: eases the controller's values towards their targets, most of them faster the further
+// away they are; with `reset` it calls a virtual instead. Names and layouts are placeholders.
 #include <math.h>
 
 #include "game/UnkGameManager.h"
@@ -47,7 +46,6 @@ static_assert(__builtin_offsetof(UnkMetroidCameraCtrl_l935688, field_0x2f8) == 0
 struct CCameraBoundaryCtrl;
 void fn_710076438c(CCameraBoundaryCtrl* self, f32 dt, bool snap);
 
-// Moves from towards to by t, clamped to [0, 1].
 inline f32 Approach_l935688(f32 from, f32 to, f32 t) {
     if (t >= 1.0f)
         return to;
@@ -56,7 +54,6 @@ inline f32 Approach_l935688(f32 from, f32 to, f32 t) {
     return (1.0f - t) * from + t * to;
 }
 
-// A speed factor that grows from 1 - weight (no distance) by weight for each unit of distance / range.
 inline f32 DistanceFactor_l935688(f32 distance, f32 range, f32 weight) {
     return distance / range * weight + (1.0f - weight);
 }

@@ -1,8 +1,6 @@
-// base::reflection::CClass's unit (72): finishes the constructor of a reflected function extended with
-// a list of argument values (+0xc0) and a list of parameter attributes (+0x100). For each of the owner
-// function's parameter types it takes the next given argument when it has a type; otherwise it adds a
-// default value, the parameter type, and (when the owner has parameter attributes) a copy of the
-// parameter's attributes. Names and layouts are placeholders.
+// base::reflection::CClass's unit (72): for each parameter type of a reflected function, takes the next given
+// argument when it has a type; otherwise adds a default value, the parameter type and (when the function has
+// parameter attributes) a copy of the parameter's attributes. Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -21,8 +19,6 @@ void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other);
 void fn_7100094fc0(void* self, void* owner, void* x2);
 
 namespace refl_init_params_l094fc0 {
-
-// A reflected value that copies (fn_71000a179c) and destroys (fn_71000a1c60) its contents.
 struct UnkArgValue : UnkReflValue {
     UnkArgValue() {
         data = nullptr;
@@ -36,8 +32,6 @@ struct UnkArgValue : UnkReflValue {
 
 struct UnkParamAttrs;
 
-// The function the values are for: its parameter types, how many parameter attributes it has
-// and each one's attributes.
 struct UnkOwnerFunction {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -70,10 +64,8 @@ struct UnkValueList {
     u32 count;
 };
 
-}  // namespace refl_init_params_l094fc0
+}
 
-// Appends a copy of `value`, growing the array by its step first when it is full. A capacity that
-// doesn't grow past the count (no step) hangs, as in the original.
 static inline void AppendValue(CRntVector<refl_init_params_l094fc0::UnkArgValue>& values,
                                const refl_init_params_l094fc0::UnkArgValue& value) {
     u32 n = values.count;
@@ -91,13 +83,10 @@ static inline void AppendValue(CRntVector<refl_init_params_l094fc0::UnkArgValue>
 using namespace refl_init_params_l094fc0;
 
 namespace {
-
-// A parameter's attribute values under their keys' names (copied by fn_7100095d68).
 struct UnkParamAttrValues : UnkPropertyArrays {
     UnkParamAttrValues(const UnkParamAttrValues& other) { fn_7100095d68(this, &other); }
 };
 
-// What the attributes belong to: the type a new value is converted to, and the kind of element.
 struct UnkParamAttrTarget {
     const CType* default_type;
     u32 target;
@@ -106,7 +95,6 @@ struct UnkParamAttrTarget {
     UnkParamAttrTarget(const UnkParamAttrTarget& other) = default;
 };
 
-// A parameter's attributes.
 struct UnkOwnedParamAttrs : UnkParamAttrValues, UnkParamAttrTarget {
     UnkOwnedParamAttrs(const UnkOwnedParamAttrs& other) : UnkParamAttrValues(other), UnkParamAttrTarget(other) {}
     ~UnkOwnedParamAttrs() {
@@ -125,7 +113,7 @@ struct UnkOwnedParamAttrs : UnkParamAttrValues, UnkParamAttrTarget {
 };
 static_assert(sizeof(UnkOwnedParamAttrs) == 0x38, "layout");
 
-}  // namespace
+}
 
 void fn_7100094fc0(void* self_ptr, void* owner_ptr, void* args_ptr) {
     UnkFunctionEx* self = static_cast<UnkFunctionEx*>(self_ptr);

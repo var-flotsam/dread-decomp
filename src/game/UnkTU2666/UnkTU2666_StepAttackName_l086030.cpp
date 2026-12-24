@@ -15,7 +15,7 @@ struct lua_State;
 struct UnkAIComponent_l086030 {
     u8 pad_0x0[0x1618];
     base::UnkCountedArray<CAttack*, 44> attacks;  // 0x1618
-    CStrId current;                              // 0x1780
+    CStrId current;  // 0x1780
 };
 static_assert(__builtin_offsetof(UnkAIComponent_l086030, current) == 0x1780, "layout");
 
@@ -29,7 +29,6 @@ struct UnkAIHolder_l086030 {
     UnkAIOwner_l086030* owner;  // 0x10
 };
 
-// The manager as this function sees it: its first member.
 struct UnkAIManagerView_l086030 {
     UnkAIHolder_l086030* holder;
 };
@@ -48,13 +47,11 @@ static inline const CStrId& AttackName(CAttack* attack) {
     return *reinterpret_cast<const CStrId*>(fn_7100360890(attack));
 }
 
-// The id's string, counting the read.
 static inline const base::global::CRntString& ReadString(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();
 }
 
-// Whether the attack's name is the id.
 static inline bool IsNamed(CAttack* attack, const CStrId& id) {
     const CStrId& name = AttackName(attack);
     const base::global::CRntString& wanted = ReadString(id);

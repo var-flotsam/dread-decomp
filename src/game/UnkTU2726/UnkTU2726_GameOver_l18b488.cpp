@@ -186,7 +186,7 @@ void fn_710118b488(UnkIngameMenu_l18b488* self, bool revive) {
                 fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(music), UnkMaskAll4(),
                               UnkMaskOf<UnkMusicMaskTag>::All(), fade);
                 fn_7100108afc(g_unk_7101d4d820, 0, g_tunable_player_life_component.fOnDeathMusicsFade, 0.0f);
-                fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(MusicManager()), 1, 1, -1.0f, 0.0f);
+                fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(MusicManager()), 1, true, -1.0f, 0.0f);
 
                 music = MusicManager();
                 CRntString name("death");

@@ -37,7 +37,7 @@ static inline void PlayMusic_b55(UnkMusicRequest_b55* self, u32 id) {
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }
-    fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(instance), 1, 0, -1.0f, 0.0f);
+    fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(instance), 1, false, -1.0f, 0.0f);
 }
 
 void fn_7100fce918(UnkMusicRequest_b55* self, u32 id) { PlayMusic_b55<fn_7100fce7dc>(self, id); }
