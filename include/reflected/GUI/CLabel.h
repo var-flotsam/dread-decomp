@@ -37,7 +37,7 @@ public:
     s32 max_top_line = 0;  // 0x18c
     s32 top_line = 0;  // 0x190
     base::DeferredSet<base::DeferredCallback<bool>> on_typing_finished;  // 0x198
-    base::WideString text;  // 0x218
+    base::WideString localized_text;  // 0x218
     base::WideString source_text;  // 0x238
     bool text_stale = true;  // 0x258
     base::global::CStrId Font;  // 0x260
@@ -79,7 +79,7 @@ static_assert(sizeof(GUI::CLabel) == 0x340, "GUI::CLabel size");
 static_assert(offsetof(GUI::CLabel, max_top_line) == 0x18c, "GUI::CLabel::max_top_line");
 static_assert(offsetof(GUI::CLabel, top_line) == 0x190, "GUI::CLabel::top_line");
 static_assert(offsetof(GUI::CLabel, on_typing_finished) == 0x198, "GUI::CLabel::on_typing_finished");
-static_assert(offsetof(GUI::CLabel, text) == 0x218, "GUI::CLabel::text");
+static_assert(offsetof(GUI::CLabel, localized_text) == 0x218, "GUI::CLabel::localized_text");
 static_assert(offsetof(GUI::CLabel, source_text) == 0x238, "GUI::CLabel::source_text");
 static_assert(offsetof(GUI::CLabel, text_stale) == 0x258, "GUI::CLabel::text_stale");
 static_assert(offsetof(GUI::CLabel, Font) == 0x260, "GUI::CLabel::Font");

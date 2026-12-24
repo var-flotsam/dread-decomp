@@ -4329,7 +4329,7 @@ address,size,name,name_source,subsystem,status
 0x71008cdbc0,696,CDoorLifeComponent::CTunableDoorLifeComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71008cde78,244,fn_71008cde78,unknown,game/components?,O
 0x71008cdf6c,24,fn_71008cdf6c,unknown,game/components?,O
-0x71008cdf84,524,BreakDoorVignettesAndNotifyDoorOpened,inferred,game/components?,O
+0x71008cdf84,524,DisableDoorVignettesAndNotifyDoorOpened,inferred,game/components?,O
 0x71008ce190,460,fn_71008ce190,unknown,game/components?,O
 0x71008ce35c,1228,fn_71008ce35c,unknown,game/components?,O
 0x71008ce828,1032,fn_71008ce828,unknown,game/components?,O

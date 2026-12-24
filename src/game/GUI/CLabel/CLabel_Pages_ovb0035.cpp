@@ -65,7 +65,7 @@ struct UnkLabelInit_b0035 {
     u8 base[0x185];
     bool field_0x185;
     u8 pad_0x186[0x92];
-    u8 text[0x20];         // 0x218
+    u8 localized_text[0x20];  // 0x218
     u8 source_text[0x20];  // 0x238
     bool dirty;            // 0x258
     u8 pad_0x259[7];
@@ -100,7 +100,7 @@ static_assert(__builtin_offsetof(UnkLabelInit_b0035, v_align) == 0x328, "UnkLabe
 void CLabel_SetDefaults(UnkLabelInit_b0035* self) {
     fn_71011cd4b4(self);
     self->field_0x185 = true;
-    fn_7100066af0(reinterpret_cast<UnkLayoutText*>(self->text), U"");
+    fn_7100066af0(reinterpret_cast<UnkLayoutText*>(self->localized_text), U"");
     fn_7100066af0(reinterpret_cast<UnkLayoutText*>(self->source_text), U"");
     self->max_width = 1.0f;
     self->max_runs = 1000;
@@ -144,7 +144,7 @@ struct UnkLabelDtor_b0035 {
     base::global::CRntVector<UnkLabelCallback_b0035*> pending_remove;  // 0x1e8
     bool locked;                                              // 0x210
     u8 pad_0x211[7];
-    u8 text[0x20];         // 0x218
+    u8 localized_text[0x20];  // 0x218
     u8 source_text[0x20];  // 0x238
     u8 pad_0x258[8];
     base::UnkStrIdMember font_id;  // 0x260
@@ -173,7 +173,7 @@ void fn_71011ebfa0(UnkLabelDtor_b0035* self) {
     CRntString_Destroy(&self->font_name);
     self->font_id.~UnkStrIdMemberOf();
     fn_7100066e44(self->source_text);
-    fn_7100066e44(self->text);
+    fn_7100066e44(self->localized_text);
     for (UnkLabelCallback_b0035 **it = self->items.data, **end = it + self->items.count; it != end; ++it)
         (*it)->set = nullptr;
     self->items.count = 0;

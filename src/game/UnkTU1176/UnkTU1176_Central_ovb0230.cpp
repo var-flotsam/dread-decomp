@@ -538,7 +538,7 @@ void fn_7100775358(UnkCentralUnit_b49* unit) {
         }
         if (found) {
             if (UnkDoorLock* door = fn_71002af860(found))
-                BreakDoorVignettesAndNotifyDoorOpened(door);
+                DisableDoorVignettesAndNotifyDoorOpened(door);
         }
     }
     if (self->mode == 2)

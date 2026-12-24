@@ -1,6 +1,7 @@
-// CBreakableVignetteComponent's unit: breaks the vignette once (+0x39): hides its object through the
-// render manager until it no longer answers 2 (as fn_7100763318), runs fn_7100762f64, then passes
-// the word at +0x18 to the list at +0x60 (fn_710076371c). Names and layouts are placeholders.
+// CBreakableVignetteComponent's unit: unless +0x39 is set, sets it, passes its negation to the
+// render manager until that no longer answers 2 (as fn_7100763318), runs fn_7100762f64, then passes
+// the word at +0x18 to the list at +0x60 (fn_710076371c).
+// Names and layouts are placeholders.
 #include "game/CBreakableVignetteComponent.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
@@ -22,7 +23,7 @@ struct UnkBreakableVignette_A5_b66 {
     u8 field_0x60[1];
 };
 
-void CBreakableVignetteComponent_Break(UnkBreakableVignette_A5_b66* self) {
+void CBreakableVignetteComponent_DisableVignette(UnkBreakableVignette_A5_b66* self) {
     if (self->field_0x39)
         return;
     self->field_0x39 = true;

@@ -1,5 +1,6 @@
 // CCameraCtrl unit: the camera controller's base activation on a scene camera: saves the camera's state,
-// then restores it or the pushed-back one. Names and layouts are placeholders.
+// then, with +0x98 set, runs slot 0x48 and saves it again, or else, after slot 0x88 if the flag argument is set,
+// writes its view to the camera during a screen fade; clears +0x98. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"
@@ -127,7 +128,7 @@ struct UnkCameraCtrl_l0ed98c {
     u8 pad_0x68[0x24];
     f32 fov;  // 0x8c
     u8 pad_0x90[0x8];
-    bool restore;  // 0x98
+    bool field_0x98;
     u8 pad_0x99[0x17];
     UnkCamCompRef_l0ed98c* component;  // 0xb0
     UnkCamDescRef_l0ed98c* desc;       // 0xb8
@@ -180,7 +181,7 @@ void fn_71010ed98c(UnkFixedCamera_fc* ctrl, UnkArg_fc* scene, u32 flag) {
     self->scene = arg;
     self->field_0x2c = 0;
     self->Save(arg);
-    if (self->restore) {
+    if (self->field_0x98) {
         if (fn_71010e2080(self->Component()) == reinterpret_cast<UnkCameraCtrl*>(self))
             fn_71010e6278(static_cast<UnkCamComp8_ovb5*>(self->Component()),
                           reinterpret_cast<UnkCamTarget2_ovb5*>(self), 1.0f, -1.0f, 0.1f);
@@ -199,7 +200,7 @@ void fn_71010ed98c(UnkFixedCamera_fc* ctrl, UnkArg_fc* scene, u32 flag) {
             self->scene->SetField0x74(self->saved_0x74);
         }
     }
-    self->restore = false;
+    self->field_0x98 = false;
     self->vf_0xf8(0.0f);
     UnkCameraCtrl_ovb0049* me = reinterpret_cast<UnkCameraCtrl_ovb0049*>(self);
     fn_71010eea84(self->field_0xd8, &me);

@@ -1,5 +1,6 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): makes a camera controller the active one.
-// Every registered controller is marked inactive; the controller is (re)inserted into the
+// +0x98 is set on every registered controller; a controller not on top yet has it cleared when the
+// change is immediate, and is (re)inserted into the
 // component's stack by priority, the one it displaces is suspended (and dropped when it asks to
 // be), and when the change is immediate the scene camera takes the new top's settings. Names and
 // layouts are placeholders.
@@ -49,9 +50,9 @@ struct UnkCamCtrl_l0e41e0 {
     u32 field_0x60;
     f32 field_0x64;
     u8 pad_0x68[0x30];
-    bool inactive;  // 0x98
+    bool field_0x98;
 };
-static_assert(__builtin_offsetof(UnkCamCtrl_l0e41e0, inactive) == 0x98, "layout");
+static_assert(__builtin_offsetof(UnkCamCtrl_l0e41e0, field_0x98) == 0x98, "layout");
 
 void fn_71010ee048(UnkCamCtrl_l0e41e0* ctrl);
 
@@ -113,7 +114,7 @@ void fn_71010e41e0(UnkCamComp2_ovb5* self_, UnkCamEntry_ovb5* entry, bool flag) 
     bool now = flag || fn_7101053a0c(g_unk_7101d47310->field_0x1040) ||
                fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.0f);
     for (UnkCamCtrl_l0e41e0** it = self->ctrls; it != self->ctrls + self->ctrl_count; ++it)
-        (*it)->inactive = true;
+        (*it)->field_0x98 = true;
 
     UnkCamStack_l0e41e0& stack = self->stack;
     if (stack.head && Ctrl(stack.head) == ctrl) {
@@ -129,7 +130,7 @@ void fn_71010e41e0(UnkCamComp2_ovb5* self_, UnkCamEntry_ovb5* entry, bool flag) 
             self->scene->SetValue(ctrl->field_0x64);
         }
     } else {
-        ctrl->inactive = !now;
+        ctrl->field_0x98 = !now;
         UnkCamNode_l0e41e0* node = stack.head;
         for (; node; node = node->next)
             if (Ctrl(node) == ctrl)
