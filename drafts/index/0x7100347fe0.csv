@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100347fe0,5112,drafts/game/UnkTU437/UnkTU437_AimLaserHits_l347fe0.cpp,operations,52.2,611,lanea3,operations: 1279 vs 1278 instructions; opcodes 98.2% in order; same calls; branches and frame; left: the beam
+0x7100347fe0,5112,drafts/game/UnkTU437/UnkTU437_AimLaserHits_l347fe0.cpp,operations,69.7,386,lanea4,1279 against 1278 instructions; same calls; branches and frame; 1194 of 1278 instructions identical: order and

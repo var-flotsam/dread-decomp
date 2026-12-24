@@ -47,3 +47,5 @@ void fn_71009e29ec(UnkSamusMovement_l9e13b4* movement, const base::math::Vector3
 bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req);
 ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag);
 bool fn_71009ebe04(UnkSamusMovementB47* self);
+struct UnkMagnetMovement_l9a8ba4;
+bool fn_71009e9fe0(UnkMagnetMovement_l9a8ba4* movement);

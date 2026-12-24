@@ -6,6 +6,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU364.h"
+#include "game/UnkTU372.h"
 #include "types.h"
 
 // What CNavMeshItemStage's two stage switches (fn_71009c6220 on, fn_71009c5d6c off; tools/tu_map.py unit
@@ -18,7 +19,6 @@ struct UnkNavLoadPathRecord;
 void fn_710027fb10(UnkNavLoadMap<base::global::CRntVector<UnkNavLoadPathRecord>>* self);  // empties a map
 
 struct UnkOwner_71002b3828;
-void fn_71002b3aa0(UnkOwner_71002b3828* owner, bool flag, void* arg);
 
 namespace navmesh_item_stage {
 

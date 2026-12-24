@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003704f8,768,drafts/game/behaviortree/CSetAnimDependsOnDirAction/CSetAnimDependsOnDirAction_Update_l3704f8.cpp,control flow,77.1,44,lanea2,basic block placement only: the original lays the animation-track test after the null-movement block (one bran
+0x71003704f8,768,drafts/game/behaviortree/CSetAnimDependsOnDirAction/CSetAnimDependsOnDirAction_Update_l3704f8.cpp,control flow,77.1,44,lanea4,block placement only: ours copies the null test of the animation behind the null-movement block and lays the turn-track test before it (29 branches; 6 jumps against 28 and 7); four ways of writing the two tests give the same code; the calls and the operations agree

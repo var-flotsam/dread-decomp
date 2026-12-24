@@ -5021,7 +5021,7 @@ address,size,name,name_source,subsystem,status
 0x7100dc8e04,600,fn_7100dc8e04,unknown,unknown,O
 0x7100dc905c,512,fn_7100dc905c,unknown,unknown,O
 0x7100dc925c,176,fn_7100dc925c,unknown,unknown,m
-0x7100dc930c,3760,fn_7100dc930c,unknown,unknown,U
+0x7100dc930c,3760,fn_7100dc930c,unknown,unknown,O
 0x7100dca1bc,92,fn_7100dca1bc,unknown,unknown,O
 0x7100dca218,340,fn_7100dca218,unknown,unknown,O
 0x7100dca36c,412,fn_7100dca36c,unknown,unknown,m

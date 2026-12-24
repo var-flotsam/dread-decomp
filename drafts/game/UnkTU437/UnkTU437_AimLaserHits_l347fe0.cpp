@@ -12,6 +12,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CGunComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
@@ -38,7 +39,6 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::CClass;
 
-extern void* g_unk_7101a23080[];
 extern void* g_unk_7101a23df8[];
 extern void* g_unk_7101a23e20[];
 
@@ -361,6 +361,20 @@ inline Vector3 operator*(f32 s, const Vector3& v) {
     return Vector3(s * v.x, s * v.y, s * v.z);
 }
 
+// A line through a point.
+struct UnkAimLine_l347fe0 {
+    Vector3 origin;
+    Vector3 direction;
+
+    UnkAimLine_l347fe0(const Vector3& o, const Vector3& d) : origin(o), direction(d) {}
+};
+
+// The point of the line closest to `p`.
+static inline Vector3 ClosestOnLine(const UnkAimLine_l347fe0& line, const Vector3& p) {
+    f32 along = Dot(p - line.origin, line.direction) / LengthSq(line.direction);
+    return line.origin + line.direction * along;
+}
+
 // Whether two points coincide, within a tolerance.
 inline bool SamePoint_l347fe0(const CVector2D& a, const CVector2D& b) {
     return a.x - g_unk_7101647774 <= b.x && a.x + g_unk_7101647774 >= b.x && a.y - g_unk_7101647774 <= b.y &&
@@ -493,8 +507,8 @@ void fn_7100347fe0(UnkAimTurn_ovb0198g* turn, f32* frame, bool flag, f32 angle) 
     }
 
     UnkAimFilteredHits_l347fe0 visitor(out->origin, &ignored);
-    UnkSegmentShape shape;
     UnkAimBeam_l347fe0 beam;
+    UnkSegmentShape shape;
     beam.SetStart(UnkAimPoint_l347fe0{out->origin - side * self->width});
     beam.SetEnd(UnkAimPoint_l347fe0{out->origin + side * self->width});
     fn_7100d693ac(&shape, &beam);
@@ -540,14 +554,10 @@ void fn_7100347fe0(UnkAimTurn_ovb0198g* turn, f32* frame, bool flag, f32 angle) 
             // Casts from the far side of the aim line to the centre, and aims at most 10 past where that enters.
             collider = hit.object.ptr ? hit.object.ptr->target : nullptr;
             Vector3 center = collider->GetCenter();
-            const Vector3 ray = out->direction;
-            const Vector3 from = out->origin;
-            f32 ray_sq = LengthSq(ray);
-            f32 along = Dot(center - from, ray) / ray_sq;
-            Vector3 aim = from + ray * along;
-            CVector2D mirrored{center.x + (aim.x - center.x) * 2.0f, center.y + (aim.y - center.y) * 2.0f};
+            Vector3 aim = ClosestOnLine(UnkAimLine_l347fe0(out->origin, out->direction), center);
+            Vector3 mirrored = center + (aim - center) * 2.0f;
             UnkAimShapeQuery_l347fe0 query(center);
-            UnkAimSegment_l347fe0 segment(mirrored, CVector2D{center.x, center.y});
+            UnkAimSegment_l347fe0 segment(CVector2D{mirrored.x, mirrored.y}, CVector2D{center.x, center.y});
             UnkShapeTester_A5_b68* tester = Tester();
             collider = hit.object.ptr ? hit.object.ptr->target : nullptr;
             UnkFlags_d56604 result = fn_7100d56604(

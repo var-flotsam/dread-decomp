@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
+#include "base/math/CVector.h"
 #include "types.h"
 
 struct UnkNavMeshState_0x5ddf0;
@@ -161,3 +162,64 @@ static_assert(__builtin_offsetof(UnkNavSearch, found_x) == 0x5ddd8, "UnkNavSearc
 
 // The query state itself (0x5ddf0 bytes): the search is its base.
 struct UnkNavMeshQueryState : UnkNavSearch {};
+
+// The same query state as the reset, the search driver and the path builder of the unit read it.
+struct UnkNavPathNode_b0202 {
+    u8 data[0x128];
+};
+
+struct UnkNavHit_b0202 {
+    u16 cell;
+    u8 side;
+    f32 x;
+    f32 y;
+};
+
+// The third list and the node array's count after it.
+struct UnkNavListNodes_b0202 {
+    u32 count;
+    u8 storage[0x2580];
+    u32 node_count;  // 0x2584
+    UnkNavPathNode_b0202 nodes[1200];
+};
+
+// The query the state searches for (0x1b8 bytes, built by fn_710028659c).
+struct UnkNavQueryPart_b0202 {
+    u8 pad_0x0[0x50];
+    void* field_0x50;
+    u8 pad_0x58[0x18];
+    base::math::CVector2D start;  // 0x70
+    s16 start_cell;               // 0x78
+    u8 start_side;                // 0x7a
+    u8 pad_0x7b[0x5];
+    bool to_goal;  // 0x80
+    u8 pad_0x81[0x3];
+    base::math::CVector2D goal;  // 0x84
+    u8 pad_0x8c[0xfc];
+    void* field_0x188;
+    void* field_0x190;
+    void* field_0x198;
+    u8 pad_0x1a0[0x18];
+};
+static_assert(__builtin_offsetof(UnkNavQueryPart_b0202, field_0x188) == 0x188, "UnkNavQueryPart_b0202 layout");
+static_assert(sizeof(UnkNavQueryPart_b0202) == 0x1b8, "UnkNavQueryPart_b0202 layout");
+
+struct UnkNavQueryState_b0202 {
+    UnkNavMesh* mesh;  // 0x0
+    u32 open_count;    // 0x8
+    u8 open_storage[0x2580];
+    u32 second_count;  // 0x258c
+    u8 second_storage[0x2580];
+    UnkNavListNodes_b0202 third;  // 0x4b10
+    u32 status;                   // 0x5dc18
+    u8 pad_0x5dc1c[4];
+    UnkNavQueryPart_b0202 query;  // 0x5dc20
+    base::math::CVector2D found;  // 0x5ddd8, the goal the search reached
+    UnkNavHit_b0202 hit;          // 0x5dde0
+    u32 field_0x5ddec;
+};
+static_assert(__builtin_offsetof(UnkNavQueryState_b0202, third) == 0x4b10, "state");
+static_assert(__builtin_offsetof(UnkNavQueryState_b0202, status) == 0x5dc18, "state");
+static_assert(__builtin_offsetof(UnkNavQueryState_b0202, found) == 0x5ddd8, "state");
+static_assert(__builtin_offsetof(UnkNavQueryState_b0202, field_0x5ddec) == 0x5ddec, "state");
+static_assert(sizeof(UnkNavQueryState_b0202) == 0x5ddf0, "state");

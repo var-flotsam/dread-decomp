@@ -14,7 +14,6 @@
 
 struct UnkCam_b0258i;
 struct UnkScreenFadeState_b48a3;
-bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 void fn_71001b7d80(UnkCam_b0258i* self, f32 fov);
 
 // A camera controller as the stack sees it.

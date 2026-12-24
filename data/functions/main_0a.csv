@@ -296,7 +296,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0e018,92,fn_7100a0e018,unknown,game/components?,O
 0x7100a0e074,276,fn_7100a0e074,unknown,game/components?,O
 0x7100a0e188,72,fn_7100a0e188,unknown,game/components?,O
-0x7100a0e1d0,320,fn_7100a0e1d0,unknown,game/components?,U
+0x7100a0e1d0,320,fn_7100a0e1d0,unknown,game/components?,m
 0x7100a0e310,612,fn_7100a0e310,unknown,game/components?,O
 0x7100a0e574,28,CBreakableTileGroupSonarTargetComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a0e590,132,fn_7100a0e590,unknown,game/components?,O
@@ -2661,7 +2661,7 @@ address,size,name,name_source,subsystem,status
 0x7100a660d0,36,fn_7100a660d0,unknown,game/components?,O
 0x7100a660f4,152,fn_7100a660f4,unknown,game/components?,O
 0x7100a6618c,456,fn_7100a6618c,unknown,game/components?,O
-0x7100a66354,1624,fn_7100a66354,unknown,game/components?,U
+0x7100a66354,1624,fn_7100a66354,unknown,game/components?,m
 0x7100a669ac,3456,fn_7100a669ac,unknown,game/components?,m
 0x7100a6772c,80,fn_7100a6772c,unknown,game/components?,O
 0x7100a6777c,56,fn_7100a6777c,unknown,game/components?,O
@@ -4107,7 +4107,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa5718,120,fn_7100aa5718,unknown,game/components?,O
 0x7100aa5790,112,fn_7100aa5790,unknown,game/components?,O
 0x7100aa5800,384,fn_7100aa5800,unknown,game/components?,O
-0x7100aa5980,652,fn_7100aa5980,unknown,game/components?,U
+0x7100aa5980,652,fn_7100aa5980,unknown,game/components?,m
 0x7100aa5c0c,52,fn_7100aa5c0c,unknown,game/components?,O
 0x7100aa5c40,360,fn_7100aa5c40,unknown,game/components?,m
 0x7100aa5da8,48,fn_7100aa5da8,unknown,game/components?,O

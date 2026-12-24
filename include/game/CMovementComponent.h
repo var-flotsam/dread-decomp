@@ -1,6 +1,6 @@
 #pragma once
 
-// CMovementComponent: functions of this translation unit that other files call (tools/tu_map.py unit 2688,
+// CMovementComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2688,
 // 0x71010d02f0-0x71010d4ac0). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
@@ -44,3 +44,4 @@ bool fn_71010d15b4(UnkGroundPlayer_b52*);
 bool fn_71010d15ac(UnkGroundMovement_ovb0138* movement);
 void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 base::math::Vector3 fn_71010d2b08(UnkMovement2_ovb0048* self);
+extern char g_unk_7101cb09f8[];

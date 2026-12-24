@@ -30,9 +30,6 @@ using base::math::Vector3;
 struct UnkPool_0x48;
 struct UnkStruct_0x48;
 
-struct UnkWaterPool1396;
-void fn_710090a194(UnkWaterPool1396* self);
-
 // A shape in the collision tree; type 0x10 is a set of polygons.
 struct UnkWaterShape_la669ac {
     virtual void vf_0x0();

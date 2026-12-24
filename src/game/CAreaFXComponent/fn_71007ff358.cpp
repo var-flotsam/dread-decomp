@@ -49,7 +49,7 @@ struct UnkAreaFXModel_l7ff358 {
     u8 pad_0x0[0x30];
     UnkAreaFXModelSize_l7ff358* size;  // 0x30
     u8 pad_0x38[0x18];
-    void* scale_target;  // 0x50
+    UnkModel* scale_target;  // 0x50
 };
 
 struct UnkAreaFXActor_l7ff358;

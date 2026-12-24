@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710097db3c,1356,drafts/game/ConstructStrIdVectorFromIdArray/ConstructStrIdVectorFromIdArray_PickMotion_l97db3c.cpp,registers or order,82.9,58,lanec1,draft is attempt 4's text; graded KIND order (339 vs 339 instructions; 82.9%); the last attempt was a worse ex
+0x710097db3c,1356,drafts/game/ConstructStrIdVectorFromIdArray/ConstructStrIdVectorFromIdArray_PickMotion_l97db3c.cpp,registers or order,86.7,45,lanec8,one block (the loop body after the timeline call) scheduled in another order: the original loads offset and mo

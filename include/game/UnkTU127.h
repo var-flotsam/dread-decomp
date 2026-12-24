@@ -22,6 +22,6 @@ void fn_710014333c(UnkTaggedSubObject127* self, UnkTaggedSubArg* arg);
 extern char g_unk_7101a1c170[];
 bool fn_71001436f4(UnkStruct_71001436f4* self, u32 a, const base::math::CVector4D* b, u32 c);
 void fn_7100143578(UnkModel_ovb0032* self, const base::math::Vector3* translation);
-void fn_71001435f0(void* model, const base::math::Vector3* scale);
+void fn_71001435f0(UnkModel* model, const base::math::Vector3* scale);
 void fn_7100143618(UnkAnimEffect* self, bool flag, f32 value);
 void fn_71001435b4(UnkModel_ovb0032* self, const base::math::Vector3* angle);

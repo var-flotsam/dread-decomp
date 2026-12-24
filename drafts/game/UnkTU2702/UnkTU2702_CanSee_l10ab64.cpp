@@ -149,119 +149,98 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
         UnkShape* body = reinterpret_cast<UnkShape*>(fn_71008640a4(colliders, &GameManagerIdTable().field_0x1650));
         UnkShape* leg = reinterpret_cast<UnkShape*>(fn_71008640a4(colliders, &leg_name));
 
-        switch (mode) {
-        case 1:
-            if (!self->owner->field_0x218)
-                break;
-            if (target->field_0x210) {
+        if (mode == 1) {
+            if (!self->owner->field_0x218) {
+                visible = false;
+            } else if (target->field_0x210) {
                 UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Position(target)) + to);
                 visible = !IsBlocked(tree, self, line);
-                break;
-            }
-            // The first of the parts asked for that it sees, and where that is.
-            switch (parts) {
-            case 1: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible)
-                    *seen = Translation(fn_7100d36a2c(chest));
-                break;
-            }
-            case 2: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible)
-                    *seen = Translation(fn_7100d36a2c(leg));
-                break;
-            }
-            case 1 | 2: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible) {
-                    *seen = Translation(fn_7100d36a2c(chest));
-                } else if (!visible) {
-                    UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
-                    visible = !IsBlocked(tree, self, second);
+            } else {
+                // The first of the parts asked for that it sees, and where that is.
+                switch (parts) {
+                case 1: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
+                    visible = !IsBlocked(tree, self, line);
+                    if (seen && visible)
+                        *seen = Translation(fn_7100d36a2c(chest));
+                    break;
+                }
+                case 2: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
+                    visible = !IsBlocked(tree, self, line);
                     if (seen && visible)
                         *seen = Translation(fn_7100d36a2c(leg));
+                    break;
                 }
-                break;
-            }
-            case 4: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible)
-                    *seen = Translation(fn_7100d36a2c(body));
-                break;
-            }
-            case 1 | 4: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible) {
-                    *seen = Translation(fn_7100d36a2c(chest));
-                } else if (!visible) {
-                    UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
-                    visible = !IsBlocked(tree, self, second);
-                    if (seen && visible)
-                        *seen = Translation(fn_7100d36a2c(body));
-                }
-                break;
-            }
-            case 2 | 4: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible) {
-                    *seen = Translation(fn_7100d36a2c(body));
-                } else if (!visible) {
-                    UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
-                    visible = !IsBlocked(tree, self, second);
-                    if (seen && visible)
-                        *seen = Translation(fn_7100d36a2c(leg));
-                }
-                break;
-            }
-            case 1 | 2 | 4: {
-                UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
-                visible = !IsBlocked(tree, self, line);
-                if (seen && visible) {
-                    *seen = Translation(fn_7100d36a2c(chest));
-                } else if (!visible) {
-                    UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
-                    visible = !IsBlocked(tree, self, second);
+                case 1 | 2: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
+                    visible = !IsBlocked(tree, self, line);
                     if (seen && visible) {
-                        *seen = Translation(fn_7100d36a2c(body));
+                        *seen = Translation(fn_7100d36a2c(chest));
                     } else if (!visible) {
-                        UnkSightLine_l10ab64 third(from + UnkPlanePoint_l10ab64(position),
-                                                   UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
-                        visible = !IsBlocked(tree, self, third);
+                        UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
+                        visible = !IsBlocked(tree, self, second);
                         if (seen && visible)
                             *seen = Translation(fn_7100d36a2c(leg));
                     }
+                    break;
                 }
-                break;
-            }
-            }
-            break;
-        case 3:
-            // Step by step from beside the owner to beside the target.
-            if (self->owner->field_0x218) {
-                UnkPlanePoint_l10ab64 start(Position(self->owner));
-                static_cast<CVector2D&>(start) = from + start;
-                UnkPlanePoint_l10ab64 end(Position(target));
-                static_cast<CVector2D&>(end) = end + to;
-                const u32 gaps = steps - 1;
-                const CVector2D step = to * (1.0f / (f32)gaps);
-                visible = true;
-                for (u32 i = 0; i < steps && visible; ++i) {
-                    const CVector2D next = start + (end - start) * (1.0f / (f32)(gaps - i + 1));
-                    static_cast<CVector2D&>(end) = end - step;
-                    UnkSightLine_l10ab64 line(start, next);
+                case 4: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
                     visible = !IsBlocked(tree, self, line);
-                    static_cast<CVector2D&>(start) = next;
+                    if (seen && visible)
+                        *seen = Translation(fn_7100d36a2c(body));
+                    break;
+                }
+                case 1 | 4: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
+                    visible = !IsBlocked(tree, self, line);
+                    if (seen && visible) {
+                        *seen = Translation(fn_7100d36a2c(chest));
+                    } else if (!visible) {
+                        UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
+                        visible = !IsBlocked(tree, self, second);
+                        if (seen && visible)
+                            *seen = Translation(fn_7100d36a2c(body));
+                    }
+                    break;
+                }
+                case 2 | 4: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
+                    visible = !IsBlocked(tree, self, line);
+                    if (seen && visible) {
+                        *seen = Translation(fn_7100d36a2c(body));
+                    } else if (!visible) {
+                        UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
+                        visible = !IsBlocked(tree, self, second);
+                        if (seen && visible)
+                            *seen = Translation(fn_7100d36a2c(leg));
+                    }
+                    break;
+                }
+                case 1 | 2 | 4: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
+                    visible = !IsBlocked(tree, self, line);
+                    if (seen && visible) {
+                        *seen = Translation(fn_7100d36a2c(chest));
+                    } else if (!visible) {
+                        UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
+                        visible = !IsBlocked(tree, self, second);
+                        if (seen && visible) {
+                            *seen = Translation(fn_7100d36a2c(body));
+                        } else if (!visible) {
+                            UnkSightLine_l10ab64 third(from + UnkPlanePoint_l10ab64(position),
+                                                       UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
+                            visible = !IsBlocked(tree, self, third);
+                            if (seen && visible)
+                                *seen = Translation(fn_7100d36a2c(leg));
+                        }
+                    }
+                    break;
+                }
                 }
             }
-            break;
-        case 2: {
+        } else if (mode == 2) {
             // From the front and the back of the owner's own shape.
             UnkSightMovement_l10ab64* own = static_cast<UnkSightMovement_l10ab64*>(self->owner->field_0x1f0);
             if (own && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(own)->refl_GetDynamicClass(),
@@ -290,8 +269,29 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                     }
                 }
             }
-            break;
-        }
+        } else if (mode == 3) {
+            // Step by step from beside the owner to beside the target.
+            if (self->owner->field_0x218) {
+                UnkPlanePoint_l10ab64 start(Position(self->owner));
+                static_cast<CVector2D&>(start) = from + start;
+                UnkPlanePoint_l10ab64 end(Position(target));
+                static_cast<CVector2D&>(end) = end + to;
+                const CVector2D step = to * (1.0f / (f32)(steps - 1));
+                visible = true;
+                if (steps) {
+                    u32 i = 1;
+                    for (u32 left = steps;; --left) {
+                        const CVector2D next = start + (end - start) * (1.0f / (f32)left);
+                        end.x -= step.x;
+                        end.y -= step.y;
+                        UnkSightLine_l10ab64 line(start, next);
+                        visible = !IsBlocked(tree, self, line);
+                        static_cast<CVector2D&>(start) = next;
+                        if (i++ >= steps || !visible)
+                            break;
+                    }
+                }
+            }
         }
     }
     return visible != 0;

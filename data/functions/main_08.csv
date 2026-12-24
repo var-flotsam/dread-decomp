@@ -2141,7 +2141,7 @@ address,size,name,name_source,subsystem,status
 0x7100865548,16,fn_7100865548,unknown,game/components?,O
 0x7100865558,384,fn_7100865558,unknown,game/components?,O
 0x71008656d8,748,fn_71008656d8,unknown,game/components?,O
-0x71008659c4,884,fn_71008659c4,unknown,game/components?,U
+0x71008659c4,884,fn_71008659c4,unknown,game/components?,O
 0x7100865d38,756,fn_7100865d38,unknown,game/components?,O
 0x710086602c,8,fn_710086602c,unknown,game/components?,O
 0x7100866034,756,fn_7100866034,unknown,game/components?,O
@@ -2967,7 +2967,7 @@ address,size,name,name_source,subsystem,status
 0x7100887454,1788,fn_7100887454,unknown,game/components?,O
 0x7100887b50,224,fn_7100887b50,unknown,game/components?,O
 0x7100887c30,220,fn_7100887c30,unknown,game/components?,O
-0x7100887d0c,944,fn_7100887d0c,unknown,game/components?,U
+0x7100887d0c,944,fn_7100887d0c,unknown,game/components?,O
 0x71008880bc,288,CMorphBallLauncherComponent_FindNearestEntity,inferred,game/components?,O
 0x71008881dc,840,fn_71008881dc,unknown,game/components?,O
 0x7100888524,684,fn_7100888524,unknown,game/components?,O
@@ -4235,7 +4235,7 @@ address,size,name,name_source,subsystem,status
 0x71008c6744,608,CDemolitionBlockLifeComponent_SetupDebrisPartsAndColliders,inferred,game/components?,O
 0x71008c69a4,360,CDemolitionBlockLifeComponent_UpdateLerpingNodeValue,inferred,game/components?,O
 0x71008c6b0c,192,fn_71008c6b0c,unknown,game/components?,O
-0x71008c6bcc,4744,fn_71008c6bcc,unknown,game/components?,U
+0x71008c6bcc,4744,fn_71008c6bcc,unknown,game/components?,O
 0x71008c7e54,2112,fn_71008c7e54,unknown,game/components?,U
 0x71008c8694,52,fn_71008c8694,unknown,game/components?,O
 0x71008c86c8,24,fn_71008c86c8,unknown,game/components?,O

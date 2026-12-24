@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a5ee80,912,drafts/game/CTriggerComponent/fn_7100a5ee80.cpp,operations,6.6,213,lean-r2k,structure lines up; dir (x3) kept in x23 then spilled instead of spilled at entry (one extra mov; registers sh
+0x7100a5ee80,912,drafts/game/CTriggerComponent/CTriggerComponent_Send_la5ee80.cpp,operations,6.1,214,lanea4,229 against 228 instructions; 223 equal lines: x3 (dir) kept in x23 up to the loop and then spilled; where the original spills it at entry; b.ge against b.lt after the delay test (the branch's two arms swapped). The final file grades low only because the extra instruction shifts the rest

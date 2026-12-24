@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100c87958,548,drafts/game/UnkTU2200/fn_7100c87958.cpp,operations,35.8,87,lean-r2kd,one instruction short (137 vs 136) after the strncmp branches; registers shifted from the loop pointer on; use
+0x7100c87958,548,drafts/game/UnkTU2200/UnkTU2200_NameEntries_lc87958.cpp,operations,52.5,64,lanec8,draft is attempt 7 (52.5% by position but 99.3% of opcodes in order): only `add x26; sp; #8; sub w27; w9; w8`

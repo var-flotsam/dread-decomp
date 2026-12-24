@@ -24,6 +24,7 @@
 #include "game/UnkTimeline.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/navmesh/CFixedDynamicSmartLinkRule.h"
 #include "game/navmesh/UnkShape_l26f790.h"
 #include "types.h"
 
@@ -96,21 +97,6 @@ struct UnkList_l26f790 : CRntVector<T> {
     UnkList_l26f790() : CRntVector<T>(0xf) {}
     ~UnkList_l26f790() { this->Free(); }
 };
-
-using UnkCells_l26f790 = UnkList_l26f790<u16>;
-using UnkSides_l26f790 = UnkList_l26f790<UnkSideId_l26f790>;
-
-// Follow the shape from a side to its first end, and on from there to the other.
-bool fn_71002707c0(UnkRule_l26f790* self, UnkNavMesh* mesh, u32 flags, bool backwards, bool* forward, bool reverse,
-                   u16 cell, u8 side, UnkShape_l26f790* shape, void* used, u32 cell_flags, u32 neighbour_flags,
-                   UnkCells_l26f790* cells, UnkSides_l26f790* sides, UnkSides_l26f790* side_keys,
-                   UnkSides_l26f790* cell_keys, bool* to_forward, u16* to_cell, u8* to_side, CVector2D* to_point,
-                   u16* last_cell, u8* last_side, bool field_0x70, u16* from_cell, u8* from_side,
-                   CVector2D* from_point, bool field_0x90);
-bool fn_71002714a0(UnkRule_l26f790* self, UnkNavMesh* mesh, u32 flags, bool forward, bool reverse, u16 cell, u8 side,
-                   UnkShape_l26f790* shape, void* used, u32 cell_flags, u32 neighbour_flags, UnkCells_l26f790* cells,
-                   UnkSides_l26f790* sides, UnkSides_l26f790* side_keys, UnkSides_l26f790* cell_keys,
-                   bool* to_forward, u16* to_cell, u8* to_side, CVector2D* to_point);
 
 // The callable that walks the shape's parts: a std::function holding the lambda that calls it again.
 struct UnkCallable_l26f790 {
@@ -262,13 +248,13 @@ void fn_710026f790(UnkRule_l26f790* self, UnkTimeline* timeline, UnkNavMesh* mes
     bool from_forward = forward;
     const bool starts = fn_71002707c0(self, mesh, flags, !forward, &from_forward, reverse, cell_id, next_side,
                                       &self->shape, used, cell_flags, neighbour_flags, &cells, &sides, &side_keys,
-                                      &cell_keys, &to_forward, &to_cell, &to_side, &to_point, &last_cell, &last_side,
+                                      &cell_keys, &to_forward, to_cell, to_side, to_point, &last_cell, &last_side,
                                       true, &from_cell, &from_side, &from_point, true);
     if (from_cell == 0xffff || !starts || from_side == 0xff)
         return;
     const bool ends = fn_71002714a0(self, mesh, flags, forward, reverse, cell_id, side, &self->shape, used, cell_flags,
-                                    neighbour_flags, &cells, &sides, &side_keys, &cell_keys, &to_forward, &to_cell,
-                                    &to_side, &to_point);
+                                    neighbour_flags, &cells, &sides, &side_keys, &cell_keys, &to_forward, to_cell,
+                                    to_side, to_point);
     if (!timeline || !ends)
         return;
     if (used && fn_71002882d0(used, to_cell, to_side))

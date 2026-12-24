@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ecd1a4,2828,drafts/game/UnkTU2573/UnkTU2573_Sweep_lecd1a4.cpp,calls,17.9,577,lanec4,calls 46 vs 47 (one block repeated): the loop's stop flag is folded to constants per path; the shield centre i
+0x7100ecd1a4,2828,drafts/game/UnkTU2573/UnkTU2573_Sweep_lecd1a4.cpp,calls,8.8,642,lanec8,5 of 8 attempts unused; 89.2% of opcodes in order; loop and references now right (rotated loop; UnkRefPtr; sort copy). Left: the loop's stop flag must stay a masked byte (ours narrows to one bit; so its values fold per path and one call block repeats); the shield centre's y and z are loaded as integ

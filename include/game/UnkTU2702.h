@@ -33,6 +33,9 @@ bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
 
+struct UnkAIComponent_CAIComponent;
+struct UnkAIPathCandidates;
+struct UnkAIPathPoint_CAIComponent;
 struct UnkAICall_b0143;
 struct UnkAIResult_b0143;
 struct UnkCoreXAI_A2_b73;
@@ -180,3 +183,4 @@ u64 fn_710110f230(char* p0);
 // Whether any slot of the component's slot set has both of its ids set.
 struct UnkSlotSelf_l10a0a4;
 bool fn_710110a0a4(UnkSlotSelf_l10a0a4* self);
+bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point, UnkAIPathCandidates* candidates);

@@ -58,8 +58,6 @@ struct UnkDemolitionBlockLifeTU {
     UnkReflType type;  // 0xd0
 };
 
-extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidden")));
-extern UnkProperty g_unk_7172730cc0;
 extern const u64 g_unk_710164b010;
 extern const u64 g_unk_710164b018;
 extern ActionBlendTime g_action_blend_time_default;

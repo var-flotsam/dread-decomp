@@ -133,10 +133,8 @@ static inline bool IsSwitching_l511f04(UnkEmmyChaseOwner_l511f04* owner) {
             fn_710117ae38(owner->animation, 0x641c5e36ddd0abd8, true));
 }
 
-// Whether an unforced switch to `state` may go ahead: nothing holds the current state, and the state or one of the
-// EMMY AI's values changes.
-static inline bool MaySwitch_l511f04(UnkEmmyChase_l511f04* self, UnkEmmyAI_l511f04* ai, u32 state, u32 before,
-                                     u32 now, u32 old_mode) {
+// Whether an unforced switch may leave the current state: nothing holds it.
+static inline bool MayLeave_l511f04(UnkEmmyChase_l511f04* self, UnkEmmyAI_l511f04* ai) {
     if (IsSwitching_l511f04(self->owner) || fn_7100551548(ai) || fn_71010cab0c(self->owner->movement))
         return false;
     switch (self->state) {
@@ -149,7 +147,7 @@ static inline bool MaySwitch_l511f04(UnkEmmyChase_l511f04* self, UnkEmmyAI_l511f
             return false;
         break;
     }
-    return self->state != state || now != before || old_mode != self->mode;
+    return true;
 }
 
 template <class T>
@@ -181,7 +179,8 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* action, u32 state, bool forced, f
     u32 now = ai->field_0x29ed4;
     self->mode = ai->mode;
     UnkAnimationComponent* animation = self->owner->animation;
-    if (forced || MaySwitch_l511f04(self, ai, state, before, now, old_mode)) {
+    if (forced || (MayLeave_l511f04(self, ai) &&
+                   (self->state != state || now != before || old_mode != self->mode))) {
         u32 previous = self->state;
         self->state = state;
         s32 value = state;
@@ -226,8 +225,8 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* action, u32 state, bool forced, f
             self->time_1 = 0.0f;
             break;
         case 1:
-            self->time_1 += time;
             self->time_0 = 0.0f;
+            self->time_1 += time;
             break;
         }
     }

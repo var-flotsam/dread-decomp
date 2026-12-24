@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101101dec,4028,drafts/game/UnkTU2702/UnkTU2702_StepState_l101dec.cpp,control flow,4.4,876,lanec4,Draft is attempt 4 (63.9% of opcodes in order; equal frame and local offsets; all calls there); two attempts n
+0x7101101dec,4028,drafts/game/UnkTU2702/UnkTU2702_StepState_l101dec.cpp,control flow,3.5,914,lanec8,stopped with 3 attempts unused; no idea left: branches 162 vs 153; the original tests the ok/gone/certain flags again after every failed check; ours jumps straight to the group check (jump threading); the same for the 'close' flag. Start now matches up to the reason-9 block apart from registers (g_u

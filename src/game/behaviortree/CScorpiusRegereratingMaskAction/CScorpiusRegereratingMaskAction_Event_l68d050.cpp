@@ -10,14 +10,12 @@
 #include "game/CScorpiusAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
+#include "game/behaviortree/CScorpiusRegereratingMaskAction.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-extern CStrId g_unk_7172703bc0 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172703bc8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172703bd0 __attribute__((visibility("hidden")));
-char* fn_710069408c(char* p0);
 
 struct UnkMaskEventInfo_l68d050 {
     u8 pad_0x0[0x14];

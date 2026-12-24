@@ -311,6 +311,8 @@ struct UnkTargetData_l1dc608 {
     f32 gamma;  // 0x5c
     u8 pad_0x60[0x317ac1c - 0x60];
     f32 noise_scale;  // 0x317ac1c
+
+    void SetNoiseScale(f32 scale) { noise_scale = scale; }
 };
 
 // A bind list that keeps its entries in raw storage and grows with empty ones.
@@ -395,6 +397,12 @@ static inline f32 Clamp01(f32 v) { return v <= 0.0f ? 0.0f : (v >= 1.0f ? 1.0f :
 
 static inline f32 Blend(f32 over, f32 under, f32 weight) { return over * weight + under * (1.0f - weight); }
 
+// Moves a phase on by a step and returns it.
+static inline f32 Advance(f32& phase, f32 step) {
+    phase += step;
+    return phase;
+}
+
 // The noise's strength with up to 3% added at random.
 static inline f32 Flicker(f32 strength) { return Clamp01(strength * (Random01() * 0.3f * 0.1f + 1.0f)); }
 
@@ -441,7 +449,7 @@ u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
         strength = 0.0f;
     }
     f32 rest = 1.0f - amount;
-    reinterpret_cast<UnkTargetData_l1dc608*>(self->target)->noise_scale = amount * 0.9f + rest;
+    reinterpret_cast<UnkTargetData_l1dc608*>(self->target)->SetNoiseScale(amount * 0.9f + rest);
     f32 dt = reinterpret_cast<UnkFrameTimer_l1dc608*>(g_unk_7101d47328)->frame_time;
 
     // The noise jumps to another strength whenever its timer runs out or the settings ask for it.
@@ -459,8 +467,8 @@ u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
         s_flicker = flicker;
     }
 
-    g_unk_716e59604c += dt * (g_unk_7101a1e974 * 2.857f);
-    f32 darkness = flicker + fabsf(amount * 0.052f * sinf(g_unk_716e59604c));
+    f32 phase = Advance(g_unk_716e59604c, dt * (g_unk_7101a1e974 * 2.857f));
+    f32 darkness = flicker + fabsf(amount * 0.052f * sinf(phase));
     f32 darkness_level[4] = {darkness, darkness * 1.381f, 0.0f, 0.0f};
     fn_710014cff0(sub, &s_darkness_level, darkness_level, 1);
 
@@ -501,16 +509,12 @@ u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
     fn_710014cff0(sub, &s_global_gamma, &global_gamma, 1);
 
     // The tint with the overlay's colour mixed in, then faded towards its brighter form by the noise.
-    CVector4D tint;
-    tint.x = Blend(self->overlay[0], self->tint[0], self->overlay_weight);
-    tint.y = Blend(self->overlay[1], self->tint[1], self->overlay_weight);
-    tint.z = Blend(self->overlay[2], self->tint[2], self->overlay_weight);
-    tint.w = Blend(1.0f, self->tint[3], self->overlay_weight);
-    CVector4D noisy_tint;
-    noisy_tint.x = Blend(1.0f, tint.x, 0.256f);
-    noisy_tint.y = Blend(1.0f, tint.y, 0.256f);
-    noisy_tint.z = Blend(0.0f, tint.z, 0.256f);
-    noisy_tint.w = Blend(1.0f, tint.w, 0.256f);
+    CVector4D tint = {self->overlay[0] * self->overlay_weight + self->tint[0] * (1.0f - self->overlay_weight),
+                      self->overlay[1] * self->overlay_weight + self->tint[1] * (1.0f - self->overlay_weight),
+                      self->overlay[2] * self->overlay_weight + self->tint[2] * (1.0f - self->overlay_weight),
+                      self->overlay_weight + self->tint[3] * (1.0f - self->overlay_weight)};
+    CVector4D noisy_tint = {Blend(1.0f, tint.x, 0.256f), Blend(1.0f, tint.y, 0.256f), Blend(0.0f, tint.z, 0.256f),
+                            Blend(1.0f, tint.w, 0.256f)};
     UnkVector4D mixed = noisy_tint * amount + tint * rest;
     fn_710007b518(&noisy_tint, &mixed);
     fn_710014cff0(sub, &s_color_tint, &noisy_tint, 1);

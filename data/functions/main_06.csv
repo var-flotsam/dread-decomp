@@ -1580,7 +1580,7 @@ address,size,name,name_source,subsystem,status
 0x710063a7d4,24,fn_710063a7d4,unknown,game/ai?,O
 0x710063a7ec,792,fn_710063a7ec,unknown,unknown,m
 0x710063ab04,448,fn_710063ab04,unknown,unknown,O
-0x710063acc4,352,fn_710063acc4,unknown,game/components?,U
+0x710063acc4,352,fn_710063acc4,unknown,game/components?,O
 0x710063ae24,432,fn_710063ae24,unknown,unknown,m
 0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,O
 0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,U
@@ -1591,7 +1591,7 @@ address,size,name,name_source,subsystem,status
 0x710063c0bc,80,fn_710063c0bc,unknown,ai/behaviortree?,O
 0x710063c10c,232,fn_710063c10c,unknown,game/ai?,O
 0x710063c1f4,216,fn_710063c1f4,unknown,ai/behaviortree?,O
-0x710063c2cc,932,fn_710063c2cc,unknown,unknown,U
+0x710063c2cc,932,fn_710063c2cc,unknown,unknown,O
 0x710063c670,308,ZeroHeldOwnerCountIncrementOthersAndReleaseHandle,inferred,game/ai?,O
 0x710063c7a4,400,fn_710063c7a4,unknown,game/ai?,O
 0x710063c934,332,fn_710063c934,unknown,unknown,O
@@ -2116,7 +2116,7 @@ address,size,name,name_source,subsystem,status
 0x710065922c,2052,fn_710065922c,unknown,game/components?,U
 0x7100659a30,2380,fn_7100659a30,unknown,game/components?,U
 0x710065a37c,408,fn_710065a37c,unknown,game/components?,O
-0x710065a514,660,fn_710065a514,unknown,game/components?,U
+0x710065a514,660,fn_710065a514,unknown,game/components?,m
 0x710065a7a8,52,fn_710065a7a8,unknown,game/components?,O
 0x710065a7dc,596,fn_710065a7dc,unknown,game/components?,O
 0x710065aa30,192,CRedenkiSwarmControllerComponent_GetSpeedForState,inferred,game/components?,O
@@ -2973,7 +2973,7 @@ address,size,name,name_source,subsystem,status
 0x710067587c,388,behaviortree::CSabotoruIsFarFromCornerCondition::refl_InitClass,reflection,ai/behaviortree,O
 0x7100675a00,4,fn_7100675a00,unknown,ai/behaviortree?,O
 0x7100675a04,36,fn_7100675a04,unknown,ai/behaviortree?,O
-0x7100675a28,812,fn_7100675a28,unknown,ai/behaviortree?,U
+0x7100675a28,812,fn_7100675a28,unknown,ai/behaviortree?,O
 0x7100675d54,420,fn_7100675d54,unknown,ai/behaviortree?,O
 0x7100675ef8,28,behaviortree::CSabotoruIsFarFromCornerCondition::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100675f14,8,behaviortree::CSabotoruIsFarFromCornerCondition::refl_Equals,reflection,ai/behaviortree,O
@@ -3720,7 +3720,7 @@ address,size,name,name_source,subsystem,status
 0x710068ce30,284,fn_710068ce30,unknown,ai/behaviortree?,O
 0x710068cf4c,260,fn_710068cf4c,unknown,ai/behaviortree?,O
 0x710068d050,872,fn_710068d050,unknown,ai/behaviortree?,O
-0x710068d3b8,1516,fn_710068d3b8,unknown,ai/behaviortree?,U
+0x710068d3b8,1516,fn_710068d3b8,unknown,ai/behaviortree?,O
 0x710068d9a4,8,fn_710068d9a4,unknown,ai/behaviortree?,O
 0x710068d9ac,28,behaviortree::CScorpiusRegereratingMaskAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x710068d9c8,144,fn_710068d9c8,unknown,ai/behaviortree?,O

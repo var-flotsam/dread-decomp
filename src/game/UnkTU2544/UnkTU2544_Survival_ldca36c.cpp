@@ -119,10 +119,9 @@ struct UnkBossRush_dccd90;
 void fn_7100dcca90(UnkRush_dcca90* self);
 
 struct UnkSurvivalConfiguration_b46a3;
-struct UnkSurvivalObject_b46a3;
 
 // NON_MATCHING(minor): instruction order only: two instructions are swapped
-void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration, UnkSurvivalObject_b46a3*) {
+void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration) {
     UnkSurvivalRun_ldca36c* self = reinterpret_cast<UnkSurvivalRun_ldca36c*>(configuration);
     f32 f = (f32)self->field_0xa38;
     // Truncates toward zero.

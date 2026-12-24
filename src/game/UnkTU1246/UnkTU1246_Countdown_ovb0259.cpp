@@ -184,7 +184,6 @@ struct UnkZeroVec_ovb0259 {
 };
 struct UnkPlayer;
 struct UnkScreenFadeState_b48a3;
-bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 base::reflection::ReflectedObject* fn_7100e0398c(UnkGameManager*, void*);
 struct UnkMapOwner;
 struct UnkKeyObject;

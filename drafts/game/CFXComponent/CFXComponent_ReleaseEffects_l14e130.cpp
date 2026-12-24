@@ -78,6 +78,12 @@ struct UnkEffectList_l14e130 : base::global::CRntVector<void*> {
         data[count] = effect;
         ++count;
     }
+
+    // Frees the array.
+    void Release() {
+        if (void* old = data)
+            allocator->Free(old);
+    }
 };
 
 void fn_710114e130(UnkFXComponent_l14e130* self) {
@@ -96,5 +102,5 @@ void fn_710114e130(UnkFXComponent_l14e130* self) {
     ReleaseModel(self, self->model_a);
     ReleaseModel(self, self->model_b);
     ReleaseModel(self, self->model_c);
-    stopped.Free();
+    stopped.Release();
 }

@@ -8,62 +8,17 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor_l28a764.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU365.h"
+#include "game/navmesh/UnkNavResRef_b64a2.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// A counted reference whose move constructor starts empty and takes a new reference to the other's resource.
-struct UnkNavResRef_b64a2 {
-    base::core::CAsset* ptr;
-
-    UnkNavResRef_b64a2(UnkNavResRef_b64a2&& other) {
-        ptr = nullptr;
-        if (ptr != other.ptr) {
-            base::core::CAsset* p = other.ptr;
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-    }
-    ~UnkNavResRef_b64a2() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-
-// A counted reference like UnkResRef (base/UnkResKey.h) whose destructor reads the pointer once.
-struct UnkSpawnDefRef_b52 {
-    base::core::CAsset* ptr;
-
-    UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-    ~UnkSpawnDefRef_b52() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-
-void fn_71002a790c(base::global::CRntVector<UnkNavResRef_b64a2>* self, u32 capacity);
 
 struct UnkTag_7100241b30;
 template <class Tag>
@@ -90,39 +45,6 @@ struct UnkWeakRef_l28a764 {
 
     UnkWeakTarget* Target() const { return ptr ? ptr->target : nullptr; }
 };
-
-struct UnkTargetHolder_l28a764 {
-    u8 pad_0x0[0x10];
-    UnkWeakTarget* target;  // 0x10
-};
-
-struct UnkActor_l28a764 {
-    u8 pad_0x0[0x48];
-    base::global::CStrId type;  // 0x48
-    u8 pad_0x50[0x168];
-    u8 part[0x10];  // 0x1b8, a UnkBreakablePart
-
-    UnkWeakTarget* Target() {
-        auto* holder = reinterpret_cast<UnkTargetHolder_l28a764*>(
-            *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(part)));
-        return holder ? holder->target : nullptr;
-    }
-};
-static_assert(__builtin_offsetof(UnkActor_l28a764, part) == 0x1b8, "layout");
-
-struct UnkActorEntry_l28a764 {
-    u8 pad_0x0[0x10];
-    UnkActor_l28a764* actor;  // 0x10
-};
-
-struct UnkActorList_l28a764 {
-    UnkActorEntry_l28a764** data;
-    u32 count;
-
-    UnkActorEntry_l28a764** begin() const { return data; }
-    UnkActorEntry_l28a764** end() const { return data + count; }
-};
-UnkActorList_l28a764* fn_71011267fc();
 
 // The AI component settings of an actor definition.
 struct UnkAIComponentDef_l28a764 : base::reflection::ReflectedObject {

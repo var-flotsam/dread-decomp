@@ -12,6 +12,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/CGoliathXBurstProjectionBombMovement.h"
+#include "game/CNavMeshItemComponent.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkMat4f.h"
@@ -32,7 +33,6 @@ using base::math::CVector3D;
 using base::math::Vector3;
 
 struct UnkNavRefreshList;
-UnkNavRefreshList* fn_71009c0ba4();
 UnkCentralUnitList* fn_7100751608();
 struct UnkRecord60_7100e5493c;
 UnkRecord60_7100e5493c* fn_7100e44e70(void* self, const u32* key);

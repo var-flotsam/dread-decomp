@@ -23,7 +23,6 @@ struct UnkTunableView_lee49f0 {
 };
 
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
-bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 void fn_7100ee5588(CSubAreaManager* self);
 
 struct UnkReqFlags_lee49f0 {

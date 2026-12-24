@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100511f04,2056,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_SetState_l511f04.cpp,operations,48.6,262,lanea1,2 instructions short (512 of 514; the shift is what makes the score low; 94% of opcodes in the same order). Fr
+0x7100511f04,2056,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_SetState_l511f04.cpp,operations,39.5,310,lanea4,draft saved is the attempt with 513 of 514 instructions (39.5% by place; 94.1% of opcodes in order); not the 48.6% one: state != and now != before are merged into one test; the original keeps them apart; and which send branch keeps the all-layers address in x22

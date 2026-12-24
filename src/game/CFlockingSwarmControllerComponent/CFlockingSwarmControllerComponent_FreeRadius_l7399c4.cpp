@@ -4,6 +4,7 @@
 #include <math.h>
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -13,7 +14,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern void* g_unk_7101a23080[];
 // The sixteen directions the rays are cast in.
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164a968[16];
 

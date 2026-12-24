@@ -44,6 +44,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
+#include "game/navmesh/CNavMesh.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -77,7 +78,6 @@ const base::global::CStrId* fn_7101177cac(UnkAnimationComponent* self, u64 key);
 bool fn_7100daaba0(UnkManager_71726af468* self, u32 value, CStrId name);
 void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value);
 void fn_7100030e08(UnkTimedValues_l030e08* self, f32 dt);
-void fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, u32, u32, UnkNavMeshIdList<1024>* out);
 void fn_71002885e8(void* self, const UnkArray_0x4* entries);
 void fn_7100288904(void* self, const UnkArray_0x4* entries);
 void fn_71002b1c7c(UnkObjectTracker* self, u64 object);

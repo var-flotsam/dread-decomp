@@ -193,15 +193,9 @@ static inline UnkManager* SubAreaManager() {
     return manager;
 }
 
-// Whether the ghost aura may start: it is ready, its tunable lets the button start it and the sub-area allows it.
-static inline bool CanStartGhostAura(CAbility* ghost) {
-    bool ready = fn_71003091a0(reinterpret_cast<UnkGhostAura_b66a2*>(ghost));
-    return reinterpret_cast<const UnkGhostAuraTunable_l2fe9c0&>(g_tunable_ability_ghost_aura).field_0xa7 && ready &&
-           (SubAreaManager()->ready == 1 || SubAreaManager()->ready == 0);
+static inline const UnkGhostAuraTunable_l2fe9c0& GhostAuraTunable() {
+    return reinterpret_cast<const UnkGhostAuraTunable_l2fe9c0&>(g_tunable_ability_ghost_aura);
 }
-
-// Whether the ability's state is below `state`.
-static inline bool IsBelow(const CAbility* ability, u32 state) { return static_cast<u32>(ability->State()) < state; }
 
 static inline void Start(CAbility* ability) { fn_71002fa070(reinterpret_cast<UnkSmAbility3_A2_b63*>(ability)); }
 
@@ -245,25 +239,6 @@ static inline bool CanReleaseLockon(UnkMultiLockon_l2fe9c0* lockon) {
            !lockon->field_0x5f0;
 }
 
-// Whether the owner's movement or aim keeps the shinespark from starting.
-static inline bool IsShinesparkBlocked(const CAbilityComponent* self) {
-    UnkActor* owner = Owner(self);
-    if (owner->field_0x208) {
-        if (static_cast<UnkMovementFlag_l2fe9c0*>(owner->field_0x1f0)->field_0xf9) {
-            if (fn_71009e75e8(static_cast<UnkFlagged*>(owner->field_0x208)))
-                return true;
-            return static_cast<UnkMorph_l2fe9c0*>(Owner(self)->field_0x208)->field_0x40 != 0.0f;
-        }
-    } else if (!owner->field_0x210) {
-        return false;
-    }
-    auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
-    f32 length = stick->length;
-    f32 angle = atan2f(stick->y, fabsf(stick->x));
-    const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_tunable_aim);
-    return length > 0.0f && angle > limits.min_angle && angle < limits.max_angle;
-}
-
 static inline bool IsReleased(bool held) { return !held; }
 
 // Lets the ghost aura go when its button was released.
@@ -272,37 +247,13 @@ static inline void UpdateGhostAura(CAbility* ghost, bool held) {
         fn_710030c0c0(reinterpret_cast<UnkSelf_710030c0c0*>(ghost));
 }
 
-// Whether the sonar was asked for, with nothing on the owner in the way.
-static inline bool WantsSonar(const CAbilityComponent* self, bool pressed, const CAbility* wave) {
-    if (!pressed)
-        return false;
-    auto* character = static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220);
-    if (character && fn_710117b348(character, CCharClassIgnoreSonarTrack::refl_GetClass()))
-        return false;
-    if (wave->State() == 6)
-        return false;
-    return true;
-}
-
-// The id of the ability to select, empty until one is set. Released by the text it held before the selection.
+// The id of the ability to select, empty until one is set.
 struct UnkSelectedId_l2fe9c0 : base::global::StrIdBase {
     UnkSelectedId_l2fe9c0() : StrIdBase(BuiltOutOfLine()) {
         data = nullptr;
         if (!g_string_pool)
             EnsureStringPool();
         data = &g_string_pool->empty;
-    }
-    void Release(StringPoolEntry* held) {
-        if (StringPool* pool = g_string_pool) {
-            if (held && held != &pool->empty) {
-                --held->ref_count;
-                if (held->ref_count == 0) {
-                    StringPool_Release(pool, held);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
     }
 };
 
@@ -336,7 +287,9 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
             switch (event.kind) {
             case kPressed:
                 if (event.button == kButtonGhostAura) {
-                    if (ghost && CanStartGhostAura(ghost)) {
+                    const bool ready = ghost && fn_71003091a0(reinterpret_cast<UnkGhostAura_b66a2*>(ghost));
+                    if (ghost && GhostAuraTunable().field_0xa7 && ready &&
+                        (SubAreaManager()->ready == 1 || SubAreaManager()->ready == 0)) {
                         Start(ghost);
                         optic_on = false;
                     } else if (fn_710030968c(ghost) && (ghost->State() == 4 || ghost->State() == 3) && Owner(self) &&
@@ -361,7 +314,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
                         }
                     }
                 } else if (event.button == kButtonShinespark) {
-                    if (!IsBelow(shinespark, 2)) {
+                    if (static_cast<u32>(shinespark->State()) >= 2) {
                         if (shinespark->Virtual<bool>(0xa8))
                             shinespark_ready = true;
                         else if (fn_7100331218(reinterpret_cast<UnkShinespark_b67a2*>(shinespark)))
@@ -382,7 +335,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
                 } else if (event.button == kButtonFire) {
                     fire_held = true;
                 } else if (event.button == kButtonGhostAura) {
-                    if (ghost && !IsBelow(ghost, 3))
+                    if (ghost && static_cast<u32>(ghost->State()) >= 3)
                         fn_710030bcdc(reinterpret_cast<UnkGhostAura_l30bcdc*>(ghost));
                     ghost_held = true;
                 } else if (IsOpticButton(event.button, button_mode)) {
@@ -394,7 +347,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
                 break;
             case kReleased:
                 if (event.button == kButtonGhostAura) {
-                    if (ghost && !IsBelow(ghost, 3))
+                    if (ghost && static_cast<u32>(ghost->State()) >= 3)
                         fn_710030c0c0(reinterpret_cast<UnkSelf_710030c0c0*>(ghost));
                 } else if (event.button == kButtonLockon) {
                     if (CanReleaseLockon(lockon))
@@ -416,15 +369,30 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
             Stop(optic);
         }
 
-        if (shinespark_ready && !IsShinesparkBlocked(self) && !(Manager()->mode == 1 || Manager()->mode == 2))
-            Start(shinespark);
+        if (shinespark_ready) {
+            // The owner's movement or aim may keep the shinespark from starting.
+            UnkActor* owner = Owner(self);
+            bool blocked = false;
+            if (owner->field_0x208 && static_cast<UnkMovementFlag_l2fe9c0*>(owner->field_0x1f0)->field_0xf9) {
+                blocked = fn_71009e75e8(static_cast<UnkFlagged*>(owner->field_0x208)) ||
+                          static_cast<UnkMorph_l2fe9c0*>(Owner(self)->field_0x208)->field_0x40 != 0.0f;
+            } else if (owner->field_0x208 || owner->field_0x210) {
+                auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
+                f32 length = stick->length;
+                f32 angle = atan2f(stick->y, fabsf(stick->x));
+                const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_tunable_aim);
+                blocked = length > 0.0f && angle > limits.min_angle && angle < limits.max_angle;
+            }
+            if (!blocked && !(Manager()->mode == 1 || Manager()->mode == 2))
+                Start(shinespark);
+        }
 
         bool charged = false;
         if (Owner(self)->field_0x208) {
             if (fn_710031c798(reinterpret_cast<UnkMultiLockon_l304c84*>(lockon)) ||
                 fn_710117b348(static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220), CCharClassCantChargeTrack::refl_GetClass())) {
                 self->timer = 0.0f;
-            } else if (charge_held && wave->State() != 6 && !IsBelow(lockon, 2)) {
+            } else if (charge_held && wave->State() != 6 && static_cast<u32>(lockon->State()) >= 2) {
                 // The lockon charges while its button is held.
                 bool charging = lockon->Virtual<bool>(0xa8);
                 f32 before = self->timer;
@@ -494,8 +462,15 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
         else
             self->field_0xcc = 0.0f;
 
-        const bool sonar_wanted = WantsSonar(self, sonar_pressed, wave);
-        if (!IsBelow(sonar, 2)) {
+        // The sonar starts when it was asked for, with nothing on the owner in the way.
+        bool sonar_wanted = false;
+        if (sonar_pressed) {
+            auto* character = static_cast<UnkAnimationComponent*>(Owner(self)->field_0x220);
+            if (!(character && fn_710117b348(character, CCharClassIgnoreSonarTrack::refl_GetClass())) &&
+                wave->State() != 6)
+                sonar_wanted = true;
+        }
+        if (static_cast<u32>(sonar->State()) >= 2) {
             if (sonar_wanted && sonar->State() != 5) {
                 if (sonar->Virtual<bool>(0xa8))
                     Start(sonar);
@@ -509,7 +484,16 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
         auto* held_id = selected.data;
         if (held_id != &g_string_pool->empty && self->hold.mode == 0)
             fn_71003010e0(self, reinterpret_cast<const CStrId*>(&selected), true, true);
-        selected.Release(held_id);
+        if (StringPool* pool = g_string_pool) {
+            if (held_id && held_id != &pool->empty) {
+                --held_id->ref_count;
+                if (held_id->ref_count == 0) {
+                    StringPool_Release(pool, held_id);
+                    pool = g_string_pool;
+                }
+            }
+            selected.data = &pool->empty;
+        }
     }
     input->count = 0;
 }

@@ -5,10 +5,9 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
-#include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"
 #include "game/CFXComponent.h"
-#include "base/global/timeline/TLayers.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -26,7 +25,7 @@
 #include "reflected/CCharClassMeleeSuccessBigAIActionTrack.h"
 #include "types.h"
 
-using base::reflection::UnkReflTypeIdArg;
+using base::global::timeline::AllLayers;
 
 struct UnkGrabComponent_ovb0057;
 struct UnkGrabActor_ovb0057;
@@ -105,14 +104,8 @@ struct UnkLife_l92a3ac {
     f32 field_0x68;
 };
 
-// Sends the action `key` to the main track with mode 1 from `start`, through the caller's slots.
-static inline void Send(UnkAnimationComponent* animation, u64 key, const AnimTimeRef& start, UnkReflTypeIdArg* mode,
-                        UnkReflTypeIdArg* mask) {
-    mode->id = 1;
-    mask->id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default, &start,
-                                          mask);
-}
+// The hash of the main track's name.
+static const u64 kMainTrack_l92a3ac = 0xf4061ff25a2163d6;
 
 bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
     UnkVirtual_l92a3ac* listener = static_cast<UnkVirtual_l92a3ac*>(actor->field_0x258);
@@ -151,23 +144,29 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
         const CCharClassMeleeSuccessActionTrack* melee =
             static_cast<const CCharClassMeleeSuccessActionTrack*>(meleeQuery.result);
         // The action starts from the player's frame when the track keeps it.
-        const bool maintain = (flag && big) ? big->bMaintainFrame : (melee && melee->bMaintainFrame);
-        const AnimTimeRef start = maintain ? g_anim_time_ref_from_player_frames : g_anim_time_ref_start;
-        // Jumped over: the modes and masks get no lifetime markers, so each keeps a slot of its own
-        // (as fn_7100404c24, src/game/CCentralUnitAIComponent/CCentralUnitAIComponent_Defeat_l404c24.cpp).
-        goto send;
-        UnkReflTypeIdArg bigMode, bigMask, meleeMode, meleeMask, shieldMode, shieldMask, plainMode, plainMask;
-    send:
+        const bool maintain = (!flag || !big) ? (melee && melee->bMaintainFrame) : big->bMaintainFrame;
+        AnimTimeRef start = g_anim_time_ref_start;
+        if (maintain)
+            start = g_anim_time_ref_from_player_frames;
         if (big && flag) {
-            Send(animation, big->sAction.data->Key(), start, &bigMode, &bigMask);
+            const u64 action = big->sAction.data->Key();
+            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
+                          AllLayers().bits);
         } else if (melee) {
-            Send(animation, melee->sAction.data->Key(), start, &meleeMode, &meleeMask);
+            const u64 action = melee->sAction.data->Key();
+            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
+                          AllLayers().bits);
         } else {
             UnkOwnerPart_l92a3ac* shield = static_cast<UnkOwnerPart_l92a3ac*>(self->owner->field_0x208);
-            if (shield && fn_71009e12d0(shield))
-                Send(animation, TableIds().field_0x968.data->Key(), start, &shieldMode, &shieldMask);
-            else if (!shield->field_0xf9)
-                Send(animation, TableIds().field_0x948.data->Key(), start, &plainMode, &plainMask);
+            if (shield && fn_71009e12d0(shield)) {
+                const u64 action = TableIds().field_0x968.data->Key();
+                UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
+                          AllLayers().bits);
+            } else if (!shield->field_0xf9) {
+                const u64 action = TableIds().field_0x948.data->Key();
+                UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
+                          AllLayers().bits);
+            }
         }
     }
 
