@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a3fb0,1564,drafts/game/UnkTU365/UnkTU365_TraceOutline_l2a3fb0.cpp,operations,33.5,259,lanea6,one instruction off (99.9% of opcodes in order; the low score is that one-place shift): the original adds 0x1c
+0x71002a3fb0,1564,drafts/game/UnkTU365/UnkTU365_TraceOutline_l2a3fb0.cpp,operations,33.5,259,lanea6,one instruction off (99.9% of opcodes in order; the low score is that one-place shift): the original adds 0x1c to the edge address and then loads the target point; ours folds both into a pre-indexed ldp; besides that three float registers in the repeated-point check

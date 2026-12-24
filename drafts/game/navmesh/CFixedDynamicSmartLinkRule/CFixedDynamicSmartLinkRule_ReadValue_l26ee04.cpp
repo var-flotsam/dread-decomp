@@ -177,4 +177,3 @@ void fn_710026ee04(UnkSmartLinkRuleTree_l26ee04* self, base::global::CRntFile* f
     for (s32 i = 0; i < child_count; ++i)
         fn_710026ee04(self, file, current);
 }
-

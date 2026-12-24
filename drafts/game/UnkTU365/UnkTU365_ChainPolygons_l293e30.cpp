@@ -263,4 +263,3 @@ void fn_7100293e30(void* self, const UnkSegmentList_l293e30* input, UnkNavPolygo
         }
     }
 }
-

@@ -153,4 +153,3 @@ u32 fn_71002a3fb0(void* self, void* context, UnkTileOutline* outline, UnkNavEdge
     fn_7100119f98(outline, true);
     return 0;
 }
-

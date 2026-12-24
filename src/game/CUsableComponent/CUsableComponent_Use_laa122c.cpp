@@ -327,6 +327,12 @@ static inline bool IsKind6(UnkUsableHud_laa122c* hud) {
     return kind == 6;
 }
 
+// The global that holds the list of the items a user can pick.
+struct UnkPicks_laa122c {
+    u8 pad_0x0[0x100];
+    u8 items[8];  // 0x100, an UnkPickList_ovb0094
+};
+
 struct UnkThermalDeviceComponent;
 
 bool fn_7100aa122c(UnkThermalDeviceComponent* component, void* actor) {
@@ -391,6 +397,6 @@ bool fn_7100aa122c(UnkThermalDeviceComponent* component, void* actor) {
         }
     }
     UnkUsable_laa122c* item = self;
-    fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(reinterpret_cast<u8*>(&g_unk_7172753260) + 0x100), item);
+    fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(reinterpret_cast<UnkPicks_laa122c&>(g_unk_7172753260).items), item);
     return true;
 }

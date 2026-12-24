@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710026ee04,1860,drafts/game/navmesh/CFixedDynamicSmartLinkRule/CFixedDynamicSmartLinkRule_ReadValue_l26ee04.cpp,control flow,55.5,203,lanea6,about 87% of opcodes equal and the first 262 and last 70 instructions match; only the two inlined grow-on-acce
+0x710026ee04,1860,drafts/game/navmesh/CFixedDynamicSmartLinkRule/CFixedDynamicSmartLinkRule_ReadValue_l26ee04.cpp,control flow,55.5,203,lanea6,about 87% of opcodes equal and the first 262 and last 70 instructions match; only the two inlined grow-on-access checks after the child is appended differ: the original keeps the first one general (index not folded to -1) and folds the second to count == 0; ours does it the other way round

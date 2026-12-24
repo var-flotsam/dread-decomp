@@ -268,4 +268,3 @@ void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* poly
         fn_7100d69400(&segShape);
     }
 }
-
