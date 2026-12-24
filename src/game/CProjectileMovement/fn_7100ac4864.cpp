@@ -82,7 +82,7 @@ struct UnkProjectileHit_lac4864 {
     bool timeline_started;  // 0x524
     bool hit_blocked;           // 0x525
     u8 pad_0x526[0x72];
-    base::global::CStrId timeline_id;  // 0x598
+    base::global::CStrId timeline_suffix;  // 0x598
     u8 pad_0x5a0[0x28];
     UnkHitDef_lac4864* def;  // 0x5c8
 
@@ -111,7 +111,7 @@ struct UnkProjectileHit_lac4864 {
     void TakeEffect(void* hit_timeline) {
         vf_0x348(&position, Ptr(Angles()), g_unk_710164b89c, &g_empty_file_path_id);
         if (hit_timeline && !timeline_started) {
-            fn_7100a2cddc(hit_timeline, vf_0x2d8(), &timeline_id, 0.0f, false);
+            fn_7100a2cddc(hit_timeline, vf_0x2d8(), &timeline_suffix, 0.0f, false);
             timeline_started = true;
         }
         SyncOwner();
@@ -121,7 +121,7 @@ struct UnkProjectileHit_lac4864 {
         hit_blocked = true;
         vf_0x350(&position, Ptr(Angles()));
         if (hit_timeline && !timeline_started) {
-            fn_7100a2cddc(hit_timeline, &g_unk_71727556c8, &timeline_id, 0.0f, false);
+            fn_7100a2cddc(hit_timeline, &g_unk_71727556c8, &timeline_suffix, 0.0f, false);
             timeline_started = true;
         }
         SyncOwner();
