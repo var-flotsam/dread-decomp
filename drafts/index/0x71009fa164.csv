@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009fa164,1944,drafts/game/CShotLaunchConfig/CShotLaunchConfig_TryTrajectory_l9fa164.cpp,operations,22.4,376,lanec10,the head of the time loop is scheduled the other way round and pairs two loads

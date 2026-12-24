@@ -66,7 +66,7 @@ void fn_7100de13ac(void* self_, UnkShotEffect* effect) {
         }
         base::math::Vector3 at(shot->center.x + offset.x, shot->center.y + offset.y, shot->center.z + offset.z);
         base::math::Vector3 scale(size, size, size);
-        fn_7100de0cb0(self, reinterpret_cast<UnkExplosionTarget*>(&at), &shot->pos, &scale, 1);
+        fn_7100de0cb0(self, reinterpret_cast<UnkExplosionTarget*>(&at), &shot->pos, &scale, true);
         fn_7100ddecfc(reinterpret_cast<char*>(shot), i);
     }
     if (!waiting)

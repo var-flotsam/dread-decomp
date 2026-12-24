@@ -71,7 +71,7 @@ u32 fn_7100ea5584(UnkOwner_lea5584* self, u32 kind, const UnkPoint_lea5584* posi
     marker->position = *position;
     marker->bounds = UnkBounds_lea5584{UnkPoint_lea5584(position->x - 100.0f, position->y),
                                        UnkPoint_lea5584(position->x + 100.0f, position->y + 200.0f)};
-    fn_7100ea09a0(reinterpret_cast<UnkMinimapOwner*>(self), marker, 0);
+    fn_7100ea09a0(reinterpret_cast<UnkMinimapManager_e9336c*>(self), marker, 0);
     fn_7100ea585c(reinterpret_cast<UnkMmOwner_b0199*>(self));
     return key;
 }

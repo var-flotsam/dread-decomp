@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011843d0,816,drafts/game/CCreditsMode/CTunableCredits/CTunableCredits_Scroll_l1843d0.cpp,registers or order,42.6,117,lanec10,the text and shadow registers swapped and the hide blocks placed at the loop's top

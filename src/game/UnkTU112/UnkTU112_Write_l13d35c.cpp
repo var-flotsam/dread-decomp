@@ -1,6 +1,7 @@
 // Unit 112 (the tunables' registry): writes a list of tunable lines to a file, grouped: a commented
 // header for each new group between two separator lines, then for each line a comment with its name
 // and "<id> = <value>". Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -61,7 +62,7 @@ static inline void WriteId(CRntFile* file, const CStrId& id) {
     Write(file, d->String());
 }
 
-void WriteGroupedIdValueLinesToFile(UnkTunableRegistry* self, UnkTunableWriteList_l13d35c* list, CRntFile* file) {
+void WriteGroupedIdValueLinesToFile(UnkNoArg, UnkTunableWriteList_l13d35c* list, CRntFile* file) {
     const CStrId& newline = g_unk_710b3726f8[0];
     const CStrId& separator = g_unk_710b3726f8[1];
     CStrId group(StrIdInline(), nullptr, false);

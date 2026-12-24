@@ -23,7 +23,7 @@ void fn_7100ea03d0(UnkMinimapManager_e9336c* self) {
     for (UnkMinimapPlace& place : self->places) {
         const bool visible = Overlaps(self->view, place.box);
         const bool centered = CentreInside(self->view, place.box);
-        fn_7100ea09a0(reinterpret_cast<UnkMinimapOwner*>(self), &place, 0);
+        fn_7100ea09a0(self, &place, 0);
 
         UnkMinimapIconNode* icons = FindOrAddNode(&self->records, &place.icon_id);
         UnkMinimapNodeItem* icon = icons->Item(0);

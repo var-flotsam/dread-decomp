@@ -2468,7 +2468,7 @@ address,size,name,name_source,subsystem,status
 0x7100253988,332,CActorComponentDef_CreateByTypeId,inferred,game?,O
 0x7100253ad4,28,fn_7100253ad4,unknown,game?,O
 0x7100253af0,144,CActorComponentDef_ReadFromFile,inferred,game?,O
-0x7100253b80,1944,fn_7100253b80,unknown,game?,U
+0x7100253b80,1944,fn_7100253b80,unknown,game?,m
 0x7100254318,68,fn_7100254318,unknown,game?,O
 0x710025435c,472,fn_710025435c,unknown,game?,O
 0x7100254534,28,CActorComponentDef::refl_GetDynamicClass,reflection,game,O
@@ -3487,7 +3487,7 @@ address,size,name,name_source,subsystem,status
 0x7100280c9c,536,fn_7100280c9c,unknown,ai/navmesh?,O
 0x7100280eb4,336,fn_7100280eb4,unknown,ai/navmesh?,O
 0x7100281010,160,fn_7100281010,unknown,ai/navmesh?,O
-0x71002810b0,132,fn_71002810b0,unknown,unknown,M
+0x71002810b0,132,fn_71002810b0,unknown,unknown,O
 0x7100281134,128,fn_7100281134,unknown,unknown,O
 0x71002811b4,220,fn_71002811b4,unknown,ai/navmesh?,O
 0x7100281290,600,fn_7100281290,unknown,ai/navmesh?,U
@@ -5974,8 +5974,8 @@ address,size,name,name_source,subsystem,status
 0x71002f69f0,80,fn_71002f69f0,unknown,unknown,O
 0x71002f6a40,128,fn_71002f6a40,unknown,unknown,O
 0x71002f6ac0,264,fn_71002f6ac0,unknown,unknown,O
-0x71002f6bc8,168,fn_71002f6bc8,unknown,unknown,M
-0x71002f6c70,168,fn_71002f6c70,unknown,unknown,M
+0x71002f6bc8,168,fn_71002f6bc8,unknown,unknown,O
+0x71002f6c70,168,fn_71002f6c70,unknown,unknown,O
 0x71002f6d18,420,fn_71002f6d18,unknown,unknown,O
 0x71002f6ebc,388,fn_71002f6ebc,unknown,unknown,O
 0x71002f7040,8,fn_71002f7040,unknown,unknown,O

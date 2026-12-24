@@ -335,7 +335,7 @@ static_assert(__builtin_offsetof(UnkMinimapManager_e9336c, places) == 0xd643f0, 
 
 // Starts one of an icon's animations.
 void fn_7100eb7ff0(void* item, u32 animation, bool a, bool b);
-void fn_7100eb7700(void* item, bool shown, bool a, bool b);
+void fn_7100eb7700(void* item, bool shown, bool a, u32 b);
 void fn_7100e964fc(UnkMinimapOwner* self, const UnkMinimapItem* item, f32 depth);
 
 // The node of an id, added when it is not there yet.

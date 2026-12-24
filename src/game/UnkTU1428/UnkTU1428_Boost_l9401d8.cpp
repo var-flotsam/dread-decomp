@@ -48,7 +48,8 @@ static_assert(__builtin_offsetof(UnkMorphBallMovement_01d8, timer) == 0x2534, "l
 static_assert(__builtin_offsetof(UnkMorphBallMovement_01d8, boost) == 0x2634, "layout");
 
 void fn_7100940490(UnkMorphBallMovement_01d8* self, f32 dt);
-void fn_7100942550(UnkMorphBallMovement_01d8* self, f32 dt);
+struct UnkBallStep_l942550;
+void fn_7100942550(UnkBallStep_l942550* self, f32 dt);
 
 void fn_71009401d8(UnkMorphBallMovement_01d8* self, f32 dt) {
     fn_71010d7b28(self, dt);
@@ -103,5 +104,5 @@ void fn_71009401d8(UnkMorphBallMovement_01d8* self, f32 dt) {
         }
     }
     fn_7100940490(self, dt);
-    fn_7100942550(self, dt);
+    fn_7100942550(reinterpret_cast<UnkBallStep_l942550*>(self), dt);
 }

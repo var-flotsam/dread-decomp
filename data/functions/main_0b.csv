@@ -987,7 +987,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1afb8,88,fn_7100b1afb8,unknown,unknown,O
 0x7100b1b010,16,fn_7100b1b010,unknown,unknown,O
 0x7100b1b020,16,fn_7100b1b020,unknown,unknown,O
-0x7100b1b030,204,fn_7100b1b030,unknown,unknown,M
+0x7100b1b030,204,fn_7100b1b030,unknown,unknown,O
 0x7100b1b0fc,20,fn_7100b1b0fc,unknown,unknown,O
 0x7100b1b110,40,fn_7100b1b110,unknown,unknown,O
 0x7100b1b138,48,fn_7100b1b138,unknown,gui?,O

@@ -963,7 +963,7 @@ address,size,name,name_source,subsystem,status
 0x71005554a0,2412,fn_71005554a0,unknown,ai/behaviortree?,U
 0x7100555e0c,8,fn_7100555e0c,unknown,unknown,O
 0x7100555e14,480,fn_7100555e14,unknown,ai/behaviortree?,O
-0x7100555ff4,1416,fn_7100555ff4,unknown,engine/reflection?,U
+0x7100555ff4,1416,fn_7100555ff4,unknown,engine/reflection?,O
 0x710055657c,1668,fn_710055657c,unknown,unknown,O
 0x7100556c00,320,fn_7100556c00,unknown,ai/behaviortree?,M
 0x7100556d40,220,fn_7100556d40,unknown,game/components?,O

@@ -22,10 +22,8 @@ static_assert(__builtin_offsetof(UnkBouncingCurve_eb7358, on_value) == 0x54, "Un
 static_assert(__builtin_offsetof(UnkBouncingCurve_eb7358, on) == 0xd5, "UnkBouncingCurve_eb7358 layout");
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100eb7358(void* object, u32 a, u32 b) {
+void fn_7100eb7358(void* object, bool on, bool immediately) {
     UnkBouncingCurve_eb7358* self = static_cast<UnkBouncingCurve_eb7358*>(object);
-    const bool on = a & 1;
-    const bool immediately = b & 1;
     f32 UnkBouncingCurve_eb7358::*end = on ? &UnkBouncingCurve_eb7358::on_value : &UnkBouncingCurve_eb7358::off_value;
     f32 target = self->*end;
 
