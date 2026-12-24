@@ -5,6 +5,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassLavaPoolComponent.h"
@@ -14,9 +15,11 @@
 #include "game/UnkModel.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU127.h"
+#include "game/UnkTU1485.h"
 #include "game/UnkTU53.h"
 #include "game/UnkWaterPoolPlatform_b0086.h"
 #include "game/UnkXformNode.h"
+#include "game/msapi/material/SAlpha.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -26,12 +29,9 @@ using base::global::CStrId;
 using base::math::Vector3;
 
 struct UnkLiquidPoolSet_ovb0075;
-bool fn_71001a883c(void* target, const u64* name, const f32* value);
 char* fn_71008c65e4(char* p0);
 char* fn_71008e0e08(char* p0);
 char* fn_7100a683a4(void* target);                          // the object's life component, or null
-UnkWeakTarget* fn_710031cd8c(UnkWeakTarget* target);
-UnkLiquidPoolSet_ovb0075* fn_71009c7480(void* target);
 
 // What fn_71008a1ed0 finds on a link's target, as far as this function calls it.
 struct UnkWaterPool_la677b4 {

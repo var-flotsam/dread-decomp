@@ -27,3 +27,5 @@ void fn_71007c2ac8(UnkActor* actor, UnkDropPart_7c21e8* part, UnkDropArea_7c21e8
 void fn_71007c4a54(UnkDropComp3_ovb0096* self, void* params, base::math::CVector3D* dir, f32* speed, u32* slots);
 void fn_71007c2928(UnkActor* actor, const UnkDropRange_7c2928* range, UnkDropCounts_7c2928* counts);
 void* fn_71007c4c94(UnkDropComp3_ovb0096* self, void* type, void* params, void* extra);
+// The angle between two neighbouring sectors.
+extern f32 g_unk_7101a715b8;

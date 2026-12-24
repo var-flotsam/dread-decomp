@@ -201,6 +201,7 @@ struct UnkBeamSegment_l819e90 {
     CVector2D start;
     CVector2D end;
     CVector2D delta;
+    u8 pad_0x18[0x18];  // not set here
 
     UnkBeamSegment_l819e90(const Vector3& from, const Vector3& to) {
         CVector2D from_2d;
@@ -346,14 +347,14 @@ void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((n
     UnkBeamQuery_l819e90 query(from);
     UnkBeamSegment_l819e90 segment(from, to);
     bool done = !flag;
+    bool gives_way = false;
     if (fn_7100d5c518(tree, 0x81c81, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-        const f32 margin = 40.0f / sy + query.hits.At(0).fraction;
+        const f32 first = query.hits.At(0).fraction;
         const f32 reach = sx / sy;
         UnkBeamHit_l819e90 best;
+        bool handled = false;     // best has been handled already
         bool found = false;       // best is a hit
         bool found_point = false;  // on a grapple point
-        bool handled = false;     // best has been handled already
-        bool gives_way = false;
         bool through = true;
         for (UnkBeamHit_l819e90* it = query.hits.items(); through && it != query.hits.items() + query.hits.count; ++it) {
             through = false;
@@ -368,7 +369,7 @@ void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((n
                 } else {
                     const bool floor = kind == 0 && hit.normal.y < -0.9f && GoesThrough(hit);
                     through = floor;
-                    if (!best.HasObject() || (kind == 1 && margin + best.fraction >= hit.fraction)) {
+                    if (!best.HasObject() || (kind == 1 && 40.0f / sy + first + best.fraction >= hit.fraction)) {
                         if (kind != 0) {
                             best = hit;
                             found = true;

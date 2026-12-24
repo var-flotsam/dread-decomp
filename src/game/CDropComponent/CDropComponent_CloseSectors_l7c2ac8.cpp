@@ -11,6 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCoreXAIComponent.h"
+#include "game/CDropComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU55.h"
@@ -25,7 +26,6 @@ using base::reflection::ReflectedObject;
 struct UnkVec3;
 
 // The angle between two neighbouring directions.
-extern f32 g_unk_7101a715b8;
 
 // The mark of a closed sector.
 static constexpr s32 kClosed = -1;
@@ -101,21 +101,9 @@ static inline void Project_71007c2ac8(CVector2D* out, const Vector3& v) {
     fn_710007b430(out, reinterpret_cast<const CVector3D*>(&v));
 }
 
-// Sector i's mark: closed when it points the way the movement faces, or away from the chosen side.
-static inline s32 SectorMark_71007c2ac8(f32 i, bool hasFacing, const CVector2D& facing, bool hasSide, const CVector2D& dir,
-                             const UnkDropParams_l7c2ac8* params) {
-    f32 angle = g_unk_7101a715b8 * i;
-    f32 c = cosf(angle);
-    f32 s = sinf(angle);
-    s32 mark = 0;
-    if (hasFacing && c * facing.x + s * facing.y > 0.7f)
-        mark = kClosed;
-    if (hasSide && mark == 0 && c * dir.x + s * dir.y < (params->narrow ? 0.8f : 0.1f))
-        mark = kClosed;
-    return mark;
-}
-
-void fn_71007c2ac8(UnkActor* self, UnkDropParams_l7c2ac8* params, s32* sectors) {
+void fn_71007c2ac8(UnkActor* self, UnkDropPart_7c21e8* part, UnkDropArea_7c21e8* area) {
+    auto* params = reinterpret_cast<UnkDropParams_l7c2ac8*>(part);
+    s32* sectors = reinterpret_cast<s32*>(area);
     UnkDropMovement_l7c2ac8* movement = static_cast<UnkDropMovement_l7c2ac8*>(self->field_0x218);
     UnkDropRecord_l7c2ac8* record = reinterpret_cast<UnkDropRecord_l7c2ac8*>(fn_71004dad10(self));
     ReflectedObject* component = record ? record->component : nullptr;
@@ -136,9 +124,8 @@ void fn_71007c2ac8(UnkActor* self, UnkDropParams_l7c2ac8* params, s32* sectors) 
     }
 
     const u32 side = params->side;
-    const bool hasSide = side != 0;
     CVector2D dir = {0.0f, 0.0f};
-    if (hasSide) {
+    if (side != 0) {
         switch (side) {
             case 1:
                 Set_71007c2ac8(&dir, Forward_71007c2ac8(self));
@@ -187,17 +174,20 @@ void fn_71007c2ac8(UnkActor* self, UnkDropParams_l7c2ac8* params, s32* sectors) 
         }
     }
 
-    if (!(hasFacing || hasSide)) {
-        for (u32 i = 0; i < 8; ++i)
+    // A sector is closed when it points the way the movement faces, or away from the chosen side.
+    for (u32 i = 0; i < 8; ++i) {
+        if (hasFacing || side != 0) {
+            const f32 angle = g_unk_7101a715b8 * i;
+            const f32 c = cosf(angle);
+            const f32 s = sinf(angle);
+            if (hasFacing && c * facing.x + s * facing.y > 0.7f)
+                sectors[i] = kClosed;
+            else if (side != 0 && c * dir.x + s * dir.y < (params->narrow ? 0.8f : 0.1f))
+                sectors[i] = kClosed;
+            else
+                sectors[i] = 0;
+        } else {
             sectors[i] = 0;
-        return;
+        }
     }
-    sectors[0] = SectorMark_71007c2ac8(0.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[1] = SectorMark_71007c2ac8(1.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[2] = SectorMark_71007c2ac8(2.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[3] = SectorMark_71007c2ac8(3.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[4] = SectorMark_71007c2ac8(4.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[5] = SectorMark_71007c2ac8(5.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[6] = SectorMark_71007c2ac8(6.0f, hasFacing, facing, hasSide, dir, params);
-    sectors[7] = SectorMark_71007c2ac8(7.0f, hasFacing, facing, hasSide, dir, params);
 }

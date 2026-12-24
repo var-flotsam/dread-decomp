@@ -224,9 +224,9 @@ bool IsPushedAnew(const CInputComponent* self) {
 
 void fn_7100873208(CInputComponent* self, f32 dt) {
     if (!fn_710002fb70(&self->move_holds)) {
-        self->last_move.direction.x = self->move.direction.x;
         self->last_move.direction.y = self->move.direction.y;
         self->last_move.amount = self->move.amount;
+        self->last_move.direction.x = self->move.direction.x;
     }
     self->move.direction.x = g_unk_7101647780.x;
     self->move.direction.y = g_unk_7101647780.y;
@@ -263,9 +263,9 @@ void fn_7100873208(CInputComponent* self, f32 dt) {
                 fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(&self->move_holds), &hold->name);
         }
     }
+    self->last_move.amount = self->move.amount;
     self->last_move.direction.x = self->move.direction.x;
     self->last_move.direction.y = self->move.direction.y;
-    self->last_move.amount = self->move.amount;
     if (fn_710002fb70(&self->move_holds)) {
         self->move.direction.x = 0.0f;
         self->move.direction.y = 0.0f;

@@ -34,7 +34,6 @@ __attribute__((visibility("hidden"))) extern const u16 g_unk_7101648cdc;
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101648cde;
 
 void fn_71002747f8(UnkNavMesh47f8* self);
-void fn_7100274b48(UnkNavMesh_l274b48* self);
 void fn_71002a1ff8(UnkRecordArray_b0228* self, const UnkRecord_b0228* value);
 u32 fn_71002a2160(UnkNavGenerator_l2a2160* self, const UnkNavPoint_l2a2160* point, UnkNavPointOwner_l2a2160* owner);
 void fn_71002af970(UnkNavMeshCell* cell, const u16& vertex);
@@ -156,7 +155,7 @@ struct UnkMesh_l29958c {
 
 // A mesh on the stack.
 struct UnkScratchMesh_l29958c {
-    alignas(8) u8 storage[0x430];
+    alignas(8) u8 storage[0x428];
 
     UnkScratchMesh_l29958c() { fn_71002747f8(reinterpret_cast<UnkNavMesh47f8*>(storage)); }
     ~UnkScratchMesh_l29958c() { fn_7100274b48(reinterpret_cast<UnkNavMesh_l274b48*>(storage)); }
@@ -203,7 +202,8 @@ void fn_710029958c(UnkNavGenerator_ovb0229* self_, UnkMesh_l29958c& mesh) {
             cell->edges.Reserve(polygon->count);
             for (u32 i = 0; i < polygon->count; ++i) {
                 UnkSegment2D edge = polygon_edges::EdgeAt(polygon->Polygon(), i);
-                fn_71002af970(cell->Cell(), PointIndex_l29958c(edge.start, &scratch));
+                u16 vertex = PointIndex_l29958c(edge.start, &scratch);
+                fn_71002af970(cell->Cell(), vertex);
                 const UnkEdgeLink_l29958c* link;
                 if (polygon->FindLink(i, link) && link->polygon)
                     fn_71002afa48(cell->Cell(), static_cast<u8>(i), static_cast<u16>(link->polygon->cell),
@@ -227,7 +227,8 @@ void fn_710029958c(UnkNavGenerator_ovb0229* self_, UnkMesh_l29958c& mesh) {
         cell->edges.Reserve(polygon->count);
         for (u32 i = 0; i < polygon->count; ++i) {
             UnkSegment2D edge = polygon_edges::EdgeAt(polygon->Polygon(), i);
-            fn_71002af970(cell->Cell(), PointIndex_l29958c(edge.start, &mesh));
+            u16 vertex = PointIndex_l29958c(edge.start, &mesh);
+            fn_71002af970(cell->Cell(), vertex);
             const UnkEdgeLink_l29958c* link;
             if (polygon->FindLink(i, link) && link->polygon)
                 fn_71002afa48(cell->Cell(), static_cast<u8>(i), static_cast<u16>(link->polygon->cell),
@@ -241,10 +242,11 @@ void fn_710029958c(UnkNavGenerator_ovb0229* self_, UnkMesh_l29958c& mesh) {
     // Read the ends of every side that can be crossed, and of the side across it.
     for (UnkCell_l29958c* cell = mesh.cells.begin(); cell != mesh.cells.end(); ++cell) {
         for (u8 side = 0; side < cell->Cell()->field_0x10; ++side) {
+            // Nothing reads the pair; the original's frame has a place for it.
             UnkNavMeshSidePair ends = fn_71002afe60(cell->Cell(), &side);
             UnkNavMeshEdge* edge = fn_71002afbe4(cell->Cell(), &side);
             if (fn_71002afcd8(cell->Cell(), edge, 1)) {
-                UnkNavMeshSidePair across = fn_71002afe60(mesh.cells.At(edge->field_0x2).Cell(), edge->pad_0x4);
+                fn_71002afe60(mesh.cells.At(edge->field_0x2).Cell(), edge->pad_0x4);
             }
         }
     }
