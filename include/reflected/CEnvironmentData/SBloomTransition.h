@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SBloomTransition() override;
-    f32 fBloomInterp;  // 0x10: the property fBloomInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fBloomInterp;  // 0x10
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SBloomTransition) == 0x18, "CEnvironmentData::SBloomTransition size");

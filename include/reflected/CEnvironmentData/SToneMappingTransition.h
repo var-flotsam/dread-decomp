@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SToneMappingTransition() override;
-    f32 fInterp;  // 0x10: the property fInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fInterp;  // 0x10
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SToneMappingTransition) == 0x18, "CEnvironmentData::SToneMappingTransition size");

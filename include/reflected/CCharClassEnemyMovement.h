@@ -44,63 +44,63 @@ public:
     f32 fAngularSpeed;  // 0x6c
     EAIAnimationStates eInitialState;  // 0x70
     ETurn180Mode eTurn180Mode;  // 0x74
-    base::global::CStrId sIdleAnim;  // 0x78: the property sIdleAnim of its reflection, which the getter finds here (the name is the property's)
+    base::global::CStrId sIdleAnim;  // 0x78
     CEnemyMovementWalkingAnims oWalkingAnims;  // 0x80: the animations of walking (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    base::global::CStrId sFlyingRelaxAnim;  // 0xc0: the property sFlyingRelaxAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingFrontAnim;  // 0xc8: the property sFlyingFrontAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingBackAnim;  // 0xd0: the property sFlyingBackAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingUpAnim;  // 0xd8: the property sFlyingUpAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingDownAnim;  // 0xe0: the property sFlyingDownAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingFrontInitAnim;  // 0xe8: the property sFlyingFrontInitAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingBackInitAnim;  // 0xf0: the property sFlyingBackInitAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingUpInitAnim;  // 0xf8: the property sFlyingUpInitAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingDownInitAnim;  // 0x100: the property sFlyingDownInitAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingFrontEndAnim;  // 0x108: the property sFlyingFrontEndAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingBackEndAnim;  // 0x110: the property sFlyingBackEndAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingUpEndAnim;  // 0x118: the property sFlyingUpEndAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sFlyingDownEndAnim;  // 0x120: the property sFlyingDownEndAnim of its reflection, which the getter finds here (the name is the property's)
-    f32 fFlyingStateChangeBlendTime;  // 0x128: the property fFlyingStateChangeBlendTime of its reflection, which the getter reads here (the name is the property's)
-    f32 fFlyingUpStartAng;  // 0x12c: the property fFlyingUpStartAng of its reflection, which the getter reads here (the name is the property's)
-    f32 fFlyingDownStartAng;  // 0x130: the property fFlyingDownStartAng of its reflection, which the getter reads here (the name is the property's)
-    bool bUseFlyingAngleAccumulativeInterpolationSpeedFactor;  // 0x134: the property bUseFlyingAngleAccumulativeInterpolationSpeedFactor of its reflection, which the getter reads here (the name is the property's)
-    f32 fFlyingAngleAccumulativeInterpolationSpeedFactor;  // 0x138: the property fFlyingAngleAccumulativeInterpolationSpeedFactor of its reflection, which the getter reads here (the name is the property's)
+    base::global::CStrId sFlyingRelaxAnim;  // 0xc0
+    base::global::CStrId sFlyingFrontAnim;  // 0xc8
+    base::global::CStrId sFlyingBackAnim;  // 0xd0
+    base::global::CStrId sFlyingUpAnim;  // 0xd8
+    base::global::CStrId sFlyingDownAnim;  // 0xe0
+    base::global::CStrId sFlyingFrontInitAnim;  // 0xe8
+    base::global::CStrId sFlyingBackInitAnim;  // 0xf0
+    base::global::CStrId sFlyingUpInitAnim;  // 0xf8
+    base::global::CStrId sFlyingDownInitAnim;  // 0x100
+    base::global::CStrId sFlyingFrontEndAnim;  // 0x108
+    base::global::CStrId sFlyingBackEndAnim;  // 0x110
+    base::global::CStrId sFlyingUpEndAnim;  // 0x118
+    base::global::CStrId sFlyingDownEndAnim;  // 0x120
+    f32 fFlyingStateChangeBlendTime;  // 0x128
+    f32 fFlyingUpStartAng;  // 0x12c
+    f32 fFlyingDownStartAng;  // 0x130
+    bool bUseFlyingAngleAccumulativeInterpolationSpeedFactor;  // 0x134
+    f32 fFlyingAngleAccumulativeInterpolationSpeedFactor;  // 0x138
     f32 fSteeringAcceleration;  // 0x13c
     f32 fMaxTargetDistanceToAccelerateCloseToTarget;  // 0x140
     f32 fCloseToTargetAcceleration;  // 0x144
-    base::global::CStrId sSideRelaxAnim;  // 0x148: the property sSideRelaxAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sSideWalkAnim;  // 0x150: the property sSideWalkAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sSideWalkInitAnim;  // 0x158: the property sSideWalkInitAnim of its reflection, which the getter finds here (the name is the property's)
+    base::global::CStrId sSideRelaxAnim;  // 0x148
+    base::global::CStrId sSideWalkAnim;  // 0x150
+    base::global::CStrId sSideWalkInitAnim;  // 0x158
     EAnimationTag eSideLeftTag;  // 0x160
     EAnimationTag eSideRightTag;  // 0x164
-    bool bRotateWhenMoving;  // 0x168: the property bRotateWhenMoving of its reflection, which the getter reads here (the name is the property's)
-    f32 fMinSpeedToRotate;  // 0x16c: the property fMinSpeedToRotate of its reflection, which the getter reads here (the name is the property's)
-    f32 fMaxSpeedToRotate;  // 0x170: the property fMaxSpeedToRotate of its reflection, which the getter reads here (the name is the property's)
-    f32 fMaxAngleRotationY;  // 0x174: the property fMaxAngleRotationY of its reflection, which the getter reads here (the name is the property's)
-    f32 fDefaultAngleRotationY;  // 0x178: the property fDefaultAngleRotationY of its reflection, which the getter reads here (the name is the property's)
-    f32 fMaxAngleRotationZ;  // 0x17c: the property fMaxAngleRotationZ of its reflection, which the getter reads here (the name is the property's)
-    f32 fDefaultAngleRotationZ;  // 0x180: the property fDefaultAngleRotationZ of its reflection, which the getter reads here (the name is the property's)
-    base::global::CStrId sWalkUpAnim;  // 0x188: the property sWalkUpAnim of its reflection, which the getter finds here (the name is the property's)
-    base::global::CStrId sWalkDownAnim;  // 0x190: the property sWalkDownAnim of its reflection, which the getter finds here (the name is the property's)
-    f32 fWalkUpExitBlend;  // 0x198: the property fWalkUpExitBlend of its reflection, which the getter reads here (the name is the property's)
-    f32 fWalkDownExitBlend;  // 0x19c: the property fWalkDownExitBlend of its reflection, which the getter reads here (the name is the property's)
-    f32 fStickyDistanceToAnticipateCornerAnim;  // 0x1a0: the property fStickyDistanceToAnticipateCornerAnim of its reflection, which the getter reads here (the name is the property's)
-    f32 fStickyDistanceToQuitCornerAnim;  // 0x1a4: the property fStickyDistanceToQuitCornerAnim of its reflection, which the getter reads here (the name is the property's)
-    bool bUseDistanceModeToChangeCornerAnim;  // 0x1a8: the property bUseDistanceModeToChangeCornerAnim of its reflection, which the getter reads here (the name is the property's)
-    bool bSynchronizeUpAnim;  // 0x1a9: the property bSynchronizeUpAnim of its reflection, which the getter reads here (the name is the property's)
-    bool bSynchronizeDownAnim;  // 0x1aa: the property bSynchronizeDownAnim of its reflection, which the getter reads here (the name is the property's)
-    f32 fSpeedToRotateFallingFromPath;  // 0x1ac: the property fSpeedToRotateFallingFromPath of its reflection, which the getter reads here (the name is the property's)
-    bool bInPathMode;  // 0x1b0: the property bInPathMode of its reflection, which the getter reads here (the name is the property's)
-    bool bBipedMode;  // 0x1b1: the property bBipedMode of its reflection, which the getter reads here (the name is the property's)
+    bool bRotateWhenMoving;  // 0x168
+    f32 fMinSpeedToRotate;  // 0x16c
+    f32 fMaxSpeedToRotate;  // 0x170
+    f32 fMaxAngleRotationY;  // 0x174
+    f32 fDefaultAngleRotationY;  // 0x178
+    f32 fMaxAngleRotationZ;  // 0x17c
+    f32 fDefaultAngleRotationZ;  // 0x180
+    base::global::CStrId sWalkUpAnim;  // 0x188
+    base::global::CStrId sWalkDownAnim;  // 0x190
+    f32 fWalkUpExitBlend;  // 0x198
+    f32 fWalkDownExitBlend;  // 0x19c
+    f32 fStickyDistanceToAnticipateCornerAnim;  // 0x1a0
+    f32 fStickyDistanceToQuitCornerAnim;  // 0x1a4
+    bool bUseDistanceModeToChangeCornerAnim;  // 0x1a8
+    bool bSynchronizeUpAnim;  // 0x1a9
+    bool bSynchronizeDownAnim;  // 0x1aa
+    f32 fSpeedToRotateFallingFromPath;  // 0x1ac
+    bool bInPathMode;  // 0x1b0
+    bool bBipedMode;  // 0x1b1
     bool bIgnoreOpenCorner;  // 0x1b2
-    bool bRelocateOnFrozen;  // 0x1b3: the property bRelocateOnFrozen of its reflection, which the getter reads here (the name is the property's)
-    f32 fMaxDistanceToExecuteRule;  // 0x1b4: the property fMaxDistanceToExecuteRule of its reflection, which the getter reads here (the name is the property's)
-    bool bUseBreakableTileBlockerCollidersOnSmartLink;  // 0x1b8: the property bUseBreakableTileBlockerCollidersOnSmartLink of its reflection, which the getter reads here (the name is the property's)
+    bool bRelocateOnFrozen;  // 0x1b3
+    f32 fMaxDistanceToExecuteRule;  // 0x1b4
+    bool bUseBreakableTileBlockerCollidersOnSmartLink;  // 0x1b8
     bool bShouldMakeExtraMove;  // 0x1b9
-    s32 iNumScenarioCollisionSteps;  // 0x1bc: the property iNumScenarioCollisionSteps of its reflection, which the getter reads here (the name is the property's)
-    bool bOnLastCollisionStepHitResetTickVelocities;  // 0x1c0: the property bOnLastCollisionStepHitResetTickVelocities of its reflection, which the getter reads here (the name is the property's)
-    bool bUseCurrentScenarioCollisionScene;  // 0x1c1: the property bUseCurrentScenarioCollisionScene of its reflection, which the getter reads here (the name is the property's)
-    f32 fSupportedOnFloorTolerance;  // 0x1c4: the property fSupportedOnFloorTolerance of its reflection, which the getter reads here (the name is the property's)
-    bool bForceNextTransformCharClassScale;  // 0x1c8: the property bForceNextTransformCharClassScale of its reflection, which the getter reads here (the name is the property's)
+    s32 iNumScenarioCollisionSteps;  // 0x1bc
+    bool bOnLastCollisionStepHitResetTickVelocities;  // 0x1c0
+    bool bUseCurrentScenarioCollisionScene;  // 0x1c1
+    f32 fSupportedOnFloorTolerance;  // 0x1c4
+    bool bForceNextTransformCharClassScale;  // 0x1c8
     bool bLookAtHorizontalDir;  // 0x1c9
 };
 static_assert(sizeof(CCharClassEnemyMovement) == 0x1d0, "CCharClassEnemyMovement size");

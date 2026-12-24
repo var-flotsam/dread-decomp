@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SAmbientTransition() override;
-    f32 fColorInterp;  // 0x10: the property fColorInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fColorInterp;  // 0x10
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SAmbientTransition) == 0x18, "CEnvironmentData::SAmbientTransition size");

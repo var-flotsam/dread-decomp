@@ -36,79 +36,79 @@ public:
     static bool fields_added;  // set by refl_AddFields' first call; a later call returns at once
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableMusicVolumeOverride() override;
-    f32 fTitleScreen;  // 0x24: the property fTitleScreen of its reflection, which the getter reads here (the name is the property's)
-    f32 fSamusStory;  // 0x28: the property fSamusStory of its reflection, which the getter reads here (the name is the property's)
-    f32 fOpening;  // 0x2c: the property fOpening of its reflection, which the getter reads here (the name is the property's)
-    f32 fGameOver;  // 0x30: the property fGameOver of its reflection, which the getter reads here (the name is the property's)
-    f32 fSaveStation;  // 0x34: the property fSaveStation of its reflection, which the getter reads here (the name is the property's)
-    f32 fMapStation;  // 0x38: the property fMapStation of its reflection, which the getter reads here (the name is the property's)
-    f32 fAccessPoint;  // 0x3c: the property fAccessPoint of its reflection, which the getter reads here (the name is the property's)
-    f32 fStatueRoom;  // 0x40: the property fStatueRoom of its reflection, which the getter reads here (the name is the property's)
-    f32 fTrainStation;  // 0x44: the property fTrainStation of its reflection, which the getter reads here (the name is the property's)
-    f32 fCave001;  // 0x48: the property fCave001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fCave002;  // 0x4c: the property fCave002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fCave003;  // 0x50: the property fCave003 of its reflection, which the getter reads here (the name is the property's)
-    f32 fCaveThermalDevice;  // 0x54: the property fCaveThermalDevice of its reflection, which the getter reads here (the name is the property's)
-    f32 fCaveCooldDown;  // 0x58: the property fCaveCooldDown of its reflection, which the getter reads here (the name is the property's)
-    f32 fMagma001;  // 0x5c: the property fMagma001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fMagma002;  // 0x60: the property fMagma002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fMagmaCoolDown;  // 0x64: the property fMagmaCoolDown of its reflection, which the getter reads here (the name is the property's)
-    f32 fBaseLab001;  // 0x68: the property fBaseLab001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBaseLabBlackOut;  // 0x6c: the property fBaseLabBlackOut of its reflection, which the getter reads here (the name is the property's)
-    f32 fAqua001;  // 0x70: the property fAqua001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fAqua002;  // 0x74: the property fAqua002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fForest001;  // 0x78: the property fForest001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fQuarantine001;  // 0x7c: the property fQuarantine001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fSancturary001;  // 0x80: the property fSancturary001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fShipyard001;  // 0x84: the property fShipyard001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fSkybase001;  // 0x88: the property fSkybase001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fEscapeSequence;  // 0x8c: the property fEscapeSequence of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyPatrol;  // 0x90: the property fEmmyPatrol of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmySearch;  // 0x94: the property fEmmySearch of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyChase;  // 0x98: the property fEmmyChase of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyDefeated;  // 0x9c: the property fEmmyDefeated of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyDefeatedMagma;  // 0xa0: the property fEmmyDefeatedMagma of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyDefeatedBaselab;  // 0xa4: the property fEmmyDefeatedBaselab of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyDefeatedForest;  // 0xa8: the property fEmmyDefeatedForest of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyDefeatedSanctuary;  // 0xac: the property fEmmyDefeatedSanctuary of its reflection, which the getter reads here (the name is the property's)
-    f32 fEmmyDefeatedShipyard;  // 0xb0: the property fEmmyDefeatedShipyard of its reflection, which the getter reads here (the name is the property's)
-    f32 fCentralUnitPhase1;  // 0xb4: the property fCentralUnitPhase1 of its reflection, which the getter reads here (the name is the property's)
-    f32 fCentralUnitPhase2;  // 0xb8: the property fCentralUnitPhase2 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossDefeated;  // 0xbc: the property fBossDefeated of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossScorpius001;  // 0xc0: the property fBossScorpius001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossScorpius002;  // 0xc4: the property fBossScorpius002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossScorpiusPresentation;  // 0xc8: the property fBossScorpiusPresentation of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCoolDownX;  // 0xcc: the property fBossCoolDownX of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCoolDownXPresentation;  // 0xd0: the property fBossCoolDownXPresentation of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossKraid001;  // 0xd4: the property fBossKraid001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossKraid002;  // 0xd8: the property fBossKraid002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossKraidPresentation;  // 0xdc: the property fBossKraidPresentation of its reflection, which the getter reads here (the name is the property's)
-    f32 fHydrogiga001;  // 0xe0: the property fHydrogiga001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fHydrogiga002;  // 0xe4: the property fHydrogiga002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fSuperGoliathX;  // 0xe8: the property fSuperGoliathX of its reflection, which the getter reads here (the name is the property's)
-    f32 fSuperQuetzoaX;  // 0xec: the property fSuperQuetzoaX of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossMidChozoRobotSoldier;  // 0xf0: the property fBossMidChozoRobotSoldier of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossMidChozoWarriorX001;  // 0xf4: the property fBossMidChozoWarriorX001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossMidChozoWarriorX002;  // 0xf8: the property fBossMidChozoWarriorX002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCommanderPresentation;  // 0xfc: the property fBossCommanderPresentation of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCommander001;  // 0x100: the property fBossCommander001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCommander002;  // 0x104: the property fBossCommander002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCommander003;  // 0x108: the property fBossCommander003 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCommanderX001;  // 0x10c: the property fBossCommanderX001 of its reflection, which the getter reads here (the name is the property's)
-    f32 fBossCommanderX002;  // 0x110: the property fBossCommanderX002 of its reflection, which the getter reads here (the name is the property's)
-    f32 fProfessorX;  // 0x114: the property fProfessorX of its reflection, which the getter reads here (the name is the property's)
-    f32 fEncounterProfessor;  // 0x118: the property fEncounterProfessor of its reflection, which the getter reads here (the name is the property's)
-    f32 fSancEmmyPresentation;  // 0x11c: the property fSancEmmyPresentation of its reflection, which the getter reads here (the name is the property's)
-    f32 fStrongReaction;  // 0x120: the property fStrongReaction of its reflection, which the getter reads here (the name is the property's)
-    f32 fPowerBomb;  // 0x124: the property fPowerBomb of its reflection, which the getter reads here (the name is the property's)
-    f32 fCommanderOutro;  // 0x128: the property fCommanderOutro of its reflection, which the getter reads here (the name is the property's)
-    f32 fEndGame;  // 0x12c: the property fEndGame of its reflection, which the getter reads here (the name is the property's)
-    f32 fStaffRoll;  // 0x130: the property fStaffRoll of its reflection, which the getter reads here (the name is the property's)
-    f32 fEndScreen;  // 0x134: the property fEndScreen of its reflection, which the getter reads here (the name is the property's)
-    f32 fJingleTojo;  // 0x138: the property fJingleTojo of its reflection, which the getter reads here (the name is the property's)
-    f32 fJingleItemGet;  // 0x13c: the property fJingleItemGet of its reflection, which the getter reads here (the name is the property's)
-    f32 fJingleItemGetUnknown;  // 0x140: the property fJingleItemGetUnknown of its reflection, which the getter reads here (the name is the property's)
-    f32 fJinglePowerUpGet;  // 0x144: the property fJinglePowerUpGet of its reflection, which the getter reads here (the name is the property's)
+    f32 fTitleScreen;  // 0x24
+    f32 fSamusStory;  // 0x28
+    f32 fOpening;  // 0x2c
+    f32 fGameOver;  // 0x30
+    f32 fSaveStation;  // 0x34
+    f32 fMapStation;  // 0x38
+    f32 fAccessPoint;  // 0x3c
+    f32 fStatueRoom;  // 0x40
+    f32 fTrainStation;  // 0x44
+    f32 fCave001;  // 0x48
+    f32 fCave002;  // 0x4c
+    f32 fCave003;  // 0x50
+    f32 fCaveThermalDevice;  // 0x54
+    f32 fCaveCooldDown;  // 0x58
+    f32 fMagma001;  // 0x5c
+    f32 fMagma002;  // 0x60
+    f32 fMagmaCoolDown;  // 0x64
+    f32 fBaseLab001;  // 0x68
+    f32 fBaseLabBlackOut;  // 0x6c
+    f32 fAqua001;  // 0x70
+    f32 fAqua002;  // 0x74
+    f32 fForest001;  // 0x78
+    f32 fQuarantine001;  // 0x7c
+    f32 fSancturary001;  // 0x80
+    f32 fShipyard001;  // 0x84
+    f32 fSkybase001;  // 0x88
+    f32 fEscapeSequence;  // 0x8c
+    f32 fEmmyPatrol;  // 0x90
+    f32 fEmmySearch;  // 0x94
+    f32 fEmmyChase;  // 0x98
+    f32 fEmmyDefeated;  // 0x9c
+    f32 fEmmyDefeatedMagma;  // 0xa0
+    f32 fEmmyDefeatedBaselab;  // 0xa4
+    f32 fEmmyDefeatedForest;  // 0xa8
+    f32 fEmmyDefeatedSanctuary;  // 0xac
+    f32 fEmmyDefeatedShipyard;  // 0xb0
+    f32 fCentralUnitPhase1;  // 0xb4
+    f32 fCentralUnitPhase2;  // 0xb8
+    f32 fBossDefeated;  // 0xbc
+    f32 fBossScorpius001;  // 0xc0
+    f32 fBossScorpius002;  // 0xc4
+    f32 fBossScorpiusPresentation;  // 0xc8
+    f32 fBossCoolDownX;  // 0xcc
+    f32 fBossCoolDownXPresentation;  // 0xd0
+    f32 fBossKraid001;  // 0xd4
+    f32 fBossKraid002;  // 0xd8
+    f32 fBossKraidPresentation;  // 0xdc
+    f32 fHydrogiga001;  // 0xe0
+    f32 fHydrogiga002;  // 0xe4
+    f32 fSuperGoliathX;  // 0xe8
+    f32 fSuperQuetzoaX;  // 0xec
+    f32 fBossMidChozoRobotSoldier;  // 0xf0
+    f32 fBossMidChozoWarriorX001;  // 0xf4
+    f32 fBossMidChozoWarriorX002;  // 0xf8
+    f32 fBossCommanderPresentation;  // 0xfc
+    f32 fBossCommander001;  // 0x100
+    f32 fBossCommander002;  // 0x104
+    f32 fBossCommander003;  // 0x108
+    f32 fBossCommanderX001;  // 0x10c
+    f32 fBossCommanderX002;  // 0x110
+    f32 fProfessorX;  // 0x114
+    f32 fEncounterProfessor;  // 0x118
+    f32 fSancEmmyPresentation;  // 0x11c
+    f32 fStrongReaction;  // 0x120
+    f32 fPowerBomb;  // 0x124
+    f32 fCommanderOutro;  // 0x128
+    f32 fEndGame;  // 0x12c
+    f32 fStaffRoll;  // 0x130
+    f32 fEndScreen;  // 0x134
+    f32 fJingleTojo;  // 0x138
+    f32 fJingleItemGet;  // 0x13c
+    f32 fJingleItemGetUnknown;  // 0x140
+    f32 fJinglePowerUpGet;  // 0x144
 };
 }  // namespace sound::CMusicVolumeOverride
 static_assert(sizeof(sound::CMusicVolumeOverride::CTunableMusicVolumeOverride) == 0x148, "sound::CMusicVolumeOverride::CTunableMusicVolumeOverride size");

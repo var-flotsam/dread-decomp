@@ -33,7 +33,7 @@ public:
     f32 fExitFadeOut;  // 0xad8
     EMusicFadeType eEnterFadeType;  // 0xadc
     EMusicFadeType eExitFadeType;  // 0xae0
-    base::global::CStrId sPreset;  // 0xae8: the property sPreset of its reflection, which the getter finds here (the name is the property's)
+    base::global::CStrId sPreset;  // 0xae8
 };
 static_assert(sizeof(CAreaMusicComponent) == 0xaf0, "CAreaMusicComponent size");
 #pragma GCC diagnostic push

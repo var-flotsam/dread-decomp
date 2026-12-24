@@ -27,13 +27,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassAimComponent() override;
-    f32 fAutoAimWidth;  // 0x58: the property fAutoAimWidth of its reflection, which the getter reads here (the name is the property's)
-    f32 fAutoAimLength;  // 0x5c: the property fAutoAimLength of its reflection, which the getter reads here (the name is the property's)
-    f32 fAutoAimConeLength;  // 0x60: the property fAutoAimConeLength of its reflection, which the getter reads here (the name is the property's)
-    f32 fAutoAimInterp;  // 0x64: the property fAutoAimInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fAutoAimLockOnInterp;  // 0x68: the property fAutoAimLockOnInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fAutoAimLockOnPredictionTime;  // 0x6c: the property fAutoAimLockOnPredictionTime of its reflection, which the getter reads here (the name is the property's)
-    f32 fAutoAimLockAfterDeadTime;  // 0x70: the property fAutoAimLockAfterDeadTime of its reflection, which the getter reads here (the name is the property's)
+    f32 fAutoAimWidth;  // 0x58
+    f32 fAutoAimLength;  // 0x5c
+    f32 fAutoAimConeLength;  // 0x60
+    f32 fAutoAimInterp;  // 0x64
+    f32 fAutoAimLockOnInterp;  // 0x68
+    f32 fAutoAimLockOnPredictionTime;  // 0x6c
+    f32 fAutoAimLockAfterDeadTime;  // 0x70
     f32 fMaxTimeMaintainingFront;  // 0x74
     f32 fLaserDeactivationTime;  // 0x78
     f32 fAnalogModeDefaultInterp;  // 0x7c

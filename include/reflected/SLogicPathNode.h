@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SLogicPathNode() override;
-    base::math::CVector3D vPos;  // 0x8: the property vPos of its reflection: where the node is (the name is the property's)
+    base::math::CVector3D vPos;  // 0x8: where the node is
     f32 fSwarmRadius;  // 0x14
     f32 fDiversionChance;  // 0x18
 };

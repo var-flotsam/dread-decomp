@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSwarmAttackComponent() override;
-    f32 fMaxDamage;  // 0xf8: the property fMaxDamage of its reflection, which the getter reads here (the name is the property's)
+    f32 fMaxDamage;  // 0xf8
 };
 static_assert(sizeof(CCharClassSwarmAttackComponent) == 0x100, "CCharClassSwarmAttackComponent size");
 #pragma GCC diagnostic push

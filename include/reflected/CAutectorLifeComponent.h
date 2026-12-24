@@ -23,7 +23,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAutectorLifeComponent() override;
-    // Documented unknown: the bytes after CEnemyLifeComponent, which nothing touches; their type is unknown and u64 stands for them (data/documented_unknowns.csv)
+    // Documented unknown: the bytes after CEnemyLifeComponent, their type unknown (u64 stands for them); nothing found touches them (data/documented_unknowns.csv)
     u64 field_0x278;  // 0x278
 };
 static_assert(sizeof(CAutectorLifeComponent) == 0x280, "CAutectorLifeComponent size");

@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SMaterialTintTransition() override;
-    f32 fColorInterp;  // 0x10: the property fColorInterp of its reflection, which the getter reads here (the name is the property's)
-    f32 fBlendInterp;  // 0x14: the property fBlendInterp of its reflection, which the getter reads here (the name is the property's)
+    f32 fColorInterp;  // 0x10
+    f32 fBlendInterp;  // 0x14
 };
 }  // namespace CEnvironmentData
 static_assert(sizeof(CEnvironmentData::SMaterialTintTransition) == 0x18, "CEnvironmentData::SMaterialTintTransition size");

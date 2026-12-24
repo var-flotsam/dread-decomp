@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~SCameraRailNode() override;
-    base::math::CVector3D vPos;  // 0x8: the property vPos of its reflection: where the node is (the name is the property's)
+    base::math::CVector3D vPos;  // 0x8: where the node is
     CGameLink<CActor> wpLogicCamera;  // 0x18
 };
 static_assert(sizeof(SCameraRailNode) == 0x58, "SCameraRailNode size");

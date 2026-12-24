@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassGrapplePointComponent() override;
-    bool bAutoEnableGlow;  // 0x58: whether the grapple point's glow effect is enabled automatically (the name is the reflected property's)
+    bool bAutoEnableGlow;  // 0x58: whether the grapple point's glow effect is enabled automatically
     base::global::CStrId sGrappleDragWide;  // 0x60
 };
 static_assert(sizeof(CCharClassGrapplePointComponent) == 0x68, "CCharClassGrapplePointComponent size");

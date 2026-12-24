@@ -37,14 +37,14 @@ public:
     static bool fields_added;  // set by refl_AddFields' first call; a later call returns at once
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableMinimapManager() override;
-    base::math::CVector3D vDefaultColor;  // 0x24: the property vDefaultColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vCooldownColor;  // 0x30: the property vCooldownColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vOccluderColor;  // 0x3c: the property vOccluderColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vDefaultBorderColor;  // 0x48: the property vDefaultBorderColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vUnexploredBorderColor;  // 0x54: the property vUnexploredBorderColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vNormalRoomColor;  // 0x60: the property vNormalRoomColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vSpecialRoomColor;  // 0x6c: the property vSpecialRoomColor of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vTransportRoomColor;  // 0x78: the property vTransportRoomColor of its reflection, which the getter reads here (the name is the property's)
+    base::math::CVector3D vDefaultColor;  // 0x24
+    base::math::CVector3D vCooldownColor;  // 0x30
+    base::math::CVector3D vOccluderColor;  // 0x3c
+    base::math::CVector3D vDefaultBorderColor;  // 0x48
+    base::math::CVector3D vUnexploredBorderColor;  // 0x54
+    base::math::CVector3D vNormalRoomColor;  // 0x60
+    base::math::CVector3D vSpecialRoomColor;  // 0x6c
+    base::math::CVector3D vTransportRoomColor;  // 0x78
     base::math::CVector3D vCameraLimitsColor;  // 0x84
     base::math::CVector3D vHighlightColor;  // 0x90
     base::math::CVector3D vHighlightUnlockedColor;  // 0x9c
@@ -89,16 +89,16 @@ public:
     base::math::CVector3D vSanctuaryColor;  // 0x270
     base::math::CVector3D vShipyardColor;  // 0x27c
     base::math::CVector3D vSkyColor;  // 0x288
-    f32 fMinimapViewAlpha;  // 0x294: the property fMinimapViewAlpha of its reflection, which the getter reads here (the name is the property's)
-    f32 fMinimapViewZoom;  // 0x298: the property fMinimapViewZoom of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapSnapVelMult;  // 0x29c: the property fAreaMapSnapVelMult of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapMoveVel;  // 0x2a0: the property fAreaMapMoveVel of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapFastMoveVel;  // 0x2a4: the property fAreaMapFastMoveVel of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapZoomMin;  // 0x2a8: the property fAreaMapZoomMin of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapZoomMax;  // 0x2ac: the property fAreaMapZoomMax of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapZoomDefault;  // 0x2b0: the property fAreaMapZoomDefault of its reflection, which the getter reads here (the name is the property's)
-    f32 fAreaMapZoomVel;  // 0x2b4: the property fAreaMapZoomVel of its reflection, which the getter reads here (the name is the property's)
-    bool bAutoFadeEnabled;  // 0x2b8: the property bAutoFadeEnabled of its reflection, which the getter reads here (the name is the property's)
+    f32 fMinimapViewAlpha;  // 0x294
+    f32 fMinimapViewZoom;  // 0x298
+    f32 fAreaMapSnapVelMult;  // 0x29c
+    f32 fAreaMapMoveVel;  // 0x2a0
+    f32 fAreaMapFastMoveVel;  // 0x2a4
+    f32 fAreaMapZoomMin;  // 0x2a8
+    f32 fAreaMapZoomMax;  // 0x2ac
+    f32 fAreaMapZoomDefault;  // 0x2b0
+    f32 fAreaMapZoomVel;  // 0x2b4
+    bool bAutoFadeEnabled;  // 0x2b8
 };
 }  // namespace CMinimapManager
 static_assert(sizeof(CMinimapManager::CTunableMinimapManager) == 0x2c0, "CMinimapManager::CTunableMinimapManager size");

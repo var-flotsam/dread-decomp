@@ -29,7 +29,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CModelUpdaterComponent() override;
     alignas(4) u8 pad_0x48[0x10];
-    base::global::CFilePathStrId sDefaultModelPath;  // 0x58: the property sDefaultModelPath of its reflection, which the getter finds here (the name is the property's)
+    base::global::CFilePathStrId sDefaultModelPath;  // 0x58
     u8 pad_0x60[0x188];
 };
 static_assert(sizeof(CModelUpdaterComponent) == 0x1e8, "CModelUpdaterComponent size");

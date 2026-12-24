@@ -37,9 +37,9 @@ public:
     static bool fields_added;  // set by refl_AddFields' first call; a later call returns at once
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableCredits() override;
-    base::math::CVector3D vColorTitle;  // 0x24: the property vColorTitle of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vColorSubtitle;  // 0x30: the property vColorSubtitle of its reflection, which the getter reads here (the name is the property's)
-    base::math::CVector3D vColorEntry;  // 0x3c: the property vColorEntry of its reflection, which the getter reads here (the name is the property's)
+    base::math::CVector3D vColorTitle;  // 0x24
+    base::math::CVector3D vColorSubtitle;  // 0x30
+    base::math::CVector3D vColorEntry;  // 0x3c
 };
 }  // namespace CCreditsMode
 static_assert(sizeof(CCreditsMode::CTunableCredits) == 0x48, "CCreditsMode::CTunableCredits size");

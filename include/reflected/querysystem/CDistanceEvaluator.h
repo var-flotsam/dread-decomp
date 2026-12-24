@@ -28,8 +28,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDistanceEvaluator() override;
-    f32 fMinDistance;  // 0x20: the property fMinDistance of its reflection, which the getter reads here (the name is the property's)
-    f32 fMaxDistance;  // 0x24: the property fMaxDistance of its reflection, which the getter reads here (the name is the property's)
+    f32 fMinDistance;  // 0x20
+    f32 fMaxDistance;  // 0x24
 };
 }  // namespace querysystem
 static_assert(sizeof(querysystem::CDistanceEvaluator) == 0x28, "querysystem::CDistanceEvaluator size");

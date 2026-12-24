@@ -29,16 +29,16 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassAINavigationComponent() override;
     EFollowPathRotationMode eFollowPathRotationMode;  // 0x58
-    f32 fFollowPathVerticalRotationDist;  // 0x5c: the property fFollowPathVerticalRotationDist of its reflection, which the getter reads here (the name is the property's)
-    f32 fFollowPathVerticalRotationFactor;  // 0x60: the property fFollowPathVerticalRotationFactor of its reflection, which the getter reads here (the name is the property's)
-    f32 fFollowPathTargetReachedDistance;  // 0x64: the property fFollowPathTargetReachedDistance of its reflection, which the getter reads here (the name is the property's)
-    f32 fFollowPathLookAhead;  // 0x68: the property fFollowPathLookAhead of its reflection, which the getter reads here (the name is the property's)
+    f32 fFollowPathVerticalRotationDist;  // 0x5c
+    f32 fFollowPathVerticalRotationFactor;  // 0x60
+    f32 fFollowPathTargetReachedDistance;  // 0x64
+    f32 fFollowPathLookAhead;  // 0x68
     // Documented unknown: a number between two named properties that no property names and nothing found reads (data/documented_unknowns.csv)
     f32 field_0x6c = 3.0f;  // 0x6c
     // Documented unknown: a number between two named properties that no property names and nothing found reads (data/documented_unknowns.csv)
     f32 field_0x70 = 0.5f;  // 0x70
-    bool bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir;  // 0x74: the property bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir of its reflection, which the getter reads here (the name is the property's)
-    f32 fGotoPointReachedDistance;  // 0x78: the property fGotoPointReachedDistance of its reflection, which the getter reads here (the name is the property's)
+    bool bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir;  // 0x74
+    f32 fGotoPointReachedDistance;  // 0x78
     f32 fTurnWeightPenalization;  // 0x7c
 };
 static_assert(sizeof(CCharClassAINavigationComponent) == 0x80, "CCharClassAINavigationComponent size");

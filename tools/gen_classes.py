@@ -25,7 +25,9 @@ tables that this merges in (a header is never edited by hand), and a third file 
       A member the reflection does not describe, at its offset: `type` is a spelling (f32, bool,
       base::math::CVector3D, ...) or a reflected type name, `name` its real name or a placeholder
       (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `note` a comment written
-      after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A member whose
+      after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A snake_case name
+      is taken as inferred (INFERRED_NAMES): the note says so only of a name of another form, and says where a
+      snake_case name that is not inferred comes from. A member whose
       type spells void* starts its note "Untyped by design" (an erasure a developer would write) or "Pointee's
       class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN), and the second kind's note goes
       above it too, where a `pointee` row of data/documented_unknowns.csv is checked against it. A row at a
@@ -763,6 +765,16 @@ CLASS_NAME = re.compile(r"[CS][A-Z]\w*")
 CLASS_NAMESPACE_NOTE = "is a class with no declaration yet; the namespace stands for it (both mangle alike)."
 
 
+# Said once per header, not in each member's note: the names chosen here are in snake_case (the game's own are not).
+# A snake_case name with a source has it in its note; an inferred name of another form says so there.
+INFERRED_NAMES = "// A member's name in snake_case is inferred unless its comment says whose it is."
+
+
+def inferred_form(m: Member) -> bool:
+    """Whether a member the reflection lacks has a name INFERRED_NAMES speaks of (a placeholder is no name)."""
+    return not m.reflected and re.fullmatch(r"(?!(?:field|unk)_0x)[a-z][a-z0-9]*(?:_[a-z0-9]+)*", m.name) is not None
+
+
 def header(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA,
            refl: dict[str, set[str]] | None = None, enums: dict[str, str] | None = None,
            nested: list[str] | None = None) -> str:
@@ -788,6 +800,8 @@ def header(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EX
         head += ["// data/class_members.csv and data/class_methods.csv; regenerate rather than edit. The class's members",
                  "// at their offsets; the pad_ arrays are members nothing describes yet." if has_padding(lines)
                  else "// at their offsets."]
+        if any(inferred_form(m) for m in members(name, fields, extra)):
+            head.append(INFERRED_NAMES)
     return "\n".join([*head, *incs, "", *lines]) + "\n"
 
 
