@@ -14,7 +14,7 @@ namespace base::global {
 struct CRntFile;
 }  // namespace base::global
 // Reads one field of a behaviour node from a runtime file.
-void fn_7100023d2c(UnkNode_ldb40dc* node, UnkNodeField* field, base::global::CRntFile* file);
+bool fn_7100023d2c(UnkNode_ldb40dc* node, UnkNodeField* field, base::global::CRntFile* file);
 void CBaseObject_ApplyDefaultValues(UnkNode* node);
 void fn_7100023838(void* self);
 void fn_710002384c(void* self);  // The base destructor of the unit's polymorphic elements.

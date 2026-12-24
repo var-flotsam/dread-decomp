@@ -6,6 +6,7 @@
 #include <algorithm>
 #include "../../lib/libcxx/sort.h"
 #include "UnkIter.h"
+#include "game/UnkByAxis_7100213380.h"
 #include "types.h"
 
 // Returned through x8, so the original's result type is not trivially copyable.
@@ -74,12 +75,9 @@ struct UnkBoxQ_7100213380 : UnkBox_7100213380 {
     ~UnkBoxQ_7100213380() override;  // fn_7100215e1c
 };
 
-struct UnkByAxis_7100213380 {
-    u32 axis;
-    bool operator()(const UnkBoxQ_7100213380& a, const UnkBoxQ_7100213380& b) const {
-        return a.Center()[axis] < b.Center()[axis];
-    }
-};
+inline bool UnkByAxis_7100213380::operator()(const UnkBoxQ_7100213380& a, const UnkBoxQ_7100213380& b) const {
+    return a.Center()[axis] < b.Center()[axis];
+}
 
 using E = UnkBoxQ_7100213380;
 using I = UnkIter<E>;

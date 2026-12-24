@@ -384,10 +384,6 @@ void fn_7100b43204(UnkMapMenuController_ovb0203* self, bool flag) {
 // ---- fn_7100b46e10
 struct UnkMinimapManager_e9336c;
 void fn_7100e9336c(UnkMinimapManager_e9336c* self);
-struct UnkMapMenuController;
-// The base handler takes a flag here, where src/game/GUI/CMapMenuController_3.cpp passes an argument pointer: the
-// same symbol under a flag signature.
-void fn_7100b43b30_flag(UnkMapMenuController* self, const CStrId* id, u32 flag) asm("_Z13fn_7100b43b30P20UnkMapMenuControllerPKN4base6global6CStrIdEPv");
 namespace unk_gui {
 using ::fn_7100eb7358;  // game/UnkTU2567.h
 }
@@ -435,7 +431,7 @@ void fn_7100b46e10(UnkMapMenuStage_ovb0203* self, bool enter) {
     slot->value = 0;
     UnkMapEntry_ovb0203* entry = fn_7100e8d8b0()->field_0xd63f40;
     UnkMapMenuTarget2_ovb0203* menu = reinterpret_cast<UnkMapMenuTarget2_ovb0203*>(entry ? entry->controller : nullptr);
-    fn_7100b43b30_flag(reinterpret_cast<UnkMapMenuController*>(menu), &self->id, 0);
+    fn_7100b43b30(reinterpret_cast<UnkMapMenuController*>(menu), &self->id, 0);
     menu->field_0x4b4 = true;
     if (self->id.data == &g_string_pool->empty)
         unk_gui::fn_7100eb7358(menu->field_0x618, 0, 1);

@@ -18,7 +18,7 @@ struct UnkPlacement2D;
 UnkVec2Result fn_7100110420(const COBox2D* self, u32 index);
 bool fn_7100110794(const COBox2D* self, const CVector2D& point);
 // An aligned box against a segment.
-bool fn_7100128510(const UnkBox2D* a, const void* b, UnkContactBuffer<2>* out, bool flag);
+bool fn_7100128510(const UnkBox2D* a, const UnkSegment2D* b, UnkContactBuffer<2>* out, bool flag);
 
 // A count and up to N contacts.
 template <u32 N>

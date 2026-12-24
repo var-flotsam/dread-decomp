@@ -14,6 +14,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavPathPoint.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU356.h"
 #include "game/UnkTU358.h"
 #include "game/UnkTU376.h"
 #include "types.h"
@@ -82,52 +83,10 @@ struct UnkNavPathNode {
 };
 static_assert(sizeof(UnkNavPathNode) == 0x128, "UnkNavPathNode layout");
 
-// A fixed-capacity array with byte storage right after its count.
-template <class T, u32 N>
-struct UnkNavFixedArray {
-    u32 count;
-    u8 storage[N * sizeof(T)];
-
-    T* begin() { return reinterpret_cast<T*>(storage); }
-    T* end() { return begin() + count; }
-    bool IsFull() const { return count == N; }
-    void PushBack(const T& value) {
-        new (begin() + count) T(value);
-        ++count;
-    }
-    T& Back() { return *(end() - 1); }
-};
-
-// The cost callback: a function and the context it is called with.
-struct UnkNavPathCostFn {
-    typedef f32 (*Fn)(f32 distance, void* context, UnkNavPathNode* parent, u16 cell, u8 side,
-                      const UnkNavPathPoint* pos, void* unused, void* state);
-    void* context;
-    Fn fn;
-
-    f32 operator()(f32 distance, void* state, UnkNavPathNode* parent, u16 cell, u8 side, const UnkNavPathPoint* pos,
-                   void* unused) const {
-        return fn(distance, context, parent, cell, side, pos, unused, state);
-    }
-};
-
-struct UnkNavMeshQueryState {
-    UnkNavMesh* mesh;
-    UnkNavFixedArray<UnkNavPathNode*, 1200> open;  // +0x8
-    u8 pad_0x258c[0x7094 - 0x258c];
-    UnkNavFixedArray<UnkNavPathNode, 1200> nodes;  // +0x7094
-    u32 status;  // +0x5dc18
-    u8 pad_0x5dc1c[4];
-    u8 field_0x5dc20[0x20];
-    UnkNavPathCostFn cost_fn;   // +0x5dc40
-    u8 pad_0x5dc50[0x50];
-    bool use_goal;              // +0x5dca0
-    CVector2D goal;             // +0x5dca4
-};
-static_assert(__builtin_offsetof(UnkNavMeshQueryState, nodes) == 0x7094, "UnkNavMeshQueryState layout");
-static_assert(__builtin_offsetof(UnkNavMeshQueryState, status) == 0x5dc18, "UnkNavMeshQueryState layout");
-static_assert(__builtin_offsetof(UnkNavMeshQueryState, cost_fn) == 0x5dc40, "UnkNavMeshQueryState layout");
-static_assert(__builtin_offsetof(UnkNavMeshQueryState, goal) == 0x5dca4, "UnkNavMeshQueryState layout");
+// The state's nodes.
+static inline UnkNavFixedArray<UnkNavPathNode, 1200>& Nodes(UnkNavMeshQueryState* self) {
+    return reinterpret_cast<UnkNavFixedArray<UnkNavPathNode, 1200>&>(self->node_count);
+}
 
 // fn_7100284cac is in this unit: the original sees that it keeps no pointer to the cost and the
 // estimate (noescape), so it holds them in registers across the node calls.
@@ -200,12 +159,12 @@ u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode*
         return 2;
     }
 
-    if (self->nodes.IsFull() || self->open.IsFull()) {
+    if (Nodes(self).IsFull() || self->open.IsFull()) {
         self->status = 4;
         return 7;
     }
-    self->nodes.PushBack(UnkNavPathNode());
-    UnkNavPathNode* node = &self->nodes.Back();
+    Nodes(self).PushBack(UnkNavPathNode());
+    UnkNavPathNode* node = &Nodes(self).Back();
     node->Init(self->mesh, cell, side, kind, pos);
     node->parent = parent;
     node->SetCosts(distance, cost, estimate);
@@ -235,9 +194,9 @@ void fn_7100286298(UnkNavMeshQueryState* self, UnkNavPathNode* node, const CVect
         cost = self->cost_fn(distance, self->field_0x5dc20, node->parent, node->cell, node->side, &node->pos, nullptr);
 
     f32 estimate = 0.0f;
-    if (self->use_goal && (node->data.field_0x2 == -1 || node->data.field_0x1e == -1 || node->data.field_0x4c == 0)) {
-        f32 gx = to->x - self->goal.x;
-        f32 gy = to->y - self->goal.y;
+    if (self->has_goal && (node->data.field_0x2 == -1 || node->data.field_0x1e == -1 || node->data.field_0x4c == 0)) {
+        f32 gx = to->x - self->goal_x;
+        f32 gy = to->y - self->goal_y;
         estimate = sqrtf(gx * gx + gy * gy);
     }
     node->SetCosts(distance, cost, estimate);

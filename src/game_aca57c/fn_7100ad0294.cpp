@@ -18,7 +18,7 @@ struct UnkEntity_ad0294 {
 };
 
 bool fn_7100ad00ac(UnkEntity_ad0294* entity, u32 mode);
-bool fn_7100ec1454(UnkNavMeshManager* manager, UnkModel* a, UnkModel* b, bool flag_a, bool flag_b);
+bool fn_7100ec1454(UnkNavMeshManager* manager, UnkModel* a, UnkModel* b, u32 flags, bool flag_b);
 
 static inline bool IsExcluded(UnkEntity_ad0294* entity) { return entity->obj && fn_71002b005c(reinterpret_cast<UnkNavMeshCell*>(entity->obj)); }
 
@@ -37,5 +37,5 @@ bool fn_7100ad0294(UnkEntity_ad0294* self, bool force, u32 mode, UnkEntity_ad029
         fn_7100ebf278(registry);
         g_unk_71726a4510 = registry;
     }
-    return fn_7100ec1454(registry, self->obj->model, other->obj->model, true, false);
+    return fn_7100ec1454(registry, self->obj->model, other->obj->model, 1, false);
 }

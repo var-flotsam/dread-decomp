@@ -1309,7 +1309,8 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
 // The location of the uniform named `name` of a program's stage, 0 when it has none.
 // Sets `count` matrices of a uniform at `location` of a program state.
 struct UnkGfx_l1ccdd8;  // the graphics system's layout in game/UnkTU259/fn_71001ccdd8.cpp
-void fn_71001cd3a0(UnkGraphicsSystem* self);
+struct UnkPassSystem_l1cd3a0;
+void fn_71001cd3a0(UnkPassSystem_l1cd3a0* self);
 // The draw modes' program keys.
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba0[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba8[];
@@ -1536,7 +1537,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
             if (fn_71001aa0b4(self->field_0x317af70, 1, 0x100 + i * 2, &location))
                 fn_710015e1f0(self->field_0x317af68, 1, location, 4, color);
         }
-        fn_71001cd3a0(self);
+        fn_71001cd3a0(reinterpret_cast<UnkPassSystem_l1cd3a0*>(self));
         // The named vectors, by name.
         UnkGfxNamedVectors& t = self->named_vectors;
         for (UnkGfxNamedVector* v = t.values; v != t.values + t.count; ++v) {

@@ -31,7 +31,7 @@ struct UnkEmmyProtoAI_b57a3 {
 };
 
 void fn_71004fccc0(UnkEmmyProtoAI_b57a3* self) {
-    fn_7101103aa8(reinterpret_cast<UnkEmmyCaveAIStart_b49*>(self), 0.0f);
+    fn_7101103aa8(reinterpret_cast<UnkAI_l103aa8*>(self), 0.0f);
     self->owner->field_0x298->vf_0x98(0.0f);
     self->owner->field_0x218->vf_0x98(0.0f);
     UnkEmmyProtoSpeed_b57a3* speed = self->owner->field_0x218;

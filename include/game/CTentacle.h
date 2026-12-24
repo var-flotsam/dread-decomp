@@ -8,4 +8,4 @@
 struct UnkHydrogigaKey_b62a3;
 struct UnkHydrogigaOwner_b62a3;
 struct UnkHydrogigaTarget_b62a3;
-void fn_7100709f20(UnkHydrogigaTarget_b62a3* target, UnkHydrogigaOwner_b62a3* owner, UnkHydrogigaKey_b62a3* key, f32 value);
+u32 fn_7100709f20(UnkHydrogigaTarget_b62a3* target, UnkHydrogigaOwner_b62a3* owner, UnkHydrogigaKey_b62a3* key, f32 value);

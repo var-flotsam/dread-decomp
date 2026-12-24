@@ -7,19 +7,16 @@
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
+#include "game/UnkTU1689.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::math::CVector2D;
 
-struct UnkMapMenuController;
 struct UnkMapMenuController_ovb0203;
 struct UnkRecordTable_le91018;
 struct UnkKeyHolder_le91018;
 void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef, u32 index);
-// The base handler takes a flag here, where src/game/GUI/CMapMenuController_3.cpp passes an argument pointer: the
-// same symbol under a flag signature.
-void fn_7100b43b30_flag(UnkMapMenuController* self, const CStrId* id, u32 flag) asm("_Z13fn_7100b43b30P20UnkMapMenuControllerPKN4base6global6CStrIdEPv");
 
 struct UnkMapRect_lb3cf40 {
     CVector2D min;
@@ -62,7 +59,7 @@ struct UnkMapMenuMarkers_lb3cf40 {
     }
 
     void Select(const CStrId* id) {
-        fn_7100b43b30_flag(reinterpret_cast<UnkMapMenuController*>(this), id, 0);
+        fn_7100b43b30(reinterpret_cast<UnkMapMenuController*>(this), id, 0);
         field_0x4b4 = true;
         if (id->data == &g_string_pool->empty)
             fn_7100eb7358(label, 0, 1);

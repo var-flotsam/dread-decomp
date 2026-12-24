@@ -30,6 +30,7 @@ struct UnkEmmyAI2_b57a3;
 struct UnkEmmyAI2_b62a3;
 struct UnkEmmyAIComponent_b46a1;
 struct UnkEmmyAIView;
+struct UnkEmmyAI_l51aaec;
 struct UnkEmmyAI_b0068;
 struct UnkEmmyAI_b61;
 struct UnkEmmyActor_b55;
@@ -103,3 +104,21 @@ void fn_7100558bcc(UnkFarAI_l558bcc* self, UnkFarEntity_l558bcc* entity);
 struct UnkEmmyLabAI_A2_b70;
 // Writes the distance to the target, where one can be measured.
 bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
+// A direction in the plane, returned in memory. Constructed without a value, or as a 3D vector's projection.
+struct UnkHeading2D : base::math::CVector2D {
+    UnkHeading2D() {}
+    UnkHeading2D(const UnkHeading2D& other) : UnkHeading2D(static_cast<const base::math::CVector2D&>(other)) {}
+    UnkHeading2D(const base::math::CVector2D& v) {
+        x = v.x;
+        y = v.y;
+    }
+    explicit UnkHeading2D(const base::math::CVector3D& v) { fn_710007b430(this, &v); }
+    UnkHeading2D& operator=(const UnkHeading2D& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+};
+// The direction the path between two points sets out in, or with `arriving` the one it arrives in.
+UnkHeading2D fn_710055657c(UnkEmmyAI_l51aaec* self, const base::math::CVector2D* from, const base::math::CVector2D* to,
+                           bool arriving);

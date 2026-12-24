@@ -78,7 +78,9 @@ struct UnkCountedRef_b53;
 using UnkNamedRefArrays_eb3e90 = CRntSmallDictionary<CStrId, UnkCountedRef_b53>;
 void fn_7100eb3e90(UnkNamedRefArrays_eb3e90* self, u32 capacity);
 void fn_7100eb3d9c(char* value);                  // a record's destructor
-void fn_7100e789ec(void* grid, const void* data);  // sets the grid's cells up from the map's
+struct UnkMapGrid;
+struct UnkMapSource_le789ec;
+void fn_7100e789ec(UnkMapGrid* grid, const UnkMapSource_le789ec* source);  // sets the grid's cells up from the map's
 struct UnkMinimapOwner_e;
 void fn_7100e95480(UnkMinimapOwner_e* self);
 struct UnkMinimap_le993a0;
@@ -273,7 +275,9 @@ void fn_7100e96c60(UnkMinimapOwner_le96c60* self, const CStrId* scenario) {
     self->area = *scenario;
     self->map = *map;
     if (self->map.ptr) {
-        fn_7100e789ec(self->grid, reinterpret_cast<UnkMapData_le96c60*>(self->map.ptr)->cells);
+        fn_7100e789ec(reinterpret_cast<UnkMapGrid*>(self->grid),
+                      reinterpret_cast<const UnkMapSource_le789ec*>(
+                          reinterpret_cast<UnkMapData_le96c60*>(self->map.ptr)->cells));
         fn_7100e95480(reinterpret_cast<UnkMinimapOwner_e*>(self));
     }
     fn_7100e98a38(reinterpret_cast<UnkMinimapOwner*>(self));
