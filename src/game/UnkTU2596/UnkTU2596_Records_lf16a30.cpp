@@ -63,7 +63,7 @@ struct UnkRecordStep_lf16a30 {
 
 __attribute__((visibility("hidden"))) extern UnkRecordStep_lf16a30 g_unk_710164c028[25];
 
-struct UnkLabelScroller_b0035;
+struct UnkLabelTyper_b0035;
 
 // The type and the kind of the reward entry at an index.
 static inline s32 EntryType(const UnkRewardsMode_b0242* self, s32 index) {
@@ -93,7 +93,7 @@ void fn_7100f16a30(UnkRewardsMode_b0242* self, f32 dt) {
         void* panel = g_unk_71729dc2a8[g_unk_710164c028[step].panel];
         fn_71011cdc30(static_cast<UnkGuiDisplayObject*>(panel), true);
         if (step - 1 <= 21)
-            fn_71011ef574(static_cast<UnkLabelScroller_b0035*>(panel));
+            fn_71011ef574(static_cast<UnkLabelTyper_b0035*>(panel));
     }
 
     if (!(self->timer >= 3.5f)) {

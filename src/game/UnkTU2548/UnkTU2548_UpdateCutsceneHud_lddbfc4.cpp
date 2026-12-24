@@ -464,7 +464,7 @@ void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
                 fn_71011ec424(self->text_label, text.Text());
                 fn_71011cdce8(self->text_label, true);
                 fn_71011cdc30(self->text_label, true);
-                fn_71011ef574(reinterpret_cast<UnkLabelScroller_b0035*>(self->text_label));
+                fn_71011ef574(reinterpret_cast<UnkLabelTyper_b0035*>(self->text_label));
                 self->text_label->vf_0xa0();
             }
             // The page scrolls with the voice; once the voice starts over, the page stays at its end.
