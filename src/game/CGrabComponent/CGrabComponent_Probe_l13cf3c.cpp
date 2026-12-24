@@ -17,7 +17,7 @@ struct CGrabComponent;
 void fn_710113f708();
 void fn_710113f728();
 
-extern f32 g_unk_710164baa0;
+extern const f32 g_unk_710164baa0;
 
 struct UnkGrabCallback_l13cf3c {
     CGrabComponent* owner;

@@ -89,7 +89,7 @@ struct UnkSpriteGrid {
 };
 static_assert(__builtin_offsetof(UnkSpriteGrid, field_0x1e2) == 0x1e2, "UnkSpriteGrid placeholder layout");
 
-extern f32 g_unk_710164d1c8;
+extern const f32 g_unk_710164d1c8;
 
 void fn_71011fd39c(UnkSpriteGrid* self);
 

@@ -7,6 +7,7 @@
 #include "game/UnkEmmyLabAI_A2_b70.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTimelineCalls.h"
+#include "reflected/CCharClassEmmyLabAIComponent/CTunableEmmyLabAIComponent.h"
 #include "types.h"
 
 using base::reflection::UnkReflTypeIdArg;
@@ -16,11 +17,7 @@ extern const u64 g_unk_7101649cf0;
 extern const u64 g_unk_7101649cf8;
 extern const u64 g_unk_7101649d00;
 
-struct UnkEmmyLabTunable_l4f7570 {
-    u8 pad_0x0[0x284];
-    f32 volume;  // 0x284
-};
-extern UnkEmmyLabTunable_l4f7570 g_tunable_emmy_lab_ai_component;
+extern CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent g_tunable_emmy_lab_ai_component;
 
 struct UnkEmmyLabOwner_l4f7570 {
     u8 pad_0x0[0x218];
@@ -105,7 +102,8 @@ void fn_71004f7570(UnkEmmyLabAI_A2_b70* self, bool on) {
         self->field_0x2a710 = 0;
         if (UnkAudioVolumes_l71a398* audio = owner->audio) {
             mask.id = AllChannels_ovb0008();
-            fn_710071a398(audio, &mask.id, on ? g_tunable_emmy_lab_ai_component.volume : 1.0f, 1.0f);
+            f32 volume = on ? g_tunable_emmy_lab_ai_component.fSpeedBoosterAudioVolumeIncrease : 1.0f;
+            fn_710071a398(audio, &mask.id, volume, 1.0f);
         }
         if (self->mark.active)
             PlayTimeline_l4f7570(timeline, &g_unk_7101649ce8);

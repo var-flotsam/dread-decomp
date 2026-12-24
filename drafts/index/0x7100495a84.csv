@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100495a84,1452,drafts/game/CChozoWarriorGlaiveWalljumpAttack/CChozoWarriorGlaiveWalljumpAttack_OnActionEnd_l495a84.cpp,registers or order,98.3,6,laneb2,two places (jump and turn sends): the zero flags are stored between the address select and the hash load; and
