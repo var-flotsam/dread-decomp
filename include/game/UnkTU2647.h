@@ -18,3 +18,4 @@ extern u32 g_unk_710164c2d4[16];
 void fn_7101036fb8(void* value, const void* arg);
 void fn_71010396a8(char*);
 void fn_7101037664(UnkAudioPresetBank_b0192* self);
+u32 fn_7101037bac(char* p0);  // the preset's volume group

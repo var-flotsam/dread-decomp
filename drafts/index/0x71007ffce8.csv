@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007ffce8,3016,drafts/game/CAreaFXComponent/CAreaFXComponent_FitArea_l7ffce8.cpp,operations,59.4,305,lanea3,last text (59.4% by place; 97.1% opcodes in order): only two spots differ: the schedule of the first block (re

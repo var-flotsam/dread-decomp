@@ -3,20 +3,25 @@
 // plays the break effects, turns its collision off and stores the end point in the blackboard.
 // Names and layouts are placeholders.
 #include <math.h>
-#include <new>
 
-#include "base/math/Matrix44.h"
+#include "base/FixedVector.h"
+#include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "game/CAbilityShinespark.h"
+#include "game/CBeamBoxComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU54.h"
@@ -26,35 +31,15 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkXformNode.h"
+#include "game/behaviortree/CGoToWallFronPathAction.h"
 #include "game/logic/collision/CAABoxShape2D.h"
-#include "game_s2/WeakHandle.h"
+#include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-struct UnkTree;
-struct UnkShape;
-struct UnkMtx44;
-struct Vec2;
-bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
-
-void fn_71008635a4(UnkCollisionContainer* self, const CStrId* id, const u32* extra);
-
-struct UnkMagnetPathHolder_b52;
-struct UnkActor;
-UnkMagnetPathHolder_b52* fn_7100382150(UnkActor* actor);
-
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
-
-struct UnkBox2D {
-    f32 min_x, min_y, max_x, max_y;
-
-    UnkBox2D(f32 min_x_, f32 min_y_, f32 max_x_, f32 max_y_)
-        : min_x(min_x_), min_y(min_y_), max_x(max_x_), max_y(max_y_) {}
-};
+using base::math::CVector2D;
+using base::math::CVector3D;
 
 // The unit's data (its statics, merged into one block).
 struct UnkBeamBoxTU_l8ac5f0 {
@@ -64,19 +49,17 @@ struct UnkBeamBoxTU_l8ac5f0 {
     CStrId collision;   // 0x28
     UnkReflType type;   // 0x30, the component's class
 };
-extern UnkBeamBoxTU_l8ac5f0 g_unk_717272eb48 __attribute__((visibility("hidden")));
-extern UnkProperty g_unk_717272e168;
 
 // Timeline effects: the hit (one per kind of beam), the start of the slide and the break.
 extern u64 g_unk_710164afa8;
 extern u64 g_unk_710164afb0;
 extern u64 g_unk_710164afb8;
-extern u64 g_unk_710164afc0;
-extern u64 g_unk_710164afc8;
-extern u64 g_unk_710164afd0;
-extern u64 g_unk_710164af88;
-extern u64 g_unk_710164af90;
-extern u64 g_unk_710164af98;
+extern const u64 g_unk_710164afc0;
+extern const u64 g_unk_710164afc8;
+extern const u64 g_unk_710164afd0;
+extern const u64 g_unk_710164af88;
+extern const u64 g_unk_710164af90;
+extern const u64 g_unk_710164af98;
 
 static inline void PlayEffect(UnkTimelineComponent* timeline, const u64* id) {
     alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
@@ -90,7 +73,7 @@ struct UnkPathPoint_l8a77c4 {
     virtual void vf_0x10();
     virtual const f32* vf_0x18();  // the position
     virtual void vf_0x20();
-    virtual bool vf_0x28();  // whether it has points
+    virtual s32 vf_0x28();  // how many points it has
     virtual UnkPathPoint_l8a77c4* vf_0x30(s32 index);
 };
 
@@ -106,10 +89,7 @@ struct UnkBeamCollider_l8a77c4 {
     virtual s32 vf_0x18();  // the shape kind; 4 is a 2D box
     base::math::Matrix44 transform;  // 0x8
     u8 pad_0x48[0xa8 - 0x48];
-    f32 min_x;  // 0xa8
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
+    UnkBox2D box;  // 0xa8
 };
 
 struct UnkBeamCollisionObject_l8a77c4 {
@@ -123,62 +103,58 @@ struct UnkBeamShape_l8a77c4 {
     base::math::Matrix44 transform;  // 0x8
     u8 pad_0x48[0xc0 - 0x48];
 
-    void Update() { reinterpret_cast<void (*)(UnkBeamShape_l8a77c4*)>(vtable[0x80 / 8])(this); }
+    explicit UnkBeamShape_l8a77c4(const UnkBox2D* box) {
+        fn_7100d5e1f8(reinterpret_cast<UnkCollisionShape*>(this), box);
+    }
+    ~UnkBeamShape_l8a77c4() { fn_7100d5e2c8(reinterpret_cast<UnkCollisionShape*>(this)); }
+    void SetTransform(const base::math::Matrix44& m) {
+        base::math::CopyMatrix(&transform, m);
+        reinterpret_cast<void (*)(UnkBeamShape_l8a77c4*)>(vtable[0x80 / 8])(this);
+    }
 };
 
-struct UnkBeamHitVec_l8a77c4 {
+// A reference to a counted object, released when the count drops to zero.
+struct UnkHitRef_l8a77c4 {
+    base::RefCounted* ptr;
+
+    UnkHitRef_l8a77c4() : ptr(nullptr) {}
+    ~UnkHitRef_l8a77c4() {
+        if (base::RefCounted* p = ptr) {
+            if (--p->ref_count == 0)
+                p->Delete();
+        }
+    }
+};
+
+struct UnkHitVec_l8a77c4 {
     f32 x, y, z;
-    UnkBeamHitVec_l8a77c4() : x(0.0f), y(0.0f), z(0.0f) {}
+    UnkHitVec_l8a77c4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
 };
 
-static inline void ReleaseRef(UnkRefObject* p) {
-    if (p && --p->ref_count == 0)
-        p->vf_0x10();
-}
-
-struct __attribute__((packed)) UnkBeamHit_l8a77c4 {
-    UnkRefObject* object;
-    UnkRefObject* field_0x8;
+struct UnkBeamHit_l8a77c4 {
+    UnkHitRef_l8a77c4 object;
+    UnkHitRef_l8a77c4 field_0x8;
     s32 id;
-    UnkBeamHitVec_l8a77c4 point;  // 0x14
-    UnkBeamHitVec_l8a77c4 field_0x20;
-    UnkBeamHitVec_l8a77c4 normal;
+    UnkHitVec_l8a77c4 point;  // 0x14
+    UnkHitVec_l8a77c4 field_0x20;
+    UnkHitVec_l8a77c4 normal;
     u32 field_0x38;
     u32 field_0x3c;
     u32 field_0x40;
-    u32 pad_0x44;
 
     UnkBeamHit_l8a77c4()
-        : object(nullptr), field_0x8(nullptr), id(-1), field_0x38(0), field_0x3c(0), field_0x40(0) {}
+        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
+          field_0x3c(0), field_0x40(0) {}
 };
+static_assert(sizeof(UnkBeamHit_l8a77c4) == 0x48, "");
 
-// The hits of a collision query: up to eight after the count.
-struct __attribute__((packed)) UnkBeamHitList_l8a77c4 {
+// The hits of a collision query: up to eight.
+struct UnkBeamHitList_l8a77c4 {
     void** vtable;
-    u32 count;
-    u8 storage[8 * sizeof(UnkBeamHit_l8a77c4)];
+    base::FixedVector<UnkBeamHit_l8a77c4, 8> hits;
 
-    UnkBeamHit_l8a77c4* items() { return reinterpret_cast<UnkBeamHit_l8a77c4*>(storage); }
-
-    UnkBeamHitList_l8a77c4() {
-        vtable = g_unk_7101a23478 + 2;
-        count = 0;
-    }
-    ~UnkBeamHitList_l8a77c4() {
-        vtable = g_unk_7101a23478 + 2;
-        for (u64 i = 0; i < count; i++) {
-            ReleaseRef(items()[i].field_0x8);
-            ReleaseRef(items()[i].object);
-        }
-    }
-    // The first hit, added empty if there is none.
-    UnkBeamHit_l8a77c4& First() {
-        if (count == 0) {
-            new (&items()[0]) UnkBeamHit_l8a77c4();
-            count = 1;
-        }
-        return items()[0];
-    }
+    UnkBeamHitList_l8a77c4() { vtable = g_unk_7101a23478 + 2; }
+    ~UnkBeamHitList_l8a77c4() { vtable = g_unk_7101a23478 + 2; }
 };
 
 struct UnkBeamSource_l8a77c4 {
@@ -209,6 +185,8 @@ struct UnkBeamOwner_l8a77c4 {
     UnkCollisionContainer* collision;
     u8 pad_0x2a8[0x2e8 - 0x2a8];
     UnkTimelineComponent* timeline;
+
+    CVector3D Position() const { return CVector3D{xform.m[0][3], xform.m[1][3], xform.m[2][3]}; }
 };
 
 struct UnkBeamValue_l8a77c4 {
@@ -232,20 +210,42 @@ struct UnkBeamBoxComponent_l8a77c4 {
     bool field_0x438;
     bool active;  // 0x439
     bool broken;  // 0x43a
-    base::math::Vector3 slide;  // 0x43c
-    base::math::Vector3 start;  // 0x448
-    base::math::Vector3 end;    // 0x454
+    CVector3D slide;  // 0x43c
+    CVector3D start;  // 0x448
+    CVector3D end;    // 0x454
 };
 static_assert(__builtin_offsetof(UnkBeamBoxComponent_l8a77c4, end) == 0x454, "");
+
+// The index of `key`, or the count when it is not there.
+static inline u64 IndexOf(StringPoolEntry* const* keys, u32 count, const StringPoolEntry* key) {
+    for (u64 i = 0; i < count; i++) {
+        if (keys[i] == key)
+            return i;
+    }
+    return count;
+}
+
+// Stores a 2D point under `name` in a section of the blackboard.
+static inline void StorePoint(CBlackboard* blackboard, const CStrId& section, UnkPropertyName* name,
+                              CVector2D* point) {
+    if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
+        if (!blackboard->field_0xe8) {
+            UnkTypedValue v;
+            v.type = base::reflection::ValueType<CVector2D>();
+            v.value = point;
+            fn_7100332c80(s, name, &v);
+        }
+    }
+}
 
 static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
 // Plays the effect for the kind of beam that hit.
-static inline void PlayHitEffect(UnkTimelineComponent* timeline, UnkBeamHitMessage_l8a77c4* msg, const u64* a,
+static inline void PlayHitEffect(UnkTimelineComponent* timeline, const UnkBeamHitMessage_l8a77c4& msg, const u64* a,
                                  const u64* b, const u64* c) {
-    UnkBeamShot_l8a77c4* shot = msg->shot;
+    UnkBeamShot_l8a77c4* shot = msg.shot;
     if (shot->source->kind == 0x480772a0506c844aull)
         PlayEffect(timeline, a);
     if (shot->source->kind == 0xfb293e1e53cbdb25ull)
@@ -254,22 +254,25 @@ static inline void PlayHitEffect(UnkTimelineComponent* timeline, UnkBeamHitMessa
         PlayEffect(timeline, c);
 }
 
-bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, UnkBeamHitMessage_l8a77c4* msg) {
+// Whether a shot that may hit the box struck the collider named `part`.
+static inline bool HitsPart(const StringPoolEntry* collider, const StringPoolEntry* part, bool may_hit) {
+    return collider == part && may_hit;
+}
+
+bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, const UnkBeamHitMessage_l8a77c4& msg) {
     if (self->field_0x438 || self->broken || !self->active)
         return false;
-    if (!(msg->flags & self->mask))
+    if (!(msg.flags & self->mask))
         return false;
     UnkCollisionContainer* collision = self->owner->collision;
     if (!collision)
         return false;
-    if (!(*fn_7100864018(collision, msg->shot) == g_unk_717272eb48.light))
+    if (!HitsPart(fn_7100864018(collision, msg.shot)->data, g_unk_717272eb48.light.data, msg.field_0x94 & 0x20))
         return false;
-    if (!(msg->field_0x94 & 0x20))
-        return false;
-    if (Sign(self->owner->xform.GetMatrix().m[0]) != Sign(msg->direction))
+    if (Sign(self->owner->xform.GetMatrix().m[0]) != Sign(msg.direction))
         return false;
 
-    if (!(msg->flags & 0x400)) {
+    if (!(msg.flags & 0x400)) {
         UnkTimelineComponent* timeline = self->owner->timeline;
         if (!timeline)
             return false;
@@ -284,17 +287,16 @@ bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, UnkBeamHitMessage_l8a77c4*
         return false;
     }
 
-    self->start = self->owner->xform.GetTranslation();
+    CVector3D& start = self->start;
+    start = self->owner->Position();
     if (UnkPathHolder_l8a77c4* holder =
             reinterpret_cast<UnkPathHolder_l8a77c4*>(fn_7100382150(reinterpret_cast<UnkActor*>(self->owner)))) {
         UnkPathPoint_l8a77c4* path = &holder->path;
         if (path->vf_0x28()) {
             UnkPathPoint_l8a77c4* first = path->vf_0x30(0);
-            f32 x = self->start.x;
+            f32 x = start.x;
             f32 distance = fabsf(x - *first->vf_0x30(1)->vf_0x18());
-            self->end.x = self->start.x + self->slide.x * distance;
-            self->end.y = self->start.y + self->slide.y * distance;
-            self->end.z = self->start.z + self->slide.z * distance;
+            self->end = self->slide * distance + start;
         }
     }
 
@@ -302,37 +304,29 @@ bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, UnkBeamHitMessage_l8a77c4*
     if (tracker && tracker->field_0x820 && self->owner->collision) {
         UnkTree* tree = static_cast<UnkTree*>(tracker->field_0x820);
         if (UnkCollisionObject* object = fn_7100864194(self->owner->collision, &g_unk_717272eb48.collision)) {
-            base::math::CVector2D delta;
+            CVector2D delta;
             {
-                base::math::CVector3D offset;
-                offset.x = self->end.x - self->start.x;
-                offset.y = self->end.y - self->start.y;
-                offset.z = self->end.z - self->start.z;
+                const CVector3D offset = self->end - start;
                 fn_710007b430(&delta, &offset);
             }
             UnkBeamCollider_l8a77c4* collider =
                 reinterpret_cast<UnkBeamCollisionObject_l8a77c4*>(object)->collider;
-            UnkBeamCollider_l8a77c4* box = collider->vf_0x18() == 4 ? collider : nullptr;
-            f32 cx = (box->min_x + box->max_x) * 0.5f;
-            f32 cy = (box->min_y + box->max_y) * 0.5f;
-            UnkBeamShape_l8a77c4 shape;
-            {
-                UnkBox2D shrunk(cx + (box->min_x - cx) * 0.99f, cy + (box->min_y - cy) * 0.99f,
-                                cx + (box->max_x - cx) * 0.99f, cy + (box->max_y - cy) * 0.99f);
-                fn_7100d5e1f8(reinterpret_cast<UnkCollisionShape*>(&shape), &shrunk);
+            UnkBeamCollider_l8a77c4* shape = collider->vf_0x18() == 4 ? collider : nullptr;
+            const f32 cx = (shape->box.x0 + shape->box.x1) * 0.5f;
+            const f32 cy = (shape->box.y0 + shape->box.y1) * 0.5f;
+            const UnkBox2D shrunk{cx + (shape->box.x0 - cx) * 0.99f, cy + (shape->box.y0 - cy) * 0.99f,
+                                  cx + (shape->box.x1 - cx) * 0.99f, cy + (shape->box.y1 - cy) * 0.99f};
+            UnkBeamShape_l8a77c4 swept(&shrunk);
+            swept.SetTransform(shape->transform);
+            UnkBeamHitList_l8a77c4 found;
+            const UnkMatrix44_7100078c9c xf =
+                BuildTranslationMatrixFromVec3(reinterpret_cast<const base::math::Vector3&>(start));
+            if (SweepShapeAgainstCollisionTree(tree, 1, reinterpret_cast<UnkShape*>(&swept),
+                                               reinterpret_cast<const UnkMtx44*>(&xf),
+                                               reinterpret_cast<const Vec2*>(&delta), &found, false)) {
+                const f32 half_width = fabsf((shape->box.x0 + shape->box.x1) * 0.5f - shape->box.x0);
+                self->end.x = found.hits.At(0).point.x - half_width * self->slide.x;
             }
-            base::math::CopyMatrix(&shape.transform, box->transform);
-            shape.Update();
-            {
-                UnkBeamHitList_l8a77c4 hits;
-                UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(self->start);
-                if (SweepShapeAgainstCollisionTree(tree, 1, reinterpret_cast<UnkShape*>(&shape), reinterpret_cast<const UnkMtx44*>(&xf),
-                                  reinterpret_cast<const Vec2*>(&delta), &hits, false)) {
-                    f32 halfWidth = fabsf((box->min_x + box->max_x) * 0.5f - box->min_x);
-                    self->end.x = hits.First().point.x - halfWidth * self->slide.x;
-                }
-            }
-            fn_7100d5e2c8(reinterpret_cast<UnkCollisionShape*>(&shape));
         }
     }
 
@@ -366,20 +360,11 @@ bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, UnkBeamHitMessage_l8a77c4*
     CBlackboard* blackboard = &gm->field_0x968;
     {
         CStrId section = fn_7100de9c30(gm);
-        u64 index = 0;
-        while (index != self->count && self->keys[index] != g_unk_717272e168.name.data)
-            index++;
-        UnkBeamValue_l8a77c4* values = self->values;
-        base::math::CVector2D end;
-        fn_710007b430(&end, reinterpret_cast<const base::math::CVector3D*>(&self->end));
-        if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
-            if (!blackboard->field_0xe8) {
-                UnkTypedValue v;
-                v.type = base::reflection::ValueType<base::math::CVector2D>();
-                v.value = &end;
-                fn_7100332c80(s, &values[index].name, &v);
-            }
-        }
+        const u64 index = IndexOf(self->keys, self->count, g_unk_717272e168.name.data);
+        UnkPropertyName* name = &self->values[index].name;
+        CVector2D end;
+        fn_710007b430(&end, &self->end);
+        StorePoint(blackboard, section, name, &end);
     }
 
     if (void* switcher = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner))) {

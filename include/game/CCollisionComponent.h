@@ -60,3 +60,4 @@ UnkSonarBounds_la0fbd8 fn_71008653c0(void* object, s32 mask, u32 flags);
 void fn_71008633e0(UnkCollisionContainer* self, UnkCollisionNode_ovb0107* node, u32 flags);
 void fn_7100863730(void* collision, const base::global::CStrId* name, const u32* flags);
 void fn_7100864374(UnkCollisionContainer_l864374* self, u32 mask, base::global::CRntVector<UnkCollisionRecord_l864374*>* out, bool all);
+void fn_71008635a4(UnkCollisionContainer* collision, const base::global::CStrId* name, const u32* flags);

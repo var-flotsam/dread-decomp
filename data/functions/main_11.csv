@@ -1131,7 +1131,7 @@ address,size,name,name_source,subsystem,status
 0x71011442a0,156,fn_71011442a0,unknown,game/components?,O
 0x710114433c,1088,fn_710114433c,unknown,game/components?,O
 0x710114477c,736,fn_710114477c,unknown,game/components?,O
-0x7101144a5c,11788,fn_7101144a5c,unknown,game/components?,U
+0x7101144a5c,11788,fn_7101144a5c,unknown,game/components?,O
 0x7101147868,4868,CInventoryComponent_AppendSamusInventoryRecord,inferred,game/components?,O
 0x7101148b6c,1388,fn_7101148b6c,unknown,game/components?,O
 0x71011490d8,28,CInventoryComponent::refl_GetDynamicClass,reflection,game/components,O

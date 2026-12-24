@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710029e710,8048,drafts/game/UnkTU365/UnkTU365_BuildZones_l29e710.cpp,control flow,13.4,1723,lanea3,control flow: 4 branches and 3 jumps fewer than the original; two stack slots short (frame 0x580 vs 0x590); so

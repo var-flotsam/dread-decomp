@@ -6,6 +6,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
+struct UnkWaterPool1396;
 struct UnkCallbackSetElem_7101a33fa0;
 struct UnkCallbackSetVector_7101a33fa0;
 struct UnkFreezeList_ovb0106;
@@ -16,3 +17,4 @@ void fn_710090d00c(UnkCallbackSetVector_7101a33fa0* v, u32 n);
 void fn_710090d1bc(UnkCallbackSetVector_7101a33fa0* v, const UnkCallbackSetElem_7101a33fa0* value);
 void fn_710090d2f4(UnkCallbackSetVector_7101a33fa0* v, u32 size);  // Truncate.
 extern UnkPropertyEx<> g_unk_7172734660;
+f32 fn_7100909ca4(UnkWaterPool1396* self);

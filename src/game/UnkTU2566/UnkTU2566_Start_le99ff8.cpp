@@ -13,6 +13,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBreakableHintComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
+#include "game/CEnemyLifeComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CItemLifeComponent.h"
@@ -101,7 +102,6 @@ extern CType g_unk_71727cb7f0;
 extern CType g_unk_71727cbbe8;
 extern s32 g_unk_710164b8b4;
 extern u8 g_unk_71729cdad0[] __attribute__((visibility("hidden")));
-extern char g_unk_7172a09b98[];
 extern char g_unk_7172724df8[];
 extern char g_unk_717272be00[];
 extern UnkTileEventSet g_unk_7172795e08;

@@ -33,7 +33,6 @@ bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shap
                    u32 flags);
 
 // The names of the three colliders used in tunnels, and of the four that touch the target.
-extern const CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));
 extern const CStrId g_unk_71726e1fe0[4] __attribute__((visibility("hidden")));
 
 // A collider, as far as its collision mask is set here.

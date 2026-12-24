@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710036f938,3008,drafts/game/behaviortree/CSetAnimDependsOnDirAction/CSetAnimDependsOnDirAction_ChooseAnim_l36f938.cpp,registers or order,97.7,17,lanea3,the draft is attempt 7 (KIND order; 17 instructions): the three selects for the view direction come out z; y;

@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/CCollisionComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAutsharpAI_b0117.h"
 #include "game/UnkGameManager.h"
@@ -23,7 +24,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkCollisionContainer;
-void fn_71008635a4(void* collision, const CStrId* name, const u32* flags);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726bee48;       // the collider to switch to
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7101649264[];  // the query circle's source

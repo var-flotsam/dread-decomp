@@ -949,7 +949,7 @@ address,size,name,name_source,subsystem,status
 0x7100552e3c,168,fn_7100552e3c,unknown,game/ai?,O
 0x7100552ee4,44,fn_7100552ee4,unknown,game/ai?,O
 0x7100552f10,580,fn_7100552f10,unknown,unknown,O
-0x7100553154,3972,fn_7100553154,unknown,game/components?,U
+0x7100553154,3972,fn_7100553154,unknown,game/components?,O
 0x71005540d8,272,fn_71005540d8,unknown,ai/behaviortree?,O
 0x71005541e8,216,fn_71005541e8,unknown,unknown,O
 0x71005542c0,928,fn_71005542c0,unknown,game/components?,U

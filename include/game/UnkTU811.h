@@ -103,3 +103,4 @@ void fn_7100558bcc(UnkFarAI_l558bcc* self, UnkFarEntity_l558bcc* entity);
 struct UnkEmmyLabAI_A2_b70;
 // Writes the distance to the target, where one can be measured.
 bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
+extern const base::global::CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));

@@ -24,7 +24,6 @@ struct UnkBeamBoxTU_l8ac5f0 {
     UnkReflType type;   // 0x30, the component's class
 };
 
-extern UnkBeamBoxTU_l8ac5f0 g_unk_717272eb48 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_717272e160;
 extern void* g_unk_7101a7d6e0[];  // the property's vtable
 void fn_71008a9ab0(UnkProperty* p);

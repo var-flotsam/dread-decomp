@@ -8,7 +8,6 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
-#include "base/math/UnkSegment2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkModel.h"
 #include "game/UnkPlanktonEmitter_l808234.h"
@@ -53,20 +52,6 @@ static void SetWhite(CVector4D& colour) {
     colour.w = 1.0f;
 }
 
-// The segment an emitter starts with (game/UnkPlanktonEmitter_l808234.h).
-static inline UnkSegment2D* Segment(UnkPlanktonEmitter_l808234& emitter) {
-    return reinterpret_cast<UnkSegment2D*>(&emitter.field_0x0);
-}
-
-// A segment with no extent (field_0x14 is left unset, as in the original).
-static UnkSegment2D EmptySegment() {
-    UnkSegment2D segment;
-    segment.field_0x10 = -1.0f;
-    segment.start = {0.0f, 0.0f};
-    segment.end = {0.0f, 0.0f};
-    return segment;
-}
-
 void fn_710080d4a0(UnkPlanktonFX_l808234* self, f32 dt) {
     for (u32 i = 0; i < 10; ++i) {
         if (self->emitters.At(i).field_0x1c9) {
@@ -80,8 +65,8 @@ void fn_710080d4a0(UnkPlanktonFX_l808234* self, f32 dt) {
             } else {
                 self->fadeOutTimer = self->fadeOutTime;
                 self->emitters.At(i).field_0x1c9 = false;
-                UnkSegment2D empty = EmptySegment();
-                fn_7100125b44(Segment(self->emitters.At(i)), &empty);
+                UnkEmptySegment_l808234 empty;
+                fn_7100125b44(&self->emitters.At(i).segment, &empty);
                 self->emitters.At(i).field_0x1c4 = 0;
                 self->emitters.At(i).field_0x1c8 = false;
                 self->emitters.At(i).field_0x20 = 0;
@@ -143,18 +128,21 @@ void fn_710080d4a0(UnkPlanktonFX_l808234* self, f32 dt) {
                       UnkSceneSpan{colours.data, colours.count});
         fn_7100148178(Scene(self->model), self->toggle, UnkSceneSpan{indices.data, indices.count}, true);
 
-        UnkPlanktonInstance_b44a2* instance = Instance(self->model);
-        CVector3D ownerPosition = Position(self->owner);
-        CVector4D position = {ownerPosition.x, ownerPosition.y, ownerPosition.z, 1.0f};
-        Assign(instance->position, position);
-        if (instance->positionMaterial)
-            *instance->positionMaterial->params = position;
-
-        instance = Instance(self->model);
-        CVector4D intensity = {self->intensity, 0.0f, 0.0f, 1.0f};
-        Assign(instance->param, intensity);
-        if (instance->material)
-            *instance->material->params = intensity;
+        {
+            UnkPlanktonInstance_b44a2* instance = Instance(self->model);
+            CVector3D ownerPosition = Position(self->owner);
+            CVector4D position = {ownerPosition.x, ownerPosition.y, ownerPosition.z, 1.0f};
+            Assign(instance->position, position);
+            if (instance->positionMaterial)
+                *instance->positionMaterial->params = position;
+        }
+        {
+            UnkPlanktonInstance_b44a2* instance = Instance(self->model);
+            CVector4D intensity = {self->intensity, 0.0f, 0.0f, 1.0f};
+            Assign(instance->param, intensity);
+            if (instance->material)
+                *instance->material->params = intensity;
+        }
 
         fn_71001be430(Scene(self->model)->field_0x130, self->toggle, true);
         fn_7100149490(Scene(self->model), true);

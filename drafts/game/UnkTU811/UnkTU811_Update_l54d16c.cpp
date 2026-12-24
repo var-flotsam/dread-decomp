@@ -98,7 +98,6 @@ bool fn_7100550644(UnkEmmyAI_l54d16c* self, f32* distance, bool flag);
 void fn_7100566480(base::DeferredSet<base::DeferredCallback<u32>>* s, const u32* arg);
 void fn_710117a110(UnkMovementTarget_c4* target, const CStrId* id);
 
-extern const CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));  // the tunnel colliders' names
 extern const CStrId g_unk_71726e2008 __attribute__((visibility("hidden")));     // the look distance's parameter
 extern CStrId g_unk_71726e2090 __attribute__((visibility("hidden")));           // the grab's camera
 

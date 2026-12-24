@@ -955,7 +955,7 @@ address,size,name,name_source,subsystem,status
 0x710034f8d8,4,fn_710034f8d8,unknown,game/components?,O
 0x710034f8dc,88,fn_710034f8dc,unknown,game/components?,O
 0x710034f934,1616,fn_710034f934,unknown,game/components?,U
-0x710034ff84,3288,fn_710034ff84,unknown,game/components?,U
+0x710034ff84,3288,fn_710034ff84,unknown,game/components?,O
 0x7100350c5c,324,fn_7100350c5c,unknown,game/components?,O
 0x7100350da0,1404,fn_7100350da0,unknown,game/components?,O
 0x710035131c,320,fn_710035131c,unknown,game/components?,O

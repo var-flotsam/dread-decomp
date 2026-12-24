@@ -682,9 +682,9 @@ address,size,name,name_source,subsystem,status
 0x710071b39c,436,fn_710071b39c,unknown,game/components?,O
 0x710071b550,1432,fn_710071b550,unknown,game/components?,O
 0x710071bae8,1432,fn_710071bae8,unknown,game/components?,O
-0x710071c080,3112,fn_710071c080,unknown,game/components?,U
+0x710071c080,3112,fn_710071c080,unknown,game/components?,m
 0x710071cca8,372,fn_710071cca8,unknown,game/components?,O
-0x710071ce1c,3132,fn_710071ce1c,unknown,game/components?,U
+0x710071ce1c,3132,fn_710071ce1c,unknown,game/components?,O
 0x710071da58,852,fn_710071da58,unknown,game/components?,U
 0x710071ddac,536,fn_710071ddac,unknown,game/components?,U
 0x710071dfc4,696,fn_710071dfc4,unknown,game/components?,U
@@ -4830,7 +4830,7 @@ address,size,name,name_source,subsystem,status
 0x71007e1408,456,fn_71007e1408,unknown,game/components?,O
 0x71007e15d0,236,CCharClassEventScenarioComponent_ReadEventFinishedFromBlackboard,inferred,game/components?,O
 0x71007e16bc,116,fn_71007e16bc,unknown,game/components?,O
-0x71007e1730,4952,fn_71007e1730,unknown,game/components?,U
+0x71007e1730,4952,fn_71007e1730,unknown,game/components?,O
 0x71007e2a88,620,fn_71007e2a88,unknown,game/components?,O
 0x71007e2cf4,472,fn_71007e2cf4,unknown,game/components?,O
 0x71007e2ecc,1840,fn_71007e2ecc,unknown,game/components?,U

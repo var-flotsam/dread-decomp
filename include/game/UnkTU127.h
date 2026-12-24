@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
 #include "game/UnkXformNode.h"
+#include "base/math/Vector3.h"
 #include "types.h"
 
 struct UnkAnimEffect;
@@ -23,3 +24,4 @@ bool fn_71001436f4(UnkStruct_71001436f4* self, u32 a, const base::math::CVector4
 void fn_7100143578(UnkModel_ovb0032* self, const base::math::Vector3* translation);
 void fn_71001435f0(void* model, const base::math::Vector3* scale);
 void fn_7100143618(UnkAnimEffect* self, bool flag, f32 value);
+void fn_71001435b4(UnkModel_ovb0032* self, const base::math::Vector3* angle);

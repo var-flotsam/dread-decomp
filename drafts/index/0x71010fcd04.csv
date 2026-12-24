@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010fcd04,5680,drafts/game/UnkTU2702/UnkTU2702_PickLimit_l0fcd04.cpp,registers or order,99.4,8,lanea3,8 instructions: the s2/s5/s4 choice in the two normalised dot products of modes 3 and 5; the draft is attempt

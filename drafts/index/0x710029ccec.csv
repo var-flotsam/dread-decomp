@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710029ccec,6692,drafts/game/UnkTU365/UnkTU365_CollectRegions_l29ccec.cpp,control flow,20.7,1327,lanea3,close (opcodes 95% in order; calls and frame equal): the first tile edge is not read again after At(0) sets it

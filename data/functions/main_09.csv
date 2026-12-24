@@ -2519,7 +2519,7 @@ address,size,name,name_source,subsystem,status
 0x7100985e18,504,fn_7100985e18,unknown,unknown,O
 0x7100986010,1360,fn_7100986010,unknown,unknown,U
 0x7100986560,892,fn_7100986560,unknown,game/components?,O
-0x71009868dc,4128,fn_71009868dc,unknown,game/components?,U
+0x71009868dc,4128,fn_71009868dc,unknown,game/components?,O
 0x71009878fc,340,fn_71009878fc,unknown,engine/reflection?,O
 0x7100987a50,348,fn_7100987a50,unknown,engine/reflection?,O
 0x7100987bac,20,fn_7100987bac,unknown,unknown,O
