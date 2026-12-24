@@ -23,7 +23,6 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern const CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));
 extern void* g_unk_7101a48c48[];
 
 struct UnkScaledBoxShape2D;
