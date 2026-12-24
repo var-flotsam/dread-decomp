@@ -35,7 +35,7 @@ struct UnkGuiButtonFocus_ovb0000 {
     u8 pad_0x8[0x118];
     UnkGuiDisplayObject* parent;  // 0x120
     u8 pad_0x128[0x128];
-    bool tint_on_focus;  // 0x250
+    bool bDebugBehaviour;  // 0x250
     bool show_background_on_focus;  // 0x251
     u8 pad_0x252[0x26];
     UnkGuiDisplayObject* sprite;  // 0x278
@@ -59,7 +59,7 @@ static_assert(__builtin_offsetof(UnkGuiButtonFocus_ovb0000, alpha) == 0x28c, "la
 
 void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self) {
     fn_71011d9ab4(self);
-    if (self->tint_on_focus) {
+    if (self->bDebugBehaviour) {
         self->alpha = self->sprite->field_0xa0[3];
         UnkButtonColor_ovb0000 color(0.6f, 0.6f, 0.6f, 1.0f);
         self->SetColor(color);
@@ -75,7 +75,7 @@ void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self) {
 
 void fn_71011bf660(UnkGuiButtonFocus_ovb0000* self) {
     fn_71011cf630(self);
-    if (self->tint_on_focus) {
+    if (self->bDebugBehaviour) {
         UnkGuiDisplayObject* sprite = self->sprite;
         UnkButtonColor_ovb0000 color(0.4f, 0.4f, 0.4f, self->alpha);
         unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);

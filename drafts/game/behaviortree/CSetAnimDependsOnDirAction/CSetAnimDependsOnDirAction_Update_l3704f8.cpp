@@ -1,7 +1,7 @@
 // behaviortree::CSetAnimDependsOnDirAction's unit (tools/tu_map.py, unit 452): the node's update. With its flag
 // at +0x88 it plays the animation it names (as CSetAnimAction does, with a second name unless +0x1e1 is set);
-// otherwise it waits while the owner turns (its enemy movement in state 4, or its animation on a turn track)
-// and starts the turn (fn_710036f938) once it is done. Names and layouts are placeholders.
+// otherwise it waits while the owner is in a smart link (its enemy movement in state 4) or turns (its animation on
+// a turn track) and starts the turn (fn_710036f938) once it is done. Names and layouts are placeholders.
 #include "../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -47,15 +47,15 @@ struct UnkSetAnimDependsOnDir_l3704f8 {
     s32 number;  // 0x84
     bool play;   // 0x88
     u8 pad_0x89;
-    bool use_movement;  // 0x8a
+    bool bCheckInSmartlink;  // 0x8a
     u8 pad_0x8b;
     bool use_turn_track;  // 0x8c
     u8 pad_0x8d[0x1e1 - 0x8d];
-    bool keep_name;   // 0x1e1
-    bool turning;     // 0x1e2
-    bool waited;      // 0x1e3
+    bool keep_name;      // 0x1e1
+    bool in_smart_link;  // 0x1e2
+    bool turning;        // 0x1e3
 };
-static_assert(__builtin_offsetof(UnkSetAnimDependsOnDir_l3704f8, waited) == 0x1e3, "layout");
+static_assert(__builtin_offsetof(UnkSetAnimDependsOnDir_l3704f8, turning) == 0x1e3, "layout");
 
 // Signatures as other files declare them.
 struct UnkStringEqualsCondition_A2_b72;
@@ -77,9 +77,9 @@ static inline void* AsEnemyMovement(ReflectedObject* movement) {
     return movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
 }
 
-// Whether the action waits for the owner's enemy movement and that is turning (state 4).
-static inline bool IsMovementTurning(UnkSetAnimDependsOnDir_l3704f8* self, void* enemy) {
-    return self->use_movement && enemy && fn_71010cc3a4(enemy) == 4;
+// Whether the action checks for a smart link and the owner's enemy movement is in one (state 4).
+static inline bool IsInSmartLink(UnkSetAnimDependsOnDir_l3704f8* self, void* enemy) {
+    return self->bCheckInSmartlink && enemy && fn_71010cc3a4(enemy) == 4;
 }
 
 // Whether the action waits for the owner's animation and that is on a turn track.
@@ -118,15 +118,15 @@ u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
     UnkDirOwner_l3704f8* owner = self->owner;
     UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
     void* enemy = AsEnemyMovement(owner->movement);
-    if (!IsMovementTurning(self, enemy) && !IsOnTurnTrack(self, animation)) {
+    if (!IsInSmartLink(self, enemy) && !IsOnTurnTrack(self, animation)) {
+        self->in_smart_link = false;
         self->turning = false;
-        self->waited = false;
-    } else if (IsMovementTurning(self, enemy)) {
-        self->turning = true;
+    } else if (IsInSmartLink(self, enemy)) {
+        self->in_smart_link = true;
     } else {
-        self->waited = true;
+        self->turning = true;
     }
-    if (!self->turning && !self->waited)
+    if (!self->in_smart_link && !self->turning)
         fn_710036f938(self);
     return 2;
 }

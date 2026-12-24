@@ -1,5 +1,5 @@
 // CMorphBallLauncherComponent's unit (tools/tu_map.py, unit 1343): the per-frame update. While the launch
-// timer runs, the launched body (and, when the flag at +0x300 is set, the nearest target's) is eased from its
+// timer runs, the launched body (and, when the launcher is activated by hand, the nearest bomb's) is eased from its
 // start to above the launcher; then a delay timer fires a timeline event, a blend timer drives a track value
 // through a named curve, and when the last timer runs out the state machine is asked for state 4.
 // Names and layouts are placeholders.
@@ -92,7 +92,7 @@ struct UnkMorphBallLauncher_l887d0c {
     u8 pad_0x38[0x1d0];
     UnkLauncherMachine_l887d0c machine;  // 0x208
     u8 pad_0x2b8[0x48];
-    bool follow_target;  // 0x300
+    bool bManualActivation;  // 0x300
     u8 pad_0x301[0x7];
     UnkLauncherSettings_l887d0c* settings;  // 0x308
     UnkLauncherLink_l887d0c* link;          // 0x310
@@ -106,7 +106,7 @@ struct UnkMorphBallLauncher_l887d0c {
 };
 static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, machine) == 0x208, "layout");
 static_assert(__builtin_offsetof(UnkLauncherMachine_l887d0c, pending) == 0xa4, "layout");
-static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, follow_target) == 0x300, "layout");
+static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, bManualActivation) == 0x300, "layout");
 static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887d0c, target_start) == 0x33c, "layout");
 
 // Asks the machine for state `id`, switching to it now unless the machine is busy.
@@ -153,7 +153,7 @@ void fn_7100887d0c(UnkMorphBallLauncher_l887d0c* self, f32 dt) {
         const Vector3 body_end = GroundPosition_l887d0c(self->owner) + Up_l887d0c() * self->body_start.z;
         const Vector3 body_position = Lerp_l887d0c(self->body_start, body_end, t);
         self->link->actor->SetPosition(body_position, true);
-        if (self->follow_target) {
+        if (self->bManualActivation) {
             WeakHandle* target = self->target;
             if (!target || !target->target) {
                 ReflectedObject* nearest =

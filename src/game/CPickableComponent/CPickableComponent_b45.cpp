@@ -8,7 +8,7 @@
 
 struct UnkPickableDef_b45a2 {
     u8 pad_0x0[0x60];
-    base::global::StringPoolEntry* name;
+    base::global::StringPoolEntry* sOnPickCaption;
 };
 
 struct UnkPickableEntry_b45a2 {
@@ -19,14 +19,14 @@ struct UnkPickableEntry_b45a2 {
 
 struct UnkPickableComponent_b45a2 {
     u8 pad_0x0[0x40];
-    u8 block[0x50];
+    u8 on_picked_up_callback[0x50];
     UnkPickableDef_b45a2* def;  // 0x90
 };
 
 void CPickableComponent_SendOnPickCaption(UnkPickableComponent_b45a2* self) {
-    base::global::StringPoolEntry** name = &self->def->name;
-    if (*name != &g_string_pool->empty) {
+    base::global::StringPoolEntry** text = &self->def->sOnPickCaption;
+    if (*text != &g_string_pool->empty) {
         auto* entry = static_cast<UnkPickableEntry_b45a2*>(g_unk_7101d47310->field_0x2258);
-        fn_7100b5fd6c(entry ? entry->object : nullptr, name, self->block, true, false);
+        fn_7100b5fd6c(entry ? entry->object : nullptr, text, self->on_picked_up_callback, true, false);
     }
 }

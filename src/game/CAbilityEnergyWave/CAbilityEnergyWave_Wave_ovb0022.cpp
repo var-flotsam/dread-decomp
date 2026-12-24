@@ -49,7 +49,7 @@ struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
-void fn_7100301600(void* self, u64 hash, bool on, UnkObject* world);
+void fn_7100301600(void* self, u64 hash, bool fade_out, UnkObject* world);
 
 struct UnkEnergyWavePlayer2_ovb22 {
     u8 pad_0x0[0x1e0];
@@ -119,7 +119,7 @@ void fn_7100305a24(CAbilityEnergyWave* self, UnkEnergyWaveGun* gun) {
 }
 
 // Ends the wave: the script event (unless `reason` is 2), the local gun reset to the id at +0x3a8, the
-// stop, and both effects (+0x390, +0x398) turned on in the world behind the manager's +0x29a0.
+// stop, and both effects (+0x390, +0x398) faded out in the world behind the manager's +0x29a0.
 void CAbilityEnergyWave_EndAndNotifyScript(CAbilityEnergyWave* self, s32 reason) {
     fn_71002fa068(reinterpret_cast<UnkSmLockon_A1_b64*>(self), reason);
     if (reason != 2) {

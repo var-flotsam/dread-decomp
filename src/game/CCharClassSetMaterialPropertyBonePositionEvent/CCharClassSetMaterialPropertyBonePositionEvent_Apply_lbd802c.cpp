@@ -1,7 +1,7 @@
 // CCharClassSetMaterialPropertyBonePositionEvent's unit (tools/tu_map.py unit 1854): finds the target actor
-// (the event's own when it names none), reads the named bone's position and writes it, with two weights, into
-// the target's material table: the entry of the one named material, or of every material of the part. Names
-// and layouts are placeholders.
+// (the event's own when it names none), reads the named bone's position and writes it, with the event's source and
+// target alpha, into the target's material table: the entry of the one named material, or of every material of the
+// part. Names and layouts are placeholders.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -96,7 +96,7 @@ struct UnkBonePositionEvent_lbd802c {
     u32 field_0x34;
     f32 field_0x38;  // the first value's w
     f32 field_0x3c;  // the second value's w
-    f32 weight;      // 0x40
+    f32 fTime;       // 0x40
     bool field_0x44;
 };
 
@@ -195,9 +195,10 @@ void fn_7100bd802c(UnkBonePositionEvent_lbd802c* self, UnkActorRef_lbd802c* ref)
         for (u32 i = 0; i < count; ++i) {
             if (!IsEmpty_lbd802c(self->part))
                 fn_7100926874(table, UnkMaterialKey_lbd802c(self->part, i), self->field_0x30, from, to, self->field_0x34, 0,
-                              self->weight);
+                              self->fTime);
             else
-                fn_7100926874(table, UnkMaterialKey_lbd802c(i), self->field_0x30, from, to, self->field_0x34, 0, self->weight);
+                fn_7100926874(table, UnkMaterialKey_lbd802c(i), self->field_0x30, from, to,
+                              self->field_0x34, 0, self->fTime);
         }
     } else {
         u32 index = -1;
@@ -213,8 +214,9 @@ void fn_7100bd802c(UnkBonePositionEvent_lbd802c* self, UnkActorRef_lbd802c* ref)
         GetSlotColour_lbd802c(shape, index, self->field_0x30, &colour, self->field_0x34);
         if (!IsEmpty_lbd802c(self->part))
             fn_7100926874(table, UnkMaterialKey_lbd802c(self->part, index), self->field_0x30, to, to, self->field_0x34, 0,
-                          self->weight);
+                          self->fTime);
         else
-            fn_7100926874(table, UnkMaterialKey_lbd802c(index), self->field_0x30, to, to, self->field_0x34, 0, self->weight);
+            fn_7100926874(table, UnkMaterialKey_lbd802c(index), self->field_0x30, to, to,
+                          self->field_0x34, 0, self->fTime);
     }
 }

@@ -33,15 +33,15 @@ struct UnkWasImpacted_ovb0121 {
     u8 pad_0x0[0x18];
     UnkImpactActor_ovb0121* actor;  // 0x18
     u8 pad_0x20[0x38 - 0x20];
-    f32 max_time;      // 0x38
-    bool from_front;   // 0x3c
+    f32 max_time;                // 0x38
+    bool bCheckTargetInTheBack;  // 0x3c
 };
 
 static inline bool Blocked(UnkImpactShield_ovb0121* obj) {
     return obj->vtbl->vf_0x170(obj);
 }
 
-static inline bool Facing(UnkWasImpacted_ovb0121* self) {
+static inline bool IsTargetInTheBack(UnkWasImpacted_ovb0121* self) {
     auto* target = reinterpret_cast<UnkImpactActor_ovb0121*>(
         fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)));
     base::math::Vector3 angle = self->actor->xform.GetAngle();
@@ -60,9 +60,9 @@ bool CWasImpacted_CheckImpactedWithinTime(UnkWasImpacted_ovb0121* self) {
         f32 last = actor->ai->last_impact;
         if (last != -1.0f) {
             bool result = last < self->max_time;
-            if (self->from_front && last < self->max_time) {
+            if (self->bCheckTargetInTheBack && last < self->max_time) {
                 UnkImpactShield_ovb0121* shield = actor->field_0x218;
-                result = shield && !Blocked(shield) && Facing(self);
+                result = shield && !Blocked(shield) && IsTargetInTheBack(self);
             }
             return result;
         }

@@ -1,5 +1,5 @@
-// GUI::CList unit (tools/tu_map.py unit 2759): "right" pressed on the list. A list that sends its input
-// on raises a kind-0x11 event naming the selected entry and "Right"; otherwise the selected button steps
+// GUI::CList unit (tools/tu_map.py unit 2759): "right" pressed on the list. A list with bDebugBehaviour set
+// raises a kind-0x11 event naming the selected entry and "Right"; otherwise the selected button steps
 // its label. Names and layouts are placeholders.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
@@ -50,7 +50,7 @@ struct UnkList_l201054 {
     s32 selected;  // 0x244
     s32 previous;  // 0x248
     u8 pad_0x24c[0x14];
-    bool sendsInput;  // 0x260
+    bool bDebugBehaviour;  // 0x260
 
     UnkListLink_l201054* LinkAt(u32 index) {
         UnkListLink_l201054* link = head;
@@ -59,7 +59,7 @@ struct UnkList_l201054 {
         return link;
     }
 };
-static_assert(__builtin_offsetof(UnkList_l201054, sendsInput) == 0x260, "sendsInput");
+static_assert(__builtin_offsetof(UnkList_l201054, bDebugBehaviour) == 0x260, "bDebugBehaviour");
 
 struct UnkGuiEventData_ovb0182;
 struct UnkButtonLabels_l1c06a4;
@@ -84,7 +84,7 @@ void fn_7101201054(UnkList_l201054* self) {
     if (self->selected < 0)
         self->selected = 0;
     UnkListButton_l201054* button = AsButton(self->LinkAt(self->selected)->item);
-    if (self->sendsInput) {
+    if (self->bDebugBehaviour) {
         PropertyBag bag;
         fn_710050e4dc(&bag, GameManagerIdTable().field_0x1f60, Text(button->name));
         {

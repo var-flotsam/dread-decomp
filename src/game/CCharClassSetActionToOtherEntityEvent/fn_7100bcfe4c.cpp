@@ -17,7 +17,7 @@ struct UnkOtherActionActor {
     u8 pad_0x0[0x220];
     void* animation;  // 0x220
     u8 pad_0x228[0x30];
-    UnkActionTimeline* timeline;  // 0x258
+    UnkActionTimeline* attack;  // 0x258
 };
 
 struct UnkActionValue_b0265 {
@@ -36,7 +36,7 @@ struct UnkSetActionToOtherEntityEvent {
     bool flag;                  // 0x18
     s32 value;                  // 0x1c
     CStrId action;              // 0x20
-    bool direct;                // 0x28
+    bool bIsAttack;             // 0x28
     f32 chance;                 // 0x2c
 };
 
@@ -44,8 +44,8 @@ static inline f32 Random(f32 lo, f32 hi) {
     return lo + (f32)((rand() & 0x7fff) * (1.0 / 32767.0)) * (hi - lo);
 }
 
-static inline bool DirectTimeline(UnkOtherActionActor& actor, UnkSetActionToOtherEntityEvent& event) {
-    return actor.timeline && event.direct;
+static inline bool IsAttackOnActor(UnkOtherActionActor& actor, UnkSetActionToOtherEntityEvent& event) {
+    return actor.attack && event.bIsAttack;
 }
 
 void CCharClassSetActionToOtherEntityEvent_ApplyActionToEntityWithProbability(UnkSetActionToOtherEntityEvent* self) {
@@ -67,8 +67,8 @@ void CCharClassSetActionToOtherEntityEvent_ApplyActionToEntityWithProbability(Un
         return;
     if (self->chance < 1.0f && !(Random(0.0f, 1.0f) <= self->chance))
         return;
-    if (DirectTimeline(*actor, *self)) {
-        fn_7101137a38(actor->timeline, &self->action, self->flag, self->value, -1.0f);
+    if (IsAttackOnActor(*actor, *self)) {
+        fn_7101137a38(actor->attack, &self->action, self->flag, self->value, -1.0f);
         return;
     }
     if (void* animation = actor->animation) {

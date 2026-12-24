@@ -29,8 +29,8 @@ struct UnkFollowPathRequest_l3dc89c {
     UnkRequestPath path;  // 0x38
     UnkRequestValue<u32> path_index;  // 0x44
     UnkRequestValue<f32> field_0x4c;
-    UnkRequestValue<f32> min_distance;  // 0x54
-    UnkRequestValue<f32> max_distance;  // 0x5c
+    UnkRequestValue<f32> hare_distance;  // 0x54
+    UnkRequestValue<f32> acceleration;   // 0x5c
     UnkRequestValue<f32> field_0x64;
     UnkRequestValue<f32> field_0x6c;
     UnkRequestValue<f32> field_0x74;
@@ -64,8 +64,8 @@ struct UnkFollowPathRequest_l3dc89c {
         path.has = false;
         path_index.has = false;
         field_0x4c.has = false;
-        min_distance.has = false;
-        max_distance.has = false;
+        hare_distance.has = false;
+        acceleration.has = false;
         field_0x64.has = false;
         field_0x6c.has = false;
         field_0x74.has = false;
@@ -226,12 +226,12 @@ struct UnkBatalloonGoToTarget_l3dc89c {
     u8 pad_0x0[0x18];
     UnkBatalloonOwner_l3dc89c* owner;  // 0x18
     u8 pad_0x20[0xc];
-    f32 max_distance;  // 0x2c
-    f32 speed;         // 0x30
-    f32 min_distance;  // 0x34
+    f32 fAcceleration;  // 0x2c
+    f32 speed;          // 0x30
+    f32 fHareDistance;  // 0x34
     bool field_0x38;
     bool field_0x39;
-    bool by_movement;  // 0x3a: a kind-4 request
+    bool by_movement;   // 0x3a: a kind-4 request
     u8 pad_0x3b[0x1];
     bool keep_direction;  // 0x3c
     u8 pad_0x3d[0x3];
@@ -274,7 +274,7 @@ bool fn_71003dc89c(UnkBatalloonGoToTarget_l3dc89c* self) {
                 self->callback.context = self;
                 self->callback.function = reinterpret_cast<void*>(fn_71003dd2b8);
                 request.speed.Set(self->speed);
-                request.max_distance.Set(self->max_distance);
+                request.acceleration.Set(self->fAcceleration);
                 request.field_0x139 = true;
                 request.has_0x139 = true;
                 request.field_0x13b = true;
@@ -283,8 +283,8 @@ bool fn_71003dc89c(UnkBatalloonGoToTarget_l3dc89c* self) {
                 request.has_0x148 = true;
                 request.field_0x140 = movement_class->field_0x13c;
                 request.has_0x140 = true;
-                request.min_distance.Set(self->min_distance);
-                request.field_0x164 = self->min_distance;
+                request.hare_distance.Set(self->fHareDistance);
+                request.field_0x164 = self->fHareDistance;
                 request.has_0x164 = true;
                 request.field_0x93.Set(self->field_0x39);
                 request.field_0x129 = false;
@@ -300,8 +300,8 @@ bool fn_71003dc89c(UnkBatalloonGoToTarget_l3dc89c* self) {
                 request.path.Set(reinterpret_cast<u64>(self->path));
                 request.path_index.Set(self->path_index);
                 request.speed.Set(self->speed);
-                request.min_distance.Set(self->min_distance);
-                request.max_distance.Set(self->max_distance);
+                request.hare_distance.Set(self->fHareDistance);
+                request.acceleration.Set(self->fAcceleration);
                 request.field_0x101.Set(self->field_0x38);
                 if (self->keep_direction)
                     SetVector(request.direction, movement->direction);

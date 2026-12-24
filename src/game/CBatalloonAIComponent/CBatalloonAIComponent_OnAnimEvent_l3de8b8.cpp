@@ -1,6 +1,7 @@
-// CBatalloonAIComponent's unit: answers an animation event. Events 6 and 12 clear the sync state; event 11
+// CBatalloonAIComponent's unit: answers an animation event. Events 6 and 12 clear the call state; event 11
 // sends a request to the animation and, when it is taken, gives every other Batalloon of the spawn group that is
-// not already in sync a random delay and marks it synced. Names and layouts are placeholders.
+// not already receiving or making a call a random delay and marks it as receiving the call. Names and layouts are
+// placeholders.
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"
@@ -61,9 +62,9 @@ struct UnkBatalloonAI_l3de8b8 {
     u8 pad_0x15d1[0x130ff];
     UnkBatalloonTunables_l3de8b8* tunables;  // 0x146d0
     u8 pad_0x146d8;
-    u8 synced;  // 0x146d9
+    u8 bReceivingCall;  // 0x146d9
     u8 pad_0x146da[2];
-    f32 delay;  // 0x146dc
+    f32 delay;          // 0x146dc
     u8 field_0x146e0;
 };
 static_assert(__builtin_offsetof(UnkBatalloonAI_l3de8b8, field_0x15d0) == 0x15d0, "");
@@ -91,13 +92,13 @@ static inline bool IsBatalloonAI(UnkBatalloonAI_l3de8b8* ai) {
     return fn_710009d50c(type, reinterpret_cast<const CType*>(g_unk_71726c0118));
 }
 
-// Whether the Batalloon is synced already or plays animation kind `kind`.
-inline bool IsSyncSource_l3de8b8(UnkBatalloonAI_l3de8b8* ai, u32 kind) {
-    const u8 synced = ai->synced;
+// Whether the Batalloon is receiving a call already or plays animation kind `kind`.
+inline bool IsInCall_l3de8b8(UnkBatalloonAI_l3de8b8* ai, u32 kind) {
+    const u8 receiving_call = ai->bReceivingCall;
     UnkTakumakuComponent* animation = ai->owner->animation;
-    if (synced != 1 && animation)
+    if (receiving_call != 1 && animation)
         return fn_7101178e6c(animation, kind);
-    return synced == 1;
+    return receiving_call == 1;
 }
 
 // Sends a request with mode 0 under the hash through the caller's two arguments; whether it was taken.
@@ -145,7 +146,7 @@ void fn_71003de8b8(UnkBatalloonAI_l3de8b8* self, s32 event) {
         break;
     case 12:
     case 6:
-        self->synced = 0;
+        self->bReceivingCall = 0;
         self->delay = 0.0f;
         self->field_0x146e0 = 0;
         return;
@@ -179,7 +180,7 @@ void fn_71003de8b8(UnkBatalloonAI_l3de8b8* self, s32 event) {
         UnkBatalloonAI_l3de8b8* other = IsBatalloonAI(component) ? component : nullptr;
         if (other == self || !other)
             continue;
-        if (IsSyncSource_l3de8b8(other, 11))
+        if (IsInCall_l3de8b8(other, 11))
             continue;
 
         f32 delay = self->tunables->delay;
@@ -197,7 +198,7 @@ void fn_71003de8b8(UnkBatalloonAI_l3de8b8* self, s32 event) {
         }
         other->delay = delay + RandomRange(tunables->randMin, tunables->randMax);
         if (other->delay > 0.001f) {
-            other->synced = 1;
+            other->bReceivingCall = 1;
             other->field_0x146e0 = 1;
         }
     }

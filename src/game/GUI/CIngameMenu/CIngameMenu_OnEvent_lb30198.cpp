@@ -36,7 +36,7 @@ struct UnkIngameMenu_lb30198 {
     };
     VTable* vtable;
     u8 unk_0x8[0x179];
-    bool active;  // 0x181
+    bool Focusable;  // 0x181
     u8 unk_0x182[0x15a];
     bool field_0x2dc;
     u8 unk_0x2dd[0x3];
@@ -58,7 +58,7 @@ static inline UnkStateOwner* Owner(UnkIngameMenu_lb30198* self) {
 }
 
 void CIngameMenu_DispatchGuiEvent(UnkIngameMenu_lb30198* self, UnkMenuEvent_lb30198* ev) {
-    if (ev->handled || !self->active || ev->field_0x20 == 1)
+    if (ev->handled || !self->Focusable || ev->field_0x20 == 1)
         return;
 
     switch (ev->kind) {

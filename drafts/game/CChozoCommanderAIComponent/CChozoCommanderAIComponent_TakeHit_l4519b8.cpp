@@ -1,5 +1,6 @@
-// CChozoCommanderAIComponent unit (665): the damage handler. It restarts the player's entry while grabbing, soaks
-// hits while shielded, else scales and caps the damage and may start the stage change. Names are placeholders.
+// CChozoCommanderAIComponent unit (665): the damage handler. It restarts the player's entry in the ultimate grab's
+// test mode, soaks hits while shielded, else scales and caps the damage and may start the stage change. Names are
+// placeholders.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -96,16 +97,16 @@ struct UnkCommanderAI_l4519b8 {
     u8 pad_0x149a8[0x728];
     u8 entry_0x150d0[0x720];
     u8 entry_0x157f0[0x508];
-    f32 soaked;     // 0x15cf8
-    bool shielded;  // 0x15cfc
+    f32 soaked;                  // 0x15cf8
+    bool shielded;               // 0x15cfc
     u8 pad_0x15cfd[0x3];
     f32 field_0x15d00;
     u8 pad_0x15d04;
-    bool can_soak;  // 0x15d05
+    bool can_soak;               // 0x15d05
     u8 pad_0x15d06[0xe];
     f32 field_0x15d14;
     u8 pad_0x15d18[0x58];
-    bool grabbing;  // 0x15d70
+    bool bUltimateGrabTestMode;  // 0x15d70
     u8 pad_0x15d71[0x147];
     bool may_switch;  // 0x15eb8
     bool switched;    // 0x15eb9
@@ -115,7 +116,7 @@ struct UnkCommanderAI_l4519b8 {
 };
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, char_class) == 0x149a0, "");
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, entry_0x157f0) == 0x157f0, "");
-static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, grabbing) == 0x15d70, "");
+static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, bUltimateGrabTestMode) == 0x15d70, "");
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, hit_pos) == 0x15ee8, "");
 
 static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
@@ -138,7 +139,7 @@ static inline base::math::Vector3 TransformPoint(const base::math::Matrix44& m, 
 }
 
 u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
-    if (self->grabbing) {
+    if (self->bUltimateGrabTestMode) {
         UnkCommanderPlayer_l4519b8* player = self->owner->player;
         // The player's entry is read before the player is checked, as in the original.
         base::reflection::ReflectedObject* current = player->current;

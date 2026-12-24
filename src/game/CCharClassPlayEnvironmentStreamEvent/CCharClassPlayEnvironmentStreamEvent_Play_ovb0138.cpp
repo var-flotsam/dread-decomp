@@ -1,5 +1,5 @@
 // CCharClassPlayEnvironmentStreamEvent's unit (tools/tu_map.py): playing the event. A sound
-// description (group 5) takes the event's stream path (+0x10), volume (+0xc), direction (+0x18) and
+// description (group 5) takes the event's stream path (+0x10), volume (+0xc), loop flag (+0x18) and
 // the word at +0x1c, and goes to the sound system (g_unk_7101d4d820, fn_7100108620). Names and
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
@@ -49,7 +49,7 @@ struct UnkStreamDesc_ovb0138 {
     s32 group;
     UnkStreamPath_ovb0138 path;  // 0x8
     UnkStreamName_ovb0138 name;  // 0x10
-    s32 direction;               // 0x18
+    s32 loop_count;              // 0x18
     u32 field_0x1c;
     u32 field_0x20;
     u32 variant;                 // 0x24
@@ -61,7 +61,7 @@ struct UnkStreamDesc_ovb0138 {
 
     UnkStreamDesc_ovb0138()
         : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty()),
-          direction(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
+          loop_count(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
 };
 
@@ -74,7 +74,7 @@ struct UnkPlayEnvironmentStreamEvent_ovb0138 {
     u8 pad_0x0[0xc];
     f32 volume;                   // 0xc
     UnkPathMember_ovb0138 path;  // 0x10
-    bool reverse;                 // 0x18
+    bool bLoop;  // 0x18
     f32 fFadeInTime;
 };
 
@@ -83,7 +83,7 @@ void fn_7100cca4b8(UnkPlayEnvironmentStreamEvent_ovb0138* self) {
     desc.group = 5;
     desc.path = self->path;
     desc.volume = self->volume;
-    desc.direction = self->reverse ? -1 : 1;
+    desc.loop_count = self->bLoop ? -1 : 1;
     desc.field_0x30 = self->fFadeInTime;
     CSoundSystem_PlayOrRestartSound(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820), reinterpret_cast<UnkSoundDesc_ovb0074*>(&desc));
 }

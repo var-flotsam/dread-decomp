@@ -1,6 +1,6 @@
 // CCameraCtrl (tools/tu_map.py unit 2693; the name from reflection): the camera controller's destructor
 // body (fn_71010ed260), its set-up from a target, a name and a pose (fn_71010ed5d4), the actor it follows
-// (fn_71010ed7e8), the reset that calls the script function named at +0xd0 (fn_71010edd64), the pose
+// (fn_71010ed7e8), the unpossess step that calls the script function named at +0xd0 (fn_71010edd64), the pose
 // snapshot (fn_71010ee0f8) and a distance factor towards the player (fn_71010ee560). Names and layouts
 // are placeholders.
 #include "base/global/CRntVector.h"
@@ -94,7 +94,7 @@ struct UnkCameraCtrl_ovb0049 {
     f32 interp_speed;
     f32 target_interp_speed;
     CStrId sLuaCallbackOnPossess;
-    CStrId on_reset;  // 0xd0, the script function called with the controller
+    CStrId sLuaCallbackOnUnPossess;  // 0xd0, the script function called with the controller
     UnkCameraLists_ovb0049 field_0xd8;
     UnkCameraLists_ovb0049 field_0x158;  // the controller is told to it (fn_71010eea84)
 
@@ -112,7 +112,7 @@ struct UnkCameraCtrl_ovb0049 {
     }
 };
 static_assert(__builtin_offsetof(UnkCameraCtrl_ovb0049, handle) == 0xb0, "layout");
-static_assert(__builtin_offsetof(UnkCameraCtrl_ovb0049, on_reset) == 0xd0, "layout");
+static_assert(__builtin_offsetof(UnkCameraCtrl_ovb0049, sLuaCallbackOnUnPossess) == 0xd0, "layout");
 static_assert(__builtin_offsetof(UnkCameraCtrl_ovb0049, field_0x158) == 0x158, "layout");
 
 void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
@@ -126,11 +126,11 @@ void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
     self->vf_0x90();
     UnkCameraCtrl_ovb0049* ctrl = self;
     fn_71010eea84(&self->field_0x158, &ctrl);
-    if (self->on_reset.data != &g_string_pool->empty) {
-        reinterpret_cast<UnkStringEntry_ovb0049*>(self->on_reset.data)->readers++;
-        const char* name = reinterpret_cast<UnkStringEntry_ovb0049*>(self->on_reset.data)->text;
+    if (self->sLuaCallbackOnUnPossess.data != &g_string_pool->empty) {
+        reinterpret_cast<UnkStringEntry_ovb0049*>(self->sLuaCallbackOnUnPossess.data)->readers++;
+        const char* name = reinterpret_cast<UnkStringEntry_ovb0049*>(self->sLuaCallbackOnUnPossess.data)->text;
         fn_7100000790(name ? name : g_empty_text, "o", self);
-        self->on_reset = base::global::CStrId::Empty();
+        self->sLuaCallbackOnUnPossess = base::global::CStrId::Empty();
     }
     if (reinterpret_cast<UnkCameraTarget_ovb0049*>(self->handle->target)->field_0xc40 > 0.0f)
         fn_71010e6470(self->Target(), self, true, self->interp_speed, -1.0f);
@@ -219,7 +219,7 @@ void fn_71010ed3b4(void* member);
 void fn_71010ed260(UnkCameraCtrl_ovb0049* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb1720 + 0x10);
     fn_71010ed3b4(&self->field_0xd8);
-    ReleaseId(&self->on_reset);
+    ReleaseId(&self->sLuaCallbackOnUnPossess);
     ReleaseId(&self->sLuaCallbackOnPossess);
     ReleaseRef(self->follow);
     ReleaseRef(self->handle);

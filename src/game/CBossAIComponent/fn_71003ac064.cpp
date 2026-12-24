@@ -42,12 +42,12 @@ struct UnkBossAI_l3ac064 {
     base::global::CRntVector<void*> field_0x146c8;
     CStrId landmark_id_0;                         // 0x146f0
     CStrId landmark_id_1;
-    f32 height_tolerance;                         // 0x14700
+    f32 fArenaLimitDist;                          // 0x14700
     bool landmark_found_0;                        // 0x14704
     base::math::CVector3D landmark_pos_0;
     bool landmark_found_1;
     base::math::CVector3D landmark_pos_1;
-    f32 near_height_time;                         // 0x14724
+    f32 near_limit_time;                          // 0x14724
     UnkBossCallbackSet_l3ac064 callbacks_a[3];    // 0x14728
     bool field_0x147e8;
     bool field_0x147e9;
@@ -75,7 +75,7 @@ struct UnkBossAI_l3ac064 {
     UnkBossCallbackSet_l3ac064 callbacks_c;    // 0x14958
     bool bSaveGameOnAfterDead;
 };
-static_assert(__builtin_offsetof(UnkBossAI_l3ac064, near_height_time) == 0x14724, "layout");
+static_assert(__builtin_offsetof(UnkBossAI_l3ac064, near_limit_time) == 0x14724, "layout");
 static_assert(__builtin_offsetof(UnkBossAI_l3ac064, field_0x14808) == 0x14808, "layout");
 static_assert(__builtin_offsetof(UnkBossAI_l3ac064, life_bar) == 0x148f0, "layout");
 static_assert(__builtin_offsetof(UnkBossAI_l3ac064, bSaveGameOnAfterDead) == 0x14998, "layout");
@@ -86,12 +86,12 @@ void fn_71003ac064(UnkBossAI_l3ac064* self) {
     new (&self->field_0x146c8) base::global::CRntVector<void*>(0xf);
     new (&self->landmark_id_0) CStrId(g_empty_text, true);
     new (&self->landmark_id_1) CStrId(g_empty_text, true);
-    self->height_tolerance = 0.0f;
+    self->fArenaLimitDist = 0.0f;
     self->landmark_found_0 = false;
     self->landmark_pos_0 = {};
     self->landmark_found_1 = false;
     self->landmark_pos_1 = {};
-    self->near_height_time = 0.0f;
+    self->near_limit_time = 0.0f;
     new (&self->callbacks_a[0]) UnkBossCallbackSet_l3ac064;
     new (&self->callbacks_a[1]) UnkBossCallbackSet_l3ac064;
     new (&self->callbacks_a[2]) UnkBossCallbackSet_l3ac064;
