@@ -1012,7 +1012,7 @@ address,size,name,name_source,subsystem,status
 0x7100126bf0,1500,fn_7100126bf0,unknown,unknown,O
 0x71001271d0,1244,fn_71001271d0,unknown,game?,U
 0x71001276b0,108,fn_71001276b0,unknown,game?,O
-0x7100127720,1156,fn_7100127720,unknown,game/components?,U
+0x7100127720,1156,fn_7100127720,unknown,game/components?,O
 0x7100127bb0,1036,fn_7100127bb0,unknown,engine/base?,m
 0x7100127fc0,1356,fn_7100127fc0,unknown,unknown,U
 0x7100128510,764,fn_7100128510,unknown,unknown,U
@@ -1034,7 +1034,7 @@ address,size,name,name_source,subsystem,status
 0x710012c6e0,120,fn_710012c6e0,unknown,unknown,O
 0x710012c760,108,fn_710012c760,unknown,game?,O
 0x710012c7d0,108,fn_710012c7d0,unknown,game?,O
-0x710012c840,604,fn_710012c840,unknown,game/components?,U
+0x710012c840,604,fn_710012c840,unknown,game/components?,O
 0x710012caa0,976,fn_710012caa0,unknown,unknown,U
 0x710012ce70,1652,fn_710012ce70,unknown,game?,U
 0x710012d4f0,448,fn_710012d4f0,unknown,unknown,U

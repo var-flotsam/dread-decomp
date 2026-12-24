@@ -3,12 +3,12 @@
 // takes the id the constructor was given).
 // Names and layouts are placeholders.
 #include "game/UnkTU1124.h"
+#include "game/behaviortree/CQuetzoaFollowInPathAction.h"
 #include "types.h"
 
 struct UnkUnit1124Object;
 
 extern void* g_unk_7101a6b858[];
-extern void* g_unk_7101a59f90[];
 
 // The sub-object at +0xb0 (a vtable, then flags and words).
 struct UnkSub1117_b0202 {

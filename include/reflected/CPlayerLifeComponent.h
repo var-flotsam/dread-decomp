@@ -48,12 +48,12 @@ public:
     bool evacuating = false;  // 0x330: the evacuation countdown runs
     f32 grace_time = 0.0f;  // 0x334
     f32 continuous_damage_time = 0.0f;  // 0x338: how much longer the player shows as being hurt
-    f32 time_since_impact = 0.0f;  // 0x33c
+    f32 grace_time_elapsed = 0.0f;  // 0x33c
     s32 grace_kind = 1;  // 0x340: what grace_time is for: 0 nothing, 1 an impact, 2 a hit without one
     s32 grace_look = 0;  // 0x344: which look of grace_time is shown
     bool showing_continuous_damage = false;  // 0x348: the look of being hurt all the time is on
     bool pending_hit_valid = false;  // 0x349
-    DamageRequest pending_hit;  // 0x350
+    DamageRequest pending_hit;  // 0x350: its damage is already settled; only the push still waits
     bool invulnerable_to_environment = false;  // 0x450
     CCharClassPlayerLifeComponent* player_life_def;  // 0x458: the component's definition, or null when it is of another class
     f32 time_since_answer = -1.0f;  // 0x460
@@ -79,7 +79,7 @@ static_assert(offsetof(CPlayerLifeComponent, sHardImpactFX) == 0x328, "CPlayerLi
 static_assert(offsetof(CPlayerLifeComponent, evacuating) == 0x330, "CPlayerLifeComponent::evacuating");
 static_assert(offsetof(CPlayerLifeComponent, grace_time) == 0x334, "CPlayerLifeComponent::grace_time");
 static_assert(offsetof(CPlayerLifeComponent, continuous_damage_time) == 0x338, "CPlayerLifeComponent::continuous_damage_time");
-static_assert(offsetof(CPlayerLifeComponent, time_since_impact) == 0x33c, "CPlayerLifeComponent::time_since_impact");
+static_assert(offsetof(CPlayerLifeComponent, grace_time_elapsed) == 0x33c, "CPlayerLifeComponent::grace_time_elapsed");
 static_assert(offsetof(CPlayerLifeComponent, grace_kind) == 0x340, "CPlayerLifeComponent::grace_kind");
 static_assert(offsetof(CPlayerLifeComponent, grace_look) == 0x344, "CPlayerLifeComponent::grace_look");
 static_assert(offsetof(CPlayerLifeComponent, showing_continuous_damage) == 0x348, "CPlayerLifeComponent::showing_continuous_damage");

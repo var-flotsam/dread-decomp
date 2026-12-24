@@ -43,8 +43,6 @@ void fn_71005732dc(UnkComponent_5732dc* self, void* arg, const CFilePathStrId* p
 void fn_710070519c(void* self);
 void fn_71002b22ac(UnkEntry_2b22ac* self, const CStrId* name, f32 value, f32 scale);
 char* fn_7100287904(char* p0, char* p1);
-void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan& positions,
-                   const UnkSceneSpan& colors, const UnkSceneSpan& indices);
 void MoveConstructFloatCallbackSet(base::DeferredSet<base::DeferredCallback<f32>>* self,
                                    base::DeferredSet<base::DeferredCallback<f32>>* other);
 

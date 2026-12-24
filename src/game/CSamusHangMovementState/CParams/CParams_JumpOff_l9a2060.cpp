@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -37,9 +38,7 @@ bool fn_71009e9fe0(UnkMagnetMovement_l9a8ba4* movement);
 bool fn_7100342ee4(u32 region, f32 x, f32 y);
 void fn_71009a0984(UnkHangState_l9a0984* self);
 bool fn_710099f3e0(UnkTree* tree, const u32* mask, const CVector2D* pos, const CVector3D* normal);
-void fn_71009788f4(UnkMoveState_l9788f4* self, f32 weight, const UnkMoveSource_l9788f4* source);
 bool fn_71009a0f30(UnkHangState_l9a02f4* self, UnkHangUpdate_l9a02f4* climb);
-void fn_7100978f18(void* source, void* target);
 void fn_71009ebdfc(UnkMagnetMovement_l9a8ba4* movement, f32 delay);
 
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.

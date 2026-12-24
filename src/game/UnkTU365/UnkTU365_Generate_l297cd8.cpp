@@ -209,8 +209,10 @@ u32 fn_710028f780(UnkNavGenerator_ovb0229* self, u8* arg, u8* out);
 bool fn_7100294e9c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart_l291390* out);
 u32 fn_710029668c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart_l291390* out);
 u32 fn_7100297250(UnkNavGenerator_ovb0229* self, void* arg, UnkNavRegions_ovb0229* regions);
-bool fn_7100298590(UnkNavGenerator_ovb0229* self, UnkRegionOutlines_l297cd8* holes,
-                   base::UnkVtableList<UnkPolygonNode_l297cd8>* polygons);
+struct UnkTileOutline;
+struct UnkOutlineList_l298590;
+bool fn_7100298590(UnkNavGenerator_ovb0229* self, base::global::CRntVector<UnkTileOutline>* outlines,
+                   UnkOutlineList_l298590* out);
 void fn_7100298968(UnkNoArg, UnkNavPolygonList_l298968* polygons, bool);
 void fn_7100298e08(UnkNavGenerator_ovb0229* self, base::UnkVtableList<UnkNode30_l291390>* scratch,
                    base::UnkVtableList<UnkPolygonNode_l297cd8>* polygons);
@@ -304,7 +306,9 @@ void fn_7100297cd8(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh) {
         Checkpoint_l297cd8();
         bool failed = false;
         for (u32 i = 0; i < regions.count && !failed; ++i)
-            failed = fn_7100298590(self, &RegionAt_l297cd8(regions, i).holes, &RegionAt_l297cd8(regions, i).polygons);
+            failed = fn_7100298590(
+                self, reinterpret_cast<base::global::CRntVector<UnkTileOutline>*>(&RegionAt_l297cd8(regions, i).holes),
+                reinterpret_cast<UnkOutlineList_l298590*>(&RegionAt_l297cd8(regions, i).polygons));
         Checkpoint_l297cd8();
         for (u32 i = 0; i < regions.count; ++i) {
             fn_7100d46c60(Manager_l297cd8(), RegionAt_l297cd8(regions, i).collider);

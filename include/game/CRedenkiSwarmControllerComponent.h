@@ -27,3 +27,5 @@ extern bool g_unk_71726fc5b0;
 void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, u32 n);
 bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const base::math::CVector3D* target,
                    bool flag);
+extern f32 g_unk_7101a5aee0;
+extern u32 g_unk_71726fc5ac;

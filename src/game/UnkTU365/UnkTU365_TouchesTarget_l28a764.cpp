@@ -2,6 +2,7 @@
 // every listed actor whose definition's AI component splits the mesh's edges (each definition looked
 // up once), then tells whether any of those targets' trackers reports either half of `query`. Names
 // and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -134,7 +135,7 @@ inline void Add_l28a764(base::global::CRntVector<UnkWeakRef_l28a764>& list, cons
     ++list.count;
 }
 
-bool fn_710028a764(void* self, const UnkQuery_l28a764* query) {
+bool fn_710028a764(UnkNoArg, const UnkQuery_l28a764* query) {
     if (!g_unk_71726a47e8) {
         g_unk_71726a47e8 = true;
         base::global::CRntVector<UnkNavResRef_b64a2> defs(0xf);

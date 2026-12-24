@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"
@@ -216,10 +217,12 @@ struct UnkFanMissileList_l87e648 {
 
     // Takes the node out of the list and frees it, giving the node after it; null if it is not listed.
     UnkFanMissileNode_l87e648* Erase(UnkFanMissileNode_l87e648* node) {
-        UnkFanMissileNode_l87e648* prev = nullptr;
-        UnkFanMissileNode_l87e648* it = head;
-        while (it) {
-            UnkFanMissileNode_l87e648* next = it->next;
+        UnkFanMissileNode_l87e648* it = nullptr;
+        UnkFanMissileNode_l87e648* next = head;
+        while (next) {
+            UnkFanMissileNode_l87e648* prev = it;
+            it = next;
+            next = it->next;
             if (it == node) {
                 if (prev) {
                     prev->next = next;
@@ -233,12 +236,10 @@ struct UnkFanMissileList_l87e648 {
                     tail = nullptr;
                 }
                 allocator->Free(node);
-                return next;
+                break;
             }
-            prev = it;
-            it = next;
         }
-        return nullptr;
+        return next;
     }
 };
 
@@ -253,11 +254,12 @@ struct UnkFan_l87e648 {
 static_assert(__builtin_offsetof(UnkFan_l87e648, missiles) == 0xb10, "layout");
 
 // The angle part of the way from one to another.
-static inline base::math::Vector3 TurnedAngle(const base::math::Vector3& from, const base::math::Vector3& to,
-                                              f32 t) {
-    if (t < 1.0f)
-        return to * t + from * (1.0f - t);
-    return to;
+static inline base::math::Vector3 TurnedAngle_l87e648(const base::math::Vector3& from, const base::math::Vector3& to,
+                                                      f32 t) {
+    if (t >= 1.0f)
+        return to;
+    const base::math::Vector3 left = from * (1.0f - t);
+    return to * t + left;
 }
 
 void fn_710087e648(UnkFan_A4_b74* fan, f32 dt) {
@@ -270,44 +272,37 @@ void fn_710087e648(UnkFan_A4_b74* fan, f32 dt) {
     UnkFanMissileNode_l87e648* node = self->missiles.head;
     while (node) {
         node->time += dt;
-        const f32 slowed = node->time * node->slow_rate;
-        const base::math::Vector3 velocity = node->direction * (1.0f - (slowed < 1.0f ? slowed : 1.0f));
         UnkFanMissileOwner_l87e648* owner = node->missile->owner;
-        const base::math::Vector3 position = owner->transform.GetTranslation() + velocity * dt;
+        const base::math::Vector3 start = owner->transform.GetTranslation();
+        const base::math::Vector3 velocity = node->direction * (1.0f - fminf(node->time * node->slow_rate, 1.0f));
+        const base::math::Vector3 position = start + velocity * dt;
         owner->transform.SetTranslation(position);
         owner->moved = true;
         if (Length(velocity) < 1000.0f) {
             const f32 side = self->direction.x;
             const f32 yaw = static_cast<f32>((side > 0.0f) - (side < 0.0f)) * -1.5707964f;
-            const f32 turn = dt * 5.0f + node->turn;
-            node->turn = turn < 1.0f ? turn : 1.0f;
-            owner->SetAngle(TurnedAngle(node->angle, base::math::Vector3(0.0f, yaw, 0.0f), node->turn), true);
-            if (node->turn < 1.0f) {
-                node = node->next;
-                continue;
-            }
-            if (void* animation = owner->animation) {
-                const u64 hash = StringCrc64("blownaway", 9);
-                base::reflection::UnkReflTypeIdArg mode;
-                mode.id = 0;
-                base::reflection::UnkReflTypeIdArg mask;
-                mask.id = base::global::timeline::AllLayers().bits;
-                if (CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode,
-                                                          &g_action_blend_time_default, &g_anim_time_ref_start,
-                                                          &mask)) {
-                    fn_7101156a28(node->missile->owner->fx, false, false);
-                    node->missile->BlowAway();
+            node->turn = fminf(dt * 5.0f + node->turn, 1.0f);
+            owner->SetAngle(TurnedAngle_l87e648(node->angle, base::math::Vector3(0.0f, yaw, 0.0f), node->turn), true);
+            if (node->turn >= 1.0f) {
+                if (void* animation = owner->animation) {
+                    if (UnkSendAction(animation, StringCrc64("blownaway", 9), 0xf4061ff25a2163d6, 0,
+                                      base::global::timeline::AllLayers().bits)) {
+                        fn_7101156a28(node->missile->owner->fx, false, false);
+                        node->missile->BlowAway();
+                    }
                 }
+                node = self->missiles.Erase(node);
+                continue;
             }
         } else {
             base::math::CVector2D point;
             fn_710007b430(&point, reinterpret_cast<const base::math::CVector3D*>(&position));
-            if (area->vf_0x50(&point)) {
-                node = node->next;
+            if (!area->vf_0x50(&point)) {
+                node->missile->caught = false;
+                node = self->missiles.Erase(node);
                 continue;
             }
-            node->missile->caught = false;
         }
-        node = self->missiles.Erase(node);
+        node = node->next;
     }
 }

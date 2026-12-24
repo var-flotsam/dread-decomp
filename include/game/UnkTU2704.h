@@ -12,6 +12,7 @@
 #include "game/CSpawnPointComponent.h"
 #include "types.h"
 
+struct UnkSpawnDefHolder_b52;
 struct UnkQuetzoaArea_A3_b75;
 
 // Reallocates an array of reflected values to `capacity` elements.
@@ -63,3 +64,4 @@ bool fn_710112baa0(void* actor);
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 char* fn_7101127ac4(char* p0);
 void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
+void fn_710112b96c(UnkSpawnDefHolder_b52* self);

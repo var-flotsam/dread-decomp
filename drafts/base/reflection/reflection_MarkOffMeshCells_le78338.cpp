@@ -1,15 +1,12 @@
 // Unit 2565: sets the grid's origin and extent, then marks in its bitmap every 100-unit cell (650 x 300)
 // whose centre and four corners all lie off the navigation mesh. Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 
+using base::global::CStrId;
 using base::math::CVector2D;
-
-struct UnkCellOffset_le78338 {
-    f32 x;
-    f32 y;
-};
 
 // A function-local static whose constructor does nothing; only its guard is left.
 struct UnkScope_le78338 {
@@ -47,29 +44,19 @@ struct UnkOffMeshGrid_le78338 {
 static_assert(__builtin_offsetof(UnkOffMeshGrid_le78338, count) == 0x5f58, "");
 static_assert(__builtin_offsetof(UnkOffMeshGrid_le78338, size) == 0x5f60, "");
 
-// Whether the point lies on the navigation mesh (the query finds a polygon).
-static inline bool IsOnMesh(UnkNavMesh* navmesh, const CVector2D& point) {
+// Whether the point lies on the navigation mesh (the query finds a cell).
+static inline bool IsOnMesh_le78338(UnkNavMesh* navmesh, const CVector2D& point) {
     return CNavMesh_FindCellIndexAtPoint(navmesh, &point, 1) != 0xffff;
 }
 
-// Whether the cell's centre or one of its corners lies on the navigation mesh.
-static inline bool IsCellOnMesh(UnkNavMesh* navmesh, const CVector2D& center) {
-    if (IsOnMesh(navmesh, center))
-        return true;
-    const UnkCellOffset_le78338 corners[4] = {
-        {45.0f, 45.0f}, {45.0f, -45.0f}, {-45.0f, 45.0f}, {-45.0f, -45.0f}};
-    for (const UnkCellOffset_le78338& offset : corners) {
-        CVector2D corner;
-        corner.x = center.x + offset.x;
-        corner.y = center.y + offset.y;
-        if (IsOnMesh(navmesh, corner))
-            return true;
-    }
-    return false;
-}
+// The grid as its caller names it (src/game/UnkTU2563/UnkTU2563_Geometry_le3ec2c.cpp).
+struct UnkCells_le3ec2c {
+    CStrId scenario;
+};
 
-void fn_7100e78338(UnkOffMeshGrid_le78338* self, UnkNavMesh* navmesh, const CVector2D* origin,
-                   const CVector2D* extent) {
+void fn_7100e78338(UnkCells_le3ec2c* cells, void* collision, const CVector2D* origin, const CVector2D* extent) {
+    auto* self = reinterpret_cast<UnkOffMeshGrid_le78338*>(cells);
+    auto* navmesh = static_cast<UnkNavMesh*>(collision);
     static const UnkScope_le78338 s_scope;
     self->origin.x = origin->x;
     self->origin.y = origin->y;
@@ -77,10 +64,24 @@ void fn_7100e78338(UnkOffMeshGrid_le78338* self, UnkNavMesh* navmesh, const CVec
     self->extent.y = extent->y;
     for (u32 row = 0; row < 300; row++) {
         for (u32 col = 0; col < 650; col++) {
-            f32 x = (f32)col * 100.0f + self->origin.x + 50.0f;
-            f32 y = (f32)row * 100.0f + self->origin.y + 50.0f;
-            CVector2D center = {x, y};
-            self->SetCell(row * 650 + col, !IsCellOnMesh(navmesh, center));
+            f32 x = (f32)col * 100.0f + self->origin.x;
+            f32 y = (f32)row * 100.0f + self->origin.y;
+            CVector2D center = {x + 50.0f, y + 50.0f};
+            u32 on_mesh = 1;
+            if (!IsOnMesh_le78338(navmesh, center)) {
+                CVector2D corner = {center.x + 45.0f, center.y + 45.0f};
+                if (!IsOnMesh_le78338(navmesh, corner)) {
+                    corner = {center.x + 45.0f, center.y - 45.0f};
+                    if (!IsOnMesh_le78338(navmesh, corner)) {
+                        corner = {center.x - 45.0f, center.y + 45.0f};
+                        if (!IsOnMesh_le78338(navmesh, corner)) {
+                            corner = {center.x - 45.0f, center.y - 45.0f};
+                            on_mesh = IsOnMesh_le78338(navmesh, corner);
+                        }
+                    }
+                }
+            }
+            self->SetCell(row * 650 + col, !on_mesh);
         }
     }
 }

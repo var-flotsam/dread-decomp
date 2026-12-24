@@ -18,8 +18,6 @@
 
 using base::global::CStrId;
 
-void fn_71001494e4(UnkSceneObject* self, bool flag);
-
 struct UnkDummyData_ovb0267 {
     u8 pad_0x0[0x4fc];
     bool field_0x4fc;

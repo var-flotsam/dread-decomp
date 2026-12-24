@@ -4369,7 +4369,7 @@ template void base::refl_IterValueDestroy<UnkClonePolyVec<UnkClone_fn_7100d81f24
 struct UnkClone_fn_7100d82094;
 template void base::refl_KeyedIterSync(base::UnkKeyedIter<UnkClonePolyVec<UnkClone_fn_7100d82094>, UnkCloneStrId<UnkClone_fn_7100d82094>>*);
 struct UnkClone_fn_7100d824f8;
-void fn_7100d7ca40(char*, const void*);
+bool fn_7100d7ca40(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100d824f8> {
     static void call(char* t, const void* v) { fn_7100d7ca40(t, v); }

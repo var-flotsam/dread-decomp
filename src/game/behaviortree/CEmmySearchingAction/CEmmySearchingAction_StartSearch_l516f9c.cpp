@@ -17,7 +17,6 @@
 
 using base::global::CFilePathStrId;
 
-extern UnkPropertyName g_unk_71726df1b8;
 // The search sounds' path, set by the unit's static initialiser.
 static CFilePathStrId s_search_sound asm("g_unk_71726df1e8")("actors/emmyprototype02/emmy_suspicion.wav", true);
 

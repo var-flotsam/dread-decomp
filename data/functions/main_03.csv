@@ -914,8 +914,8 @@ address,size,name,name_source,subsystem,status
 0x71003448ec,24,fn_71003448ec,unknown,game/components?,O
 0x7100344904,2172,fn_7100344904,unknown,game/components?,O
 0x7100345180,72,fn_7100345180,unknown,game/components?,O
-0x71003451c8,668,fn_71003451c8,unknown,game/components?,U
-0x7100345464,956,fn_7100345464,unknown,game/components?,U
+0x71003451c8,668,fn_71003451c8,unknown,game/components?,O
+0x7100345464,956,fn_7100345464,unknown,game/components?,O
 0x7100345820,2252,fn_7100345820,unknown,game/components?,O
 0x71003460ec,2892,fn_71003460ec,unknown,game/components?,U
 0x7100346c38,2312,fn_7100346c38,unknown,game/components?,O
@@ -2114,7 +2114,7 @@ address,size,name,name_source,subsystem,status
 0x710037d950,388,behaviortree::CComputeTargetPositionAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710037dad4,196,fn_710037dad4,unknown,ai/behaviortree?,O
 0x710037db98,48,fn_710037db98,unknown,ai/behaviortree?,O
-0x710037dbc8,1048,fn_710037dbc8,unknown,ai/behaviortree?,U
+0x710037dbc8,1048,fn_710037dbc8,unknown,ai/behaviortree?,O
 0x710037dfe0,4,fn_710037dfe0,unknown,ai/behaviortree?,O
 0x710037dfe4,20,fn_710037dfe4,unknown,ai/behaviortree?,O
 0x710037dff8,8,fn_710037dff8,unknown,ai/behaviortree?,O
@@ -2459,7 +2459,7 @@ address,size,name,name_source,subsystem,status
 0x710038bca4,1512,fn_710038bca4,unknown,ai/behaviortree?,O
 0x710038c28c,572,fn_710038c28c,unknown,ai/behaviortree?,O
 0x710038c4c8,1016,fn_710038c4c8,unknown,ai/behaviortree?,O
-0x710038c8c0,1180,fn_710038c8c0,unknown,ai/behaviortree?,U
+0x710038c8c0,1180,fn_710038c8c0,unknown,ai/behaviortree?,O
 0x710038cd5c,320,fn_710038cd5c,unknown,ai/behaviortree?,O
 0x710038ce9c,712,fn_710038ce9c,unknown,ai/behaviortree?,O
 0x710038d164,28,behaviortree::CInPathPatrolAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
@@ -4605,7 +4605,7 @@ address,size,name,name_source,subsystem,status
 0x71003d9b84,244,behaviortree::CChangeAutsniperDirAction::refl_GetClass,reflection,ai/behaviortree,O
 0x71003d9c78,4,behaviortree::CChangeAutsniperDirAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71003d9c7c,388,behaviortree::CChangeAutsniperDirAction::refl_InitClass,reflection,ai/behaviortree,O
-0x71003d9e00,800,fn_71003d9e00,unknown,ai/behaviortree?,U
+0x71003d9e00,800,fn_71003d9e00,unknown,ai/behaviortree?,m
 0x71003da120,4,fn_71003da120,unknown,ai/behaviortree?,O
 0x71003da124,8,fn_71003da124,unknown,ai/behaviortree?,O
 0x71003da12c,8,fn_71003da12c,unknown,ai/behaviortree?,O
@@ -4687,7 +4687,7 @@ address,size,name,name_source,subsystem,status
 0x71003dc104,1508,behaviortree::CBatalloonGoToTargetAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71003dc6e8,376,behaviortree::CBatalloonGoToTargetAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71003dc860,60,fn_71003dc860,unknown,ai/behaviortree?,O
-0x71003dc89c,1152,fn_71003dc89c,unknown,ai/behaviortree?,U
+0x71003dc89c,1152,fn_71003dc89c,unknown,ai/behaviortree?,O
 0x71003dcd1c,500,fn_71003dcd1c,unknown,ai/behaviortree?,O
 0x71003dcf10,4,fn_71003dcf10,unknown,ai/behaviortree?,O
 0x71003dcf14,368,fn_71003dcf14,unknown,ai/behaviortree?,O

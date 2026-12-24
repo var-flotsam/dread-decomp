@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100592444,684,drafts/game/behaviortree/CIsGooplotOnThePath/fn_7100592444.cpp,control flow,49.1,85,lean-r2ki,near: segment-count operands swapped (closed test first); and the other==owner test is hoisted before the dist
+0x7100592444,684,drafts/game/behaviortree/CIsGooplotOnThePath/CIsGooplotOnThePath_Check_l592444.cpp,registers or order,89.5,18,lanea7,the draft is the variant compiled beside attempt 7 (same length; 18 of 171 instructions differ; all in the blo

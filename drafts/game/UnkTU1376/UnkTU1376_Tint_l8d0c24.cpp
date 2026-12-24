@@ -70,12 +70,9 @@ inline f32 Brighten_l8d0c24(f32 from, f32 t) {
 
 void fn_71008d0c24(UnkDoorLifeA5_b61* door, f32 target, f32 speed) {
     UnkDoorLife_l8d0c24* self = reinterpret_cast<UnkDoorLife_l8d0c24*>(door);
-    if (self->current) {
-        if (speed == 0.0f) {
-            if (target != 0.0f && self->current->id == 3)
-                return;
-        }
-    }
+    const bool appears = target != 0.0f && speed == 0.0f;
+    if (self->current && appears && self->current->id == 3)
+        return;
     UnkDoorModel_l8d0c24* model = self->actor->render->model;
     CColor4F colour(1.0f, 1.0f, 1.0f, 1.0f);
     if (model->slots->info->count <= self->slot)

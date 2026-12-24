@@ -198,9 +198,9 @@ SceneEffect*,0x8,0x8,class SceneEffect;,"An effect the render manager's pool cre
 "base::global::CRntDictionary<u32, WeakHandle*>",0x48,0x8,game/ColliderHandles.h,"CPowerBombMovement's colliders: the ids of the colliders its blast has reached, to their weak handles."
 "std::array<f32, 12>",0x30,0x4,game/LineBombArms.h,"Twelve numbers, one for each point a line bomb's explosion runs to (CLineBombMovement's `arm_radii`)."
 "std::array<bool, 12>",0xc,0x1,game/LineBombArms.h,"Twelve flags, one for each point a line bomb's explosion runs to (CLineBombMovement's `arm_hit`)."
-base::DeferredSet<LifeChangeCallback>,0x80,0x8,game/LifeCallbacks.h,"CLifeComponent's `on_life_changed`: a deferred set of callbacks, each given the life after a change and whether it went up."
+base::DeferredSet<LifeChangeCallback>,0x80,0x8,game/LifeCallbacks.h,"CLifeComponent's `on_life_set`: a deferred set of callbacks, each given the life as set and whether the setter says it went up."
 base::DeferredSet<ActorCallback>,0x80,0x8,game/LifeCallbacks.h,"A deferred set of callbacks, each given an actor: CLifeComponent's `on_dead`, CItemLifeComponent's and CDemolitionBlockLifeComponent's `on_broken`."
-LifeChangeCallback,0x18,0x8,game/LifeCallbacks.h,A callback in a life component's `on_life_changed`.
+LifeChangeCallback,0x18,0x8,game/LifeCallbacks.h,A callback in a life component's `on_life_set`.
 HitCallback,0x10,0x8,game/LifeCallbacks.h,"A function a life component asks or tells about a hit, and its context."
 ColorLerp,0x38,0x4,game/ColorLerp.h,"A colour on its way to another, stepped by fn_71008c6b0c."
 base::global::CRntVector<DamageRequest>,0x28,0x8,game/DamageRequestVector.h,"CLifeComponent's queue of hits, handled at its next update."
@@ -251,8 +251,8 @@ game::logic::collision::CCollider*,0x8,0x8,namespace game::logic::collision { cl
 game::logic::collision::CShape*,0x8,0x8,namespace game::logic::collision { class CShape; },A collision shape (game::logic::collision::CShape): CBaseTriggerComponent's `shape`; the header needs only the name.
 "base::global::CRntSmallDictionary<base::global::CStrId, std::unique_ptr<Perceiver>>",0x28,0x8,game/Perceivers.h,"CPerceptionComponent's `perceivers`, by name."
 base::global::CRntVector<std::unique_ptr<PerceiverDef>>,0x28,0x8,game/Perceivers.h,CCharClassPerceptionComponent's `perceivers`.
-NavigationListener,0x20,0x8,game/NavigationListener.h,CAINavigationComponent's registration with the component at +0x258 of its actor.
-NavigationSlot*,0x8,0x8,game/NavigationListener.h,What the navigation manager keeps for a CAINavigationComponent.
+NavigationHitListener,0x20,0x8,game/NavigationHitListener.h,CAINavigationComponent's registration for the hits of its actor's attack component (+0x258).
+NavigationSlot*,0x8,0x8,game/NavigationHitListener.h,What the navigation manager keeps for a CAINavigationComponent.
 base::global::CRntVector<SceneModelAnimation>,0x28,0x8,game/SceneModelAnimations.h,CCharClassSceneModelAnimationComponent's `animations`.
 HeatableShieldCallback,0x18,0x8,game/HeatableShield.h,"A callback in one of CHeatableShieldComponent's sets, given a shield: CHyperBeamBlockLifeComponent's `on_shield_broken`."
 ItemChangeCallback,0x18,0x8,game/HudMembers.h,"A callback in the game manager's set at +0x1ba8, told of a change to an item: GUI::CHUD's."

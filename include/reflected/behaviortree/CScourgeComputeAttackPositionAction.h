@@ -34,7 +34,7 @@ public:
     base::global::CStrId sPos;  // 0x30
     base::global::CStrId sClockwise;  // 0x38
     base::global::CStrId sUsePos;  // 0x40
-    base::math::CVector3D last_attack_pos = {};  // 0x48
+    base::math::CVector3D last_rejected_attack_pos = {};  // 0x48
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CScourgeComputeAttackPositionAction) == 0x58, "behaviortree::CScourgeComputeAttackPositionAction size");
@@ -43,5 +43,5 @@ static_assert(sizeof(behaviortree::CScourgeComputeAttackPositionAction) == 0x58,
 static_assert(offsetof(behaviortree::CScourgeComputeAttackPositionAction, sPos) == 0x30, "behaviortree::CScourgeComputeAttackPositionAction::sPos");
 static_assert(offsetof(behaviortree::CScourgeComputeAttackPositionAction, sClockwise) == 0x38, "behaviortree::CScourgeComputeAttackPositionAction::sClockwise");
 static_assert(offsetof(behaviortree::CScourgeComputeAttackPositionAction, sUsePos) == 0x40, "behaviortree::CScourgeComputeAttackPositionAction::sUsePos");
-static_assert(offsetof(behaviortree::CScourgeComputeAttackPositionAction, last_attack_pos) == 0x48, "behaviortree::CScourgeComputeAttackPositionAction::last_attack_pos");
+static_assert(offsetof(behaviortree::CScourgeComputeAttackPositionAction, last_rejected_attack_pos) == 0x48, "behaviortree::CScourgeComputeAttackPositionAction::last_rejected_attack_pos");
 #pragma GCC diagnostic pop

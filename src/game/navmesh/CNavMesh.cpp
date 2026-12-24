@@ -21,6 +21,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU107.h"
+#include "game/UnkTU1111.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU367.h"
@@ -325,8 +326,6 @@ void fn_710027c134(const UnkNavMeshRayProbe* self, UnkNavMeshBox* box, f32 dx, f
 // Types other files define locally, forward-declared so that the declarations below are the same.
 struct UnkRegion_710027a41c;      // a cell record (src/game/navmesh/CNavMesh/fn_710027a41c.cpp)
 struct UnkSegment2D_71001262e0;   // a segment's two points (src/game/malloc/fn_71001262e0.cpp)
-
-bool fn_71006f379c(const UnkDirectionFilter* self, const UnkSegment2D* seg);
 
 // The state of a nearest-side search through the mesh's bounding-box tree: the point, the cell
 // flags, two optional callbacks (a side filter and a segment verdict: 0 defers to the direction
@@ -633,7 +632,7 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
                 box.max.x = reach + point->x;
                 box.max.y = reach + point->y;
             }
-            fn_710027a92c(mesh, &box, flags, 0, 0, &candidates);
+            fn_710027a92c(mesh, &box, flags, false, false, &candidates);
             if (candidates.Contains(start) && !done.Contains(start) && !pending.Contains(start))
                 pending.Push(start);
             while (pending.count != 0) {
@@ -1098,7 +1097,7 @@ static inline void DestroyMap(UnkNavLoadMap<V>* map, Clear clear) {
 struct UnkNavMeshTree;  // the bounding-box tree at +0x400
 // The walk round a corner of a cell from one of its sides (forwards or backwards): the cell and
 // side it ends on, or 0xffff and 0xff.
-void fn_7100279fac(UnkNavMesh* self, const u16* cell, const u8* side, bool forward, bool flag, u16* out_cell,
+bool fn_7100279fac(UnkNavMesh* self, const u16* cell, const u8* side, bool forward, u32 flags, u16* out_cell,
                    u8* out_side);
 
 // The members of the mesh the loader fills.

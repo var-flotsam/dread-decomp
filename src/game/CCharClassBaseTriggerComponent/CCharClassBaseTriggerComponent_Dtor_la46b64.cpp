@@ -77,8 +77,6 @@ struct UnkBaseTrigger_la46b64 {
 static_assert(__builtin_offsetof(UnkBaseTrigger_la46b64, player_name) == 0x9b0, "layout");
 static_assert(__builtin_offsetof(UnkBaseTrigger_la46b64, node) == 0xa10, "layout");
 
-void fn_7100a47170(UnkBaseTrigger_la46b64* self, UnkTriggerEntry_la46b64** entry);
-
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {

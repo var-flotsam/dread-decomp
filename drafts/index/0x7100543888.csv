@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100543888,680,drafts/game/UnkTU811/fn_7100543888.cpp,operations,50.0,83,lean-r2kh,block layout of the pulse clamp and the [0;1] lerp clamp; off path (phase reset) placement
+0x7100543888,680,drafts/game/UnkTU811/UnkTU811_PulseGlow_l543888.cpp,operations,49.4,86,lanea7,same length and branches; in the waiting path the original keeps the two lerp tests on a level known to be 0; ours threads past them; fn_710114fe8c's third parameter is passed a bool here

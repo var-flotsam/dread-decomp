@@ -126,8 +126,6 @@ struct UnkPatrolBase_b55;
 struct UnkEmmyAI_b0068;
 struct UnkEmmySearchCallback_b0068;
 void fn_71005554a0(UnkEmmyPatrol_ovb0118* patrol, const base::math::CVector2D* target, bool flag);
-void fn_7100516468(UnkPatrolBase_ovb0118* self);
-void fn_7100516474(UnkPatrolBase_ovb0118* self);
 
 static inline UnkEmmyAI_ovb0118* EmmyAI(UnkPatrolBase_ovb0118* self) {
     UnkEmmyAI_ovb0118* ai = self->owner->ai;
