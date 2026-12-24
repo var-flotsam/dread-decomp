@@ -31,9 +31,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CShotComponent() override;
-    CCharClassShotComponent* shot_def;  // 0x40: the component's definition, or null when it is of another class
-    ShotLaunchChooser launch_chooser;  // 0x48: which of two launches to keep
-    ShotLaunch best_launch;  // 0x58: the best launch worked out since it was last emptied
+    CCharClassShotComponent* shot_def;  // 0x40
+    ShotLaunchChooser launch_chooser;  // 0x48
+    ShotLaunch best_launch;  // 0x58
 };
 static_assert(sizeof(CShotComponent) == 0xf0, "CShotComponent size");
 #pragma GCC diagnostic push

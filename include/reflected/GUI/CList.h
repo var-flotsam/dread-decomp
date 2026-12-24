@@ -28,20 +28,20 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CList() override;
-    f32 width_margin;  // 0x230: how much narrower than the list its items are
-    f32 item_spacing = 0.02f;  // 0x234: the space between two items of a vertical list
+    f32 width_margin;  // 0x230
+    f32 item_spacing = 0.02f;  // 0x234
     s32 iMaxItemNum;  // 0x238
-    s32 first_visible_item;  // 0x23c: the index of the first item laid out
-    s32 last_visible_item;  // 0x240: the index of the last item laid out
-    s32 selected_item = -1;  // 0x244: the index of the item selected, -1 for none
-    s32 previous_item = -1;  // 0x248: the index of the item selected before, -1 for none
-    base::global::CStrId item_to_select;  // 0x250: the name of the item to select when the list gets the focus
-    GUI::CDisplayObjectContainer* list_bar_container = nullptr;  // 0x258: holds the child ListBar, which is moved to the item selected
+    s32 first_visible_item;  // 0x23c
+    s32 last_visible_item;  // 0x240
+    s32 selected_item = -1;  // 0x244
+    s32 previous_item = -1;  // 0x248
+    base::global::CStrId item_to_select;  // 0x250
+    GUI::CDisplayObjectContainer* list_bar_container = nullptr;  // 0x258
     bool bDebugBehaviour;  // 0x260
     bool bVerticalLayout;  // 0x261
-    bool keep_selection = false;  // 0x262: the selection outlives hiding the list
-    bool finish_item_states = false;  // 0x263: slot 0x1e0 of the items is called when the selection changes
-    bool accept_child_events = false;  // 0x264: the direction events sent to the list's children move the selection too
+    bool keep_selection = false;  // 0x262
+    bool finish_item_states = false;  // 0x263
+    bool accept_child_events = false;  // 0x264
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CList) == 0x268, "GUI::CList size");

@@ -34,19 +34,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFleeInPathAction() override;
-    // Documented unknown: eight bytes the constructor zeroes; nothing found uses them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x30 = 0;  // 0x30
-    // Documented unknown: eight bytes the constructor zeroes; nothing found uses them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x38 = 0;  // 0x38
-    CAIComponent* ai = nullptr;  // 0x40: the owner's AI component
-    CAINavigationComponent* navigation = nullptr;  // 0x48: the owner's navigation component
-    base::math::CVector3D flee_point = {};  // 0x50: the point of the path the owner flees to
+    CAIComponent* ai = nullptr;  // 0x40
+    CAINavigationComponent* navigation = nullptr;  // 0x48
+    base::math::CVector3D flee_point = {};  // 0x50
     f32 fReachedDistance;  // 0x5c
-    // Documented unknown: a byte between two members that nothing found sets or reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u8 field_0x60;  // 0x60
-    bool reached = false;  // 0x61: whether the owner has got to flee_point
-    bool at_flee_point;  // 0x62: whether the owner already was at flee_point when it was chosen; the constructor leaves it unset
-    bool in_smart_link;  // 0x63: whether the owner was in a smart link when the action started; the constructor leaves it unset
+    bool reached = false;  // 0x61
+    bool at_flee_point;  // 0x62
+    bool in_smart_link;  // 0x63
     bool bSuccessOnFinish;  // 0x64
     bool bSetAnimOnReach;  // 0x65
     base::global::CStrId sAnimOnReach;  // 0x68

@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDifficultyButton() override;
-    bool create_new_game = false;  // 0x2a8: a new game is to be created at the next update
+    bool create_new_game = false;  // 0x2a8
     s32 iDifficulty;  // 0x2ac
     base::global::CRntString sDescription;  // 0x2b0
     base::global::CStrId sImage;  // 0x2e0

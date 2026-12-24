@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassDoorLifeComponent() override;
-    bool closes_automatically = true;  // 0x11c: whether the door closes by itself after it opens
+    bool closes_automatically = true;  // 0x11c
     f32 fMinTimeClosed = 0.0f;  // 0x120
     f32 fMaxDistanceOpened = 300.0f;  // 0x124
     bool bUsesPresenceDetection = false;  // 0x128

@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidFlyingSpikesAttack() override;
-    CCharClassKraidFlyingSpikesAttack* kraid_flying_spikes_char_class;  // 0x30: char_class as the attack's own type
-    s32 next_spike;  // 0x38: which of the three spikes is thrown next
+    CCharClassKraidFlyingSpikesAttack* kraid_flying_spikes_char_class;  // 0x30
+    s32 next_spike;  // 0x38
 };
 static_assert(sizeof(CKraidFlyingSpikesAttack) == 0x40, "CKraidFlyingSpikesAttack size");
 #pragma GCC diagnostic push

@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMovableGrapplePointComponent() override;
-    base::math::CVector3D init_pos = {};  // 0x8c: where the owner was when it started
-    base::math::CVector3D bounds_bottom_center = {};  // 0x98: the middle of the bottom of the owner's collision bounds
+    base::math::CVector3D init_pos = {};  // 0x8c
+    base::math::CVector3D bounds_bottom_center = {};  // 0x98
 };
 static_assert(sizeof(CMovableGrapplePointComponent) == 0xa8, "CMovableGrapplePointComponent size");
 #pragma GCC diagnostic push

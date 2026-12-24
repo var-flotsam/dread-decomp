@@ -32,19 +32,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBossRushReport() override;
-    // Documented unknown: filling the report sets it and nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x230 = false;  // 0x230
-    void* button_callback_context = nullptr;  // 0x238: Untyped by design: the context button_callback is called with, whatever the code that opened the report chose
-    GUI::ButtonActivatedCallback button_callback = nullptr;  // 0x240: the function called when a button of the report is activated
-    bool scrolled = false;  // 0x248: the scroll bar and the arrows are to be brought up to date
-    f32 scroll_step;  // 0x24c: how far the handle moves for one item
-    GUI::CList* list = nullptr;  // 0x250: the object ListComposition
-    GUI::CButton* button_template = nullptr;  // 0x258: the button that those of the list are copied from
-    GUI::CDisplayObjectContainer* scroll_bar = nullptr;  // 0x260: the object ScrollBarComposition
-    GUI::CDisplayObject* scroll_bar_track = nullptr;  // 0x268: the object Bar
-    GUI::CDisplayObjectContainer* scroll_bar_handle = nullptr;  // 0x270: the object Handle
-    GUI::CLabel* continue_down_label = nullptr;  // 0x278: the object ContinueDown
-    GUI::CLabel* continue_up_label = nullptr;  // 0x280: the object ContinueUp
+    void* button_callback_context = nullptr;  // 0x238: Untyped by design
+    GUI::ButtonActivatedCallback button_callback = nullptr;  // 0x240
+    bool scrolled = false;  // 0x248
+    f32 scroll_step;  // 0x24c
+    GUI::CList* list = nullptr;  // 0x250
+    GUI::CButton* button_template = nullptr;  // 0x258
+    GUI::CDisplayObjectContainer* scroll_bar = nullptr;  // 0x260
+    GUI::CDisplayObject* scroll_bar_track = nullptr;  // 0x268
+    GUI::CDisplayObjectContainer* scroll_bar_handle = nullptr;  // 0x270
+    GUI::CLabel* continue_down_label = nullptr;  // 0x278
+    GUI::CLabel* continue_up_label = nullptr;  // 0x280
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CBossRushReport) == 0x288, "GUI::CBossRushReport size");

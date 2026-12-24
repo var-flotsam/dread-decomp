@@ -46,17 +46,17 @@ public:
     bool upgrades_pending = false;  // 0x324: the upgrades of the archive are still to be given
     base::global::CFilePathStrId sHardImpactFX;  // 0x328
     bool evacuating = false;  // 0x330: the evacuation countdown runs
-    f32 grace_time = 0.0f;  // 0x334: how much longer the look after a hit is shown
+    f32 grace_time = 0.0f;  // 0x334
     f32 continuous_damage_time = 0.0f;  // 0x338: how much longer the player shows as being hurt
-    f32 time_since_impact = 0.0f;  // 0x33c: how long grace_time has been running
+    f32 time_since_impact = 0.0f;  // 0x33c
     s32 grace_kind = 1;  // 0x340: what grace_time is for: 0 nothing, 1 an impact, 2 a hit without one
     s32 grace_look = 0;  // 0x344: which look of grace_time is shown
     bool showing_continuous_damage = false;  // 0x348: the look of being hurt all the time is on
-    bool pending_hit_valid = false;  // 0x349: pending_hit holds a hit whose push is still to be given
-    DamageRequest pending_hit;  // 0x350: the hit whose push is still to be given
-    bool invulnerable_to_environment = false;  // 0x450: hits from anything but an Emmy do the player no damage (named after DEBUG_TEST_MakePlayerInvulnerableToEnvironment)
+    bool pending_hit_valid = false;  // 0x349
+    DamageRequest pending_hit;  // 0x350
+    bool invulnerable_to_environment = false;  // 0x450
     CCharClassPlayerLifeComponent* player_life_def;  // 0x458: the component's definition, or null when it is of another class
-    f32 time_since_answer = -1.0f;  // 0x460: how long since an attacker's AI last answered a hit on the player, -1 before the first
+    f32 time_since_answer = -1.0f;  // 0x460
     base::NamedHolds invulnerable_holds;  // 0x468: who keeps the player from being hurt
     bool refresh_low_life_pending = false;  // 0x518: the warning of low life is still to be refreshed
     bool killed_by_commander_x = false;  // 0x519: it is the Chozo commander X that kills the player

@@ -29,9 +29,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFXControlTrack() override;
     base::global::CStrId sActive;  // 0x18
-    base::global::CRntVector<base::global::CStrId> active_effects;  // 0x20: the ids of the effects the track keeps active, split from sActive
+    base::global::CRntVector<base::global::CStrId> active_effects;  // 0x20
     base::global::CStrId sEnabled;  // 0x48
-    base::global::CRntVector<base::global::CStrId> enabled_effects;  // 0x50: the ids of the effects the track keeps enabled, split from sEnabled
+    base::global::CRntVector<base::global::CStrId> enabled_effects;  // 0x50
 };
 static_assert(sizeof(CCharClassFXControlTrack) == 0x78, "CCharClassFXControlTrack size");
 #pragma GCC diagnostic push

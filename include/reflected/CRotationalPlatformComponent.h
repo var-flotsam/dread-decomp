@@ -29,14 +29,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRotationalPlatformComponent() override;
-    CollisionListener collision_listener;  // 0x40: told what touches the platform's player detectors
+    CollisionListener collision_listener;  // 0x40
     CGameLink<CEntity> wpDestructibleBlock;  // 0x48
-    bool rotating = false;  // 0x88: whether the platform is turning
-    bool angle_reached;  // 0x89: whether the platform has reached target_angle
-    f32 rotation_time = 0.0f;  // 0x8c: how long the platform has been turning
-    f32 target_angle = -90.0f;  // 0x90: the angle the platform turns to
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x98: the blackboard ids of the component's properties
-    ActorCallback on_block_dead;  // 0xd0: told that the destructible block has gone, which sets the platform turning
+    bool rotating = false;  // 0x88
+    bool angle_reached;  // 0x89
+    f32 rotation_time = 0.0f;  // 0x8c
+    f32 target_angle = -90.0f;  // 0x90
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x98
+    ActorCallback on_block_dead;  // 0xd0
     ERotationDirection eRotationDirection;  // 0xe8
 };
 static_assert(sizeof(CRotationalPlatformComponent) == 0xf0, "CRotationalPlatformComponent size");

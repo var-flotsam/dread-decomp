@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInverter() override;
-    bool child_started = false;  // 0x38: set once the child has been handed to the tree, cleared at the start and when the child is aborted
+    bool child_started = false;  // 0x38
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CInverter) == 0x40, "behaviortree::CInverter size");

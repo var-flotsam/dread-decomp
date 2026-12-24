@@ -202,7 +202,7 @@ public:
     f32 fDamagePoisonFlyDefault;  // 0x2b4
     f32 fDamageQuetzoaCharge;  // 0x2b8
     f32 fDamageQuetzoaDefault;  // 0x2bc
-    // Documented unknown: four bytes among the damage values that its reflection does not register (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x2c0;  // 0x2c0
     f32 fDamageQuetshockerDefault;  // 0x2c4
     f32 fDamageQuetshockerCharge;  // 0x2c8

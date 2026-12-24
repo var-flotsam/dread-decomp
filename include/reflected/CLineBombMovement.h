@@ -32,16 +32,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLineBombMovement() override;
-    base::global::CRntVector<base::math::CVector3D> hit_points;  // 0x4b8: the points where the explosion has hit
-    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
+    base::global::CRntVector<base::math::CVector3D> hit_points;  // 0x4b8
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x4e0 = false;  // 0x4e0
-    f32 arm_radius = 0.0f;  // 0x4e4: the radius of the arm being checked
-    f32 time_to_next_step = 0.0f;  // 0x4e8: the time until the explosion runs on
-    u8 step = 0;  // 0x4ec: how far the explosion has run
-    u16 open_arms = 0;  // 0x4ee: which of the twelve points the explosion reaches
-    u16 closed_arms = 0;  // 0x4f0: which of the twelve points are blocked
-    std::array<f32, 12> arm_radii;  // 0x4f4: the radius of the explosion at each of the twelve points
-    std::array<bool, 12> arm_hit;  // 0x524: whether the explosion at each point has hit
+    f32 arm_radius = 0.0f;  // 0x4e4
+    f32 time_to_next_step = 0.0f;  // 0x4e8
+    u8 step = 0;  // 0x4ec
+    u16 open_arms = 0;  // 0x4ee
+    u16 closed_arms = 0;  // 0x4f0
+    std::array<f32, 12> arm_radii;  // 0x4f4
+    std::array<bool, 12> arm_hit;  // 0x524
 };
 static_assert(sizeof(CLineBombMovement) == 0x530, "CLineBombMovement size");
 #pragma GCC diagnostic push

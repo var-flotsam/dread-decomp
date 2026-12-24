@@ -31,7 +31,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPoisonFlyRequestAttackOffset() override;
-    CPoisonFlyAIComponent* ai;  // 0x30: the owner's AI component as a CPoisonFlyAIComponent, or null when it is not one; unset in the original until the first start
+    CPoisonFlyAIComponent* ai;  // 0x30
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CPoisonFlyRequestAttackOffset) == 0x38, "behaviortree::CPoisonFlyRequestAttackOffset size");

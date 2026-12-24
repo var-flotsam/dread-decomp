@@ -26,8 +26,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CNewGameButton() override;
-    bool create_new_game = false;  // 0x2a1: a new game is to be created at the next update
-    base::DeferredCallback<GUI::Event*> pop_up_closed;  // 0x2a8: lets the main menu have the focus again once its pop-up has closed
+    bool create_new_game = false;  // 0x2a1
+    base::DeferredCallback<GUI::Event*> pop_up_closed;  // 0x2a8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CNewGameButton) == 0x2c0, "GUI::CNewGameButton size");

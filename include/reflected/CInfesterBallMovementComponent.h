@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInfesterBallMovementComponent() override;
-    CCharClassInfesterBallMovementComponent* infester_ball_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
+    CCharClassInfesterBallMovementComponent* infester_ball_movement_def;  // 0x5d0
 };
 static_assert(sizeof(CInfesterBallMovementComponent) == 0x5d8, "CInfesterBallMovementComponent size");
 #pragma GCC diagnostic push

@@ -31,7 +31,7 @@ public:
     u8 pad_0x3f8[0x74];
     f32 fRetractedTimeToRelax;  // 0x46c
     u8 pad_0x470[0xb0];
-    CCharClassMushroomPlatformComponent* mushroom_platform_def;  // 0x520: the component's definition, or null when it is of another class
+    CCharClassMushroomPlatformComponent* mushroom_platform_def;  // 0x520
     u8 pad_0x528[0x8];
 };
 static_assert(sizeof(CMushroomPlatformComponent) == 0x530, "CMushroomPlatformComponent size");

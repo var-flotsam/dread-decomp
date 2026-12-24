@@ -34,7 +34,7 @@ public:
     f32 fSelectedLowRadius;  // 0x114
     f32 fSelectedHighRadius;  // 0x118
     u8 pad_0x11c[0x8c];
-    CCharClassFXComponent* fx_def;  // 0x1a8: the component's definition, or null when it is of another class
+    CCharClassFXComponent* fx_def;  // 0x1a8
 };
 static_assert(sizeof(CFXComponent) == 0x1b0, "CFXComponent size");
 #pragma GCC diagnostic push

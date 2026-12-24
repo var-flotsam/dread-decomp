@@ -30,9 +30,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSoundListenerComponent() override;
     base::math::CVector3D vLookAt;  // 0x40
-    base::math::CVector3D up = {0.0f, 1.0f, 0.0f};  // 0x4c: the listener's up direction
-    base::math::CVector3D last_pos = {};  // 0x58: the owner's position as the sound system was last told
-    base::math::CVector3D last_ang = {};  // 0x64: the owner's angles as the sound system was last told
+    base::math::CVector3D up = {0.0f, 1.0f, 0.0f};  // 0x4c
+    base::math::CVector3D last_pos = {};  // 0x58
+    base::math::CVector3D last_ang = {};  // 0x64
 };
 static_assert(sizeof(CSoundListenerComponent) == 0x70, "CSoundListenerComponent size");
 #pragma GCC diagnostic push

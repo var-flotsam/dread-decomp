@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPersistenceComponent() override;
-    CCharClassPersistenceComponent* persistence_def;  // 0x40: the component's definition, or null when it is of another class
+    CCharClassPersistenceComponent* persistence_def;  // 0x40
 };
 static_assert(sizeof(CPersistenceComponent) == 0x48, "CPersistenceComponent size");
 #pragma GCC diagnostic push

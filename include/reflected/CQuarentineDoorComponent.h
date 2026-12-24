@@ -30,14 +30,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuarentineDoorComponent() override;
-    base::math::CVector2D open_sensor_min;  // 0x7c: the low corner of the door's collider "opensensor"
-    base::math::CVector2D open_sensor_max;  // 0x84: the high corner of the door's collider "opensensor"
-    base::math::CVector2D close_sensor_min;  // 0x8c: the low corner of the door's collider "closesensor"
-    base::math::CVector2D close_sensor_max;  // 0x94: the high corner of the door's collider "closesensor"
-    base::StateMachine state_machine;  // 0xa0: the door's state machine; its states' ids are 1 to 3
-    std::array<base::CallbackState, 3> states;  // 0x150: the states of state_machine
-    bool forced_open;  // 0x2a0: whether ForceOpen opened the door
-    bool opening;  // 0x2a1: whether the door is being opened
+    base::math::CVector2D open_sensor_min;  // 0x7c
+    base::math::CVector2D open_sensor_max;  // 0x84
+    base::math::CVector2D close_sensor_min;  // 0x8c
+    base::math::CVector2D close_sensor_max;  // 0x94
+    base::StateMachine state_machine;  // 0xa0
+    std::array<base::CallbackState, 3> states;  // 0x150
+    bool forced_open;  // 0x2a0
+    bool opening;  // 0x2a1
 };
 static_assert(sizeof(CQuarentineDoorComponent) == 0x2a8, "CQuarentineDoorComponent size");
 #pragma GCC diagnostic push

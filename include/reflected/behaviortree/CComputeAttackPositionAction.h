@@ -31,11 +31,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CComputeAttackPositionAction() override;
-    bool target_reachable;  // 0x2c: whether the AI component can reach its target; unset in the original until the first start
-    base::math::CVector3D attack_pos = {};  // 0x30: the attack position found, which sPos names in the blackboard
-    // Documented unknown: twelve bytes the constructor zeroes with attack_pos, typed as a vector by that; nothing found uses them (data/documented_unknowns.csv)
+    bool target_reachable;  // 0x2c
+    base::math::CVector3D attack_pos = {};  // 0x30
+    // Documented unknown (data/documented_unknowns.csv)
     base::math::CVector3D field_0x3c = {};  // 0x3c
-    bool clockwise;  // 0x48: the value the update gives the blackboard entry sClockwise names; unset in the original
+    bool clockwise;  // 0x48
     base::global::CStrId sPos;  // 0x50
     base::global::CStrId sClockwise;  // 0x58
 };

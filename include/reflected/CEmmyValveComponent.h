@@ -33,13 +33,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyValveComponent() override;
-    base::StateMachine state_machine;  // 0x40: the valve's state machine; its states' ids are 1 to 3
-    std::array<base::CallbackState, 3> states;  // 0xf0: the states of state_machine
-    CAnimationComponent* animation;  // 0x240: the owner's animation component
-    game::logic::collision::CCollider* collision_collider;  // 0x248: the owner's collider "collision"
-    game::logic::collision::CCollider* emmy_sensor;  // 0x250: the owner's collider "emmysensor"
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: the qualified blackboard ids of the valve's properties
-    bool state_forced;  // 0x290: whether the valve stays in the state it was set to (named after CleanForceStateFlag)
+    base::StateMachine state_machine;  // 0x40
+    std::array<base::CallbackState, 3> states;  // 0xf0
+    CAnimationComponent* animation;  // 0x240
+    game::logic::collision::CCollider* collision_collider;  // 0x248
+    game::logic::collision::CCollider* emmy_sensor;  // 0x250
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258
+    bool state_forced;  // 0x290
 };
 static_assert(sizeof(CEmmyValveComponent) == 0x298, "CEmmyValveComponent size");
 #pragma GCC diagnostic push

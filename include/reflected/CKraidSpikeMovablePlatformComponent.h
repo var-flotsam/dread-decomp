@@ -31,17 +31,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidSpikeMovablePlatformComponent() override;
-    CCharClassKraidSpikeMovablePlatformComponent* kraid_spike_movable_platform_def;  // 0x250: the component's definition, or null when it is of another class
-    f32 speed = 0.0f;  // 0x258: how fast the spike moves
-    f32 wall_x = 0.0f;  // 0x25c: where the wall is that the spike sticks in
-    bool stuck = false;  // 0x260: whether the spike sticks in the wall
-    f32 stuck_time = 0.0f;  // 0x264: how long the spike has stuck in the wall (named after fFlyingSpikeStickedWallTime)
-    bool stuck_time_over = false;  // 0x268: whether the spike has stuck in the wall for long enough
-    bool touching_player = false;  // 0x269: whether the spike has touched the player since the last update
-    f32 touch_time = 0.0f;  // 0x26c: how long the spike has touched the player
-    base::math::CVector3D start_position = {};  // 0x270: where the spike started
-    f32 preparation_time = 0.0f;  // 0x27c: how long the spike has prepared to fly (named after fPreparationTime)
-    u32 state = 0;  // 0x280: 0 while the spike comes out, 1 while it prepares, 2 while it flies
+    CCharClassKraidSpikeMovablePlatformComponent* kraid_spike_movable_platform_def;  // 0x250
+    f32 speed = 0.0f;  // 0x258
+    f32 wall_x = 0.0f;  // 0x25c
+    bool stuck = false;  // 0x260
+    f32 stuck_time = 0.0f;  // 0x264
+    bool stuck_time_over = false;  // 0x268
+    bool touching_player = false;  // 0x269
+    f32 touch_time = 0.0f;  // 0x26c
+    base::math::CVector3D start_position = {};  // 0x270
+    f32 preparation_time = 0.0f;  // 0x27c
+    u32 state = 0;  // 0x280
 };
 static_assert(sizeof(CKraidSpikeMovablePlatformComponent) == 0x288, "CKraidSpikeMovablePlatformComponent size");
 #pragma GCC diagnostic push

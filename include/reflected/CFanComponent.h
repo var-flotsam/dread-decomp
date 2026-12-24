@@ -34,7 +34,7 @@ public:
     f32 fWidth;  // 0xacc
     u8 pad_0xad0[0x28];
     f32 fParticleScale;  // 0xaf8
-    CCharClassFanComponent* fan_def;  // 0xb00: the component's definition, or null when it is of another class
+    CCharClassFanComponent* fan_def;  // 0xb00
     u8 pad_0xb08[0xe0];
 };
 static_assert(sizeof(CFanComponent) == 0xbe8, "CFanComponent size");

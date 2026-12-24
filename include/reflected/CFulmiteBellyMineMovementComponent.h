@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFulmiteBellyMineMovementComponent() override;
-    CCharClassFulmiteBellyMineMovementComponent* fulmite_belly_mine_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
+    CCharClassFulmiteBellyMineMovementComponent* fulmite_belly_mine_movement_def;  // 0x5d0
 };
 static_assert(sizeof(CFulmiteBellyMineMovementComponent) == 0x5d8, "CFulmiteBellyMineMovementComponent size");
 #pragma GCC diagnostic push

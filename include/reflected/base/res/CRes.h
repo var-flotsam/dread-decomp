@@ -26,9 +26,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRes() override;
-    base::IBuffer* buffer;  // 0x58: the buffer holding the loaded file's contents, from the device that read it (the type is the buffer interface base/IBuffer.h declares, which base::HeapBuffer and the other devices' buffers implement)
-    u32 alloc_flags;  // 0x60: the allocation flags the file's buffer is allocated with (named after base::global::CRntFile's `alloc_flags`)
-    u64 size;  // 0x68: the size in bytes of what the resource holds: the file's contents, or what the render resource builds from them
+    base::IBuffer* buffer;  // 0x58
+    u32 alloc_flags;  // 0x60
+    u64 size;  // 0x68
 };
 }  // namespace base::res
 static_assert(sizeof(base::res::CRes) == 0x70, "base::res::CRes size");

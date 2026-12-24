@@ -31,12 +31,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidBouncingCreaturesAttack() override;
-    CCharClassKraidBouncingCreaturesAttack* kraid_bouncing_creatures_char_class;  // 0x30: char_class as the attack's own type
-    s32 pattern;  // 0x38: the index of the pattern in use
-    s32 next_creature;  // 0x3c: the index of the next creature in that pattern
-    f32 launch_delay;  // 0x40: the time until the update sends the animation of the next launch
-    bool unbreakable;  // 0x44: whether the creatures launched are the kraidbouncingcreaturesunb, which the start never asks for (the character classes tell unbreakable and breakable blobs apart too)
-    AnimationListener animation_listener;  // 0x48: listens to the owner's animation component while the attack runs
+    CCharClassKraidBouncingCreaturesAttack* kraid_bouncing_creatures_char_class;  // 0x30
+    s32 pattern;  // 0x38
+    s32 next_creature;  // 0x3c
+    f32 launch_delay;  // 0x40
+    bool unbreakable;  // 0x44
+    AnimationListener animation_listener;  // 0x48
 };
 static_assert(sizeof(CKraidBouncingCreaturesAttack) == 0x68, "CKraidBouncingCreaturesAttack size");
 #pragma GCC diagnostic push

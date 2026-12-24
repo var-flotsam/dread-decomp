@@ -52,63 +52,63 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHUD() override;
-    bool hold_animations = false;  // 0x230: whether the counters' animations wait until the HUD is shown
-    bool energy_fill_pending = false;  // 0x231: whether "OnEnergyFill" has still to be sent
-    bool shown = true;  // 0x232: whether the HUD is shown
-    bool setting_up = false;  // 0x233: whether the set-up for a player runs, during which the first amount of life sends no "OnDamageReceived"
-    bool children_shown = false;  // 0x234: whether the children were last faded in
-    bool recharging_ship = false;  // 0x235: whether the ship's recharge station is in use, which the HUD treats as a cutscene
-    bool hidden;  // 0x236: whether the HUD's counters are left as they are; the evacuation countdown sets it
-    bool in_cutscene = false;  // 0x237: whether a cutscene, or the ship's recharge station, keeps the HUD from being shown anew
-    s32 life_band = -1;  // 0x238: the band of the player's life the HUD last showed, or -1
-    base::DeferredCallback<GUI::Event*> optical_camo_pop_up_closed;  // 0x240: told when the pop-up for the optical camouflage has closed
-    bool filling_aeion = false;  // 0x258: whether the Aeion gauge is being filled after the pop-up
-    WeakHandle* life_label = nullptr;  // 0x260: the layout's life label (the name is the child's)
-    WeakHandle* missile_label = nullptr;  // 0x268: the layout's missile label (the name is the child's)
-    WeakHandle* bomb_label = nullptr;  // 0x270: the layout's bomb label (the name is the child's)
-    WeakHandle* energy_icon = nullptr;  // 0x278: the layout's EnergyIcon (the name is the child's, found by its hash)
-    WeakHandle* missile_icon = nullptr;  // 0x280: the layout's missile icon (the name is the child's)
-    WeakHandle* missile_icon_glow = nullptr;  // 0x288: the layout's MissileIcon_glow (the name is the child's, found by its hash)
-    WeakHandle* missile_back_glow = nullptr;  // 0x290: the layout's Missile_BackGlow (the name is the child's, found by its hash)
-    WeakHandle* bomb_icon = nullptr;  // 0x298: the layout's bomb icon (the name is the child's)
-    WeakHandle* bomb_icon_glow = nullptr;  // 0x2a0: the layout's BombIcon_glow (the name is the child's, found by its hash)
-    WeakHandle* bomb_back_glow = nullptr;  // 0x2a8: the layout's Bomb_BackGlow (the name is the child's, found by its hash)
-    WeakHandle* energy_back_glow = nullptr;  // 0x2b0: the layout's Energy_BackGlow (the name is the child's, found by its hash)
-    WeakHandle* hud_panel = nullptr;  // 0x2b8: the layout's hud_Panel (the name is the child's, found by its hash)
-    WeakHandle* frame_energy = nullptr;  // 0x2c0: the layout's Frame_energy (the name is the child's, found by its hash)
-    WeakHandle* minimap_composition = nullptr;  // 0x2c8: the layout's minimapComposition (the name is the child's, found by its hash)
-    WeakHandle* energy_tanks_composition = nullptr;  // 0x2d0: the layout's energy tanks composition (the name is the child's)
-    WeakHandle* aeion_bar_composition = nullptr;  // 0x2d8: the layout's AEIONBARComposition (the name is the child's, found by its hash)
-    WeakHandle* aeion_bar = nullptr;  // 0x2e0: the layout's AEIONBar (the name is the child's, found by its hash)
-    WeakHandle* bar_glow = nullptr;  // 0x2e8: the layout's BarGlow (the name is the child's, found by its hash)
-    // Documented unknown: an array nothing found fills (data/documented_unknowns.csv)
+    bool hold_animations = false;  // 0x230
+    bool energy_fill_pending = false;  // 0x231
+    bool shown = true;  // 0x232
+    bool setting_up = false;  // 0x233
+    bool children_shown = false;  // 0x234
+    bool recharging_ship = false;  // 0x235
+    bool hidden;  // 0x236
+    bool in_cutscene = false;  // 0x237
+    s32 life_band = -1;  // 0x238
+    base::DeferredCallback<GUI::Event*> optical_camo_pop_up_closed;  // 0x240
+    bool filling_aeion = false;  // 0x258
+    WeakHandle* life_label = nullptr;  // 0x260
+    WeakHandle* missile_label = nullptr;  // 0x268
+    WeakHandle* bomb_label = nullptr;  // 0x270
+    WeakHandle* energy_icon = nullptr;  // 0x278
+    WeakHandle* missile_icon = nullptr;  // 0x280
+    WeakHandle* missile_icon_glow = nullptr;  // 0x288
+    WeakHandle* missile_back_glow = nullptr;  // 0x290
+    WeakHandle* bomb_icon = nullptr;  // 0x298
+    WeakHandle* bomb_icon_glow = nullptr;  // 0x2a0
+    WeakHandle* bomb_back_glow = nullptr;  // 0x2a8
+    WeakHandle* energy_back_glow = nullptr;  // 0x2b0
+    WeakHandle* hud_panel = nullptr;  // 0x2b8
+    WeakHandle* frame_energy = nullptr;  // 0x2c0
+    WeakHandle* minimap_composition = nullptr;  // 0x2c8
+    WeakHandle* energy_tanks_composition = nullptr;  // 0x2d0
+    WeakHandle* aeion_bar_composition = nullptr;  // 0x2d8
+    WeakHandle* aeion_bar = nullptr;  // 0x2e0
+    WeakHandle* bar_glow = nullptr;  // 0x2e8
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntVector<u64> field_0x2f0;  // 0x2f0
-    GUI::CDisplayObjectContainer* boss_rush_panel = nullptr;  // 0x318: the layout's boss rush panel (the name is the child's)
-    GUI::CDisplayObjectContainer* time_bg = nullptr;  // 0x320: the background of time_label (the name is the child's)
-    GUI::CLabel* time_label = nullptr;  // 0x328: the label of the boss rush's time (the name is the child's)
-    GUI::CLabel* boss_count = nullptr;  // 0x330: the label of the boss rush's count (the name is the child's)
-    s32 last_alarm_step = -1;  // 0x338: the last step of the blinking the alarm was played for
-    s32 last_energy_tanks = -1;  // 0x33c: how many full energy tanks were last shown
-    base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>> animations;  // 0x340: the counters' animations that run
-    LifeChangeCallback life_changed;  // 0x368: told of the player's life
-    SpecialEnergyCallback aeion_changed;  // 0x380: told of the player's Aeion energy
-    // Documented unknown: a callback that nothing found gives a function (data/documented_unknowns.csv)
+    GUI::CDisplayObjectContainer* boss_rush_panel = nullptr;  // 0x318
+    GUI::CDisplayObjectContainer* time_bg = nullptr;  // 0x320
+    GUI::CLabel* time_label = nullptr;  // 0x328
+    GUI::CLabel* boss_count = nullptr;  // 0x330
+    s32 last_alarm_step = -1;  // 0x338
+    s32 last_energy_tanks = -1;  // 0x33c
+    base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>> animations;  // 0x340
+    LifeChangeCallback life_changed;  // 0x368
+    SpecialEnergyCallback aeion_changed;  // 0x380
+    // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x398 = {};  // 0x398
-    // Documented unknown: a callback that nothing found gives a function (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x3b0 = {};  // 0x3b0
-    // Documented unknown: a callback that nothing found gives a function (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x3c8 = {};  // 0x3c8
-    ItemChangeCallback missiles_changed;  // 0x3e0: told of a change to the missiles
-    ItemChangeCallback bombs_changed;  // 0x3f8: told of a change to the power bombs
-    ItemChangeCallback aeion_item_changed;  // 0x410: told of a change to the Aeion abilities
-    base::DeferredCallback<bool> refresh_counters;  // 0x428: told to refresh the missile and power bomb counters
-    base::DeferredCallback<bool> player_ready;  // 0x440: told when the player is there to be shown
-    base::DeferredCallback<bool> death_screen_shown;  // 0x458: told when the player's death screen shows or goes
-    base::DeferredCallback<u32> map_border_alert;  // 0x470: told of an alert at the minimap's border (named after its events)
-    base::DeferredCallback<bool> map_border_default;  // 0x488: told when the alert at the minimap's border is over
-    EForceVisibilityState force_visibility = GUI::CHUD::EForceVisibilityState::DONT_FORCE;  // 0x4a0: whether the HUD is forced to be shown or hidden (named after its type)
-    bool skip_fade = false;  // 0x4a4: whether the next change is made without a fade
-    base::core::CAssetLink time_alarm_sound;  // 0x4a8: the sound that warns that the time runs out (named after its file)
+    ItemChangeCallback missiles_changed;  // 0x3e0
+    ItemChangeCallback bombs_changed;  // 0x3f8
+    ItemChangeCallback aeion_item_changed;  // 0x410
+    base::DeferredCallback<bool> refresh_counters;  // 0x428
+    base::DeferredCallback<bool> player_ready;  // 0x440
+    base::DeferredCallback<bool> death_screen_shown;  // 0x458
+    base::DeferredCallback<u32> map_border_alert;  // 0x470
+    base::DeferredCallback<bool> map_border_default;  // 0x488
+    EForceVisibilityState force_visibility = GUI::CHUD::EForceVisibilityState::DONT_FORCE;  // 0x4a0
+    bool skip_fade = false;  // 0x4a4
+    base::core::CAssetLink time_alarm_sound;  // 0x4a8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CHUD) == 0x4c0, "GUI::CHUD size");

@@ -46,22 +46,22 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInterpolationComponent() override;
-    base::math::CVector3D pos = {};  // 0x40: the interpolated position (the name is the key's)
-    base::math::CVector3D ang = {};  // 0x4c: the interpolated direction (the name is the key's)
-    f32 pos_type_time = 0.0f;  // 0x58: a time after which pos_type goes back to default_type
-    f32 second_pos_type_time = 0.0f;  // 0x5c: a second time after which pos_type goes back to default_type
-    EInterpolationType pos_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x60: how the position is interpolated
-    EInterpolationType default_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x64: the way pos_type goes back to
-    f32 pos_speed = 1.0f;  // 0x68: how fast the position is interpolated
-    EInterpolationType ang_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x6c: how the direction is interpolated
-    // Documented unknown: set to 1 with ang_type; nothing found reads it (data/documented_unknowns.csv)
+    base::math::CVector3D pos = {};  // 0x40
+    base::math::CVector3D ang = {};  // 0x4c
+    f32 pos_type_time = 0.0f;  // 0x58
+    f32 second_pos_type_time = 0.0f;  // 0x5c
+    EInterpolationType pos_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x60
+    EInterpolationType default_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x64
+    f32 pos_speed = 1.0f;  // 0x68
+    EInterpolationType ang_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x6c
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x70 = 1;  // 0x70
-    f32 ang_speed = 1.0f;  // 0x74: how fast the direction is interpolated
-    f32 turn_start_frame = -1.0f;  // 0x78: the start frame of the track that turns the owner
-    base::math::CVector3D turn_start_ang = {};  // 0x7c: the direction the track turns the owner from
-    f32 fixed_z_time = 0.0f;  // 0x88: how long fixed_z still counts
-    f32 fixed_z = 0.0f;  // 0x8c: the height used in place of the owner's while fixed_z_time is above zero
-    bool updated = false;  // 0x90: whether the component has been updated once
+    f32 ang_speed = 1.0f;  // 0x74
+    f32 turn_start_frame = -1.0f;  // 0x78
+    base::math::CVector3D turn_start_ang = {};  // 0x7c
+    f32 fixed_z_time = 0.0f;  // 0x88
+    f32 fixed_z = 0.0f;  // 0x8c
+    bool updated = false;  // 0x90
 };
 static_assert(sizeof(CInterpolationComponent) == 0x98, "CInterpolationComponent size");
 #pragma GCC diagnostic push

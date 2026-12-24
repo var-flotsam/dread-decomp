@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLegendMenuEntryDataSet() override;
-    base::global::CRntVector<GUI::LegendEntry*> entries;  // 0x10: the entries of the legend
+    base::global::CRntVector<GUI::LegendEntry*> entries;  // 0x10
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CLegendMenuEntryDataSet) == 0x38, "GUI::CLegendMenuEntryDataSet size");

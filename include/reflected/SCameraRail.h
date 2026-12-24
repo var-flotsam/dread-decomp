@@ -31,9 +31,9 @@ public:
     f32 fMaxRailSpeed;  // 0x38
     f32 fMinRailSpeed;  // 0x3c
     f32 fMaxRailDistance;  // 0x40
-    bool bounds_dirty;  // 0x44: whether the bounds must be worked out again
-    base::math::CVector3D bounds_min;  // 0x48: the least corner of the box around its nodes
-    base::math::CVector3D bounds_max;  // 0x54: the greatest corner of that box
+    bool bounds_dirty;  // 0x44
+    base::math::CVector3D bounds_min;  // 0x48
+    base::math::CVector3D bounds_max;  // 0x54
 };
 static_assert(sizeof(SCameraRail) == 0x60, "SCameraRail size");
 #pragma GCC diagnostic push

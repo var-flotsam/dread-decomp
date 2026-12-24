@@ -33,10 +33,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLightingComponent() override;
-    base::global::CFilePathStrId lights_path;  // 0x40: the path of the lights' definition
-    base::core::CAssetLink lights_link;  // 0x48: the lights' definition, a CLightsDef
-    base::global::CRntVector<LightInstance*> lights;  // 0x60: the lights made for those of the CLightsDef
-    CCharClassLightingComponent* lighting_def;  // 0x88: the component's definition, or null when it is of another class
+    base::global::CFilePathStrId lights_path;  // 0x40
+    base::core::CAssetLink lights_link;  // 0x48
+    base::global::CRntVector<LightInstance*> lights;  // 0x60
+    CCharClassLightingComponent* lighting_def;  // 0x88
 };
 static_assert(sizeof(CLightingComponent) == 0x90, "CLightingComponent size");
 #pragma GCC diagnostic push

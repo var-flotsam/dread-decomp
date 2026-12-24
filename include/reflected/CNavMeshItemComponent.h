@@ -39,7 +39,7 @@ public:
     CNavMeshItemStage* default_stage = nullptr;  // 0x178: the stage named "_default", which holds beside the current one
     CNavMeshItemStage* current_stage = nullptr;  // 0x180: the stage the component is in
     base::global::CRntVector<CGameLink<CEntity>> tForbiddenEdgesSpawnPoints;  // 0x188
-    CCharClassNavMeshItemComponent* nav_mesh_item_def;  // 0x1b0: the component's definition, or null when it is of another class
+    CCharClassNavMeshItemComponent* nav_mesh_item_def;  // 0x1b0
     bool occludes = true;  // 0x1b8: whether the owner blocks the navigation mesh (named after NAVMESH_OCCLUDERS)
 };
 static_assert(sizeof(CNavMeshItemComponent) == 0x1c0, "CNavMeshItemComponent size");

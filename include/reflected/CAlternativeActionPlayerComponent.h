@@ -27,10 +27,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAlternativeActionPlayerComponent() override;
-    f32 time_to_next_try = 0.5f;  // 0x40: the time until the actions are tried again
-    base::global::CRntSmallDictionary<base::global::CStrId, AlternativeActionChance> actions;  // 0x48: the alternative actions that wait to play
-    AnimationListener animation_listener;  // 0x70: its registration with the owner's animation component
-    LifeChangeCallback life_change_callback;  // 0x90: its registration with the owner's life component: losing life starts the waits again
+    f32 time_to_next_try = 0.5f;  // 0x40
+    base::global::CRntSmallDictionary<base::global::CStrId, AlternativeActionChance> actions;  // 0x48
+    AnimationListener animation_listener;  // 0x70
+    LifeChangeCallback life_change_callback;  // 0x90
 };
 static_assert(sizeof(CAlternativeActionPlayerComponent) == 0xa8, "CAlternativeActionPlayerComponent size");
 #pragma GCC diagnostic push

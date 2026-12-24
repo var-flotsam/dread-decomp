@@ -34,10 +34,10 @@ public:
     base::global::CStrId sTime;  // 0x30
     base::global::CStrId sTunable;  // 0x38
     base::global::CStrId sTunableVar;  // 0x40
-    f32 wait_time = 0.0f;  // 0x48: how long this run of the action waits
-    f32 elapsed_time = 0.0f;  // 0x4c: the time waited so far, which starts again at zero when bShouldHaveLOS is set and the clear-path test fails
+    f32 wait_time = 0.0f;  // 0x48
+    f32 elapsed_time = 0.0f;  // 0x4c
     bool bWaitTick;  // 0x50
-    bool wait_tick_pending = false;  // 0x51: set by bWaitTick for the run's first timed update, which then returns Running even when the time is up, so the action never succeeds on that update
+    bool wait_tick_pending = false;  // 0x51
     bool bShouldHaveLOS;  // 0x52
 };
 }  // namespace behaviortree

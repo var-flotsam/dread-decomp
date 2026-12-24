@@ -32,35 +32,35 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPickableItemComponent() override;
-    base::global::CStrId item_id;  // 0x98: the item given, or the field raised
-    base::global::CStrId current_amount_id;  // 0xa0: the item, or field, that is refilled at the same time, as ITEM_WEAPON_MISSILE_CURRENT is for a missile tank
-    f32 quantity;  // 0xa8: how much of item_id is given
-    f32 custom_refill = -1.0f;  // 0xac: how much of current_amount_id is given for the kind Custom
-    s32 refill_kind;  // 0xb0: how current_amount_id is refilled: 0 None, 1 Tank, 2 Full, 3 Custom
-    base::global::CStrId component_name;  // 0xb8: the player's component whose fields are raised, or none for the inventory
-    // Documented unknown: a text from the file that nothing found reads (data/documented_unknowns.csv)
+    base::global::CStrId item_id;  // 0x98
+    base::global::CStrId current_amount_id;  // 0xa0
+    f32 quantity;  // 0xa8
+    f32 custom_refill = -1.0f;  // 0xac
+    s32 refill_kind;  // 0xb0
+    base::global::CStrId component_name;  // 0xb8
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntString field_0xc0;  // 0xc0
-    base::global::CRntString on_picked_script;  // 0xf0: the script function to run when the item is picked up
+    base::global::CRntString on_picked_script;  // 0xf0
     base::global::CStrId sStartPoint;  // 0x120
-    bool announced = true;  // 0x128: the item is announced with a pop-up
-    bool goes_to_inventory = true;  // 0x129: the item goes to the inventory
-    bool has_on_picked_script = false;  // 0x12a: on_picked_script is not empty
-    bool unveiled;  // 0x12b: while clear, a breakable tile in front hides the item (the name is the blackboard property Unveiled's)
+    bool announced = true;  // 0x128
+    bool goes_to_inventory = true;  // 0x129
+    bool has_on_picked_script = false;  // 0x12a
+    bool unveiled;  // 0x12b
     f32 fTimeToCanBePicked;  // 0x12c
-    BreakableTile* breakable_tile = nullptr;  // 0x130: the breakable tile the item is in, or null
-    VignetteCallbacks vignettes;  // 0x138: the breakable vignettes in front of the item
-    bool touched = false;  // 0x160: the player has touched the item
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x168: the blackboard ids of PickedUp and Unveiled for this item
-    CGameBBPropID picked_count_id;  // 0x1a0: the blackboard property whose number is raised when the item is picked up
-    bool look_for_breakable_tile = false;  // 0x1b0: a breakable tile is looked for at the item's place even if the item is announced
-    // Documented unknown: a flag from the file that nothing found reads (data/documented_unknowns.csv)
+    BreakableTile* breakable_tile = nullptr;  // 0x130
+    VignetteCallbacks vignettes;  // 0x138
+    bool touched = false;  // 0x160
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x168
+    CGameBBPropID picked_count_id;  // 0x1a0
+    bool look_for_breakable_tile = false;  // 0x1b0
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x1b1 = true;  // 0x1b1
-    bool picked_up = false;  // 0x1b2: the item has been picked up (the name is that of the blackboard property PickedUp)
-    bool listed_as_hidden = false;  // 0x1b3: the item is on the game manager's list of those hidden by breakable tiles
-    f32 elapsed_time;  // 0x1b4: the time counted towards fTimeToCanBePicked; slot 0x40 zeroes it
-    base::DeferredCallback<bool> update_hidden_count;  // 0x1b8: has the scenario's number of hidden items brought up to date
-    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_item_picked;  // 0x1d0: the callbacks told when this item is picked up
-    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_unveiled;  // 0x250: the callbacks told when this item can be seen (named after the blackboard property Unveiled)
+    bool picked_up = false;  // 0x1b2
+    bool listed_as_hidden = false;  // 0x1b3
+    f32 elapsed_time;  // 0x1b4
+    base::DeferredCallback<bool> update_hidden_count;  // 0x1b8
+    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_item_picked;  // 0x1d0
+    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_unveiled;  // 0x250
 };
 static_assert(sizeof(CPickableItemComponent) == 0x2d0, "CPickableItemComponent size");
 #pragma GCC diagnostic push

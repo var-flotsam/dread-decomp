@@ -40,7 +40,7 @@ public:
     bool remove_when_replaced = false;  // 0x35: the controller leaves its component's list when another takes its place
     CameraView view;  // 0x38: the view the controller shows
     CameraView dest_view;  // 0x68: the view the controller moves towards (named after the strings "DestPos" and "DestDir")
-    bool interp_on_possess = true;  // 0x98: while set, the next possession starts from the camera's view and moves on from there; possessing clears it
+    bool interp_on_possess = true;  // 0x98
     s32 update_mode = 1;  // 0x9c: how the update is paced: 0 and 1 wait for update_period, 2 goes to dest_view at once
     f32 stepped_interp = 1.0f;  // 0xa0: interp as it is worked out when update_mode is 0
     f32 update_period = 0.15f;  // 0xa4: the time between the update's slot 0x48 calls when update_mode is 0 or 1
@@ -48,8 +48,8 @@ public:
     bool possessed_ahead = false;  // 0xac: the controller was possessed ahead of time, and the next time it is asked to be is passed over
     WeakHandle* camera_component;  // 0xb0: the camera component that owns the controller, through its weak handle
     WeakHandle* logic_camera;  // 0xb8: the logic camera the view comes from, through its weak handle
-    f32 interp_speed = -1.0f;  // 0xc0: the controller's own interpolation speed, taken up again when a timed one ends or is cut short; 0 or less leaves the speed to the component
-    f32 target_interp_speed = -1.0f;  // 0xc4: the speed the component's update moves its fCurrentInterp to under this controller; at 0 or less the component picks another, such as its fDefaultInterp
+    f32 interp_speed = -1.0f;  // 0xc0
+    f32 target_interp_speed = -1.0f;  // 0xc4
     base::global::CStrId sLuaCallbackOnPossess;  // 0xc8
     base::global::CStrId sLuaCallbackOnUnPossess;  // 0xd0
     base::DeferredSet<base::DeferredCallback<CCameraCtrl*>> on_possess;  // 0xd8: the callbacks told when the controller is possessed (named after sLuaCallbackOnPossess)

@@ -25,7 +25,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBreakableVignetteComponent() override;
-    bool broken;  // 0x39: whether the vignette is broken
+    bool broken;  // 0x39
     bool bUnhideWhenPlayerInside;  // 0x3a
     bool bPreventVisibilityOnly;  // 0x3b
     bool bForceNotVisible;  // 0x3c

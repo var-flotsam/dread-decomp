@@ -32,9 +32,9 @@ public:
     ~SLogicPath() override;
     u8 pad_0x8[0x8];
     base::global::CRntVector<SLogicSubPath> tSubPaths;  // 0x10
-    bool bounds_dirty;  // 0x38: whether the bounds must be worked out again
-    base::math::CVector3D bounds_min;  // 0x3c: the least corner of the box around its nodes
-    base::math::CVector3D bounds_max;  // 0x48: the greatest corner of that box
+    bool bounds_dirty;  // 0x38
+    base::math::CVector3D bounds_min;  // 0x3c
+    base::math::CVector3D bounds_max;  // 0x48
 };
 static_assert(sizeof(SLogicPath) == 0x58, "SLogicPath size");
 #pragma GCC diagnostic push

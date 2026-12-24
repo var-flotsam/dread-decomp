@@ -29,12 +29,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMainMenuComposition() override;
-    base::DeferredCallback<bool> to_file_menu_finished;  // 0x230: called once the state ToFileMenu has played
-    base::DeferredCallback<bool> back_finished;  // 0x248: called once the state that goes back from a slot has played
-    // Documented unknown: nothing found adds it to a set, so what it waits for is not known (data/documented_unknowns.csv)
+    base::DeferredCallback<bool> to_file_menu_finished;  // 0x230
+    base::DeferredCallback<bool> back_finished;  // 0x248
+    // Documented unknown (data/documented_unknowns.csv)
     base::DeferredCallback<bool> field_0x260;  // 0x260
-    GUI::CDisplayObjectContainer* content = nullptr;  // 0x278: the child Content
-    GUI::CList* list = nullptr;  // 0x280: the child ListComposition
+    GUI::CDisplayObjectContainer* content = nullptr;  // 0x278
+    GUI::CList* list = nullptr;  // 0x280
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CMainMenuComposition) == 0x288, "GUI::CMainMenuComposition size");

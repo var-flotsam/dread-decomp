@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDoorGrapplePointComponent() override;
-    CCharClassDoorGrapplePointComponent* door_grapple_point_def;  // 0x90: the component's definition, or null when it is of another class
+    CCharClassDoorGrapplePointComponent* door_grapple_point_def;  // 0x90
 };
 static_assert(sizeof(CDoorGrapplePointComponent) == 0x98, "CDoorGrapplePointComponent size");
 #pragma GCC diagnostic push
