@@ -56,13 +56,11 @@ struct UnkSubAreaMgr_b190_ee96f0;
 struct UnkIdSource_b190;
 struct UnkSubAreaMgrPaths_lee98d4;
 struct UnkSubAreaSetup_lee98d4;
-struct UnkCamComponent_l0e3940;
 struct UnkGameManagerSub_0x608;
 
 bool fn_710119e684(UnkSubAreaGuiCache* self, const base::UnkStrIdMember* id, bool flag);
 bool fn_710119d9b8(UnkSubAreaGuiCache* self, const base::UnkStrIdMember* id, bool flag);
 void fn_710111b138(base::reflection::ReflectedObject* component, const base::UnkStrIdMember* id);
-void fn_71010e3940(UnkCamComponent_l0e3940* self);
 void fn_71011a2e1c(UnkGameManagerSub_0x608* env);
 void fn_7100ee9488(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* setup);
 void fn_7100ee96f0(UnkSubAreaMgr_b190_ee96f0* self, UnkIdSource_b190* source);
@@ -110,13 +108,13 @@ static inline const base::UnkStrIdMember* Member(const CStrId* id) {
 }
 
 // Resets the camera's animated controller, stopping it when it is the current one, and drops finished ones.
-static inline void ResetCamera(void* camera) {
+static inline void ResetCamera(CCameraComponent* camera) {
     UnkCameraCtrl* ctrl = fn_71010e389c(camera, &GameManagerIdTable().field_0x7c8);
     if (ctrl && ctrl->vf_0x0() == fn_71010e7f90() && fn_71010e2080(camera) == ctrl) {
         fn_71010ea4fc(ctrl);
         reinterpret_cast<void (*)(UnkCameraCtrl*)>(ctrl->vtable[0x38 / 8])(ctrl);
     }
-    fn_71010e3940(static_cast<UnkCamComponent_l0e3940*>(camera));
+    fn_71010e3940(camera);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -154,7 +152,7 @@ void fn_7100ee8ea4(CSubAreaManager* manager, UnkIdSet* change) {
     fn_71011aa820(models);
 
     fn_7100073f48(Instance(g_unk_7101d47348, fn_71000733e4), true, false);
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     if (camera && !fn_7100deac04(g_unk_7101d47310))
         ResetCamera(camera);
     if (UnkGameManagerSub_0x608* scenario = g_unk_7101d47310->field_0x608)

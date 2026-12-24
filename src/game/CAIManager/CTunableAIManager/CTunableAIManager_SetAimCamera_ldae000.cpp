@@ -42,7 +42,9 @@ static inline UnkCameraCtrl* TargetOf(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkCameraCtrl*>(handle->target) : nullptr;
 }
 
-static inline UnkCameraCtrl* CurrentCamera(void* holder) { return holder ? fn_71010e2080(holder) : nullptr; }
+static inline UnkCameraCtrl* CurrentCamera(CCameraComponent* holder) {
+    return holder ? fn_71010e2080(holder) : nullptr;
+}
 
 static inline bool IsAutofocus(UnkCameraCtrl* ctrl) {
     if (!ctrl)
@@ -70,7 +72,7 @@ void fn_7100dae000(UnkAimFocus_ldad7d4* focus, bool enable) {
     self->enabled = enable;
     UnkAimPlayer_ldae000* player = reinterpret_cast<UnkAimPlayer_ldae000*>(fn_7100dec788(g_unk_7101d47310));
     void* input = player ? player->input : nullptr;
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (self->enabled) {
         if (input) {
             UnkFlagList flags;

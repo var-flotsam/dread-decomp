@@ -10,6 +10,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU311.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -89,14 +90,9 @@ struct UnkSyncBlock_la21140 {
     UnkSyncEntity_la21140* entity;  // 0x10
 };
 
-struct UnkSyncSettings_la21140 {
-    u8 pad_0x0[0xe4];
-    f32 fov;  // 0xe4
-};
-
 struct UnkSyncOwner_la21140 {
     u8 pad_0x0[0x10];
-    UnkSyncSettings_la21140* settings;  // 0x10
+    CCameraComponent* settings;  // 0x10
 };
 
 struct UnkSyncBlockCamera_la21140 {
@@ -166,7 +162,7 @@ void fn_7100a21140(UnkSyncBlockCamera_la21140* self) {
 
     const UnkPoint_la21140 middle = frame.Middle();
     const f32 extent_x = (frame.max.x - frame.min.x) * 0.5f;
-    const f32 half_fov = DegToRad(self->owner->settings->fov) * 0.5f;
+    const f32 half_fov = DegToRad(self->owner->settings->default_fov) * 0.5f;
     const f32 distance_x = extent_x / tanf(half_fov);
     const f32 extent_y = (frame.max.y - frame.min.y) * 0.5f;
     const f32 scale = fn_7100132fa0();

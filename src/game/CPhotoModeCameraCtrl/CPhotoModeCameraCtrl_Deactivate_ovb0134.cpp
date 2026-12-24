@@ -16,6 +16,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2732.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,14 +32,9 @@ struct UnkPhotoCallback_ovb0134 {
     void (*fn)(void* context);
 };
 
-struct UnkPhotoTarget_ovb0134 {
-    u8 pad_0x0[0xe4];
-    u32 angle;  // 0xe4
-};
-
 struct UnkPhotoOwner_ovb0134 {
     u8 pad_0x0[0x10];
-    UnkPhotoTarget_ovb0134* target;  // 0x10
+    CCameraComponent* target;  // 0x10
 };
 
 struct UnkPhotoModeCameraCtrl_ovb0134 {
@@ -54,7 +50,7 @@ struct UnkPhotoModeCameraCtrl_ovb0134 {
     u8 saved_b[0xc];    // 0xbd4
     bool done;          // 0xbe0
     u8 pad_0xbe1[0x3];
-    u32 angle;          // 0xbe4
+    f32 angle;          // 0xbe4
 };
 static_assert(__builtin_offsetof(UnkPhotoModeCameraCtrl_ovb0134, angle) == 0xbe4, "layout");
 
@@ -70,7 +66,7 @@ void fn_71009cb260(UnkPhotoModeCameraCtrl_ovb0134* self) {
                       reinterpret_cast<UnkArg2_71010e2278*>(self->saved_b));
     }
     fn_71010edd64(reinterpret_cast<UnkGrabCameraCtrl*>(self));
-    self->angle = self->owner->target->angle;
+    self->angle = self->owner->target->default_fov;
     if (fn_7100decc5c(g_unk_7101d47310))
         fn_7100decc74(g_unk_7101d47310);
     if (!g_unk_7172729910) {

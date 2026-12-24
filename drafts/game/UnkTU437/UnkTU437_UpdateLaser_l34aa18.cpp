@@ -857,7 +857,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     const Vector3 reach = direction * 3000.0f;
     if (self->laser) {
         bool autofocus = false;
-        if (void* holder = fn_7100defcec(g_unk_7101d47310))
+        if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310))
             autofocus = AsAutofocus(fn_71010e2080(holder)) != nullptr;
         self->laser->ShowPart(base::global::CName("laser_nm"), !autofocus);
         self->laser->ShowPart(base::global::CName("laser_sp"), autofocus);

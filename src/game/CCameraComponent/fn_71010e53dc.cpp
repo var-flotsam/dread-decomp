@@ -7,6 +7,7 @@
 #include "game/UnkCameraViewBox.h"
 #include "game/UnkTU311.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkCamTarget_l0e53dc {
@@ -14,28 +15,16 @@ struct UnkCamTarget_l0e53dc {
     base::math::Vector3 position;
 };
 
-struct UnkCamNode_l0e53dc {
-    UnkCamTarget_l0e53dc* value;
-};
-
-struct UnkCamComponent_l0e53dc {
-    u8 pad_0x0[0x60];
-    UnkCamNode_l0e53dc* nodes;
-    u8 pad_0x68[0x7c];
-    f32 fov;
-};
-
-bool fn_71010e53dc(void* camera, UnkCameraViewBox* box) {
-    UnkCamComponent_l0e53dc* self = static_cast<UnkCamComponent_l0e53dc*>(camera);
-    if (!self->nodes)
+bool fn_71010e53dc(CCameraComponent* self, UnkCameraViewBox* box) {
+    if (!self->ctrls_by_priority.first)
         return false;
-    UnkCamTarget_l0e53dc* target = self->nodes->value;
+    auto* target = reinterpret_cast<UnkCamTarget_l0e53dc*>(self->ctrls_by_priority.first->value);
     if (!target)
         return false;
     base::math::CVector2D center;
     base::math::Vector3 position = target->position;
     f32 z = position.z;
-    f32 half_fov = static_cast<f32>(self->fov * 3.14159265358979323846 / 180.0) * 0.5f;
+    f32 half_fov = static_cast<f32>(self->default_fov * 3.14159265358979323846 / 180.0) * 0.5f;
     f32 half_width = tanf(half_fov) * z;
     f32 scale = fn_7100132fa0();
     f32 adjusted = fn_7100217ee0(static_cast<f32>(half_fov * 180.0f / 3.14159265358979323846), scale);

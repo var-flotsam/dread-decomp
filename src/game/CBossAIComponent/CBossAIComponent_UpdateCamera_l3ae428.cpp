@@ -28,14 +28,12 @@ struct UnkCameraOwner;
 struct UnkBossAICanAct_b49;
 struct UnkBossDoorAI_ovb0102;
 struct UnkBossCameraCtrl_ovb0008;
-struct UnkCamComp6_ovb5;
 struct UnkCamCtrl_ovb5;
 
 void fn_71003ad014(UnkCameraOwner* self, bool flag);  // Takes or releases the boss camera.
 bool fn_71003ad694(UnkBossAICanAct_b49* self);         // Whether the boss may act.
 void CBossAIComponent_LockDoors(UnkBossDoorAI_ovb0102* self, bool locked);
 bool CBossCameraCtrl_HasTarget(UnkBossCameraCtrl_ovb0008* self, UnkWeakTarget* target);
-void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b);
 bool fn_71008d5e48(char* door);  // Whether the door is closed.
 
 // The boss camera component of the object the boss links to: the controller and its name.
@@ -156,7 +154,7 @@ static inline void SetCurrentArea(UnkBossOwner_l3ae428* owner) {
 }
 
 // Asks the scenario for the default camera while a boss camera is in control.
-static inline void RestoreDefaultCamera(void* cameras) {
+static inline void RestoreDefaultCamera(CCameraComponent* cameras) {
     UnkCameraCtrl* current = fn_71010e2080(cameras);
     if (current && fn_710009d50c(current->vf_0x0(), fn_710074eca8()))
         fn_7100000790("Scenario.ActivateDefaultCamera", "b", false);
@@ -164,7 +162,7 @@ static inline void RestoreDefaultCamera(void* cameras) {
 
 // CLEANUP(steering): __builtin_expect: keeps the test of the controller's target laid out as the unlikely case
 void fn_71003ae428(UnkStruct_71003ae428* self, bool active, bool lock, bool flag) {
-    void* cameras = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310);
     if (!cameras)
         return;
     UnkCameraCtrl* ctrl = fn_71010e389c(cameras, &GameManagerIdTable().field_0x998);
@@ -179,7 +177,7 @@ void fn_71003ae428(UnkStruct_71003ae428* self, bool active, bool lock, bool flag
             CBossAIComponent_LockDoors(reinterpret_cast<UnkBossDoorAI_ovb0102*>(self), lock);
             if (self->DoorsClosed()) {
                 fn_71003ad014(reinterpret_cast<UnkCameraOwner*>(self), true);
-                fn_71010e5da4(reinterpret_cast<UnkCamComp6_ovb5*>(cameras),
+                fn_71010e5da4(cameras,
                               reinterpret_cast<UnkCamCtrl_ovb5*>(link->ctrl), false, true, true);
                 if (AsCharClass(self->owner->char_class)) {
                     UnkGameManager* manager = g_unk_7101d47310;

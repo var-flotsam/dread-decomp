@@ -1,6 +1,6 @@
-// CCameraComponent (unit 2691): script binding. Reads a controller name, finds the controller the
-// game manager has for it and stores its string id in the reflected value `out`. Names and layouts are
-// placeholders.
+// CCameraComponent (unit 2691): script binding. Reads a logic camera's name, finds the logic
+// camera the game manager has for it and stores its controller's id in the reflected value `out`. Names and layouts
+// are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -14,22 +14,22 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-struct UnkCamCtrl_l0e655c {
+struct UnkLogicCamera_l0e655c {
     u8 pad_0x0[0x18];
-    CStrId id;  // 0x18
+    CStrId sControllerID;  // 0x18
 };
 
 s32 fn_71010e655c(void*, void* stream, UnkReflValue* out) {
     char name[0x80];
     CRntFile_ReadFormat(stream, "s", name);
     UnkGameManager* manager = g_unk_7101d47310;
-    UnkCamCtrl_l0e655c* controller;
+    UnkLogicCamera_l0e655c* logic_camera;
     {
         CStrId id(name, true);
-        controller = reinterpret_cast<UnkCamCtrl_l0e655c*>(fn_7100df2404(manager, id));
+        logic_camera = reinterpret_cast<UnkLogicCamera_l0e655c*>(fn_7100df2404(manager, id));
     }
-    if (controller) {
-        const CStrId* value = &controller->id;
+    if (logic_camera) {
+        const CStrId* value = &logic_camera->sControllerID;
         const CType* t = base::reflection::ValueType<CStrId>();
         const CType* cur = out->type;
         if (cur && out->by_reference == 0 &&

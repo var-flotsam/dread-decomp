@@ -68,7 +68,7 @@ void fn_7100452268(UnkChozoCommander_l452268* self) {
                                               &g_action_blend_time_zero, &g_anim_time_ref_start, &playerMask);
     }
 
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         UnkCameraCtrl* ctrl = fn_71010e2080(holder);
         reinterpret_cast<void (*)(UnkCameraCtrl*)>(ctrl->vtable[0x88 / 8])(ctrl);
     }

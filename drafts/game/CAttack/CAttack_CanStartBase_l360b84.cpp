@@ -280,7 +280,7 @@ static inline UnkCameraCtrl* CastCamera(UnkCameraCtrl* camera) {
 // The current camera controller when it is of the class, else null.
 template <const CClass* (*GetClass)()>
 static inline UnkCameraCtrl* CurrentCamera() {
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     return holder ? CastCamera<GetClass>(fn_71010e2080(holder)) : nullptr;
 }
 

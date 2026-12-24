@@ -26,12 +26,10 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkStruct_71011ebdb4;
-struct UnkCamComp7_ovb5;
 
 void fn_7100df6c6c(UnkGameManager* self);
 void fn_7100df5e50(UnkGameManager* self, const char* name);
 void fn_71011867ec(char* self, const CRntString* name);
-void fn_71010e21f0(void* camera);
 void fn_7101187644(char* self);
 void fn_7101187c30();
 void fn_710118f948(char* p0, char* p1, u32 p2);
@@ -89,11 +87,11 @@ void fn_7101187000(char* self, const CRntString* mode) {
     if (CRntString_EqualsCString(mode, "EDITOR"))
         return;
     if (CRntString_EqualsCString(mode, "LOADING")) {
-        void* camera = fn_7100defcec(g_unk_7101d47310);
+        CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
         if (camera) {
             fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(camera), true);
             fn_71010e21f0(camera);
-            fn_71010e51e4(reinterpret_cast<UnkCamComp7_ovb5*>(camera));
+            fn_71010e51e4(camera);
         }
     }
     fn_7100df5e50(g_unk_7101d47310, "MainCamera");

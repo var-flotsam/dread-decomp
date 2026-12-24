@@ -90,7 +90,7 @@ void fn_710063f6e8(UnkQuetzoaXAI_l63f6e8* self, f32 dt) {
                 UnkSpitSend(target, 0x946efc035e67d306, 0xf4061ff25a2163d6);
         }
     }
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         UnkCameraCtrl* camera = fn_71010e2080(holder);
         if (camera && fn_710009d50c(camera->vf_0x0(), fn_710074eca8())) {
             if (state->extent.HalfWidth() > state->last_extent.HalfWidth())

@@ -189,7 +189,7 @@ static inline void MoveId(base::global::CStrId* self, base::global::CStrId* othe
 }
 
 void fn_71008917c4(UnkShootCamera_ovb0126* self) {
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return;
     UnkCameraCtrl* ctrl = fn_71010e2080(holder);

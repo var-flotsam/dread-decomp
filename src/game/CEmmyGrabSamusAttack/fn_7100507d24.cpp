@@ -59,7 +59,7 @@ void fn_7100507d24(UnkGrabAttack_b58a3* self) {
             fn_7100872460(player->input, false, false, &g_unk_71726de5d0);
     }
     fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
-    if (void* game = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* game = fn_7100defcec(g_unk_7101d47310)) {
         static CStrId s_water("EmmyGrabWater", true);
         fn_71010e4a80(game, &s_water);
     }

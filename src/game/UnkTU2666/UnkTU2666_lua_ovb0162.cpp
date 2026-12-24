@@ -115,7 +115,7 @@ namespace lua_bind {
 s32 GetCameraCtrlValues(lua_State* L) {
     PropertyBag bag;
     const char* name;
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         if (fn_71010c0270(L, "s", &name)) {
             UnkCameraCtrl* ctrl;
             {
@@ -131,7 +131,7 @@ s32 GetCameraCtrlValues(lua_State* L) {
 
 s32 SetCameraCtrlValues(lua_State* L) {
     const char* name;
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return 0;
     PropertyBag bag;

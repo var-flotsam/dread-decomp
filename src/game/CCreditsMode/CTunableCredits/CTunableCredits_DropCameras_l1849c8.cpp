@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,21 +32,6 @@ struct UnkCam_l1849c8 {
     CStrId id;  // 0x20
 };
 
-struct UnkCamNode_l1849c8 {
-    UnkCam_l1849c8* value;
-    UnkCamNode_l1849c8* next;
-};
-
-struct UnkCameraHolder_l1849c8 {
-    u8 pad_0x0[0x40];
-    void* field_0x40;
-    u8 pad_0x48[0x10];
-    u32 count;  // 0x58
-    UnkCamNode_l1849c8* head;
-    UnkCamNode_l1849c8* tail;
-    base::IAllocator* allocator;
-};
-
 // The id table's slot at +0x1d30 (UnkGameManagerIdTable does not name it yet).
 struct UnkIdTableSlot1d30_l1849c8 {
     u8 pad_0x0[0x1d30];
@@ -55,12 +41,18 @@ struct UnkIdTableSlot1d30_l1849c8 {
 // Signature as src/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_DropCameras_l450950.cpp declares it.
 struct UnkCam_l450950;
 
+using CtrlList = base::LinkedList<CCameraCtrl*>;
+
+static inline UnkCam_l1849c8* Camera(const CtrlList::Node* node) {
+    return reinterpret_cast<UnkCam_l1849c8*>(node->value);
+}
+
 // Unlinks `node` and frees it; the node after it, or null when it is not in the list.
-static inline UnkCamNode_l1849c8* Erase(UnkCameraHolder_l1849c8* self, UnkCamNode_l1849c8* node) {
-    UnkCamNode_l1849c8* prev = nullptr;
-    UnkCamNode_l1849c8* cur = self->head;
-    UnkCamNode_l1849c8* next;
-    UnkCamNode_l1849c8* last = nullptr;
+static inline CtrlList::Node* Erase(CtrlList* list, CtrlList::Node* node) {
+    CtrlList::Node* prev = nullptr;
+    CtrlList::Node* cur = list->first;
+    CtrlList::Node* next;
+    CtrlList::Node* last = nullptr;
     for (;;) {
         if (!cur)
             return nullptr;
@@ -73,44 +65,44 @@ static inline UnkCamNode_l1849c8* Erase(UnkCameraHolder_l1849c8* self, UnkCamNod
     }
     if (prev) {
         prev->next = next;
-        if (self->tail == node)
-            self->tail = prev;
+        if (list->last == node)
+            list->last = prev;
     } else {
-        self->head = next;
+        list->first = next;
     }
-    if (--self->count == 0) {
-        self->head = nullptr;
-        self->tail = nullptr;
+    if (--list->count == 0) {
+        list->first = nullptr;
+        list->last = nullptr;
     }
-    self->allocator->Free(node);
+    list->allocator->Free(node);
     return next;
 }
 
-void fn_71011849c8(void* holder) {
-    UnkCameraHolder_l1849c8* self = static_cast<UnkCameraHolder_l1849c8*>(holder);
-    UnkCamNode_l1849c8* node = self->head;
+void fn_71011849c8(CCameraComponent* self) {
+    CtrlList& list = self->ctrls_by_priority;
+    CtrlList::Node* node = list.first;
     while (node) {
-        UnkCam_l1849c8* camera = node->value;
+        UnkCam_l1849c8* camera = Camera(node);
         if (!camera || camera->vf_0x0() != fn_7100932fa4()) {
             node = node->next;
             continue;
         }
-        if (self->head != node) {
-            node = Erase(self, node);
+        if (list.first != node) {
+            node = Erase(&list, node);
             continue;
         }
-        node->value->vf_0x38();
-        UnkCam_l1849c8* stopped = node->value;
+        Camera(node)->vf_0x38();
+        UnkCam_l1849c8* stopped = Camera(node);
         const UnkIdTableSlot1d30_l1849c8& table =
             reinterpret_cast<const UnkIdTableSlot1d30_l1849c8&>(GameManagerIdTable());
         bool was_default = stopped->id.data == table.field_0x1d30.data;
-        node = Erase(self, node);
-        while (node && node->value->vf_0x60())
-            node = Erase(self, node);
-        if (node && !node->value->vf_0x60()) {
-            UnkCam_l1849c8* next = node->value;
+        node = Erase(&list, node);
+        while (node && Camera(node)->vf_0x60())
+            node = Erase(&list, node);
+        if (node && !Camera(node)->vf_0x60()) {
+            UnkCam_l1849c8* next = Camera(node);
             if (!was_default || !next->field_0x18)
-                fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(next), self->field_0x40, true);
+                fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(next), self->camera, true);
         }
     }
 }

@@ -4,13 +4,13 @@
 // component's stack by priority, the one it displaces is suspended (and dropped when it asks to
 // be), and when the change is immediate the scene camera takes the new top's settings. Names and
 // layouts are placeholders.
-#include "base/UnkSList.h"
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU131.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU2656.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkCam_b0258i;
@@ -86,52 +86,39 @@ struct UnkSceneCam_l0e41e0 {
     }
 };
 
-struct UnkCamStackTag_l0e41e0;
-using UnkCamStack_l0e41e0 = base::UnkSList<UnkCamStackTag_l0e41e0>;
-using UnkCamNode_l0e41e0 = UnkCamStack_l0e41e0::Node;
+using CtrlList = base::LinkedList<CCameraCtrl*>;
 
 // Inserts `ctrl` before `pos` (UnkSList::InsertBefore, out of line).
-void fn_71010e7c0c(UnkCamStack_l0e41e0* stack, UnkCamCtrl_l0e41e0* const* ctrl, UnkCamNode_l0e41e0* pos);
+void fn_71010e7c0c(CtrlList* stack, UnkCamCtrl_l0e41e0* const* ctrl, CtrlList::Node* pos);
 
-struct UnkCamComp_l0e41e0 {
-    u8 pad_0x0[0x40];
-    UnkSceneCam_l0e41e0* scene;  // 0x40
-    u8 pad_0x48[0x8];
-    UnkCamStack_l0e41e0 stack;  // 0x50
-    UnkCamCtrl_l0e41e0** ctrls;  // 0x80
-    u8 pad_0x88[0x8];
-    u32 ctrl_count;  // 0x90
-};
-static_assert(__builtin_offsetof(UnkCamComp_l0e41e0, ctrls) == 0x80, "layout");
-
-static inline UnkCamCtrl_l0e41e0* Ctrl(const UnkCamNode_l0e41e0* node) {
+static inline UnkCamCtrl_l0e41e0* Ctrl(const CtrlList::Node* node) {
     return reinterpret_cast<UnkCamCtrl_l0e41e0*>(node->value);
 }
 
-void fn_71010e41e0(UnkCamComp2_ovb5* self_, UnkCamEntry_ovb5* entry, bool flag) {
-    UnkCamComp_l0e41e0* self = reinterpret_cast<UnkCamComp_l0e41e0*>(self_);
+void fn_71010e41e0(CCameraComponent* self, CCameraCtrl* entry, bool flag) {
     UnkCamCtrl_l0e41e0*& ctrl = reinterpret_cast<UnkCamCtrl_l0e41e0*&>(entry);
     bool now = flag || fn_7101053a0c(g_unk_7101d47310->field_0x1040) ||
                fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.0f);
-    for (UnkCamCtrl_l0e41e0** it = self->ctrls; it != self->ctrls + self->ctrl_count; ++it)
-        (*it)->field_0x98 = true;
+    for (CCameraCtrl** it = self->ctrls.values; it != self->ctrls.values + self->ctrls.count; ++it)
+        reinterpret_cast<UnkCamCtrl_l0e41e0*>(*it)->field_0x98 = true;
 
-    UnkCamStack_l0e41e0& stack = self->stack;
-    if (stack.head && Ctrl(stack.head) == ctrl) {
+    CtrlList& stack = self->ctrls_by_priority;
+    UnkSceneCam_l0e41e0*& scene = reinterpret_cast<UnkSceneCam_l0e41e0*&>(self->camera);
+    if (stack.first && Ctrl(stack.first) == ctrl) {
         if (!now) {
             fn_71010ee048(ctrl);
             return;
         }
         if (ctrl) {
             ctrl->vf_0x88();
-            fn_7100145388(self->scene, ctrl->field_0x38);
-            fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(self->scene),
+            fn_7100145388(scene, ctrl->field_0x38);
+            fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(scene),
                           reinterpret_cast<UnkArg2_71010e2278*>(ctrl->field_0x44));
-            self->scene->SetValue(ctrl->field_0x64);
+            scene->SetValue(ctrl->field_0x64);
         }
     } else {
         ctrl->field_0x98 = !now;
-        UnkCamNode_l0e41e0* node = stack.head;
+        CtrlList::Node* node = stack.first;
         for (; node; node = node->next)
             if (Ctrl(node) == ctrl)
                 break;
@@ -141,12 +128,12 @@ void fn_71010e41e0(UnkCamComp2_ovb5* self_, UnkCamEntry_ovb5* entry, bool flag) 
             stack.Remove(node);
         }
         if (stack.count == 0) {
-            stack.PushFront(reinterpret_cast<u64>(ctrl));
+            stack.PushFront(entry);
             ctrl->vf_0x30();
-            fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(ctrl), self->scene, true);
+            fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(ctrl), scene, true);
             ctrl->vf_0x70();
         } else {
-            UnkCamNode_l0e41e0* pos = stack.head;
+            CtrlList::Node* pos = stack.first;
             UnkCamCtrl_l0e41e0* below = nullptr;
             for (; pos; pos = pos->next) {
                 below = Ctrl(pos);
@@ -155,14 +142,14 @@ void fn_71010e41e0(UnkCamComp2_ovb5* self_, UnkCamEntry_ovb5* entry, bool flag) 
             }
             if (!pos) {
                 ctrl->vf_0x70();
-                stack.PushBack(reinterpret_cast<u64>(ctrl));
+                stack.PushBack(entry);
             } else {
                 ctrl->vf_0x30();
-                if (pos == stack.head) {
+                if (pos == stack.first) {
                     below->vf_0x38();
                     ctrl->vf_0x70();
                     fn_71010e7c0c(&stack, &ctrl, pos);
-                    fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(ctrl), self->scene, true);
+                    fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(ctrl), scene, true);
                     if (below->drop_when_covered) {
                         below->vf_0x78();
                         stack.Remove(pos);
@@ -175,16 +162,16 @@ void fn_71010e41e0(UnkCamComp2_ovb5* self_, UnkCamEntry_ovb5* entry, bool flag) 
         }
     }
 
-    if (now && self->scene && stack.count != 0 && Ctrl(stack.head) == ctrl) {
-        fn_7100145388(self->scene, ctrl->field_0x38);
-        fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(self->scene),
+    if (now && scene && stack.count != 0 && Ctrl(stack.first) == ctrl) {
+        fn_7100145388(scene, ctrl->field_0x38);
+        fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(scene),
                       reinterpret_cast<UnkArg2_71010e2278*>(ctrl->field_0x44));
-        UnkRenderCam_l0e41e0* render = self->scene->render;
+        UnkRenderCam_l0e41e0* render = scene->render;
         render->field_0x11c[0] = ctrl->field_0x50[0];
         render->field_0x11c[1] = ctrl->field_0x50[1];
         render->field_0x11c[2] = ctrl->field_0x50[2];
-        self->scene->SetFov(ctrl->fov);
-        self->scene->SetField0x90(ctrl->field_0x60);
-        self->scene->SetValue(ctrl->field_0x64);
+        scene->SetFov(ctrl->fov);
+        scene->SetField0x90(ctrl->field_0x60);
+        scene->SetValue(ctrl->field_0x64);
     }
 }

@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/UnkCameraCtrl.h"
@@ -18,6 +19,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTypedValue.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -44,16 +46,10 @@ static inline void SetValue(CBlackboard* blackboard, const CStrId& section, cons
 struct UnkListedItem_710119ba7c;
 struct UnkItemListTag;
 using UnkItemList = base::UnkSList<UnkItemListTag>;
-const void* fn_71010e53ac(void* holder);
-
-struct UnkPhotoTuning_l9cb05c {
-    u8 pad_0x0[0xe4];
-    u32 field_0xe4;
-};
 
 struct UnkPhotoHolder_l9cb05c {
     u8 pad_0x0[0x10];
-    UnkPhotoTuning_l9cb05c* tuning;
+    CCameraComponent* tuning;
 };
 
 struct UnkVec3_l9cb05c {
@@ -76,9 +72,9 @@ struct UnkPhotoModeCameraCtrl_l9cb05c {
     u8 field_0xbe0;
     bool field_0xbe1;
     u8 pad_0xbe2[2];
-    u32 field_0xbe4;
+    f32 field_0xbe4;
 
-    void* Tuning() { return holder ? holder->tuning : nullptr; }
+    CCameraComponent* Tuning() { return holder ? holder->tuning : nullptr; }
 };
 static_assert(__builtin_offsetof(UnkPhotoModeCameraCtrl_l9cb05c, field_0xbc8) == 0xbc8, "");
 static_assert(__builtin_offsetof(UnkPhotoModeCameraCtrl_l9cb05c, field_0xbe4) == 0xbe4, "");
@@ -89,7 +85,7 @@ void fn_71009cb05c(UnkPhotoModeCameraCtrl_l9cb05c* self, UnkArg_fc* arg) {
     SetValue(&manager->field_0x968, GameManagerIdTable().field_0x1148,
              Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758df0)), base::reflection::ValueType<bool>, true);
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), arg, 1);
-    self->field_0xbe4 = self->holder->tuning->field_0xe4;
+    self->field_0xbe4 = self->holder->tuning->default_fov;
     if (!fn_7100decc5c(g_unk_7101d47310))
         fn_7100decc74(g_unk_7101d47310);
     self->field_0x7c = -1.0f;

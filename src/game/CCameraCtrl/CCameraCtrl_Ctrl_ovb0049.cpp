@@ -7,12 +7,14 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/CGameObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -38,13 +40,7 @@ struct UnkCameraPose_ovb0049 {
 struct UnkCameraTarget_ovb0049 {
     u8 pad_0x0[0x3c];
     f32 field_0x3c;
-    u8 pad_0x40[0x21c];
-    f32 scale;  // 0x25c
-    f32 time;  // 0x260
-    u8 pad_0x264[0x9dc];
-    f32 field_0xc40;
 };
-static_assert(__builtin_offsetof(UnkCameraTarget_ovb0049, field_0xc40) == 0xc40, "layout");
 
 // A string id's entry as its text is read: the text at +0x10 and a count at +0x44 that each read
 // bumps (a union member: the original reloads the id's data after it).
@@ -100,8 +96,8 @@ struct UnkCameraCtrl_ovb0049 {
 
     void vf_0x90() { reinterpret_cast<void (*)(UnkCameraCtrl_ovb0049*)>(vtable[0x90 / 8])(this); }
 
-    UnkCameraTarget_ovb0049* Target() {
-        return reinterpret_cast<UnkCameraTarget_ovb0049*>(handle ? handle->target : nullptr);
+    CCameraComponent* Target() {
+        return reinterpret_cast<CCameraComponent*>(handle ? handle->target : nullptr);
     }
 
     void vf_0x48(f32 time, bool flag) {
@@ -116,7 +112,6 @@ static_assert(__builtin_offsetof(UnkCameraCtrl_ovb0049, sLuaCallbackOnUnPossess)
 static_assert(__builtin_offsetof(UnkCameraCtrl_ovb0049, field_0x158) == 0x158, "layout");
 
 void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
-void fn_71010e6470(UnkCameraTarget_ovb0049* target, UnkCameraCtrl_ovb0049* ctrl, bool flag, f32 value, f32 fallback);
 
 void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
     self->possessed_ahead = false;
@@ -132,18 +127,17 @@ void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
         fn_7100000790(name ? name : g_empty_text, "o", self);
         self->sLuaCallbackOnUnPossess = base::global::CStrId::Empty();
     }
-    if (reinterpret_cast<UnkCameraTarget_ovb0049*>(self->handle->target)->field_0xc40 > 0.0f)
-        fn_71010e6470(self->Target(), self, true, self->interp_speed, -1.0f);
+    if (reinterpret_cast<CCameraComponent*>(self->handle->target)->timed_interp_time > 0.0f)
+        fn_71010e6470(self->Target(), reinterpret_cast<UnkCamTarget_ovb5*>(self), true, self->interp_speed, -1.0f);
 }
 
-f32 CCameraComponent_GetTargetDepthDistance(UnkCameraTarget_ovb0049* target, UnkPlayer* player, UnkCameraPose_ovb0049* pose, f32 fallback);
 
 f32 fn_71010ee560(UnkCameraCtrl_ovb0049* self) {
     if (!self->Target())
         return 0.0f;
     f32 value;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
-        value = CCameraComponent_GetTargetDepthDistance(self->Target(), player, &self->current, -1.0f);
+        value = CCameraComponent_GetTargetDepthDistance(self->Target(), player, &self->current.position, -1.0f);
     else
         value = -1.0f;
     return value < 1.0f ? 1.0f : value;

@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkCommanderAI_l450950;
+class CCameraComponent;
 
 namespace base::global {
 class CStrId;
@@ -23,4 +23,4 @@ void fn_7100456ac0(UnkPathRecord* self);
 
 extern const u64 g_unk_71016496f0;
 extern void* g_unk_7101a36ac0[];
-void fn_7100450950(UnkCommanderAI_l450950* self);
+void fn_7100450950(CCameraComponent* self);

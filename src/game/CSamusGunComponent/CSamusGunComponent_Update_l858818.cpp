@@ -381,7 +381,7 @@ void fn_7100858818(UnkSamusGun_l858818* self, f32 dt) {
 
     bool was_aiming = self->field_0x389;
     bool aiming = false;
-    if (void* camera = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310)) {
         if (base::reflection::ReflectedObject* ctrl = fn_71010e37f4(camera)) {
             if (fn_710009d50c(ctrl->refl_GetDynamicClass(), fn_7100720464()))
                 aiming = !reinterpret_cast<UnkAimCameraCtrl_l858818*>(ctrl)->field_0x240;

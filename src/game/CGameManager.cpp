@@ -112,7 +112,7 @@ bool fn_7100df5c38(UnkGameManager* self, const void* object) {
     return (h[3] ? h[3]->target : nullptr) == object;
 }
 
-void* fn_7100defcec(UnkGameManager* self) {
+CCameraComponent* fn_7100defcec(UnkGameManager* self) {
     UnkGameManagerTarget* target = fn_7100decab0(self);
     return target ? target->field_0x248 : nullptr;
 }
@@ -464,7 +464,6 @@ struct UnkStruct_71002334fc;  // src/game_lo/fn_71002334fc.cpp
 struct UnkCameraCtrl;  // src/game/CBossAIComponent/fn_71003ad014.cpp
 void CMetroidCameraCtrl_ResetVectorsAndArmRerunCounter(UnkCameraCtrl* ctrl);
 void fn_7100e0203c(UnkGameManager* self);
-void fn_71010e4798(void* target);
 void fn_7101048af8(CBlackboard* self);
 bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
 struct UnkHandleList_CGameManager {
@@ -609,7 +608,7 @@ void fn_7100df19c0(UnkGameManager* self) {
                 fn_71002334fc(static_cast<UnkStruct_71002334fc*>(RefObject(steps->field_0x2998)), true);
             if (steps->field_0x29a0 && steps->field_0x29a0->obj && !fn_7101196fd8(g_unk_7101d47330))
                 fn_71002334fc(static_cast<UnkStruct_71002334fc*>(RefObject(steps->field_0x29a0)), true);
-            if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+            if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
                 if (UnkCameraCtrl* ctrl = fn_71010e389c(holder, &GameManagerIdTable().field_0x17e0)) {
                     if (reinterpret_cast<UnkCameraCtrlView*>(ctrl)->vf_0x0() == fn_7100932fa4())
                         CMetroidCameraCtrl_ResetVectorsAndArmRerunCounter(ctrl);

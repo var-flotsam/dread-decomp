@@ -1,6 +1,7 @@
 // CCameraComponent (tools/tu_map.py unit 2691): walks the component's object list, calling each object's virtual
 // 0x48 and moving on while virtual 0x60 is true, then flags the one it settles on. Names and layouts are placeholders.
 #include "game/CCameraComponent.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkCamObject_l0e46cc {
@@ -21,38 +22,30 @@ struct UnkCamObject_l0e46cc {
     bool field_0x98;
 };
 
-struct UnkCamNode_l0e46cc {
-    UnkCamObject_l0e46cc* value;
-    UnkCamNode_l0e46cc* next;
-};
+static inline UnkCamObject_l0e46cc* Object(const base::LinkedList<CCameraCtrl*>::Node* node) {
+    return reinterpret_cast<UnkCamObject_l0e46cc*>(node->value);
+}
 
-struct UnkCamComponent_l0e46cc {
-    u8 pad_0x0[0x58];
-    u32 count;
-    UnkCamNode_l0e46cc* nodes;
-
-    // The first object after the head of the list for which vf_0x60 is false, if any.
-    UnkCamObject_l0e46cc* Next() {
-        if (count < 2)
-            return nullptr;
-        UnkCamNode_l0e46cc* node = nodes->next;
-        if (!node)
-            return nullptr;
-        do {
-            if (!node->value->vf_0x60())
-                return node->value;
-            node = node->next;
-        } while (node);
+// The first object after the head of the list for which vf_0x60 is false, if any.
+static inline UnkCamObject_l0e46cc* Next(const base::LinkedList<CCameraCtrl*>& list) {
+    if (list.count < 2)
         return nullptr;
-    }
-};
+    auto* node = list.first->next;
+    if (!node)
+        return nullptr;
+    do {
+        if (!Object(node)->vf_0x60())
+            return Object(node);
+        node = node->next;
+    } while (node);
+    return nullptr;
+}
 
-void fn_71010e46cc(void* component, bool flag) {
-    auto* self = static_cast<UnkCamComponent_l0e46cc*>(component);
-    UnkCamNode_l0e46cc* first = self->nodes;
+void fn_71010e46cc(CCameraComponent* self, bool flag) {
+    auto* first = self->ctrls_by_priority.first;
     if (!first)
         return;
-    UnkCamObject_l0e46cc* object = first->value;
+    UnkCamObject_l0e46cc* object = Object(first);
     if (!object)
         return;
     UnkCamObject_l0e46cc* previous = nullptr;
@@ -64,7 +57,7 @@ void fn_71010e46cc(void* component, bool flag) {
         previous = object;
         object->vf_0x48(0.0f, flag);
         if (object->vf_0x60()) {
-            object = self->Next();
+            object = Next(self->ctrls_by_priority);
             if (!object)
                 return;
         }

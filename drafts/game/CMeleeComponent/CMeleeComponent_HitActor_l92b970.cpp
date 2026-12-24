@@ -1121,7 +1121,7 @@ static inline s32 ReactToHit(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* tar
                 } else {
                     static CStrId s_melee("MELEE", true);
                     static CStrId s_effect("diss", true);
-                    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+                    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
                         UnkCameraCtrl* current = fn_71010e2080(holder);
                         if (!current || !fn_710009d50c(current->vf_0x0(), fn_7100927674())) {
                             UnkCameraCtrl* found = fn_71010e389c(holder, &GameManagerIdTable().field_0x1780);

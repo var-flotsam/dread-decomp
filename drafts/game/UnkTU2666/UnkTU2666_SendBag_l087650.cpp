@@ -18,7 +18,6 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-struct UnkReceiver;
 
 struct UnkIdHash_l087650 {
     u8 pad_0x0[0x30];
@@ -50,13 +49,13 @@ struct UnkBagPairArg_l087650 {
     UnkBagPairArg_l087650(const UnkBagPairArg_l087650& other) : pair(other.pair) {}
 };
 
-inline void Send_l087650(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info,
+inline void Send_l087650(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info,
                          UnkBagPairArg_l087650 a, UnkBagPairArg_l087650 b) {
     fn_71010e560c(receiver, bag, target, info, a.pair, b.pair);
 }
 
 s32 fn_7101087650(lua_State* L) {
-    UnkReceiver* receiver = static_cast<UnkReceiver*>(fn_7100defcec(g_unk_7101d47310));
+    CCameraComponent* receiver = fn_7100defcec(g_unk_7101d47310);
     if (!receiver)
         return 0;
 

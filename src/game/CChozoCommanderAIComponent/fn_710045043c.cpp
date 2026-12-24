@@ -28,7 +28,6 @@
 using base::global::CStrId;
 
 struct UnkBossAI_l3ae15c;
-struct UnkCommanderAI_l450950;
 extern CStrId g_unk_71726c9578 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726c9510[] __attribute__((visibility("hidden")));
 
@@ -184,8 +183,8 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
         UnkCamHolder_l45043c* holder;
         if (!target || !(holder = static_cast<UnkCamHolder_l45043c*>(target->field_0x2b0)) || !holder->field_0x680 ||
             !holder->field_0x680->field_0x10) {
-            if (void* cameras = fn_7100defcec(g_unk_7101d47310))
-                fn_7100450950(static_cast<UnkCommanderAI_l450950*>(cameras));
+            if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310))
+                fn_7100450950(cameras);
         }
     }
 

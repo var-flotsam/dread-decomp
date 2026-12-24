@@ -3,14 +3,9 @@
 #include "base/UnkParallelFind.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkCameraCtrl.h"
+#include "reflected/CCameraComponent.h"
 
-struct UnkCameraCtrlMap {
-    u8 pad_0x0[0x80];
-    UnkCameraCtrl** values;      // 0x80
-    base::global::CStrId* keys;  // 0x88
-    u32 count;                   // 0x90
-};
-
-UnkCameraCtrl* fn_71010e389c(void* holder, void* key) {
-    return UnkParallelFind(static_cast<UnkCameraCtrlMap*>(holder), *static_cast<const base::global::CStrId*>(key));
+UnkCameraCtrl* fn_71010e389c(CCameraComponent* holder, void* key) {
+    return reinterpret_cast<UnkCameraCtrl*>(
+        UnkParallelFind(&holder->ctrls, *static_cast<const base::global::CStrId*>(key)));
 }

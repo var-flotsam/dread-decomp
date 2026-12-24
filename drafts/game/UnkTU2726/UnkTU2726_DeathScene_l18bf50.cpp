@@ -160,7 +160,7 @@ static inline void* EnvironmentManager() {
 }
 
 static inline UnkCameraCtrl* CurrentCamera() {
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     return holder ? fn_71010e2080(holder) : nullptr;
 }
 

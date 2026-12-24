@@ -12,6 +12,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCameraComponent.h"
 #include "reflected/ELinkType.h"
 #include "types.h"
 
@@ -100,18 +101,13 @@ struct UnkFxComponent_l15217c {
     UnkFxActor_l15217c* owner;  // 0x30
 };
 
-struct UnkFxCamera_l15217c {
-    u8 pad_0x0[0x40];
-    UnkFxAnchor_l15217c* anchor;  // 0x40
-};
-
 static inline UnkFxAnchor_l15217c* ModelAnchor(UnkFxActor_l15217c* actor) {
     auto* model = reinterpret_cast<UnkFxModel_l15217c*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(actor)));
     return model ? model->anchor : nullptr;
 }
 
 static inline UnkFxAnchor_l15217c* CameraAnchor() {
-    return static_cast<UnkFxCamera_l15217c*>(fn_7100decab0(g_unk_7101d47310)->field_0x248)->anchor;
+    return static_cast<UnkFxAnchor_l15217c*>(fn_7100decab0(g_unk_7101d47310)->field_0x248->camera);
 }
 
 static inline bool HasCamera() { return fn_7100decab0(g_unk_7101d47310) && CameraAnchor(); }

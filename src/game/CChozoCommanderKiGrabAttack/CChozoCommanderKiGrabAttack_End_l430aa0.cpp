@@ -121,7 +121,7 @@ void fn_7100430aa0(UnkKiGrabAttack_l430aa0* self) {
             }
         }
     }
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         UnkCameraCtrl* camera = fn_71010e2080(holder);
         if (camera && fn_710009d50c(camera->vf_0x0(), fn_710074eca8()))
             static_cast<UnkKiGrabBossCamera_l430aa0*>(camera)->field_0x344 = 1.0f;

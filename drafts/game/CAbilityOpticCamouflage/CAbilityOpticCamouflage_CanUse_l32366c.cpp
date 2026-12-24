@@ -156,7 +156,7 @@ bool fn_710032366c(UnkAbility_l32366c* self) {
         if (fn_710024fbc8(pool) && pool->vf_0x188(&g_empty_str_id, nullptr))
             return false;
     }
-    void* cameras = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310);
     if (!cameras)
         return true;
     UnkCameraCtrl* ctrl = fn_71010e2080(cameras);

@@ -37,11 +37,10 @@ struct UnkStruct_710117af10;
 struct UnkStruct_7101176ea8;
 struct UnkSyncBlockCameraTarget;
 struct UnkWeakTarget;
-struct UnkCameraOwner_l3530d4;
 
 void fn_710110ca70(void* self);
 void CSynchronizedBlockCameraCtrl_SetTarget(UnkSyncBlockCameraTarget* self, UnkWeakTarget* target);
-void fn_71003530d4(UnkCameraOwner_l3530d4* self);
+void fn_71003530d4(CCameraComponent* self);
 
 // The name of the commander's melee action.
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c9508;
@@ -201,10 +200,10 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
                 UnkSendAction(animation, StringCrc64("meleefallsuccess", 16), kFullBodyTrack, 1,
                               g_action_blend_time_default, AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, 4.0f},
                               base::global::timeline::AllLayers().bits);
-                if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+                if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
                     UnkCameraCtrl* current = fn_71010e2080(holder);
                     if (current && fn_710009d50c(current->vf_0x0(), fn_7100927674()))
-                        fn_71003530d4(static_cast<UnkCameraOwner_l3530d4*>(holder));
+                        fn_71003530d4(holder);
                     UnkCameraCtrl* found = fn_71010e389c(holder, &GameManagerIdTable().field_0x1780);
                     if (found && IsMeleeCamera(found)) {
                         auto* camera = reinterpret_cast<UnkMeleeCameraCtrl_l45332c*>(found);
@@ -232,7 +231,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
     self->countered = true;
     static CStrId s_counter("MELEE_COUNTER", true);
     static CStrId s_effect("qz2si", true);
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return;
     UnkCameraCtrl* current = fn_71010e2080(holder);

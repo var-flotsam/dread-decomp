@@ -5,10 +5,11 @@
 // placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
-#include "game/UnkWeakRefAt.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,15 +23,9 @@ struct UnkCameraBoundaryNamed {
     CStrId name;
 };
 
-struct UnkCameraBoundaryObject {
-    u8 pad_0x0[0xc30];
-    WeakHandle* ref_0xc30;
-    WeakHandle* ref_0xc38;
-};
-
 struct UnkCameraBoundaryOwner {
     u8 pad_0x0[0x10];
-    UnkCameraBoundaryObject* object;
+    CCameraComponent* object;
 };
 
 struct UnkCameraBoundaryCtrl {
@@ -48,14 +43,14 @@ static inline UnkSubAreaManagerView* SubAreaManager() {
 }
 
 void fn_7100766934(UnkCameraBoundaryCtrl* self) {
-    UnkCameraBoundaryObject* object = self->owner->object;
-    if (!object->ref_0xc30 || !object->ref_0xc30->target)
+    CCameraComponent* object = self->owner->object;
+    if (!object->previous_camera_collision || !object->previous_camera_collision->target)
         return;
-    WeakHandle* named = object->ref_0xc38;
+    WeakHandle* named = object->camera_collision;
     CStrId name(named && named->target
                     ? reinterpret_cast<UnkCameraBoundaryNamed*>(named->target)->name
                     : base::global::CStrId::Empty());
     fn_7100eeb834(SubAreaManager());
     UnkCameraBoundaryOwner* owner = self->owner;
-    fn_71010e6038(reinterpret_cast<UnkWeakRefAt<0xc30>*>(owner ? owner->object : nullptr), nullptr);
+    fn_71010e6038(owner ? owner->object : nullptr, nullptr);
 }

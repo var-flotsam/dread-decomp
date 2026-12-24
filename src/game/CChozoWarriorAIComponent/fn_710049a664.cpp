@@ -81,7 +81,7 @@ void fn_710049a664(UnkChozoWarriorAI_l49a664* self) {
     }
     static CStrId s_counter("MELEE_COUNTER", true);
     static CStrId s_diss("diss", true);
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return;
     UnkCameraCtrl* current = fn_71010e2080(holder);

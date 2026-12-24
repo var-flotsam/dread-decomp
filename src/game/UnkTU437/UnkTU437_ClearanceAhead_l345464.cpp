@@ -8,6 +8,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -22,8 +23,6 @@ using base::math::Vector3;
 
 extern void* g_unk_7101a23e70[];
 
-struct UnkCamera_l0e6680;
-bool fn_71010e6680(UnkCamera_l0e6680* self, const CVector3D* position, const f32* facing, f32* ahead, f32* behind, f32* outside);
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkHitRef_l345464 {
@@ -161,19 +160,19 @@ static inline bool HitsDoorLock_l345464(const UnkClearanceQuery_l345464& query) 
     return component->lock && fn_71002af860(component->lock);
 }
 
-// Asks the player's probe for the reach from the actor's position, along its facing or against it.
-static inline bool ProbeReach_l345464(void* camera, const UnkClearanceActor_l345464* actor, bool backwards,
+// Asks the camera component for the reach from the actor's position, along its facing or against it.
+static inline bool ProbeReach_l345464(CCameraComponent* camera, const UnkClearanceActor_l345464* actor, bool backwards,
                                       f32* ahead_out, f32* reach, f32* outside) {
     Vector3 pos = actor->Position();
     Vector3 ahead = Facing_l345464(actor);
     Vector3 facing = backwards ? Vector3(-ahead.x, -ahead.y, -ahead.z) : ahead;
-    return fn_71010e6680(static_cast<UnkCamera_l0e6680*>(camera), reinterpret_cast<const CVector3D*>(&pos), &facing.x, ahead_out,
+    return fn_71010e6680(camera, reinterpret_cast<const CVector3D*>(&pos), &facing.x, ahead_out,
                          reach, outside);
 }
 
 f32 fn_7100345464(UnkAimCtrl_l3525a4* self_, bool backwards) {
     auto* self = reinterpret_cast<UnkClearanceOwner_l345464*>(self_);
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     f32 ahead;
     f32 reach;
     f32 outside;

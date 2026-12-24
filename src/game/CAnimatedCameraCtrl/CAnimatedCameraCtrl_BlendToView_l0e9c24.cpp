@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/CameraView.h"
@@ -18,9 +19,6 @@
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkCameraList_b45a3;
-void fn_71010e380c(UnkCameraList_b45a3* self, bool value);
-u64 fn_71010e383c(char* p0);
 f32 fn_7100076800(f32 t);
 f32 fn_7100076840(f32 t);
 f32 fn_7100076880(f32 t);
@@ -50,7 +48,7 @@ struct UnkNextCamera_l0e9c24 {
 // The counted weak link to the camera component.
 struct UnkCamSource_l0e9c24 {
     u8 pad_0x0[0x10];
-    char* target;  // 0x10
+    CCameraComponent* target;  // 0x10
 };
 
 // How the blend's progress is eased.
@@ -102,7 +100,7 @@ struct UnkAnimCamUpdate_l0e9324 {
     u8 pad_0x580[0xd8];
     bool field_0x658;
 
-    char* CameraComponent() const { return source ? source->target : nullptr; }
+    CCameraComponent* CameraComponent() const { return source ? source->target : nullptr; }
 
     // Keeps the view shown now to blend from.
     void SaveFromView() {
@@ -173,7 +171,7 @@ void fn_71010e9c24(UnkAnimCamUpdate_l0e9324* self) {
         self->SaveFromView();
     if (!self->field_0x54c) {
         if (self->field_0x4a5)
-            fn_71010e380c(reinterpret_cast<UnkCameraList_b45a3*>(self->CameraComponent()), true);
+            fn_71010e380c(self->CameraComponent(), true);
         if (!self->field_0x658) {
             fn_71010ee8bc(reinterpret_cast<UnkCamCtrl_l0ee8bc*>(self), -1.0f);
             if (!fn_7101196fd8(g_unk_7101d47330))

@@ -1,6 +1,7 @@
 // Looks up an object's entry in a hash map at 0x1a70 (keyed by the object, hashed from two
 // words at 0x30) and, when it has a value and fn_7100decab0 gives a target with an object at
 // 0x248, hands the value to fn_71010e4998.
+#include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkKeyObject.h"
 #include "types.h"
@@ -19,7 +20,6 @@ struct UnkMapOwner {
     u32 bucket_capacity;
 };
 
-bool fn_71010e4998(void* target, void* value);
 
 bool fn_7100e039e4(UnkMapOwner* self, UnkKeyObject* const* key) {
     // the owner is the game manager (its map at +0x1a70)
