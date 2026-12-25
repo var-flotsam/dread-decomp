@@ -2,6 +2,7 @@
 // counted reference with fn_710023b580 on the member at +0x149e0, hands it to the one at +0x14a10
 // (fn_7100234f78) and moves to state 2. Then, if the object that member points at has a target at
 // +0x10, runs fn_710049b920 on the component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkBossAIComponent.h"

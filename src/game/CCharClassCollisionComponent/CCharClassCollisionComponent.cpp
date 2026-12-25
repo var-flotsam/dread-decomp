@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of an object in the CCharClassCollisionComponent unit
 // (vtable 0x7101a6fd78): its keyed string ids at +0xa0 (fn_710079b944), the string at +0x58, then
-// the base destructor fn_71011acd74. Names and layouts are placeholders.
+// the base destructor fn_71011acd74.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkKeyedStrIds.h"

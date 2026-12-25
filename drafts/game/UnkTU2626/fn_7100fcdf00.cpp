@@ -1,5 +1,6 @@
 // Unit 2626: plays a voice stream on the player, unless one for the same file path is known already (then
-// that handle is returned). Names and layouts are placeholders.
+// that handle is returned).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

@@ -1,6 +1,7 @@
 // GUI::CDisplayObject's unit (the class name from reflection; layout in game/UnkGuiDisplayObject.h):
 // applying a list of 0x18-byte entries to an object one by one, each through an iterator over the
-// list, and telling the object once if any of them changed it. Names are placeholders.
+// list, and telling the object once if any of them changed it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/UnkScaleTolerance.h"

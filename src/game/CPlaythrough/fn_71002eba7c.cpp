@@ -2,6 +2,7 @@
 // copy of the default file path id (+0x68), an array of another layout (+0x70: no flags, a mode
 // of 2 and its own allocator), an empty string id at +0xa8 (the pool created if need be) and a
 // growable array of ids (+0xb0, flags 0xf). The base's constructor (fn_7100016ad8) runs first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,7 @@
 // CChozoCommanderZeroLaserAttack unit (tools/tu_map.py unit 659): when the hit's direction is within
 // about 25 degrees of the x axis (|dot| > 0.9), the owner has a character class, the state at +0x90 is
-// clear and the value at +0x58 has reached the tunable's +0xf8, runs fn_7100444378. Names and layouts
-// are placeholders.
+// clear and the value at +0x58 has reached the tunable's +0xf8, runs fn_7100444378.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "game/CChozoCommanderZeroLaserAttack.h"

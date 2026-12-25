@@ -1,5 +1,6 @@
 // behaviortree::CInverter unit (tools/tu_map.py, the name from reflection): passes the child status on to
-// the object at +0x10, inverting 5 into 6 (every other status as 5). Names and layouts are placeholders.
+// the object at +0x10, inverting 5 into 6 (every other status as 5).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CBehaviorTree.h"
 #include "types.h"
 

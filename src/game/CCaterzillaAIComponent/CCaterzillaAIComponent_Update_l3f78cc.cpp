@@ -2,7 +2,8 @@
 // owner's +0x1b8 is in state 2: sends the pending request, runs the state-1 step, advances the spawn point's
 // timer and, once it has run out, asks the spawn point (or its chain) for a free segment in front of the
 // owner; when one is found the component is marked busy, told the result (fn_71003f7488) and the found
-// link's actor's mode is started. Names and layouts are placeholders.
+// link's actor's mode is started.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"

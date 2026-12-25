@@ -2,7 +2,8 @@
 // nodes linked at +0x20, freed through the allocator at +0x28 of the object): the class's vtable, the
 // list base's vtable and node frees, then operator delete (the list's count and head stores are
 // dropped). fn_710055fc44 is in the CEmmyAIComponent unit (tools/tu_map.py unit 811), fn_710051c5dc in
-// the behaviortree::CEmmySearchingAction unit (unit 805). Names are placeholders.
+// the behaviortree::CEmmySearchingAction unit (unit 805).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"

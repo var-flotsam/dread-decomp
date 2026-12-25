@@ -1,6 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): after a step of the body, finds the floor it stands on (or the magnet contact it
 // keeps), swaps the crouched body for the standing one where there is room, and lands or leaves the ground.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <algorithm>
 

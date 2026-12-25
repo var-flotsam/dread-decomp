@@ -1,5 +1,6 @@
 // Constructor of an object holding an 11-slot pointer array (five identical copies): value-
 // initialises it, then sizes the array to 11 zeroed slots.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

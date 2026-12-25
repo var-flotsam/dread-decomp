@@ -1,6 +1,7 @@
 // libc++ std::sort helpers instantiated for a container of object pointers (through its own
 // iterator class), sorted by the float at +0x5c in ascending order. The comparator is internal,
-// so the helpers take no comparator argument. Names and layouts are placeholders.
+// so the helpers take no comparator argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "types.h"
 #include "../../game_s7/UnkIter.h"

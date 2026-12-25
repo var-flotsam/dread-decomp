@@ -1,6 +1,7 @@
 // game::logic::collision::CCollider's unit (tools/tu_map.py): copies a value that holds either its own
 // pair (a word and an array of 8-byte entries; kind 1) or pointers to one held elsewhere (kind 2);
-// the copy always owns its pair. Names and layouts are placeholders.
+// the copy always owns its pair.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

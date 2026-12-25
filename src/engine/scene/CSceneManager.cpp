@@ -1,7 +1,8 @@
 // engine::scene::CSceneManager (0xff0 bytes; the name comes from its reflection initialiser,
 // fn_71001fe540): the scene items by id (an array of pointers whose accessor, fn_71001fc54c, is a
 // shared out-of-line copy in src/clones/), a stack of up to 100 entry arrays at +0x48 with its depth
-// at +0xfe8, and the object at +0x28 that draws them. The members are placeholders.
+// at +0xfe8, and the object at +0x28 that draws them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

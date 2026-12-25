@@ -1,5 +1,6 @@
 // Unit 51 (CTunableRumbleManager): per-frame update. Applies the tunable strength scale, updates every effect
-// and removes the ones that are done, each effect once. Names and layouts are placeholders.
+// and removes the ones that are done, each effect once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703; the name from reflection): the group's
 // holders of lazily resolved handles, its counters stored in the blackboard, its spawned actors'
 // weak handles, its update and its notifications. Each section below says what its functions do.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
 

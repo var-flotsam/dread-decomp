@@ -3,6 +3,7 @@
 // serial at +0x8 equals the one at +0x408, which is not -1), runs fn_7100072328 on its target with
 // 0.2 and 0 and clears the handle (copies the null handle). Its callers pass an empty tag and a false flag, which
 // it does not read.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"

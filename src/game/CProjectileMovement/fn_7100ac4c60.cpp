@@ -1,7 +1,8 @@
 // CProjectileMovement unit (tools/tu_map.py): the base hit handler. Starts the impact timelines (vf_0x338)
 // at the hit position along the hit normal, nudged by the linked object's (+0x230) drift when the
 // normal is near vertical, moves the owner there and, when the definition says so, marks the
-// projectile done. Always returns true. Names and layouts are placeholders.
+// projectile done. Always returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkXformNode.h"

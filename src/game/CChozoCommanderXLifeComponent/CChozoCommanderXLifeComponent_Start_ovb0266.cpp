@@ -3,8 +3,8 @@
 // +0x2e8 (as src/game/CAccessPointCommanderComponent/CAccessPointCommanderComponent_Start_A5_b76.cpp
 // does) and, when its object has the component fn_71004067a4 looks for, hooks fn_71008c0000 up and notifies
 // it, else runs fn_71008bdd84. Then stores true under "SG_ChozoCommander_X" in the current scenario's
-// blackboard section (as src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp). Names and layouts
-// are placeholders.
+// blackboard section (as src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

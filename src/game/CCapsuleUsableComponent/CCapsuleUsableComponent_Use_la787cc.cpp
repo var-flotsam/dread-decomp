@@ -1,6 +1,7 @@
 // CCapsuleUsableComponent's unit (1584): the capsule's use. Once usable and not yet used, plays the first
 // linked actor's action, listens to that actor's animation and plays the second linked actor's action; without
-// a first actor to animate it calls its slot 0x2b8. Names and layouts are placeholders.
+// a first actor to animate it calls its slot 0x2b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

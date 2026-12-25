@@ -1,5 +1,6 @@
 // Unit 1524 (CSwifterSpawnGroupComponent): turns every member of the group toward its side and moves it
-// onto the matching "L<n>"/"R<n>" sphincter node of the group's model. Names and layouts are placeholders.
+// onto the matching "L<n>"/"R<n>" sphincter node of the group's model.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string>
 
 #include "base/global/CRntString.h"

@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // fn_7100af8450: the gallery's event handler. After the container's own (fn_71011d99e4), an event of kind 2

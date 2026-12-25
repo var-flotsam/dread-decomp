@@ -1,6 +1,7 @@
 // game::logic::collision::CCollider's unit (tools/tu_map.py): a collider's two matrices (+0x6c and
 // +0xac) in world space: times the parent's (its +0x8) when there is a parent (+0x158), as they are
-// otherwise. Names and layouts are placeholders.
+// otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"

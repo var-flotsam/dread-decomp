@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): after fn_7100dfee18, checks every listed component's actor
 // (fn_7100232c68 for those fn_7100833f4c has nothing for), preloads the missile explosion effects into the
-// model manager and sets a flag of the sound player. Names and layouts are placeholders.
+// model manager and sets a flag of the sound player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

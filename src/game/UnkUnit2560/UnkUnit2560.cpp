@@ -1,6 +1,7 @@
 // From unit 2560 of tools/tu_map.py (0x7100e1bc3c-0x7100e1dbbc, no reflected class): fn_7100e1bc3c tells the
 // object at +0x10 (its +0x18, fn_71001f3224 with 0) and then resets each 0x190-byte element of the array at
-// +0x8 (count at +0x4; fn_7100744d90). Names and layouts are placeholders.
+// +0x8 (count at +0x4; fn_7100744d90).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU272.h"
 #include "types.h"
 #include "game/UnkTU1159.h"

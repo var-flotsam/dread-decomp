@@ -1,6 +1,7 @@
 // Copies of fn_7100a35c04 (src/game_s7/fn_71000d1fec.cpp) for a float second value, naming their own callees and data
 // (the comments are adapted from the original's): fn_71000d3e00, fn_71000d4110. Equality of two pairs of values held
 // either in place or by reference (state 2): both values compared through the state-dependent accessors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkValuePairRef.h"
 #include "types.h"
 

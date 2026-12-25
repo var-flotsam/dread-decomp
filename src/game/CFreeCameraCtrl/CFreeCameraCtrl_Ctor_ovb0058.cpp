@@ -3,8 +3,8 @@
 // slot 3). After the camera controller base constructor (fn_71010ed044) they set the vtable, an engine array
 // (flags 0xf) at +0x1d8, a flag and a pair of distances (1500, 2630), an empty id at +0x210, a list (flags 0x13)
 // at +0x218, the input member at +0x250 (fn_71009ca9fc, with the class name and a flags word), clear the state at
-// +0xbf0, set an angle of 45 and register with the render manager (fn_7100219dbc). Names and layouts are
-// placeholders.
+// +0xbf0, set an angle of 45 and register with the render manager (fn_7100219dbc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkStrIdPathPair.h"

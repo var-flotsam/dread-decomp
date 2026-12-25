@@ -1,5 +1,6 @@
 // UnkTU372: moves a navigation-mesh item into raw storage: id, two vectors, the weak-reference
-// entries and the event callback, re-bound to the new item. Names and layouts are placeholders.
+// entries and the event callback, re-bound to the new item.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): resolves a pass's stages: loads the texture of
 // each stage whose path has the texture extension, and gives the other stages their place in the material's
-// list of ids. Names and layouts are placeholders.
+// list of ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/UnkCloneRecords.h"
 #include "base/UnkResKey.h"

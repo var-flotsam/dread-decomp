@@ -1,6 +1,7 @@
 // A copy of fn_71002f2974 (base/UnkNodeOwner.h) in the CMeleeComponent unit: the destructor of the
 // token list src/game/GUI/CDisplayObjectContainer/fn_71011d9508.cpp splits a path into, nodes linked
 // at 0x88 and freed with their text, and this unit's two vtables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 #include "game/CMeleeComponent.h"
 

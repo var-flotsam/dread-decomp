@@ -1,5 +1,6 @@
 // Unit 2626: removes the entry holding the given sound from a keyed sound-handle table, moving the last
-// entry into its place. Names and layouts are placeholders.
+// entry into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py): a destructor of an object holding two
 // record tables (at +0x8 and +0x38): each is cleared out of line (fn_7100ae31f8, fn_7100e050b0), then
-// its two arrays are freed through its allocator, the second first. Names and layouts are placeholders.
+// its two arrays are freed through its allocator, the second first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "game/CGameManager/CTunableGameManager.h"

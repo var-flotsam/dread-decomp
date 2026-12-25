@@ -1,5 +1,6 @@
 // The CMinimapData unit (unit 2563): inserting a copy of a 0x60-byte record (an array of 3D vectors, an array of
-// u16 and four words) into an array of them. Names and layouts are placeholders.
+// u16 and four words) into an array of them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkFreedVectorPair.h"
 #include "game/UnkTU83.h"

@@ -1,8 +1,8 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): an event handler. On an event of kind 1 it runs
 // fn_710049d094, then, for the event id (+0x30 of the object at +0x38 of the object at +0x10 of its +0x8)
 // with a fixed hash while the record at +0x149cc is armed (+0x4c), marks it (+0x4d); for the unit's static
-// id object instead, sets the record's state to 3 and runs fn_710049d190. Returns true. Names and layouts
-// are placeholders.
+// id object instead, sets the record's state to 3 and runs fn_710049d190. Returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoWarriorAIComponent.h"
 #include "types.h"
 

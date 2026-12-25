@@ -1,6 +1,6 @@
 // Unit 604 of tools/tu_map.py (no name hint): sets the flag at +0x1471c in the data (fn_71003f92ac) of every other
-// member of the actor's AI group. The lists are those of UnkTU604_Lists_ovb0256.cpp. Names and layouts are
-// placeholders.
+// member of the actor's AI group. The lists are those of UnkTU604_Lists_ovb0256.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2704.h"
 #include "game/UnkTU604.h"
 #include "types.h"

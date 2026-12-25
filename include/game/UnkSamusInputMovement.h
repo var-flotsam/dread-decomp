@@ -1,7 +1,8 @@
 #pragma once
 
 // Samus's movement (CSamusMovement's unit, 1501 of tools/tu_map.py) as the hand-written sources read it,
-// and the input sample fn_71009ecf34 fills from it. Names and the layout are placeholders.
+// and the input sample fn_71009ecf34 fills from it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkXformNode.h"
 #include "types.h"

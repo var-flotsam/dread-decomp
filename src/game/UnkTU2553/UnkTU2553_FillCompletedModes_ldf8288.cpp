@@ -1,6 +1,7 @@
 // UnkTU2553 (the game manager): fills in what the user data does not say yet: which game modes were completed (the
 // normal one from "HardModeUnlocked", the hard one from the save slots' rewards), the easy mode pop-up and the rush
-// modes' unlocks; calls fn_7101203854 on the data's owner when a flag was missing. Names and layouts are placeholders.
+// modes' unlocks; calls fn_7101203854 on the data's owner when a flag was missing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"

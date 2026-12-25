@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): advances the game manager by `value`: runs two member callbacks
 // over its sub-objects, then steps every active entity of its pending list (its time scaled by the entity's
-// factor), refreshing the list once more when steps added entries. Names and layouts are placeholders.
+// factor), refreshing the list once more when steps added entries.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,7 @@
 // Unit 2562 (CLogicDroppedItemManager): one frame of a dropped item: runs its time out, flies it off where it
-// spawned, pulls it to the player (by itself or while the gun charges), with a sound that follows the pull, and
-// hands it over once it is there. Names and layouts are placeholders.
+// spawned, pulls it to the player (by itself or while the gun charges), with a sound that follows the pull, and hands
+// it over once it is there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <algorithm>

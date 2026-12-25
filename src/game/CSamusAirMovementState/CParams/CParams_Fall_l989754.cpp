@@ -1,6 +1,7 @@
 // The CSamusAirMovementState::CParams unit: while the vertical speed is below zero, plays the tweak-fall
 // request the current fall track fills in (the forward one while the horizontal speed is not zero, otherwise
-// the plain one while a fall-forward track plays). Names and layouts are placeholders.
+// the plain one while a fall-forward track plays).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

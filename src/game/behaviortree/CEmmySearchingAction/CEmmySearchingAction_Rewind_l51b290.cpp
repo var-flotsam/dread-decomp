@@ -1,6 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): drops the search path's steps
 // after a given one and walks forward again from it, collecting each step's children for the next.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -4,7 +4,8 @@
 // (src/game/CLightsDef/CLightsDef_b42.cpp). An index past the end of a growable array first reserves
 // its capacity (grown to the next multiple of the step when the index reaches it, fn_71007613d8) and
 // then index + 1 elements, constructs the new ones (fn_71007582a4) and extends the count; then the
-// element is move-assigned (fn_7100758388). Names and layouts are placeholders.
+// element is move-assigned (fn_7100758388).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBreakableTileGroupComponent.h"
 #include "game/UnkTileRecordElem_b43a2.h"

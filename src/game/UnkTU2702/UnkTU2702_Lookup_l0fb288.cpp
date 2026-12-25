@@ -1,5 +1,5 @@
-// Unit 2702: the entry of the navigation mesh's key table for this AI component's target. Names and layouts
-// are placeholders.
+// Unit 2702: the entry of the navigation mesh's key table for this AI component's target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshManager.h"
 #include "types.h"

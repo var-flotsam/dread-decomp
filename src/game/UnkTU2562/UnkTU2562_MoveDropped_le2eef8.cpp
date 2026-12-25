@@ -1,5 +1,6 @@
 // Dropped-item manager's unit (2562): moves every active slot with its flag (bit 1) set that is farther
-// than `step` from the target position by `step` towards it. Names and layouts are placeholders.
+// than `step` from the target position by `step` towards it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,7 @@
 // Unit 46 of tools/tu_map.py (the input system's controller part): whether the binding stored under a controller id
 // (0xfd meaning the current one at +8) holds an item; the flat map is the one of
-// src/base/input/UnkInputMap_Remove_b67a1.cpp. Names and layouts are placeholders.
+// src/base/input/UnkInputMap_Remove_b67a1.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkInputEntry_b0232 {

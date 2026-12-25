@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): an AI component's distance along x from its owner to the end of the
-// path's last segment (false when the path has no segment). Names and layouts are placeholders.
+// path's last segment (false when the path has no segment).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/CClass.h"
 #include "types.h"

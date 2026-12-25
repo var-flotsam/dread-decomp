@@ -1,7 +1,8 @@
 // The translation unit of engine::scene::CSceneSlot (its reflection and static initialiser are in
 // src/base/reflection/fn_7100205820.cpp; src/game_s1/fn_71001fcd4c.cpp finds slots by id and forwards to
 // their setters). A slot's flag at 0x140, which it also passes on to the object at 0xa0 (its
-// flag at 0x158). Layouts are placeholders.
+// flag at 0x158).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

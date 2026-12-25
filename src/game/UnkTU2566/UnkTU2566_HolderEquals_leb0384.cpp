@@ -1,5 +1,6 @@
 // Unit 2566 (minimap): equality of two value-or-reference holders of an id and an array of keyed positions
-// (game/UnkHolder.h): the same id and positions equal within a tolerance. Names and layouts are placeholders.
+// (game/UnkHolder.h): the same id and positions equal within a tolerance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkHolder.h"
 #include "types.h"

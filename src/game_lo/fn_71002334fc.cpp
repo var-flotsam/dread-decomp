@@ -1,5 +1,6 @@
 // Sets a flag and, when it changed, passes the new value on to every child in the object's
 // list (virtual slot 0xe8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU341.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // From unit 181 of tools/tu_map.py (0x710015e4b0-0x710015f0f8, no reflected class): a lookup through
 // the table at +0 (fn_710015e600) whose result index is cached per slot in the word array at
-// +0x110 (-1 when not found) and written to `out` on success. Names are placeholders.
+// +0x110 (-1 when not found) and written to `out` on success.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU180.h"
 #include "types.h"
 

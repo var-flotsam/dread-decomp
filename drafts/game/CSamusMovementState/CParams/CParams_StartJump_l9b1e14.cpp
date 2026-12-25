@@ -1,6 +1,7 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): starts a jump: picks the collision the movement takes (its
 // own, or the owner's named one), plays the jump whoosh while the owner is in mode 2, then hands the collision to the
-// movement. Names and layouts are placeholders.
+// movement.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,5 +1,6 @@
 // CSceneComponent's unit: while enabled (+0x44), passes the owner's (+0x18) flag at +0x1b3 to vtable slot
-// 0x168. Names are placeholders.
+// 0x168.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSceneOwner_b65a6 {

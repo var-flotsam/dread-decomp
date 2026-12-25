@@ -2,8 +2,8 @@
 // +0x3b8 (+0x68 with +0x60), then, when the owner actor (+0x30 of +0xc0) has its +0x200 object, ends the boost
 // (fn_710033cd50 with 1) if that object is flagged (+0x7e4), or if its speed (+0x58) points along the facing
 // direction (negative with the byte at +0x3a0 set, else positive) while the actor's +0x208 object is neither
-// flagged (+0x2325) nor in mode 1 (+0x2d08, +0x10) with its +0x2f48 flag set. Names and layouts are
-// placeholders.
+// flagged (+0x2325) nor in mode 1 (+0x2d08, +0x10) with its +0x2f48 flag set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilitySpeedBooster.h"
 #include "types.h"
 

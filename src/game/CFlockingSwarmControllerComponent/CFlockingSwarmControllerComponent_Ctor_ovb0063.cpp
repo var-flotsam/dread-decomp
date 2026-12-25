@@ -4,7 +4,8 @@
 // game_s2/UnkItem50.h), five flag bits all set at +0x338 (the function-local masks of
 // CFlockingSwarmControllerComponent_Reset_A3_b72.cpp), the two lists of 12-byte entries the reset
 // resizes (+0x340, +0x368), a value-initialised block with an array at +0x3b8 and the collider count
-// at +0x3e0. Names and layouts are placeholders.
+// at +0x3e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"

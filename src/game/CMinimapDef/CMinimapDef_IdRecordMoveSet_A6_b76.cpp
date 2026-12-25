@@ -1,7 +1,8 @@
 // CMinimapDef's unit: a reflected flat map's "set by key" move slot (CCollectionType +0x148, copy +0x140;
 // src/reflection_types/collection_types_00.cpp) with 8-byte keys and 0x18-byte records (a string id and four
 // words). The id is taken over with CStrId::ReleaseAndTake, the words copied. The b72 shape
-// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp). Names and layouts are placeholders.
+// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

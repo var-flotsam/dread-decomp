@@ -1,6 +1,7 @@
 // CSamusAirMovementState::CParams' unit (tools/tu_map.py unit 1455): the jump button in the air. Depending on what was
 // pressed and how long ago, Samus jumps again, spins on with the space jump, kicks off the wall she touches or rolls
-// out of the magnetic surface; on the ground it asks for the ground jump. Names and layouts are placeholders.
+// out of the magnetic surface; on the ground it asks for the ground jump.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

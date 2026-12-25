@@ -1,5 +1,6 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): the array of 0x18-byte entries at +0x348
-// (a counted reference, a word and a u32). Names and layouts are placeholders.
+// (a counted reference, a word and a u32).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

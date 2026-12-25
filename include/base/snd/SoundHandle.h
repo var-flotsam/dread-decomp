@@ -11,6 +11,7 @@
 // namespace is the sound system's (base::snd::CSoundSystem): the empty handle is in unit 101's .bss,
 // between that system's units 99 and 103. Get() is defined in base/snd/SoundSlot.h,
 // where the slot is complete.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/snd/UnkSound.h"
 

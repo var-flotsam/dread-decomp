@@ -1,5 +1,6 @@
 // SNavMeshPath unit: grows the record table so that index exists (new records get the default values),
-// then makes a temporary copy of that record and destroys it. Names and layouts are placeholders.
+// then makes a temporary copy of that record and destroys it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshPath.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"

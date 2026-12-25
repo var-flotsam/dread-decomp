@@ -1,6 +1,6 @@
 // CAnimationComponent's unit: rebuilds the component's list of entries from the owner's char class,
 // keeping those whose required flags the component allows, sorts it and optionally applies it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

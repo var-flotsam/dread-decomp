@@ -1,6 +1,7 @@
 // Unit 2739: the variants of a file path, cached by path: for each of the 16 variant names the path
 // with "_<name>" inserted before its extension, kept when the file registry knows the file. The list
-// is built once and kept in a chained map (g_unk_7172a0c400). Names and layouts are placeholders.
+// is built once and kept in a chained map (g_unk_7172a0c400).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

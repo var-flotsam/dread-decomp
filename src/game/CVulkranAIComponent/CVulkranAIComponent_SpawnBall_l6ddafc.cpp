@@ -1,5 +1,6 @@
 // CVulkranAIComponent unit: spawns a magma ball from its actor definition ahead of the owner, turned along
-// `angle`, and hands its movement component speed, direction and owner. Names and layouts are placeholders.
+// `angle`, and hands its movement component speed, direction and owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

@@ -1,6 +1,7 @@
 // behaviortree::CXParasiteGoToPointAction's unit (tools/tu_map.py unit 1095): the start: takes the
 // tunables the action leaves unset from the X parasite's char class and, when it zigzags, fills its
-// path with points alternating to each side of the line to the target. Names and layouts are placeholders.
+// path with points alternating to each side of the line to the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

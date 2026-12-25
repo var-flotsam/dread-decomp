@@ -2,7 +2,7 @@
 // (fn_710058a368): the two arrays of 128 effect models (+0x520, +0x920) are handed back to the
 // model manager (fn_71011a91c4, created on first use), the count at +0x518 cleared, the three
 // arrays at +0xd48, +0xd20 and +0x4b8 freed, then the base's destructor runs (fn_7100aa9f3c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBombMovement.h"
 #include "game/UnkModelManager.h"

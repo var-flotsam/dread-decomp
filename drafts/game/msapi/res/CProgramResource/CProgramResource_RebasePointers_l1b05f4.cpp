@@ -1,5 +1,6 @@
-// msapi::res::CProgramResource's unit: rewrites every pointer inside a loaded program block from one base address
-// to another. A null base stands for offsets from the start of the block. Names and layouts are placeholders.
+// msapi::res::CProgramResource's unit: rewrites every pointer inside a loaded program block from one base address to
+// another. A null base stands for offsets from the start of the block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCache;

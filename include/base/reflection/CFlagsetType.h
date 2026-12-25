@@ -5,6 +5,7 @@
 // the underlying integer type's descriptor and a global descriptor (probably the flag enum's).
 // Like enums, the descriptors are globals built by static initialisers; only the constructors
 // are generated (src/reflection_types/, tools/gen_types.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/CClass.h"
 

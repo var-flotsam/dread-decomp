@@ -1,5 +1,6 @@
 // Unit 1387: places a node at an offset from the actor (or from its model's named frame), turned by the
-// actor's (or frame's) rotation with the scale taken out. Names and layouts are placeholders.
+// actor's (or frame's) rotation with the scale taken out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

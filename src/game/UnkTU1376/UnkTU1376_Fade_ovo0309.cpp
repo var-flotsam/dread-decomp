@@ -1,6 +1,7 @@
 // Unit 1376 (CDoorLifeComponent hint): counts down the timer at +0x63c; when it runs out and the slot
 // colour level matches the target (+0x640) with the open animation playing, fades the door towards 0.3
-// (0 when busy or closed, 1 in state 3); otherwise restarts the timer at 0.2. Names and layouts are placeholders.
+// (0 when busy or closed, 1 in state 3); otherwise restarts the timer at 0.2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "game/UnkDoorGfx_b0251.h"
 #include "game/UnkDoorHolder_b0251.h"

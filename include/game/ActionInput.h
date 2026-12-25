@@ -4,6 +4,7 @@
 // CInputComponent (fn_7100873208) turns the buttons its InputListener heard of (base/input/InputListener.h) into the
 // actions they are bound to (fn_7100872d00), an ActionEvent for each, and hands those that are not blocked to every
 // ActionListener on its list; the listeners' owners read their own events in their update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <array>
 
 #include "base/LinkedList.h"

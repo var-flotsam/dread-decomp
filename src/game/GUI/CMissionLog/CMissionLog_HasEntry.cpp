@@ -1,5 +1,6 @@
 // GUI::CMissionLog (unit 1706 of tools/tu_map.py): whether any entry of the array at 0x248 (count at 0x250,
-// 0x38-byte entries, searched from the back) has the key `*key` at +0x8. Names and layouts are placeholders.
+// 0x38-byte entries, searched from the back) has the key `*key` at +0x8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMissionLogEntry {

@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: a name lookup through a bit-indexed search tree in a sound-archive table, and the
-// per-channel mix refresh of a voice array. Names and layouts are placeholders.
+// per-channel mix refresh of a voice array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "game/UnkTU99.h"

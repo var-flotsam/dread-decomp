@@ -1,7 +1,7 @@
 // The transform node of include/game/UnkXformNode.h (unit 282): fn_7100206000 hands the node's target
 // the node's position (vf_0x98) and `to` (fn_71001ba980, fn_71001ba864), marks the node and updates it
 // once with no time (vf_0x20), as src/game/UnkXformNode.cpp's fn_7100206078 does with two updates.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU244.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -1,7 +1,7 @@
 // Copy assignments of a 0x30-byte transition record in CEnvironmentData::SFogTransition's unit (two
 // identical copies): 0x18 plain bytes, a vector at +0x18 assigned out of line (fn_710007b518),
-// then a word and a byte (the byte read first). The shape of fn_71005b7568 (src/flag_id/fn_71005b7568.cpp). Names and
-// layouts are placeholders.
+// then a word and a byte (the byte read first). The shape of fn_71005b7568 (src/flag_id/fn_71005b7568.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

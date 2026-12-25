@@ -1,6 +1,7 @@
 // Unit 282 (tools/tu_map.py): a transform node's update: follows its target's position when the target asks
 // for it, refreshes the sphere at +0x80 when dirty, then turns to face away from the target's reference point
-// and moves the target to the node's position. Names and layouts are placeholders.
+// and moves the target to the node's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU54.h"

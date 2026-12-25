@@ -1,5 +1,6 @@
 // media::CMovieAudioStreamNx's unit (tools/tu_map.py): under the stream's mutex, moves the decoder's next output into
-// the first queued buffer and hands that buffer on when it is full. Names and layouts are placeholders.
+// the first queued buffer and hands that buffer on when it is full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
 #include "game/media/MovieBuffer.h"

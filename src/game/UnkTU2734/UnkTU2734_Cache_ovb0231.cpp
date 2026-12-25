@@ -1,6 +1,7 @@
 // Unit 2734 (tools/tu_map.py; the sub-area GUI cache, game/UnkSubAreaGuiCache.h): the cache keeps its
 // nodes in a hash table on the key (+0x10) and in a list (+0x40); a node's entry (+0x8) holds the
-// actor slots of one actor definition. Names and layouts are placeholders.
+// actor slots of one actor definition.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkNamedRegistry.h"

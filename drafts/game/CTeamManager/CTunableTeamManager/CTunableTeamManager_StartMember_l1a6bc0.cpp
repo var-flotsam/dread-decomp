@@ -1,6 +1,6 @@
 // CTeamManager::CTunableTeamManager's unit: starts a member's AI component on a target and, when it took it,
 // flags the member's node in the member list if the component is now doing something for the team.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2702.h"
 #include "types.h"
 

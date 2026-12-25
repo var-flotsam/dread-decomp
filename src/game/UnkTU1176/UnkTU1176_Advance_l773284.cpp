@@ -1,5 +1,6 @@
 // Unit 1176 (near CCentralUnitComponent): when the event's key is the unit's (+0x538) and the unit's state
-// machine (+0x30) is in state 3, asks it for state 2 (none is 8). Names and layouts are placeholders.
+// machine (+0x30) is in state 3, asks it for state 2 (none is 8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

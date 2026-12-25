@@ -1,6 +1,7 @@
 // Unit 2571: a missile count from the game manager's blackboards: two per missile tank and ten per
 // missile plus tank collected, ten more once the archive flag g_unk_717275b148 is set, plus 30 on
-// difficulty 3 and 15 otherwise. Names and layouts are placeholders.
+// difficulty 3 and 15 otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"

@@ -1,5 +1,5 @@
-// Engine unit 258 (graphics, next to the graphics system behind g_unk_710b372a98). Names and
-// layouts are placeholders.
+// Engine unit 258 (graphics, next to the graphics system behind g_unk_710b372a98).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"
 #include "types.h"

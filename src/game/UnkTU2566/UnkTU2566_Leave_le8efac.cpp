@@ -1,6 +1,7 @@
 // UnkTU2566 (the minimap's unit): takes the map down when its scenario ends: the owner's callbacks and the two
 // global ones leave their sets, its objects leave the render manager, a zoomed view gets its saved settings
-// back, and the references, ids and records it holds are dropped. Names and layouts are placeholders.
+// back, and the references, ids and records it holds are dropped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"

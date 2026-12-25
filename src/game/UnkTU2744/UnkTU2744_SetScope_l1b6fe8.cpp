@@ -1,5 +1,6 @@
 // UnkTU2744 (gui/scripts/guimanager.lua): makes an object the GUI root's scope (+0x238); the modal and
-// focus references that no longer fit inside it are sent a lost event and dropped. Names and layouts are placeholders.
+// focus references that no longer fit inside it are sent a lost event and dropped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"

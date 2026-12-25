@@ -1,6 +1,7 @@
 // Unit 1102 (tools/tu_map.py; the X parasite AI component): tries to take over the spot `target`: when the
 // owner's circle touches it, hands the grab link over to the farthest entry, starts state 4, tells the owner's
-// timeline and drops the state's effect; otherwise resets. Names and layouts are placeholders.
+// timeline and drops the state's effect; otherwise resets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

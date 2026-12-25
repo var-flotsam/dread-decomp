@@ -1,5 +1,6 @@
 // CAbilityEnergyWave unit: counts the component's energy delay down and refreshes whether its abilities
-// may act, telling each ability when that changes. Names and layouts are placeholders.
+// may act, telling each ability when that changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"

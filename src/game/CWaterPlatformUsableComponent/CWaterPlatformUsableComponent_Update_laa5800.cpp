@@ -1,5 +1,6 @@
 // CWaterPlatformUsableComponent unit: the update. With the player inside the platform's area every Emmy gets the
-// block (and is stopped while busy), otherwise it is taken back. Names and layouts are placeholders.
+// block (and is stopped while busy), otherwise it is taken back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"

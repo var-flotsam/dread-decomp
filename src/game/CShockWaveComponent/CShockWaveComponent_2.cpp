@@ -2,7 +2,8 @@
 // post-construction virtual call (slot 3): the component base
 // constructor fn_71010c4148, the vtable, the member at 0x40 (fn_71009f35b0), the empty node list at
 // 0x250 (vtable, default allocator, 0x13) and cleared fields after it. The layout follows
-// CShockWaveComponent.cpp. Names and layouts are placeholders.
+// CShockWaveComponent.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
 #include "game/CShockWaveComponent.h"

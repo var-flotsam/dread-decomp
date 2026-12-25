@@ -3,7 +3,7 @@
 // reference. The entry under the key (found or added by fn_7100268c64) is copy-assigned
 // (fn_7100267cfc) or move-assigned (fn_7100267dcc, the reference still copied) member by member,
 // as CBlendSpaceResource's map (src/base/animation/CBlendSpaceResource/CBlendSpaceResource_MapSet_b49.cpp).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // UnkTU372: whether a navigation tile lets a path through under the given flags (its callers ask it of both ends of a
 // link): always while its timer is not done, else as the flags allow for the state of its query object or (flag 0x10)
-// for a locked door among its links. Names and layouts are placeholders.
+// for a locked door among its links.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"

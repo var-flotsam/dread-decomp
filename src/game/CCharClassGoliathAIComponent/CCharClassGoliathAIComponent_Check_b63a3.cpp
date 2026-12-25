@@ -1,7 +1,8 @@
 // CCharClassGoliathAIComponent's unit (tools/tu_map.py unit 843): fn_710059049c, the base character
 // class's check (fn_7100414168, called with the same arguments) unless the actor's AI component is a
 // CGoliathAIComponent: then 3 when its vf_0x868 accepts the info's +0x60, else, unless the flag at
-// +0x50c is set, 2 or 3 by bit 15 of the info's flags at +0xb4. Names and layouts are placeholders.
+// +0x50c is set, 2 or 3 by bit 15 of the info's flags at +0xb4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"

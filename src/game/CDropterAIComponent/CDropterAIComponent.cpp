@@ -1,6 +1,6 @@
 // A test in the CDropterAIComponent unit (fn_71004ef054): whether the object at +0x14738 is in
-// state 2 while the component's own state at +0x14864 is not 3. Names and layouts are
-// placeholders.
+// state 2 while the component's own state at +0x14864 is not 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDropterTarget {

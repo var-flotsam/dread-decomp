@@ -1,4 +1,5 @@
 // Destructor of three string ids (released in reverse order). Three identical copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "game/UnkStrIdTriple.h"

@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the root's skin whose name equals `name`, compared
 // case-insensitively (both lower-cased into strings with inline storage); null when none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiRoot.h"

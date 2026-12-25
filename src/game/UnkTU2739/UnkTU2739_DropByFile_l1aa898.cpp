@@ -1,5 +1,6 @@
-// UnkTU2739 (unit 2739): drops every item of the manager's list at +0xc8 whose resource comes from the given
-// file, taking it off the list before fn_71011a91c4 gets it. Names and layouts are placeholders.
+// UnkTU2739 (unit 2739): drops every item of the manager's list at +0xc8 whose resource comes from the given file,
+// taking it off the list before fn_71011a91c4 gets it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2739.h"

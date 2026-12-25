@@ -1,8 +1,8 @@
 // Constructor of a component in the CMagmaKraidScenarioControllerComponent unit: the component base
 // constructor fn_71010c4148, the vtable, two containers at +0x40 and +0x80 (base vtable, empty
 // array with step 10 and flags 0xf, final vtable, allocator), then the post-construction virtual
-// call (slot 3). The container is laid out as in CAutsharpSpawnPointComponent.cpp. Names and
-// layouts are placeholders.
+// call (slot 3). The container is laid out as in CAutsharpSpawnPointComponent.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"

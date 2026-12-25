@@ -1,5 +1,6 @@
 // CAccessPointComponent unit: eases the access point's glow values towards their targets and uploads them as
-// the colour of the "accesspointcubes" effect's material. Names and layouts are placeholders.
+// the colour of the "accesspointcubes" effect's material.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"

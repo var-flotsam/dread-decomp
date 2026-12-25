@@ -1,6 +1,7 @@
 // CScourgeTongueSlashAttack's unit (tools/tu_map.py unit 1031): starts the attack. When the flat distance check
 // holds it plays the slash track and keeps the aim; otherwise it picks a turn track from the AI's target point
-// and the movement's side, and asks the actor's +0x298 to face away. Names and layouts are placeholders.
+// and the movement's side, and asks the actor's +0x298 to face away.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/global/timeline/TLayers.h"

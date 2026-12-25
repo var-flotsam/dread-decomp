@@ -10,7 +10,7 @@
 // - fn_71000040e4: the transformer's copy assignment (the layout of UnkBlendTransformerCopy_b59.cpp):
 //   the vtable is left alone, the members at +0x28, +0x60 and +0x98 are assigned out of line
 //   (fn_7100014e5c), the words at +0xf0 and +0xf8 one at a time.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 #include <new>
 #include "base/UnkKeyedEntry.h"

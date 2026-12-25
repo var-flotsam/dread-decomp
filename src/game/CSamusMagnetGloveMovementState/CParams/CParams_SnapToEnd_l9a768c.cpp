@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams unit (tools/tu_map.py unit 1466): where Samus goes to hold a magnet surface
 // from a point: the point on the segment, or the segment's nearer end when the point misses it or is on an end, moved
-// off the surface by its kind (floor 0, wall 1, ceiling 2). Names and layouts are placeholders.
+// off the surface by its kind (floor 0, wall 1, ceiling 2).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkContact2D.h"

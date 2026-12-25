@@ -1,5 +1,6 @@
 // Unit 2506: drops every reference held by a two-part container (a flat pointer list and
-// a list of fixed-size buckets) and empties it. Names and layouts are placeholders.
+// a list of fixed-size buckets) and empties it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRefCounted_ld4a418 {

@@ -1,6 +1,7 @@
 // Unit 1118 (no class hint): an AI state starts moving along a direction: its speed ratio against the
 // owner's movement (+0x1f0), a velocity scaled from the direction, then a reset of its tracked indices
-// and path, and the hand-over of its ready object (fn_71006fc7c4). Names and layouts are placeholders.
+// and path, and the hand-over of its ready object (fn_71006fc7c4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CMovementComponent.h"

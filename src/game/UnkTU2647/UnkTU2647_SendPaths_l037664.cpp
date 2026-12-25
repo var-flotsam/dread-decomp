@@ -1,5 +1,6 @@
 // Unit 2647 (sound::CAudioPreset): walks the bank's sixteen presets in table order and hands every
-// non-empty file-path id of their first lists to the sound system. Names and layouts are placeholders.
+// non-empty file-path id of their first lists to the sound system.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"

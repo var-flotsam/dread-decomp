@@ -1,6 +1,6 @@
 // CAIGotoPointNavigationState::STarget unit: constructor of the target object (vtable 0x7101a6bb48), on its base
-// (fn_7100703814), with the sub-object vtable at +0xb0, cleared state and the path query at +0x140. Names and
-// layouts are placeholders.
+// (fn_7100703814), with the sub-object vtable at +0xb0, cleared state and the path query at +0x140.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAIGotoPointNavigationState/STarget.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"

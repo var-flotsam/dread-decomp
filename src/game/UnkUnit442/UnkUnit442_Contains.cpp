@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 442 (beside src/game/CAIComponent.cpp): whether the inline list of 16-bit ids
-// (+0x9c, count +0x98) holds `id`. Names are placeholders.
+// (+0x9c, count +0x98) holds `id`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkIdList442 {

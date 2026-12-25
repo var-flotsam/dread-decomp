@@ -1,6 +1,7 @@
 // CShakernautAIComponent's unit: whether a circle (size 10) is accepted at some point of the owner's target: the
 // target's position and 20 above and below it, or, when the target is ahead of and above the owner, its "Listener",
-// chest and right leg colliders. Names and layouts are placeholders.
+// chest and right leg colliders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

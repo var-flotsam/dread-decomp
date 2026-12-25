@@ -1,6 +1,6 @@
 // CEnemyMovement unit: takes a reference on the request's string, turns it (or the empty string) into a state id and
 // asks the state machine at +0x700 for that state, which switches now unless it is busy.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "types.h"

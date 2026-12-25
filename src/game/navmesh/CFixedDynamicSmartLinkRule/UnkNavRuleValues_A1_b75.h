@@ -7,7 +7,8 @@
 // (slots 0x140 and 0x148 of the reflected collection type) in the shape of
 // src/base/UnkUnit25/UnkStrIdPathPairSetAt_b62a1.cpp: an index past the end of a growable array
 // first reserves (fn_7100272474) and default-constructs the new values, then the value is copied
-// or moved. Names and layouts are placeholders.
+// or moved.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

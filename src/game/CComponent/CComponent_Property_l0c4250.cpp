@@ -1,6 +1,7 @@
 // CComponent's unit (tools/tu_map.py): the base component's property handler. Reads or writes the
 // flag at +0x3c ("b") and writes the owning character's class name ("s"); other keys go to
-// fn_710024fc10. Names and layouts are placeholders.
+// fn_710024fc10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../game_s7/UnkPropS7.h"

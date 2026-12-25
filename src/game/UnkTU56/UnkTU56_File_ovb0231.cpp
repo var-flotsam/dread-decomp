@@ -1,5 +1,6 @@
 // Unit 56 (tools/tu_map.py; base::global::CRntFile's neighbours, base/global/CRntFile.h): the line reader
-// and the copy constructor. Names and layouts are placeholders.
+// and the copy constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

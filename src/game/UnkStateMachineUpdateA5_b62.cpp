@@ -1,7 +1,8 @@
 // Component updates that run the base update (fn_71010c424c) and then their small state machine (the
 // update of src/game/UnkStateMachineSet_b61.cpp, fn_7100a0a584, whose template is copied here):
 // applies the pending state, then updates the current state and applies what it asked for, at most ten
-// times, while marked busy. Each one's own unit. Names are placeholders.
+// times, while marked busy. Each one's own unit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "game/CComponent.h"
 #include "base/UnkCountedArray.h"

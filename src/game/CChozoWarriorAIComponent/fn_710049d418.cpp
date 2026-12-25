@@ -3,6 +3,7 @@
 // vtable's slot at +0x18 on itself.
 //
 // The fields are addressed by offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"

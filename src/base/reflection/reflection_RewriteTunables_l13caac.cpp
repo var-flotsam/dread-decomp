@@ -1,6 +1,6 @@
-// Unit 112 (the tunables' registry): reads a tunables file and writes its lines out again, each `key=value` pair whose
-// tunable field is found as "key = <the field's current value>". Returns whether the file could be read.
-// Names and layouts are placeholders.
+// Unit 112 (the tunables' registry): reads a tunables file and writes its lines out again, each `key=value` pair
+// whose tunable field is found as "key = <the field's current value>". Returns whether the file could be read.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkFileReader.h"

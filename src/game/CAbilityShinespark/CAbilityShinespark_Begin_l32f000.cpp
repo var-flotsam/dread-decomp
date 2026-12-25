@@ -1,6 +1,6 @@
 // CAbilityShinespark's unit: starts the spark. Resets the timer and the movement, then either aims the spark
 // from the body's direction and sends the start request, or (without a body) sends the plain start action.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

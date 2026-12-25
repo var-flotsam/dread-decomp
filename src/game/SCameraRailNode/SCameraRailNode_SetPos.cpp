@@ -1,7 +1,8 @@
 // SCameraRailNode unit (tools/tu_map.py, the name from reflection): the position setter. The Vec3
 // picked from the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) is
 // copied to +0x8 of the node at 8. fn_7100c07668 stores a CVector3D argument (none when the argument
-// has no type) projected to 2D (fn_710007b430) at +0x0 of its object. Returns an empty result of kind 2. Names and layouts are placeholders.
+// has no type) projected to 2D (fn_710007b430) at +0x0 of its object. Returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

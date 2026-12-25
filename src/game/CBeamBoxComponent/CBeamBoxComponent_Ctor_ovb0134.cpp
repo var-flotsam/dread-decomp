@@ -2,7 +2,7 @@
 // After the life component base constructor (fn_71008e04e8) it sets the vtable, an empty engine
 // array (+0x388, flags 0xf), the member at +0x3b0 (fn_71008a99e4), two listeners (+0x3e8, +0x408),
 // its tunables and state, the callback to fn_71008ac44c (+0x468) and an empty string id (+0x478).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

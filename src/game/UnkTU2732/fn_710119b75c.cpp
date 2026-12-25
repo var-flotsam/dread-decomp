@@ -1,5 +1,6 @@
 // Unit 2732 (tools/tu_map.py): records the state of one controller, or of every connected one, into the
-// next free slots of a capture table (up to 60 slots). Names and layouts are placeholders.
+// next free slots of a capture table (up to 60 slots).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkSoundHolder.h"
 #include "game/UnkTU0.h"

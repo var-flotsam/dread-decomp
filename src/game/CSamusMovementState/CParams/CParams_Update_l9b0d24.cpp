@@ -1,6 +1,7 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): a movement state's update: it counts the
 // time, applies the cached impulse once, runs its own step and, while the owner's grapple beam gun
-// is in state 3, reports a transition to its target. Names and layouts are placeholders.
+// is in state 3, reports a transition to its target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

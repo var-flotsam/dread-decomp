@@ -1,7 +1,8 @@
 // Unit 1424 of tools/tu_map.py (CMetroidCameraCtrl): a camera controller's constructor,
 // fn_7100934724. It runs the shared camera-controller base constructor (fn_7100763ed4), sets
 // the vtable, sets its limits (-FLT_MAX/FLT_MAX pairs) and tunables, constructs a member at
-// +0x310 (fn_710002f4e4) and sets three base fields. Names are placeholders.
+// +0x310 (fn_710002f4e4) and sets three base fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cfloat>
 #include <new>
 #include "game/CCameraBoundaryCtrl.h"

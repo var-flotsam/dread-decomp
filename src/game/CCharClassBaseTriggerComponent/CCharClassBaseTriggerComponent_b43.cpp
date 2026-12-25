@@ -1,7 +1,8 @@
 // CCharClassBaseTriggerComponent unit (tools/tu_map.py, the name from reflection): a reflected function
 // that passes its bool first argument and its second (null when it has no type) to fn_7100030128 on the
 // member at +0xa10 of the object at 8 and returns the empty value; a copy of fn_7100f0f428
-// (src/game/CPlayerInfo/CPlayerInfo_b40.cpp). Names are placeholders.
+// (src/game/CPlayerInfo/CPlayerInfo_b40.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU39.h"
 #include "types.h"

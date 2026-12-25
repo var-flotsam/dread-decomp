@@ -3,6 +3,7 @@
 // The reflected End (and an Erase) of arrays whose elements' destructor is out of line
 // (0x80-byte elements destroyed by fn_7100ad04c4 and moved by fn_7100acf988, 0x40-byte ones
 // destroyed by fn_7100c8a490, 0xa0-byte ones by fn_7100c886c0), and of an array of words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "game/UnkTU1629.h"
 #include "game/UnkTU2200.h"

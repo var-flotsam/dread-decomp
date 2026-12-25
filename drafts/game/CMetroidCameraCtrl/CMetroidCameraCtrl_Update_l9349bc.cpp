@@ -1,6 +1,6 @@
 // CMetroidCameraCtrl unit: the camera controller's update. Follows the player (or the morph ball), offsets
 // the camera by the player's aim, grab and track state, eases its zoom and pulls back near an Emmy.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

@@ -3,6 +3,7 @@
 // and its object at +0x240 answers true to vtable slot 0x2d8, then, for the player's ultimate
 // grab energy recharge attack, retunes the player's object at +0x1c0: when its two floats at
 // 0x50 leave a positive amount to cover, the vtable slot 0x168 is called with the rate.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoWarriorXAIComponent.h"

@@ -1,6 +1,7 @@
 // UnkTU365 (navmesh::CNavMeshGenerator): the "GenerateVerticalAndHorizontalDiagonals" pass: from each vertex of
 // the object's polygons casts a ray along every axis direction that lies inside the polygon there, and adds a cut
-// from the vertex to where the ray ends to `list`. Names and layouts are placeholders.
+// from the vertex to where the ray ends to `list`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/RefCounted.h"

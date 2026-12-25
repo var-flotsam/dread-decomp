@@ -1,6 +1,6 @@
 // Destructor of CFloatingPropActingComponent (the shape of fn_71006bd00c): restore the vtable, destroy
 // the string member, drop the counted reference and run the component destructor fn_71010c4194.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/CFloatingPropActingComponent.h"
 #include "game/UnkComponent.h"

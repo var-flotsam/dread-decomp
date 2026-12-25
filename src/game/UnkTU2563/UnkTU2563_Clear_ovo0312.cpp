@@ -1,5 +1,6 @@
 // Unit 2563 of tools/tu_map.py (no reliable name; hint CMinimapData): clearing a table of 0x60-byte list pairs keyed by string ids: the keys are
-// released, each value's two lists freed, and the count zeroed. Names and layouts are placeholders.
+// released, each value's two lists freed, and the count zeroed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

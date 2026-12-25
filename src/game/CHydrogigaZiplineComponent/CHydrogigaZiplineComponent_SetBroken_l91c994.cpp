@@ -1,6 +1,6 @@
 // CHydrogigaZiplineComponent's unit (1410): records the rail part's flag and moves its state machine on: when
 // set, from state 1 to 2 or from 5 to 3; when cleared, from 2 to 1, or else (not from 1) to 5.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CHydrogigaZiplineComponent.h"
 #include "game/UnkStateMachineFind.h"
 #include "types.h"

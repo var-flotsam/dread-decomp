@@ -1,6 +1,6 @@
 // CChozoZombieXAIComponent's unit: after the base update, probes the collision tree from the target down along
 // the owner's up axis (800 units); a floor hit within 10 of the AI's path points sets the output value to 700.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

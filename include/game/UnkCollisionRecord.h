@@ -6,6 +6,7 @@
 // the collision object registered under them. CRntVector's out-of-line GrowAt over them is
 // fn_71007253b8 (src/game/CBillboardCollisionComponent/fn_71007253b8.cpp). The names and the members past the ids are
 // placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

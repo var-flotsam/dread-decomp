@@ -1,6 +1,7 @@
 // CInfesterAIComponent unit (tools/tu_map.py): fn_71005ccb5c is a message handler override. After the base
 // handler (fn_7101111dc8), a message with its flag at +0x20 set clears the bool property "bScared" of the
-// blackboard section g_unk_71726b7cb8 (blackboard at +0x1260, unless locked). Names are placeholders.
+// blackboard section g_unk_71726b7cb8 (blackboard at +0x1260, unless locked).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

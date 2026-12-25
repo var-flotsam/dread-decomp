@@ -1,7 +1,8 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): fn_7100a0b86c sends the owner's
 // animation the id table's slot 0x1c80 with mode 0x82, sets the slot colour (+0x170) from +0x160, resets the
 // linked object's colour (+0x174) when there is one, gives the owner key g_unk_710164b4c0, sets the flag at +0x5a8
-// and restarts the owner's part at +0x2a0. Names and layouts are placeholders.
+// and restarts the owner's part at +0x2a0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

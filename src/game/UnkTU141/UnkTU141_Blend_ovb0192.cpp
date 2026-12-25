@@ -1,5 +1,6 @@
 // Unit 141 of tools/tu_map.py (no reliable name): a blend node that applies one of its two sub-objects, or both
-// blended by its weight, and the removal of an entry from a list of words. Names and layouts are placeholders.
+// blended by its weight, and the removal of an entry from a list of words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

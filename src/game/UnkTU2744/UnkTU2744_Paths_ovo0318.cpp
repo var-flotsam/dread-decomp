@@ -1,7 +1,8 @@
 // Unit 2744 (tools/tu_map.py; hint gui/scripts/guimanager.lua): the GUI manager's script paths,
 // built as "gui/scripts/" + the lower-cased name + an extension (.lua, .bmscp, .bmssk, .bmssh, and
 // "gui/scripts/sprites_" + name + .bmsss), the Lua "<name>.Create" call, and normalising a layout by
-// the screen size. Names and layouts are placeholders.
+// the screen size.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

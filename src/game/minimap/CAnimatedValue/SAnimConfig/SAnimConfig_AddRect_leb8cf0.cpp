@@ -1,6 +1,6 @@
 // Unit 2567 (the minimap's meshes): adds a rectangle to three draw lists: its four corners to the vertices, its
-// indices (two triangles when filled, else the four edges as lines) and its colour once per corner. Names and
-// layouts are placeholders.
+// indices (two triangles when filled, else the four edges as lines) and its colour once per corner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

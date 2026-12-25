@@ -1,6 +1,7 @@
 // Unit 90 of tools/tu_map.py: the version writer's start of a field: it pushes an entry for the field's type,
 // writes the field's name as a CName, then for a field with the attribute "bBinaryDumpable" a type name and a
-// placeholder for the length, else the type's name when it is a pointer. Names and layouts are placeholders.
+// placeholder for the length, else the type's name when it is a pointer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CName.h"
 #include "base/global/CStrId.h"

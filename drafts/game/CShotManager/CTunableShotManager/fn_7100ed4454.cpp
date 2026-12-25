@@ -1,6 +1,7 @@
 // CShotManager::CTunableShotManager's unit (tools/tu_map.py unit 2576): the shot manager's constructor. It
 // builds its arrays with room for 50 shots (30 effects), clears the per-type tables, loads the projectile
-// models and points each shot type's slots at its tunables. Names and layouts are placeholders.
+// models and points each shot type's slots at its tunables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

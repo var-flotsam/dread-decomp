@@ -2,7 +2,7 @@
 
 // UnkTU27: functions and globals of this translation unit that other files use (tools/tu_map.py unit 27,
 // 0x710001fa30-0x71000233dc). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

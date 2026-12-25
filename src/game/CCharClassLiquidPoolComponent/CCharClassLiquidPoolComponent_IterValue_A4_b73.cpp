@@ -1,7 +1,8 @@
 // CCharClassLiquidPoolComponent unit: reflected iterator values (base/UnkCollectionIter.h) of two maps from a
 // string id to a 4-float vector: their equality (class slot 0x58: fn_7100903a80, fn_71009040dc; the ids compared
 // by pointer, the vectors within 1e-5 per component) and the first one's copy-assignment (slot 0x48,
-// fn_7100903d34). Names are placeholders.
+// fn_7100903d34).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -2,7 +2,8 @@
 
 // Splitting a text at a delimiter into a pooled list of strings: the list, its nodes and the split itself, which
 // several units have a copy of (fn_71002f271c, fn_71009319dc and fn_71000730a0), one per node type. The list has
-// the layout of base::global::CPooledList (base/global/CPooledList.h). Names and layouts are placeholders.
+// the layout of base::global::CPooledList (base/global/CPooledList.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/BlockPool.h"

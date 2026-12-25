@@ -1,5 +1,6 @@
 // Unit 2565: constructor of an object holding an empty string id and a hash table whose buckets
-// all start as ones. Names and layouts are placeholders.
+// all start as ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstring>
 #include <new>
 

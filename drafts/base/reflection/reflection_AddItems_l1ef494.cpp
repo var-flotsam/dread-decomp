@@ -1,6 +1,6 @@
-// Unit 271 (base::reflection): looks two types up by their ids in the target's hash table and passes the second
-// one's items on to the scene with the flag, leaving out those the first one (when it is there) has already.
-// Names and layouts are placeholders.
+// Unit 271 (base::reflection): looks two types up by their ids in the target's hash table and passes the second one's
+// items on to the scene with the flag, leaving out those the first one (when it is there) has already.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkSceneGroupItem.h"
 #include "types.h"
 

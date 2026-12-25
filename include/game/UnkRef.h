@@ -2,7 +2,8 @@
 
 // A media object of unit 322 (the player's video and sound instances: fn_710021cab8 creates one) and the
 // counted reference to it that the player's list and its callers hold. The count is atomic; dropping the
-// last reference calls vf_0x10. Names and layouts are placeholders.
+// last reference calls vf_0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

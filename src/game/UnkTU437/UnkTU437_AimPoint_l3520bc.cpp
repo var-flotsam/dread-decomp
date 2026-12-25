@@ -1,6 +1,7 @@
 // Unit 437 (aim component): the aim point of an actor's collision object named by its character
 // class (a CCharClassAIComponent), taken from the animation component's attach transform; the
-// given default when there is none. Names and layouts are placeholders.
+// given default when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"

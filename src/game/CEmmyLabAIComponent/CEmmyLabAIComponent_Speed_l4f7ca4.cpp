@@ -2,6 +2,7 @@
 // clear it is the base component's; otherwise the speed picked from the tunable for the current state
 // (patrol, two search states, chase), scaled by a global factor and slowed further when the value at
 // +0x29ef8 is below the parameters' limit. Names and layouts are placeholders, the tunable's are its own.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

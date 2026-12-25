@@ -1,5 +1,6 @@
 // Units 271 and 281 (tools/tu_map.py): handlers that pass the object held at a fixed offset, if
 // any, to a function of their unit, reporting whether there was one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "types.h"
 

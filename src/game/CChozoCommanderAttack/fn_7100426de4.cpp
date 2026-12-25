@@ -1,7 +1,7 @@
 // CChozoCommanderAttack's unit (tools/tu_map.py): turns the held aim angle (radians, +0x28) towards the
 // angle vf_0xf0 asks for, faster the further off it is (between `min_rate` and `max_rate`, scaled by
 // `speed`), keeps it within a half turn either way and feeds it, in degrees, to the animation's "Angle".
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../game_s7/PropertyBagS7.h"

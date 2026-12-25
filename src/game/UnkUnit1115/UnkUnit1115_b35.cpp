@@ -1,6 +1,6 @@
 // A function in an unnamed unit (tu_map unit 1115, 0x71006f8120-0x71006fbadc): calls fn_71006f86c4 on
-// every entry of the pointer array at +0x68 (count at +0x70) with the same argument. Names and layouts
-// are placeholders.
+// every entry of the pointer array at +0x68 (count at +0x70) with the same argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1115.h"
 #include "types.h"
 

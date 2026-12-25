@@ -2,7 +2,8 @@
 // 6 (the state at +0xb4, or while it is 7 the current state object's id at +0x20/+0x10) and the owner's (+0x18)
 // inventory (+0x270) holds ITEM_CENTRAL_UNIT_DECAYED_ENERGY (fn_71011428bc, as
 // src/game/CAbilityEnergyWave/CAbilityEnergyWave_HasCentralUnitEnergy_A2_b71.cpp tests it); otherwise the result
-// of fn_7100835a14. Names and layouts are placeholders.
+// of fn_7100835a14.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGun.h"
 #include "game/CInventoryComponent.h"
 #include "game/CPrimaryGun.h"

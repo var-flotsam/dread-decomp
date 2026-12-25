@@ -1,6 +1,6 @@
 // CPlaythrough's unit (tools/tu_map.py unit 424): reads the object's reflected fields from the file its
 // path (+0x8) names, with this unit's parser callbacks (g_unk_71726ad6b8); whether it parsed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkStrIdPathPair.h"

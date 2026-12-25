@@ -1,6 +1,6 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): the destructor of the result a scenario
 // load reports (src/game/CGameManager.cpp's UnkLoadResult): finalizes its mutex and frees its entries and names.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

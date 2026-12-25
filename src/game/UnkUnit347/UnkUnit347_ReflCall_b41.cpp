@@ -1,7 +1,7 @@
 // Unit 347 (tools/tu_map.py, no name hint): a reflected function, the shape of fn_7101115b5c
 // (CAIComponent), that passes its first two arguments (null when an argument has no type) to
 // fn_71002634f8 on the object at 8 and returns its pointer result as a reflected value described by fn_71002295ac.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

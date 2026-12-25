@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit (tools/tu_map.py unit 800): the attack's constructor. After CAttack's part it
 // sets up the grab's state machine and its thirteen states, the listener and the defaults, then creates the two
-// effects, hidden and with their first two parts switched off. Names and layouts are placeholders.
+// effects, hidden and with their first two parts switched off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"

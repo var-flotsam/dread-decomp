@@ -1,5 +1,6 @@
 // CPowerBombMovement's unit (tools/tu_map.py unit 1612): the power bomb touches an actor, and sends the
-// actor's receiver its damage request with the owner moved to the hit point. Names and layouts are placeholders.
+// actor's receiver its damage request with the owner moved to the hit point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

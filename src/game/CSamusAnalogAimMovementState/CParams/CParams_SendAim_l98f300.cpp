@@ -1,5 +1,6 @@
 // CSamusAnalogAimMovementState::CParams' unit: picks the aim's animation request (idle when the movement's
-// speed is near zero, else walking) and sends its action to the owner's track. Names and layouts are placeholders.
+// speed is near zero, else walking) and sends its action to the owner's track.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "game/ActionInsertRequest.h"

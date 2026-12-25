@@ -1,6 +1,7 @@
 // Unit 2702 (CAIComponent): undoes fn_7101111060. When the component's flag is set, clears it and, while
 // the owner's navigation follows a record of kind 2 or 4, resets the owner's animation channels and hands
-// the navigation a parameter block of that kind. Names and layouts are placeholders.
+// the navigation a parameter block of that kind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "base/CountedRef.h"

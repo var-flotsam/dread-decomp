@@ -10,7 +10,7 @@
 //   their user copy constructors keep them out of the constructor's memcpy runs too;
 // - an 8-byte gap that is never copied is the vptr of a polymorphic member;
 // - the entries are separate members: an array of them would be copied by a loop.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/UnkReflValue.h"
 #include "game_s2/WeakHandle.h"

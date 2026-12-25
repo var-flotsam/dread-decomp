@@ -1,7 +1,8 @@
 // CActorDef's unit (tools/tu_map.py unit 345): the first entry of the definition's array of entry
 // pointers (+0xa0, count +0xa8) whose descriptor (+0x10) has the hash (+0x30) of `name` built as a
 // base::global::CRntString; each descriptor tested has its counter at +0x44 bumped. Null when none
-// does. Names are placeholders.
+// does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

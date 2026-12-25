@@ -1,6 +1,6 @@
 // CCharClassBillboardComponent's unit (tools/tu_map.py unit 1154): resolves a billboard's path into a
 // billboard object (a material for ".bsmat" paths, a texture otherwise) and puts it on the render layer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"

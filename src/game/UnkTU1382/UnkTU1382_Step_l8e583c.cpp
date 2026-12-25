@@ -1,7 +1,8 @@
 // Unit 1382: steps an animated set of values by `dt`. Each value moves from its start toward its target
 // over its duration; the two vectors tell the object after every step (virtual slots 0x78 and 0x80), the
 // colours (fn_71008c6b0c) and the numbers only while they still differ from their targets (slots 0x88
-// to 0xa8). Names and layouts are placeholders.
+// to 0xa8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "game/CDemolitionBlockLifeComponent.h"

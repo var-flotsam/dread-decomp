@@ -2,7 +2,8 @@
 // named by a string id, as the reflected setter fn_7100939440
 // (CMultiModelUpdaterComponent_ReflSet_A5_b67.cpp) does inline: when it differs from the current one
 // (+0x210), the model map (entries of 0x20 at +0x1e8, keys at +0x1f0, count at +0x1f8) has it and
-// fn_7100938fcc accepts the entry, it takes the name; it returns whether it did. Names are placeholders.
+// fn_7100938fcc accepts the entry, it takes the name; it returns whether it did.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"

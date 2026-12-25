@@ -1,6 +1,7 @@
 // Replaces the array stored under a key in a hash map (keyed by object pointers, hashed by the
 // two words at +0x30 of the object): when the key is present, its array is move-assigned from
 // `value`; otherwise nothing happens.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkArrayMap.h"
 #include "game/UnkArrayMapNode.h"

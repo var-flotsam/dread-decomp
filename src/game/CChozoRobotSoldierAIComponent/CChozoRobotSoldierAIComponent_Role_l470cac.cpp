@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit: picks the role (0 or 1, or the forced one at +0x14b84) of this robot
-// soldier from the manager's current actor, the attack timers, the other soldiers and the target. Names and
-// layouts are placeholders.
+// soldier from the manager's current actor, the attack timers, the other soldiers and the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

@@ -1,6 +1,7 @@
 // Unit 1118: walks the kept request's points, recording the distance (in the plane) of the nearest one its
 // first callback accepts, and stops at the first one within reach that its second callback accepts, turning
-// the owner towards it when it lies behind. Names and layouts are placeholders.
+// the owner towards it when it lies behind.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

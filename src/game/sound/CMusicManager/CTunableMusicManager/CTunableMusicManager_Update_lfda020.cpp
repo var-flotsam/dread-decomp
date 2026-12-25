@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit: the manager's update. It runs the state machine (up to ten
 // state changes a frame), restarts the requests whose sound stopped and brings back the sounds that no request
-// owns. Names and layouts are placeholders.
+// owns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CFilePathStrId.h"

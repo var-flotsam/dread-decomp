@@ -1,6 +1,7 @@
 // CKraidBouncingCreaturesMovementComponent's unit: fn_7100605790 turns the creature on a surface normal
 // (right or up; down counts as right): it keeps or flips its velocity, plays a timeline id and sets the
-// owner's rotation. Returns false for any other normal. Names and layouts are placeholders.
+// owner's rotation. Returns false for any other normal.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkLeftoverReg.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"

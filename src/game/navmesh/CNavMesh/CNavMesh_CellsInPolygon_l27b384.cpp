@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: collects the ids of the cells that pass the flags and touch a polygon (or, with `all`, lie
-// inside it), through the mesh's box tree when it has one. Names and layouts are placeholders.
+// inside it), through the mesh's box tree when it has one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU108.h"

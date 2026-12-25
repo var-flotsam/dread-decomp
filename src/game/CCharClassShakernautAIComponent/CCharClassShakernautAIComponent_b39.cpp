@@ -1,6 +1,7 @@
 // CCharClassShakernautAIComponent unit (tools/tu_map.py): a state code. The base code from
 // fn_710041b180 (src/game/CCharClassRobotAIComponent/CCharClassRobotAIComponent_State.cpp) becomes 2
-// while the actor's character class (+0x220) runs a CCharClassAllowCrazyTrack. Names are placeholders.
+// while the actor's character class (+0x220) runs a CCharClassAllowCrazyTrack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassRobotAIComponent.h"
 #include "game/UnkActor.h"

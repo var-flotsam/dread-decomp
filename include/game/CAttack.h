@@ -6,6 +6,7 @@
 // reflection, src/reflection/). Each reflected class has a copy constructor (descriptor slot 0x30) and a
 // move constructor (0x38); for these classes both are the implicit ones, and their members have no
 // separate moves, so the two are identical.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,7 @@
 // GUI::CHUD (unit 2751): the per-frame update. Works out whether the HUD is to be seen (the player's tracks, the
 // forced state, an ANIMATED or free camera, the hyper beam) and fades it when that changed, then keeps the minimap's picture, the
-// counters' animations, the energy's "OnEnergyFill" event and the boss rush's time up to date. Names and layouts
-// are placeholders.
+// counters' animations, the energy's "OnEnergyFill" event and the boss rush's time up to date.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../../../src/game_s7/UnkGuiS7.h"

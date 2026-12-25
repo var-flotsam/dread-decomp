@@ -1,5 +1,6 @@
 // Unit 110 (2D geometry): the outline of a box of the given size moved from one point to another:
-// four corners when the move is along an axis, else six. Names and layouts are placeholders.
+// four corners when the move is along an axis, else six.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // CInfesterBallAIComponent's unit (tools/tu_map.py unit 898): whether the owner's movement (+0x218)
 // is not on a navigation-mesh side whose neighbouring cell is `cell`: true without movement, without a
 // valid hit (virtual 0x2d8) or without a mesh. UnkNavMeshHit is game/UnkNavMeshHit.h.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"

@@ -2,7 +2,8 @@
 // state is reset (vf_0x2e8); otherwise the swarm is sent towards its goal (or the kept goal at +0x478 when the
 // area does not contain it) along the path (vf_0x2f8). When that fails and no point near the target is found,
 // the billboard effect plays, every active member's +0x15c is cleared and the state becomes 2 at the target's
-// position. Names and layouts are placeholders.
+// position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
-// CWideBeamGun's unit (tools/tu_map.py): fires a wide shot. Like the power beam it starts at the owner's position
-// and goes along the animation bone's direction; the collision tree is tried along the middle and along two lines
-// beside it, each of which gets a shot of its own unless something is in the way. Names and layouts are placeholders.
+// CWideBeamGun's unit (tools/tu_map.py): fires a wide shot. Like the power beam it starts at the owner's position and
+// goes along the animation bone's direction; the collision tree is tried along the middle and along two lines beside
+// it, each of which gets a shot of its own unless something is in the way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"

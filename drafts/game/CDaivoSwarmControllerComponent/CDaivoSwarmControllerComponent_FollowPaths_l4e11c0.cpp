@@ -1,6 +1,6 @@
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): the update that moves each group of
 // the swarm from node to node along its path, then picks the controller's next state once it stops.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFlockingSwarmControllerComponent.h"

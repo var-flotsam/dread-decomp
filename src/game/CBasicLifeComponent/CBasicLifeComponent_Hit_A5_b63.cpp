@@ -3,7 +3,8 @@
 // another on the timeline of the actor `info` names (+0x8, +0x10) when bit 6 of +0xb4 is set; calls the
 // callback at +0x260 with its context (+0x258) and `info`; then, when the +0x268 object's flag at +0x118 is
 // set, runs fn_7100232c68 on the owner and, when fn_71004dad10 finds something and +0x270 is set, passes
-// both to fn_71007c1ce0 and clears +0x270. Names are placeholders.
+// both to fn_71007c1ce0 and clears +0x270.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/CDropComponent.h"

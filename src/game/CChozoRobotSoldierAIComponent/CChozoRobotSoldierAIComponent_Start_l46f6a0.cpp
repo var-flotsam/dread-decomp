@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): the start step. After the boss AI base's
 // start, registers the component, resolves its links and probes the navigation mesh below each target into
 // the hit array, resets the owner's slot colours, picks a random side and runs the boss intro when asked.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 // CCreditsMode::CTunableCredits unit: starts the credits for a mode name. Loads the credits text, resets the
-// state, sets up the camera and the music, and sets flags for INGAME / MAINMENU. Names and layouts are placeholders.
+// state, sets up the camera and the music, and sets flags for INGAME / MAINMENU.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

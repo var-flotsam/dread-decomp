@@ -1,6 +1,7 @@
 #pragma once
 // CFactionComponent's unit (unit 2707, 0x7101138930-0x7101139a5c): the faction lists the component registers in.
-// One declaration per symbol: include this instead of declaring one. Names and layouts are placeholders.
+// One declaration per symbol: include this instead of declaring one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "types.h"
 

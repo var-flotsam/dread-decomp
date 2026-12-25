@@ -1,6 +1,6 @@
 // CGooshockerAIComponent unit (854): while the owner's movement is in state 1 and its navigation-mesh side
 // leads to a cell other than `cell`, probes the collision tree along a segment ahead of the owner.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

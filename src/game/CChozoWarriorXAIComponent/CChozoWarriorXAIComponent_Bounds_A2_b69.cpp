@@ -1,6 +1,7 @@
 // CChozoWarriorXAIComponent's unit: the two limits along the owner's facing (the sign of its transform's m[2])
 // from fn_71010fc31c / fn_71010fc284 (the CChozoWarriorAIComponent offsets), widened by 190 each way; the
-// argument order flips when the owner faces left. Names and layouts are placeholders.
+// argument order flips when the owner faces left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU2702.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CBatalloonAIComponent's unit (tools/tu_map.py unit 583): clears the component's call state, then copies four
 // other fields (+0x1600 to +0x1608) from the first other Batalloon of the spawn group that is receiving a call or
-// plays animation kind 11. Names and layouts are placeholders.
+// plays animation kind 11.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

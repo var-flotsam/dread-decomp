@@ -3,6 +3,7 @@
 // src/game_s1/fn_71000f3150.cpp). The writer keeps a stack of contexts; fn_71000f0648 resolves the
 // value of the innermost one. Which context type is which, and the names and layouts below, are
 // placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkClassGetters.h"

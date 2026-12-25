@@ -1,7 +1,8 @@
 // A Nailong AI message handler (tools/tu_map.py: the CNailongAIComponent unit): after the base
 // handler, when the message's flag (+0x20) is set and the owner's component at +0x278 is not busy,
 // sets the slot colour through the owner's +0x228 chain: white with alpha cleared in state 2 (+0x148c8)
-// after a second call on its +0x138, else opaque black. Names are placeholders.
+// after a second call on its +0x138, else opaque black.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkTU127.h"

@@ -1,6 +1,6 @@
 // CRodotukSuckAttack (unit 990): releases every sucked bomb, from the last to the first: each one still alive
 // is pushed back by the zero offset and loses its link to the attack's owner, and its node leaves the list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"

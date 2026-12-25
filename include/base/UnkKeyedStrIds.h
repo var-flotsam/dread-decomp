@@ -3,6 +3,7 @@
 // A 0x28-byte table of string ids kept in two arrays that share a count: keys (at 0) and ids (at
 // 8). fn_71000df388, fn_7100ae2df8 and their copies release the ids and free both arrays; they
 // are defined in src/game_s7/fn_710021c8dc.cpp and src/game_aca57c/fn_7100e4afd8.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

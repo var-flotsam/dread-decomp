@@ -1,6 +1,6 @@
 // Unit 122 (data/tu_map.csv, no reliable name): the constructor of a pooled chained map with a pointer list, and
-// the factory that builds an object (0x218 bytes) holding a counted resource and files it in the map. Names and
-// layouts are placeholders.
+// the factory that builds an object (0x218 bytes) holding a counted resource and files it in the map.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"

@@ -1,6 +1,7 @@
 // CVulkranMagmaBallMovementComponent's unit (tools/tu_map.py): the update. After the base projectile step
 // (fn_7100ac3a78), when fn_71006df98c says so, fires a shot back from the owner's position against the ball's
-// direction (vf_0x338). Names and layouts are placeholders.
+// direction (vf_0x338).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/CProjectileMovement.h"
 #include "game/CVulkranMagmaBallMovementComponent.h"

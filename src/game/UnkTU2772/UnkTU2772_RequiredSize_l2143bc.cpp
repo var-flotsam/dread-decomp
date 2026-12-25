@@ -1,5 +1,6 @@
 // nn::atk unit: builds the audio renderer parameter from the sound system's settings and returns the
-// performance-frame buffer size it needs, rounded up to 64 bytes. Names and layouts are placeholders.
+// performance-frame buffer size it needs, rounded up to 64 bytes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/audio.h>
 
 #include "types.h"

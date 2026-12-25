@@ -2,6 +2,7 @@
 // two attacks (+0x146c8, +0x146f8; their destructors store no vtable), two ref-counted pointers
 // (+0x14770, +0x14778) and a member destroyed out of line (+0x147c8, fn_71002b6094); then the
 // base's destructor (fn_7100369380).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CYamplotXAIComponent.h"

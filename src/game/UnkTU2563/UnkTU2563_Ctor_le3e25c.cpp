@@ -1,6 +1,7 @@
 // Unit 2563 (near CMinimapData): the constructor of a large map data object: a string id, an index
 // pool of 6094 free slots, an array of array pairs reserved for 32, twenty growable arrays, one
-// array of another kind and an empty bounding box. Names and layouts are placeholders.
+// array of another kind and an empty bounding box.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

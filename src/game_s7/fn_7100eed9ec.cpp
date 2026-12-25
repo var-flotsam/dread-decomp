@@ -1,4 +1,5 @@
 // Hands a list of nineteen flag values to fn_71008724f8 under a fixed key.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFlagListS7.h"
 
 using unk_flag_list::UnkFlagList;

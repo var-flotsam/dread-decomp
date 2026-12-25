@@ -3,8 +3,8 @@
 // The 0x68-byte value the music manager keeps under a name (its map at +0x1c0, filled by fn_7100fdca88; unit
 // 2602's dictionary, fn_7100f899a8; the presets' first map, fn_7100f89678): the name, a list of 0x50-byte
 // layers, another id and a list of polymorphic 0x20-byte items. Built by fn_7100f85a78 and destroyed by
-// fn_7100d90304 (defined in src/base/reflection/reflection_environment_ovb0056.cpp). Names and layouts are
-// placeholders.
+// fn_7100d90304 (defined in src/base/reflection/reflection_environment_ovb0056.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

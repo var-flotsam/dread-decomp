@@ -1,6 +1,7 @@
 // Unit 683 (CChozoRobotSoldierDashSlashAttack): sends the owner's animation component the value 1 under one of
 // two hashes, the dash slash's own id when the target is in reach (200 units at most), with a local parameter
-// block (a null pointer and 4.0). Names and layouts are placeholders.
+// block (a null pointer and 4.0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassChozoRobotSoldierDashSlashAttack.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"

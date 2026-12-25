@@ -1,5 +1,5 @@
 // Unit 596: erases the 12-byte entry an index iterator names, later entries moved down one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkEntry108.h"
 #include "types.h"
 

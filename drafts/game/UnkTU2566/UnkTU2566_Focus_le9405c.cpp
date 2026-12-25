@@ -1,6 +1,6 @@
 // UnkTU2566 (the minimap's unit): moves the minimap's focus towards a target point: straight to it while the
 // bounds are empty, else eased between two clamps of where the camera shows it, then snapped to a grid of 10.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkXformNode.h"

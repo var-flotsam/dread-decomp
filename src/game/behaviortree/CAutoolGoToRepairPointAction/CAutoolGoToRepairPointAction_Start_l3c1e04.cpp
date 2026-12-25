@@ -1,5 +1,6 @@
 // behaviortree::CAutoolGoToRepairPointAction: sends the owner's animation the action at +0x3a8, listens to it
-// and resets the autool's entry at the "v3WaypointPos" point. Names and layouts are placeholders.
+// and resets the autool's entry at the "v3WaypointPos" point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU1730.h"

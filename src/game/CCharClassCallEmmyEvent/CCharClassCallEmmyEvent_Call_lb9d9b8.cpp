@@ -1,7 +1,7 @@
 // CCharClassCallEmmyEvent's unit (tools/tu_map.py unit 1751): the event calls the E.M.M.I. to its actor. Only when
 // there is exactly one E.M.M.I., the actor is in its area (fn_7100b9db84) and it is not in state 2; one that is
 // already after the actor's target is called only when it last perceived that target at least the event's time ago.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkNoArg.h"
 #include "game/CAbilityEnergyWave.h"

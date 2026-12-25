@@ -5,7 +5,7 @@
 // their counts adjusted, the record at +0x90 through fn_71000ce19c); fn_7100cb7b80 the destructor (the
 // vtable, the id list at +0x90 and the ids at +0x88, +0x78 and +0x58 released, then the base destructor
 // fn_7100067ed4, as src/game/CCharClassFXCreateTrailEvent/CCharClassFXCreateTrailEvent_Copy_ovb0121.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

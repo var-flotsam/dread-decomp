@@ -1,6 +1,6 @@
 // Unit 2607 of tools/tu_map.py: advances channel 8 of the environment's fades, blends its three colours from
 // their start to their end and hands them to the object the environment manager keeps, when there is one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"

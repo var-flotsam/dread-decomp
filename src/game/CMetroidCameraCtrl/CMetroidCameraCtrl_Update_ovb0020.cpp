@@ -7,7 +7,8 @@
 // node's z is under 500. fn_7100935d94: the update: steps +0x310 (fn_710002fb80), moves the value at +0x3c4 towards
 // zero at 100 per second, runs the base update (fn_7100763f9c), counts +0x300 down (or copies the current vectors
 // at +0x68/+0x74 to the start ones at +0x38/+0x44 when +0x28d is set) and, while +0x304 counts, re-runs
-// fn_71007642d4 once a second. Names and layouts are placeholders.
+// fn_71007642d4 once a second.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraCtrl.h"

@@ -1,6 +1,7 @@
 // CMeleeComponent unit: a failed melee hit: plays the owner's melee-fail action (the CCharClassMeleeFailActionTrack
 // fills it in), then turns the owner towards the other actor or keeps the player's air movement, and tells the
-// other actor's AI. Names and layouts are placeholders.
+// other actor's AI.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"

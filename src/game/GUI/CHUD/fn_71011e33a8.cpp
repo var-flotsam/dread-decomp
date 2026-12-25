@@ -1,6 +1,6 @@
 // GUI::CHUD (unit 2751): starts a HUD count animation over the given time, from the two counts the
 // player's object at +0x1c0 holds (+0x54 and +0x50), and adds it to the HUD's animations.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

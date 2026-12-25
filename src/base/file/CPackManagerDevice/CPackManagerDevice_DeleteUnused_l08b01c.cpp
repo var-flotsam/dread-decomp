@@ -1,5 +1,6 @@
 // base::file::CPackManagerDevice's unit (unit 66): deletes every entry of an owner's list that is
-// idle and no longer referenced, taking it out of the list first. Names and layouts are placeholders.
+// idle and no longer referenced, taking it out of the list first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

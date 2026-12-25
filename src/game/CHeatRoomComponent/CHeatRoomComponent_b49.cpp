@@ -3,8 +3,8 @@
 // CCharClassActivatableComponent_b48.cpp); then, when the component may write (fn_710024fb2c) and the
 // blackboard is not locked, the state is also stored under the owner's name (+0x30 of +0x30) within a
 // named definition (built on first use, as src/game/CMinimapManager/CMinimapManager_ReadFlag_b43.cpp's
-// SubId) in the current scenario's section, and the room is refreshed (fn_7100a26828). Names and
-// layouts are placeholders.
+// SubId) in the current scenario's section, and the room is refreshed (fn_7100a26828).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

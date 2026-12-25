@@ -1,6 +1,7 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): for the innermost context, finds the
 // enclosing context it belongs to and, when that context's field names an element factory for
-// this depth, builds the reflected call that creates the element. Names and layouts are placeholders.
+// this depth, builds the reflected call that creates the element.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

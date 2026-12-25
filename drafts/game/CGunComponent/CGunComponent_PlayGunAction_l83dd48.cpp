@@ -1,7 +1,8 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): plays the action a track asks for on the owner's animation.
 // With the owner's movement at hand, asks it for the walls to the left and right of the track's four action
 // names, picks the action for the near one (the far name past a threshold) and scales the movement by how much
-// of 64 units the action's motion covers. Names and layouts are placeholders.
+// of 64 units the action's motion covers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"

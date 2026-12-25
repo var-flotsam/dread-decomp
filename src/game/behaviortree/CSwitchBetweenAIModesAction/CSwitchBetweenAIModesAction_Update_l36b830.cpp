@@ -1,7 +1,7 @@
 // behaviortree::CSwitchBetweenAIModesAction's unit: updates the node. It is done once the animation component
 // has the prefix to add or the AI reports it; until then it starts the mode change animation (the turning one when the
-// target is behind) and tells the owner's navigation and movement which way it turns. Names and layouts are
-// placeholders.
+// target is behind) and tells the owner's navigation and movement which way it turns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

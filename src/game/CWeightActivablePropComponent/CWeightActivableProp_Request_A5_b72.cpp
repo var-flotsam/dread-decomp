@@ -1,7 +1,8 @@
 // CWeightActivablePropComponent unit (tools/tu_map.py): when the touching actor's collision component (its owner's
 // +0x1f8 object, flag +0x3a8) says so, requests state 2 from the component's state machine at +0x130 (the
 // template of src/game/UnkStateMachineSetA6_b62.cpp, copied here; last state 2, "none" 3), then runs the unit's
-// own update (fn_7100aca57c). Names are placeholders.
+// own update (fn_7100aca57c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/UnkCountedArray.h"

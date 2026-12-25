@@ -2,6 +2,7 @@
 // after fn_7100d7c990 gives the target object, the angle becomes atan2 of the position
 // difference (values at 0x54 and 0x44), is normalised, and the current value moves towards it
 // by at most the tunable at 0x24 times `scale`. fn_71003fd194 then gets the current value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAim.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

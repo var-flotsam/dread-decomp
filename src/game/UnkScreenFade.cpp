@@ -1,8 +1,8 @@
 // From unit 2656 of tools/tu_map.py (0x7101053650-0x7101053e24, no reflected class): the screen
 // fade the game manager embeds at +0x1040 (game/UnkGameManager.h calls it an effect player). A fade
 // is armed with a colour, a delay and a duration; once the delay has run out its fade node is
-// started. Names and layouts are placeholders.
-// Holds fn_7101053aa4 (the per-frame update).
+// started. Holds fn_7101053aa4 (the per-frame update).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFadeColor.h"
 #include "game/UnkFadeTarget.h"
 #include "game/UnkGameManager.h"

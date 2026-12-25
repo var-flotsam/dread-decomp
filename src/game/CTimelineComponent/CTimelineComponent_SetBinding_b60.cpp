@@ -2,7 +2,8 @@
 // unique): sets the id on the owner's timeline component (+0x8) to the all-flags mask. Each value
 // is read out of a holder (in place, or behind a pointer when the holder is in mode 1 or its type is
 // wider than 8 bytes; the id is null when its holder has no type), as in
-// src/base/spatial/CAABox2D_Setters.cpp. Names and layouts are placeholders.
+// src/base/spatial/CAABox2D_Setters.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"

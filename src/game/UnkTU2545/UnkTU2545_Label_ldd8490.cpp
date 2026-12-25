@@ -1,5 +1,6 @@
 // Unit 2545: fn_7100dd8490 resets a counter, hides the label at +0x178, sets its text to one of two
-// global texts (picked by the flag at +0xbd) and shows it again. Names and layouts are placeholders.
+// global texts (picked by the flag at +0xbd) and shows it again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"

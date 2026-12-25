@@ -1,6 +1,7 @@
-// CScenario unit (unit 2735 of tools/tu_map.py): the scenario's constructor. It builds the members, appends the
-// ids "entities", "sounds" and "lights" to the vector at +0x278, and fills the two area-name tables (AreaNames_
-// and TERM_AREANAME_ ids by scenario) when they are empty. Names and layouts are placeholders.
+// CScenario unit (unit 2735 of tools/tu_map.py): the scenario's constructor. It builds the members, appends the ids
+// "entities", "sounds" and "lights" to the vector at +0x278, and fills the two area-name tables (AreaNames_ and
+// TERM_AREANAME_ ids by scenario) when they are empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

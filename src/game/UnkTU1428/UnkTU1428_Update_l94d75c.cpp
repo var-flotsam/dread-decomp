@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit: once a hit is saved (+0x24d0), decides whether a new hit replaces it, by
 // the colliders, the platform's pool entry and how far the hits' directions agree, unless fn_7100948b68 finds
-// something for the new hit. Names and layouts are placeholders.
+// something for the new hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkHit_l948b68.h"

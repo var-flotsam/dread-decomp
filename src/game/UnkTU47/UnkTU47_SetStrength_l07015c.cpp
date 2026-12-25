@@ -1,5 +1,6 @@
 // Unit 47 (tools/tu_map.py): the rumble manager's table of players. Sets the strength at +0x184 of
-// the player registered under `key` and marks it dirty (+0x1a3). Names and layouts are placeholders.
+// the player registered under `key` and marks it dirty (+0x1a3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRumblePlayer_l07015c {

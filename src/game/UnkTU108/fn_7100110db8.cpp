@@ -1,5 +1,6 @@
 // Unit 108: tests whether the segment a-b crosses a plane (normal xyz, distance w) and writes the
-// crossing point. Names and layouts are placeholders.
+// crossing point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "types.h"
 

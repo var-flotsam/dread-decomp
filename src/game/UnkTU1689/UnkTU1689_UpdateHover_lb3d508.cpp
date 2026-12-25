@@ -1,5 +1,6 @@
 // GUI::CMapMenuController's unit (1689): picks the id at the centre of the world's map bounds unless
-// the menu is busy, then hands that id to fn_7100b43b30. Names and layouts are placeholders.
+// the menu is busy, then hands that id to fn_7100b43b30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"

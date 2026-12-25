@@ -1,5 +1,6 @@
 // The static initialiser of engine::scene::CSceneSlot's TU (helpers in game/UnkTUInit.h): the header, the class,
 // and the vector of slot pointers with its iterator value types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

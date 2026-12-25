@@ -1,6 +1,7 @@
 // CFootstepPlatformComponent's unit (tools/tu_map.py unit 1255): the destructor. Its two vtables,
 // the names at +0xe8 and +0xe0, the callback lists at +0x88 and +0x48, then the base component's
-// destructor (fn_71010c4194). Names and layouts are placeholders.
+// destructor (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CCentralUnitAIComponent.h"

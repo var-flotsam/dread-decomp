@@ -1,7 +1,7 @@
 // Static initialiser of unit 2601 (CEnvironmentMusicData): the unit's header ids, then the reflected types
 // CEnvironmentMusicData::SMusicTransition, its vector and that vector's iterator value types, and
-// CEnvironmentMusicData, its dictionary and that dictionary's iterator value types. Names and layouts are
-// placeholders.
+// CEnvironmentMusicData, its dictionary and that dictionary's iterator value types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkReflTypeDtors.h"

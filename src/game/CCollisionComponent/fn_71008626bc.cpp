@@ -1,6 +1,6 @@
 // A collider read from the collision file (unit 1319, CCollisionComponent): its names, created
-// through the container's vf_0x168, then its shape and, when the file goes on, a flag. Names and
-// layouts are placeholders.
+// through the container's vf_0x168, then its shape and, when the file goes on, a flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -2,7 +2,8 @@
 // hands each one to the hit handler its object calls for (a collision component, a breakable tile
 // group, or a scenario or liquid pool), keeping the last contact handled. With `facing` set only
 // contacts flagged for it that the projectile moves into count. True as soon as a handler reports
-// the projectile done. Names and layouts are placeholders.
+// the projectile done.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

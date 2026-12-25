@@ -1,6 +1,7 @@
 // base::reflection's unit: copy-constructs an array of 0x38-byte parameter attribute containers:
 // CRntVector's copy constructor written out (take the source's settings and allocator, reserve its
-// capacity, then append a copy of each container). Names and layouts are placeholders.
+// capacity, then append a copy of each container).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

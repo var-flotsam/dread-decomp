@@ -1,7 +1,7 @@
 // Unit 2525 (base::reflection): the unit's static initialiser. The header data, the
 // CEnvironmentManager class type and its pointer type, then three named string-id values
 // ("pVisualPresets", "pSoundPresets", "pMusicPresets"), each copied into a one-value list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"

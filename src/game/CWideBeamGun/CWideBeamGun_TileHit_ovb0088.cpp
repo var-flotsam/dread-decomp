@@ -1,7 +1,7 @@
-// CWideBeamGun's unit (tools/tu_map.py): whether a hit lands on a breakable tile in state 1. The hit's
-// object (+0x0, +0x10, +0x10) must be a CBreakableTileGroup; the tile at the hit's point (+0x14, with the
-// normal at +0x20 when bit 5 of +0x3c is set) is looked up with fn_7100ca1ecc and its state read with
-// fn_7100c9e960. Names and layouts are placeholders.
+// CWideBeamGun's unit (tools/tu_map.py): whether a hit lands on a breakable tile in state 1. The hit's object (+0x0,
+// +0x10, +0x10) must be a CBreakableTileGroup; the tile at the hit's point (+0x14, with the normal at +0x20 when bit
+// 5 of +0x3c is set) is looked up with fn_7100ca1ecc and its state read with fn_7100c9e960.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

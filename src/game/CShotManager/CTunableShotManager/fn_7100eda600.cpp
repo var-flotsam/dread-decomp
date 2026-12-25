@@ -1,5 +1,6 @@
 // Constructor of a block of eight file-path ids (the slot type fn_7100edce2c resets), each set
 // to the pool's empty id, creating the pool first if needed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

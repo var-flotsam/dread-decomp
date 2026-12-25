@@ -5,6 +5,7 @@
 // it; fn_710002fd10 adds a name without an end, fn_710002ffb4 takes one off, fn_7100030128 does the one or the other,
 // and fn_710002fb70 tells whether any is left. The callbacks hear when the first name comes and when the last one goes
 // (fn_71000303c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "types.h"

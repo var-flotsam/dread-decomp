@@ -1,7 +1,8 @@
 // Unit 39 of tools/tu_map.py (no reliable name): destructors of the keyed list (vtable, count, head,
 // tail, allocator, a deferred callback set at +0x30; nodes of {string id, float, float, next}). The set's
 // callbacks forget their owner, the three arrays are freed, then the list releases every id and node.
-// Two copies with their own vtables. Names and layouts are placeholders.
+// Two copies with their own vtables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // Sets the translation column of a node's 3x4 matrix: if any component differs from the new
 // value by more than 0.001, stores all three, marks the node dirty, hands the new value to the
 // embedded sphere (fn_7100216978) and forwards it to the target object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMatrixNode.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU290.h"

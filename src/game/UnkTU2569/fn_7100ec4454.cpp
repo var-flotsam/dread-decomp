@@ -1,6 +1,7 @@
 // Unit 2569 (the play report, src/game/UnkPlayReport.cpp): builds a report of the given kind and ids, fills its
 // header and appends `extra`'s entries, keeps a copy in the owner's list, then sends it as an nn::prepo play
-// report (each entry as an integer, a float or a string) for the current user. Names and layouts are placeholders.
+// report (each entry as an integer, a float or a string) for the current user.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/prepo.h>
 
 #include "base/UnkNoArg.h"

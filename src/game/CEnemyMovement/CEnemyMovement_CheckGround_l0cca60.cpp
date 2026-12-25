@@ -1,6 +1,6 @@
-// CEnemyMovement unit: looks for ground below the movement and starts the fall when there is none: at the ends of
-// the link it is on while in state 4, else below the owner, where the navigation mesh has to agree.
-// Names and layouts are placeholders.
+// CEnemyMovement unit: looks for ground below the movement and starts the fall when there is none: at the ends of the
+// link it is on while in state 4, else below the owner, where the navigation mesh has to agree.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

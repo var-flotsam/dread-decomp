@@ -1,6 +1,7 @@
 // From unit 2656 of tools/tu_map.py (the screen fade, src/game/UnkScreenFade.cpp): whether `t` falls in
 // the fade window of the node at +0x0 (start +0x128, end +0x12c) while nothing is pending (+0x28).
-// A window that starts at 0 with a non-zero end always holds. Names and layout are placeholders.
+// A window that starts at 0 with a non-zero end always holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFadeWindow_b48a3 {

@@ -1,7 +1,7 @@
 // Unit 241: evaluates entry `index`'s object at a time (the owner's rate at +0xc0 times `t`,
 // rounded down to hundredths; fn_7100151758) and reads back its position (+0xac), direction
-// (+0xd0) and two values (+0xdc, +0xe0). Names and layouts are placeholders inferred from the
-// code.
+// (+0xd0) and two values (+0xdc, +0xe0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"

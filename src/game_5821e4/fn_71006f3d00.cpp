@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the ENavigablePathType enum.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkStaticInit.h"
 #include "game/UnkTU1112.h"
 

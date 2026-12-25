@@ -1,6 +1,7 @@
 // CSpitclawkAIComponent unit (tools/tu_map.py unit 1067). Its destructors: the vtable, the array of
 // counted references at +0x146f8 (each dropped, then the array freed), then the base destructor
-// fn_710067c3f8; fn_71006c8a28 also frees the object. Names and layouts are placeholders.
+// fn_710067c3f8; fn_71006c8a28 also frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkRefSlot_b49a3.h"
 #include "game_s2/WeakHandle.h"

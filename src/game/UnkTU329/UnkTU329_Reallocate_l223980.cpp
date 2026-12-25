@@ -1,6 +1,6 @@
 // Unit 329: the movie library's reallocate callback over the unit's two sub-allocators (blocks of
-// 512 KiB and more from the first), each step under the statics' mutex. Names and layouts are
-// placeholders.
+// 512 KiB and more from the first), each step under the statics' mutex.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkDefaultAllocator.h"

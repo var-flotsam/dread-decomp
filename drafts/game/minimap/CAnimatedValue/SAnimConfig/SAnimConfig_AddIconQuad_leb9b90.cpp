@@ -1,6 +1,7 @@
 // In unit 2567 of tools/tu_map.py (the minimap's items): appends an icon's quad to the four draw lists: two
 // triangles' indices, four corners around `pos` (scaled by `size`, offset by the icon's pivot, rotated by
-// `angle`), the colour and the icon's cell of the atlas. Names and layouts are placeholders.
+// `angle`), the colour and the icon's cell of the atlas.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <utility>
 

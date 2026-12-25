@@ -1,7 +1,8 @@
 // CEmmyForestAIComponent's unit (tools/tu_map.py unit 784): sets the byte at +0x2a700, looks up the unit's
 // two named entries in the list owner reached through +0x29558 (fn_7100772cb0) and passes each one found
 // (+0x58 of it) to fn_710110f8ac; while the flag at +0x27720 is clear, mode 0 (+0x29ef0) sends the first
-// and mode 1 the second to fn_710110f744 instead. Names and layouts are placeholders.
+// and mode 1 the second to fn_710110f744 instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CEmmyForestAIComponent.h"
 #include "game/UnkTU1176.h"

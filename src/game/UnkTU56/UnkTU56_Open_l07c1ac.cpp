@@ -1,7 +1,7 @@
 // Unit 56 (tools/tu_map.py; base::global::CRntFile's neighbours): opens a file through the registry
 // with a mode string ("w", "a", "b"); one opened for reading only reads the opened object's contents
 // in place, any other is copied into a block of the file's own and the opened object released.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/HeapBuffer.h"

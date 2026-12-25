@@ -1,6 +1,6 @@
 // Unit 228: releases a decal resource back to its manager: frees the manager's slots its texture
 // bindings hold, drops the in-use count, empties and destroys it and returns it to the pool.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU228.h"
 #include "game/msapi/material/SAlpha.h"
 #include "game/operator_new.h"

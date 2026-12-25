@@ -1,6 +1,7 @@
 // Per-frame step of the flee action: runs the base step, clears the two flags at +0x59, and unless the
 // owner's movement object (+0x18, +0x1f0, when it is a CEnemyMovement) is in state 4, hands a default
 // parameter block to fn_71006f4b0c with 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"

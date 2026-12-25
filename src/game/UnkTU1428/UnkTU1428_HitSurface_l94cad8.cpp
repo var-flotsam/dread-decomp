@@ -1,6 +1,7 @@
-// CMorphBallMovement's unit: what happens when the ball's step hits a surface. Tells an E.M.M.I. that was
-// touched, damages or breaks what the ball runs into in some modes, and otherwise lets the hit take its course.
-// Returns whether the surface stops the ball. Names and layouts are placeholders.
+// CMorphBallMovement's unit: what happens when the ball's step hits a surface. Tells an E.M.M.I. that was touched,
+// damages or breaks what the ball runs into in some modes, and otherwise lets the hit take its course. Returns
+// whether the surface stops the ball.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

@@ -1,7 +1,7 @@
 // Unit 399 (tools/tu_map.py): creates the node a definition describes (an object of the class the
 // definition's vf_0x18 gives, when that is an animtree::CAnimTreeControl and has a constructor at
 // +0x28), lets the node read the definition (vf_0x38) and appends it to the tree's controls.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit: as the range update next to it (the horizontal range at +0x14cf0 from the first
 // and last path point, widened by two tunables), then hands the range out through two pointers; always true.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CCharClassScorpiusAIComponent.h"
 #include "game/UnkTUProperty.h"

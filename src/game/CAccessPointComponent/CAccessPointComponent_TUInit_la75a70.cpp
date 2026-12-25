@@ -1,6 +1,7 @@
 // CAccessPointComponent unit (tools/tu_map.py, unit 1581): its static initialiser. The unit header, the
 // component's id, its "ThermalDoorOpened" property, its class and tunable, two sound paths and the
-// reflected types of its dictionary of string-id arrays. Names and layouts are placeholders.
+// reflected types of its dictionary of string-id arrays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

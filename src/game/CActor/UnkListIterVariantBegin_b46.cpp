@@ -1,7 +1,7 @@
 // Near copy of fn_710023a094 (src/game/CActor/UnkListIterVariantNext_b42.cpp) in CActor's unit:
 // starting an iterator (at the owner's list head, +0x40) over a linked list whose current element is kept in a two-state variant
-// (state 1 an object destroyed by fn_7100239e0c, state 2 a pair of pointers). Names and layouts are
-// placeholders.
+// (state 1 an object destroyed by fn_7100239e0c, state 2 a pair of pointers).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU341.h"
 #include "types.h"
 

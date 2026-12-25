@@ -1,6 +1,6 @@
 // CPickableItemComponent's unit (tools/tu_map.py), fn_71009cf870: after the base read (fn_710024fc0c), when the
-// file has data left, reads a string, a u32 and a string and drops them (an older format's fields). Names
-// are placeholders.
+// file has data left, reads a string, a u32 and a string and drops them (an older format's fields).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "game/CActorComponent.h"
 #include "game/UnkTU56.h"

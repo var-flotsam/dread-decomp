@@ -1,6 +1,6 @@
 // CAIComponent unit (2702 in tools/tu_map.py): unless the event's flag at +0x8 is set, clears the
 // counter at +0x113c and calls vtable slot 0x720 with (true, 0.0f); returns 0 either way.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAIEvent {

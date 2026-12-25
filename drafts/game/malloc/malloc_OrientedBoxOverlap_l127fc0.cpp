@@ -1,5 +1,6 @@
 // Unit 110 (2D geometry): an oriented box against an aligned one: every side of the first against the second,
-// and with `inside` a single point when one box holds the other. Names and layouts are placeholders.
+// and with `inside` a single point when one box holds the other.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"

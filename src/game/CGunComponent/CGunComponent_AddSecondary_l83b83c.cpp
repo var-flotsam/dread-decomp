@@ -1,6 +1,6 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): creates a secondary gun by its reflected class name,
 // sets its ids, handles and settings, and adds it to the gun component's list for the gun's slot.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

@@ -1,6 +1,6 @@
 // CEnemyMovement unit: the reset, over the base class's: asks the animation state machine for the definition's
 // initial state, asks for path or free movement and settles how the movement stands on its navigable path.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // CShakernautAIComponent unit (tools/tu_map.py unit 1047): after the base update (fn_7101101c44), either turns the
 // movement round when a turn was asked for, or, while a check is pending, looks up whether the owner stands in the
-// sub-area manager's current area and then tries to find a spot to move to. Names and layouts are placeholders.
+// sub-area manager's current area and then tries to find a spot to move to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

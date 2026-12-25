@@ -2,7 +2,8 @@
 // with four 2D corner values at +0xc8 (in the order corner 2, 0, 1, 3) and a dirty flag at +0x180;
 // its unit also sets a matrix (fn_710019c474) and four floats (fn_710019c564) on it, and holds the
 // destructors in src/game_s1/fn_710019bfb8.cpp.
-// Holds fn_710019c124 (sets a corner by index). Names and layouts are placeholders.
+// Holds fn_710019c124 (sets a corner by index).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

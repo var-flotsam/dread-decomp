@@ -1,6 +1,7 @@
 // CSluggerSpitAttack's unit: the copy-assignment of a record of the attack (its vtable stays): the plain
 // members are copied, the two weak references take the weak handle of what the other's refer to, and the two
-// slots are assigned by fn_71002a5d1c. Names and layouts are placeholders.
+// slots are assigned by fn_71002a5d1c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"
 #include "game_s2/WeakHandle.h"

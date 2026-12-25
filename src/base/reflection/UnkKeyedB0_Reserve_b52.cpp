@@ -1,7 +1,8 @@
 // Unit 83 of tools/tu_map.py (base::reflection): the reserve of a keyed array of 0xb0-byte records with
 // string-id keys, a copy of fn_7100093dd0 (src/base/reflection/UnkReflAttrs_Reserve_b49.cpp) for the
 // records of src/base/reflection/UnkReflKeyedB0_b44.cpp: each record moved (fn_7100097d18) and the old
-// one destroyed (fn_71000e70c4), each key moved over and the old one released. Names are placeholders.
+// one destroyed (fn_71000e70c4), each key moved over and the old one released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 #pragma once
 
-// The player a cutscene component runs (unit 2661). Names and layout are placeholders.
+// The player a cutscene component runs (unit 2661).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "types.h"
 

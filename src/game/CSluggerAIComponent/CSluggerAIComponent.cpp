@@ -1,7 +1,8 @@
 // CSluggerAIComponent: fn_71006c6a78 runs the base handler (fn_7101105e44), then, while holding a
 // reference to the handle at +0x147a8, passes the event on (fn_71006c7d1c) to the component at
 // +0x1f0 of the handle's target when that component is a CSluggerAcidBallMovementComponent.
-// Returns the base handler's result. Names and layouts are placeholders.
+// Returns the base handler's result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

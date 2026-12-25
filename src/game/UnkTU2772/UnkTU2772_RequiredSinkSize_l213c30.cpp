@@ -1,5 +1,6 @@
 // nn::atk unit 2772: builds the audio renderer parameter for a settings block and answers the buffer size a
-// circular buffer sink needs under it. Names and layouts are placeholders.
+// circular buffer sink needs under it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/audio.h>
 
 #include "types.h"

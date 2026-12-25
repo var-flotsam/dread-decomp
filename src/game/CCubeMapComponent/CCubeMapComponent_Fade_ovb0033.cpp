@@ -7,8 +7,8 @@
 // are refreshed; then the intensity fade (+0x70 current, +0x74 from, +0x78 to, +0x7c duration, +0x80
 // time) advances and the current value is written to both render objects. A reflected setter of the
 // intensity (fn_71007a0b7c), and the paths of the resources behind the two render objects (the path
-// at +0x10 of a base::res::CRes) or a shared empty path (fn_710079ff50, fn_71007a0310). Names and
-// layouts are placeholders.
+// at +0x10 of a base::res::CRes) or a shared empty path (fn_710079ff50, fn_71007a0310).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

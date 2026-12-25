@@ -1,6 +1,7 @@
 // Two functions that fill a list of 64-bit name hashes by the height difference between two
 // positions (fn_71003f2a8c, and fn_71006c26fc with one more hash). Names and layouts are
 // placeholders; the hashes are kept as numbers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // CUsableComponent's unit (tools/tu_map.py): the constructor of a tunable with six string ids (destroyed by
-// fn_7100a9d710): the tunable base, its vtable, then each id empty. Names and layouts are placeholders.
+// fn_7100a9d710): the tunable base, its vtable, then each id empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"

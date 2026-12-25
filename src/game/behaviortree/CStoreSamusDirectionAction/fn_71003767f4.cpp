@@ -1,6 +1,7 @@
 // When fn_7100394e2c fills an offset for the record at +0x30 and the owner's object at +0x240
 // answers a negative value from its vtable slot 0x328, hands the negated offset to
 // fn_71003954fc. Returns 5 when the object exists (6 otherwise).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 

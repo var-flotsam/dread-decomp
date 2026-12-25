@@ -1,6 +1,7 @@
 // Copies of fn_71008e7f18 (CCharClassLightingComponent.cpp) in the same unit: for each light in the
 // array at +0x60 whose description (+0x8, then its +0x8) carries `id` at +0x30, apply `arg` and `value`
-// through a per-copy setter. Names and layouts are placeholders.
+// through a per-copy setter.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLightingDesc2 {

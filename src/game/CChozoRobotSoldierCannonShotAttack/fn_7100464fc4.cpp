@@ -1,8 +1,8 @@
 // CChozoRobotSoldierCannonShotAttack's unit (tools/tu_map.py): starts the attack. After the base reset it
 // picks one of the definition's shots at random, clears the shot state, aims at the target's position
 // (fn_710046514c) and, when the owner's AI component has a navigation object, hands it a kind-5 request
-// facing back along the owner's z axis (or the view direction). Then resets both timers. Names and
-// layouts are placeholders.
+// facing back along the owner's z axis (or the view direction). Then resets both timers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"

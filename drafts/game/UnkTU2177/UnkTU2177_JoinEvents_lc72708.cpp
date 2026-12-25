@@ -1,6 +1,6 @@
 // Unit 2177: joins the recorded events (corners at an angle around a centre) into one path, from a cursor that
 // follows the outlines' edges, jumps to the next event or casts away from the centre until every event is used.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

@@ -1,7 +1,7 @@
 // CGrappleBeamGun's unit (tools/tu_map.py), fn_7100833448: a destructor. It stores its vtable, hands the object
 // the weak handle at +0x1880 points to (if any) to fn_7100232c68 and drops that handle, drops the one at +0x1888, then
-// the members' own releases run and the base destructor (fn_710085733c) follows. Names and layouts are
-// placeholders.
+// the members' own releases run and the base destructor (fn_710085733c) follows.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

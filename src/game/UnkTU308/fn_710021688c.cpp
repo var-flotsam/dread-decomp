@@ -1,5 +1,5 @@
 // Unit 308: initialises a record from a scale value and a 3-float vector, storing fixed-point copies.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkScaledRecord.h"
 #include "types.h"
 

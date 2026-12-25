@@ -1,7 +1,8 @@
 #pragma once
 
 // The 2D bounds of the camera's view (the CCameraComponent unit fills it, the liquid simulation reads
-// it). Names are placeholders.
+// it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 class CCameraComponent;

@@ -2,7 +2,8 @@
 // two per-frame steps, every entry's track is stepped with the table locked; then the removals and the
 // additions queued meanwhile are applied, and when the random-event timer (+0x58) runs out a random event
 // is played (fn_7100a2b9a8): from the definition's mask (+0x1a8, +0x70) when it has one and the owner allows
-// it, else the all-flags mask. Names and layouts are placeholders.
+// it, else the all-flags mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/CTimelineComponent.h"

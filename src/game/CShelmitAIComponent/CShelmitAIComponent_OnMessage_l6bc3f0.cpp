@@ -1,6 +1,7 @@
 // CShelmitAIComponent's unit (tools/tu_map.py unit 1054): a message handler override. While it attacks, a
 // flagged message stops the owner, or plays its attack track again and puts it back where the attack began;
-// other modes go to the base handler (fn_7101111dc8). Names and layouts are placeholders.
+// other modes go to the base handler (fn_7101111dc8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"

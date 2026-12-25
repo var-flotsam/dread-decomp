@@ -1,5 +1,5 @@
 // GUI::CModel3D unit (tools/tu_map.py): stores a value at +0x228, clamped to [+0x22c, +0x230] when asked.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkModel3DRange_b47a3 {

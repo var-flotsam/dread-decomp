@@ -1,7 +1,7 @@
 // GUI::CGammaAdjustComposition's unit (tools/tu_map.py unit 1678): stores the gamma value (+0x234) under "GammaValue" in
 // the user data's "USER_DATA" section (unless the data is locked), tells the user data's owner, then, for the main
-// menu or the in-game menu that is current, reacts through fn_7100b35704 or fn_7100b2eaac. Names and layouts are
-// placeholders.
+// menu or the in-game menu that is current, reacts through fn_7100b35704 or fn_7100b2eaac.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // Unit 1645 (the blackboard properties' registry): finds the property an id of the form "prefix:group:own"
 // names, leaving out a trailing "[...]". A property of a group the registry has is looked up there, any other
-// among the ungrouped ones. Names and layouts are placeholders.
+// among the ungrouped ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/UnkParallelFind.h"
 #include "base/UnkTunableLine.h"

@@ -2,8 +2,8 @@
 // entries (0xe0 bytes each: a transform, a sphere and a box) and its bookkeeping: the slot table of the
 // entries in use (+0x8), two tables of them by kind (+0x588048, +0x5b8d88), a tree of boxes (+0x5e9b88) and the
 // buffer of the entries seen from a view (fn_71001ec09c lists them), the tree's growth (fn_71001ec680), a sphere around
-// the points of a list of nodes (fn_71001eb6b4) and the sort of the seen entries (fn_71001ea860). Names and layouts
-// are placeholders.
+// the points of a list of nodes (fn_71001eb6b4) and the sort of the seen entries (fn_71001ea860).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include <new>
 

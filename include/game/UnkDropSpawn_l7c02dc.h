@@ -1,5 +1,6 @@
 // What CDrop's two spawn functions (fn_71007bfc24 and fn_71007c02dc) share: handing the drop to the
-// dropped-item manager. Names and layouts are placeholders.
+// dropped-item manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
 
 #include "base/UnkNoArg.h"

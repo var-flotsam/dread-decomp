@@ -1,7 +1,8 @@
 // CChozoCommanderEnergyShardsSphereMovementComponent's unit (tools/tu_map.py unit 671): bursts the sphere into
 // eight shards: starts the burst timeline, aims the first shard at the target (on the first burst), spawns
 // one shard every eighth of a turn (each turned and placed a little at random) and sets it moving, then
-// turns the pattern a twelfth of a half turn for the next burst. Names and layouts are placeholders.
+// turns the pattern a twelfth of a half turn for the next burst.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

@@ -1,7 +1,7 @@
 // Unit 1734 of tools/tu_map.py (no class hint): a screen's reveal, one step per call: steps 0 to 3 each wait
 // out a delay and then bring in one more object (with a sound); step 4 brings in the last two, applies the
-// text style and plays the closing sound. The text block's transition runs while it is in use. Names and
-// layouts are placeholders.
+// text style and plays the closing sound. The text block's transition runs while it is in use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
 #include "game/AddButtonFromTemplateToList.h"

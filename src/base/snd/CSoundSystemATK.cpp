@@ -2,6 +2,7 @@
 // sound files and the voices (finding, starting, counting, pausing and fading them), the stop command
 // (fn_71000ffa68), the set-up (fn_71000f7800), the listener's matrix (fn_71000f88b8) and a voice's
 // start (fn_71000f4ebc). Every function that tests the file's own g_unk_7108b6ab60 belongs here.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <string.h>
 

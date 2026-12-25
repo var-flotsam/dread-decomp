@@ -1,6 +1,6 @@
 // Unit 109 of tools/tu_map.py (after unit 108's 2D polygons, src/base/spatial/UnkPolygon2D.cpp): applies
-// fn_7100119fcc with a point and an empty filter to every 0x48-byte polygon of a list. Names are
-// placeholders.
+// fn_7100119fcc with a point and an empty filter to every 0x48-byte polygon of a list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

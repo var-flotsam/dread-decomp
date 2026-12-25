@@ -1,5 +1,6 @@
 // CWorldGraph unit (tools/tu_map.py): a bounds-checked lookup into the array held at +0x30 (count at +0x38)
-// that returns nullptr when the index is out of range. Names and layouts are placeholders.
+// that returns nullptr when the index is out of range.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CWorldGraph.h"
 #include "types.h"
 

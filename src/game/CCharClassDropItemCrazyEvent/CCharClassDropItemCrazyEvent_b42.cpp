@@ -1,7 +1,7 @@
 // CCharClassDropItemCrazyEvent's unit (tools/tu_map.py): its constructor, on the event base
 // (fn_7100067ea4): the vtable, a cleared flag, a cleared block, a copy of the empty string id
-// (base::global::CStrId::Empty()), another cleared block, a second copy of the empty id and a cleared word. Names
-// and the layout are placeholders.
+// (base::global::CStrId::Empty()), another cleared block, a second copy of the empty id and a cleared word.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

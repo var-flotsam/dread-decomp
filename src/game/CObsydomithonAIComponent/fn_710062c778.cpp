@@ -2,6 +2,7 @@
 // out of line, fn_7100d62bd8); then the base's (fn_7100369380). The attack's destructor stores no
 // vtable: it frees its array at +0xe8, clears the count at +0xa8 and destroys its listener
 // (+0x70); its base (vtable 0x7101a57430) destroys a second listener (+0x30), then CAttack's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/global/CRntVector.h"
 #include "game/CBehaviorTreeAIComponent.h"

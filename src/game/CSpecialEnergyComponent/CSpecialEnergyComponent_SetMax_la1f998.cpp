@@ -1,6 +1,6 @@
 // CSpecialEnergyComponent unit (tools/tu_map.py): fn_7100a1f998 sets the maximum special energy, writes it
 // to the player's inventory (ITEM_MAX_SPECIAL_ENERGY) and tells the energy listeners.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"

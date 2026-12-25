@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit): what happens when the body's step hits a surface: takes the part of the velocity
 // that goes into it away (or lets gravity pull past an edge), limits the speed on floors and ceilings, and remembers a
-// wall. Returns whether the surface stops the body. Names and layouts are placeholders.
+// wall. Returns whether the surface stops the body.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

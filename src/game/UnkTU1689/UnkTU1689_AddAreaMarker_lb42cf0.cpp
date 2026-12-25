@@ -1,6 +1,6 @@
 // Unit 1689 (GUI::CMapMenuController's): passes an area and an id on to the map data, then records a marker id
 // (at the zero position) in the list the map data keeps under the area, unless that list already has it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

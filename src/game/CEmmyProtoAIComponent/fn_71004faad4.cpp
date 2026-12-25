@@ -1,5 +1,6 @@
 // Constructor of a component: runs the base constructor, sets its vtable and builds a callback record
 // at +0x2a6f8 (an empty string id and the component with fn_71004fd50c as the function).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

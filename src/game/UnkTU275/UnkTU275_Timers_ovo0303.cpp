@@ -2,7 +2,8 @@
 // it follows its owner's position, scales the time step by the global time scale (clamped to what the
 // effect allows while the scale is off 1), counts down its three timers (+0x15c, +0x168 with a
 // fade between two levels written to the model's colour, +0x174 with a callback when it runs out), then
-// lets the model update. Names and layouts are placeholders.
+// lets the model update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 #include "game/UnkTU167.h"
 #include "game/UnkTU252.h"

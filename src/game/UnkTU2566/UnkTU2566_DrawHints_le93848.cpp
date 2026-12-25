@@ -1,6 +1,7 @@
 // Unit 2566 (minimap manager): redraws the two small-map passes: the current scenario's bounds, the areas of
 // the breakable hints not shown yet, and, over the first pass, the frame around the view while the map is
-// open. Names and layouts are placeholders.
+// open.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

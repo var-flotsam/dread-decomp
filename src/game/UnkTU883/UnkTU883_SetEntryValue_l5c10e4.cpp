@@ -1,5 +1,6 @@
 // Unit 883: for the entry keyed by `key` in the flat map at +0x149e0 (0x58-byte values), stores a
-// time in its first field: -1 when flagged, else a tunable. Names and layouts are placeholders.
+// time in its first field: -1 when flagged, else a tunable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassLifeComponent.h"
 #include "types.h"
 

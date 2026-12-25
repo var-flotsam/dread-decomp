@@ -1,7 +1,7 @@
-// game::logic::collision::CPolygonCollectionShape's unit: one collection of polygons against another, the first
-// moved by an offset. Every pair of polygons whose boxes meet is tested edge against edge; with the flag set and no
-// edge hit, each polygon is also asked whether it holds the other's first vertex. Every hit goes to the query's
-// sink. Names and layouts are placeholders.
+// game::logic::collision::CPolygonCollectionShape's unit: one collection of polygons against another, the first moved
+// by an offset. Every pair of polygons whose boxes meet is tested edge against edge; with the flag set and no edge
+// hit, each polygon is also asked whether it holds the other's first vertex. Every hit goes to the query's sink.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"

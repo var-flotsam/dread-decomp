@@ -1,8 +1,8 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): the ability set (+0x40, count +0x48), looked up by the name at
 // +0xc8 of each ability; the selected one is kept at +0x68 and handed to the owner's (+0x30) two
 // components (+0x260, +0x210). Also reflected wrappers that toggle and query abilities by name, the flags of
-// two abilities, the energy update and the firing of the selected ability. Names and layouts are
-// placeholders.
+// two abilities, the energy update and the firing of the selected ability.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"

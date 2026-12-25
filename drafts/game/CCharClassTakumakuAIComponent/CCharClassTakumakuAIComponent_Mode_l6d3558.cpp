@@ -1,6 +1,6 @@
 // CCharClassTakumakuAIComponent: picks the actor's animation mode from its frozen, attack, animation-track
 // (crazy and push tracks) and Takumaku AI components, and the other actor's melee component.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

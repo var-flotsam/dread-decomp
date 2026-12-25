@@ -1,5 +1,6 @@
 // Unit 2604: inserts an entry into a chained, linked hash map keyed by string id: the key id is copied (its count
-// raised), the record's id is copied too and its three fields with it. Names and layouts are placeholders.
+// raised), the record's id is copied too and its three fields with it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

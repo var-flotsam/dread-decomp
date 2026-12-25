@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager unit: the destructor of an array of eight file-path ids, which
-// releases them last to first. Names and layouts are placeholders.
+// releases them last to first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

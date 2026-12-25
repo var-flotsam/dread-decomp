@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCooldownXBossLavaDropsMovementDef.h"
 #include "game/UnkLavaDropsData_l4b0dd8.h"
 #include "game/UnkLavaDropsElemVtable_l4b0dd8.h"

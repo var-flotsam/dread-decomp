@@ -5,7 +5,8 @@
 // requests (fn_7100976ab8 and the three that build one, fn_71009766b8, fn_71009767f4,
 // fn_7100976944); the ground probe (fn_7100977cec); the destructor (fn_7100975f10); keeping the hit
 // against the id table's source (fn_7100977974); placing the owner (fn_7100978f58); and taking a
-// transform's translation and angles (fn_7100979854). Names and layouts are placeholders.
+// transform's translation and angles (fn_7100979854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

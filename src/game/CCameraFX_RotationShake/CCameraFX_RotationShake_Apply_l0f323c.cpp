@@ -1,6 +1,6 @@
 // CCameraFX_RotationShake's unit (tools/tu_map.py unit 2700): tilts the camera's angles about the shake axis
 // while the shake runs, keeping the camera's distance from the origin when asked to, then runs the base shake.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CCameraFX_Shake.h"

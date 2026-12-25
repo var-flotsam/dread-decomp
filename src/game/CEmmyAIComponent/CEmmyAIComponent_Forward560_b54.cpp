@@ -1,6 +1,6 @@
 // CEmmyAIComponent unit (tools/tu_map.py) and its copy 0x7100708034 in an unnamed unit: forwards all nine
-// arguments (the last one passed on the stack) to the receiver's vtable slot 0x560. Names and the argument
-// types are placeholders.
+// arguments (the last one passed on the stack) to the receiver's vtable slot 0x560.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkForwardTarget_b54 {

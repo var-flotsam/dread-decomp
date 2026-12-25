@@ -4,6 +4,7 @@
 // a T: CRntVector's resize, grow-at and copy constructor over it (fn_7100f79bb0, fn_7100f44150,
 // fn_7100f5fa48 and their copies) and insert (fn_7100f601b8). The id is held raw, as a union member, so its copy and
 // stores follow the original's order; the destructor is the vtable's second slot. Default construction zero-fills the element first, as value-initialisation does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

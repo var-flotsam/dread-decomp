@@ -1,6 +1,7 @@
 // More of CGameManager::CTunableGameManager's unit: the entity the game manager's weak reference at
 // +0x7e8 points to; while it points to nothing, the first entity of the lists at +0x2638 and +0x2698
-// with something at +0x248 becomes the reference. Names and layouts are placeholders.
+// with something at +0x248 becomes the reference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"

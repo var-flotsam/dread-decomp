@@ -1,6 +1,7 @@
 // CCharClassUsableComponent's unit (tools/tu_map.py): the destructor. Restores the vtable, releases the two
 // file paths, the string id and the nineteen string ids last to first, destroys the three strings, then
-// runs the char-class component base's destructor (fn_71011acd74). Names and layouts are placeholders.
+// runs the char-class component base's destructor (fn_71011acd74).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

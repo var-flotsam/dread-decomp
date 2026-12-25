@@ -1,6 +1,7 @@
 // CRodotukAIComponent unit (tools/tu_map.py unit 992): after the base update (fn_7100369650), finds the
 // position of the wanted id (+0x14860) among the 0x30-byte entries of the definition's array at +0x518
-// (the definition at +0x14858), counting it in +0x14864. Names and layouts are placeholders.
+// (the definition at +0x14858), counting it in +0x14864.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 #include "game/UnkBehaviorTree.h"

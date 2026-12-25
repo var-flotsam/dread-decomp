@@ -1,5 +1,6 @@
 // CLockOnMissileGun unit: replaces the gun's list of up to five target records with the
-// accepted records of an incoming list. Names and layouts are placeholders.
+// accepted records of an incoming list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCountedArray.h"

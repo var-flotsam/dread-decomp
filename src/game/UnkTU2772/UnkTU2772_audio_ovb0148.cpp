@@ -1,5 +1,6 @@
 // nn::atk-ish unit 2772: sound-system helpers: the audio renderer's sink setup and update, the voice
-// pool's channel lists and a few small accessors on parameter blocks. Names and layouts are placeholders.
+// pool's channel lists and a few small accessors on parameter blocks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkAtkEntryIndex_b0148.h"
 #include "game/UnkAtkListLink_b0148.h"

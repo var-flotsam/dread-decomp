@@ -2,6 +2,7 @@
 // (vtable 0x7101a9c8e0) holds flags, an empty string at 0x28, three floats of 1, a string with
 // 0x20 bytes of inline storage at 0x70 and a few words; the class (vtable 0x7101a9c888) adds a
 // word and the empty string id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstddef>
 #include <new>
 

@@ -1,4 +1,5 @@
-// Unit 2557 (tools/tu_map.py; no reflected class). Names are placeholders inferred from the code.
+// Unit 2557 (tools/tu_map.py; no reflected class).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
 #include "types.h"

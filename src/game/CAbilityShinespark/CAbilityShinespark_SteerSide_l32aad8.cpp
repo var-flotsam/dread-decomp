@@ -1,5 +1,6 @@
 // CAbilityShinespark unit: steers a sideways spark, either through the shared steering helper or by
-// clamping the velocity along the horizontal axis. Names and layouts are placeholders.
+// clamping the velocity along the horizontal axis.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkTU2508.h"

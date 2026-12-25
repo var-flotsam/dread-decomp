@@ -1,6 +1,6 @@
 // Unit 1444 of tools/tu_map.py: finds or creates the owner's circle collider under a name, links a new one
 // into the unit's collider group, sets its radius and its data, and refreshes the container.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
 #include "game/CCollisionComponent.h"

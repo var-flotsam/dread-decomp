@@ -3,7 +3,8 @@
 // In state 3 without the enlarge-collision track, virtual slot 38 decides between leaving through
 // fn_710099db00 and going on; otherwise a tweak-fall track ends it. Then sends the component a hash by
 // the slide track it has (45, 26 or neither) with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h) and
-// moves to state 5. Names are placeholders.
+// moves to state 5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusGroundMovementState/CParams.h"

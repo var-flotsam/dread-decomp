@@ -1,6 +1,6 @@
 // UnkTU177: sets a global write-mask flag; when it changes, marks the state dirty and calls a global
 // function pointer for each of the eight slots 0-7 with the colour flag and the new value.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU176.h"
 #include "game/UnkTU177.h"

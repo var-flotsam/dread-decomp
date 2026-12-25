@@ -11,6 +11,7 @@
 // fn_71000d7740); copies with string-id elements (fn_71000cda10; CFilePathStrId's
 // pool fn_71000d01cc; with 8-byte indices fn_7100edb124, fn_7100fb0fd0). Eleven more 8-byte-element moves and four more two-word ones are copies in
 // other units (listed with their originals below).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

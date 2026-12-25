@@ -1,5 +1,6 @@
 // Unit 2185: which of the ten material constant colors a name hash selects, and the sampler
-// handler that sends a clamped color to a particle target. Names and layouts are placeholders.
+// handler that sends a clamped color to a particle target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkTU2185.h"

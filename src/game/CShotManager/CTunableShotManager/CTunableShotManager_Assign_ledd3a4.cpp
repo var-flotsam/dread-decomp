@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager's unit (tools/tu_map.py, unit 2576): the shot manager's copy
-// assignment, member by member. Names and layouts are placeholders.
+// assignment, member by member.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

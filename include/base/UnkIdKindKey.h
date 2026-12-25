@@ -4,7 +4,7 @@
 // (u16) and a kind (u8). fn_71002874d0 builds one and the empty fn_71002874dc (base/UnkEmptyDtorElem.h)
 // destroys it; fn_71002874e0 hashes the pair. Held in a list read from a file
 // (src/base/UnkKeyListRead.cpp) and in the nodes of a chained hash table (src/game_s2/fn_71002b26fc.cpp).
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkEmptyDtorElem.h"
 #include "types.h"

@@ -10,6 +10,7 @@
 // tracks now playing at +0xf0. An entry's track object is at its +0x70, and what that track plays
 // (an action: fn_7100426c7c tests one against CAIAimAction) is at the track's +0x28. Only the
 // members the callers share are spelled out; the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

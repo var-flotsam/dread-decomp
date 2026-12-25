@@ -1,7 +1,7 @@
 // From unit 54 of tools/tu_map.py (0x71000769f0-0x710007b430, no reflected class): returns a copy of
 // a 4x4 float matrix (as words), with the fourth word of each of the first three rows cleared and
 // the last row kept. The matrix type has a user-provided copy, so it is returned in memory (x8).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkMatrix44Words.h"
 #include "types.h"
 

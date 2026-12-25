@@ -1,6 +1,6 @@
 // Unit 1450: reads the movement params held by a reflected value, releases the grapple beam gun's hooked
 // object, and hands the params to the state they name before switching the component's state machine to it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,7 @@
 // Unit 2729 (tools/tu_map.py, no name hint), called by lua_bind::LogLoadedCharClasses: walks a
 // chained hash map from an iterator position to its end. The logging the walk fed is compiled out, so
-// nothing is stored. Names and layout are placeholders.
+// nothing is stored.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkHashNode_b48a3 {

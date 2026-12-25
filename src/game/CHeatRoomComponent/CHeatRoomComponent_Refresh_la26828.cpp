@@ -1,6 +1,6 @@
 // CHeatRoomComponent (tools/tu_map.py unit 1538): refreshes the HEAT_ROOMS list in the current scenario's
 // blackboard section: an enabled room is added unless it is still cooling down, any other one is removed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CBlackboard.h"

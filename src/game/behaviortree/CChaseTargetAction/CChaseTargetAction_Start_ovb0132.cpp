@@ -5,7 +5,8 @@
 // drops the two handles at +0x78/+0x80 and resets +0xb4. The size is the AI's source size (its vf_0x90),
 // possibly overridden by the filter (vf_0xb8) when that gives a positive one, at least the minimum at
 // +0xcc and replaced by the AI's vf_0x698 while +0x78 has a target; it is stored at +0x68 and in the AI
-// at +0x14690. Names and layouts are placeholders.
+// at +0x14690.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"

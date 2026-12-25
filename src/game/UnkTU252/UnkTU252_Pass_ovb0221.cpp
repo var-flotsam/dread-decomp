@@ -2,7 +2,8 @@
 // its shared state (fn_71001bff28, the counterpart of fn_71001bfea4's write); a three-part upload into a slot's buffer
 // (fn_71001c02e8, as fn_71001c01fc but with a third list); the creation of a slot's pass object in the scene registry's
 // pool (fn_71001bef34, a pooled creator as src/base/UnkUnit204/UnkPooledCreate_b54.cpp's) and the colour copied to
-// all slot objects (fn_71001bf068). Names and layouts are placeholders.
+// all slot objects (fn_71001bf068).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

@@ -1,7 +1,7 @@
 // Unit 82 (base::reflection): a writer's handler for a reflected value that, when the value's
 // type is a pointer to fn_7100008500's type (a C string, by the look of it), passes the
-// pointed-to string to the writer's slot 0x168 and reports it handled (0). Names are
-// placeholders inferred from the code.
+// pointed-to string to the writer's slot 0x168 and reports it handled (0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/CPointerType.h"
 #include "base/reflection/UnkClassGetters.h"

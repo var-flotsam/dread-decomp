@@ -1,6 +1,7 @@
 // Copy constructor of a table of up to 250 records (0x120 bytes each, from +0xc) followed by a
 // small block at +0x1194c: copies the records one by one, then the block, whose last member is a
 // counted reference (released first when it was set, then replaced by the copy of the other's).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCounted.h"
 #include "game/UnkNavMeshPath.h"
 #include "game/UnkObject_0x100.h"

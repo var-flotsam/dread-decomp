@@ -1,5 +1,6 @@
 // CSluggerSpitAttack's unit: the spit's aim query. Fills the aim and spit points, asks the shot
-// component to launch with them and returns what it found. Names and layouts are placeholders.
+// component to launch with them and returns what it found.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

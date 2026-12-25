@@ -1,7 +1,7 @@
 // CAbilityShinespark unit (tools/tu_map.py, the name from reflection): false while the owner actor (+0x30 of
 // the object at +0xc0) has something at +0x210, or unless the state at +0x6b0 is in mode 1 or 2; otherwise true
-// unless the actor's character class (+0x220) is the one fn_7100bfcfa8 names (fn_710117b348). Names and layouts
-// are placeholders.
+// unless the actor's character class (+0x220) is the one fn_7100bfcfa8 names (fn_710117b348).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // CShowPopUpCompositionLogicAction unit (tools/tu_map.py): fn_7100a3fff4 runs the base action's step
 // (fn_7100a55ac8), then hands every non-empty id of the list at +0x10 to the GUI composition at +0x10
-// of the game manager's +0x2258 entry (fn_7100b5fd6c). Names and layouts are placeholders.
+// of the game manager's +0x2258 entry (fn_7100b5fd6c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

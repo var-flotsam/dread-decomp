@@ -2,7 +2,7 @@
 
 // UnkTU1141: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1141,
 // 0x71007142e8-0x71007153d4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkXformNode.h"

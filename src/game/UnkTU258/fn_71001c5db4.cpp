@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

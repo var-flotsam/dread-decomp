@@ -2,7 +2,8 @@
 // that forwards a blackboard change to the Aeion handler, the item-acquired pop-up for Aeion, an
 // id/value array built from an initializer list and the insertion into its array of owned tasks.
 // The event names are the strings the HUD sends (vtable slot 0x1e8 of the item at +0x10 of a
-// handle). Names and layouts are placeholders.
+// handle).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <initializer_list>
 
 #include "base/global/CRntVector.h"

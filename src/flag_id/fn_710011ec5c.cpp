@@ -1,4 +1,5 @@
 // Builds a typed value from an object's payload, using a global type descriptor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

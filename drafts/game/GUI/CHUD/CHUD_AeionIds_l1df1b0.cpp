@@ -1,5 +1,6 @@
 // GUI::CHUD (unit 2751): the ids the Aeion gauge reacts to (ITEM_OPTIC_CAMOUFLAGE, ITEM_GHOST_AURA,
-// ITEM_SONAR), built on first use. Names and layouts are placeholders.
+// ITEM_SONAR), built on first use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <initializer_list>
 
 #include "base/global/CRntVector.h"

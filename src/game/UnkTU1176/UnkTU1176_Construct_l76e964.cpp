@@ -1,6 +1,7 @@
 // Unit 1176 (CCentralUnitComponent): the component's constructor. Builds the state machine and its seven
 // states, the callback sets, arrays and listeners, registers the states with their handlers and asks for
-// state 1. Names and layouts are placeholders.
+// state 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

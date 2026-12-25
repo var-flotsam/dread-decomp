@@ -1,7 +1,8 @@
 // From unit 307 of tools/tu_map.py (0x7100215dac-0x710021685c, no reflected class): grows a box
 // (three min/max ranges at +0x8) to contain a point. A range whose minimum is not at most its maximum is
 // empty and becomes the point. Called by fn_7100212040 (src/game_s1/fn_7100212040.cpp), which
-// passes its own second argument through. Names and layouts are placeholders.
+// passes its own second argument through.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRange.h"
 #include "game/UnkTU307.h"
 #include "types.h"

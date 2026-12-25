@@ -1,6 +1,7 @@
 // Passes a value to a menu (at 0x270) and, when the menu is in state 3, drops the GUI object
 // held at 0x18, sets parameter 0xede73d1953baf654 to -1, flags the three panels at 0x28..0x38
 // and clears their two values; then calls fn_7100b364dc on the menu.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"

@@ -1,6 +1,7 @@
 // CCharClassWeightActivablePropComponent: its constructor. The base constructor fn_71011acd10, the vtable,
 // a set flag at +0x58 and 0xc1c at +0x18, then the class-entry pass of base::core::CBaseObject
-// (fn_7100023854). Names and layouts are placeholders.
+// (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

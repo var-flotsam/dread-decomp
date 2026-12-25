@@ -1,6 +1,6 @@
 // GUI::CDisplayObject unit (unit 2747): reflected setter of the flag at +0x181. Picks the byte from the
 // argument's holder and, when the object is shown and active and the flag changes, tells the GUI root.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2747.h"

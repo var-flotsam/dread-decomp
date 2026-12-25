@@ -1,6 +1,7 @@
 // Unit 211: builds a particle system from its definition: an object for each emitter definition with its
 // tracks, the parameters by name, the materials (loaded by path), the drawables, the spawners, and what two of
-// the parameters set. Names and layouts are placeholders.
+// the parameters set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"

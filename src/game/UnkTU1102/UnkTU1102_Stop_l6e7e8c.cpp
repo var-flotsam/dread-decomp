@@ -1,5 +1,6 @@
 // UnkTU1102 (the X parasite AI component's unit): stops the parasite, releasing what it grabbed, its effect
-// and its timeline, and takes the owner out of the player's list. Names and layouts are placeholders.
+// and its timeline, and takes the owner out of the player's list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include <algorithm>

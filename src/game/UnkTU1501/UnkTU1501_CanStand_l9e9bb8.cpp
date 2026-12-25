@@ -1,5 +1,6 @@
 // UnkTU1501: whether Samus's movement may leave its current posture: rejects states, sweeps her shape
-// downwards against the collision tree and checks the aim and energy unit. Names and layouts are placeholders.
+// downwards against the collision tree and checks the aim and energy unit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

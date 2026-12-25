@@ -1,5 +1,6 @@
 // Unit 2509 (collision contacts): a polygon collection against a circle placed in its frame: first the
-// collection's own query, then, when that finds nothing, each polygon by itself. Names and layouts are placeholders.
+// collection's own query, then, when that finds nothing, each polygon by itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCircle2D.h"
 #include "game/UnkContactSink.h"
 #include "game/UnkPoint2D_d52bd0.h"

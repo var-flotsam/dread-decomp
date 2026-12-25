@@ -1,7 +1,7 @@
-// base::reflection's unit (tools/tu_map.py, unit 2610): merges one 0xd0-byte record (the one fn_7100fa45a4
-// builds) into another. The kind id and two flags are always copied; when the kind is the id table's
-// default kind (+0xd80) every field is copied, otherwise only those the source sets. Names and layouts are
-// placeholders.
+// base::reflection's unit (tools/tu_map.py, unit 2610): merges one 0xd0-byte record (the one fn_7100fa45a4 builds)
+// into another. The kind id and two flags are always copied; when the kind is the id table's default kind (+0xd80)
+// every field is copied, otherwise only those the source sets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

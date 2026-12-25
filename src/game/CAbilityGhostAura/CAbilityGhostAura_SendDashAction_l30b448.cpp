@@ -1,6 +1,6 @@
 // CAbilityGhostAura's unit: picks the animation action for one of the ability's states from its flags and sends it
 // to the owner's animation, blended in after the time the action itself asks for; tells whether it was sent.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActionSend.h"

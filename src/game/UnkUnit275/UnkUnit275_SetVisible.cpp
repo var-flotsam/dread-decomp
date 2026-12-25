@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 275 (no class hint): sets the flag +0x70 of the part held at +0x108: on when
 // `force` is set, else the inverse of the flag +0xf7. The same code is in unit 284.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPart275 {

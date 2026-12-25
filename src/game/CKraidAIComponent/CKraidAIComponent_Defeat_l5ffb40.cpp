@@ -1,7 +1,7 @@
 // CKraidAIComponent unit: what the component does when Kraid is defeated. It posts the "defeated"
 // message, runs the base handler (fn_71003aea40), picks the cutscene player for the way Kraid died and hands the AI
-// manager that cutscene player, unregistering when the manager does not take it. Names and layouts are
-// placeholders.
+// manager that cutscene player, unregistering when the manager does not take it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

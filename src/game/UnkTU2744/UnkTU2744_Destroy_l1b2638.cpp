@@ -1,5 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root's destructor (its constructor is fn_71011b1f30): its
-// members are destroyed last to first. Names and layouts are placeholders.
+// members are destroyed last to first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"  // first: its __assert_fail is [[noreturn]]
 
 #include "base/UnkCloneHelpers.h"

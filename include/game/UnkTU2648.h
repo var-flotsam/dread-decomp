@@ -2,7 +2,7 @@
 
 // UnkTU2648: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2648,
 // 0x710103d05c-0x7101042cbc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 116 of tools/tu_map.py (switch object; see src/game_lo/UnkSwitchApplyPending_b43.cpp): its
 // busy-flag setter, the binder of its link at +0x1c0 (as fn_7100143790 does for unit 127), the
-// constructor and a copy-out of a 0x5c-byte block. Names and layouts are placeholders.
+// constructor and a copy-out of a 0x5c-byte block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU116.h"
 #include "game/UnkTU275.h"

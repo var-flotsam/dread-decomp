@@ -1,5 +1,5 @@
 // Unit 2730: removes the first 16-byte entry equal to a key from an array, shifting later ones down.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEntry_l199768 {

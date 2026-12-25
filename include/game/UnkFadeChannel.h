@@ -1,8 +1,8 @@
 #pragma once
 
 // What the per-frame updates of the environment fade's channels share (unit 2607 of tools/tu_map.py,
-// src/game/UnkTU2607/): the step of a channel's progress and the blend of a vector of four. Names and layouts are
-// placeholders.
+// src/game/UnkTU2607/): the step of a channel's progress and the blend of a vector of four.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "types.h"
 

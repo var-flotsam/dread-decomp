@@ -1,6 +1,7 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): fn_71009da110 marks every entry of the record list
 // (+0x48) stopped, fading out the rumble of each that was not yet stopped and has the flag at +0x60; then
-// fades out the rumble every stopped entry still refers to. Names and layouts are placeholders.
+// fades out the rumble every stopped entry still refers to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU50.h"
 #include "types.h"

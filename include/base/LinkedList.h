@@ -4,6 +4,7 @@
 // from its allocator, 0x30 bytes. GUI::CLabel keeps its pages in one and each page its lines (game/GUI/LabelPages.h), and
 // GUI::CScene3D its props (game/GUI/SceneProps.h). Each kind of element has a virtual table of its own (0x7101cb65f8,
 // 0x7101cb65d8 and 0x7101a9ebc8) that holds the two destructors; they free the nodes and leave the elements alone.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

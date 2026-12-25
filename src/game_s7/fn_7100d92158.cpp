@@ -1,5 +1,6 @@
 // Registers a set of descriptors with the registry, three of them with a factory object
-// (created on first use). Names and layouts are placeholders.
+// (created on first use).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

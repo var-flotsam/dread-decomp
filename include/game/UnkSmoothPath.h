@@ -1,6 +1,7 @@
 #pragma once
 
-// A path through points, with the points its cubics take between them (unit 2562 of tools/tu_map.py). Names and layouts are placeholders.
+// A path through points, with the points its cubics take between them (unit 2562 of tools/tu_map.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "types.h"

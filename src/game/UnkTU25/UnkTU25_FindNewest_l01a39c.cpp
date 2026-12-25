@@ -1,7 +1,7 @@
 // Unit 25: resolves a key's id and file-path pair through the resource registry (g_unk_7101d4bbc0): when the
 // path is one of the entry's names it is used as it is; otherwise the entry's directory (or the key's path) is
-// joined with each of the entry's names and the newest file the file registry reports wins. Names and layouts
-// are placeholders.
+// joined with each of the entry's names and the newest file the file registry reports wins.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // CStandaloneFXComponent's effect instances (SFXInstanceData, 0x40 bytes each) and the engine array that holds
-// them, as the unit's sources read them. Names and layouts are placeholders.
+// them, as the unit's sources read them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -5,6 +5,7 @@
 // told of each state change under the inner lock (+0x940), the outer lock (+0x960), a ring of queued
 // commands and the player at +0xad8. Names are placeholders; the offsets are the ones the functions of
 // both units read.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "types.h"

@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_710119ce68 is declared with it in both; both views are 0x20 bytes). Names and layouts are placeholders.
+// One object that 2 files viewed in part (fn_710119ce68 is declared with it in both; both views are 0x20 bytes).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/CEvent.h"  // fn_7100066a50, fn_7100066cac, fn_7100066e44
 #include "types.h"
 

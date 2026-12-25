@@ -1,5 +1,5 @@
 // CBlendSpaceResource unit: reads a reflected object's fields from the file into the read target.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

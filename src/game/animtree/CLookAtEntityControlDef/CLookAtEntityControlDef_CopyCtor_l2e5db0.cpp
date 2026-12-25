@@ -1,6 +1,6 @@
 // Copy constructor (returns this) of a four-level animtree control definition: each level sets its
 // vtable and copies its members, counting a use on each non-empty string id it copies.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

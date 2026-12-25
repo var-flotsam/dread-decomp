@@ -1,6 +1,7 @@
 // GUI::CMissionLog's unit (tools/tu_map.py): the erase slot of the reflected collection type of the array of
 // 0x38-byte mission-log records (a value, a string id and an array of ids): destroys the record the index
-// iterator names and moves the later ones down by one. Names and layouts are placeholders.
+// iterator names and moves the later ones down by one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

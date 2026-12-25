@@ -1,7 +1,8 @@
 #pragma once
 
 // The object at +0x30 of UnkEmmyAI_b0193 (include/game/UnkEmmyAI_b0193.h): its AI object at +0x218 and its
-// collision container at +0x2a0. Names and layouts are placeholders.
+// collision container at +0x2a0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCollisionContainer;

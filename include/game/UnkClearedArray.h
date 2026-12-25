@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Clears (destroying the elements, keeping the storage) of arrays of ids (at 0xd642f0 of an

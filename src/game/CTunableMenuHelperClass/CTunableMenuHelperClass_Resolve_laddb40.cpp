@@ -1,5 +1,6 @@
 // CTunableMenuHelperClass unit: resolves a dotted path ("a.b.c") from a reflected object, one member
-// at a time, and returns the value it reaches (empty when a step fails). Names and layouts are placeholders.
+// at a time, and returns the value it reaches (empty when a step fails).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"

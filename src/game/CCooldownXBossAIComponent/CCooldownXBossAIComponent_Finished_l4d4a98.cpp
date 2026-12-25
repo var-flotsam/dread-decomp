@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent's unit: when the entry at +0x15510 finishes in phase 2, either restarts the
-// attack at +0x15480 or, high enough, picks a random wait and sends one of two alternating actions. Names and
-// layouts are placeholders.
+// attack at +0x15480 or, high enough, picks a random wait and sends one of two alternating actions.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CStrId.h"

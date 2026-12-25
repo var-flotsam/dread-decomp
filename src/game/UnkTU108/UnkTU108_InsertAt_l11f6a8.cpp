@@ -1,5 +1,6 @@
 // Unit 108: moves a polygon into a polygon array at an index, shifting the polygons after it up;
-// at the end it appends instead. Names and layouts are placeholders.
+// at the end it appends instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // Unit 99 (CTunableSoundSystemATK): updates a playing sound from its description: the volume fade
 // (fn_7100105d34 with +0x2c and +0x30, fn_7100105c00 with +0x30 when its flag at +0x11b is set), the
-// value at +0x38 (fn_7100106038) and the string id at +0x10. Names and layouts are placeholders.
+// value at +0x38 (fn_7100106038) and the string id at +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkTU101.h"

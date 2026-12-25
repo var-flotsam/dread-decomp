@@ -1,6 +1,6 @@
 // CCharacterMovement (unit 1445): resets a movement body from its owner's parameters: the start value,
 // the parameters (kept twice, as given and as current), zeroed vectors and an identity transform.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"

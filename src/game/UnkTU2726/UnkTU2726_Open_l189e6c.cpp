@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's opening. Hides its widgets, sets the scene
-// state up, puts the fade screen's colour back, mutes sound groups and fades the music. Names and layouts are
-// placeholders.
+// state up, puts the fade screen's colour back, mutes sound groups and fades the music.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

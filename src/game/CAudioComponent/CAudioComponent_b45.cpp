@@ -1,5 +1,6 @@
 // CAudioComponent's unit (tools/tu_map.py; the name from reflection): copies the settings block at
-// +0x138 over the one at +0x118. Names and layout are placeholders.
+// +0x138 over the one at +0x118.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPair_b45a2 {

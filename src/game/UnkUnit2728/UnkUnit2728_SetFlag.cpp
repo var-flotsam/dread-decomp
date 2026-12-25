@@ -1,5 +1,6 @@
 // Unit 2728: sets the flag at +0x38 and, when it changes, tells the game manager's object at +0x2278
-// (its +0x10) through fn_7100b8534c (set) or fn_7100b8538c (clear). Names and layouts are placeholders.
+// (its +0x10) through fn_7100b8534c (set) or fn_7100b8538c (clear).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CSubtitleComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkUnit2728.h"

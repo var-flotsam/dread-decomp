@@ -1,7 +1,8 @@
 // CRodotukSuckAttack's unit (990): one frame of the sucking. Catches the target when it is close enough, else pulls it
 // (the player falls, the player info's effect runs over the cone in front of the owner); without a target in reach it
 // stops pulling. Then the bombs: each one in reach is linked to the attack and drawn in, and goes off when it arrives,
-// and the ones that got away are let go. Names and layouts are placeholders.
+// and the ones that got away are let go.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

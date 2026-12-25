@@ -1,6 +1,6 @@
 // Unit 182 (tools/tu_map.py): sets one attribute slot of a graphics buffer, taking a slot record from the shared pool
 // the first time; copies the data into the buffer's mapping and derives the slot's type from the format.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "game/UnkTU182.h"

@@ -1,6 +1,7 @@
 // UnkTU2730 (tools/tu_map.py unit 2730): flushes the list of seen cutscene ids at +0xae8: when the game
 // manager allows it, resets to 0 each id's sub-id value already in the section +0xb18 names, then empties
-// the list and refreshes through fn_7101198e88. Names and layouts are placeholders.
+// the list and refreshes through fn_7101198e88.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/UnkNoArg.h"
 #include "base/UnkParallelFind.h"

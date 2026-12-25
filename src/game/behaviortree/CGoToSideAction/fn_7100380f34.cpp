@@ -1,6 +1,7 @@
 // behaviortree::CGoToSideAction's unit (tools/tu_map.py): the update. Once a side was found, while the
 // actor's navigation (+0x298) has a kind-6 path with a goal, the action ends (2) when fn_7100380e48 sends
-// it there; otherwise it fails (6). Names and layouts are placeholders.
+// it there; otherwise it fails (6).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkGoToSideAction_ovb0043;

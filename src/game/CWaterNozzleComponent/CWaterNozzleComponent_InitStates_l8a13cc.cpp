@@ -1,6 +1,6 @@
 // CWaterNozzleComponent's unit (tools/tu_map.py): fn_71008a13cc sets up the component's state machine,
 // registering each of its four states once by id and binding its three callbacks to the component.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 void fn_71008a2bc4();

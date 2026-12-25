@@ -1,7 +1,7 @@
 // CQuetzoaXAIComponent unit (tools/tu_map.py): the update. After the two base updates it counts a timer up
 // and, once it passes the limit while armed, sends a fixed request to the owner's character class; then,
-// under a boss camera, eases the camera's value toward a target and keeps last frame's box. Names and layouts
-// are placeholders.
+// under a boss camera, eases the camera's value toward a target and keeps last frame's box.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

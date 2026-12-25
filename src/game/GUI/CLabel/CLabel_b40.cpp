@@ -1,7 +1,8 @@
 // GUI::CLabel unit (tools/tu_map.py, the name from reflection): reflected setters of the text
 // (from the argument through fn_7100066c00, null when it has no type) and of the string id
 // at +0x260 of the label at 8; when it changes, it clears the word at +0x298 and runs the virtual at
-// 0x88. Returns the empty value. Names are placeholders.
+// 0x88. Returns the empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/UnkReflValue.h"

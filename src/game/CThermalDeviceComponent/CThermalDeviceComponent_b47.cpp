@@ -1,7 +1,7 @@
 // CThermalDeviceComponent unit (tools/tu_map.py, the name from reflection): unless the game manager's
 // byte at +0x2441 is set, counts a use on the owner's record and hands the record to the manager when the
-// component is armed (+0x59c) and the manager agrees, then runs the next step. Names and layouts are
-// placeholders.
+// component is armed (+0x59c) and the manager agrees, then runs the next step.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

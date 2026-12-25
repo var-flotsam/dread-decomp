@@ -1,5 +1,5 @@
 // CAIManager::CTunableAIManager: passes the last element's vector of the entry stored under a key to a callee.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU55.h"
 #include "types.h"
 

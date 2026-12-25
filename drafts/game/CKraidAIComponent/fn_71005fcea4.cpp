@@ -1,6 +1,6 @@
 // CKraidAIComponent unit: lets go of what Kraid holds: stops the sounds, ends a pending hold (vtable slot
 // 0x210), and, while Kraid is alive, sends the target's movement state of kind 1 "magnetwallrelaxshot".
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CShotManager/CTunableShotManager.h"

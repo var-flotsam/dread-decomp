@@ -1,8 +1,8 @@
 // In the CTriggerComponent unit (name from reflection): fn_7100a5e240 runs the base step
 // (fn_71010c4228), registers the object with the game manager under the id g_unk_717274e4d0
 // (fn_7100de9540) and hands the registry map at +0x280 a counted copy of the owner's (+0x18) name id
-// at +0x30 (refl_InitPropertyBlackboardIds, fn_7100a5e2f4). Same shape as fn_71009d0184. Names and layouts are
-// placeholders.
+// at +0x30 (refl_InitPropertyBlackboardIds, fn_7100a5e2f4). Same shape as fn_71009d0184.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CComponent.h"
 #include "game/CTriggerComponent.h"

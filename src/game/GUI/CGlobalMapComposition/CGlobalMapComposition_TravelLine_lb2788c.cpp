@@ -1,6 +1,7 @@
 // GUI::CGlobalMapComposition's traveling line: drops the old line, makes a new "_TravelingLine_" sprite
 // (a white arrow, gamma-corrected colour), places it between two points, turns and sizes it, and
-// applies the unit's travel parameters. Names and layouts are placeholders.
+// applies the unit's travel parameters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntString.h"

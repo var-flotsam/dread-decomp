@@ -1,5 +1,6 @@
 // The CAIComponent unit's copy of the string list's destructor (base/UnkNodeOwner.h): nodes linked at
 // 0x20 and destroyed by fn_71002874dc, and this unit's two vtables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkEmptyDtorElem.h"
 #include "base/UnkNodeOwner.h"
 

@@ -2,7 +2,8 @@
 // charge and weapon slots. The active weapon is the one at +0x118 while the flag at +0x128 is set and
 // the one at +0x120 otherwise; the weapons of both slots are kept in two grouped lists (+0xc8, +0xf0).
 // A charge (+0x178 on, +0x17c its amount) starts from the times fn_7100837220 gives for the gun mode
-// (+0x134) and is released or dropped by the cancel helper below. Names and layouts are placeholders.
+// (+0x134) and is released or dropped by the cancel helper below.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"

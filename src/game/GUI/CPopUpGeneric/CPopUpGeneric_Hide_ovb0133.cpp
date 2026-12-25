@@ -3,8 +3,8 @@
 // out of the container at +0x250 (fn_71011d932c), then fn_7100b61c74 finishes. Otherwise "OnHide" is
 // sent, the object at +0x258 fades (fn_71011cec68, fn_71011ce208), the content is taken out the same
 // way, the state key g_unk_71729f0180 is reported (fn_7100fc9d78), the watch at +0x3a8 is dropped and
-// the one at +0x3c0 moved to the set at +0x18 of the +0x30 of the object at +0x248. Names and layouts
-// are placeholders.
+// the one at +0x3c0 moved to the set at +0x18 of the +0x30 of the object at +0x248.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"

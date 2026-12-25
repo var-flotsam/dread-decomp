@@ -3,6 +3,7 @@
 // fn_710000c2c0, fn_710000c75c (at 0x20), fn_710000d728, fn_710000dd0c (at 0x10), fn_7100266b28, fn_7100266fc4 (at
 // 0x18), fn_710026735c, fn_7100267954 (at 0x8). Reset of a two-state variant (state 1 holds a string id and a
 // reference; state 2 holds nothing to destroy) to state 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

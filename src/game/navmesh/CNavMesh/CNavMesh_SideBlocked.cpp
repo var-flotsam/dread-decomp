@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: whether side `*side` of cell `*cell` cannot be crossed with `flags` (the
-// crossing test fn_71002afcd8 fails); false for an id out of range. Names and layouts are placeholders.
+// crossing test fn_71002afcd8 fails); false for an id out of range.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "types.h"
 

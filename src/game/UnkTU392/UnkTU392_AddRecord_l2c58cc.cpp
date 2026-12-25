@@ -1,6 +1,6 @@
 // Unit 392: adds a record for a key unless one already refers to it, then sets the new record up from
-// the key and the owner's source and makes room in the owner's pointer array. Names and layouts are
-// placeholders.
+// the key and the owner's source and makes room in the owner's pointer array.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/RefCounted.h"

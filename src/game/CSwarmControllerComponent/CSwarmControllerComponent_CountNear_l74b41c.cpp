@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: counts the live members of the active groups that lie within a
-// distance of a point. Names and layouts are placeholders.
+// distance of a point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkVec3Result.h"

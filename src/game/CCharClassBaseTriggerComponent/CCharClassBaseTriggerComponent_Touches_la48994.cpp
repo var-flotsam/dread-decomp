@@ -1,6 +1,6 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): whether the trigger's shape (+0x88) touches
 // the player's shape named `name` (the body's with the empty id); the contact point goes to `point`.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"

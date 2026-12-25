@@ -1,7 +1,8 @@
 // Unit 195: packs a 32-bit code for the owner's kind (+0x8): kind 1 the distance between two points
 // in hundredths, kind 2 a distance-based fade level (falling with the distance) with the value, the
 // selector from the table and a clamped count, kind 3 bits taken from the context. The selector comes
-// from a table indexed by half the (even) argument minus one. Names and layouts are placeholders.
+// from a table indexed by half the (even) argument minus one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 182: sets a texture builder's component swizzle for a format: one-channel formats repeat red
-// (with alpha one, green or alpha), everything else keeps red, green, blue, alpha. Names are
-// placeholders.
+// (with alpha one, green or alpha), everything else keeps red, green, blue, alpha.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The swizzle values: zero, one, then the red, green, blue and alpha components.

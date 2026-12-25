@@ -1,6 +1,6 @@
 // lua_bind's unit (unit 2675 of tools/tu_map.py): the same bindings over the blackboard at +0xeb8 of the
-// game manager: whether it has a section (fn_710109ff60) or a section's name (fn_71010a0030). Names and
-// layouts are placeholders.
+// game manager: whether it has a section (fn_710109ff60) or a section's name (fn_71010a0030).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

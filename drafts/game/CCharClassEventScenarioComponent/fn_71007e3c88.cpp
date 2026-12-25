@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent's unit (tools/tu_map.py unit 1251): fn_71007e3c88, the per-frame update.
 // Opens or closes the event when its conditions start or stop holding, runs the open and close timers (each
-// fires fn_71007e3a8c when it runs out), then the base update. Names and layouts are placeholders.
+// fires fn_71007e3a8c when it runs out), then the base update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "types.h"
 

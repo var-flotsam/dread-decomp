@@ -1,6 +1,7 @@
 // GUI::CChozoArchivesComposition's unit (tools/tu_map.py unit 1655): stores the composition's state in the
 // profile: an empty list of unlocked archives (they are consumed) and the archives' locked flags, then saves the
-// profile. Names and layouts are placeholders.
+// profile.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"

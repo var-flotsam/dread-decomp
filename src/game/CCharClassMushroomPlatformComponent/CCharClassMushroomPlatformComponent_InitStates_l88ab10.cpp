@@ -1,6 +1,6 @@
 // CCharClassMushroomPlatformComponent unit (tools/tu_map.py unit 1345): binds the four states' callbacks to
 // the object, registers each on the state machine (+0x260) once by id, then requests state 1.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 2573: a shot's destructor (the shot CTunableShotManager's copy constructor fn_7100eddc68 builds):
 // the path and its resource, the two vectors of counted references, then the counted references.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"

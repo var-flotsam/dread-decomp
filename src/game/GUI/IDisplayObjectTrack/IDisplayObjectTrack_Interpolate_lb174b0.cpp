@@ -1,5 +1,5 @@
 // GUI::IDisplayObjectTrack unit: a keyframe track's value between key i and i + 1 (step, linear or cubic).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // As the caller (IDisplayObjectTrack_Sample_lb17198.cpp) declares it.

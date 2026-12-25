@@ -2,7 +2,7 @@
 
 // UnkTU109: functions of this translation unit that other files call (tools/tu_map.py unit 109,
 // 0x71001239b0-0x71001259f4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
 

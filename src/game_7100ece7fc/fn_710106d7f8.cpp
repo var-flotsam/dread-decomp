@@ -2,6 +2,7 @@
 // functor inline. The assignment copies the id and the target, drops what the slot held (kind
 // 1: the inline functor, which detaches itself from its object; kind 2: a plain binding), then
 // binds the slot to the new target (kind 2) if there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBoundObj.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU341.h"

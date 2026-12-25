@@ -1,8 +1,8 @@
 // CChozoRobotSoldierAIComponent unit (tools/tu_map.py, the name from reflection): two checks.
 // fn_7100473fdc: after the base check (fn_71011074b8), true unless the actor's target (fn_7100d7c990) has
 // a +0x208 object that fn_71009e12d0 accepts. fn_71004743f0: after the base check (fn_710110f3cc, same
-// arguments), true unless `id` is in the u16 list at +0x27768 (count +0x27770). Names and layouts are
-// placeholders.
+// arguments), true unless `id` is in the u16 list at +0x27768 (count +0x27770).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkChozoRobotSoldierAI.h"
 #include "game/UnkTU1501.h"

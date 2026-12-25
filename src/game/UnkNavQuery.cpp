@@ -3,7 +3,8 @@
 // the actor): a navigation query of an actor, from a start point to a goal on the navigation mesh.
 // fn_7100286c8c resolves both points' cells and collects the goal cell's sides that can be reached
 // (asking the actor's component first, then the mesh near the goal). The navmesh types repeat the
-// ones of src/game/navmesh/CNavMesh.cpp (the same definitions). Names and layouts are placeholders.
+// ones of src/game/navmesh/CNavMesh.cpp (the same definitions).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

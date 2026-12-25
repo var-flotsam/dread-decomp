@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): when the commander's tunable flag
 // (+0x2a of g_tunable_char_class_chozo_commander_ai_component) is on and the owner's (+0x30) +0x278 object points at this
-// component's part at +0x14bf0 (through its +0x1a0), hands that part to fn_710042eb58. Names are
-// placeholders.
+// component's part at +0x14bf0 (through its +0x1a0), hands that part to fn_710042eb58.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassChozoCommanderAIComponent.h"
 #include "types.h"

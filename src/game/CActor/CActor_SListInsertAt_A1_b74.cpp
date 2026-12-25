@@ -2,7 +2,8 @@
 // singly linked lists (base::UnkSList): insert a value at an index. Inside the list the value goes before the
 // node at the index through that list's out-of-line InsertBefore (fn_7100240a00, fn_7100240b18, tools/gen_clones.py
 // copies); at or past the end it is pushed back inline. The range test is written in each function: inside an
-// inlined helper taking the index as an argument, clang swaps the compare's operands. Names are placeholders.
+// inlined helper taking the index as an argument, clang swaps the compare's operands.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "types.h"
 

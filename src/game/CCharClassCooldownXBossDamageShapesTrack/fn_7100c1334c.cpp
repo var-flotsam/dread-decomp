@@ -2,6 +2,7 @@
 // pointer (by the value's kind and type size), assigned to the owner's id at Offset, and the
 // id is handed with the field after it to an update function (a stateless functor passed by
 // value, which takes an argument register). They return a status record {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkSetStatus.h"

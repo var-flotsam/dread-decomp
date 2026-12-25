@@ -2,7 +2,8 @@
 // element is kept in a two-state variant (the shape of
 // src/game/CLightManager/UnkListIterVariantNext_b43.cpp): with an element the variant becomes the pair
 // {iterator, element}, else it is reset. State 1 holds an object with two string ids at +0x10 and
-// +0x18, released in reverse. Names and layouts are placeholders.
+// +0x18, released in reverse.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

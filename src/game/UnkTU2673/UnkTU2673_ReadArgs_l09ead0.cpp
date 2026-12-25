@@ -1,6 +1,7 @@
 // Unit 2673 (tools/tu_map.py): fn_710109ead0 reads up to sixteen Lua arguments from `first` on: bools, numbers,
 // strings, vectors, display objects and game objects, each written to a file and kept as a reflected value. The
-// list is returned at the first missing argument; with sixteen there is none. Names and layouts are placeholders.
+// list is returned at the first missing argument; with sixteen there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../lib/lua/lauxlib.h"

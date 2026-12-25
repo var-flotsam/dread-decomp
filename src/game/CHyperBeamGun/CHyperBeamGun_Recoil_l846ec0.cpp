@@ -1,5 +1,6 @@
 // CHyperBeamGun's unit: updates the beam's recoil track, starting one from a fire-action track, and counts
-// down the gun's cooldown when none plays. Names and layouts are placeholders.
+// down the gun's cooldown when none plays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

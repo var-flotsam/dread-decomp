@@ -1,7 +1,7 @@
 // CCharClassShootActivatorHidrogigaComponent unit: turns the elapsed time into a progress, tints the indicator
 // by it (dimmed by a brightness), passes it to the parts and, at either end, finishes or resets the activator
-// (storing its state under g_unk_717272c420 in the scenario's blackboard section). Names and layouts are
-// placeholders.
+// (storing its state under g_unk_717272c420 in the scenario's blackboard section).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,6 +1,7 @@
 // The morph ball movement's unit (tools/tu_map.py unit 1428): reacts to a hit against the ball, spawning an
 // impact effect turned to the contact normal, stopping the rolling sound, notifying the game and playing the
-// impact sound. Names and layouts are placeholders.
+// impact sound.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): picks the next aim state and, when it differs from the current one, asks the aim's
 // state machine for it. A move to state 3 picks once more, forced; a further move releases the gun and the aimed
-// object first. Returns whether a new state was asked for. Names and layouts are placeholders.
+// object first. Returns whether a new state was asked for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/CGunComponent.h"
 #include "game/UnkTU437.h"

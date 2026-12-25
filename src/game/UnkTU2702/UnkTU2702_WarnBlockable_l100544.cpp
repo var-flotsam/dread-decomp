@@ -1,6 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): warns that a blockable attack is coming: plays the effect
 // the owner's CCharClassTryToLaunchBlockableAttackWarningTrack names (or "blockableattackwarning") and the
-// blockable-attack audio preset. Names and layouts are placeholders.
+// blockable-attack audio preset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

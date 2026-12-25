@@ -1,6 +1,7 @@
 ﻿// CCharClassPlayTimelineEventByPlayerSuit's unit (tools/tu_map.py): its value-initialising constructor (the
 // object cleared first, as `new (p) T()` does), on the event base (fn_7100067ea4): the vtable and four string
-// ids made the pool's empty entry (the pool created first when there is none). Names and layouts are placeholders.
+// ids made the pool's empty entry (the pool created first when there is none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "types.h"

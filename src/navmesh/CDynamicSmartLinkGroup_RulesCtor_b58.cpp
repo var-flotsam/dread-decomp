@@ -3,7 +3,8 @@
 // The object is value-initialised: zeroed, then the base's constructor (fn_7100016ad8) runs, the
 // vtable is stored, a file-path id is copied from the global empty one (+0x58), a growable array
 // is default-constructed (+0x60, flags 0xf) and a flag cleared (+0x88); the object's virtual
-// function in slot 3 is called at the end. Names and layouts are placeholders.
+// function in slot 3 is called at the end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

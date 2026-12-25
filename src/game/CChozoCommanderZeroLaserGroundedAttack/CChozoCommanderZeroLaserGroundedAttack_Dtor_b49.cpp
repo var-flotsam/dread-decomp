@@ -1,6 +1,7 @@
 // CChozoCommanderZeroLaserGroundedAttack (tools/tu_map.py): the destructors. The vtable, the listener at
 // +0xa0 (game_5821e4/CAttackDtor.h), the array at +0x78 (base::global::CRntVector, freed), then CAttack's
-// destructor; fn_7100448964 also frees the object. Names and layouts are placeholders.
+// destructor; fn_7100448964 also frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CChozoCommanderZeroLaserGroundedAttack.h"

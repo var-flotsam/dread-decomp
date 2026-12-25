@@ -1,6 +1,7 @@
 // CGameObject's unit (tools/tu_map.py): describes an object in a property bag (game_s7/PropertyBagS7.h): every
 // reflected field of its class (0xb0 bytes each, the name id first) of the types b, f, i and s is read through
-// reflection and stored under the field's name. Names and layouts are placeholders.
+// reflection and stored under the field's name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CFilePathStrId.h"

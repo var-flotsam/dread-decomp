@@ -2,6 +2,7 @@
 // The byte picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
 // kind 1) picks the track's maintain_frame_unit, fraction or frames: the setter of bMaintainFrameUsePercentage.
 // Returns an empty result of kind 2. The argument and result layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "reflected/CCharClassTweakActionBaseTrack.h"
 #include "types.h"
 

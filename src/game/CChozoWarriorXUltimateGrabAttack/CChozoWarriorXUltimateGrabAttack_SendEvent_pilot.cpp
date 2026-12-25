@@ -1,7 +1,8 @@
 // Sends the player's character class a value (`value`, 0 when it is -1) under the hash of an event
 // kind: kinds 6 and 11 have their own hashes while the flag at +0x131 is set, kind 12 has one while the
 // player holds ITEM_METROIDNIZATION, kinds 0-2 send nothing, and the others (and the fallbacks) take
-// theirs from the table g_unk_71016498b8. Names and layouts are placeholders.
+// theirs from the table g_unk_71016498b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CInventoryComponent.h"

@@ -1,6 +1,7 @@
 // Unit 112 (the tunables' registry): registers the tunables' descriptor (when the registry of
 // descriptors exists), marks every tunable (reading the second tunables file too when asked), then
-// reads the tunables file when asked. Names and layouts are placeholders.
+// reads the tunables file when asked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

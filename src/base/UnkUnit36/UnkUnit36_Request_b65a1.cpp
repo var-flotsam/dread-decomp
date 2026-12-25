@@ -1,5 +1,6 @@
 // Unit 36 of tools/tu_map.py: marks the worker object busy (+0x9, see UnkUnit36_Busy.cpp) and calls
-// fn_710002c220 with the inverse of `flag`. Names are placeholders.
+// fn_710002c220 with the inverse of `flag`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 void fn_710002c220(bool value);

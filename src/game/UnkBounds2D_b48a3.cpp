@@ -1,6 +1,7 @@
 // Unit 2565 (tools/tu_map.py, no name hint): the 2D bounds (x and y of each corner, fn_710007b430) of
 // the 3D bounds the object at +0x8 reports through its virtual at slot 5, given its own member at
-// +0x8. Names and layout are placeholders.
+// +0x8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

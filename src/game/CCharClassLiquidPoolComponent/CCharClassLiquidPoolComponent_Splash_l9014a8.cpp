@@ -1,6 +1,6 @@
 // CCharClassLiquidPoolComponent's unit (tools/tu_map.py unit 1394): fn_71009014a8 spawns the splash effect at a
 // position, one of two effects picked by the pool's kind (vf_0x258: 1 or 2), through the model manager.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CCharClassLiquidPoolComponent.h"

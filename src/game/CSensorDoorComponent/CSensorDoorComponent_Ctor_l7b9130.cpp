@@ -1,5 +1,6 @@
 // CSensorDoorComponent's unit: constructor of the component; base ctor, two vectors, a sub-object, two
-// value holders, then the default values. Names and layouts are placeholders.
+// value holders, then the default values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

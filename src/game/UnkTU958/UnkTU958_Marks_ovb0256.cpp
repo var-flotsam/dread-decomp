@@ -1,7 +1,7 @@
 // Unit 958 of tools/tu_map.py (CPoisonFlyAIComponent's neighbourhood, no name hint): a list of 0x30-byte
 // marks (a position and a flag, holding a weak handle to the object they belong to) with its growth,
-// the mark's construction and re-targeting, and the reset that clears the owner counters. Names and
-// layouts are placeholders.
+// the mark's construction and re-targeting, and the reset that clears the owner counters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassPoisonFlyAIComponent.h"

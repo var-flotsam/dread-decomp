@@ -1,7 +1,8 @@
 // CCharClassPlayPlayerTimelineEvent (unit from tools/tu_map.py, the name from reflection): when the
 // event's timeline id (+0x10) is set and the player (fn_7100dec788) has a timeline component
 // (+0x2e8), sets it to the all-flags mask. A mode at +0x18 (1 or 2) must equal the game manager's
-// while fn_7100df5c38 holds for the player. Names and layouts are placeholders.
+// while fn_7100df5c38 holds for the player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"

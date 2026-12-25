@@ -1,5 +1,6 @@
 // CChangeStateDoorsLogicAction unit: inserts a copy of an element at an index of the callback set array; at
-// the end it appends (fn_7100a3ba90). Names and layouts are placeholders.
+// the end it appends (fn_7100a3ba90).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChangeStateDoorsLogicAction.h"
 #include "game/UnkCallbackSetInsertCopy.h"
 #include "game/UnkCallbackSet_7101a33fa0.h"

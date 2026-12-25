@@ -6,7 +6,8 @@
 // sound definition. The constructor is inlined into each player with the defaults below. The original
 // destroys it in two forms: out of line through fn_710034e0b8 (UnkSoundDesc,
 // src/game/CAimComponent/UnkSoundDesc.cpp, in unit 437), or inline (UnkInlineSoundDesc); both release
-// the path, then the name. Not reflected. Names and layout are placeholders.
+// the path, then the name. Not reflected.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

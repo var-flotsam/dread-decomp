@@ -1,7 +1,7 @@
 // Unit 104 (tools/tu_map.py): the static initialiser of the sound system's reflected enums
 // (base::snd::ESndType, EAttenuationCurve, EReverbIntensity, ELowPassFilter, EPositionalType,
 // ESndPlayerId, ESndLogicId), each with its converters to and from int, and the low-pass cutoff table.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

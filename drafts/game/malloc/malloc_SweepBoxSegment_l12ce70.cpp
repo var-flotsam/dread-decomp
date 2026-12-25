@@ -1,6 +1,7 @@
-// Unit 110 (2D geometry): an aligned box moving by a step against the front of a segment: its centre against
-// the outline that fn_710012d4f0 builds from the box's size and the segment, then the touching point placed
-// on the segment. Names and layouts are placeholders.
+// Unit 110 (2D geometry): an aligned box moving by a step against the front of a segment: its centre against the
+// outline that fn_710012d4f0 builds from the box's size and the segment, then the touching point placed on the
+// segment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

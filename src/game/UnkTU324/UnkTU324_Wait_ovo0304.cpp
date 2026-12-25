@@ -1,5 +1,6 @@
 // Unit 324: waits for every track of a media object to report ready (vf_0x30), sleeping between
-// polls, up to 125 rounds in mode 4 or limit / 10 rounds otherwise. Names are placeholders.
+// polls, up to 125 rounds in mode 4 or limit / 10 rounds otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU58.h"
 #include "types.h"
 

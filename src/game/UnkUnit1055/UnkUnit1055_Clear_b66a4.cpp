@@ -1,6 +1,7 @@
 // Unit 1055 of tools/tu_map.py (no class name): clears the object: drops the reference at +0x8,
 // then frees every node of the list at +0x20 (each node's reference dropped first) through the
-// allocator at +0x30, and resets the count and the list. Names and layouts are placeholders.
+// allocator at +0x30, and resets the count and the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRefCounted_b66a4 {

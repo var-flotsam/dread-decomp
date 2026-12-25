@@ -2,7 +2,8 @@
 // with a transform matrix at +0x1c, a size at +0x68, its shape at +0x8c (0 a point, 1 a disc in
 // the x-z plane spread along y, 2 a sphere, 3 a cube; anything else a box) and the inner radius as
 // a fraction at +0x90.
-// Holds fn_710016e468 (a random point in the volume). Names and layouts are placeholders.
+// Holds fn_710016e468 (a random point in the volume).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

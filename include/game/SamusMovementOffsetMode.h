@@ -6,6 +6,7 @@
 // (fn_71009b05c0) passes the offset itself to the target's setter fn_71010d08d4 for 1, the target's vector at
 // +0x1d8 plus the offset for 2, and does nothing for any other value; the derived parameters' constructors
 // set 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 enum SamusMovementOffsetMode : u32 {

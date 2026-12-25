@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams's unit (unit 1466): takes the polygon edge next to the current one
 // along a direction, picks the action for moving onto it (a wall, or a surface facing down) and gives the
-// edge's handle. Names and layouts are placeholders.
+// edge's handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

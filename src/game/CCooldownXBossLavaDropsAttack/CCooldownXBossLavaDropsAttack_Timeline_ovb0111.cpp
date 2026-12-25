@@ -3,8 +3,8 @@
 // the id g_unk_7101649b08 after clearing +0x2e0, then an effect from the model manager placed at +0x2f0
 // (rotation 0, scale 1), enabled, looping at speed -1 and kept at +0x320 (fn_71004c7d10); and the attack's
 // destructor (fn_71004c86cc: the vtable, the listener at +0x328 (game_5821e4/CAttackDtor.h), four value
-// holders from +0x270 down to +0x120, the member at +0x68, then CAttack's destructor). Names and layouts are
-// placeholders.
+// holders from +0x270 down to +0x120, the member at +0x68, then CAttack's destructor).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"

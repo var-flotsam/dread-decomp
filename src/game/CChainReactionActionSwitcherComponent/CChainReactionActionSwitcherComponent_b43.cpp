@@ -1,7 +1,8 @@
 // CChainReactionActionSwitcherComponent unit (tools/tu_map.py, the name from reflection): a reflected
 // function that passes its first two arguments (null when an argument has no type) to fn_7100876a38 on
 // the object at 8 and returns the empty value; a copy of fn_7100adec94
-// (src/game/CTunableMenuHelperClass/CTunableMenuHelperClass_b40.cpp). Names are placeholders.
+// (src/game/CTunableMenuHelperClass/CTunableMenuHelperClass_b40.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 

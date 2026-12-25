@@ -3,6 +3,7 @@
 // same reset without the stamp at 8 is fn_7100080e38 (lifted). Its only caller is fn_7100015c70.
 // Also the milliseconds since the start stamp (fn_7100080f2c) and the program's total active time
 // in milliseconds (fn_7100080bd0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <nn/os/os_TickTypes.h>
 

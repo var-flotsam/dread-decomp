@@ -3,6 +3,7 @@
 // A 0x50-byte element (a vtable, a sub-object copied by fn_71003c00b0, a flag byte and cleared
 // state) of the growable array that fn_71004dccac appends to; its destructor goes through the
 // vtable (slot 1), so the array's element moves call it virtually.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

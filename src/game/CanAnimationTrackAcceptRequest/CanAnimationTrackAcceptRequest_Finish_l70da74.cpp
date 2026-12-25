@@ -1,5 +1,6 @@
 // Unit 1134 (CanAnimationTrackAcceptRequest), fn_710070da74: a track action's step for an instance: restarts
-// its motion or stops it by the definition's flags, takes its name and tells the listener. Names are placeholders.
+// its motion or stops it by the definition's flags, takes its name and tells the listener.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"

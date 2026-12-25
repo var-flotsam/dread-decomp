@@ -1,4 +1,5 @@
-// tools/tu_map.py unit 110: the length of the 2D vector held at +0x10. Names are placeholders.
+// tools/tu_map.py unit 110: the length of the 2D vector held at +0x10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "types.h"

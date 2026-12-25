@@ -1,7 +1,7 @@
 // base::animation::CAnimationSkeletonTransformer's unit: sets the transformer's shared animation
 // (+0x8, the layout of CAnimationSkeletonTransformer_Ctor_b49.cpp): a new one is reset to time 0
 // (its vf_0x48) and marks +0x22; +0x21 is cleared. The flag, bone mask and time the callers pass are unused.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/animation/CAnimationSkeletonTransformer.h"

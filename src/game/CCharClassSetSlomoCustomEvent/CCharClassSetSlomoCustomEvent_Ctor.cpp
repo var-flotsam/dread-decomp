@@ -1,6 +1,6 @@
 // CCharClassSetSlomoCustomEvent's default constructor (the name from reflection): on the event base
-// (fn_7100067ea4), two factors of 1 at +0xc and +0x10, then an empty string id at +0x18. Names and
-// layouts are placeholders.
+// (fn_7100067ea4), two factors of 1 at +0xc and +0x10, then an empty string id at +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

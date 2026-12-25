@@ -1,7 +1,8 @@
 // Unit 270 (beside UnkTU270_Pool_ovb0254.cpp): places an object in the pool. Unless the pool is disabled or full it
 // takes the next free entry, gives it the object, its kind and transform, fits its sphere and box round the object's
 // bounds in world space, and puts it into (or, with `add` false, takes it out of) its kind's table. Returns whether
-// the object was placed. Names and layouts are placeholders.
+// the object was placed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

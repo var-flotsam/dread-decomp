@@ -1,6 +1,7 @@
 // Unit 291: sets a scene item's (engine/scene/UnkToggle.h) enabled flag at 0xf9; when it changes, the
 // listener hears both effective flags, and with 0xf6 set the value is copied into the object at +0x108
-// (at +0x358 and +0x70). Names are placeholders.
+// (at +0x358 and +0x70).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/scene/UnkToggle.h"
 #include "types.h"
 

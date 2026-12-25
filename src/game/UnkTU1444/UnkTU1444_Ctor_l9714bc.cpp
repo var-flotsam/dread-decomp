@@ -1,5 +1,6 @@
 // UnkTU1444: constructor of a class built on the fn_7100969000 base, with an event of mode 4 at +0x90 (it
-// holds a 0x100-byte payload), cleared state and an empty array at +0x208. Names and layouts are placeholders.
+// holds a 0x100-byte payload), cleared state and an empty array at +0x208.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

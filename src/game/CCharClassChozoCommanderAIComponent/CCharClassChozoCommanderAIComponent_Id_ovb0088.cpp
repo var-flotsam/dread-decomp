@@ -1,6 +1,7 @@
 // CCharClassChozoCommanderAIComponent's unit (tools/tu_map.py): the id an actor's Chozo Commander AI (its
 // AI component at +0x240, cast to CChozoCommanderAIComponent) answers with: g_unk_71726c9250 while its
-// phase (+0x1140) is 1, otherwise the id at +0x23a8 of the id table. Names and layouts are placeholders.
+// phase (+0x1140) is 1, otherwise the id at +0x23a8 of the id table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"

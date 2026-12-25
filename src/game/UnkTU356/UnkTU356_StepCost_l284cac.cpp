@@ -1,6 +1,6 @@
 // Unit 356: the point a search node for a cell side gets when it is reached from `parent`, over a link or
 // directly, with the length of the way to it, its cost and the estimate to the goal.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

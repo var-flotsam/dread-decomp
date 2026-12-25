@@ -1,6 +1,7 @@
-// CCameraBoundaryCtrl unit: casts eight rays (four vertical, four horizontal) between the corners of the
-// controller's box against a collision shape and writes into out how far the hits lie from the rays' ends, picked
-// by which rays hit. Names and layouts are placeholders.
+// CCameraBoundaryCtrl unit: casts eight rays (four vertical, four horizontal) between the corners of the controller's
+// box against a collision shape and writes into out how far the hits lie from the rays' ends, picked by which rays
+// hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"

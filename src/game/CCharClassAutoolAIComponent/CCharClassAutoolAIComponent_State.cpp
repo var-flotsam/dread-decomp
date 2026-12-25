@@ -1,5 +1,6 @@
 // CCharClassAutoolAIComponent's unit (tools/tu_map.py unit 571): a state code from the actor's
-// component at +0x2f8: 4 without one, else 3 or 4 by fn_710092b6f8. Names are placeholders.
+// component at +0x2f8: 4 without one, else 3 or 4 by fn_710092b6f8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CMeleeComponent.h"
 #include "types.h"
 

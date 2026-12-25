@@ -3,7 +3,8 @@
 // The reflected begin (+0x160) and end (+0x168) slots of the CStrId-keyed flat maps in units 2563-2564
 // and their copies: a (keys, values, count) map whose iterator is the cached (key, value) holder itself,
 // empty, owning a copy, or referring to a key and a value. The slot builds a referring temporary and
-// moves it into the output with the full state switch. Names and layouts are placeholders.
+// moves it into the output with the full state switch.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

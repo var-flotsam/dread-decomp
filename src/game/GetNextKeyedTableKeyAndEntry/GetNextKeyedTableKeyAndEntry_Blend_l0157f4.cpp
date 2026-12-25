@@ -1,5 +1,6 @@
 // Unit 23: walks a table of matrices with its cursor and sets each one to the blend of the matrices two other
-// tables hold under the same key, where both have one. Names and layouts are placeholders.
+// tables hold under the same key, where both have one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedEntry.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkMatrixCursorTable.h"

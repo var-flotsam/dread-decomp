@@ -4,6 +4,7 @@
 // fn_71010fccf8) has a record whose entry at +0x10 of the first pointer has kind 2, copies the
 // value at +0xac of the second pointer and the 12 bytes at +0x40 of the owner's record at +0x1f0 into the
 // object at +0x14678. Then hands a default parameter block to fn_71006f4b0c. Always returns state 7.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
 #include "game/UnkKind.h"
 #include "game/UnkSource.h"

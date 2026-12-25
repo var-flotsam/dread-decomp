@@ -3,6 +3,7 @@
 // CMinimapData (a reflected asset class, 0x6358 bytes; unit 2563 of tools/tu_map.py). Only what sources need of
 // it so far: the record of its aMovingMagnetSurfaces vector. Names from reflection and
 // mercury-engine-data-structures; the rest are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

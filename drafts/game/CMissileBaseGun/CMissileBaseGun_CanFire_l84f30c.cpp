@@ -1,6 +1,7 @@
 // CMissileBaseGun unit: whether the gun can fire from a position along a direction: it casts back from the
 // position along the direction, stopping at collision geometry when the gun's reach is checked, and also
-// checks the owner's animation. Names and layouts are placeholders.
+// checks the owner's animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

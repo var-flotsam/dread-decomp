@@ -1,6 +1,7 @@
 // GUI::CDisplayObjectDef's unit (tools/tu_map.py unit 1669): fn_7100b06c00 searches the tree under a
 // definition for the one named `name` (ignoring case), resuming among the items from the cursor at +0x88
-// and clearing it when the items run out. Names and layouts are placeholders.
+// and clearing it when the items run out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/GUI/CDisplayObjectDef.h"

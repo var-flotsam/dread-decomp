@@ -1,6 +1,6 @@
 // Unit 1452: picks the animation to play from whether the target point lies on the side the actor
 // faces (its transform's y angle), the owner's state and the given flags and speed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1450.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"

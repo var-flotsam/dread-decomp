@@ -1,7 +1,7 @@
 // Unit 1645 (tools/tu_map.py, no reliable name): adds a property named `name`, whose value has the reflected
 // type `value_type`, to a registry's map of owned properties by name, unless the name is taken (then it
-// returns null). The new property is linked into the global list and registered. Names and layouts are
-// placeholders.
+// returns null). The new property is linked into the global list and registered.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

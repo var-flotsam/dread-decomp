@@ -1,7 +1,7 @@
 // CCooldownXBossWindTunnelAttack's unit (tools/tu_map.py unit 751): the attack's update. Until the wind starts it
 // counts down the fire timer while the character class allows firing, then starts the wind (or, when the player is
-// busy, gives up at once); every frame the collider g_unk_71726d8108 follows the player's ability. Names and
-// layouts are placeholders.
+// busy, gives up at once); every frame the collider g_unk_71726d8108 follows the player's ability.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

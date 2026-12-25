@@ -2,7 +2,7 @@
 
 // A path of `count` points (tools/tu_map.py unit 442, src/game/UnkUnit442/UnkUnit442_SegmentValue.cpp): an open
 // path (`closed` clear) has one segment fewer than points; each segment has a value (+0x48) and an entry (+0x70).
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPath442 {

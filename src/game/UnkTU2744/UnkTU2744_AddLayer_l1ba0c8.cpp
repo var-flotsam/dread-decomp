@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): appends a default render layer under a string id key to the
 // GUI's keyed layer array (growing it when full) and returns the new last entry.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

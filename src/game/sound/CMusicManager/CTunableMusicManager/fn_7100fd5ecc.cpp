@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit: stops the request at an index (fading over the given
 // time, or its own when the time is negative), clears its file paths and name, and tells its callback the
-// name of the path it played. Names and layouts are placeholders.
+// name of the path it played.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

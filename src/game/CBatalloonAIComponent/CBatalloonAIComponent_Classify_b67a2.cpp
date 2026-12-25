@@ -1,6 +1,7 @@
 // CBatalloonAIComponent unit (tools/tu_map.py, the name from reflection): returns 1 when the owner's (+0x30)
 // resolved actor (fn_7100d7c990) has a +0x208 object that fn_71009e12d0 accepts; otherwise 2 when the request's
-// s16 at +0x14 is -1 or its byte at +0x16 is 0xff, else 1. Names and layouts are placeholders.
+// s16 at +0x14 is -1 or its byte at +0x16 is 0xff, else 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
 #include "types.h"

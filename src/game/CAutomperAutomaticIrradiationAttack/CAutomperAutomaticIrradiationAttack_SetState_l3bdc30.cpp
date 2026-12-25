@@ -1,6 +1,7 @@
 // CAutomperAutomaticIrradiationAttack's unit (unit 564): sets the attack's state (+0x30) and, for states 1, 3
 // and 4, sends the owner's (+0x8) character class a zero under that state's track (as
-// src/game_s2/UnkSpitSend.h). Names and layouts are placeholders.
+// src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "types.h"

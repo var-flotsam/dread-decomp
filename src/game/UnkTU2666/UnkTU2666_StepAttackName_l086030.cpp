@@ -1,6 +1,7 @@
 // Unit 2666 (lua_bind): steps the AI component's current attack name to the next (argument true)
 // or previous attack of its list, ending on the empty id past either end; with no current name it
-// takes the first or last attack. Names and layouts are placeholders.
+// takes the first or last attack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CAttack.h"

@@ -1,7 +1,8 @@
 // querysystem::CIsInNavigablePathFilter's unit (tools/tu_map.py, unit 385): whether the filter rejects a
 // candidate: always when the actor has no AI component (+0x240) or its path (+0x68) is not in use; otherwise
 // when the candidate's position, projected to 2D, is at a squared distance above 0.1 from the path's nearest edge
-// (fn_7100117ba0). Names and layouts are placeholders.
+// (fn_7100117ba0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

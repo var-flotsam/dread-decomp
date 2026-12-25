@@ -1,6 +1,6 @@
 // From unit 174 of tools/tu_map.py: writing `size` raw bytes at byte `offset` of the buffer of
 // src/base/UnkUnit174/UnkUnit174_Write.cpp when it is enabled and has storage (no range check).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "types.h"

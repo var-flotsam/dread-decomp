@@ -2,7 +2,8 @@
 // mask and no delay, unless it already holds it (fn_7100a2cfe8): one key passed in
 // (CDoorLifeComponent's unit) or one of two fixed hashes picked by a flag (CCharClassLavaPoolComponent's
 // unit); CCharClassWaterPoolComponent's unit picks one of two keys reached through the GOT and sets
-// it without the test. Names are placeholders.
+// it without the test.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_s2/UnkSpitSend.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkDestructors.h"

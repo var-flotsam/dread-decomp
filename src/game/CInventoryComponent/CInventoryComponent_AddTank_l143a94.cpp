@@ -1,5 +1,6 @@
 // CInventoryComponent unit: gives the inventory one more of a kind of tank (or tank shard), adding it to the
-// amount its dictionary holds. Names and layouts are placeholders.
+// amount its dictionary holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"

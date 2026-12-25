@@ -2,7 +2,8 @@
 // the component's blackboard section (its id from fn_7100822a1c) in `blackboard`; when there is one, reads "Used"
 // (g_unk_71727235d0) from it (fn_710006d11c) and, when that read fails, calls fn_710082cee4(1) and
 // fn_710082cf08(0). Keys at +0x60 (count +0x68, values at +0x58), looked up as in
-// src/game/CDoorLifeComponent/CDoorLifeComponent_b49.cpp. Names and layouts are placeholders.
+// src/game/CDoorLifeComponent/CDoorLifeComponent_b49.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"

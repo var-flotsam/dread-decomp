@@ -1,5 +1,5 @@
-// base::reflection unit (tools/tu_map.py): three helpers of reflected records. Names and layouts are
-// placeholders.
+// base::reflection unit (tools/tu_map.py): three helpers of reflected records.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

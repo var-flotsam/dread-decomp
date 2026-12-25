@@ -2,7 +2,7 @@
 
 // CTimelineComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1542,
 // 0x7100a29e60-0x7100a2ec48). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "types.h"

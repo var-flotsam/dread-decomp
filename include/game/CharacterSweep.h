@@ -3,6 +3,7 @@
 // The sweep that moves a character's collider through the level (the names are inferred: no RTTI, reflected type or
 // string names them). fn_7100d4c198 runs one: given its settings, the collider, the displacement and the hits so far,
 // it calls the settings' first callback for each contact and the second when it is done.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // A function in the GUI::CGlobalMapComposition unit: fn_7100b2b4a0 fades out the sound it still holds at
 // +0x720 (fn_7100105a80 with 0.2 and 0) and keeps the handle of the one it starts for the state key at
-// 0x71729f0240 (fn_7100fc9d78 returns it). Names and layouts are placeholders.
+// 0x71729f0240 (fn_7100fc9d78 returns it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "base/snd/SoundSlot.h"

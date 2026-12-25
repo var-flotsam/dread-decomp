@@ -1,6 +1,6 @@
 // Unit 1448 (tools/tu_map.py): moves a grapple pose towards a target one, copying its two integer fields and
-// stepping each of its three floats towards the target's by at most the tunable's rate times dt. Names and
-// layouts are placeholders.
+// stepping each of its three floats towards the target's by at most the tunable's rate times dt.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusGrappleMovementState.h"
 #include "types.h"
 

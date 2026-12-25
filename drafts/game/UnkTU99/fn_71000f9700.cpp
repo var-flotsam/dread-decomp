@@ -1,5 +1,6 @@
 // The sound system of unit 99 (base::snd::CSoundSystemATK): stops the idle voices and releases the
-// files. Names and layouts are placeholders.
+// files.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

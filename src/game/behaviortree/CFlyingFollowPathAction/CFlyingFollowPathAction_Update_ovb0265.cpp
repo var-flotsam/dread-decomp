@@ -3,7 +3,7 @@
 // limit (+0x13d8 while +0x73 is set, else +0x113c) has run out stops the action (vf_0x78). While the owner's
 // character class (+0x220) is on a track and +0x71 is set, the track change is requested once (+0x50 tells
 // whether the track is the action's); then the state (2 or 6) follows the navigation's (+0x298) path record.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,7 @@
 // Unit 2666 (Lua bindings): reads the two user-data flags from the table argument and stores them
 // in the "USER_DATA" section of the user-data blackboard (unless it is locked). The inverse of
-// fn_71010798e0. Names and layouts are placeholders.
+// fn_71010798e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"

@@ -1,6 +1,6 @@
 // ICharClassFXCreateAndLinkEvent (unit 1883): its reflected member fields, each with its default and
-// range; the path's accepted extensions are those of two resource types. Names and layouts are
-// placeholders.
+// range; the path's accepted extensions are those of two resource types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

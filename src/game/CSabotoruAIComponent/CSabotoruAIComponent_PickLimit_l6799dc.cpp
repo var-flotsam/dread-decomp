@@ -1,6 +1,7 @@
 // CSabotoruAIComponent's unit: fn_71006799dc takes the two limits of kind 2 (fn_71010fc864), runs the
 // path follower's side search toward one of them and stores as the target the limit the movement is not
-// already at (or, at neither, the one its flags pick). Names and layouts are placeholders.
+// already at (or, at neither, the one its flags pick).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

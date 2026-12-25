@@ -1,6 +1,7 @@
 // Unregisters the object stored under a string id: finds the record with that id, detaches its
 // object from a global tracker, removes the record (the last one takes its place), drops the
 // object from a pointer list and hands it to a lazily created manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

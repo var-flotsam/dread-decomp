@@ -1,5 +1,6 @@
 // Unit 2578 (no reflected class): appends an id to the sound-id manager's list at +0xb0 unless it is still playing
-// or listed already, loading it first when needed. Names and layouts are placeholders.
+// or listed already, loading it first when needed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkLinkedList.h"

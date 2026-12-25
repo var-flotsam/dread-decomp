@@ -1,6 +1,6 @@
 // Unit 2568: drops one use of the smart-link group registered under a key and, when that was the last
-// one, removes the matching entry from the manager's list of counted resources. Names and layouts are
-// placeholders.
+// one, removes the matching entry from the manager's list of counted resources.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkLinkedList.h"

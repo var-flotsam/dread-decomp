@@ -1,5 +1,6 @@
 // Copy constructor of a CDamageSourceFactor-unit object (vtable 0x7101a7e198): the vtable, then
-// the word at +0x8, then the 23 floats from +0x10 copied as a block. Names and layouts are placeholders.
+// the word at +0x8, then the 23 floats from +0x10 copied as a block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/CDamageSourceFactor.h"

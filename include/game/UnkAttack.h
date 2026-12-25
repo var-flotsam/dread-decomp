@@ -6,6 +6,7 @@
 // (+0x18). The subclass views derive from it and pad from +0x20 (CAttack itself has a field there),
 // so they cannot derive from CAttack directly.
 // fn_71003609b8 is defined in src/game/CAttack/fn_71003609b8.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/CAttack.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,6 @@
 // CSamusCrouchMovementState::CParams unit: moves the crouch target toward its stored offset, scaled by
 // how far the actor is along its crouch-reposition track (or fully when there is none).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"

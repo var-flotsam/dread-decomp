@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit: updates the second phased blend (+0x14d00 to +0x14d10): its timer runs down outside
 // cutscenes, the blend moves to its phase's own value, and when the phase may change, the next one is picked and
-// the timer drawn again; the animation then gets the blend. Names and layouts are placeholders.
+// the timer drawn again; the animation then gets the blend.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "game/CScorpiusAIComponentLayout.h"

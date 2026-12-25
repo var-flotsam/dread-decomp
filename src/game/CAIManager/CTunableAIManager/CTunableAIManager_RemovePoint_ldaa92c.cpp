@@ -1,5 +1,6 @@
 // CAIManager::CTunableAIManager: removes the point with the given name from the point list stored
-// under a key, if both are there. Names and layouts are placeholders.
+// under a key, if both are there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAIManager/CTunableAIManager.h"

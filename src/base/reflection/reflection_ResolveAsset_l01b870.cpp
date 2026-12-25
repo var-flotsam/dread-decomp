@@ -1,6 +1,7 @@
 // Unit 25: resolves an AssetID through an asset path table (base/core/AssetTypePaths.h): the one the
 // table names for it without a search or, when that is empty, the one a search finds, which starts from
 // `base_path`'s folder too.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

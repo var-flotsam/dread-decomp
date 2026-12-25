@@ -1,7 +1,8 @@
 // base::res::CRes's unit (tools/tu_map.py): loads the resource's object through the registry
 // (g_unk_7101d4b5a0, created on first use), as CCurveResource's load does: the kind (by the path's
 // extension, else the request's) picks the alignment, and on success the object's data (vf_0x30) is
-// kept at 0x68. Returns whether it loaded. Names and layouts are placeholders.
+// kept at 0x68. Returns whether it loaded.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CAnimationResource.h"

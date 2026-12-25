@@ -1,5 +1,6 @@
 // Copy-assignment of a record holding three 4-float values (two identical copies): copies field
 // by field, the 4-float values through their out-of-line assignment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

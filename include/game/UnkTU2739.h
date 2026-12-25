@@ -2,7 +2,7 @@
 
 // UnkTU2739: functions of this translation unit that other files call (tools/tu_map.py unit 2739,
 // 0x71011a7f34-0x71011abbd0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

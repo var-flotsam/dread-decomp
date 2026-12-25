@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent unit (665): the damage handler. In the ultimate grab's test mode it starts that attack
 // (+0x150d0) unless one is running; it soaks hits while shielded, else scales and caps the damage and may start the
-// stage change. Names are placeholders.
+// stage change.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

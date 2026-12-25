@@ -2,7 +2,8 @@
 
 // CTunableMenuHelperClass: the tunable menu's item and functions of this translation unit that other files use
 // (tools/tu_map.py unit 1637, 0x7100add18c-0x7100adefa0). One declaration per function: include this instead of
-// declaring one. Names and layouts are placeholders.
+// declaring one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -4,6 +4,7 @@
 // (fn_7100218a2c, fn_7100218b04). The deleting one frees through __builtin_operator_delete, so
 // the stores emptying the list are dropped. fn_71010cf1e8 is the same for another object. Called
 // only through the vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

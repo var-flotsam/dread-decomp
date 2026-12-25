@@ -1,7 +1,8 @@
 // CAnimationComponent's unit (tools/tu_map.py): resets the component from its character class
 // (CCharClassAnimationComponent, +0x10): clears its lists, takes the class's default action names and,
 // when it has tracks, requests the class's start action (or the default one) on the main track; a
-// request that is taken clears a flag of the owner's +0x218 object. Names and layouts are placeholders.
+// request that is taken clears a flag of the owner's +0x218 object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

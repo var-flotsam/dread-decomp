@@ -1,6 +1,6 @@
 // game::logic::collision::CBroadphaseObject's unit: keeps the current 16-value transform (+0x6c) as the
-// previous one (+0xac), takes the new one and lets the object update (vf_0x38). Names and layouts are
-// placeholders.
+// previous one (+0xac), takes the new one and lets the object update (vf_0x38).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBroadphaseXformObject {

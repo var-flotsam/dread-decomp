@@ -1,7 +1,7 @@
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py unit 1158): fn_7100741008 goes over the
 // swarm's groups (the array at +0x1a8, fn_71007410a4 gives group i); for every group with members, it
 // sets the flag of each entry of its list in the array at +0x140 (fn_7100738c9c, fn_7100d35a98).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "types.h"

@@ -1,6 +1,6 @@
-// msapi::material::SAlpha's unit (tools/tu_map.py unit 229): after the uniform locations are found,
-// picks for each of ten uniforms of stages 0 and 1 the four-float value block bound
-// to it and copies its values. Names and layouts are placeholders.
+// msapi::material::SAlpha's unit (tools/tu_map.py unit 229): after the uniform locations are found, picks for each of
+// ten uniforms of stages 0 and 1 the four-float value block bound to it and copies its values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "game/UnkTU194.h"

@@ -1,5 +1,6 @@
 // Unit 356: pulls a path taut through a list of portals (the funnel algorithm) and marks the portals whose
-// point the path turns at. Names and layouts are placeholders.
+// point the path turns at.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkTU376.h"

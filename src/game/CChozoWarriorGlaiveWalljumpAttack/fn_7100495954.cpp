@@ -2,6 +2,7 @@
 // CChozoWarriorAIComponent whose class data (+0x10) is a CCharClassChozoWarriorAIComponent with
 // its flag at +0x7f8 set, returns it only if the byte at +0x14999 of the component is set (else
 // 0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

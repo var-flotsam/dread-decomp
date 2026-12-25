@@ -1,5 +1,6 @@
 // Unit 92 (the listing of a reflected object's values): steps the listing on, descending into the current
-// value's next child and popping exhausted entries. Names and layouts are placeholders.
+// value's next child and popping exhausted entries.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCompared_0x18.h"

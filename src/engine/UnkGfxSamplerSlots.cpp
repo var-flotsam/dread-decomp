@@ -2,8 +2,8 @@
 // 0x7100162a48): a pool of 2048 texture records with their descriptor ids, the texture and sampler
 // pools, and three groups of 16 sampler slots (include/game/UnkGraphicsState.h's g_unk_716e2a9730)
 // whose setters keep the requested value, map it to the NVN value and mark the slot dirty.
-// fn_710015f100 and fn_7100161520 run during the device set-up (fn_71001587f0). Names and layouts
-// are placeholders.
+// fn_710015f100 and fn_7100161520 run during the device set-up (fn_71001587f0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkGfxTexture.h"
 #include "game/UnkGfxHeap.h"
 #include "game/UnkGraphicsState.h"

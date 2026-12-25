@@ -1,6 +1,7 @@
 // Unit 2730: outside the editor and viewer modes, passes the id of the actor's name to
 // fn_710119780c; then fn_7100e010a0 on the game manager, and each listener (+0x30, +0x38 of them)
-// is called with the actor and the event 1. Names and layouts are placeholders.
+// is called with the actor and the event 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

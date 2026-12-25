@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 958: whether the edge of the central unit's tracked shape runs between the player and a
 // position, taken 50 units to each side of it (the player inside and a side outside, or the reverse).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

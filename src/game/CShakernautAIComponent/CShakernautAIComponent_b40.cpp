@@ -3,7 +3,8 @@
 // repeated actions that is active, its interval timer: when that reaches the interval of the tuning
 // (+0x146f0 of the owner's AI component, when that is a CShakernautAIComponent) it tries the action
 // (fn_71006ae480) and counts it, stopping after the tuning's count (or at once when it failed). Ends with
-// fn_71006ae820. Names and layouts are placeholders.
+// fn_71006ae820.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CShakernautAIComponent.h"

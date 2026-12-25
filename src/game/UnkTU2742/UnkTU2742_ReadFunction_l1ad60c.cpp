@@ -1,6 +1,7 @@
 // Unit 2742 (CCharClassComponent's unit): reads one of a character class component's functions
 // (game/ComponentFunction.h) from the class file: its name, its two flags and its parameters, then builds the
 // message it sends: one argument per parameter that is not a reference, and a copy of the parameter stream.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkHashStream.h"

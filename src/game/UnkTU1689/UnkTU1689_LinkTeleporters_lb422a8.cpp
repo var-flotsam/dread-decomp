@@ -1,6 +1,6 @@
 // Unit 1689 (GUI::CMapMenuController's): walks the markers the map data keeps under each area and, for every
 // teleporter marker among them, adds the marker of its other end to the area it leads to.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -5,7 +5,8 @@
 // spawning loop (fn_710065f4a8) and init loop (fn_710065f690). The init-loop spawn (fn_710066036c):
 // clears +0x258 and, when the actor has its control object (+0x280), creates the effect through the
 // model manager, places it at the actor's position and angles, enables it and hands it to the control
-// with the unit's entry table g_unk_71726fd110. Names and layouts are placeholders.
+// with the unit's entry table g_unk_71726fd110.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

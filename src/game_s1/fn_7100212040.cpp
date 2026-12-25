@@ -1,5 +1,6 @@
 // Rebuilds the quantised bounds of an object: after the base update, reads its minimum and
 // maximum corner through two virtual getters and stores each component times ten as an int.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBounded.h"
 #include "game/UnkTU307.h"
 #include "game/UnkXformNode.h"

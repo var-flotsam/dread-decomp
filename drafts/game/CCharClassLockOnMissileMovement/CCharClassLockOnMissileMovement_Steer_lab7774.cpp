@@ -1,6 +1,6 @@
 // CCharClassLockOnMissileMovement unit: one step of a missile along its path of points: pulls the position back to
-// the current segment and turns the velocity towards the next point, with a sideways swing. Names and layouts are
-// placeholders.
+// the current segment and turns the velocity towards the next point, with a sideways swing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,6 @@
 // CTunableProgressStatManager unit: stores one of the three counters under its name in the game manager's blackboard, if the
-// blackboard already has that name and is not locked. Names and layouts are placeholders.
+// blackboard already has that name and is not locked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

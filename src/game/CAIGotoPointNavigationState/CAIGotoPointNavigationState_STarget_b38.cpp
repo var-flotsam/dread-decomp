@@ -1,5 +1,6 @@
 // Callbacks that take a reflected target value: when the value at +0x120 holds a
 // CAIGotoPointNavigationState::STarget, call the bound delegate with it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

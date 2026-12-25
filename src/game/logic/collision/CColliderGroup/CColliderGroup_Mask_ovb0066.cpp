@@ -2,7 +2,8 @@
 // from its children (slot 0x58) and reported to the owner at +0x30 (fn_7100d5c888), and its bounds,
 // grown over the enabled children that answer slot 0x58 (each refreshed through slot 0x98 first when
 // its flag at +0x60 is set). The children are an inline list at +0x124 (a u32 count followed
-// directly by the pointers). Names and layouts are placeholders.
+// directly by the pointers).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2510.h"
 #include "types.h"
 

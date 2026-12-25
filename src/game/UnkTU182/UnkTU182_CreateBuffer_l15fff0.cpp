@@ -1,7 +1,7 @@
 // Unit 182 (the device layer's texture records, as src/engine/UnkGfxSamplerSlots.cpp): creates a
 // format 0x37 texture of the given size in the next free record, its rows padded to the device's
-// alignment (device info 0x38), and registers it with a free descriptor id. Names and layouts are
-// placeholders.
+// alignment (device info 0x38), and registers it with a free descriptor id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkGfxTexture.h"
 #include "game/UnkGfxHeap.h"
 #include "game/UnkTU170.h"

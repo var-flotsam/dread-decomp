@@ -1,5 +1,6 @@
 // GUI::IDisplayObjectTrack unit: samples a string track at a time, finding the last key at or before the time by
-// binary search; strings are not interpolated, so it answers that key's text. Names and layouts are placeholders.
+// binary search; strings are not interpolated, so it answers that key's text.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/UnkStringTrack.h"
 #include "types.h"
 

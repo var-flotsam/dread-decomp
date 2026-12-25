@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py): raises the flag at +0x14b79 and, when the
 // owner (+0x30) has a timeline (+0x2e8), sets the id g_unk_71016497f0 to the all-flags mask.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"

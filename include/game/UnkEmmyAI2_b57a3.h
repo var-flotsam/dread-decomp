@@ -1,8 +1,8 @@
 #pragma once
 
 // The E.M.M.I. AI component as the CEmmyAIComponent unit's state functions see it (tools/tu_map.py unit 811):
-// fn_71005590fc and fn_710054095c. Only the members those touch are spelled out. Names and layout are
-// placeholders.
+// fn_71005590fc and fn_710054095c. Only the members those touch are spelled out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEmmyOwner2_b57a3 {

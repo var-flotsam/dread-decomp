@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit: a cutscene timeline has changed state. When the first linked cutscene ends the stage
 // is entered; when the second does the stage is left, two model parts are swapped, the two husks become breakable
-// and the owner and Samus go to their landmarks. Names and layouts are placeholders.
+// and the owner and Samus go to their landmarks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

@@ -1,6 +1,6 @@
 // Unit 93: the text writer for a string id: converts the typed value to a base::global::CStrId
 // and copies its text into the writer's buffer; false when the value does not convert.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CStrId.h"

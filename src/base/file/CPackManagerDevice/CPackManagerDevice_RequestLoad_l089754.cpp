@@ -1,5 +1,6 @@
-// base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66): puts a load request in the next slot of the
-// pack sets object's request ring, over the oldest one when the ring is full. Names and layouts are placeholders.
+// base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66): puts a load request in the next slot of the pack
+// sets object's request ring, over the oldest one when the ring is full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"

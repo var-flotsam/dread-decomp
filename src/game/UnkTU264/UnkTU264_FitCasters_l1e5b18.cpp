@@ -1,6 +1,7 @@
-// Unit 264: fits the vector light pass around a focus point. Takes a basis from the light's direction, gathers
-// the casters, bounds a fixed box around the focus in that basis, and gives the light's position, depth range
-// and extents. Names and layouts are placeholders.
+// Unit 264: fits the vector light pass around a focus point. Takes a basis from the light's direction, gathers the
+// casters, bounds a fixed box around the focus in that basis, and gives the light's position, depth range and
+// extents.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "base/global/CRntVector.h"

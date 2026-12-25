@@ -1,6 +1,7 @@
 // CAbility unit (tools/tu_map.py, the name from reflection): true when the ability's item id (+0x20 of
 // the object at +0xc8) is empty, else when the owner's inventory (+0x270 of +0x30 of the object at +0xc0)
-// holds more than none of it (fn_7101142928). Names and layouts are placeholders.
+// holds more than none of it (fn_7101142928).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"

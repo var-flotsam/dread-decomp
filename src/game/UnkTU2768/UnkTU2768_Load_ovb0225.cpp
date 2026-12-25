@@ -1,5 +1,6 @@
 // Unit 2768 (no reliable name; src/game/UnkUserDataOwner.cpp): the user data owner's other ways of starting a
-// load, and the completion check they all end in. Names and layouts are placeholders.
+// load, and the completion check they all end in.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

@@ -1,5 +1,6 @@
 // Unit 7: frees every entry of a global table (its data, then the entry), the table's storage and a
-// buffer of the object. Names and layouts are placeholders.
+// buffer of the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU9.h"
 #include "types.h"
 

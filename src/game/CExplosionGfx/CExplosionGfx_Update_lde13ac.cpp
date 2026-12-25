@@ -1,5 +1,6 @@
 // CExplosionGfx (tools/tu_map.py unit 2552): fn_7100de13ac, the per-frame update of a queued explosion,
-// spawning each delayed burst once its time has come. Names and layouts are placeholders.
+// spawning each delayed burst once its time has come.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/math/Matrix44.h"

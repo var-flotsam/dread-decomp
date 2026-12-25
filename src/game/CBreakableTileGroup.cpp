@@ -4,6 +4,7 @@
 // names and layouts here are placeholders.
 // Holds fn_7100c9e2a8 (whether a tile may respawn), fn_7100c9e6ac (a tile's state change) and
 // fn_7100ca2978 (the tiles a shape touches).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"

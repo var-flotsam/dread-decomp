@@ -1,6 +1,6 @@
 // CGoliathXBurstProjectionBombMovement unit (tools/tu_map.py, the name from reflection): keeps a weak
 // handle to `target` (fn_7100d78378), or none when there is no target. Same shape as fn_710097a58c.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

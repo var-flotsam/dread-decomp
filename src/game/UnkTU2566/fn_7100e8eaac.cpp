@@ -1,6 +1,6 @@
 // CTunableMinimapManager's unit (2566): creates the minimap's scene objects: the camera, the two draw-pass
 // objects (with the map's material) and the "MINIMAP" model, each added to its render layer.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

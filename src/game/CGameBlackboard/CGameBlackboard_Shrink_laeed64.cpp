@@ -1,6 +1,6 @@
 // CGameBlackboard's unit (1647): shrinks a dictionary of keyed string-id tables, keyed by string id, to
-// its count: the tables are moved and destroyed, the ids copied and released. Names and layouts are
-// placeholders.
+// its count: the tables are moved and destroyed, the ids copied and released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkKeyedStrIds.h"

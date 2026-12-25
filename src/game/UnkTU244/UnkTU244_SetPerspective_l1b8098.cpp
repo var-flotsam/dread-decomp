@@ -1,5 +1,6 @@
 // Unit 244: sets a view's perspective (field of view, near and far planes), resets its axes to look
-// down -z and caches the half-angle terms. Names and layouts are placeholders.
+// down -z and caches the half-angle terms.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

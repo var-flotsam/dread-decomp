@@ -1,5 +1,6 @@
 // CEmmyAIComponent's unit: starts the stagger animation track of the owner's class (+0x220) for a stagger kind
-// (0..4), or records the request while the owner is blocked. Names and layouts are placeholders.
+// (0..4), or records the request while the owner is blocked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CEnemyMovement.h"

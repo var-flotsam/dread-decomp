@@ -4,7 +4,8 @@
 // current (+0x74, +0x68) and start (+0x44, +0x38) slots, then the base step (fn_71010ed98c); a pending
 // camera id (+0x1d8) goes to the game manager (fn_7100e038b0) and, while the timer at +0x1ec runs, the
 // blend is reset and the shared settings at +0x1f8 are handed over with a reference (as
-// CCharClassSetSlomoCustomEvent_Execute.cpp). Names and layouts are placeholders.
+// CCharClassSetSlomoCustomEvent_Execute.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"

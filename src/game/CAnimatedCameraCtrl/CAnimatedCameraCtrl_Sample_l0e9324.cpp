@@ -1,6 +1,7 @@
 // CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): the per-frame update. Takes the view from the animation at
 // the current time, placed by the target's offset and the owner's transform, then blends out to the next camera near
-// the end, or in from the view held at the start. Names and layouts are placeholders.
+// the end, or in from the view held at the start.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // CAutoolGoToRepairPointAction's unit: advances the action's state machine, sending the owner's animation
-// component the pending action on the way from state 1. Names and layouts are placeholders.
+// component the pending action on the way from state 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/UnkActionSend.h"
 #include "types.h"

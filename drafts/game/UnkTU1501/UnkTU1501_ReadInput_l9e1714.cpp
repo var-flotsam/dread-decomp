@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit): reads the player's input for this frame: the stick (or the forced direction) and
 // the button events since the last one, then sets where the body wants to go, how fast it runs there and whether a
-// jump starts. Names and layouts are placeholders.
+// jump starts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

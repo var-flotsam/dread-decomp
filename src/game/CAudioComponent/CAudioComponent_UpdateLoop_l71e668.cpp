@@ -1,6 +1,7 @@
 // CAudioComponent unit (tools/tu_map.py): updates one of the component's sound entries for a frame: keeps a
 // playing sound in range, visible and at its level, or counts down to playing it again, then links the
-// playing sound to the preset record that made it. Names and layouts are placeholders.
+// playing sound to the preset record that made it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

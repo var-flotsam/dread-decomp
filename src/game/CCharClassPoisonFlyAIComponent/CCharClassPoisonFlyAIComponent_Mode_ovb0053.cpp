@@ -1,7 +1,8 @@
 // CCharClassPoisonFlyAIComponent's unit (tools/tu_map.py): fn_71006386cc picks a mode for an actor:
 // while its frost-bite component (+0x2c8) is frozen (fn_71007f9f20) and not thawing (fn_71007f9fd0)
 // the stored mode at +0x15c; otherwise 2 when the animation component (+0x220) plays
-// CCharClassAllowCrazyTrack (fn_710117b348), else 1. Names and layouts are placeholders.
+// CCharClassAllowCrazyTrack (fn_710117b348), else 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAnimationComponent.h"

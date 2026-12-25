@@ -1,7 +1,7 @@
 // CCharClassPlayEnvironmentStreamEvent's unit (tools/tu_map.py): playing the event. A sound
 // description (group 5) takes the event's stream path (+0x10), volume (+0xc), loop flag (+0x18) and
-// the word at +0x1c, and goes to the sound system (g_unk_7101d4d820, fn_7100108620). Names and
-// layouts are placeholders.
+// the word at +0x1c, and goes to the sound system (g_unk_7101d4d820, fn_7100108620).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

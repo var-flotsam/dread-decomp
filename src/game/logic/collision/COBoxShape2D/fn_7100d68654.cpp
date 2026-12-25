@@ -1,6 +1,7 @@
 // game::logic::collision::COBoxShape2D (tools/tu_map.py unit 2516): the shape's bounds in the world: its
 // oriented box (+0xa8) placed by a transform as fn_7100d685c0 does, its 2D bounds (fn_7100110550), at the
-// transform's depth for both corners. Names and layouts are placeholders.
+// transform's depth for both corners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkOBoxPlacement.h"

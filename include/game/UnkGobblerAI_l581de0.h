@@ -1,8 +1,8 @@
 #pragma once
 
 // The gobbler AI component's layout as the unit at 0x7100581a48 uses it: the AI (owner at +0x30), the owner's
-// entity manager (+0x2a0), model (+0x228), transform (+0x38) and component slot (+0x398). Names and layouts are
-// placeholders.
+// entity manager (+0x2a0), model (+0x228), transform (+0x38) and component slot (+0x398).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "types.h"

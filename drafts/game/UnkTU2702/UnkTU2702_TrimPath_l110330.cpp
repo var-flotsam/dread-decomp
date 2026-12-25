@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): cuts an AI component's list of path segments from its tail until its length is
-// at most `limit`; the last segment cut into is shortened. Names and layouts are placeholders.
+// at most `limit`; the last segment cut into is shortened.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdKindKey.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"

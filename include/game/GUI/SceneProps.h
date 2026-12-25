@@ -3,6 +3,7 @@
 // GUI::SceneProp (inferred name; no reflection type, RTTI or string names it): an entity a GUI::CScene3D shows beside its
 // own, as the scene's update (fn_7100b7314c) and placement (fn_7100b73750) read it. The scene deletes its props with
 // their entities (fn_7100b72d44). No function was found that adds one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/LinkedList.h"
 #include "base/math/CVector.h"
 #include "types.h"

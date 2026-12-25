@@ -1,5 +1,6 @@
 // CDredhedDiveAttack's unit: whether the id the owner's animation component holds under the usual track
-// kind is one of the two dive ids. Names and layouts are placeholders.
+// kind is one of the two dive ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"

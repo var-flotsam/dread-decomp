@@ -1,7 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): the dash's update. State 2 waits for
 // the owner to rise to the band, then aims the commander at a point beside the target; state 3 steers toward
 // that point and, once the owner is low enough, faces the target, checks the attack's reach and aims the dash.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

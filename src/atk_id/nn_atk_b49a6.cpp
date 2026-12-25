@@ -1,6 +1,6 @@
 // nn::atk unit (tools/tu_map.py unit 2772): the first word of the pair of the ring node that matches `key`
 // (fn_710120b310, as in src/atk_id/nn_atk_b49a3.cpp), or null when no node matches or the key is null.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2772.h"
 #include "types.h"
 

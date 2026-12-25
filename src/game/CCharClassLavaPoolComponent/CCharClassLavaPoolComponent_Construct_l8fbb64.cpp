@@ -1,5 +1,6 @@
 // Unit CCharClassLavaPoolComponent: constructor of the lava pool component; runs the base constructor, sets the vtable,
-// clears its state and names it "Lava Pool". Names and layouts are placeholders.
+// clears its state and names it "Lava Pool".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "types.h"

@@ -5,6 +5,7 @@
 // hooks run after each part is read. The keys' strings are their getters' (base/reflection/
 // ReflectedAttributes.h names the shared ones); names and layouts are placeholders.
 // Holds fn_71002584a0 (CActorLayer::refl_InitClass's body).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_s7/UnkStaticInitS7.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"

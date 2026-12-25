@@ -1,8 +1,8 @@
 // CCharClassPopSetupEvent (unit 1831, fn_7100bcb03c) and CCharClassPushSetupEvent (unit 1832, fn_7100bcbb30):
 // unless the event's setup id (+0x10) is empty, hands the id and the flags at +0x18 and +0x19 to the
 // manager g_unk_7101d47360 (created on first use): pop through fn_7100eea334, push through fn_7100eea3fc,
-// as in src/game/CChangeSetupLogicAction/CChangeSetupLogicAction_Step_b53.cpp. Names and layouts are
-// placeholders.
+// as in src/game/CChangeSetupLogicAction/CChangeSetupLogicAction_Step_b53.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU0.h"

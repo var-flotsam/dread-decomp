@@ -6,6 +6,7 @@
 // placeholder names per element and key type (fn_71002b8e3c, fn_71000bc1b0, fn_71000cd4cc and their copies).
 // The iterator holds its position (index, element) and a pair that is empty, owns a copy, or refers to the
 // iterator's own index and element. The members' names are inferred.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

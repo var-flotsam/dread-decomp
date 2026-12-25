@@ -1,6 +1,7 @@
 // CHeatRoomComponent's unit (tools/tu_map.py unit 1538): while the player is inside, keeps the
 // "ThermalRoomEnter" sound playing and notes whether the environment knows the room's preset, then runs
-// the damage trigger's update. Names and layouts are placeholders.
+// the damage trigger's update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"

@@ -3,6 +3,7 @@
 // flag from the stats, and binds the accept (and, outside survival, quit) button to vf_0x48.
 // Class names come from reflection (GUI::CLabel, GUI::CSprite); names and layouts are
 // placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkGuiS7.h"
 
 using namespace unk_gui;

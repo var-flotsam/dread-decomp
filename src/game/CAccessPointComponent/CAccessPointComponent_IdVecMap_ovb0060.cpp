@@ -4,7 +4,8 @@
 // map of src/game/CAccessPointComponent/CAccessPointComponent_MapErase_A5_b74.cpp). The "set by key"
 // move slot (fn_7100a7534c) moves the given array into the found value with the array's move
 // assignment; the copying insert (fn_7100a75548) adds a node holding copies of the key and of the
-// array (base::UnkStrIdVec's copy constructor). Names and layouts are placeholders.
+// array (base::UnkStrIdVec's copy constructor).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

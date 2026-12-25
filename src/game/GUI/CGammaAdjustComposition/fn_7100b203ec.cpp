@@ -1,7 +1,7 @@
 // GUI::CGammaAdjustComposition's unit (tools/tu_map.py unit 1678): the composition's event handler: after
 // the base handler, on event kind 2 it shows "Back" and one of the two instruction texts by fn_7100deac24,
-// then places the slider's handle at the step for the current gamma and plays a sound. Names and layouts are
-// placeholders.
+// then places the slider's handle at the step for the current gamma and plays a sound.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

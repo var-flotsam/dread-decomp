@@ -1,6 +1,7 @@
 // media::CAtkSoundStream's unit (tools/tu_map.py, unit 318): starts the stream. It starts the
 // "AtkSoundStream Thread" (fn_710021b2ac), plays the stream's path as a group 1 sound, keeps the
-// handle at +0x248 and sets the playing sound's value to 0. Names and layouts are placeholders.
+// handle at +0x248 and sets the playing sound's value to 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkPlayingRef_ovb0074.h"
 #include "base/global/CFilePathStrId.h"

@@ -1,5 +1,6 @@
 // Unit 322 (no reliable name): growing the capacity of a vector of refcounted pointers; each element
-// is copied into the new array and the old one released. Names and layouts are placeholders.
+// is copied into the new array and the old one released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

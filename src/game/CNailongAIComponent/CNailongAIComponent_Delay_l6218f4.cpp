@@ -1,7 +1,7 @@
 // CNailongAIComponent's unit (tools/tu_map.py unit 937): after the base step (fn_7101106490) the timer at
 // +0x14840 restarts and a new delay (+0x148c0) is drawn from the range of the owner's Nailong AI component's
-// tunables: those at +0x146e8 for the attack at +0x146c8, those at +0x14780 for any other. Names and layouts
-// are placeholders.
+// tunables: those at +0x146e8 for the attack at +0x146c8, those at +0x14780 for any other.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/reflection/UnkClassGetters.h"

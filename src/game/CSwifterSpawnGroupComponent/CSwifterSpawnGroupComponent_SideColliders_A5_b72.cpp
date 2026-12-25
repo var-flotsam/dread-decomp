@@ -1,7 +1,8 @@
 // CSwifterSpawnGroupComponent unit (tools/tu_map.py, unit 1524): looks up the owner's collision component
 // (fn_710043acb4 on +0x30), finds its collider group named "Left" (side +0x420 == 1) or "Right"
 // (fn_710086406c) and clears the flag of every entry in the group's packed list (u32 count at +0x124,
-// pointers from +0x128) through fn_7100d35a98. Names are placeholders.
+// pointers from +0x128) through fn_7100d35a98.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CCollisionComponent.h"

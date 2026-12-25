@@ -1,6 +1,6 @@
 // CBillboardComponent unit (tools/tu_map.py unit 1152): moves up to the source group's pending count
 // of ready billboards (from the last one back) into another group, keeping each one where it is.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,7 @@
-// CChozoCommanderDropCameraCtrl (unit 1203): the camera's step. While the controller's progress (+0x2c) is below
-// 0.85 it frames the box around the active dropped items (fn_7100e2d4ec), whose corners move by at most 50 a step;
-// after, it blends from the view it had to that of the last camera in the chain. Names and layouts are placeholders.
+// CChozoCommanderDropCameraCtrl (unit 1203): the camera's step. While the controller's progress (+0x2c) is below 0.85
+// it frames the box around the active dropped items (fn_7100e2d4ec), whose corners move by at most 50 a step; after,
+// it blends from the view it had to that of the last camera in the chain.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

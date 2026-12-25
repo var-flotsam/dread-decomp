@@ -1,6 +1,6 @@
 // CGunComponent unit: advances the beam charge by `dt`, signalling the weapon when it reaches the start and the gun
-// when it is full; then, while the secondary charge is on, advances and fires the secondary weapon. Names and layouts
-// are placeholders.
+// when it is full; then, while the secondary charge is on, advances and fires the secondary weapon.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

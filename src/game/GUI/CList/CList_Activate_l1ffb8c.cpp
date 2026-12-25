@@ -1,7 +1,8 @@
 // GUI::CList unit: activating the list. Unless the event is already handled, hands it to the selected
 // entry (playing the selection sound when bDebugBehaviour is not set) and, if the entry leaves it unhandled,
 // sends the list's handlers a kind-0x11 event naming the entry and "ActivationButton"; then marks the
-// event handled. Names and layouts are placeholders.
+// event handled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

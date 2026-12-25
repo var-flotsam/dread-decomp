@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkIdListOwner: one definition for the 3 sources that each wrote it out. Name and layout are placeholders.
+// UnkIdListOwner: one definition for the 3 sources that each wrote it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkIdNodeList.h"

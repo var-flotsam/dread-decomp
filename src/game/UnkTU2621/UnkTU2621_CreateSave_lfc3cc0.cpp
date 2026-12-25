@@ -1,6 +1,7 @@
 // Unit 2621 (the save system): runs the command that creates a save slot. Makes the slot's directory and, once that
 // is written, gives the main menu's slot of that name a property bag (its id, its description and that it holds no
-// valid data) and an empty entry. Names and layouts are placeholders.
+// valid data) and an empty entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCompared_0x30.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkNoArg.h"

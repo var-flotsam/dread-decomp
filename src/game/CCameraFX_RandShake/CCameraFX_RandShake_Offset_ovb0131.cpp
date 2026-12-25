@@ -4,6 +4,7 @@
 // (field_0x68, field_0x74) is three random values in [-fDistance, fDistance] and one between fTwist and
 // its negation, each times the strength. fn_71010f27c0 resets and rolls it after the base reset
 // (fn_71010f3e94).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCameraFX_Shake.h"
 #include "game/UnkTU53.h"

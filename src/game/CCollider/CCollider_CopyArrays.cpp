@@ -1,7 +1,7 @@
 // game::logic::collision::CCollider unit (tools/tu_map.py, the name from reflection): the copy of an
 // array of arrays, the same code as fn_71006fb3f4 (unit 1115) with this unit's append
-// (fn_7100d43e70). Names and
-// layouts are placeholders.
+// (fn_7100d43e70).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

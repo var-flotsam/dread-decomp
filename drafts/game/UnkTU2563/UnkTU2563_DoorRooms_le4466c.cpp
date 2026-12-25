@@ -1,6 +1,6 @@
-// CMinimapData's unit (2563): for every door, records the heat and freeze rooms that hold a point 150 units out
-// from the middle of either of the door's two frames.
-// Names and layouts are placeholders.
+// CMinimapData's unit (2563): for every door, records the heat and freeze rooms that hold a point 150 units out from
+// the middle of either of the door's two frames.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"

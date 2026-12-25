@@ -1,6 +1,7 @@
 // lua_bind's unit (tools/tu_map.py): a script binding that finds an entity by name, takes its door-like
 // logic object (fn_710055b104), looks up the entry the second name names and hands it the two integer
-// arguments (fn_71006fa570). Names and layouts are placeholders.
+// arguments (fn_71006fa570).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

@@ -1,6 +1,7 @@
 // CWeightActivablePropComponent's unit: initialisation. Runs the base method, keeps the object at +0x10 when
 // it is a CCharClassWeightActivablePropComponent, binds two state callbacks and registers both states on the
-// state machine (+0x130). Names and layouts are placeholders.
+// state machine (+0x130).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"

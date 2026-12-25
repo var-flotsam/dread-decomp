@@ -1,6 +1,7 @@
 // The static initialiser of CEnvironmentSoundData's TU (unit 2604; helpers in game/UnkTUInit.h): the header,
 // the SSound and CEnvironmentSoundData classes, and the dictionary of sounds by string id with its iterator
-// value types. Names and layouts are placeholders.
+// value types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

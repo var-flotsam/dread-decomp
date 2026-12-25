@@ -1,5 +1,6 @@
 // Copies of fn_71002db4a0 (src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7101050570.
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementConstIterator::value_type, base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "../../../game_s7/UnkStatics_71002db4a0.h"
 #include "base/reflection/UnkClassGetters.h"

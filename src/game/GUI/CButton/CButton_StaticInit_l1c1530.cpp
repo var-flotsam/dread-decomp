@@ -1,6 +1,7 @@
 // GUI::CButton unit: the unit's static initialiser (game/UnkTUInit.h): the header data with two scales and a
 // flag, the GUI::CButton::TextAlign enum type with its converters to and from the integer type, the class
-// list entry and the name "Button". Names and layouts are placeholders.
+// list entry and the name "Button".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/GUI/CButton.h"

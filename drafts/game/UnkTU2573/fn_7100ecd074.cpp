@@ -1,6 +1,6 @@
 // Unit 2573: samples a followed object's position, derives its velocity over a time step and keeps the
 // largest velocity seen along the directions the owner asks for.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTU2573Vec3 {

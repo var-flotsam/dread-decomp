@@ -1,6 +1,7 @@
 // CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): starts the controller from a property bag: reads how the
 // camera blends in and out, takes the shot (or loads the one the path names), picks the animation for the side the
-// source faces and, when the controller is the current one, begins at once. Names and layouts are placeholders.
+// source faces and, when the controller is the current one, begins at once.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../../src/game_s7/PropertyBagS7.h"

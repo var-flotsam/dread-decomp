@@ -1,6 +1,6 @@
 // Unit 177 (the graphics state of game/UnkGraphicsState.h): applies a blend description as the current one,
 // unless the top of the blend stack locks it, pushing each changed value to NVN.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBlendStack.h"
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU172.h"

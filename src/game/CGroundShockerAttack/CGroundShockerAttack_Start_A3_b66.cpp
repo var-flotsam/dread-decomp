@@ -2,7 +2,8 @@
 // (fn_71003608ac) it sets the pair at +0x30 to (0, 1); when the owner tracks an object (+0x220) it
 // hooks the callback fn_71005a178c up to it (link at +0x40, as in
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp); then both values at +0x38 are
-// -1.0f. Names and layouts are placeholders.
+// -1.0f.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"

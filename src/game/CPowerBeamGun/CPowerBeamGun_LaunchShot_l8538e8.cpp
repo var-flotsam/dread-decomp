@@ -1,9 +1,10 @@
-// CPowerBeamGun's unit (tools/tu_map.py unit 1312): firing and launching one shot. Names and layouts are placeholders.
-// The launch takes a shot from the gun (slot 0x40), sets its place, direction, damage and start velocity, and hands it
-// to the shot manager with the sub-area it is in; a shot whose way from the gun is blocked loses a flag.
-// The fire, once the gun's slot 0x48 allows it, starts at the owner's position (or the point its component at +0x228
-// gives for the id table's string id at +0xd58), goes along the direction of the animation component's current bone
-// (fn_710034f54c), launches the shot and plays its sound (fn_7100ed6910, kind 4 for a charged shot).
+// CPowerBeamGun's unit (tools/tu_map.py unit 1312): firing and launching one shot. The launch takes a shot from the
+// gun (slot 0x40), sets its place, direction, damage and start velocity, and hands it to the shot manager with the
+// sub-area it is in; a shot whose way from the gun is blocked loses a flag. The fire, once the gun's slot 0x48 allows
+// it, starts at the owner's position (or the point its component at +0x228 gives for the id table's string id at
+// +0xd58), goes along the direction of the animation component's current bone (fn_710034f54c), launches the shot and
+// plays its sound (fn_7100ed6910, kind 4 for a charged shot).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

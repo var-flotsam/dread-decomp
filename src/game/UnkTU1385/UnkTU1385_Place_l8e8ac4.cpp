@@ -1,5 +1,6 @@
 // Unit 1385: places an attached object at its owner's (or the named model frame's) position, shifted by
-// an offset turned by the same rotation. Names and layouts are placeholders.
+// an offset turned by the same rotation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"

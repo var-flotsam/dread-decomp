@@ -2,6 +2,7 @@
 // angle held in the component (in radians at 0x28), passing the target's position (values at
 // 0x44, 0x54 and 0x64). When the action accepts, returns the (possibly adjusted) angle in radians,
 // otherwise 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

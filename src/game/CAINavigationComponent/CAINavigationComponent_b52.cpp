@@ -1,7 +1,8 @@
 // CAINavigationComponent unit (tools/tu_map.py unit 1113): the constructor and the destructor. After the base constructor
 // (fn_71010c4148) and the vtable: cleared fields, an empty string id at +0x50, and two bound callbacks
 // at +0x68 and +0x88 (vtable, the component, a member-function pointer: fn_71006f540c and fn_71006f549c
-// of CAINavigationComponent_b50.cpp, with a zero adjustment). Names and layouts are placeholders.
+// of CAINavigationComponent_b50.cpp, with a zero adjustment).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAINavigationComponent.h"
 #include "game/CAttackComponent.h"

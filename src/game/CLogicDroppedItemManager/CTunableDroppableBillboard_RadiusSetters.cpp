@@ -3,7 +3,8 @@
 // from the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) and, when the
 // dropped-item manager g_unk_71726eb3e8 exists, hands the squares of the tunable g_tunable_droppable_billboard's two
 // distances to its eight billboards (+0x48c of each; the first six get the first, the last two the
-// second). Each returns an empty result of kind 2. Names and layouts are placeholders.
+// second). Each returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CHydrogigaAIComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"

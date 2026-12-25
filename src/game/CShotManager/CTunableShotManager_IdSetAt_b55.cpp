@@ -1,8 +1,8 @@
 // Moving "set element at index" of reflected fixed arrays of string ids: the element is released
 // as a destructor would, then takes the value's id, which is left empty. CShotManager::
 // CTunableShotManager's unit (tools/tu_map.py unit 2576) has one over file-path ids (pool
-// g_file_path_pool), unit 2612 one over plain ids (g_string_pool). Names and layouts are
-// placeholders.
+// g_file_path_pool), unit 2612 one over plain ids (g_string_pool).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

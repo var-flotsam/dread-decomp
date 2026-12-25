@@ -1,6 +1,7 @@
 // CTimelineComponent's unit (1542): the component's constructor. After the component base it sets the
 // defaults, creates the track table with room for 16 tracks, the two queues with room for 100 entries
-// each, the listener lists and the timed list. Names and layouts are placeholders.
+// each, the listener lists and the timed list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

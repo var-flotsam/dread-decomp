@@ -6,6 +6,7 @@
 // offsets are those their reflection registers (fn_71002c717c and fn_71002c85d8 in src/reflection/registration_00.cpp),
 // the sizes their descriptors' (src/reflection/class_descriptors_00.cpp); the elements of the two arrays are those
 // their key-element pairs name (fn_71002c781c, fn_71002c8e88 there).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstddef>
 
 #include "base/global/CRntVector.h"

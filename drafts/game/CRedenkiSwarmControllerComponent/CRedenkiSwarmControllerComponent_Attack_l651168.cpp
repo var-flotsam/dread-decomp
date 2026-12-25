@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (977): the attack state's step. Every member still flying is moved along the
 // node path; one that gets to its end goes into formation (its offsets to its parts are stored), the first one that
-// gets to a node before that sends the swarm along the path instead. Names and layouts are placeholders.
+// gets to a node before that sends the swarm along the path instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCloneHelpers.h"

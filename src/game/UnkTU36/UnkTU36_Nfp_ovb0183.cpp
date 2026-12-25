@@ -2,7 +2,8 @@
 // (g_unk_7101a19948, run by fn_710002c1b0) and their helpers. Each handler waits for the worker's
 // answer event without blocking, reads the answer and either moves the machine on or clears the
 // request (its two slot-event arrays at +0xb8/+0xc0, the slot index at +0xb4 and the words at +0x44)
-// and goes back. Names and layouts are placeholders.
+// and goes back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"

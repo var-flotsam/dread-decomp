@@ -4,8 +4,8 @@
 // since its start, or, with bRestartnOnPush set, pushed: when the AI's (+0x240 of the owner, +0x18)
 // time since then (+0x113c, +0x13d8) is shorter than the time spent. Then the navigation (+0x298 of
 // the owner; given an updated path by fn_71003dc89c first when +0x3d is set) answers: running (2) while its path
-// (+0xb0) has a target of kind 2 (+0x10 kept) or kind 4 (+0x20 kept), failed (6) otherwise. Names and layouts are
-// placeholders.
+// (+0xb0) has a target of kind 2 (+0x10 kept) or kind 4 (+0x20 kept), failed (6) otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBatalloonKind_ovb0133 {

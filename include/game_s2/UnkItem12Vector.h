@@ -4,6 +4,7 @@
 // fn_71003ee274 and fn_71003ee494 share. It is CRntVector<T>::Insert written out: the append
 // path and the shifting path each compute the slot themselves (the append one with byte
 // arithmetic, which keeps the compiler from merging the two stores).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

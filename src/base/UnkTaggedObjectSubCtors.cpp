@@ -3,7 +3,8 @@
 // destroyed"): the vtable, the flags word (0xff09f000) and the live tag 0x600d600d, no counted
 // resource, the sub-object at +0x20 built from the argument (fn_710020c38c), the self pointer, the
 // flags' low bit and top byte (the class's kind), then the sub-object's mode (fn_710020c46c) and a
-// copy of its +0x108 into its +0x118. Names and layouts are placeholders.
+// copy of its +0x108 into its +0x118.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU125.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU128.h"

@@ -1,5 +1,6 @@
 // Unit 1127: for every handle in a list whose target is a door lock, tells the door (fn_71008d0740,
-// add = false, with the owner's key) and erases the handle from the list. Names and layouts are placeholders.
+// add = false, with the owner's key) and erases the handle from the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

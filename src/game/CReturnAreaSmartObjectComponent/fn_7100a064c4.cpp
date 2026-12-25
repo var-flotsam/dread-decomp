@@ -1,6 +1,7 @@
 // CReturnAreaSmartObjectComponent's unit (tools/tu_map.py, unit 1513): turns the glow (+0x18e8) of the
 // owner's model fully on, fading over the time (+0x28) of the player's +0x22b8 entry, or over 2.5 when
-// the player has none. Names and layouts are placeholders.
+// the player has none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManager.h"

@@ -1,6 +1,7 @@
 // Resource registry (unit 88): the full key a key names. A path the file registry already knows is kept;
 // a path with a directory keeps only its type; a bare name is looked up in the caller's path table, then in
-// the registry's list of tables and then in its own. Names and layouts are placeholders.
+// the registry's list of tables and then in its own.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkRegistry.h"
 #include "base/UnkResKey.h"
 #include "base/UnkStrIdPathPair.h"

@@ -1,6 +1,7 @@
 ﻿// CMissileMovement's unit (tools/tu_map.py unit 1618): a constructor over the projectile movement
 // (fn_7100ac2c5c): three empty string ids, an empty file path, cleared fields, the flag at +0x571
-// copied to +0x5f9, and the colour at +0x4d8 set. Names and layouts are placeholders.
+// copied to +0x5f9, and the colour at +0x4d8 set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

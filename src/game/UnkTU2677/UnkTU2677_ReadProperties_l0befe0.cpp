@@ -1,5 +1,6 @@
 // Unit 2677: copies the key/value pairs of a Lua table into a property bag (numbers as
-// floats or integers, strings, booleans). Names and layouts are placeholders.
+// floats or integers, strings, booleans).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"

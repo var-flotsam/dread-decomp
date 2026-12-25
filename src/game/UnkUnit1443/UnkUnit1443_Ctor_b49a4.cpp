@@ -1,7 +1,7 @@
 // Unit 1443 of tools/tu_map.py (0x710097061c-0x71009714bc, no name hint): the constructor over the
 // base of unit 1440 (fn_7100969000): the vtable, the member at +0x90 (its vtable, cleared flags and
 // runs, mode 3) and the flag at +0xcd. The same shape as unit 1441's (src/game/UnkUnit1441).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkTU1440.h"
 #include "types.h"

@@ -2,7 +2,7 @@
 // component (second argument), as CCooldownXBossFireBallMovement_Launch_A2_b70.cpp: zero damage value
 // (fn_71008c1538), a shared string id into +0xb8, flags, the unit's static string id into +0xa0, bit 26 of
 // the flags at +0xb4, mode 2, and a horizontal direction that is the sign of the owner's +0x40.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU794.h"

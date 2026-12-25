@@ -1,6 +1,6 @@
 // UnkTU2621 (tools/tu_map.py unit 2621): writes a blackboard into an in-memory file and saves its
 // contents through the save device at g_unk_71729f0020, once the user's save is mounted.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntFile.h"

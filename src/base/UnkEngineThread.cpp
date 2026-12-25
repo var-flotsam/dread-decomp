@@ -3,6 +3,7 @@
 // (the movie player's "MovieAudioStreamNx Thread", src/game/media/CMovieAudioStreamNx/fn_7100221534.cpp, and
 // the graphics system's "LoadingScreenThread", src/engine/UnkGraphicsSystem.cpp); the states are
 // 1 created, 2 released, 3 stopping and 4 destroyed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <atomic>
 

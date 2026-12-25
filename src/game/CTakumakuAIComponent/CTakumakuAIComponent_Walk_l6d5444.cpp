@@ -1,6 +1,6 @@
 // CTakumakuAIComponent unit: the per-frame update that, while the animation plays a push track and
-// allows flee walking, sends the "walk" action (unless the root motion moves too far). Names and
-// layouts are placeholders.
+// allows flee walking, sends the "walk" action (unless the root motion moves too far).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CName.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

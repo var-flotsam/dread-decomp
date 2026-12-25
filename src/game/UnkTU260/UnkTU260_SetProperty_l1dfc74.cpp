@@ -1,6 +1,7 @@
 // Unit 260 (render passes, no reliable name): sets one render property, chosen by its string-id hash, from
 // the value it points to: render-target state, flags kept in globals, and the owner's own settings (the
-// setter beside fn_71001e065c's query). Names and layouts are placeholders.
+// setter beside fn_71001e065c's query).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"

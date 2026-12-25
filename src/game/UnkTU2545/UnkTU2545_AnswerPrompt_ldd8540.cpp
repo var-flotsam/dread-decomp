@@ -1,6 +1,6 @@
 // Unit 2545 (tools/tu_map.py): starts the flow over, and its prompt step: until answered once, polls for
 // accept (state 1) or back (a confirmation pop-up, or state 7), else pulses the two prompt widgets.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkCountedArray.h"

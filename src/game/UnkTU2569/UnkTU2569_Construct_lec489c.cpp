@@ -1,5 +1,6 @@
 // Unit 2569: a record's constructor: its kind, two string ids copied from the arguments, and an empty
-// array of 32-byte entries (flags 0xf). Names and layouts are placeholders.
+// array of 32-byte entries (flags 0xf).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

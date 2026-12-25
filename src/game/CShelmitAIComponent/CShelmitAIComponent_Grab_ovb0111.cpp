@@ -8,8 +8,8 @@
 // (fn_71006ba90c): a value between the tuning's two values mapped from the owner's horizontal speed in the
 // tuning's speed range and signed by its facing (0 while the movement at +0x1f0 is stopped), not below 0,
 // written to slot 0 of the shape's slot table. The parameter copy (fn_71006bc2a0): the tuning's parameter
-// set at +0x648 while the owner's state (+0x1d0) has both low flag bits and the mode is not 1. Names and
-// layouts are placeholders.
+// set at +0x648 while the owner's state (+0x1d0) has both low flag bits and the mode is not 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"

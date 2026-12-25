@@ -1,6 +1,7 @@
 // CMagmaKraidPistonPlatformComponent's unit (tools/tu_map.py): a component's destructor: the vtable,
 // the listener at +0x2b8 (game_5821e4/CAttackDtor.h), four value holders from +0x240 down to +0xf0, the
-// member at +0x40, then the component destructor (fn_71010c4194). Names and layouts are placeholders.
+// member at +0x40, then the component destructor (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

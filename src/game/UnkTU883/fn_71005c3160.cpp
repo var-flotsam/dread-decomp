@@ -1,7 +1,8 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py): looks up the zipline rail entity "zipline_rail_hydrogiga_000"
 // in the game manager (fn_7100debbc8, kind g_unk_71727bebb8), sets its dead flag (fn_710091d5c0) and the
 // flag of both parts' objects (+0x149a8, +0x149b0; fn_7100898434); turning the flag off also forces both
-// objects' second flag on (fn_7100898498) and sets +0x149c0. Names and layouts are placeholders.
+// objects' second flag on (fn_7100898498) and sets +0x149c0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/UnkGameManager.h"

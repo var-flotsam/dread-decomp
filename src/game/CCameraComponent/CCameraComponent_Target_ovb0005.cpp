@@ -8,7 +8,8 @@
 // applying the logic camera a name gives (fn_7100df2404 of the game manager, then
 // fn_71010e5da4), also as a reflected function; the CAnimatedCameraCtrl entry under the id table's
 // id at +0x7c8 (fn_71010ea4fc); and the shutdown step that unregisters +0x280 and drops the entries
-// and their ids. Names and layouts are placeholders.
+// and their ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CChozoZombieXSpawnPointComponent (unit 1528): starts the spawn point. Creates its three models (the middle and
 // both ends of the ground it covers), finds that ground along the navigation mesh, places the models over it and
-// marks the collision edges under it, keeping the old marks for the reset. Names and layouts are placeholders.
+// marks the collision edges under it, keeping the old marks for the reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include <new>

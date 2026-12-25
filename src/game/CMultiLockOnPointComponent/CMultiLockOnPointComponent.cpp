@@ -1,7 +1,8 @@
 // Constructor (copy of fn_710077e428 in CProtoCentralUnitComponent.cpp): base constructor, vtable, the
 // container at +0x40 (base vtable, empty array with step 10 and flags 0xf, final vtable, allocator),
 // with the flag at +0x3d cleared first,
-// then the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// then the post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CActivatableByProjectileComponent.h"
 #include "game/CCentralUnitAIComponent.h"

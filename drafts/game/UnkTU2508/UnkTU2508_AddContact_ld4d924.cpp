@@ -1,6 +1,6 @@
 // Unit 2508: records a contact hit, first letting an optional filter callback veto it, and pushes the
 // tracked position out along the hit normal when the hit lies within the cast distance.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityShinespark.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"

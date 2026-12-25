@@ -1,6 +1,7 @@
 // Unit 1452 (tools/tu_map.py): tells the pullable grapple point, when there is one, about the owner and the flag at
 // +0xe0, then asks the state machine at +0x30 for state 1 (none is 4) and switches to it even if the machine is
-// busy. Names and layouts are placeholders.
+// busy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

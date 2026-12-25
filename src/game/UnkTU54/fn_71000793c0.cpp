@@ -1,5 +1,6 @@
 // Unit 54: the matrix of a translation followed by a rotation from three angles (the rotation is
-// identity when all angles are tiny). Names and layouts are placeholders.
+// identity when all angles are tiny).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

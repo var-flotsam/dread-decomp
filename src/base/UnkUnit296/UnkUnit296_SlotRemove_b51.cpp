@@ -1,6 +1,7 @@
 // From units 296 and 297 of tools/tu_map.py (0x710020f450-0x710020ffbc): pools of item pointers
 // with a count, where each item keeps its own slot index (or -1 when not in the pool). Removing
-// moves the last item into the freed slot. Names and layouts are placeholders.
+// moves the last item into the freed slot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 template <u32 IndexOffset>

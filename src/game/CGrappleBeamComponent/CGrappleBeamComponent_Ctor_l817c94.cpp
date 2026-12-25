@@ -1,7 +1,7 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): the component's constructor. After the base
 // constructor (fn_7100ac7224) it builds the state machine and its four states, three empty string ids, the
 // lightning slots sized from the beam's maximum length, and loads the lightning model (fn_7100817ffc).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CWeaponMovement.h"

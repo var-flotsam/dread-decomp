@@ -2,6 +2,7 @@
 // are destroyed, then each record (its arrays freed, its string id released). One container type
 // per record size (0xa8 and 0x80 bytes; their copy constructors are fn_7100e509a4 and
 // fn_7100e5190c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

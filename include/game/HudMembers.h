@@ -1,6 +1,7 @@
 #pragma once
 
 // What GUI::CHUD keeps beyond the engine's types (the names are inferred).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/DeferredSet.h"

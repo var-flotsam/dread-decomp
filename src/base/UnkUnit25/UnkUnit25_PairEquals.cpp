@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 25 (no class hint): two equality tests of 16-byte keys (two 64-bit words,
 // both compared). A first-word mismatch is the expected case (it lays the "false" return out first,
-// as in the original). Names are placeholders.
+// as in the original).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkKeyPair25 {

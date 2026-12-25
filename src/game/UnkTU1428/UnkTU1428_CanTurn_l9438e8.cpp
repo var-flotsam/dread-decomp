@@ -1,8 +1,8 @@
 // CMorphBallMovement's unit: whether the ball may do the action. With a target (+0x128 and its +0x10)
 // the angle between the vector at +0x154 and the y axis is taken; unless the base check fn_71010d1598
 // holds it must lie between a quarter and half a turn. No floor-slide-45 track on the owner's
-// animation component and neither of the player's states of fn_7100df5874 / fn_7100df5a4c. Names and
-// layouts are placeholders.
+// animation component and neither of the player's states of fn_7100df5874 / fn_7100df5a4c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // base::core::CBaseObject's unit (unit 29): reads one reflected field of an object from a file as the code of
 // the field's type says (bytes for numbers and vectors, a string for strings and enum names, the flag set's own
-// reader for flag sets) and sets the field. Names and layouts are placeholders.
+// reader for flag sets) and sets the field.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntFile.h"

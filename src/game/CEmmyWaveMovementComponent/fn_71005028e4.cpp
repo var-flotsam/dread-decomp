@@ -1,6 +1,7 @@
 // Per-frame step of the charge: sets the rate at +0x7c (as fn_7100502628 does), runs the two update
 // helpers, then moves the charge at +0x5dc toward the tunable's limit by 100 per second (via
 // fn_71005026d0, capped at the limit); nothing to do when the charge is already there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEmmyWaveMovementComponent.h"
 #include "game/CProjectileMovement.h"
 #include "game_s2/UnkChargeComponent.h"

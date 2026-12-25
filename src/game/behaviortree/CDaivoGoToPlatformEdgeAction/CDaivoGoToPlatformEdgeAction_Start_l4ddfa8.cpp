@@ -1,7 +1,8 @@
 // behaviortree::CDaivoGoToPlatformEdgeAction's unit: fn_71004ddfa8 sends the owner to an edge of the platform it
 // stands on. The edge is the one on the target's side; while the AI can't reach the target along the ground and
 // the target is higher up, it is the one on the side the target moved to. The navigation gets the edge
-// as a point target, facing outwards. Names and layouts are placeholders.
+// as a point target, facing outwards.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"

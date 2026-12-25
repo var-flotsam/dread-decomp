@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager unit: plays one of the manager's sound presets and, in mode 3, keeps
-// the handle (other modes fade the kept sounds out first). Names and layouts are placeholders.
+// the handle (other modes fade the kept sounds out first).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdint>
 
 #include "base/global/CFilePathStrId.h"

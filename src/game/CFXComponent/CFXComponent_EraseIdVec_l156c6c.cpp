@@ -1,7 +1,8 @@
 // CFXComponent's unit (2712): erases one element of an array of vectors of 16-byte entries (an 8-byte value
 // and a string id) with a string id per element alongside: the element is freed and the last one moved into
 // its place. Returns the element's slot. CTunableMinimapManager's fn_7100eb19d8 is the same with the id
-// first in each entry. Names and layouts are placeholders.
+// first in each entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

@@ -1,6 +1,6 @@
-// CPolygonCollection2D: whether a point lies in the collection's closed polygons. A ray from the point towards
-// (1, 1) is cut with every edge; which way the edge of the nearest crossing faces decides. A point on a corner is
-// inside. Names and layouts are placeholders.
+// CPolygonCollection2D: whether a point lies in the collection's closed polygons. A ray from the point towards (1, 1)
+// is cut with every edge; which way the edge of the nearest crossing faces decides. A point on a corner is inside.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

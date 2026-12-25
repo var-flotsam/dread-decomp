@@ -1,5 +1,5 @@
 // GUI::CLabel: positions the text lines of the label's selected page from the display state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

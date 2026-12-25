@@ -1,5 +1,6 @@
 // CGameBlackboard's unit (1647): the move assignment of the iterator value over a keyed collection of
-// (string id, keyed string-id table) pairs. Names and layouts are placeholders.
+// (string id, keyed string-id table) pairs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CStrId.h"

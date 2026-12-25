@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMinimapDrawList.h"
 
 // The unit's statics, which the compiler merged into one block (addressed from one base): the map

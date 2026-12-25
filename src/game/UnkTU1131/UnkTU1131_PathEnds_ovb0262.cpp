@@ -1,7 +1,8 @@
 // Unit 1131: whether the two path sequences of the owner (+0x12ab8 and +0x25540 into its object at
 // +0x18) both have a path, whose last nodes are more than 0.001 (squared distance) apart, and the node
 // the second sequence reaches (from its last entry, three back when there are more than two) is a
-// usable IPathNode: both links set and its flag at +0x64 true. Names and layouts are placeholders.
+// usable IPathNode: both links set and its flag at +0x64 true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

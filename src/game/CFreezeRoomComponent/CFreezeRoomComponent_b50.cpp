@@ -1,7 +1,8 @@
 // CFreezeRoomComponent (name from reflection): fn_7100a23a20 (and fn_7100a23220 below) runs the base step (fn_7100a46e78),
 // keeps the game manager's flag at +0x2441 at +0xc1c and makes the parameter set it picks (+0xc00
 // when set, +0xbe4 otherwise) the current one (+0xbc0), then refreshes (fn_7100a232d4,
-// fn_7100a238f4). Names and layouts are placeholders.
+// fn_7100a238f4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/CSoundSystem.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"

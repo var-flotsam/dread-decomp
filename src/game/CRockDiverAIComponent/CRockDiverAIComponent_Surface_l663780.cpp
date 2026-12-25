@@ -2,7 +2,7 @@
 // already in its dive action, sends it the dive request; then aims along the surface normal (the signed
 // angle between the owner's forward axis and the reversed normal, mapped from [-45, 45] degrees to [0, 1],
 // into the property bag) and spawns the dive effect just off the hit point, turned to the normal.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../game_s2/UnkSpitSend.h"

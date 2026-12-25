@@ -1,6 +1,6 @@
 // The static initialiser of CComponent's unit (helpers in game/UnkTUInit.h): the class, kept after the header,
-// and the dictionary of components by string id with its iterator value types. Names and layouts are
-// placeholders.
+// and the dictionary of components by string id with its iterator value types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // Unit 2689 (the player movement): turns the move stick's place into the action events a real stick would give:
 // each axis is pressed, held (with the raw action beside it) or let go against its last place, and MoveX is let go
-// once when the stick is no longer driven. Names and layouts are placeholders.
+// once when the stick is no longer driven.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/ActionInput.h"
 #include "game/UnkVec2.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // Unit 2568: clears the table at +0x62e30 of pairs of owned slot-pool owners (deleted and nulled) and
-// string ids (released) sharing one count; the arrays stay. Names and layouts are placeholders.
+// string ids (released) sharing one count; the arrays stay.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 using base::UnkStrIdMember;

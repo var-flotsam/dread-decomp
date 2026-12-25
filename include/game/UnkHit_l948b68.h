@@ -1,6 +1,7 @@
 #pragma once
 
-// What fn_7100948b68 (unit 1428) returns. Names and layouts are placeholders.
+// What fn_7100948b68 (unit 1428) returns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // CKraidBouncingCreaturesMovementComponent: its constructor (fn_7100605fe8). The base constructor
 // fn_7100ac2c5c, the vtable, a cleared flag at +0x571, the floats -1 and 1 at +0x5d8, cleared fields to
-// +0x600, then the class-entry pass of base::core::CBaseObject (fn_7100023854). Names and layouts are
-// placeholders.
+// +0x600, then the class-entry pass of base::core::CBaseObject (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CProjectileMovement.h"
 #include "types.h"

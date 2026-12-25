@@ -1,6 +1,7 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py unit 826): the pending start of the mine's move. It turns the
 // movement away from the surface the carrier is on and picks the launch velocity from the tunables, by whether the
-// carrier is on a floor, a ceiling or a wall. Names and layouts are placeholders.
+// carrier is on a floor, a ceiling or a wall.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"

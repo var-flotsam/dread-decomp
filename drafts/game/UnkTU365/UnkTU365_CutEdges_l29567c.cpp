@@ -1,7 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator's neighbours): for each edge of a polyline, tests the edge
 // (lengthened by 10 at both ends) against a navmesh shape, snaps each end to the end of a polygon edge it
 // touches, and adds the edge to a list unless an edge with the same ends is already there.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

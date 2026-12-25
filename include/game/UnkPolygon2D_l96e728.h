@@ -1,6 +1,7 @@
 #pragma once
 
-// A 2D polygon of unit 1442, open or closed, and its edge walk. Names and layouts are placeholders.
+// A 2D polygon of unit 1442, open or closed, and its edge walk.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"

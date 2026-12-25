@@ -1,6 +1,6 @@
 // CHyperBeamGun's unit: the beam's step while it fires. From the muzzle's place and direction it either traces
 // the thin beam's line, or hits whatever the wide beam's band covers, and moves the matching effect there.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkNoArg.h"

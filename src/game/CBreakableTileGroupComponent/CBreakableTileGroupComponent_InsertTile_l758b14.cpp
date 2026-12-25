@@ -1,6 +1,7 @@
 // CBreakableTileGroupComponent's unit: puts a new tile record in at an index and returns it. The position
 // (-1, -1) stands for the place below the last record, and an empty name for one made from the group's id and
-// the index. Names and layouts are placeholders.
+// the index.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

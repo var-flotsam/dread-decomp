@@ -1,5 +1,6 @@
 // CTunableAIManager unit: whether the point list stored under `key` in the manager's keyed table of named
-// points (+0xbc8) holds a point named `name`. Names and layouts are placeholders.
+// points (+0xbc8) holds a point named `name`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkManager_71726af468.h"

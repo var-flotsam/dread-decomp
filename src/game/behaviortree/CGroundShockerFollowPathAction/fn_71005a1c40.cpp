@@ -2,8 +2,8 @@
 // base start, with the owner's CBaseGroundShockerAIComponent and its navigation's
 // CCharClassAINavigationComponent, it keeps the path of the AI's target (+0x30, its index +0x38) and hands the
 // navigation a follow-path request (vtable g_unk_7101a264d0, kind 2): the path, speed 1, distances 50 and 9999,
-// the AI's node (+0x14678) when set and its direction (+0x1467c) when not zero. Names and layouts are
-// placeholders.
+// the AI's node (+0x14678) when set and its direction (+0x1467c) when not zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

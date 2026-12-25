@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (977): leads the swarm's path on from a group: moves the point the group
 // heads for back to where it is, drops the later points, lets the path run on backwards (fn_7100656f3c) and
-// then takes it to the target the way `mode` says. Names and layouts are placeholders.
+// then takes it to the target the way `mode` says.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,7 @@
 // Unit 1629: an answer for an entity in a mode. Mode 2 takes any link of its model, mode 1 a link to a door for
 // which fn_71008d0db4 answers yes; failing that, both take the model's query object in state 1 or 7. Any other
-// mode asks for an object in state 2 in that object's group. Names and layouts are placeholders.
+// mode asks for an object in state 2 in that object's group.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkQueryObj.h"

@@ -1,5 +1,6 @@
 // Sorts five entries in place (libc++ __sort5 shape: sort the first four, then insert the fifth)
 // and returns the number of swaps. Same ordering as fn_71010dde80.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkEntry_0x3c.h"
 #include "game/UnkInner_0x18.h"

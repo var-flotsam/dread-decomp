@@ -1,6 +1,7 @@
 // Unit 1441 of tools/tu_map.py: after the base fn_71009690a0, a message of kind 0 or 2 (+0x38) copies its four
 // optional values (two words at +0x8/+0x10, two 12-byte values at +0x18/+0x28) into +0x98..+0xc4, after clearing
-// all four first when `reset` is set. Names and layouts are placeholders.
+// all four first when `reset` is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU1440.h"
 #include "types.h"

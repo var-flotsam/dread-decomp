@@ -1,6 +1,7 @@
 // Unit 2200 (hint CCutSceneDef): sets a cutscene's frame step from its frame rate, refreshes it, then
 // gives the first actor entry named "samus" with no id yet the game's samus id, skeleton and default
-// animation. Names and layouts are placeholders.
+// animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CStrId.h"

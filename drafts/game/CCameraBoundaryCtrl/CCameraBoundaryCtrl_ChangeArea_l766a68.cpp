@@ -3,8 +3,8 @@
 // manager is following a named area already, the point the player (or its morph-ball camera track) is at
 // still lies in the area's polygons, the manager holds the switch, or the player is held by another actor;
 // otherwise the next sub-area is looked up and taken over, and the transition between the two names is
-// asked for. `left` is set when no next sub-area is found while one is current. Names and layouts are
-// placeholders.
+// asked for. `left` is set when no next sub-area is found while one is current.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // Unit 1134 (the track actions of CanAnimationTrackAcceptRequest): a track accepts a request by creating an
-// action instance of the action's class and starting it. Names and layouts are placeholders.
+// action instance of the action's class and starting it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

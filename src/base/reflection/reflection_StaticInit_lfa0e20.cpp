@@ -2,7 +2,7 @@
 // data, then registers CSubareaCharclassGroup, the iterator value types of
 // CRntVector<std::unique_ptr<CSubareaCharclassGroup>>, the vector type itself, a converter between
 // unique_ptr<CSubareaCharclassGroup> and CSubareaCharclassGroup*, and the "No Enemies" string id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

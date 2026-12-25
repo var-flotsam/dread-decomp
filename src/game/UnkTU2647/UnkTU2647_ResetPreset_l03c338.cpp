@@ -1,5 +1,5 @@
 // Unit 2647 (sound::CAudioPreset): replaces one preset of an array of presets with an empty one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU2647.h"

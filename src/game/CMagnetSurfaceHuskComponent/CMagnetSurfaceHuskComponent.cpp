@@ -1,7 +1,7 @@
 // Constructor of a component in the CMagnetSurfaceHuskComponent unit: the component base
 // constructor fn_71010c4148, cleared fields, the vtable (0x7101a831e0), the half-word at +0x50 set
 // to 1, the member at +0x58 (fn_7100925b38), then the post-construction virtual call (slot 3).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/UnkComponent.h"

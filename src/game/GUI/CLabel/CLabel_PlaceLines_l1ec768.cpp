@@ -1,6 +1,6 @@
 // GUI::CLabel (tools/tu_map.py unit 2752): places the label's laid-out lines and their glyphs for the current
-// frame, shows the lines of the current page and reveals their characters up to the label's limit. Names and
-// layouts are placeholders.
+// frame, shows the lines of the current page and reveals their characters up to the label's limit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

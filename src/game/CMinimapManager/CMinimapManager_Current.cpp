@@ -1,6 +1,7 @@
 // CMinimapManager unit: unless any of the first (+0xd64428) words of the table at +0xd64420 is
 // zero (or, for the second, one), passes on (fn_7100b42f58, fn_7100b42fa4) the object at +0x10 of
-// the entry at +0xd63f40, or null when there is no entry. Names and layouts are placeholders.
+// the entry at +0xd63f40, or null when there is no entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMinimapEntry {

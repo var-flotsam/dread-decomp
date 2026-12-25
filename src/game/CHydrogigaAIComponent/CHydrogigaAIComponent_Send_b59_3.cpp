@@ -2,7 +2,7 @@
 // collision container (+0x2a0), its sub-object at +0x220 and the collider named g_unk_71726eb440, sends
 // the sub-object a one under one of two ids (picked by the collider's flag at +0x6a) for two kinds (the
 // all-flags mask, then the empty one) and turns the collider off; finally clears +0x149c4.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"

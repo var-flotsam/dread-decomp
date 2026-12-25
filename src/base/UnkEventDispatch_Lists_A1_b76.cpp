@@ -2,7 +2,8 @@
 // each over one of the set's listener lists: fn_7100068b40 over the list at +0x50 (pass flag 0x20),
 // fn_7100068e08 over the list at +0xa0 (pass flag 0x10), and fn_7100068a40 over the list at +0x28 (pass
 // flag 4; with `exclusive`, listeners with 0x200 are skipped). The types repeat that file's layouts under
-// this file's own names. Names are placeholders.
+// this file's own names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEventDataA1 {

@@ -1,5 +1,5 @@
 // CAllowCoolShinesparkLogicAction's unit (tools/tu_map.py): the action's step, handing the player's CAbilityShinespark the action's two lists as bit masks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

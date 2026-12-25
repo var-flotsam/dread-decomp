@@ -1,6 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's death-by-escape reaction. It fades the music,
-// plays a sound, sets the rumble, starts a screen effect and plays the escape stream. Names and layouts are
-// placeholders.
+// plays a sound, sets the rumble, starts a screen effect and plays the escape stream.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"

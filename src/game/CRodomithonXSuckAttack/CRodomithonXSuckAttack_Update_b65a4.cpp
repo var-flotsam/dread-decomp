@@ -2,7 +2,8 @@
 // counts down by the step and moves to state 0 (fn_7100664724) when it runs out; in state 0 the timer
 // at +0x38 does the same and moves to state 1. Unless the byte at +0x121e of the owner's AI component
 // (+0x240 of the owner at +0x8) is set, it moves to state 2; then the base update (fn_71003609a8) runs
-// with the step. Names and layouts are placeholders.
+// with the step.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 

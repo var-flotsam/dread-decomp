@@ -4,7 +4,7 @@
 // the same string as the target's (as fn_7100362324, CAttack_SameIdNotify_A2_b68.cpp), and ask it (vf_0x40,
 // vf_0x48) or the target (vf_0x28, vf_0x30, offset by the acted-against actor's radius) for distances.
 // fn_71003627f8 builds the attack's animation id and fn_71003606c8 sets the preset and its hash.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"

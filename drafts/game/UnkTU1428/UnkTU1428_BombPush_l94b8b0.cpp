@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: a bomb's explosion pushes the ball. The ball is thrown away from the surface it
 // holds on to (up when it holds on to none), sideways when the bomb is off its centre; in slow motion the
 // pushes in a row are scaled one by one, and the first counts for more the further the ground is below.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 

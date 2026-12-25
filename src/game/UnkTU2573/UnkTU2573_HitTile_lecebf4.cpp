@@ -1,5 +1,6 @@
 // Unit 2573 (no reliable name): an attack hits a tile of a breakable group. The tile is hit or broken at once,
-// or recorded in the attack's list of hits. Names and layouts are placeholders.
+// or recorded in the attack's list of hits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cfloat>
 #include <cstdlib>
 

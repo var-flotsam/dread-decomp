@@ -1,5 +1,6 @@
 // Unit 2566 (minimap manager): removes the first string id equal to `id` from an array of ids,
-// moving the later ones down. Names and layouts are placeholders.
+// moving the later ones down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

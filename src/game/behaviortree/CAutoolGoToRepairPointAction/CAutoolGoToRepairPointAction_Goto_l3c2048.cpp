@@ -1,6 +1,7 @@
 // behaviortree::CAutoolGoToRepairPointAction's unit: when the owner's AI component is an autool's, sends the
 // owner's navigation (+0x298) a go-to-point request for the "v3WaypointPos" value, facing along the owner's
-// matrix and calling back into the action. Names and layouts are placeholders.
+// matrix and calling back into the action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

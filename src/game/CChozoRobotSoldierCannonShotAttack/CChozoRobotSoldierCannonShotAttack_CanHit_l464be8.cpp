@@ -1,6 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack's unit: picks the shot's aim point, builds the cannon's frame facing
 // it, sweeps a shape from behind the muzzle to the point and accepts the point when nothing but the
-// owner's target is in the way. Names and layouts are placeholders.
+// owner's target is in the way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -1,5 +1,6 @@
 // Copy constructor of a 16-slot table of path-id list pairs: default-constructs every slot,
 // then copy-constructs each one in place from the source (fn_710103a240).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

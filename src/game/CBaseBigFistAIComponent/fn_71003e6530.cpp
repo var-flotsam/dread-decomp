@@ -3,6 +3,7 @@
 // handing each point to fn_7100118b94 until a point lies further out than the limit, where the
 // run ends with a point on the limit line (and a last one level with the origin). The sign of the
 // direction's y picks the side. The unused first parameter is the owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU108.h"
 #include "game/UnkVec2.h"
 #include "types.h"

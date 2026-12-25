@@ -2,7 +2,7 @@
 // dialog composition exists (found under the root's menu, or loaded and set up), shows or hides the three
 // buttons at +0x2d8..+0x2e8 for the current input, resets the objectives list and the entries label,
 // focuses the objectives list and works out the page step; then hands the event to the base handler.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

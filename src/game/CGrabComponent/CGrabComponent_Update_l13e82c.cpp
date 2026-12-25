@@ -1,6 +1,7 @@
 // CGrabComponent unit (unit 2709): the per-frame grab update. Drops the target once it can no longer
 // be grabbed, times and cancels a pending grab, then steps the grab of the actor held and of the
-// holder. Names and layouts are placeholders.
+// holder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

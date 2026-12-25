@@ -1,5 +1,5 @@
-// CBreakableVignetteComponent unit (tools/tu_map.py unit 1168): the destructor. Names and layouts are
-// placeholders.
+// CBreakableVignetteComponent unit (tools/tu_map.py unit 1168): the destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"

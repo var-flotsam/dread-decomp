@@ -1,7 +1,8 @@
 // CChozoRobotSoldierBeamMovementComponent's unit (tools/tu_map.py): the first time the base test
 // (fn_7100ac4c60, arguments passed on) holds, raises +0x5da, clears +0x4b8 and +0x4c0 and, when the owner
 // (+0x30) has a timeline (+0x2e8), sets one of two fixed ids (by the flag at +0x5d8) to the all-flags
-// mask. Always true. Names are placeholders.
+// mask. Always true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"

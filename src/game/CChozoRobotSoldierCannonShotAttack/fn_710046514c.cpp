@@ -2,6 +2,7 @@
 // reports the first state, the position is moved by -75 on y if the owner is below it on y and the
 // object's matrix points toward it, or by 50 along the matrix's x column when the two matrices
 // differ; otherwise y is raised by 6. Returns false when there is no object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkHelper.h"

@@ -1,4 +1,5 @@
-// Unit 372 (no reliable name): a navmesh item's key list reporting and its reader and destructor. Names and layouts are placeholders.
+// Unit 372 (no reliable name): a navmesh item's key list reporting and its reader and destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiRoot.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU367.h"

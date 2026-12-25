@@ -1,7 +1,8 @@
 // Unit 2543 (tools/tu_map.py): a registry of pooled path nodes, each a counted file-path id with a
 // blackboard (0x10) and a behavior tree (0x100) inside, linked through +0x1a0 and freed one by one:
 // the deleting destructor (fn_7100db4434), the complete one (fn_7100db4360) and the one of the registry
-// that owns its block pool (fn_7100db3918). Names and layouts are placeholders.
+// that owns its block pool (fn_7100db3918).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"

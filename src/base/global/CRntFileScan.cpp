@@ -6,6 +6,7 @@
 // file is read from its start. Its read (fn_710007c714) and position change (fn_710007c00c) are in
 // src/base/global/CRntFile.cpp; the original inlines them here (bar the 8-byte read), so this file
 // has inline copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include <string.h>
 

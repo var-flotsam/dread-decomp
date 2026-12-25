@@ -2,6 +2,7 @@
 // string id in the unit's data (shape of fn_7100acb290 in src/base/reflection/fn_7100adcf10.cpp):
 // CPowerBombBlockLifeComponent, CMagnetSurfaceHuskComponent and
 // CWeightActivatedPlatformSmartObjectComponent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CPowerBombBlockLifeComponent.h"

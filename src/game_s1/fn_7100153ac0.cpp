@@ -1,5 +1,6 @@
 // The static initialiser of a unit with a small polymorphic object (a vtable and a pointer) and
 // five 0x130-byte objects that each end with such an object, destroyed by fn_7100153998.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_s7/UnkStaticInitS7.h"
 #include "engine/UnkObject_0x130.h"
 #include "engine/UnkPtrHolder.h"

@@ -1,6 +1,7 @@
 // nn::atk unit 2772: works out an emitter's output gains for one device: every bus's send level (the first four
 // from the emitter, the rest from the voice) times the volume times the channel's own gain. The levels stay zero
-// when none of the emitter's output lines feeds the device. Names and layouts are placeholders.
+// when none of the emitter's output lines feeds the device.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "game/UnkTU99.h"

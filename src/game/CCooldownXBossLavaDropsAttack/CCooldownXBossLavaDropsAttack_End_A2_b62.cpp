@@ -2,7 +2,8 @@
 // target of the weak handle at +0x340 and drops the handle; asks the state machine at +0x68 for state 1 (the
 // request of src/game/UnkStateMachineSet_b60.cpp, copied here); drops the render item at +0x348; sets the fixed id
 // g_unk_7101649b00 on the owner's (+0x8) timeline (+0x2e8) to the all-flags mask; switches the object at +0x320
-// off. Names are placeholders.
+// off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkActor.h"

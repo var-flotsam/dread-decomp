@@ -1,5 +1,6 @@
 // Unit 221 (no reliable name): frees a table of entries. Each entry's block at +0x18 is released with delete[] and its
-// object at +0x0 through the default allocator; then the entry array itself. Names and layouts are placeholders.
+// object at +0x0 through the default allocator; then the entry array itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

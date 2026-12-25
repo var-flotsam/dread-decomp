@@ -1,6 +1,7 @@
 // behaviortree::CIsGooplotOnThePath (tools/tu_map.py): whether another actor of the manager g_unk_71726af468
 // (created on first use) is within the condition's radius of the owner, has a path crossing the owner's,
-// and lies ahead of the owner along that path. Names and layouts are placeholders.
+// and lies ahead of the owner along that path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,6 +1,7 @@
 // GUI::CButton's unit (tools/tu_map.py unit 2745): the button's set-up after the base composition's: it keeps a
 // weak handle to its owner, finds its sprite (shown unfocused) and its label among its children by the game's
-// string ids, and sends itself event 0x2b. Names and layouts are placeholders.
+// string ids, and sends itself event 0x2b.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // CSpawnPointComponent's unit (unit 2704): adds an actor blueprint to the component. While the game manager is up
 // the entity is created, named after the owner and the component's type, and the blueprint refers to it; else the
-// blueprint holds an empty stream. Names and layouts are placeholders.
+// blueprint holds an empty stream.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdio.h>
 

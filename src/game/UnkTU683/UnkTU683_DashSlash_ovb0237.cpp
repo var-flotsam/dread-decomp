@@ -1,5 +1,6 @@
 // Unit 683 (CChozoRobotSoldierDashSlashAttack): the attack's state pick (the next state's id), the length of the
-// attack motion's end offset, and its start. Names and layouts are placeholders.
+// attack motion's end offset, and its start.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassChozoRobotSoldierDashSlashAttack.h"

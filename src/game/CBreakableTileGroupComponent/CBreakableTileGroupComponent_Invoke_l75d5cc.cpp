@@ -1,5 +1,6 @@
 // CBreakableTileGroupComponent: a reflected function's invoker (fn_710075d5cc) taking two ints, a pair of
-// ints and a string id; the result of fn_7100758b14 is answered by reference. Names and layouts are placeholders.
+// ints and a string id; the result of fn_7100758b14 is answered by reference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"

@@ -1,7 +1,8 @@
 // From unit 1734 of tools/tu_map.py (0x7100b91030-0x7100b95bb8, no reflected class; the boss rush
 // screens of src/game_s7/fn_7100b921e0.cpp and fn_7100b94320.cpp are in it): the constructor of the
 // "BOSSRUSHREWARDS" music trigger (its base, src/game/sound/UnkMusicTrigger.cpp's, names a music
-// entry) with a list of three parts that it registers by id. Names and layouts are placeholders.
+// entry) with a list of three parts that it registers by id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

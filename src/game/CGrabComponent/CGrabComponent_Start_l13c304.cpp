@@ -1,6 +1,7 @@
 // CGrabComponent unit (tools/tu_map.py unit 2709): starts the grab of the actor the component holds in its
 // params: takes the actor, stops both actors' movement, guns and effects, aligns the owner to the grab and
-// tells both actors' scripts ("OnStartGrab", "OnGrabbedBy"). Names and layouts are placeholders.
+// tells both actors' scripts ("OnStartGrab", "OnGrabbedBy").
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

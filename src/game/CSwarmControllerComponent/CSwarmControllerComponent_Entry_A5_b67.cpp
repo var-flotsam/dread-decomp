@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit (tools/tu_map.py): returns a copy of entry `index` of the table reached through
-// +0x1e0 (entries of 0x18 at +0x2e8: a string id, a file-path id and a counted reference, count at +0x54). Names are
-// placeholders.
+// +0x1e0 (entries of 0x18 at +0x2e8: a string id, a file-path id and a counted reference, count at +0x54).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCountedRef_A5_b67.h"

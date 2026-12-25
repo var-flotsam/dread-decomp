@@ -4,7 +4,7 @@
 // root; fn_71011b94ac creates a counted record in a string-id map and fn_71011b97bc counts one more use
 // of the record a name has, or creates it; fn_71011b6030 loads a composition from a script and hands
 // out its weak handle; fn_71011b63c4 builds a display object by copying a reflected definition.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"  // first: its __assert_fail is [[noreturn]]
 
 #include <new>

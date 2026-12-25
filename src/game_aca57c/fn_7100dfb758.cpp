@@ -1,6 +1,7 @@
 // Calls a script function by name: strips the spaces from the name, looks the function up and,
 // when found, pushes the variadic arguments described by `fmt` and runs it, collecting the
 // results in a property bag. The result is whether the call returned 1. Two identical copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 
 #include "../game_s7/PropertyBagS7.h"

@@ -1,5 +1,6 @@
 // Unit 1681 (GUI::CIngameMenu): passes a copy of a message (a word, a string id and a list of string
-// ids) on to fn_7100b30fa0, which hands it to the mission log. Names and layouts are placeholders.
+// ids) on to fn_7100b30fa0, which hands it to the mission log.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

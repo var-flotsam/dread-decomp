@@ -2,7 +2,8 @@
 // (vtable g_unk_7101a85bd8: a weak-link listener at +0x258, three callback-slot groups at +0xe0, +0x150 and
 // +0x1c0, a record at +0x30, then the base with the reflected value at +0x18; the same shape as
 // src/game/UnkUnit1452/UnkEventHolder_Dtor_A4_b74.cpp), and the constructor of a string-id vector from an
-// array of ids. Names and layouts are placeholders.
+// array of ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,7 +1,7 @@
 // CShelmitAIComponent unit (tools/tu_map.py): the damage handler. The base handler's answer wins; a hit
 // neither thawing the owner nor flagged is dropped (answer 2); in mode 1 a flagged hit the state at +0x146c8
 // does not take releases the event's object and starts the plasma ray (answer 6).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
 #include "game/CShelmitAIComponent.h"
 #include "game/UnkTU2702.h"

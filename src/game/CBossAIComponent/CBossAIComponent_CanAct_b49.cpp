@@ -2,8 +2,8 @@
 // at +0x14760 (resolved first in state 1 through fn_710023b580 on +0x14730, as in fn_71003b0160.cpp),
 // no boss camera in control, and the owner's (+0x30) life (+0x1b8) present and not in state 2 (+0x70).
 // While its +0x14908 flag (+0x50d) is set and the owner passes fn_7100d7b184 outside a CBoss* state of
-// its animation (+0x220), slot 0x810 must agree too; the answer is then slot 0x7c8. Names and layouts
-// are placeholders.
+// its animation (+0x220), slot 0x810 must agree too; the answer is then slot 0x7c8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

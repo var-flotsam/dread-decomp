@@ -1,6 +1,6 @@
 ﻿// CBoneToConstantComponent unit (tools/tu_map.py unit 1264): reads the named bone's transform from the owner's
 // model and writes its translation into one constant slot of the selected node (or of every node).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU218.h"

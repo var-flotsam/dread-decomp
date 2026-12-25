@@ -1,6 +1,7 @@
 // CSluggerSpitAttack unit: the point the spit leaves from, taken from the AI's two lists of samples at the spit's
 // angle, carried to the owner's place and moved on by the animation's motion. It is mirrored about the owner when
-// `angles` faces the other side. Names and layouts are placeholders.
+// `angles` faces the other side.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

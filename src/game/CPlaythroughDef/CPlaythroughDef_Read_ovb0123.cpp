@@ -3,7 +3,7 @@
 // (src/game/sound/CSoundManager/CSoundManager_tables_ovb0038.cpp) with this unit's parser callbacks
 // (g_unk_71726ae5a8); fn_71002f500c is a reflected invoker answering, as a reflected bool, whether
 // the string id its argument holds is in the id list (+0xa8, count at +0xb0) of the object at +8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkStrIdPathPair.h"

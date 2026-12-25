@@ -1,6 +1,6 @@
 // CHydrogigaZiplineRailComponent's unit: stores the "dead" flag and, when it changed, refreshes the
 // rail (fn_710091d4bc, src/game/CHydrogigaZiplineRailComponent/CHydrogigaZiplineRailComponent_b49.cpp).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CHydrogigaZiplineRailComponent.h"
 #include "types.h"
 

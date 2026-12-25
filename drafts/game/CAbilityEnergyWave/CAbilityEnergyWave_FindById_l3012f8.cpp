@@ -1,5 +1,5 @@
 // CAbilityEnergyWave unit: returns the component's ability whose definition is named `id`, or null.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
 

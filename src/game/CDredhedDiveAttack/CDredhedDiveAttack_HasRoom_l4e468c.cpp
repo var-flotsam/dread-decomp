@@ -1,5 +1,6 @@
 // CDredhedDiveAttack's unit: whether the owner's target has something both above and below it: two segment
-// queries from its position, up and down by its radius plus 30. Names and layouts are placeholders.
+// queries from its position, up and down by its radius plus 30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CDredhedDiveAttack.h"

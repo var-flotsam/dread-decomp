@@ -2,7 +2,8 @@
 // update (fn_71011d8fe4), when the page changed (+0x248) and a page is selected, the next and
 // previous arrows (+0x278, +0x280) are shown and loop their "ContinueArrowLoop" animation (vtable
 // slot 0x1e8) unless on the last or first page, and the list (+0x270) scrolls to the page when there
-// are more entries than fit. Names and layouts are placeholders.
+// are more entries than fit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"

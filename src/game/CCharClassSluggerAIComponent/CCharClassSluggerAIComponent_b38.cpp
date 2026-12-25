@@ -1,7 +1,8 @@
 // CCharClassSluggerAIComponent: after the base character class's check (which wins when it answers),
 // 1 unless the actor's track allows crazy mode (CCharClassAllowCrazyTrack); then 2 when the other
 // actor is in front of the actor's AI position along its facing (the third column of the actor's
-// matrix), else 1. Names and layouts are placeholders.
+// matrix), else 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"

@@ -1,6 +1,7 @@
 // Resets the owner's components: looks up four components of the object at +0x280 of the owner by
 // hash (keeping those the kind checks accept), resets them all, then runs fn_7100232c68 on the
 // targets of the two handles at +0x154e8 and +0x154f0 of the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU341.h"

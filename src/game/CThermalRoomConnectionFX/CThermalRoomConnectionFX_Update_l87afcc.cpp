@@ -1,6 +1,7 @@
 // CThermalRoomConnectionFX's unit (tools/tu_map.py unit 1334): while the component is active, plays the timelines
-// that follow the state of the door and of the block its target link leads to, then shows or hides the owner's
-// effect by the block of its hidder link. Names and layouts are placeholders.
+// that follow the state of the door and of the block its target link leads to, then shows or hides the owner's effect
+// by the block of its hidder link.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "../../game_s2/UnkSpitSend.h"

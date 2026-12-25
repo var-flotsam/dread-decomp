@@ -1,7 +1,7 @@
 #pragma once
 
 // A table of sound handles kept by key, as units 2626 and 2645 sweep theirs (fn_7100fcd7f0, fn_710101e7d8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"

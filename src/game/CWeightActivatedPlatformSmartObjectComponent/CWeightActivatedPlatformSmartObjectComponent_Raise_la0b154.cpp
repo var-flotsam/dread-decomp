@@ -2,7 +2,7 @@
 // animation the id table's slot 0x1c78 (descriptor chosen by whether slot 0x1db8 plays) unless slot 0x1c78 or
 // 0x1c80 plays already, stops the world's effect named at +0x178 while the linked object's user is busy, points
 // the player's movement at the owner, gives the owner key g_unk_710164b4d0 and sets the flag at +0x5a8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

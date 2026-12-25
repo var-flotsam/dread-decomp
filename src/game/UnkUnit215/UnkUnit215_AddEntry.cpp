@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 215 (no class hint): takes the next entry of a 0x84-byte record array
-// (count +0x11c, records +0x120), marks its field +0x7c unset (-1) and answers its index. Names are
-// placeholders.
+// (count +0x11c, records +0x120), marks its field +0x7c unset (-1) and answers its index.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRecord215 {

@@ -8,6 +8,7 @@
 // component is unverified. The functions are defined in src/game_hi/ (one file each); fn_7100d7c828
 // reaches the component through the actor. Only the members the sources share are spelled out; the
 // names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"

@@ -1,5 +1,6 @@
 // Unit 23: copy assignment of a table of matrices by key: empties it, makes room for exactly the other's
-// count, then copies the matrices and the keys. Names and layouts are placeholders.
+// count, then copies the matrices and the keys.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkWordRecord_0x40.h"

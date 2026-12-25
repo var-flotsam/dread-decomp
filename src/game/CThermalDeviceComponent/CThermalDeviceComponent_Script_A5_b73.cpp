@@ -1,5 +1,6 @@
 // CThermalDeviceComponent unit (tools/tu_map.py, unit 1601): runs fn_7100a925a0, then, when the component names
-// a script function (+0x570), calls it with the owner (fn_7100000790, "o"). Names and layouts are placeholders.
+// a script function (+0x570), calls it with the owner (fn_7100000790, "o").
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1601.h"

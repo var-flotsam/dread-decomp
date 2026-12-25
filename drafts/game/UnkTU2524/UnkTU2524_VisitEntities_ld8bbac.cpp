@@ -1,6 +1,7 @@
 // Unit 2524 (no reliable name): hands a callback each entity that has its flag at +0x1b4 set, first those of the
-// table's current slot, then those of the array at +8, with a time made from the entity's factor and capped by
-// the table's total time. Names and layouts are placeholders.
+// table's current slot, then those of the array at +8, with a time made from the entity's factor and capped by the
+// table's total time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <functional>
 

@@ -2,10 +2,10 @@
 // class is CLogicDroppedItemManager::CTunableDroppableBillboard): the dropped-item manager's
 // update. Positions reported during the frame are summed; the update hands their mean to another
 // manager with one of three entries chosen by how many there were (the tunable's thresholds), then
-// updates the dropped items and erases those that are done. The names and layouts are
-// placeholders.
+// updates the dropped items and erases those that are done.
 // Holds fn_7100e2d39c (the update) and fn_7100e2d93c (a segment test against the collision
 // world).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

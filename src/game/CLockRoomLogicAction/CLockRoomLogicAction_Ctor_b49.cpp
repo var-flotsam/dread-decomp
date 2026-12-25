@@ -1,7 +1,7 @@
 // CLockRoomLogicAction's unit (tools/tu_map.py unit 2531): the constructor, on the logic action base
 // (fn_7100a55aa4): the vtable, a callback list at +0x10 (its base vtable, then its own), an empty
-// string id at +0x50, three growable arrays (allocation flags 0xf) and two cleared flags. Names and
-// layouts are placeholders.
+// string id at +0x50, three growable arrays (allocation flags 0xf) and two cleared flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"

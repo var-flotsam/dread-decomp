@@ -1,6 +1,7 @@
 // Whether the first object is behind the second: true when the first has no position object,
 // otherwise whether the vector from the second to the first's position has a dot product with the
 // second's direction (the third column of its transform's matrix) that is negative or unordered.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "types.h"

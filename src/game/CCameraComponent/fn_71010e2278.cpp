@@ -1,6 +1,6 @@
 // Sets the camera component up: creates its camera, then its 18 controllers, each named by a key from
-// the id table, and adds them to its controllers by id. Names and layouts are
-// placeholders.
+// the id table, and adds them to its controllers by id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkHandleS7.h"
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"

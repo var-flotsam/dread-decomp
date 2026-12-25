@@ -1,6 +1,7 @@
 // behaviortree::CBaseCondition (unit 499): the node's status from its test (virtual slot 20) and the
 // "negate" flag at 0x2c: the status at 0x30 when the test passes after negation, else the one at
-// 0x34. Names are placeholders.
+// 0x34.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 #define UNK_VSLOT(n) virtual void vf_##n();

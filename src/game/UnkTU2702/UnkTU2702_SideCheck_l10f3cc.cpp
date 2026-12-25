@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): the base side check: whether the AI may cross side `side` of navmesh
-// cell `id`, by the blocked-sides map and the navmesh's own test. Names and layouts are placeholders.
+// cell `id`, by the blocked-sides map and the navmesh's own test.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkActor.h"

@@ -1,7 +1,8 @@
 // The destructor of a handle holding a counted resource (base/core/CAsset.h), one copy per
 // unit: the system fonts' unit registers the first with __cxa_atexit for its two font handles
 // (src/game_s1/fn_71001545d0.cpp); the others are CPlaythrough's and CPlaythroughDef's reflected
-// destructors. Drops the reference, freeing the resource when it was the last. Names are placeholders.
+// destructors. Drops the reference, freeing the resource when it was the last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "types.h"
 

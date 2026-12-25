@@ -6,7 +6,7 @@
 // - fn_71004fabc8, fn_71004fac90: the component's destructor and deleting destructor.
 // - fn_71004fae68: runs fn_7100541974, then detaches the callback record at +0x2a6f8 (built by
 //   fn_71004faad4.cpp) from the set it is registered in.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

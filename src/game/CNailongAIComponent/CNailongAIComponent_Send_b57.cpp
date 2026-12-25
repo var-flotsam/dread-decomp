@@ -1,7 +1,7 @@
 // The CNailongAIComponent unit. fn_7100621174 runs the CAIComponent step fn_710110cca4, then sends the
 // owner's (+0x30) sub-object at +0x220 the id it holds under the usual track kind (fn_7101177ae8) again,
 // under kind 0xa8067db9aac6a143 with mode 0 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

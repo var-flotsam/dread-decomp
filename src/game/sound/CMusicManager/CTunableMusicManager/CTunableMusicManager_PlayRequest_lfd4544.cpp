@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: plays a slot's music request when it has one track (more go
 // to fn_7100fd6438), sets the new sound's fade and mute, and keeps the request as the slot's entry.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

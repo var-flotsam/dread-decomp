@@ -1,6 +1,6 @@
 // CCooldownXBossAIComponent unit: places each attached actor at its node's transform, advances the
 // timers and, when a timer runs out (and no lock-on missile is flying), asks for the next state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

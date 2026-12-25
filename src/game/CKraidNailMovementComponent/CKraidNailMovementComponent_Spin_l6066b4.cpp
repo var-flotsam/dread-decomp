@@ -1,5 +1,6 @@
 // CKraidNailMovementComponent's unit (929): after the base update, spins the nail about z at a rate
-// that follows its speed, the way its velocity's x points. Names and layouts are placeholders.
+// that follows its speed, the way its velocity's x points.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

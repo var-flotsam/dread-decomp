@@ -1,7 +1,8 @@
 // CGooplotAIComponent unit (tools/tu_map.py unit 851): picks the action to run into the result's id
 // and marks the result (+0x24, bit 2). In movement states 3 or 2 the movement gets a kind-2 request
 // first; otherwise the animation's kinds 4 and 5 decide, and failing those the side the target is on
-// against which way up the owner is. Names and layouts are placeholders.
+// against which way up the owner is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"

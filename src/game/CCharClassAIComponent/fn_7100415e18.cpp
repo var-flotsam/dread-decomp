@@ -1,5 +1,6 @@
 // Builds a value of kind 2 holding the word at +0xc8 of the object at +0x8 of its argument
 // (fn_71000a18d4 fills in the rest from the global descriptor).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

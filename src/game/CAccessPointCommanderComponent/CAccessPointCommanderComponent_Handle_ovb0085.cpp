@@ -2,7 +2,8 @@
 // (fn_7100a6a4bc) and a step that waits for the access point (fn_7100a6a64c). The component keeps a handle
 // source at +0x9a0 (a base vtable, an array of callables, a state and the lazily resolved handle at +0x9d8),
 // a started flag (+0x9e0) and two registrations (+0x9e8, +0xa00: the registration, this component and a
-// callback). Names and layouts are placeholders.
+// callback).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

@@ -2,6 +2,7 @@
 // moved by fn_710007eab4): moves of iterator values over them (one record type copies its string,
 // the other moves it), and base::global::CRntVector operations on an array of them (copy, assignment,
 // PushBack, Insert, GrowAt and a shifting Erase).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

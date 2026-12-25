@@ -1,8 +1,8 @@
 // Unit 2609 of tools/tu_map.py (base::reflection names): Sync of two iterators whose current element
 // is kept in a two-state variant (the shape of src/game/CLightManager/UnkListIterVariantNext_b43.cpp):
 // with a current entry (+8) the variant becomes the pair {iterator, entry}, else it is reset. State 1
-// owns an object at +0x18 (fn_7100ef1e1c destroys it, fn_7100083c00 frees it). Names and layouts are
-// placeholders.
+// owns an object at +0x18 (fn_7100ef1e1c destroys it, fn_7100083c00 frees it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2577.h"
 #include "types.h"

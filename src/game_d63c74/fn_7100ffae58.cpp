@@ -1,6 +1,7 @@
 // Move-assignment of a file-path id with three values: destroys the old id, then moves the other's
 // over (the other is left with the empty id). The same as fn_7100ead030
 // (src/game/logic/collision/CCollider/fn_7100d3d424.cpp) on CFilePathStrId's pool.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

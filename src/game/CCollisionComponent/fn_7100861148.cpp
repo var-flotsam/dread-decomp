@@ -1,6 +1,7 @@
 // When a pending flag is set: hands each registered collider (array at +0x98) to its owner,
 // as a CColliderGroup or a CCollider depending on its class, then calls one virtual with 4 on
 // each entry of the array at +0x48, and clears the flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

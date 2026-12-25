@@ -1,6 +1,6 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): sets the transport's area and target
-// scenario, takes the target's "#GUI_TRANSPORT_*" label and moves to state 2. Names and layouts are
-// placeholders.
+// scenario, takes the target's "#GUI_TRANSPORT_*" label and moves to state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"
 #include "types.h"

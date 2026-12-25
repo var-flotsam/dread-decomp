@@ -1,6 +1,7 @@
 // Property setters of a minimap settings object: each stores a new value when the reflected
 // type says it differs from the current one, then tells the global notifier (created on first
 // use) which property of the object changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"

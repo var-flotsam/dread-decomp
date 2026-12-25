@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: takes a music request for a slot, either replacing the slot's
 // entry (kept in the slot's list or not, as the kind's bits say) or adding the request to the list under it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,8 @@
 // behaviortree::CIf's unit (tools/tu_map.py, the name from reflection): a child of the node finished. The
 // condition (+0x58) hands the node back to the tree (+0x10, fn_71003aab64); the branch picked by the
 // condition's result (+0x70: 5 the one at +0x60, 6 the one at +0x68) clears two flags and reports 2 when
-// +0x7e is clear, else 3 unless +0x7c is set (fn_71003aac0c). Names and layouts are placeholders.
+// +0x7e is clear, else 3 unless +0x7c is set (fn_71003aac0c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CBehaviorTree.h"
 #include "types.h"
 

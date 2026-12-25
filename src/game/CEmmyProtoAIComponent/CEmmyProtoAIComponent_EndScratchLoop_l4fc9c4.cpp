@@ -1,5 +1,6 @@
 // CEmmyProtoAIComponent's unit: ends the near-chase scratch loop, playing the turn variant when the owner does not
-// face the target's side, from what is left of the current track's first 12 frames. Names and layouts are placeholders.
+// face the target's side, from what is left of the current track's first 12 frames.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "base/math/Matrix44.h"

@@ -1,7 +1,7 @@
 // The loading-screen tips (unit 2559): fn_7100e17d14 (src/game_s7/fn_7100e17d14.cpp) registers each
 // tip with fn_7100e1b2e0, which appends a 0x18-byte record to the list: the tip's id, its
-// category, the two value lists folded into bit masks and a float. Names and layouts are
-// placeholders.
+// category, the two value lists folded into bit masks and a float.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <initializer_list>
 #include <new>
 

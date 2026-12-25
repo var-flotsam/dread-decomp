@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): asks the component's slot 0x330 about the owner's target actor's
 // position (2D, replaced by its tracked entry's point when it has a live one); FLT_MAX when there is no
-// target. Names and layouts are placeholders.
+// target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU55.h"

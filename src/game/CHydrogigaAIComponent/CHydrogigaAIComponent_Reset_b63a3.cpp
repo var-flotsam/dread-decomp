@@ -1,7 +1,8 @@
 // CHydrogigaAIComponent's unit (tools/tu_map.py unit 883): fn_71005c437c clears the two counters at
 // +0x149c4 and +0x149d0 and, when the owner has a collision container (+0x2a0), passes every 0x58-byte
 // entry of the array at +0x149e0 whose collision object (looked up by the entry's id at +0x8) has its
-// flag at +0x6a set to fn_71005c11fc. Names and layouts are placeholders.
+// flag at +0x6a set to fn_71005c11fc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"

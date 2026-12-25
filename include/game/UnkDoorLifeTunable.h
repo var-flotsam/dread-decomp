@@ -5,6 +5,7 @@
 // the gap at 0x2c, where the door's update (src/game/UnkTU1376) reads it. The type keeps a placeholder name
 // because the generated reflection uses the class's name as a namespace. Its static initialiser is
 // fn_71008da6c0 (src/game_s7).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTUProperty.h"
 #include "types.h"
 

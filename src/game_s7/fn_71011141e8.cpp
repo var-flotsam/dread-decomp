@@ -2,6 +2,7 @@
 // Copy-constructs a value-or-reference holder: kind 1 holds a value (an id and an entry) in
 // place, kind 2 points at them; the copy always holds them in place (kind 1).
 // fn_71008aa61c is an identical copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"
