@@ -129,17 +129,11 @@ static inline void StoreAmount(CBlackboard* blackboard, const CStrId& section, c
     }
 }
 
-static inline u32 FloatBits(f32 value) {
-    u32 bits;
-    __builtin_memcpy(&bits, &value, sizeof(bits));
-    return bits;
-}
-
 // The event that tells an item's new amount, and whether that is more than before.
 static inline UnkGunEvent_l841f60 AmountEvent(const CStrId& item, f32 old, f32 amount) {
     UnkGunEvent_l841f60 event{item};
     event.field_0xc = old < amount;
-    event.field_0x8 = FloatBits(amount);
+    event.field_0x8 = __builtin_bit_cast(u32, amount);
     return event;
 }
 
