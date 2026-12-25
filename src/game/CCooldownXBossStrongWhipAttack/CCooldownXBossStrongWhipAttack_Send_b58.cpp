@@ -1,7 +1,8 @@
 // CCooldownXBossStrongWhipAttack's unit (tools/tu_map.py): after the base update, while the timer at
 // +0x70 is not negative it counts down (only when fn_7101161088 holds for the actor's +0x1c0 object);
 // once it runs out (or straight away otherwise) the owner's (+0x8) sub-object at +0x220 is sent a zero
-// (refl_SendActionToTrack) and the timer is set to -1. Names are placeholders.
+// (refl_SendActionToTrack) and the timer is set to -1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CLifeComponent.h"

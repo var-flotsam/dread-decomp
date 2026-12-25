@@ -2,7 +2,7 @@
 
 // UnkTU1728: functions of this translation unit that other files call (tools/tu_map.py unit 1728,
 // 0x7100b892d4-0x7100b8bb94). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRecord120;

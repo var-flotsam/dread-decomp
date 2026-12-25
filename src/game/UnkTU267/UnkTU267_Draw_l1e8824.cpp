@@ -1,6 +1,6 @@
 // Unit 267 (render pass, no reliable name): runs one draw on the render target with a viewport taken from
 // the given settings or rectangle, with the target's counter swapped for the draw.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "game/UnkRenderTargetA1.h"

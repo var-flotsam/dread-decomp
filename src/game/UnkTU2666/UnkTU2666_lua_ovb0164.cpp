@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings (fourth batch): each reads its arguments from the script stack and looks an object up by
 // name (or reaches a manager singleton), then hands it string ids, or fills a property table the script gets
-// back. Names and layouts are placeholders.
+// back.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

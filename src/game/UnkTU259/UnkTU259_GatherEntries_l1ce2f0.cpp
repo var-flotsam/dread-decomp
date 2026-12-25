@@ -1,5 +1,6 @@
 // Unit 259: gathers the draw entries whose mask meets the current one into the active list; when asked to, makes the
-// sort code of each visible one anew first and sorts the list by it. Names and layouts are placeholders.
+// sort code of each visible one anew first and sorts the list by it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkDrawGather259.h"
 #include "game/UnkTU259.h"
 

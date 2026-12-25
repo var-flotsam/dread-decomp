@@ -2,7 +2,8 @@
 // request's id at +0xb8 becomes the unit's static id, its value (fn_71008c1538) is what fn_7100789f5c gives
 // for that id and the word at +0xc8 is set to 4; in mode 2 (+0x58) the request is also flagged (+0x49) and
 // given the owner's (+0x8) transform (+0x38, fn_710002614c) column at +0x8/+0x18/+0x28 as its point (+0x4c,
-// fn_710007b444) with weight 1 (+0x50). Names and layouts are placeholders.
+// fn_710007b444) with weight 1 (+0x50).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"

@@ -1,5 +1,5 @@
 // Unit 818: tests whether a target point lies inside a view cone of an owner and has a clear line to it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

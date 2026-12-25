@@ -1,7 +1,8 @@
 // CRobotAIComponent's unit (tools/tu_map.py), fn_7100661eb8: stores `false` under the name at +0x8e0 of the
 // game manager's id table in the blackboard section g_unk_71726b7cb8 of the object at +0x240 of the owner
 // (+0x30), unless its blackboard (+0x1260) is locked (the setter as in
-// src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp). Names and layouts are placeholders.
+// src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"

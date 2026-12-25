@@ -1,6 +1,7 @@
 // CAIGotoPointNavigationState::STarget's unit: the go-to-point state's update. Turns toward the AI's centre unless the
 // request keeps the facing, follows a path to the target, and on arrival calls the request's callback or sends
-// the entity a request to stay where it is. Names and layouts are placeholders.
+// the entity a request to stay where it is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

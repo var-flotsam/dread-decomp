@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: follows the polygon edge the ball is on. Takes the edge of a hit, picks the way
 // along the polygon the ball is heading, keeps the edge and the next one that way (as segments, with their
 // normals and materials), and moves on to the neighbouring edge when the ball has left the one it was on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

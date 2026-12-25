@@ -1,6 +1,6 @@
 // CSteeringMovement's unit (tools/tu_map.py unit 2690): moves the owner's transform along the steering
 // direction (+0x40) at the speed (+0x7c) for the time step, and marks the transform changed (+0x3b0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

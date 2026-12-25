@@ -1,6 +1,6 @@
 // Unit 268: rebinds the owner's (handle, object) bindings to a new list of objects. A binding whose object is
-// still in the list keeps its handle; every other binding's handle goes back to the free ones. Names and
-// layouts are placeholders.
+// still in the list keeps its handle; every other binding's handle goes back to the free ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

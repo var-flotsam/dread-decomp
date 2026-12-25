@@ -1,5 +1,6 @@
 // The linked actors of a scenario's layers, and the lookups its handover functions (fn_71011a3714 and
-// fn_71011a3a5c) share. Names and layouts are placeholders.
+// fn_71011a3a5c) share.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
 
 #include "base/CountedRef.h"

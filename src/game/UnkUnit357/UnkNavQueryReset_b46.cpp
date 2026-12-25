@@ -1,7 +1,7 @@
 // The navigation query's unit (unit 357 of tools/tu_map.py): resets the query's result: the flag at
 // +0x80 and the point at +0x84 cleared, the cell at +0x8c invalid (0xffff), and the inline list of
-// 12-byte hits at +0x94 (count at +0x90) destroyed one by one (fn_710028760c) and emptied. Names and
-// layouts are placeholders.
+// 12-byte hits at +0x94 (count at +0x90) destroyed one by one (fn_710028760c) and emptied.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU362.h"
 #include "types.h"

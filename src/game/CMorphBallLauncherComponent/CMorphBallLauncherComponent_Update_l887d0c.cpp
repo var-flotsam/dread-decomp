@@ -2,7 +2,8 @@
 // timer runs, the launched body (and, when the launcher is activated by hand, the nearest bomb's) is eased from its
 // start to the launcher's position, keeping its own z; then a delay timer fires a timeline event, a blend timer
 // drives a track value through a named curve, and when the last timer runs out the state machine is asked for state
-// 4. Names and layouts are placeholders.
+// 4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"

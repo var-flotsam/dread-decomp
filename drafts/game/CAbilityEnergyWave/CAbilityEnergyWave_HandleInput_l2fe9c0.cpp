@@ -1,7 +1,7 @@
 // CAbilityEnergyWave unit (tools/tu_map.py unit 429): the ability component's input step. Goes through the button
 // events of the frame (pressed, held, released), telling the abilities they belong to, then starts and stops the optic
 // camouflage, the shinespark, the multi-lockon's charge, the selected ability and the sonar by what was gathered.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // CFreeCameraCtrl unit (tools/tu_map.py unit 2694): processes the queued input events, clearing the
 // per-frame state, flagging the blackboard and refreshing on button presses and taking the axis values.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

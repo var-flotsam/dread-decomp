@@ -1,7 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: the state's destructor (fn_71009a61c8): its vtable
 // (g_unk_7101a87520), the capsule shape at +0x278 (fn_7100d6006c), the counted pointers of the two magnet targets
 // (+0x1c0, +0x208) and of the link at +0x1a8 released, then the movement-state base destructor (fn_71009b0800).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "game/logic/collision/CCapsuleShape2D.h"

@@ -1,5 +1,6 @@
 // CUsableComponent's unit: with the timer flag (+0xf0) set, run the countdown at +0xf4 down by `dt` and report
-// whether it has run out; without it, ask fn_7100aa2948. Names are placeholders.
+// whether it has run out; without it, ask fn_7100aa2948.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CUsableComponent.h"
 #include "types.h"
 

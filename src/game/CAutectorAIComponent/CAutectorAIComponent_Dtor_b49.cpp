@@ -1,6 +1,7 @@
 // CAutectorAIComponent (tools/tu_map.py): the destructor. Stores the class's vtable, destroys the
 // embedded listener at +0x146d8 (game_5821e4/CAttackDtor.h) and runs the base AI component's
-// destructor (through the thunk fn_7100661914). Names and layouts are placeholders.
+// destructor (through the thunk fn_7100661914).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CRobotAIComponent.h"
 

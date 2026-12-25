@@ -1,5 +1,6 @@
 // Static initialiser of the CBombMovement unit: the header ids, the class and its tunable's registrations,
-// the tunable itself, then the class id ("BombMovement") and the "bomb" id. Layouts are placeholders.
+// the tunable itself, then the class id ("BombMovement") and the "bomb" id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

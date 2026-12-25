@@ -1,7 +1,7 @@
 // CFXComponent's unit: for each effect entry (list +0x50, count +0x60) calls vf_0x160 on the effect; an
 // effect of kind 4 is attached to or detached from the owner's scene according to vf_0x58, and entries with
 // the flag at +0xa get vf_0x40(false). Then the two scene nodes (+0xe0, +0xe8) go to layer +0x40.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU132.h"
 #include "types.h"

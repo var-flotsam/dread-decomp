@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit: starts the grab camera, pointing it from the target actor at the owner and
 // taking its preset from the owner's character class, then switches the camera holder to it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

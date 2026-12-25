@@ -1,7 +1,7 @@
 // Unit 207: walks the controller's (target, name id) entries (each one reached through the growing
 // accessor), resetting flag 0x10 on every material of the targets the registry g_unk_716e34c2e0 still
-// holds when the model asks for it, then releases the ids and empties the list. Names and layouts are
-// placeholders.
+// holds when the model asks for it, then releases the ids and empties the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

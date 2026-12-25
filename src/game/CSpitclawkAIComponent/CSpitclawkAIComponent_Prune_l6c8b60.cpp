@@ -1,6 +1,7 @@
 // CSpitclawkAIComponent's unit (tools/tu_map.py unit 1067): after the base update (fn_710067c888), drops
 // from the handle array at +0x146f8 every handle that is empty or whose object is gone, closing the gap
-// each time. Names and layouts are placeholders.
+// each time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 

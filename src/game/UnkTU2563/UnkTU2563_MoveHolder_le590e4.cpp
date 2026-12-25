@@ -1,7 +1,7 @@
 // Unit 2563 (CMinimapData hint): move constructor of a holder that is empty (0), holds a keyed record
 // (1), or refers to a key and a record held elsewhere (2). Both non-empty kinds become an owned
-// record: the string ids and the buffer are moved out of the source. Names and layouts are
-// placeholders.
+// record: the string ids and the buffer are moved out of the source.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

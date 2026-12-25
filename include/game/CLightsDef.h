@@ -2,7 +2,7 @@
 
 // CLightsDef: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2529,
 // 0x7100d9cf1c-0x7100da201c). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

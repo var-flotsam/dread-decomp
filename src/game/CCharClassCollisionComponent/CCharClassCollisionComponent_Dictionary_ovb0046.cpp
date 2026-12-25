@@ -3,7 +3,8 @@
 // the unit's reflection in src/game/CCharClassCollisionComponent/fn_710079d010.cpp): two parallel arrays,
 // u32 materials then string-id keys, sharing a count. fn_710079bb14 and fn_710079c034 are the iterator
 // value moves (refl_IterValueMove), fn_710079ccb8 erases at a value slot (the last entry moves into the
-// hole) and fn_710079c9ec is the copy assignment. Names and layouts are placeholders.
+// hole) and fn_710079c9ec is the copy assignment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

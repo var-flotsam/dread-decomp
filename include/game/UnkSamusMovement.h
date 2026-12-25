@@ -1,6 +1,7 @@
 #pragma once
 
-// A view of CSamusMovement, as far as its unit reads it. Names and layouts are placeholders.
+// A view of CSamusMovement, as far as its unit reads it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

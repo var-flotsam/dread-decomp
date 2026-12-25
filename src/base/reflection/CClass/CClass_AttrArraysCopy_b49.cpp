@@ -2,7 +2,8 @@
 // arrays (CBlackboard.h's UnkPropertyArrays holding 0x18-byte reflected values and their keys'
 // string ids): fn_7100095d68. The storage is reserved (fn_7100093dd0), each value copied
 // through fn_71000a18d4 (inline when its type fits in 8 bytes), then the keys copied, counting a
-// use of each. Names and layouts are placeholders.
+// use of each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"

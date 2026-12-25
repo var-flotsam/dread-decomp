@@ -5,7 +5,7 @@
 // value at +0x24 unless it is -1, else a random one below the pattern set's count at +0x100) with
 // slot 0 (+0x3c), and, when that list's first entry has a non-zero time at +0x14, sends the owner's
 // +0x220 sub-object 0xa5133ff8f4e5d6c8 with mode 2 (UnkSpitSend.h) before keeping the time at +0x40.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

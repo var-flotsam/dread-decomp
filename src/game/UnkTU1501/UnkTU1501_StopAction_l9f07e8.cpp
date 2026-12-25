@@ -1,5 +1,6 @@
 // CSamusMovement's unit (tools/tu_map.py, unit 1501): plays the id table's action at +0x1d78 with no blend time, at once
-// in state 2 and else through the state machine at +0x2cf8. Names and layouts are placeholders.
+// in state 2 and else through the state machine at +0x2cf8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"

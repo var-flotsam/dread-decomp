@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit: the ball's movement for one frame. Takes the body's position and angle, works
 // out the direction along the surface for the mode, drives, pulls and damps the ball along it, keeps the
 // vertical speed in its range (narrower for the player in slow motion) and stops the ball while the
-// owner's object at +0x1b8 is in state 2. Names and layouts are placeholders.
+// owner's object at +0x1b8 is in state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"

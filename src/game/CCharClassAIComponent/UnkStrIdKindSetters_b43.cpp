@@ -2,7 +2,8 @@
 // to a member (+0x1f0, +0x200, +0x210, +0x220) and stores the kind derived from it in the word
 // 8 bytes after: 0 for the empty id; when the id's text contains "|" the kind its text parses to
 // (fn_7100415050 or fn_710041536c); otherwise the kind matched by name (fn_710041518c and its
-// copies). Reading the text bumps the id's use count. Names and layouts are placeholders.
+// copies). Reading the text bumps the id's use count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/UnkNodeOwner.h"

@@ -1,6 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): when the entry's key is the given one and the source's char
 // class has a name, stores the source's string id into the entry and creates the object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

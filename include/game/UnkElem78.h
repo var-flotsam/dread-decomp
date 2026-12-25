@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The element and array types of src/game/GUI/CMissionLog/fn_7100b5bfdc.cpp (same names, same

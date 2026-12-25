@@ -1,5 +1,5 @@
 // Unit 2661 (CCutscene::CTunableCutscene): looks an entry up by key in the array at +0x128 (24-byte entries); a miss returns the last entry.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2661.h"
 #include "types.h"
 

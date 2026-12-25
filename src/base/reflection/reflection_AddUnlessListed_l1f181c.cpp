@@ -1,6 +1,6 @@
 // base::reflection's unit (tools/tu_map.py, unit 271): adds an entry's object to a list unless the sorted
-// entries a cursor walks already hold it; the cursor first skips the entries ordered before it. Names and
-// layouts are placeholders.
+// entries a cursor walks already hold it; the cursor first skips the entries ordered before it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

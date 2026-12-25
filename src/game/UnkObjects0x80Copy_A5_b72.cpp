@@ -1,7 +1,8 @@
 // Unit 1629 (tools/tu_map.py, no class hint): fn_7100ad20a8, a copy of fn_7100563d8c (CEmmyAIComponent_DefCopy_A3_b69):
 // the copy constructor of an array of 0x80-byte objects (moved by fn_7100acf988, copied by fn_7100acfb14,
 // destroyed by fn_7100ad04c4): the other's step, flags and allocator, its capacity reserved, then each object
-// appended. Names are placeholders.
+// appended.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1629.h"
 #include "types.h"

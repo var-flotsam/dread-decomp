@@ -1,6 +1,7 @@
 // CArenaManager::CTunableArenaManager's unit (tools/tu_map.py): passes each 0x80-byte entry of the
 // array at +0x8 (count at +0x10) to fn_7100e14908 with the object at +0x0 and the game manager's
-// member at +0x968. Names and layouts are placeholders.
+// member at +0x968.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // CModelUpdaterComponent unit: attaches the component's node to a named bone of another object's
 // model, keeping a weak handle to that object; detaches again when the bone is not found.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU54.h"

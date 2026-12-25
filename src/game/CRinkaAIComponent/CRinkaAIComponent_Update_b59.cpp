@@ -1,7 +1,8 @@
 // CRinkaAIComponent's unit (tools/tu_map.py): runs the base step (fn_710110cca4); when the owner's
 // (+0x30) object from fn_71004dad10 is there and the flag at +0x146c0 is set, calls fn_71007c21e8 on
 // it with its part at +0x40; then sets the id g_unk_710164a498 on the owner's timeline (+0x2e8) to the
-// all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names are placeholders.
+// all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/CDropComponent.h"

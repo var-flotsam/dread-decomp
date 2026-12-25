@@ -1,8 +1,8 @@
 // Two copies of a 2D shape clone, one each in the game::logic::collision::CCapsuleShape2D and
 // CAABoxShape2D units (tools/tu_map.py): a new 0xc0-byte shape (operator new, fn_7100083b60) built
 // by the shape base constructor from the source's transform (fn_7100d6c034, from +0x8), the
-// class's vtable, a cleared flag (+0xb8) and the source's four words at +0xa8. Names and layouts
-// are placeholders.
+// class's vtable, a cleared flag (+0xb8) and the source's four words at +0xa8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/logic/collision/CShape.h"
 #include "types.h"
 

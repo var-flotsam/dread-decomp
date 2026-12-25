@@ -1,7 +1,7 @@
 // CGoliathXBurstProjectionBombsAttack's unit: picks the name of the attack the owner's AI component is to use next
 // (+0x1780). When this attack was used second to last, or the target stands ahead and +0x64 is set, or six times in
-// ten, it is g_unk_71726e55c8; otherwise the one the attack's definition names. Returns 0. Names and layouts are
-// placeholders.
+// ten, it is g_unk_71726e55c8; otherwise the one the attack's definition names. Returns 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

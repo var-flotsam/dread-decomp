@@ -1,7 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): decides whether a hit shows its bump effect, from the
 // component's default and the owner's playing tracks (attack, modify-damage, ignore- and force-bump-FX
-// tracks, each with a list of ids), and when it does picks the effect's path. Names and layouts are
-// placeholders.
+// tracks, each with a list of ids), and when it does picks the effect's path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

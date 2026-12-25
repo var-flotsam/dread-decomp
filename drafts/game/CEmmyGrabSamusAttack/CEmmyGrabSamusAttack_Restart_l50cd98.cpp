@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack unit (tools/tu_map.py): resets the four grab timers, sends the animation id of the
 // current kind (14 without a kind source) unless it is the empty id, releases it and plays the grab rumble.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game/CEmmyGrabSamusAttack/fn_71005077f8.cpp"
 #include "../../../src/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Send_b59.cpp"
 

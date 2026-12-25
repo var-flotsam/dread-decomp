@@ -1,6 +1,7 @@
 // Per-frame step of a component: runs the base step, then when the owner (+0x18) has an object at +0x240
 // that fn_71010fccf8 turns into a target, hands a default parameter block to fn_71006f4b0c with 1 and,
 // if the flag at +0x5a is set, passes the object to fn_71010fa828.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU2702.h"

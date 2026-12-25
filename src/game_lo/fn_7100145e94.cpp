@@ -1,5 +1,6 @@
 // The neighbouring unit's switch (unit 133 of tools/tu_map.py; fn_7100146e60 next door is unit
 // 134's): UnkSwitchSet in game/UnkSwitchObject.h, with unit 116's copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU275.h"

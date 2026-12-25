@@ -1,7 +1,8 @@
 // behaviortree::CSelector's unit (unit 546 of tools/tu_map.py, the name from reflection): the step after a child
 // finished. State 5 is kept; any state but 6 gives 6. In state 6 the selector moves to the next child (+0x58);
 // while one exists (children array at +0x30, fetched through its GrowAt, fn_710039657c) it is started on the tree
-// (+0x10, fn_71003aab64), the state becomes 2 and the result is 4; otherwise 6. Names and layouts are placeholders.
+// (+0x10, fn_71003aab64), the state becomes 2 and the result is 4; otherwise 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBehaviorTree.h"

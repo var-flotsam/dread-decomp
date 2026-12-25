@@ -2,7 +2,8 @@
 // orientation state at +0x147f8: after fn_710110ca7c, takes a value from its owner (+0x724), negates
 // the direction pair (+0x18, +0x1c), toggles the side flag (+0xc) and sends the two matching ids
 // (4 and 8, swapped by side) to the actor's +0x220 controller (fn_71011785a8, fn_7101178564), then
-// clears a byte (+0xab). Names and layouts are placeholders.
+// clears a byte (+0xab).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"

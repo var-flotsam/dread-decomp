@@ -1,5 +1,6 @@
 // CCharClassPlayEntityTimelineEvent's default constructor (the name from reflection): on the event
-// base (fn_7100067ea4), two empty string ids at +0x10 and +0x18. Names and layouts are placeholders.
+// base (fn_7100067ea4), two empty string ids at +0x10 and +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

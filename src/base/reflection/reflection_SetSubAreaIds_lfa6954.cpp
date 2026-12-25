@@ -1,6 +1,7 @@
 // base::reflection's unit (tools/tu_map.py): sets an object's two named ids (+0x10, +0x18),
 // builds their "subarea_..." file-path id (fn_7100fa6ad0) into +0x20 and resets the value at +0xc8 and
-// the two flags after it. Names and layouts are placeholders.
+// the two flags after it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkPathId_lfa6ad0.h"
 #include "base/global/CFilePathStrId.h"

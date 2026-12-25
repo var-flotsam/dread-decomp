@@ -1,5 +1,6 @@
 // Unit 357 (tools/tu_map.py), the navigation query's unit: puts a query in its starting state (no
-// cells, nothing found, its ranges at -1 and 1). Names and layouts are placeholders.
+// cells, nothing found, its ranges at -1 and 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/math/CVector.h"

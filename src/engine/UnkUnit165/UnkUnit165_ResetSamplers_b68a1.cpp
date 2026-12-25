@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 165 (no class hint): fn_71001505a4 resets the sampler slots of the device layer
 // (src/engine/UnkGfxSamplerSlots.cpp) for each of the object's `count` (+0x40) slots: mode 1 for slot 0
 // and 2 for the others through fn_7100160ab0 and fn_7100160990, value 1 through fn_7100160d50, all in
-// group 1; then fn_710015a3e0(0). Names and layouts are placeholders.
+// group 1; then fn_710015a3e0(0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU177.h"
 #include "game/UnkTU182.h"
 #include "types.h"

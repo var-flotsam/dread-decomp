@@ -1,7 +1,8 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): fn_7100a0bbf0 sends the owner's
 // animation the id table's slot 0x1db8 (descriptor chosen by whether slot 0x1c78 plays) unless slot 0x1db8 or
 // 0x1dc0 plays already, tells the world the name at +0x178 while the linked object's user is busy, and clears
-// the counter at +0x14c. Names and layouts are placeholders.
+// the counter at +0x14c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

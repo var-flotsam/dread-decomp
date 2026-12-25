@@ -1,7 +1,8 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): offers a neighbour node to the path search.
 // Skips it when it is closed; when it is already open, takes the cheaper cost and reorders the open
 // heap; otherwise copies it into the node pool and pushes it, unless a list is full (state 4) or its
-// owner is blocked. Names and layouts are placeholders.
+// owner is blocked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <math.h>
 #include <new>

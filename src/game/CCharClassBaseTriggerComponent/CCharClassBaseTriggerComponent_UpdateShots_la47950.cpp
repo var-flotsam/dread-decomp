@@ -1,6 +1,7 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py unit 1562): brings the list of shots inside the trigger
 // up to date with the ones found there now: dead ones are dropped, ones still inside are updated, new ones enter
-// and the ones gone leave. Names and layouts are placeholders.
+// and the ones gone leave.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // From unit 2668 of tools/tu_map.py (0x710109c64c-0x710109d670), next to src/base/UnkLuaDoString.cpp:
 // resolves a name into a string with inline storage (fn_710109c6d0) and, when it is not empty,
-// runs fn_710109d0e0 on it. Names and layouts are placeholders.
+// runs fn_710109d0e0 on it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

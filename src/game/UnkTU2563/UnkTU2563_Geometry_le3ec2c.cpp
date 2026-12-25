@@ -1,6 +1,7 @@
 // Unit 2563 (CMinimapData hint): rebuilds the map's geometry records from the scenario's collision entries (one
 // record per entry that does not fit in the shared one, then the shared one), and sets up the cells over the
-// bounds of all of them. Names and layouts are placeholders.
+// bounds of all of them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

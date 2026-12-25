@@ -2,8 +2,8 @@
 // current entry of the player at +0x28: never without an entry; with flag 0x8000 unless it shares the
 // current entry's key at +0x38 with another +0x40; otherwise (flag 2 forces it) unless it is the
 // current entry, flag 0x40 is set while the current state (+0x14) is not 1, or the player
-// (fn_7100c95ed8) is not done, the request's priority (+0x20) is lower and flag 1 is clear. Names and
-// layouts are placeholders.
+// (fn_7100c95ed8) is not done, the request's priority (+0x20) is lower and flag 1 is clear.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionInstance.h"
 #include "types.h"
 

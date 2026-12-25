@@ -1,5 +1,6 @@
 // Unit 362 (data/tu_map.csv, no reliable name): a position on a navmesh cell side and its distance to
-// the side's start, scaled by the edge's weight. Names and layouts are placeholders.
+// the side's start, scaled by the edge's weight.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkNavMeshCell.h"

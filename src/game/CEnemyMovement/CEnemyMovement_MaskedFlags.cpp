@@ -1,6 +1,6 @@
 // CEnemyMovement unit: for kind 2, the other object's flags (vtable slot 0x58) when they share a bit
 // with the movement's mask at +0x3d0; otherwise the movement's own answer (vtable slot 0x3a8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 struct UnkEnemyMovementOther {
     void** vtable;

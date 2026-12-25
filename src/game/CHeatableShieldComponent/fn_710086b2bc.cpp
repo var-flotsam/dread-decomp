@@ -1,6 +1,7 @@
 // CHeatableShieldComponent's unit (tools/tu_map.py, unit 1322): for every shield entry (0xd0 bytes) whose sound
 // handle (+0xb8) still names a live sound, has the owner (+0x30) stop the shield sound (fn_7100d7c48c, no fade)
-// and empties the handle. Names and layouts are placeholders.
+// and empties the handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"

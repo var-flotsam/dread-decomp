@@ -1,6 +1,6 @@
 // Unit 958: whether the way from a point towards the player is clear for the owner: no hit on the
 // segment, no overlap of the shape at the point, and the swept shape meets a component with no one near.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

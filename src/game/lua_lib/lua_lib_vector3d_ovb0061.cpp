@@ -1,7 +1,7 @@
 // Unit 2678 (tools/tu_map.py, "lua_lib"): the Lua bindings of base::math::CVector3D (full userdata with the
 // "base::math::CVector3D" metatable): arithmetic metamethods, __index/__newindex and the dot, cross, mod
-// and norm methods. fn_71010a4740 is the userdata test (luaL_checkudata without the error). Names are
-// placeholders.
+// and norm methods. fn_71010a4740 is the userdata test (luaL_checkudata without the error).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <string.h>
 

@@ -1,5 +1,5 @@
 // CAIManager::CTunableAIManager: whether the entry stored under a key holds a non-zero value at +8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTunableEntry_ldaaae0 {

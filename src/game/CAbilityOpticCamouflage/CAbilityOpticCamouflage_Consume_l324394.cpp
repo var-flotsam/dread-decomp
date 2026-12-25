@@ -1,6 +1,6 @@
 // CAbilityOpticCamouflage (unit 432): one shot of the cloak's cost. With energy left it spends the gun's
 // amount of special energy; without, it either switches the cloak off or takes the cost out of life.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CLifeComponent.h"
 #include "game/CSpecialEnergyComponent.h"

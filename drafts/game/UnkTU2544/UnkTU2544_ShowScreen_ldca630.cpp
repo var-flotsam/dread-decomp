@@ -1,6 +1,6 @@
 // UnkTU2544 (boss rush survival configuration): fills the settings of the rush's screen (times, level, the
 // supplies the player starts the level with, the time to beat) from the run's state and hands them over.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

@@ -1,6 +1,6 @@
 // CLockOnMissileGun unit (tools/tu_map.py): true when fn_710084eb44 holds, the value of the virtual
-// at +0x1e0 is at least 3, the flag at +0x199c is clear and the count at +0x19b8 is zero. Names
-// are placeholders.
+// at +0x1e0 is at least 3, the flag at +0x199c is clear and the count at +0x19b8 is zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLockOnMissileGun_b49a4 {

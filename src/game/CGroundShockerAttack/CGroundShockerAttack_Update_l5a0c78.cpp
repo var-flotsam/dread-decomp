@@ -1,6 +1,7 @@
 // CGroundShockerAttack unit: the update. Step 1 measures the distance to the ground and moves to 2 (or
 // ends the attack); steps 3 and 5 count their timers down and then send the shock animation (steps 4
-// and 7). Names and layouts are placeholders.
+// and 7).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"

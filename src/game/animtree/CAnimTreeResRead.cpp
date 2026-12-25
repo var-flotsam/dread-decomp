@@ -3,6 +3,7 @@
 // animation tree resource from its file. The file reader's types repeat
 // src/base/animation/CBlendSpaceResource.cpp's; names and layouts are placeholders.
 // Holds fn_71002e0090.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpaceResource.h"

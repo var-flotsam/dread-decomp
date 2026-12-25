@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): the E.M.M.I. AI's step for the frame. Steps its senses, charges a level by the
 // settings' rate (up or down), pulses a glow colour and hands it to the material slots, and tells the player's
-// timeline when the E.M.M.I. closes in on or lets go of them. Names and layouts are placeholders.
+// timeline when the E.M.M.I. closes in on or lets go of them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/timeline/TLayers.h"

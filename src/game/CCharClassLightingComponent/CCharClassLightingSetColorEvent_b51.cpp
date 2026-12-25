@@ -1,7 +1,8 @@
 // CCharClassLightingSetColorEvent unit (tools/tu_map.py, the name from reflection): unless its light id
 // (+0x10) is the empty string, resolves the target's lighting component (fn_71008d5d2c on *target) and
 // hands it the id's hash (+0x30 of the string data), the colour at +0x18 and the value at +0x28
-// (fn_71008e7e98, CCharClassLightingComponent_2.cpp). Names and layouts are placeholders.
+// (fn_71008e7e98, CCharClassLightingComponent_2.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassLightingComponent.h"
 #include "game/UnkTU1376.h"

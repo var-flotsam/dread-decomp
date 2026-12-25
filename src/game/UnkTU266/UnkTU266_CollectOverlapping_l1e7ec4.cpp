@@ -1,6 +1,7 @@
 // Unit 266 (tools/tu_map.py, no class name): collects the entries of two lists whose spheres overlap the
 // owner's own sphere (or are flagged to be taken anyway), each one checked by a visibility test when the
-// graphics owner asks for it. Names and layouts are placeholders.
+// graphics owner asks for it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSphere.h"

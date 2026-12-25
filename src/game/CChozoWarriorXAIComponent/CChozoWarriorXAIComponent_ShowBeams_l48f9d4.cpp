@@ -1,6 +1,6 @@
 // CChozoWarriorXAIComponent's unit: takes the two target handles and a time, then places the two beam
 // parts of the owner's world at the targets, offset by each target's spacing, and paints them white.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/color/CColor4F.h"
 #include "base/math/Vector3.h"

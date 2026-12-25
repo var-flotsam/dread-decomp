@@ -1,5 +1,6 @@
 // Unit 341 (CActor): the move assignment of an iterator value over a collection of arrays of reference-counted
-// object pointers keyed by string ids. Names and layouts are placeholders.
+// object pointers keyed by string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

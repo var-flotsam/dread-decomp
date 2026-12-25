@@ -1,5 +1,6 @@
 // Static initialiser: constructs two string-id globals in place (registering their destructors
 // with atexit), then registers 1 class: "base::global::CLut".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

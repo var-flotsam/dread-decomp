@@ -1,4 +1,5 @@
 // Unless a global flag is set, calls virtual slot 0x100 on each child object of the array at +0x40.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/CAbilityLayout.h"
 #include "types.h"

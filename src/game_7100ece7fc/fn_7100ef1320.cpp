@@ -1,6 +1,7 @@
 // Destructors (complete and deleting) of a fixed ring of 64 entries (string id + 8 bytes): restores the vtable,
 // destroys the entries from head to tail, wrapping at the end of the buffer, and empties the
 // ring.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

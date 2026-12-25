@@ -1,6 +1,7 @@
 // Unit 252 (tools/tu_map.py): fn_71001be1cc drops the owner's pooled object (fn_710019e100 takes it out of the
 // scene registry's pool), then, given an owner, creates a new one in the pool and appends a reference to each of its
-// items to the owner's list at +0xf0. Names and layouts are placeholders.
+// items to the owner's list at +0xf0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

@@ -7,6 +7,7 @@
 // is left untyped: each source reads it through its own view, until the actor has one layout. The members the
 // destructor (fn_7101125c90) destroys have the types it destroys them as: the links are CGameLink<CActor>
 // (destroyed inline as members, through their vtable as array elements), +0x290 an owned id table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

@@ -1,6 +1,6 @@
 // Unit 2577 (CSubAreaManager): for each kind of group, lists the objects of the scenario's groups that no sub-area
-// refers to through its own group, and links them to that kind's "ORPHANS_Default" group. Names and layouts are
-// placeholders.
+// refers to through its own group, and links them to that kind's "ORPHANS_Default" group.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/CountedRef.h"

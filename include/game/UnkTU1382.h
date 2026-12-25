@@ -2,7 +2,7 @@
 
 // UnkTU1382: functions of this translation unit that other files call (tools/tu_map.py unit 1382,
 // 0x71008e568c-0x71008e63bc). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkVec3_b42.h"
 #include "base/math/Vector3.h"
 #include "types.h"

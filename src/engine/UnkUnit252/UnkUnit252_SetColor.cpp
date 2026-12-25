@@ -1,7 +1,7 @@
 // Unit 252 of tools/tu_map.py (0x71001bdeac-0x71001c071c): setting one of an object's colours
 // (+0x74, 16 bytes each) from a CColor4F, mirroring it into its shared state (+0xe8, colours at
-// +0x14c) and into the bound target's vector (+0x1f0 per index, its +0x30) when there is one. Names
-// and layouts are placeholders.
+// +0x14c) and into the bound target's vector (+0x1f0 per index, its +0x30) when there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

@@ -1,5 +1,6 @@
 // CPhotoModeCameraCtrl unit (tools/tu_map.py unit 1490): consumes the queued input events, toggling the photo mode HUD and latching
-// button and axis state. Names and layouts are placeholders.
+// button and axis state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"

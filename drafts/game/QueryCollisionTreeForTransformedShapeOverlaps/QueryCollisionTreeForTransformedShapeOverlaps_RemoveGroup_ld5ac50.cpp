@@ -1,5 +1,6 @@
 // Unit 2510: removes a collider group from its owner: drops the owner's records of the group's items and its
-// weak handle in the owner's handle list, then tells each matching listener. Names and layouts are placeholders.
+// weak handle in the owner's handle list, then tells each matching listener.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s7/UnkIter.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2178.h"

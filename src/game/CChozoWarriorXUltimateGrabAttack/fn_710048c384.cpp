@@ -2,6 +2,7 @@
 // object at +0x8) for a float with a fixed name hash and passes it on, otherwise -1.0; clears the
 // four floats at +0x138 to (0, -1, -1, -1) and runs fn_7100488990 with the id of the object at
 // +0x90 (0x7fffffff when there is none) and the float.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkIdObject.h"

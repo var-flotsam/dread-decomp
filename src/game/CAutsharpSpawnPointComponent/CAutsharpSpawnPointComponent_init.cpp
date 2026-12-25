@@ -1,5 +1,6 @@
 // The static initialiser of src/game/CAutsharpSpawnPointComponent/CAutsharpSpawnPointComponent_init.cpp7's unit: the TU header with a third id ("spawn_right"), the
 // EAutsharpSpawnPointDir enum type with its converters to and from int, then the component's class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/CEnumType.h"
 #include "game/UnkTUInit.h"

@@ -1,6 +1,6 @@
 // Copies of fn_71002325f8 (src/game/CActor/CActor_PartsReverse_b51.cpp) in the CActor unit: each
-// calls one virtual of every object in the actor's map at +0xa0, last to first. Names and layouts
-// are placeholders.
+// calls one virtual of every object in the actor's map at +0xa0, last to first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 class UnkActorPart_b52 {

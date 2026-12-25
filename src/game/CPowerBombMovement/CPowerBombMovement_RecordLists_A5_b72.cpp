@@ -1,7 +1,8 @@
 // Copies of fn_710081c15c / fn_710081c770 (CGrappleBeamComponent record-list destructors): the complete and deleting
 // destructors of two fixed-capacity lists in the CPowerBombMovement unit (vtables g_unk_7101a23c80, g_unk_7101a23c58):
 // a u32 count at +0x8 followed by 0x48-byte records (4-byte aligned), each holding two intrusive references (count at
-// +0x8, released through slot 0x10). Names and layouts are placeholders.
+// +0x8, released through slot 0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU437.h"
 #include "types.h"
 

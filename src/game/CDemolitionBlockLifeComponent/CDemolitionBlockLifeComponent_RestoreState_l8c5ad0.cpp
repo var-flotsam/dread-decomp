@@ -1,6 +1,7 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): restores the block from the blackboard. A dead
 // block shows its debris, turns its debris colliders on and finishes dying; a living one takes its phase colour,
-// and a removed husk hides the parts named after the husk's suffix. Names and layouts are placeholders.
+// and a removed husk hides the parts named after the husk's suffix.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/UnkStrIdPathPair.h"

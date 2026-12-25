@@ -1,5 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): grows the array of rumble records (0x68 bytes each)
-// to a new capacity, moving the records over and destroying the old ones. Names and layouts are placeholders.
+// to a new capacity, moving the records over and destroying the old ones.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/UnkRumbleComponent_l9da364.h"

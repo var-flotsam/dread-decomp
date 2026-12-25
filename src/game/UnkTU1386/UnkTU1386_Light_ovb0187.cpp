@@ -3,7 +3,7 @@
 // reached through the owner's +0x138 and +0x78 (+0x7c); the second, at least 5, through fn_710020c9ac on the
 // owner's member at +0x20. Then it points the light's vector at +0x30 along its own direction, the length
 // being the third value (+0xb4), marks it dirty (+0x1b8) and updates the +0x138 object (fn_71001bdc3c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkTU251.h"

@@ -3,7 +3,7 @@
 // +0x30 (lists of 0x28 bytes at its +0xf8; fn_71005e2c08 grows one to the slot) holds an entry, the
 // owner's (+0x8) sub-object at +0x220 is sent the hash of the id the pattern set's slot 3 gives for the
 // owner, under the usual track kind with mode 2 (UnkSpitSend's descriptors, src/game_s2/UnkSpitSend.h).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CBouncingCreaturesLaunchPattern.h"

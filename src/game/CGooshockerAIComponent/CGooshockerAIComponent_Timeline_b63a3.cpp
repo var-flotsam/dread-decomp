@@ -1,7 +1,7 @@
 // CGooshockerAIComponent's unit (tools/tu_map.py unit 854): fn_710059e4f0 sets one of two fixed
 // ids (g_unk_710164a060 when the flag is set, else g_unk_710164a068) on the owner's timeline
 // (+0x2e8) to the all-flags mask, as src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CGooshockerAIComponent.h"
 #include "game/UnkActor.h"

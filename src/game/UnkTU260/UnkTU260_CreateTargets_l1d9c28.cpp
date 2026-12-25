@@ -1,5 +1,6 @@
 // UnkTU260 (render passes): creates the render owner's targets for a screen size, the scaled chains among
-// them, and resets its three bind lists. Names and layouts are placeholders.
+// them, and resets its three bind lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
 #include "types.h"

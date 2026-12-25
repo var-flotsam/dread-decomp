@@ -9,6 +9,7 @@
 // A life component takes one through its virtual slot 0x188 (CWeaponMovement's hit, fn_7100ac82c0; the queue
 // CLifeComponent's update, fn_7101160078, empties) and destroys queued ones through the virtual destructor.
 // Where a member's name rests on more than those functions, the comment says what.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CAutclastChargeAttack (tools/tu_map.py unit 555): its copy assignment (fn_71003b7b54). It copies the plain
 // words, shares the listener's weak handle and copies the charge entries at +0x90 unless assigned to itself.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

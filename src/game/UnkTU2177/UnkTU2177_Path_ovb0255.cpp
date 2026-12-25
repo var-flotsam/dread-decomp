@@ -1,6 +1,7 @@
 // Unit 2177 (no class name): paths in the world path pool. fn_7100c66b50 replaces one path inner
 // entries with another, fn_7100c77a9c tests a path (on a copy with a reset bounding box) against a
-// target, and fn_7100c778f8 keeps the nearer of two targets that pass. Names and layouts are placeholders.
+// target, and fn_7100c778f8 keeps the nearer of two targets that pass.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkEntry108.h"
 #include "base/global/CRntVector.h"
 #include "base/spatial/CPolygonCollection2D.h"

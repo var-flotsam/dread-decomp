@@ -1,5 +1,6 @@
 // CCharacterMovement unit: the push-out vector that moves a point off a box's edge, picking the box
-// corner the given direction faces in X and Y. Names and layouts are placeholders.
+// corner the given direction faces in X and Y.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkVec3fOps.h"

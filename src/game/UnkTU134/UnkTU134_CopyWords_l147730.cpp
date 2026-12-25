@@ -1,5 +1,6 @@
 // Unit 134 (tools/tu_map.py): a method of the object's second part (at +0x20 of the object): copies the
-// object's block of 23 words out, unless `out` is that very block. Names and layouts are placeholders.
+// object's block of 23 words out, unless `out` is that very block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSecondPart_l147730 {

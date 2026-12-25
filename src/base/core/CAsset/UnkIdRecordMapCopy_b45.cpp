@@ -2,6 +2,7 @@
 // and of its records' dictionaries, and base::core::CAsset's move-assignment. The table's dictionary is
 // reserved (fn_7100017948), its records copied one by one (fn_7100017ba0), then the keys and the base
 // path copied, counting a use of each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/AssetPathTable.h"

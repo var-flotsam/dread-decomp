@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): whether the AI, moving along its path, has its target within reach: by the
 // distance from the path, or by the place on the path nearest the target and a circle or box ahead of it.
-// Gives also the path edge and the point found. Names and layouts are placeholders.
+// Gives also the path edge and the point found.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 #include <math.h>
 

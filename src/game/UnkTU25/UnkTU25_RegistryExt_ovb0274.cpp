@@ -1,7 +1,7 @@
 // Unit 25 of tools/tu_map.py: the registry lookup of src/base/UnkUnit25/UnkRegistryMake_b48.cpp,
 // but when the key is not registered the pair is built from a path made of the key's path up to
-// its first '.', then '.', the key's id, '.' and a global id (fn_710008d88c). Names and layouts
-// are placeholders.
+// its first '.', then '.', the key's id, '.' and a global id (fn_710008d88c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"

@@ -1,5 +1,5 @@
 // Unit 2647 (sound::CAudioPreset): End of a reflected array of sixteen 0x50-byte values, as an iterator.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBoundPair.h"
 #include "game/UnkTU2647.h"
 #include "types.h"

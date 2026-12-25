@@ -1,7 +1,7 @@
 // CAnimationComponent's unit (tools/tu_map.py): a track has started an action. The component's listeners
 // (+0x438) hear of it first (a listener that is gone or answers false is removed); then, while the track
-// still plays that action, an action of kind 2 or 3 is followed by its own request to the track. Names and
-// layouts are placeholders.
+// still plays that action, an action of kind 2 or 3 is followed by its own request to the track.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CStrId.h"

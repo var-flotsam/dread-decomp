@@ -1,8 +1,8 @@
 // From unit 50 of tools/tu_map.py (0x7100071dac-0x7100072564, no reflected class): sets an object up
 // from a description: its file-path id (base/global/CFilePathStrId.h) at +0x40, a word at +0x68, a
 // count at +0x54 (0x7fffffff stands for none, stored as 0), fourteen words copied to +0x48 and
-// +0x74-0x90 (three of them also spread over +0x8-0x30), two flags, and the rest reset. Names and
-// layouts are placeholders.
+// +0x74-0x90 (three of them also spread over +0x8-0x30), two flags, and the rest reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

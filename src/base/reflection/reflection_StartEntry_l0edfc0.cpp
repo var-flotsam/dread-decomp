@@ -1,6 +1,6 @@
 // Unit 92 (the listing of a reflected object's values): starts the list entry of a value: a copy of it, the object
-// it names and that object's first and past-the-last child (a class's fields or a collection's elements). Names and
-// layouts are placeholders.
+// it names and that object's first and past-the-last child (a class's fields or a collection's elements).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssignedRecord_a1ba4.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection.h"

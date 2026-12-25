@@ -2,6 +2,7 @@
 // its flag at +0x181 or the mode at +0x108 is already 1, clears +0x10c and runs fn_7100ee62bc on it,
 // keeping the mode unchanged. Names and layouts are placeholders (the full ones are in
 // src/game/CSubAreaManager.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2577.h"
 #include "types.h"
 struct CSubAreaManager;

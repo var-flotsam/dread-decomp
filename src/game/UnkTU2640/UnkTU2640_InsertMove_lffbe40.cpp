@@ -1,5 +1,6 @@
 // Unit 2640: moves a 0x18-byte record (a file-path id, a word and a half-word) in at an index of an
-// engine array, moving the later records up. Names and layouts are placeholders.
+// engine array, moving the later records up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../UnkUnit2601/UnkUnit2601_VecCopy_b56.h"

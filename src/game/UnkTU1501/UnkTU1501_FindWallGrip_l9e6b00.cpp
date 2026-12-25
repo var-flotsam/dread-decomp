@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit): whether the wall the body just hit is one it can cling to (a breakable tile group
 // or a movable platform), and where: works the grip position out from the grab animation's motion, checks that the way
-// there is clear and stores the grip in the movement. Names and layouts are placeholders.
+// there is clear and stores the grip in the movement.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

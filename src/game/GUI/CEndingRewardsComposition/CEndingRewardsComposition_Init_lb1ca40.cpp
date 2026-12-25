@@ -1,6 +1,7 @@
 // GUI::CEndingRewardsComposition's unit (tools/tu_map.py unit 1673): the composition's set-up, as
 // CChozoArchivesComposition's does it: the memories' hidden flags, the gallery buttons, the rewards the profile
-// lists (each reveals its memory) and the secret button. Names and layouts are placeholders.
+// lists (each reveals its memory) and the secret button.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"

@@ -1,7 +1,8 @@
 // CSclawkAIComponent's unit (tools/tu_map.py unit 1005): the hit filter (fn_710067d4a4: unless the
 // track's state id is 0x1cdf12aa84de383c, hits without the flags 0x8011020 give 1 and are taken) and the
 // state update (fn_710067c8e0: wait, check, two countdowns, then at the track's end the part
-// 0xe6de93263e1369e9 is switched on once). Names and layouts are placeholders.
+// 0xe6de93263e1369e9 is switched on once).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFXComponent.h"

@@ -3,8 +3,8 @@
 // stopping (6, 7 or 9 to 10, after fn_7100224e4c) and playing (5, 7, 9, 10 or 13 to 6, after
 // fn_7100224ef4; answers 0, 2 when already playing, 3 otherwise), starting (the same states to 6,
 // after clearing +0xad4 and fn_7100224de4; state 4 only sets +0xad4 and answers 4) and seeking (5,
-// 6, 7, 9 or 13 to 8 after pausing, keeping the state at +0x34). Names and layouts are
-// placeholders.
+// 6, 7, 9 or 13 to 8 after pausing, keeping the state at +0x34).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU324.h"

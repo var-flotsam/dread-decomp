@@ -3,7 +3,8 @@
 // many, from +0x104, an unaligned array of pointers, as in CDisplayObject.cpp) gets vf_0x18 with the
 // time step; the state object at +0x30 is updated (fn_7100b03c88) and, when its flag at +0x11 is set,
 // the string id at +0x20 is emptied and the flag at +0x10 cleared; then vf_0x60 when +0x184 is set
-// and vf_0x68 when +0x186 is. Names and layouts are placeholders.
+// and vf_0x68 when +0x186 is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"

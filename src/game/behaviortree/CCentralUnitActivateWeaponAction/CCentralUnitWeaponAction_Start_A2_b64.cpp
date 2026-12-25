@@ -2,7 +2,8 @@
 // (fn_7100401fa4) start: a -1 request id gives 6; otherwise the central unit AI component of the owner at
 // 0x18 (when it is one) is handed to the weapon switch (fn_7100406080 / fn_7100406300) with the id, and
 // the action gives 5 when that succeeded, else 6. The shape of
-// src/game/behaviortree/CCentralUnitAttackAction/fn_7100401a14.cpp. Names are placeholders.
+// src/game/behaviortree/CCentralUnitAttackAction/fn_7100401a14.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

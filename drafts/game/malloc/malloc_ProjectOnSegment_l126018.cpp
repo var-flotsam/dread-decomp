@@ -1,5 +1,6 @@
 // Unit 110: projects a point onto a 2D segment; true when the projection falls within the segment
-// (widened by the tolerance) or lands on one of its ends. Names and layouts are placeholders.
+// (widened by the tolerance) or lands on one of its ends.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/IsNear.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"

@@ -1,7 +1,8 @@
 // CActionSwitcherComponent: its constructor (fn_710087654c). The activatable part (the component base
 // constructor fn_71010c4148, CActivatableComponent's vtable, the string-id list at +0x40
 // (fn_71007b1528), a cleared flag and word), then its own vtable, a cleared flag at +0x88 and the
-// class-entry pass of base::core::CBaseObject (fn_7100023854). Names and layouts are placeholders.
+// class-entry pass of base::core::CBaseObject (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CComponent.h"

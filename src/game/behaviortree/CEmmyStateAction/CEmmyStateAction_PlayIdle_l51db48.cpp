@@ -1,6 +1,7 @@
 // behaviortree::CEmmyStateAction's unit (tools/tu_map.py unit 806): picks an animation by a random roll against
 // the character class's thresholds (or fixed ones), in one of two sets by the movement's direction, and plays
-// it on the actor's animation component. Names and layouts are placeholders.
+// it on the actor's animation component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

@@ -1,5 +1,6 @@
 // base::reflection::CClass: the state checksum of a class: its id, then the checksum of every field
-// whose "Persistence" attribute is missing or 1. Names and layouts are placeholders.
+// whose "Persistence" attribute is missing or 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CType.h"

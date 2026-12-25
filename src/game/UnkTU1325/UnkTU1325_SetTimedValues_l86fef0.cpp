@@ -1,5 +1,6 @@
 // UnkTU1325: resets (or adds) the timed entry of a key, starts its timer, copies a list of values into
-// it and sets its two flags. Names and layouts are placeholders.
+// it and sets its two flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

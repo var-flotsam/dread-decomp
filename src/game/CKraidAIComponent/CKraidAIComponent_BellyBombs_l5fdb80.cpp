@@ -1,6 +1,7 @@
 // CKraidAIComponent unit: Kraid's per-frame belly-bomb and belly-damage step. Counts down the bomb timers
 // (dropping each one that runs out), reacts to the bombs now in the world, and while in the belly-damage track
-// sends the target a damage request each time the damage timer runs out. Names and layouts are placeholders.
+// sends the target a damage request each time the damage timer runs out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

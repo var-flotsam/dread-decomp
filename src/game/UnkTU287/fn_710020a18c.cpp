@@ -1,6 +1,6 @@
 // Unit 287: constructor of a widget-like object: the base widget state, then the derived vtable,
 // the member at +0x108 built from the argument, an identity matrix and a zero offset, and virtual slot 0x50.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkInitRecord_0x5c.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU0.h"

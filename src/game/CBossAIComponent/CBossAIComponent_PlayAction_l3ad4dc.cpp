@@ -1,6 +1,6 @@
 // CBossAIComponent's unit (tools/tu_map.py): when the subject allows it and the AI agrees, sends the current
 // action to the owner's animation with a blend time, and remembers the index when it is refused.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"

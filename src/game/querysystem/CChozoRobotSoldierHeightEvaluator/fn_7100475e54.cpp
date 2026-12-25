@@ -1,6 +1,7 @@
 // 1 when the second object's value at 0x54 is above the limit stored in the target's tracked
 // entry (id words not -1 and not 0xff), else 0 (also without a target or its holder at 0x1f8).
 // The entry is returned by vf_0x2d8 and destroyed afterwards.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkTU362.h"
 #include "types.h"

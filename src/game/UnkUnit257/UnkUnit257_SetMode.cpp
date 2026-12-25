@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 257 (no class hint): stores the mode at +0xd8; modes 0 and 1 also set up the
 // part held at +0x78 (+0x140: 0 and 6, then 7 for mode 0 or 1 for mode 1) and refresh it with
 // fn_710019dbf4 (src/game/UnkUnit224/fn_710019db08.cpp). Units 255 and 257 hold the same
-// code for different layouts. Names are placeholders.
+// code for different layouts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkModePart257 {

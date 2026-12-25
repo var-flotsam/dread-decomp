@@ -1,6 +1,7 @@
 // In navmesh::SNavMeshPath's unit (unit 366 of tools/tu_map.py): marks the path changed (+0x8) and
 // adds the 16-bit id to its array at +0x11984 (the length at +0x11980) unless it is -1 or already
-// there. Names and layouts are placeholders.
+// there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // A fixed array of 16-bit ids with its length in front.

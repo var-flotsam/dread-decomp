@@ -1,7 +1,7 @@
 // tools/tu_map.py units 275, 283, 284 and 285 (no class hint): one setter on three sibling classes whose
 // fields sit at different offsets: stores `value` twice and `limit`, takes `fallback` or (when it is
 // negative) the stored default, keeps `flag`, and on `refresh` calls vtable slot 10 with true.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRangeVirtuals275 {

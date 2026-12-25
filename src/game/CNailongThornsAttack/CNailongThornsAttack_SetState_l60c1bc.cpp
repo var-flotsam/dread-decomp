@@ -1,6 +1,7 @@
 // CNailongThornsAttack's unit. fn_710060c1bc switches the attack to a new state (+0x50) and starts it: each
 // state sends one of the unit's string ids to the target (fn_710060cd30, with mode 2), and state 4 picks how the
-// thorns come out from the description's mode (+0x110). Names and layouts are placeholders.
+// thorns come out from the description's mode (+0x110).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

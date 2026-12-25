@@ -2,7 +2,8 @@
 // owner's (+0x30) slot +0x398 holds an object (+0x10) of class CGobblerSpawnPointComponent, calls
 // fn_7101126af4 on it and looks up its link (+0x3f8, fn_71003b0c4c). The linked actor (+0x10) gets
 // the id g_unk_7101649fa8 set to the all-flags mask on its timeline (+0x2e8) when it has one, and
-// fn_7100232c68 otherwise. Names are placeholders.
+// fn_7100232c68 otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "game/UnkTU2755.h"
 #include "game/UnkGuiItemState.h"

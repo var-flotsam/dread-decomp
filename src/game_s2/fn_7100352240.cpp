@@ -1,6 +1,7 @@
 // Moves an analog-aim value toward the actor's current target: finds the aim-delta track on the
 // actor's target, takes how far along it the actor is (or, without one, the gap between two
 // stored values), and applies the change to the output signed by the track's direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

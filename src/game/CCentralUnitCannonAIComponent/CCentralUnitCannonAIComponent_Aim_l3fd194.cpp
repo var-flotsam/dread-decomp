@@ -1,5 +1,6 @@
 // CCentralUnitCannonAIComponent unit: points the cannon's look-at control at a spot 100 units from the
-// model's reference point, along the given angle in the xy plane. Names and layouts are placeholders.
+// model's reference point, along the given angle in the xy plane.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

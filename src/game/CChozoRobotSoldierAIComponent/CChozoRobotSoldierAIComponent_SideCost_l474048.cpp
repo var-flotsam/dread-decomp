@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): the cost of a navigation side, after the
 // base's (fn_710110f4f4): raised when another soldier stands on it or plans to pass it, lowered when this
-// one already plans to, and raised again when it lies behind the soldier. Names and layouts are placeholders.
+// one already plans to, and raised again when it lies behind the soldier.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

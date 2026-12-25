@@ -1,7 +1,8 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py unit 1109): picks a jump animation. In a concat track the name's
 // "_startcrouch" version is used when the actor's animations have it. A fall ("fall_...") that would land on the
 // target's body next to a wall uses the "h0" version instead, and lands short of the place its number tells.
-// Otherwise the base's choice (fn_710110fbc8). Names and layouts are placeholders.
+// Otherwise the base's choice (fn_710110fbc8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"

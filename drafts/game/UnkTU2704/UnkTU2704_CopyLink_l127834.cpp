@@ -1,5 +1,6 @@
 // CSpawnPointComponent's unit: copies a link into the component's link at +0x60 (its key, its state and its
-// resolved handle), resolving both first when the actor is active. Names and layouts are placeholders.
+// resolved handle), resolving both first when the actor is active.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "game/CGameLink.h"

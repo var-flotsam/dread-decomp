@@ -1,7 +1,7 @@
 // CHydrogigaAIComponent unit: fn_71005c0e74 handles a message when the owner (+0x30) has both its parts at
 // +0x228 and +0x2a0: it asks fn_71005b9ad8 for an object of the part at +0x149a0 and passes it, the owner and
 // the key g_unk_710164a0d0 to fn_7100709f20 with 100 when the message id is g_unk_71726eb450, else 60.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CTentacle.h"
 #include "game/UnkTU883.h"

@@ -3,7 +3,8 @@
 // on the owner's (+0x30) component at +0x228, frees the nodes of the list at +0x14810 through its
 // allocator (+0x14820, slot 0x48), clears the list and three flags, and copies each part's colour
 // (+0x160..+0x168, alpha 0) into its +0x15c and its renderer's +0x30 (the parts of +0x78 of +0x138 of
-// the component's +0x50). Names and layouts are placeholders.
+// the component's +0x50).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/CCharClassGooplotAIComponent.h"

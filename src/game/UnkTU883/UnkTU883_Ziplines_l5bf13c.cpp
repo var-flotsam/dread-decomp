@@ -1,6 +1,7 @@
 // CHydrogigaAIComponent's unit: fn_71005bf13c looks up the two "zipline_bottom_hydrogiga" entities and sets
 // each one's rail to the Hydrogiga's value (+0x55c of the object at +0x149a0), then to the level of its two
-// linked parts. Names and layouts are placeholders.
+// linked parts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CWaterTriggerChangeComponent.h"

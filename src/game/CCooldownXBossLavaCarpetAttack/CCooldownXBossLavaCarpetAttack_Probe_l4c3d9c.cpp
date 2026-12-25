@@ -1,6 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit (tools/tu_map.py unit 747): probes the leading edge of the attack's
 // box for a floor (a hit whose normal points up) and, when one is found, sets where the carpet started and,
-// once that is far enough behind, where it has got to. Names and layouts are placeholders.
+// once that is far enough behind, where it has got to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

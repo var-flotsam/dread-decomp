@@ -1,7 +1,8 @@
 // Unit 2615 of tools/tu_map.py (the dialogs with ADAM, src/game/UnkAdamDialog.cpp): the close callback of a dialog
 // page (fn_7100fb9564: fires the pending callback once nothing is queued, fades the voice out and marks the dialog
 // done) and the dialog's end (fn_7100fb927c: fades the voice, releases the queued string ids, sends "OnExit" to the
-// dialog target and restores the music level). Names and layouts are placeholders.
+// dialog target and restores the music level).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"

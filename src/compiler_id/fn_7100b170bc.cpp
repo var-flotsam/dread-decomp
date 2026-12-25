@@ -1,5 +1,6 @@
 // Returns (first word of the last 8-byte element) + 1, or 0 when empty.
 // The count is signed but the index is used unsigned (zero-extended).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkStruct_0x8 {

@@ -1,6 +1,7 @@
 // CScourgeAIComponent's unit (tools/tu_map.py): passes the owner's (+0x30) position and two axes of
 // its transform matrix (fn_710002614c; the third and the second column) on to fn_710069f728 with
-// the two arguments. Names and layouts are placeholders.
+// the two arguments.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"

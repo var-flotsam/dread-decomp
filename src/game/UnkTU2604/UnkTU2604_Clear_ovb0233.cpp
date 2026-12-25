@@ -1,4 +1,5 @@
-// Unit 2604: clearing a string-id map (fn_7100f8db84). Names and layouts are placeholders.
+// Unit 2604: clearing a string-id map (fn_7100f8db84).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // CAbility's unit (tools/tu_map.py unit 427): moves the ability's state machine to state 3 or 4 by whether
-// virtual slot 0x190 holds, then calls slot 0xa0 with true. Names and layouts are placeholders.
+// virtual slot 0x190 holds, then calls slot 0xa0 with true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

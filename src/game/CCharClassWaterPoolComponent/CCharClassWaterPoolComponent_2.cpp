@@ -1,8 +1,8 @@
 // In the CCharClassWaterPoolComponent unit: fn_71009085dc runs the base step (fn_7100878310), hands
 // the member at +0xcc0 a counted copy of the owner's (+0x18) name id at +0x30 (fn_710090869c, the
 // shape of base::refl_CallWithOwnerId in base/UnkCloneHelpers.h), registers the object with the
-// game manager under the id g_unk_7172735088 (fn_7100de9540) and clears the flag at +0xd48. Names and
-// layouts are placeholders.
+// game manager under the id g_unk_7172735088 (fn_7100de9540) and clears the flag at +0xd48.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

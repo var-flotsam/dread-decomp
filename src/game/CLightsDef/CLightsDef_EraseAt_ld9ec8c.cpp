@@ -1,6 +1,6 @@
 // CLightsDef's unit (tools/tu_map.py): removes the 0x60-byte record at an index of the unit's array
-// (base::global::CRntVector's layout): it is destroyed and the later records move down. Names and layouts
-// are placeholders.
+// (base::global::CRntVector's layout): it is destroyed and the later records move down.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

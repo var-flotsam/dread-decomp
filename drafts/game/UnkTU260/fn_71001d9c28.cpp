@@ -1,5 +1,6 @@
 // Unit 260 (render passes, no reliable name): creates the render owner's targets for a screen size, the
-// downscaled chains among them, and resets its three bind lists. Names and layouts are placeholders.
+// downscaled chains among them, and resets its three bind lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU179.h"
 #include "types.h"
 

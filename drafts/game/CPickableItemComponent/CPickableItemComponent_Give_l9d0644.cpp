@@ -1,6 +1,7 @@
 // CPickableItemComponent's unit (tools/tu_map.py unit 1493): gives the item to the player: raises its amount in the
 // inventory, or the field it names of the player's component, refills the current amount as its kind says, runs the
-// item's script and tells the listeners. Names and layouts are placeholders.
+// item's script and tells the listeners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py, unit 977): plays the sound a pending swarm
 // change asks for (mode 1, 2 or 4 at +0x544), at the level the swarm's size reaches (the settings'
-// thresholds at +0x8c and +0x90), then clears the request. Names and layouts are placeholders.
+// thresholds at +0x8c and +0x90), then clears the request.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

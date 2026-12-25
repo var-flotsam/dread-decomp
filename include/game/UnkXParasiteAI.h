@@ -3,8 +3,8 @@
 // The X parasite AI component (reflected as CXParasiteAIComponent, 0x147c0 bytes; unit 1102 of
 // tools/tu_map.py), as far as the hand-written sources know it: one layout, grown by each source that reads
 // a member it does not have yet. Its base, CBehaviorTreeAIComponent, ends at 0x146c8 (tools/gen_fields.py);
-// what follows are the component's own members, which reflection does not name. Names and layouts are
-// placeholders.
+// what follows are the component's own members, which reflection does not name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"

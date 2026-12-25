@@ -1,6 +1,7 @@
 // malloc unit (tools/tu_map.py unit 110): finds an ear of a polygon for ear clipping, the corner with the
 // smallest angle whose triangle holds no other vertex (corners that fail are set aside and the next
-// smallest tried); 0xffff when there is none. Names and layouts are placeholders.
+// smallest tried); 0xffff when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "base/global/CRntVector.h"

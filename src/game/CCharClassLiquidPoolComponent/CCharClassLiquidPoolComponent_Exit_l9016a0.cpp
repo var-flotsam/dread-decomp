@@ -3,6 +3,7 @@
 // the surface ripple placed at the position; otherwise a moving actor is told, the ripple placed and the
 // splash played, or an AI is put in mode 1 by the pool's kind. Names and layouts are placeholders, as in
 // CCharClassLiquidPoolComponent_Pool_ovb0075.cpp (fn_7100901dd4, the entering twin).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"
 #include "game/UnkGameManager.h"

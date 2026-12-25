@@ -5,7 +5,8 @@
 // at +0x147a8 its slot 12 with 0. Otherwise the value at +0x1475c is copied to +0x14760 and, while the
 // owner's +0x1b8 object is not in state 2, the attack at +0x146c8 is stopped (fn_710062a268) when its
 // value at +0x50 is set and not 0x7fffffff, and g_unk_710164a348 set in kind 0xb; the +0x220 object then
-// gets fn_710117ab64 with 0. Names and layouts are placeholders.
+// gets fn_710117ab64 with 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"

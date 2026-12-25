@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit (tools/tu_map.py): grows the slot array (+0xe0 of the
 // manager) to at least the given capacity, copying each slot's node list into the new storage and
-// destroying the old slot. Names and layouts are placeholders.
+// destroying the old slot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

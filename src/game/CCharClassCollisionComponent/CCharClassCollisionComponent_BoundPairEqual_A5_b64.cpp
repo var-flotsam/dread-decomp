@@ -1,6 +1,7 @@
 // CCharClassCollisionComponent's unit: equality of two (key, u32) values that are each held either in place
 // or, with kind 2, through pointers (two identical copies); the shape of fn_71000de8e8
-// (src/base/reflection/UnkUnit83/UnkBoundPairEqual_b55.cpp) with an integer value. Names are placeholders.
+// (src/base/reflection/UnkUnit83/UnkBoundPairEqual_b55.cpp) with an integer value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace {

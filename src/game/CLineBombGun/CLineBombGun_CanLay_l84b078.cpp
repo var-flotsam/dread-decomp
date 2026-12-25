@@ -1,6 +1,7 @@
 // CLineBombGun's unit (tools/tu_map.py unit 1307): whether a line bomb can be laid: the base check, the sub-area
 // GUI cache's count for the tweak track's id, no live line bomb still settling, and ITEM_WEAPON_LINE_BOMB in the
-// inventory. Names and layouts are placeholders.
+// inventory.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

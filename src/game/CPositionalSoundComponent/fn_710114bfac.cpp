@@ -1,5 +1,6 @@
 // CPositionalSoundComponent unit: stores a new volume and passes it (at least 0.001) with a fade time to both
-// playing sound handles. Names and layouts are placeholders.
+// playing sound handles.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSound.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"

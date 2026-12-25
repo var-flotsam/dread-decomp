@@ -1,7 +1,8 @@
 // Unit 98 (0x71000f35d0-0x71000f43c0, no class hint): a sound controller over two nn::atk players
 // (+0x30 and +0x38; the flag at +0x78 picks the first) and a sound handle (+0x28), active while the
 // flag at +0x72 is set. Its setters clamp and forward a value (fn_71000f3d4c, fn_71000f3d7c,
-// fn_71000f3db8) or switch players (fn_71000f3df4). Names and layouts are placeholders.
+// fn_71000f3db8) or switch players (fn_71000f3df4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkSimd.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2771.h"

@@ -2,7 +2,7 @@
 // drops the weak handle at +0x50 (unlinking +0x38 from its target first), then, when the owner's
 // (+0x18) sub-object at +0x220 accepts the class of fn_7100c49938 and the state at +0x30 is 2 or 3,
 // sends it a fixed hash with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h); it clears the state.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"

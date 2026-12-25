@@ -2,7 +2,8 @@
 // base check (fn_7100424b50), it can when there is no target (fn_7100d7c990) or the target's +0x208 object
 // does not pass fn_71009e84e4, and cannot while the target has +0x210; otherwise only when the target is at
 // least 160 away horizontally from the AI component's charge position (+0x15d1c, or +0x15d24 unless the
-// actor's +0x220 component is in mode 4). Names and layouts are placeholders.
+// actor's +0x220 component is in mode 4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

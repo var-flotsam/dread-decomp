@@ -2,8 +2,8 @@
 // child keeps the addresses of the records it belongs to) and a vector of string ids at +0x48: its copy
 // constructor (fn_7100acfb14) and destructor (fn_7100ad04c4), the filter that collects the children
 // accepted for a pair of arguments (fn_7100ad0380) and the copy assignment of a vector of records
-// (fn_7100ad22a4, whose elements are copied, moved and destroyed out of line). Names and layouts are
-// placeholders.
+// (fn_7100ad22a4, whose elements are copied, moved and destroyed out of line).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

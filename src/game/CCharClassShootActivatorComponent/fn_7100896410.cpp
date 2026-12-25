@@ -1,7 +1,8 @@
 // CCharClassShootActivatorComponent unit (tools/tu_map.py unit 1346): the unit's static initialiser: the header
 // ids, a default pair of -1.0 values and a flag, the SHOOT_ACTIVATOR id, the "Used" property, the tunable and
 // class registrations, the SActivatabledOnEventInfo types, the piston sound preset's id and path, and the two
-// listener sets. Names and layouts are placeholders.
+// listener sets.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_5821e4/UnkStaticInit.h"

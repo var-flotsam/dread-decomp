@@ -1,7 +1,8 @@
 // The Nailugger acid-balls attack's state setter (tools/tu_map.py: the CNailuggerAcidBallsAttack unit):
 // on a change of state (+0x50), takes the owner's Nailong AI component (+0x8, then +0x240) when it is
 // one, then per state: 1 clears +0x68 and starts one action, 3 starts another, 2 asks the component for
-// two values (+0x70, +0x78). Names are placeholders.
+// two values (+0x70, +0x78).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

@@ -6,13 +6,14 @@
 // The destructors restore the vtable, destroy the slot at +0x5a8 (fn_7100030a50), three value holders
 // (+0x458, 0x70 bytes each, as src/game/CAbilityOpticCamouflage/UnkReflValueHolderDtors_b42.cpp) and the
 // member at +0x3a8, then run CAbility's destructor (fn_71002fa2bc), inlined in the deleting one as in
-// src/game/CAbilityOpticCamouflage/CAbilityOpticCamouflage_Cloak_ovb0059.cpp. Names and layouts are
-// placeholders. The end of a boost (fn_710033b7c4, in state 6) resets the model colour of the player and
+// src/game/CAbilityOpticCamouflage/CAbilityOpticCamouflage_Cloak_ovb0059.cpp.
+// The end of a boost (fn_710033b7c4, in state 6) resets the model colour of the player and
 // of the camera's actor (CSamusModelUpdaterComponent, fn_710093adc0), plays the stop key on the owner, clears
 // two tracks of the other actor's class and, while the boost state (+0x3b8) is 2, one of the owner's; then
 // the base end fn_71002f9de8 runs. The glow (fn_710033bf64), while boosting or charged past the tunable's
 // +0x24, advances a phase (+0x390) at 10 or 20 per second by the movement's speed and blends the model
 // colour between two pairs of colours.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): the damage handler. When the base handler
 // (fn_7101105e44) lets a hit through, the damage adds up (a flagged hit takes it to the maximum); reaching the
-// maximum explodes the unit once. Then the point the hit pushes towards is set. Names and layouts are placeholders.
+// maximum explodes the unit once. Then the point the hit pushes towards is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

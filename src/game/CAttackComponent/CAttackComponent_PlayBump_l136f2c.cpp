@@ -1,7 +1,7 @@
 // CAttackComponent's unit (tools/tu_map.py unit 2706): plays the owner's action of having bumped into its target:
 // the end of a crazy track, or one of four actions by the side the target is on, which a track now playing can
 // replace. When the action goes out, the owner turns by a quarter or towards its target. Returns whether it went out.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"

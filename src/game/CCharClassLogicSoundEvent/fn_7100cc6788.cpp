@@ -1,7 +1,7 @@
 // CCharClassLogicSoundEvent's unit (tools/tu_map.py): creates the event a name (a string id) stands for
 // in a chained hash map (+0x68): a new 0x48-byte object built from the map's entry (fn_7100f0475c), kept
 // in the list at +0x30 and returned as a counted reference (empty when the name is unknown).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // base::reflection's registry (0x1a8 bytes; unit 83): the settings' first word goes to +0x178

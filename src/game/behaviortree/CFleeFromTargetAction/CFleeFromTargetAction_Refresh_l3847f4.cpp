@@ -1,5 +1,6 @@
 // behaviortree::CFleeFromTargetAction's unit: asks for a flee point again. When it moved, the owner is sent there;
-// when it is the one the action already has, the navigation is stopped. Names and layouts are placeholders.
+// when it is the one the action already has, the navigation is stopped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/behaviortree/CFleeFromTargetAction.h"

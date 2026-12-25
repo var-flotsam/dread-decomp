@@ -1,6 +1,7 @@
 // msapi::material::SAlpha's unit (tools/tu_map.py unit 229): loads the render resource the source's
 // name points at, keeps it, registers it with the program registry under its path and keeps the
-// program the registry returns. Names and layouts are placeholders.
+// program the registry returns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"

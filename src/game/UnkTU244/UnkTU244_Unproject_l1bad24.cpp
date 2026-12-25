@@ -1,5 +1,6 @@
 // Unit 244: takes a point on a screen back into the world: the point goes through the inverses of a camera's
-// projection (orthographic or perspective) and view. Names and layouts are placeholders.
+// projection (orthographic or perspective) and view.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

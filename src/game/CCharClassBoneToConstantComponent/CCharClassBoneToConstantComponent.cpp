@@ -1,6 +1,7 @@
 // CCharClassBoneToConstantComponent: its constructor (fn_71008053d8). The base constructor
 // fn_71011acd10, the vtable, two invalid (all-ones) words at +0x58, a cleared word at +0x1c, then the
-// class-entry pass of base::core::CBaseObject (fn_7100023854). Names and layouts are placeholders.
+// class-entry pass of base::core::CBaseObject (fn_7100023854).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCharClassComponent.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 #pragma once
 
 // Unit 80 of tools/tu_map.py. Declarations only; names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "types.h"

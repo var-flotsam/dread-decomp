@@ -1,6 +1,7 @@
 // CVulkranAIComponent's unit: the per-frame update. After the base update it draws a new random value when the
 // owner's animation entered or left state 0xb, notes which way the movement is turned, runs down the unburied timer,
-// and drops the dead entries of its two lists of references. Names and layouts are placeholders.
+// and drops the dead entries of its two lists of references.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cmath>
 
 #include "base/global/CRntVector.h"

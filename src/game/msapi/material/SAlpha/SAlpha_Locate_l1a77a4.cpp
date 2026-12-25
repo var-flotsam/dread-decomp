@@ -1,6 +1,7 @@
 // From unit 229 (msapi::material::SAlpha and the unit's other material types): looks up, in a
 // material's program, the uniform location of every named value block for one shader stage or for
-// all three. Names and layouts are placeholders.
+// all three.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

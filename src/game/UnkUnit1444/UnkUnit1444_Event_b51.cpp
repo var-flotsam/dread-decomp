@@ -1,5 +1,6 @@
 // Unit 1444 of tools/tu_map.py (no name hint): the handler of track events (kind 1 and 2) of its
-// class. Names and layouts are placeholders.
+// class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActionInstance.h"
 #include "game/UnkTU1444.h"

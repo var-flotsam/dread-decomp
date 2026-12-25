@@ -1,6 +1,6 @@
 // CSwarmControllerComponent's unit: erases a slot from the swarm's slot map (game/UnkSwarmSlot.h) by
 // moving the last one into its place, with its key; returns the slot.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSwarmSlot.h"
 #include "types.h"
 

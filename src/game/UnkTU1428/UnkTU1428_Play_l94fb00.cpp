@@ -1,6 +1,6 @@
 // Unit 1428 (CMorphBallMovement's neighbourhood): plays the animation whose id is the id table's slot at
 // +0x1d78 on the owner's (+0x30) animation (+0x220), with the time at 0x710164b968 and insert flag 2 set.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkGameManagerIdTable.h"

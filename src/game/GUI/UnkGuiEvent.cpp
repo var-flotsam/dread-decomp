@@ -1,5 +1,6 @@
 // Unit 2761 (tools/tu_map.py: 0x7101202300-0x710120261c): the GUI event senders build on the stack
 // (game/UnkGuiEvent.h). Its destructor is here; names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s7/PropertyBagS7.h"

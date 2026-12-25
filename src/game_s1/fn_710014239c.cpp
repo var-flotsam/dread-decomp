@@ -1,6 +1,7 @@
 // A copy of fn_710019e100 (src/game_lo/fn_710019e100.cpp) for another owner: if a 64-bit key is
 // in the hash set at +0 (buckets indexed by the key's low 32 bits modulo the bucket capacity),
 // it is appended to the array at +0x88, then erased from the set. Returns whether it was there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "engine/UnkKeyNode.h"
 #include "game/UnkKeySet.h"

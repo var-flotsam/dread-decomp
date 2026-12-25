@@ -1,7 +1,8 @@
 // Unit 83: the "insert at index" function (base::global::CRntVector::Insert) of arrays of reflected values
 // (0x18 bytes: moved with the copy constructor fn_71000a179c and destroyed with fn_71000a1c60, as in
 // src/base/reflection/UnkReflValueVectorCopy.cpp; fn_71000d5c20) and of strings (fn_71000e0988 moves
-// the new one in, fn_71000e0758 copies it). Names are placeholders.
+// the new one in, fn_71000e0758 copies it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

@@ -2,7 +2,8 @@
 // globals, declared as there): fn_7100153998 tears one of the five fixed heaps down (the
 // UnkObject_0x130 of UnkNvnMemoryPool.cpp): when it has storage, frees the storage from its own mspace
 // if flagged (+0x129), finalises the NVN pool, counts it out, returns the storage to the allocator and
-// clears it. Names and layouts are placeholders.
+// clears it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "engine/UnkPoolCount.h"
 #include "engine/UnkPtrHolder.h"

@@ -2,7 +2,7 @@
 
 // CAIAimAction: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1732,
 // 0x7100b8f490-0x7100b902c0). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "types.h"
 

@@ -1,7 +1,7 @@
 // Unit 2647 (sound::CAudioPreset): builds a preset as a copy of another: the asset base is copied, the
 // members get their defaults, then the other's values are assigned over them; and the default
-// constructor, which the original has twice (fn_7101041d34 and fn_710103693c). Names and layouts are
-// placeholders.
+// constructor, which the original has twice (fn_7101041d34 and fn_710103693c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

@@ -2,7 +2,7 @@
 // (+0x7b) and the game manager allows it (fn_7100dfbe3c), stores the checkpoint (the owner's name, an
 // offset and an angle) under "LastCheckpointOffset" in the current scenario's section of the game
 // manager's blackboard, then hands the game manager the owner's name twice with the flag (fn_7100dfaf88).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

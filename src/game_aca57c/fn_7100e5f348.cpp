@@ -2,6 +2,7 @@
 // ids) sharing a count and capacity: both are reallocated, the records moved over and the old
 // ones destroyed (their arrays freed), the ids moved (reserve) or copied (shrink) and the old ones
 // released, and the old arrays freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

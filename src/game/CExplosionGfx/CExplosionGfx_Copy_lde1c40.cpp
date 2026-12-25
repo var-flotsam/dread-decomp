@@ -1,6 +1,7 @@
 // CExplosionGfx's unit: the explosion's copy constructor: its vtable, then every member copied as the implicit
 // copy does it (runs of plain members whole, vectors and colours member by member, the paths with a reference
-// each). Names and layouts are placeholders.
+// each).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/color/CColor4F.h"

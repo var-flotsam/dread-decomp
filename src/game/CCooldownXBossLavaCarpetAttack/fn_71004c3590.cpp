@@ -1,4 +1,5 @@
 // Node routine that calls fn_71004c1894, fn_7100d62b04, sets its vtable and initialises or clears fields.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

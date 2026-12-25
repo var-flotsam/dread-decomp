@@ -1,8 +1,8 @@
 // CSwarmControllerComponent's unit: keeps one looping sound per group list in step with the list's size.
 // An empty list fades its sound out; otherwise the size picks a level (the tunables' thresholds at +0x8c and
 // +0x90), the controller's vf_0x238 the sound for it, and the sound is (re)started at the list's position
-// unless the one playing is that sound at that level already, which is only moved. Names and layouts are
-// placeholders.
+// unless the one playing is that sound at that level already, which is only moved.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

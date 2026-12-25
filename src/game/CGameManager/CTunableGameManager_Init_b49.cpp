@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager by reflection hint): builds a string-list holder as
 // fn_7100dfb050 (src/game/CGameManager_CTunableGameManager.cpp) does, without storing a value at the
 // end. The layout is that file's; names and layouts are placeholders inferred from the code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

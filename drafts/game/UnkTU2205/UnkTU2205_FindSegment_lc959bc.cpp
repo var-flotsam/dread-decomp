@@ -1,5 +1,5 @@
 // Unit 2205: finds the segment of an action's playback list that covers a given frame.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActionPlayback.h"
 #include "types.h"
 

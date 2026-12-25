@@ -1,6 +1,6 @@
 // CScorpiusAIComponent unit (tools/tu_map.py, unit 1027): fn_7100696984 walks six timeline resources in
 // order and returns the first that is present and active, storing the hash that names it in `out`.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"

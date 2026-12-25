@@ -1,7 +1,7 @@
 // CKraidSpikeMovablePlatformComponent: clears the timer at +0x280, keeps the owner's (+0x30) position
 // at +0x270 and, when the owner's timeline (+0x2e8) knows the id g_unk_710164a2c0, sets that id to
-// the all-flags mask (as the start, CKraidSpikeMovablePlatformComponent_Start_b59.cpp). Names and
-// layouts are placeholders.
+// the all-flags mask (as the start, CKraidSpikeMovablePlatformComponent_Start_b59.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

@@ -1,5 +1,6 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): the copy-assignment of a record of nine string
-// ids (fn_7100fa4b64), which does nothing when assigned to itself. Names and layouts are placeholders.
+// ids (fn_7100fa4b64), which does nothing when assigned to itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

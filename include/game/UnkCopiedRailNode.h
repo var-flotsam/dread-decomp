@@ -2,7 +2,7 @@
 
 // The camera-rail node (0x58 bytes: vtable, three words, a callback set) as the arrays of them build it:
 // copied (its insert fn_7100c0c10c and append fn_7100c090cc) or moved into unused storage when they grow.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/CountedRef.h"

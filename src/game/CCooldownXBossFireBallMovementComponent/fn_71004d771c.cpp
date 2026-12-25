@@ -1,6 +1,7 @@
 // With the flag at 0x5d8 set, notifies the cooldown X boss AI component of the owner at 0x230
 // (when it is one), then fn_7100232c68 on the object at 0x30, and forwards all arguments to
 // fn_7100ac4c04; otherwise false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"

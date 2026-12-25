@@ -4,7 +4,8 @@
 // base::refl_IterValueMove: the (index, array) pair a value owns or refers to is moved in, the
 // source array left empty. Shared by the units of CCooldownXBossLavaCarpetDef,
 // CCooldownXBossFireBallDef, CAcidBlobsLaunchPattern, CBouncingCreaturesLaunchPattern and
-// CKraidSpinningNailsDef. Names are placeholders.
+// CKraidSpinningNailsDef.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "types.h"
 

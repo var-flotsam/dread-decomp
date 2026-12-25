@@ -2,7 +2,8 @@
 // (+0x28): optionally empties it, runs the base handler (fn_710110bc0c), then moves the attacks that
 // should go first to its front: the one at +0x14b90 when listed (and nothing else), the one at +0x14f58
 // when listed and allowed, and the one at +0x149a8 when the current attack is one of two and the
-// distance to the target is inside its range (fn_71003624f4). Names and layouts are placeholders.
+// distance to the target is inside its range (fn_71003624f4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/UnkSList.h"
 #include "game/UnkActor.h"

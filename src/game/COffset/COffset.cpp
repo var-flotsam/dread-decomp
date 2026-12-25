@@ -1,6 +1,7 @@
 // In the unit of COffset (CCharClassNailongAIComponent, CShootDCBones, CPattern): fn_7100615118 reads
 // the float at +0x76c of `self` when `other`'s AI component (+0x240) is a CNailongAIComponent for
-// which fn_7100622194 holds, else the float at +0x414. Names and layouts are placeholders.
+// which fn_7100622194 holds, else the float at +0x414.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CNailongAIComponent.h"

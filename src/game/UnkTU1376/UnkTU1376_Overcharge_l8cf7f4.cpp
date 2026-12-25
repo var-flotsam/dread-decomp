@@ -1,6 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): turns the door's overcharge on or
 // off (flag at +0x418), preloading its two effects in the lazily created model manager's effect cache or
-// releasing them again. Names and layouts are placeholders.
+// releasing them again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CPlasmaBeamGun.h"

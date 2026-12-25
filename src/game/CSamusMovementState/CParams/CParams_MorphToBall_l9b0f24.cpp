@@ -1,6 +1,7 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): while the movement has a pending morph-ball transition, lets
 // the state fill a transition and hands it to the movement; when the transition asks for it, notifies the game manager
-// and plays the to-morph-ball sound. The pending flag is cleared either way. Names and layouts are placeholders.
+// and plays the to-morph-ball sound. The pending flag is cleared either way.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

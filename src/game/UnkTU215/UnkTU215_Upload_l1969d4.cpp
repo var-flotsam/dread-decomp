@@ -1,6 +1,6 @@
 // Unit 215: refreshes the vertex data (corners, rectangles, colors) of the dirty quads and uploads
 // the three streams into the next of two buffers.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"

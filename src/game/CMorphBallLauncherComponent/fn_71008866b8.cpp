@@ -1,6 +1,7 @@
 // CMorphBallLauncherComponent's unit: the base component's setup, caches the launcher class cast of the
 // object at +0x10, binds the component's callbacks and registers four handler entries (once each) in the
-// registry at +0x208. Names and layouts are placeholders.
+// registry at +0x208.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"

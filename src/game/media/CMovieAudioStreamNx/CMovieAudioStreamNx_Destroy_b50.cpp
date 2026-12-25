@@ -1,7 +1,7 @@
 // media::CMovieAudioStreamNx (unit 326): the destructor. The stream keeps two arrays of movie::Buffer
 // (at +0xc70 and +0xc98), each with the allocator that owns its storage; the destructor destroys the
-// buffers, frees the storage and finishes as a media::CMovieStreamNx (fn_710022594c). Names and
-// layouts are placeholders.
+// buffers, frees the storage and finishes as a media::CMovieStreamNx (fn_710022594c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/media/CMovieAudioStreamNx.h"
 #include "game/media/MovieBuffer.h"
 #include "types.h"

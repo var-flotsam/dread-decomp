@@ -2,7 +2,8 @@
 // (fn_710036974c), whose result it returns: with the message's flag (+8) set, a pending +0x14ba1 becomes +0x14ba2.
 // Otherwise a pending +0x14ba2 raises +0x14ba1 (clearing +0x14b4c first unless it was raised), and with the owner's
 // (+0x30) +0x220 object and timeline (+0x2e8) present, sets g_unk_7101649398 (the object in kind 0xb) or
-// g_unk_71016493a0 on the timeline to the all-flags mask. Names and layouts are placeholders.
+// g_unk_71016493a0 on the timeline to the all-flags mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"

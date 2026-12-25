@@ -1,6 +1,7 @@
 // Sets the string id at 0x150 of an object's lazily created part (at 0x78, made on first use by
 // fn_71001c35b4 from the global at g_unk_716e34c2e0 with kind 0x3b). Called by fn_7100f01838 and
 // others.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkDestructors.h"
 #include "game/UnkTU204.h"

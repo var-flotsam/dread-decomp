@@ -3,7 +3,7 @@
 // (fn_7100d7c990), the view direction is +1 or -1 along x, towards that actor. A direction away from
 // zero is stored in the component (+0x70, as a vector), and the actor's effect sink (+0x218) gets a
 // parameter block with the direction set (as src/game/UnkUnit1123/UnkUnit1123_b38.cpp builds one).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"

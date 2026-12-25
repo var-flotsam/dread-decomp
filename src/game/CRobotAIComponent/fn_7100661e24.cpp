@@ -1,5 +1,6 @@
 // CRobotAIComponent's unit: runs the base step; when it gives 0, answers 0 if the event's owner AI is a
-// CEmmyAIComponent and the event carries one of a set of flags, else 2. Names and layouts are placeholders.
+// CEmmyAIComponent and the event carries one of a set of flags, else 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2702.h"

@@ -1,6 +1,7 @@
 // base::reflection::CEnumType: an enumerator looked up by its name given as a string (the list at
 // +0xf0 as in CEnumType_FindValue.cpp): whether it exists and its value (fn_7100099890), and its
-// value or -1 (fn_71000997b4). Names are placeholders.
+// value or -1 (fn_71000997b4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
 #include "types.h"

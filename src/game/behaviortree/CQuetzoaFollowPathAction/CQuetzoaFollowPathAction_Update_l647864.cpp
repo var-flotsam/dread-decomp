@@ -1,7 +1,8 @@
 // behaviortree::CQuetzoaFollowPathAction's unit (tools/tu_map.py, unit 970): updates the node. While the owner's
 // navigation follows a path it turns the owner towards the path when it looks the other way near the segment's
 // start, eases its speed factor meanwhile and hands a new path request to the navigation; off a path it starts
-// again (fn_710064755c). Names and layouts are placeholders.
+// again (fn_710064755c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

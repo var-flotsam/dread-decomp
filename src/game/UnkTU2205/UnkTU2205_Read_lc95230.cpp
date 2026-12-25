@@ -1,6 +1,6 @@
 // Unit 2205: reads a named timeline from a file: its list of clips (each linked to the next, with its times in
-// tenths and the animation or blend space its path names), then its tracks and events. Names and layouts are
-// placeholders.
+// tenths and the animation or blend space its path names), then its tracks and events.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

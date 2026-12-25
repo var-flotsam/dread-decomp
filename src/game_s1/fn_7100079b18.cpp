@@ -2,6 +2,7 @@
 // decomposition fn_7100077038 yields two equivalent angle triples; both are wrapped into
 // (-pi, pi] by fn_710007a220. When exactly one has a z angle within 0.001 of `hint` (the
 // previously cached z) that one wins, else the one with the smaller sum of absolute angles.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 

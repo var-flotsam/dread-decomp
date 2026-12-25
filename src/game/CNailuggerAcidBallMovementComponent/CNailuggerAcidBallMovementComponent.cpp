@@ -1,6 +1,7 @@
 // CNailuggerAcidBallMovementComponent: fn_7100626c90 sets up a damage request (fn_71008c1538) with the
 // tunable value at +0x41c of g_tunable_char_class_attack_component and copies a unit-static id into the request's id at
-// +0xb8, like fn_71006238ec (CNailongThornMovementComponent_2.cpp). Names and layouts are placeholders.
+// +0xb8, like fn_71006238ec (CNailongThornMovementComponent_2.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"

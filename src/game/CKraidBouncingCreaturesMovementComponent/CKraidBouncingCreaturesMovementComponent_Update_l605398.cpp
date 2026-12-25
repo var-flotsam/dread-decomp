@@ -1,7 +1,8 @@
 // CKraidBouncingCreaturesMovementComponent's unit (tools/tu_map.py): the update. After the base update
 // (fn_7100ac3a78), while the creature is moving (+0x5dc or the stage at +0x5e0 set) it turns the owner's z angle
 // by its speed (+0x4b8) times the definition's rate, then tints the actor's slots: the stage and the phase at
-// +0x5ec pick the colour, which fades in with +0x5dc and ends at white. Names and layouts are placeholders.
+// +0x5ec pick the colour, which fades in with +0x5dc and ends at white.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/CVector.h"
 #include "game/CProjectileMovement.h"

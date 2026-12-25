@@ -4,7 +4,8 @@
 // values back (+0xbc8, +0xbd4), then the base step (fn_71010edd64), the target's angle is taken, the
 // input member (+0x210) is unregistered, the callbacks of the array at +0x1d8 run (dropping empty
 // slots), the camera is marked done (+0xbe0), the render manager is told (fn_7100219d4c) and the
-// camera key is removed from the world. Names and layouts are placeholders.
+// camera key is removed from the world.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCameraCtrl.h"

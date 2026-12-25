@@ -2,7 +2,8 @@
 // on result 5 it plays the two animations once (+0x4c, then +0x48 with the flags at +0x78/+0x79, on the
 // animation component at +0x88; marks +0x7a) and hands the pair at +0x48 to the AI (+0x80, slot
 // 0x618); then it unregisters its listener (+0x98) from the watched object behind the weak handle at
-// +0xb0 and drops the handle. Names and layouts are placeholders.
+// +0xb0 and drops the handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"

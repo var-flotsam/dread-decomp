@@ -1,5 +1,6 @@
 // From unit 108 of tools/tu_map.py: forwards a query to fn_7100118124 and, when an output distance
-// is asked for, turns the squared distance it wrote into a distance. Names are placeholders.
+// is asked for, turns the squared distance it wrote into a distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "types.h"
 

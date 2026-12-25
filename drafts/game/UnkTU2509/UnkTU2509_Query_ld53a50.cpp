@@ -1,6 +1,6 @@
 // Unit 2509: forwards a shape query to the shape's handler, with the position moved by the shape's offset
 // and half the body's height, and the two contact groups exchanged when the shape is flipped.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <utility>
 
 #include "base/math/CVectorOps.h"

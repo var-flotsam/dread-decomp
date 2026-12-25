@@ -1,6 +1,6 @@
 // CInfesterShootAttack's unit (tools/tu_map.py, unit 887): whether the infester can shoot its target. Off a wall the
 // target must be in front; on one the AI's side search toward the target must agree with the way the movement goes.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

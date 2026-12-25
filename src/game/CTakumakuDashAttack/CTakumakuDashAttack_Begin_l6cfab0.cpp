@@ -1,6 +1,7 @@
 // A CTakumakuDashAttack begin, run once (flag +0x75): sends the owner's animation component the hash of
 // the sub-object's entry with mode 2, then hands the owner's +0x298 a query facing one of two constant
-// directions by the sign of the owner's facing. Names and layouts are placeholders.
+// directions by the sign of the owner's facing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "game/CTakumakuAIComponent.h"

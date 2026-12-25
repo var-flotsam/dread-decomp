@@ -2,6 +2,7 @@
 // fn_710116baf4, src/game/CCharClassStartPointComponent/fn_710116baf4.cpp), over other layouts, vtables and base
 // destructors: fn_7100372c24 (0x30/0x60, base fn_7100393ea0), fn_71003a3bfc (0x38/0x68, base
 // fn_7100394530).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

@@ -1,5 +1,6 @@
 // Guarded initialiser of the global id "attackdashslash4m" (an inline variable): constructs it
 // once and registers its destructor to run at exit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkTUInit.h"
 

@@ -1,6 +1,7 @@
 // Unit 2514 (the COMPOUND2D collision shape): clones the shape: a new 0xd0-byte compound (the shape base's
 // constructor, then the unit's vtable) that refers to the same children, up to four of them in inline
-// storage. Names and layouts are placeholders.
+// storage.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/logic/collision/CShape.h"

@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): restarts the current level: quiets the
 // sound, rumble and effects, tears the game down (fn_7100def930), rebuilds the level's .bmssd path and drops
-// the pending file path. Names and layouts are placeholders.
+// the pending file path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/CPackManagerDevice.h"
 #include "base/global/CRntVector.h"
 #include "base/file/UnkFileDevice.h"

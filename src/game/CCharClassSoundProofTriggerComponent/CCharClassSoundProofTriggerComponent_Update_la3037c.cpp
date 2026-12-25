@@ -1,7 +1,8 @@
 // CCharClassSoundProofTriggerComponent unit (tools/tu_map.py unit 1544): the trigger's update. After the
 // base trigger's update, while nothing is inside (+0x9b8), each entity other than the player that is (or,
 // by the flag at +0xaf5, is not) among the trigger's links and has an audio component (+0x2b8) gets its
-// sound groups muffled or restored. Names and layouts are placeholders.
+// sound groups muffled or restored.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

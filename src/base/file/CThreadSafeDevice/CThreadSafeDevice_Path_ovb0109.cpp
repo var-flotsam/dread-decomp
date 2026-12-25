@@ -1,7 +1,7 @@
 // base::file::CThreadSafeDevice's unit (unit 68 of tools/tu_map.py): file paths. fn_710008dd5c
 // joins a device name and a path as "device:path" into a file-path id (the path alone without a
 // device); fn_710008e374 splits a path into its directory (with the slash), name and extension.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"

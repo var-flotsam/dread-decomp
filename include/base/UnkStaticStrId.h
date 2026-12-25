@@ -2,6 +2,7 @@
 
 // Static arrays of string ids, destroyed by functions their static initialisers register with
 // atexit: the elements are released last to first, each only while the pool exists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

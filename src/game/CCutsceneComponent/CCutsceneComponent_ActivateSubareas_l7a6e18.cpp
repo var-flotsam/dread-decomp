@@ -1,6 +1,6 @@
 // CCutsceneComponent's unit: enables the sub-areas the cutscene names (+0x80) in the sub-area manager, then
 // collects the manager's entries with those names into the active list (+0xa8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

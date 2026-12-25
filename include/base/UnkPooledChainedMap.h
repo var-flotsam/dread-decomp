@@ -1,7 +1,8 @@
 #pragma once
 
 // A chained hash map (base/UnkChainedMap.h) followed by the block pool its nodes come from
-// (base/UnkCloneHelpers.h), as unit 2669 (tools/tu_map.py) builds it. Names are placeholders.
+// (base/UnkCloneHelpers.h), as unit 2669 (tools/tu_map.py) builds it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"
 

@@ -1,6 +1,6 @@
 // Unit 224: setting a screen object's position (+0x30), unless every coordinate is within 0.001 of
 // the current one; a change clears a flag (+0x1ac) and stores the x and y moved by half a pixel, z = 0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkTU53.h"
 #include "types.h"

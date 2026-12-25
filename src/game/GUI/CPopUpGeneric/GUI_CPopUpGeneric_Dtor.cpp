@@ -2,6 +2,7 @@
 // Two registrations in deferred sets (+0x3c0, +0x3a8) are dropped, the member at +0x2a8 is
 // destroyed (fn_7100b61264), then two id pairs (+0x290, +0x278, fn_7100026f70) and two refcounted
 // pointers (+0x240, +0x238); last the display object's destructor runs (fn_71011d8e90).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "game/GUI/CPopUpGeneric.h"

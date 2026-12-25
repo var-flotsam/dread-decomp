@@ -3,7 +3,8 @@
 // src/game/CCharClassLightingComponent/CCharClassLightingComponent.cpp: a colour fade. With a duration
 // (not within 0.001 of zero) the current colour is copied to the start, the given one to the target and
 // the duration set with a cleared elapsed time; otherwise all three take the colour at once and a
-// virtual slot of the light applies it. Names and layouts are placeholders.
+// virtual slot of the light applies it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "types.h"
 

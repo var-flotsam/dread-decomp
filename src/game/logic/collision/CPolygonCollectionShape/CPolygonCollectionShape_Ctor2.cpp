@@ -1,7 +1,8 @@
 // game::logic::collision::CPolygonCollectionShape unit: a second constructor of the shape (as
 // fn_7100d62b04 in src/game/logic/collision/CPolygonCollectionShape.cpp): the shape base
 // (fn_7100d6bfd8), the vtable, the polygon list at +0xa8 (fn_7100123eb4), a cleared flag and an empty
-// array with allocation flags 7. Names and layouts are placeholders.
+// array with allocation flags 7.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

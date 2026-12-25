@@ -1,6 +1,6 @@
 // CMovementComponent (unit 2688): this frame's root rotation, from the animation's two root poses or
 // from turning the transform toward the angle the component wants, and the facing it leaves.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU54.h"

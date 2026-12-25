@@ -1,5 +1,6 @@
 // Constructor of an object whose tail holds eight identical blocks, each a vtable and the same
 // seven ids (the animation state names).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

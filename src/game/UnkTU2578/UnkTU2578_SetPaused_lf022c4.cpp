@@ -1,6 +1,7 @@
 // Unit 2578 (no reflected class): the sound-id manager's pause (fn_7100f022c4, called by the controller applet). Pausing
 // pauses each playing instance (fn_710021f950) not paused already or in state 7 and keeps it in the paused list at
-// +0xe0; resuming resumes each paused one (fn_710021fa20) and empties the list. Names and layouts are placeholders.
+// +0xe0; resuming resumes each paused one (fn_710021fa20) and empties the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkLinkedList.h"

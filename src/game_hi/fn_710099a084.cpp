@@ -1,6 +1,7 @@
 // Destructor body: drops a ref-counted pointer, then tears down three nested event-like members
 // (each a vtable'd object holding callback slot arrays and small reset-on-destroy records) and a
 // last record, then runs the base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusMovementState/CParams.h"

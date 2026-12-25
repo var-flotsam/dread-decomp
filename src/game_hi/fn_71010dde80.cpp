@@ -1,6 +1,7 @@
 // Sorts three entries in place (libc++ __sort3 shape) and returns the number of swaps. The order
 // puts an entry before another at (nearly) the same depth when only the second one belongs to a
 // breakable tile group.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkEntry_0x3c.h"
 #include "game/UnkInner_0x18.h"

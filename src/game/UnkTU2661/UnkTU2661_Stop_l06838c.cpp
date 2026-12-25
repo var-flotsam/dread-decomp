@@ -1,6 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene): stops a cutscene that is playing: drops its loaded layer, gives the
 // actors' parts, the camera and the player back to the game, releases its sound paths and its sound, and runs
-// the script it ends with. Names and layouts are placeholders.
+// the script it ends with.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "base/global/CFilePathStrId.h"

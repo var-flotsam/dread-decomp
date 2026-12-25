@@ -1,5 +1,6 @@
 // Unit 2734: fills the sub-area GUI cache with every actor definition the factory holds, except those
-// the scenario's list names (unless the cache is disabled). Names and layouts are placeholders.
+// the scenario's list names (unless the cache is disabled).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"

@@ -1,8 +1,8 @@
 #pragma once
 
 // A billboard's render item: the picture it was loaded with, its toggle and its settings. Made by
-// fn_7100729eac and pooled by CCharClassBillboardComponent's unit (fn_710072fe60). Names and layouts are
-// placeholders.
+// fn_7100729eac and pooled by CCharClassBillboardComponent's unit (fn_710072fe60).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 

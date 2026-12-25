@@ -1,6 +1,6 @@
 // CMagnetSlidingBlockWithCollisionsComponent (unit 1413): keeps a weak reference to the owner's
 // collision object registered under the unit's name id, then runs the base step fn_710091eb20.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 

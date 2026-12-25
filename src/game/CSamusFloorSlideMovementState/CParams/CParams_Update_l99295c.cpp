@@ -1,6 +1,6 @@
 // The CSamusFloorSlideMovementState::CParams unit: per-frame update of the floor slide while it slides
 // (state 2): adds up the distance and time slid and, past the settings' limit, ends the slide.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"

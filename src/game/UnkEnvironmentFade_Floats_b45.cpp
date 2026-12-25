@@ -2,7 +2,8 @@
 // one channel's fade of the environment's fading render settings. Each starts the channel (its
 // duration, its progress: 1 at once when the duration is nearly zero, and its done flag cleared),
 // takes the value it fades from from the value now and stores where it goes; some first set a flag.
-// The layout below covers only the channels set here. Names and layouts are placeholders.
+// The layout below covers only the channels set here.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

@@ -2,7 +2,8 @@
 // calls with the game's main function: the system start-up (fn_71001325d0,
 // src/engine/SystemStartup.cpp), then it records the main thread, creates the 0x48-byte slots object
 // of the render pass list's layout (game/UnkRenderPassSlots.h, allocation flags 3) and calls `main`
-// when there is one. Names are placeholders.
+// when there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include <nn/os.h>

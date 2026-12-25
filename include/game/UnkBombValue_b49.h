@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // Copied word by word (as src/game_s7/fn_7100121f78.cpp's UnkValues3).

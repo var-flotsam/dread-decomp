@@ -1,6 +1,6 @@
 // GUI::CDisplayObjectContainer unit (tools/tu_map.py 2748): adds a child at the front of the container's
 // list at +0x1c0 unless a child with its name is listed already, then hands it to the GUI root.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiRoot.h"

@@ -1,4 +1,5 @@
-// Unit 138: a holder's teardown. Names and layouts are placeholders.
+// Unit 138: a holder's teardown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "types.h"
 

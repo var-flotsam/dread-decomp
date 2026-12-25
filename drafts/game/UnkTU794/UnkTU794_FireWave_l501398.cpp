@@ -1,7 +1,7 @@
 // UnkTU794 (unit 794): an EMMI fires its freezing wave: spawns the wave's actor, fades the charge sound out for one of
 // four shot sounds, starts the wait for the next shot, lights the screen up, then places the wave at the shooter's eye,
-// sends it at the point aimed at, and hits the target at once when the wave already touches it. Names and layouts are
-// placeholders.
+// sends it at the point aimed at, and hits the target at once when the wave already touches it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

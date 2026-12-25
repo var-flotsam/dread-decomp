@@ -1,6 +1,6 @@
 // Unit 2177: from a start node, finds a later node on the same shape (of a kind 0x10 world) whose position
-// meets the start node's position moved by its owner's translation, and marks both as used. Names and layouts
-// are placeholders.
+// meets the start node's position moved by its owner's translation, and marks both as used.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"

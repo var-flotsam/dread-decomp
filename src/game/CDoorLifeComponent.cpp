@@ -2,7 +2,8 @@
 // registers the CDoorLifeComponent::SState enum and the "NextState" property): fn_71008d586c sends
 // a door's state machine (at +0x420, as in src/game/CWeightActivablePropComponent/fn_7100acb14c.cpp) to state 3, from
 // state 1 (when forced or allowed) or 2, and can write the new state to the blackboard section of
-// the current scenario. Names and layouts are placeholders.
+// the current scenario.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "game/CAbilityShinespark.h"

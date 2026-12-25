@@ -2,7 +2,8 @@
 // player detector of the rotation's direction is switched off, the owner's object is told the
 // "finished" id, the closed collision is switched off and the opened one on, the state flags reset, the
 // "Used" property set in the current scenario's blackboard section, and the owner's timeline gets two
-// ids set. Names and layouts are placeholders.
+// ids set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"

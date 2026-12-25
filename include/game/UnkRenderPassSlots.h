@@ -3,8 +3,8 @@
 // A 0x48-byte object: an allocator, a word, and an array of 11 slots, null at first. The render pass
 // list's unit creates one on first use (fn_71001fc6d4 keeps it in g_unk_716e598120; its constructor
 // is fn_710021812c, src/game/UnkRenderPassSlots.cpp), and units 1674 and 2734 of tools/tu_map.py
-// construct the same type out of line (fn_7100b1df48, fn_710119d484). Names and layouts are
-// placeholders.
+// construct the same type out of line (fn_7100b1df48, fn_710119d484).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,6 +1,7 @@
 // Unit 2574: three getters returning a copy of the constant vector g_vector3d_one (as
 // src/base/UnkUnit132/UnkVector3Getters_b42.cpp: a class with a user-written copy constructor, returned
-// through x8). Names are placeholders.
+// through x8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkOneVector3.h"
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"

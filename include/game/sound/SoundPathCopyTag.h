@@ -6,6 +6,7 @@
 // default path is copied in this form, and every other builder of the description matches with the plain
 // copy. Only that source includes this header; tools/fakematch.py counts building the tag as a steering
 // form (kind `tag`) in the function that builds it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CFilePathStrId.h"
 

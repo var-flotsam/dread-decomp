@@ -1,7 +1,8 @@
 // CGooplotJumpAttack's unit (848): whether the way from the owner to its target is clear. The owner's collider is
 // swept towards the target (its position when it has one, else three of its colliders, by name), stopping a
 // little short; the first sweep that meets nothing gives true. When all are blocked, `dir` gets back its x and y
-// with z cleared. Names and layouts are placeholders.
+// with z cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

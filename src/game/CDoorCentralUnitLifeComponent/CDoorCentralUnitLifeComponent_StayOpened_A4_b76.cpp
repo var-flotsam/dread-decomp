@@ -2,8 +2,8 @@
 // `true` as "StayOpened" (g_unk_7172731110) in the door's own blackboard section (fn_71008d2670) of the game
 // manager's blackboard (unless it is locked), and sets +0x418. Keys at +0x678 (count +0x680, values at +0x670),
 // looked up as in src/game/CDoorLifeComponent/CDoorLifeComponent_b49.cpp. fn_71008c99c8: after fn_71008d1604,
-// rewrites "StayOpened" as `true` when the section already has it (fn_71010474f4). Names and layouts are
-// placeholders.
+// rewrites "StayOpened" as `true` when the section already has it (fn_71010474f4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

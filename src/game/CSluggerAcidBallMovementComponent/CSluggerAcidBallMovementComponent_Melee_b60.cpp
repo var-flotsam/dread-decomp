@@ -1,8 +1,8 @@
 // CSluggerAcidBallMovementComponent's unit (tools/tu_map.py): a melee hit on the ball. When the hit info's
 // (+0x8) holder (+0x10) has a melee component (+0x2f8) that plays a melee track (fn_710092b604) and the
 // ball's value at +0x5dc is at least 0.001, the id g_unk_710164a780 is set on the owner's (+0x30) timeline
-// (+0x2e8) to the all-flags mask (as CSluggerAcidBallMovementComponent_Hit_b59.cpp). Names and layouts are
-// placeholders.
+// (+0x2e8) to the all-flags mask (as CSluggerAcidBallMovementComponent_Hit_b59.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"

@@ -1,6 +1,6 @@
 // Unit 369 (tools/tu_map.py): sets up a per-cell table for a navigation mesh: one empty array for
 // each of the mesh's cells, then two groups of three empty arrays and a cleared flag.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

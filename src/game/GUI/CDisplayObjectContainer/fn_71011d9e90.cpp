@@ -1,6 +1,7 @@
 // CDisplayObjectContainer's unit (unit 2748): offers an input to the children of a visible container (when it
 // accepts input, or its vf_0x208 says so), first to last, until one takes it (or to all with `all` set); if
-// none takes it, the container's own handler (fn_71011cff5c) does. Names and layouts are placeholders.
+// none takes it, the container's own handler (fn_71011cff5c) does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkTU2747.h"
 #include "types.h"

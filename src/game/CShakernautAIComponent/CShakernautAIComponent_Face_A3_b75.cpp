@@ -2,7 +2,8 @@
 // its +0x298 the facing query of src/game/CTakumakuDashAttack/CTakumakuDashAttack_Start_b58.cpp with `dir`,
 // then, when the actor has a controller (+0x220), clears one of ids 4/8 (fn_7101178564), sets the other
 // (fn_71011785a8) and records the side (+0x147f8 +0xc: 1 when dir.x is past +0.001), and stores `dir` as the
-// state's direction (+0x18, fn_710007b444). Names and layouts are placeholders.
+// state's direction (+0x18, fn_710007b444).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"

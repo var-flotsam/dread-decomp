@@ -1,6 +1,7 @@
 #pragma once
 
-// UnkEntityBox: one definition for the 6 sources that each wrote it out. Name and layout are placeholders.
+// UnkEntityBox: one definition for the 6 sources that each wrote it out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

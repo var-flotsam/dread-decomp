@@ -1,7 +1,8 @@
 // CBossAIComponent's unit (tools/tu_map.py unit 549): updates the boss's combat start. While inactive, hands the
 // camera back when the settings ask for it and the boss is not busy; once active, unlocks the doors and (unless
 // the mode flags forbid it) hands the game manager "<owner name>_startcombat" with the lazily resolved target's
-// name, and the combat id when it is not empty. Names and layouts are placeholders.
+// name, and the combat id when it is not empty.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

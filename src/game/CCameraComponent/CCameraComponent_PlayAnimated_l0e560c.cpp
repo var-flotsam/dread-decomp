@@ -1,6 +1,6 @@
 // Unit 2691 (CCameraComponent): starts the holder's animated camera from a property bag: hands the bag to
-// the controller, copies the flags the bag holds onto it and makes it the current one. Names and
-// layouts are placeholders.
+// the controller, copies the flags the bag holds onto it and makes it the current one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "../../game_s7/PropertyBagS7.h"

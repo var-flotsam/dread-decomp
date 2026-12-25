@@ -1,6 +1,7 @@
 // CLogicActionTriggerComponent's unit (tools/tu_map.py unit 1398): the destructor (fn_710090f358): the
 // string-id table at +0x78 is reset and freed, the string id at +0x70 released and the owned actions at
-// +0x40 destroyed before the base destructor (fn_71010c4194). Names and layouts are placeholders.
+// +0x40 destroyed before the base destructor (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "game/UnkComponent.h"

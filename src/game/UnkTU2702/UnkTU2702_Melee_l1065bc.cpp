@@ -1,7 +1,7 @@
 // Unit 2702 (hint CAIComponent): picks a melee attack: when the target is close enough along x to
 // the path end the owner faces and close enough in space, the request gets the melee id
-// ("melee2m", or "meleesuccess2m" / "meleerunsuccessbigai" for mode 2). Names and layouts are
-// placeholders.
+// ("melee2m", or "meleesuccess2m" / "meleerunsuccessbigai" for mode 2).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

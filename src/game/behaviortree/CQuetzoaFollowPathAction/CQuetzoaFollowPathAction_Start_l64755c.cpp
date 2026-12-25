@@ -1,6 +1,7 @@
 // behaviortree::CQuetzoaFollowPathAction's unit (970): the action's start. Keeps the owner's velocity, brings the
 // movement's own to the part of its top speed it has along the way it faces, and sends the navigation a follow-path
-// request (kind 2) along the Quetzoa AI's path. Names and layouts are placeholders.
+// request (kind 2) along the Quetzoa AI's path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

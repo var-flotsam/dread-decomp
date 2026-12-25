@@ -1,5 +1,6 @@
 // Unit 244: moves a look-at view's eye to a point, keeping it aimed at the point it looked at before
-// (when field_0x27c is set), then recomputes the target. Names and layouts are placeholders.
+// (when field_0x27c is set), then recomputes the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkTU244.h"

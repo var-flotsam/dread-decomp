@@ -1,6 +1,7 @@
 // base::global::CRntFile, translation unit 56: formatted writes to a CRntFile, the counterpart of the
 // formatted read ("b" bool, "c" char, "f" float, "i" 32-bit, "s" string, "v" three floats, "o" 64-bit).
-// Returns the bytes written. Names and layouts are placeholders.
+// Returns the bytes written.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 #include <string.h>
 

@@ -1,6 +1,5 @@
 // CNavMeshItemComponent unit (tools/tu_map.py unit 1482): the component's constructor and start, its
-// reflected source invokers, and the container code of its reflected collections. Names and layouts are
-// placeholders.
+// reflected source invokers, and the container code of its reflected collections.
 // - The constructor (fn_71009bf7f0) and the start (fn_71009c1180): the link objects' names go to the
 //   navigation-mesh manager, the source with the global descriptor's id is selected, and the listeners told.
 // - Reflected invokers that select a source (fn_71009c2c2c, as fn_71009c2d74 in fn_71009c2d74.cpp), pass it
@@ -14,6 +13,7 @@
 // - The variant of a string id and an array of pointers, held (state 1) or referenced (state 2), the same code
 //   as src/game/CBTObserverComponent/CBTObserverComponent_Containers_ovb0055.cpp's: copy-assignment
 //   (fn_71009c3134), construction from another (fn_71009c3748) and move-assignment (fn_71009c32f0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

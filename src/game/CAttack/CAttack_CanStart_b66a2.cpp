@@ -1,6 +1,7 @@
 // CAttack unit (tools/tu_map.py, the name from reflection): true when the owner (+0x8) has a character
 // class (+0x220), the flag at +0x14 is clear and that class is not the one fn_7100ceda9c names
-// (fn_710117b348). Names and layouts are placeholders.
+// (fn_710117b348).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

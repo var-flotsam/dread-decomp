@@ -1,6 +1,7 @@
 // CDoorGrapplePointComponent (tools/tu_map.py): of the owner's colliders named in the component's list,
 // picks the one whose 2D centre is nearest to `pos` and returns that centre moved 18 units toward `pos`
-// along x. Names and layouts are placeholders.
+// along x.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

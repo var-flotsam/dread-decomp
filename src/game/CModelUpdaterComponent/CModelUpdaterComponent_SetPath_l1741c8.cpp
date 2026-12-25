@@ -1,5 +1,6 @@
 // CModelUpdaterComponent unit: sets the updater's model path and, when it is not empty, drops the
-// loaded model and loads the one at that path. Names and layouts are placeholders.
+// loaded model and loads the one at that path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

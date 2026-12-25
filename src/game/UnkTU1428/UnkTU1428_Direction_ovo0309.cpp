@@ -2,7 +2,7 @@
 // vector `a` to +0x40 and `b` to +0x58 and stores the speed at +0x7c; while the byte at +0xf9 is set,
 // vf_0x3b0 answers or a's x is zero it keeps the sign of the value at +0x1d8 in step with a's x and
 // raises the flags at +0x23d6, and with vf_0x3b0 true the direction becomes a unit step along x.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActorComponent.h"
 #include "types.h"
 

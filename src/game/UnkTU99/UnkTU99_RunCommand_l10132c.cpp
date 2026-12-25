@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK): runs one command of the sound system's queue on the sound thread, from
 // its number and its payload: most look a sound up by its id and pass the payload's values to its setter, the
-// others change the system itself. Names and layouts are placeholders.
+// others change the system itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntDictionary.h"
 #include "game/UnkTU2772.h"

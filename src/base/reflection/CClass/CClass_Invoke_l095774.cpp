@@ -1,6 +1,6 @@
 // Unit 72 (base::reflection::CClass): calls a reflected function extended with a bound value, after
 // checking it has a target and enough arguments; the arguments are converted first (fn_71000958c8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkReflValueElem_7100095acc.h"
 #include "base/global/CRntVector.h"

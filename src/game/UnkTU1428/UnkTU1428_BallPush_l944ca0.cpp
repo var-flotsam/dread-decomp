@@ -1,6 +1,7 @@
 // Unit 1428 of tools/tu_map.py: adds to the velocity a direction, turned by the side of the contact, times a speed
 // eased between two limits over time; near the higher end of some polygons' edges the push takes the sign of the
-// touched actor's third axis. Names and layouts are placeholders.
+// touched actor's third axis.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -1,6 +1,6 @@
 // CBigkranXSpitAttack unit: the point the spit is aimed at. A stored point of (0, 0, 666) means
 // "the target's position"; it is then offset by the target's state and by the spit origin.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"

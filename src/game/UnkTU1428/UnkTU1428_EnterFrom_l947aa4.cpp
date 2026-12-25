@@ -1,7 +1,8 @@
 // CMorphBallMovement's unit: entering the ball from the previous movement. Carries its velocity over
 // (normalised or along the owner's facing, scaled by a CCharClassTweakConvertToMorphBallVelocityTrack
 // playing on the actor), lets the ball pop up when there is room above it, then resets the
-// bone control's angle. Names and layouts are placeholders.
+// bone control's angle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

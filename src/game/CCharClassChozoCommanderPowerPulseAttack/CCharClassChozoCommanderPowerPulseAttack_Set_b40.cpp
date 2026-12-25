@@ -1,8 +1,8 @@
 // CCharClassChozoCommanderPowerPulseAttack unit (tools/tu_map.py unit 635): an angle setter, the same
 // code as fn_7100c43308 (src/game/CCharClassOverrideAnalogAimInvalidAnglesTrack/
 // CCharClassOverrideAnalogAimInvalidAnglesTrack_Set.cpp): the float picked from the argument's holder is
-// stored in degrees, then in radians. Returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// stored in degrees, then in radians. Returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkValueSet_ppa {

@@ -1,4 +1,5 @@
 // CDoorShieldLifeComponent (unit 1377): dropping the navigation links the component added.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU375.h"

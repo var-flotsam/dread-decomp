@@ -3,8 +3,8 @@
 // the object named by +0x18 (its hash with the kind g_unk_71727bebb8) in the game manager and calls the
 // function on that object's script component with ("oob": the action's entity, the object, the flag at
 // +0x78) when the component has a script; otherwise it calls the function on the entity's script
-// (+0x1e0) with ("oo": the entity, `arg`), or logs it when the entity has none. Names and layouts are
-// placeholders.
+// (+0x1e0) with ("oo": the entity, `arg`), or logs it when the entity has none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/CAbilityEnergyWave.h"

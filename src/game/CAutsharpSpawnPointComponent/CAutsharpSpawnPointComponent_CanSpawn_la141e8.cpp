@@ -1,7 +1,8 @@
 // CAutsharpSpawnPointComponent unit (tools/tu_map.py unit 1525): whether the spawn point fires now. The base
 // check must pass, the player must stand inside the linked area and on the configured side of the owner (by
 // twice the player's radius plus 50), with no cutscene or effect running; then the owner's sub-object at +0x220
-// is sent the spawn request and +0x400 is set. Names and layouts are placeholders.
+// is sent the spawn request and +0x400 is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"

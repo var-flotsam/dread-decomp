@@ -2,8 +2,8 @@
 // four sound paths at +0x50..+0x68. Each takes the path the argument points to (the pointer picked from
 // the argument's holder: inline, or behind a pointer for 9 or more entries or kind 1), hands the old
 // path back to the sound manager when it is not empty, takes the new one (a counted copy) and hands it
-// to the manager when it is not empty. Each returns an empty result of kind 2. Names and layouts are
-// placeholders.
+// to the manager when it is not empty. Each returns an empty result of kind 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU23.h"

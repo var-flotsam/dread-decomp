@@ -1,5 +1,6 @@
 // CTunableAIManager unit: switches the autofocus aim mode on or off while the owner is alive: the player's
-// input flags, and the camera kept by weak handle. Names and layouts are placeholders.
+// input flags, and the camera kept by weak handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

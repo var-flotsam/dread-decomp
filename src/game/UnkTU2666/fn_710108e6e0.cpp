@@ -1,5 +1,6 @@
 // Unit 2666 (lua_bind): plays the audio preset named by the string argument, resolved under
-// "audiopreset:system/snd/presets/". Names and layouts are placeholders.
+// "audiopreset:system/snd/presets/".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

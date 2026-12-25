@@ -1,7 +1,7 @@
 // CNailuggerAcidBallMovementComponent's unit (tools/tu_map.py): two impact handlers with one body.
 // When the owner (+0x30) has its timeline (+0x2e8), each sets the id hashed from "onimpact" to the
-// all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp), and answers true. Names are
-// placeholders.
+// all-flags mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp), and answers true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"

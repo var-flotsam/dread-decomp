@@ -12,6 +12,7 @@
 // A layout only: no default member initialisers (the functions that use it receive an existing
 // array) and no operations. A unit whose original has an operation of its own derives from it and
 // adds that operation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -1,5 +1,5 @@
 // Unit 169: evaluates two hermite key curves at a time and stores both results.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCurveKey {

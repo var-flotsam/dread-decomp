@@ -1,6 +1,7 @@
 // CPlayerInfo's unit (tools/tu_map.py unit 2592): fn_7100f0c248 ends the pending state: it mutes and fades the
 // sound groups and, when it has a position, plays the mode's effects and sound there, sized by the player's
-// vertical speed. Names and layouts are placeholders.
+// vertical speed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"

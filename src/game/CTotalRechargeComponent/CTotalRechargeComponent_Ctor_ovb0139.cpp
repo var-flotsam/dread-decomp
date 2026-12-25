@@ -1,5 +1,6 @@
 // CTotalRechargeComponent's unit (tools/tu_map.py): the constructor. After the recharge base constructor (fn_7100a9e244) it sets the vtable and three
-// empty string ids (+0x540, +0x548, +0x550; the pool is made first when there is none). Names and layouts are placeholders.
+// empty string ids (+0x540, +0x548, +0x550; the pool is made first when there is none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkRecharge_ovb0139.h"

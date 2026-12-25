@@ -1,5 +1,6 @@
 // CGameBlackboard unit: its copy of the equality of two holders of an id and a keyed array of floats, held
-// either in place or by reference (kind 2). Names and layouts are placeholders.
+// either in place or by reference (kind 2).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkKeyedFloats_laed3a8 {

@@ -1,6 +1,7 @@
 // Unit UnkTU2566 (tunable minimap manager): while the camera controller is active, passes the square
 // around the camera's centre (the owner's margin to each side) and the current map's bounds to
-// fn_7100e796c4; the square is empty while the player is grabbed. Names and layouts are placeholders.
+// fn_7100e796c4; the square is empty while the player is grabbed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGrabComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"

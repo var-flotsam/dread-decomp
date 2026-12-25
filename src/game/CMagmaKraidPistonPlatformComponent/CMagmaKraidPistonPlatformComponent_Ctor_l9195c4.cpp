@@ -1,5 +1,6 @@
 // CMagmaKraidPistonPlatformComponent's unit: the constructor: the component base, a member at +0x40, four
-// value holders (1 to 4) and a listener, then the default values. Names and layouts are placeholders.
+// value holders (1 to 4) and a listener, then the default values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CComponent.h"

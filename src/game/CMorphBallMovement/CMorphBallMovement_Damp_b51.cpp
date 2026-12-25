@@ -1,5 +1,5 @@
-// CMorphBallMovement (unit 1428): damping the velocity at +0x1d8 along a direction. Names and
-// layouts are placeholders.
+// CMorphBallMovement (unit 1428): damping the velocity at +0x1d8 along a direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU1428.h"
 #include "types.h"

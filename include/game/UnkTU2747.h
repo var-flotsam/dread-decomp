@@ -2,7 +2,7 @@
 
 // UnkTU2747: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2747,
 // 0x71011c198c-0x71011d6a04). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGuiDisplayObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,6 +1,6 @@
 // From unit 2640 of tools/tu_map.py: the self-checked copy assignment of the 0x50-byte record of
 // UnkRecordIterAssign.cpp (a word, a part assigned by fn_7100ffbad8, then plain fields copied as one run).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2640.h"
 #include "types.h"
 

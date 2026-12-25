@@ -2,7 +2,8 @@
 // base AI component's handler (fn_710036974c), when the message's flag (+8) is set the owner's (+0x30)
 // animation component (+0x220) gets the unit's id (fn_710117abfc, hash 0xbb2ee0d16add63b8); when it
 // is clear and the animation plays a CCharClassAttackTrack (fn_7100ceda9c), +0x14750
-// is cleared. Names and layouts are placeholders.
+// is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"

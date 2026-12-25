@@ -2,7 +2,8 @@
 // from (fn_710042b1a0). With the owner's AI a CChozoCommanderAIComponent, its range (+0x15d1c, ends at +0 and
 // +8) gives a middle; an owner past the middle and facing outwards (the z of the matrix's first row)
 // targets halfway to that side's end, at the owner's y; otherwise the ground attack's choice
-// (fn_710042bb48) decides. Names and layouts are placeholders.
+// (fn_710042bb48) decides.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

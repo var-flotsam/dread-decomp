@@ -1,6 +1,6 @@
 // CLightManager's unit: the light data kept under a file-path id in the manager's dictionary, added when there
 // is none: a new node is built in place and its data named after the id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

@@ -1,7 +1,8 @@
 // CShelmitAIComponent's unit (tools/tu_map.py): a reflected function's invoker. Stores its u32
 // argument at +0x14780 of the component (the object at +8), then on the owner's (+0x30) component at
 // +0x228 sets one of two flags and clears the other (fn_7101172764, fn_7101172780), by whether the
-// value is non-zero; returns an empty value. Names and layouts are placeholders.
+// value is non-zero; returns an empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShelmitAIComponent.h"

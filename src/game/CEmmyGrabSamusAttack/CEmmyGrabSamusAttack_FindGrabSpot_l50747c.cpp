@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack's unit: looks for the place of the grab, the player's own position first and,
-// where that is not possible, the E.M.M.I.'s. Names and layouts are placeholders.
+// where that is not possible, the E.M.M.I.'s.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

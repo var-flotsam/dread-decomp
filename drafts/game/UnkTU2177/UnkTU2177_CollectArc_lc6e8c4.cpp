@@ -1,6 +1,6 @@
 // Unit 2177: walks an outline's edges from a contact, moving a copy of the contact's segment by an offset, and
 // adds the corners it passes to a list of records and a list of points, each at its angle around a centre.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <algorithm>
 #include <new>

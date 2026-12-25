@@ -1,6 +1,7 @@
 // CCharClassSoundBaseEvent's unit (tools/tu_map.py unit 2296): plays a sound event on the target's entity
 // from a shared description (path, name or the id table's default, volume, a random value between two
-// bounds, ...), then fades the started sound when a fade time is given. Names and layouts are placeholders.
+// bounds, ...), then fades the started sound when a fade time is given.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/UnkDestructors.h"

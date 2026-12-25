@@ -1,5 +1,6 @@
 // CRedenkiSwarmControllerComponent unit (tools/tu_map.py unit 977): a forwarder to fn_7100657478 that
-// adds three of the object's own fields (+0x53c, +0x554, +0x318). Names and layouts are placeholders.
+// adds three of the object's own fields (+0x53c, +0x554, +0x318).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRedenkiSwarm {

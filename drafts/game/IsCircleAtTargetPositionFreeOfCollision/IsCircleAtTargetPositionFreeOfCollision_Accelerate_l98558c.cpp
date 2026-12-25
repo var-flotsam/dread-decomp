@@ -1,6 +1,6 @@
 // Unit 1454: while the rope is taut, works out the swing speed the grapple tunable and the owner's gravity allow,
 // limits the change against the current speed and asks the movement for the resulting velocity.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "game/CMovementComponent.h"
 #include "game/CSamusGrappleMovementState.h"

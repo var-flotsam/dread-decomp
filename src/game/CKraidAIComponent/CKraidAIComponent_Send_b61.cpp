@@ -1,7 +1,7 @@
 // CKraidAIComponent's unit (tools/tu_map.py): once the flag at +0x14e01 is set (it is cleared here),
 // sends track 0xf27c02c5ee576047 with mode 0 (as src/game_s2/UnkSpitSend.h) to the owner's (+0x30)
 // character class and to the player's, then calls vf_0x1e8(false) on the player's +0x208 object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

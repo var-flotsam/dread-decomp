@@ -1,6 +1,6 @@
 // Unit 1454: measures where the grapple's target stands relative to a position: the flat offset to it, its
 // distance and direction, the facing projected on that direction and on its side, and which way to turn.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

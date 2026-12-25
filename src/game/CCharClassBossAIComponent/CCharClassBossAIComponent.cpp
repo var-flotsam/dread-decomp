@@ -1,7 +1,8 @@
 // The constructor of the reflected CCharClassBossAIComponent (vtable 0x7101a34380) over the AI
 // component base constructor fn_7100416db8: flags around +0x50c, a copy of the global empty string
 // id at +0x518, a float at +0x4e0 (1.2), the base's flags at +0xc4 and +0xe8, then the
-// post-construction virtual call (slot 3). Names and layouts are placeholders.
+// post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

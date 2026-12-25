@@ -4,6 +4,7 @@
 // weak, so both are reached through the GOT, and the object's destructor is passed to __cxa_atexit
 // (base/UnkAtExit.h). G is a tag naming one instantiation (tools/gen_statics.py); UnkReflStatic<G> gives its
 // constants.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

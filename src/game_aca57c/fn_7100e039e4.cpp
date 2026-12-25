@@ -1,6 +1,7 @@
 // Looks up an object's entry in a hash map at 0x1a70 (keyed by the object, hashed from two
 // words at 0x30) and, when it has a value and fn_7100decab0 gives a target with an object at
 // 0x248, hands the value to fn_71010e4998.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkKeyObject.h"

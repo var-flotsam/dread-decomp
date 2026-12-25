@@ -1,6 +1,7 @@
 // CEmmyGrabSamusAttack's unit (tools/tu_map.py): a grab update. Fades the level and restarts the effects;
 // unless the player's class ignores melee tracks, runs the countdown at +0x6bc down and, once it is over,
-// asks the state machine for state 10. Names and layouts are placeholders.
+// asks the state machine for state 10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEmmyGrabSamusAttack.h"

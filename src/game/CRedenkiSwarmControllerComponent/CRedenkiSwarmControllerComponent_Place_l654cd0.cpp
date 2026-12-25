@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py, unit 977): sizes a group's slot list to its
 // members, then places every active member on a circle around the group, aims its slot outwards, starts
-// the billboard effect on it and picks the slot's state from how far it must turn. Names and layouts are
-// placeholders.
+// the billboard effect on it and picks the slot's state from how far it must turn.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

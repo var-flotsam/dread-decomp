@@ -1,6 +1,7 @@
 // CShelmitPlasmaRayAttack's unit: finds the ray's collider in the owner's collision container and, when the
 // ground under the owner is found through the collision tree, stretches the ray's segment shape from the
-// owner to the hit and refreshes it; returns the collider. Names and layouts are placeholders.
+// owner to the hit and refreshes it; returns the collider.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVectorOps.h"
 #include "game/CAbilityShinespark.h"

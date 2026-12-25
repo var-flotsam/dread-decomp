@@ -1,5 +1,6 @@
 // CSamusCrouchMovementState::CParams unit: picks the movement request to send while crouched, a turn or
-// ground one in mid-turn or else the stand-up one once armed. Names and layouts are placeholders.
+// ground one in mid-turn or else the stand-up one once armed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/ActionInsertRequest.h"

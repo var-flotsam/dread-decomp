@@ -1,7 +1,8 @@
 // Unit 1134 of tools/tu_map.py (no name hint). fn_710070d508: resets the object: notifies the member at
 // +0x18 (virtual 0x48), drops the counted reference at +0x28, sets the string id at +0x30 to the global
 // empty id, resets the member at +0xb0, stores {0, 1.0f} at +0x160 and finishes with the member at +0x38
-// (fn_7100714dd0). Names and layouts are placeholders.
+// (fn_7100714dd0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
 #include "game_s2/WeakHandle.h"

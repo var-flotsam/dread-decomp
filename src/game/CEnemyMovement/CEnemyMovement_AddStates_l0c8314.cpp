@@ -1,5 +1,6 @@
 // CEnemyMovement unit: once the owner is known, binds the movement's states to the actor and the owner and
-// adds to each of its two machines the states it does not have yet. Names and layouts are placeholders.
+// adds to each of its two machines the states it does not have yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base::reflection {

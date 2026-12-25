@@ -1,6 +1,6 @@
 // CAttackComponent (unit 2706): remembers a hit and, unless the target ignores it, sends the target a
 // damage request built from the hit and the component's attack settings (virtual 0x190).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

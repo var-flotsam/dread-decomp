@@ -1,6 +1,7 @@
 // CGoliathAIComponent's unit (tools/tu_map.py unit 844): rebuilds the reach shape (a 2D polygon collection)
 // from the component's path: a band 800 above the path's two ends, closed by two quarter-circle arcs
-// (fn_71003e6530), and a box beside them. Names and layouts are placeholders.
+// (fn_71003e6530), and a box beside them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CCharClassGoliathAttack.h"

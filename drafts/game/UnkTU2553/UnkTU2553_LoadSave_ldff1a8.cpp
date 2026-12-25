@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): loads a game from save data: falls back to the default
 // scenario name, copies the blackboards, runs the loader over the save and, when asked, switches to the INGAME
-// mode and calls the script. Names and layouts are placeholders. Only the main path is written out.
+// mode and calls the script. Only the main path is written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

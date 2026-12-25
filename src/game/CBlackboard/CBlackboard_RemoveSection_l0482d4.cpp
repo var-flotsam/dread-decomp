@@ -1,6 +1,7 @@
 // CBlackboard's unit (tools/tu_map.py unit 2653). fn_71010482d4: removes the section in `slot`: from
 // its group's sections first, then destroys it and removes it from the blackboard's own arrays,
-// returning the slot that follows. Names and layouts are placeholders.
+// returning the slot that follows.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

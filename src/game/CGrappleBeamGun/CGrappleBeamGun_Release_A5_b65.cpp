@@ -1,7 +1,7 @@
 // CGrappleBeamGun's unit: lets go of the grabbed object (+0x1880): clears the gun's flag at +0x1890
 // unless the owner's component (+0x208 of +0x18) holds it (+0xf9), turns the object's state off
-// (fn_7100232864) and unregisters it from the game manager's points (fn_71011a2a24). Names are
-// placeholders.
+// (fn_7100232864) and unregisters it from the game manager's points (fn_71011a2a24).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"

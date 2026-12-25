@@ -1,7 +1,7 @@
 // Unit 211: advances a particle effect's time by `dt`. Looping (or when forced) it runs whole periods
 // through its two lists of emitters, then the rest; otherwise it steps them by the time so far. When
-// nothing is alive any more it stops looping and rewinds to one period. Names and layouts are
-// placeholders.
+// nothing is alive any more it stops looping and rewinds to one period.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU211.h"
 #include "types.h"
 

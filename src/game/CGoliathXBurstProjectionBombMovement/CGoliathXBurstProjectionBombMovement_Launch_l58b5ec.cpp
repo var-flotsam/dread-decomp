@@ -1,7 +1,7 @@
 // CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): starts the bomb at its
 // owner's position: records the point in its trail, resets the four bounce directions, signals the
-// owner's timeline, shows the next effect model there and hands back the spent one. Names and
-// layouts are placeholders.
+// owner's timeline, shows the next effect model there and hands back the spent one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/CGoliathXBurstProjectionBombMovement.h"

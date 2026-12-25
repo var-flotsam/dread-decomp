@@ -1,5 +1,6 @@
 // Unit 369 (tools/tu_map.py): takes an object out of the list for its cell, then tells the
-// removal listeners. Names and layouts are placeholders.
+// removal listeners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkObjectTracker.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

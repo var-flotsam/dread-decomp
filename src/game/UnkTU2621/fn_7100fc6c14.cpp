@@ -1,5 +1,6 @@
 // Unit 2621: once the user's save is mounted, opens the file of the save device g_unk_71729f0020 and reads the
-// object from it (fn_71010477f0); 0 when it was read, else 5. Names and layouts are placeholders.
+// object from it (fn_71010477f0); 0 when it was read, else 5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2621.h"
 #include "types.h"
 #include "base/UnkCloneHelpers.h"

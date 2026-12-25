@@ -1,7 +1,7 @@
 // The navigation search node's unit (unit 358 of tools/tu_map.py, fn_71002871cc to fn_710028739c):
 // src/game/navmesh/UnkNavMeshQueryState.cpp lays the node out and calls these out of line. Holds the
-// constructor (fn_71002871cc) and the setter of its place (fn_7100287298). Names and layouts are
-// placeholders.
+// constructor (fn_71002871cc) and the setter of its place (fn_7100287298).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavPathNode.h"

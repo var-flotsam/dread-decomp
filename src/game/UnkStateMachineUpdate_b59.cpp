@@ -7,7 +7,8 @@
 // CMagnetSlidingBlockComponent and three unnamed units. Pending id 0 with no state leaves the machine
 // with no current state. The find reports success as a bool (a null entry counts as not found), and the
 // "enter" flag and the cleared `next` are kept in registers of their own, as the original
-// does. Names are placeholders.
+// does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

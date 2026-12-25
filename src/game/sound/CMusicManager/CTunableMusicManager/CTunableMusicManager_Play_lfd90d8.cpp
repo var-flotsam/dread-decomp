@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: plays the music a name stands for, filling its two
 // requests with the caller's settings and handing each one that has files to its slot.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

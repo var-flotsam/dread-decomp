@@ -1,6 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009a9628 derives from a direction the 2D push
 // (fn_71009ecf34's sample), the reversed direction, its rotation (fn_710007a7f0) and the id of the animation to
-// use (from the game manager's id table while the flag at +0x7e4 is set). Names and layouts are placeholders.
+// use (from the game manager's id table while the flag at +0x7e4 is set).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkGameManagerIdTable.h"

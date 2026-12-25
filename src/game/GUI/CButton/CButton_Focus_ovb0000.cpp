@@ -2,7 +2,8 @@
 // at +0x278 is tinted 0.6 grey, keeping its alpha, or faded in, or else the focus sound plays unless the parent is a
 // GUI::CList, and "OnFocusReceived" is sent), losing it (fn_71011bf660: back to 0.4 grey with the kept alpha, faded
 // out, or "OnFocusLost"), a second constructor that ends with vtable slot 0x18 (fn_71011c1410, as fn_71011bf0ec) and
-// a forwarder to fn_71011d9e90 or fn_71011cff5c by its last flag (fn_71011c00c0). Names and layouts are placeholders.
+// a forwarder to fn_71011d9e90 or fn_71011cff5c by its last flag (fn_71011c00c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

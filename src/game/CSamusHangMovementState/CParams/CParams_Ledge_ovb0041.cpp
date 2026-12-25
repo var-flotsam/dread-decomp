@@ -3,7 +3,8 @@
 // (+0x1b8, a counted reference whose object at +0x10 keeps a singly linked list at +0x128, base/UnkSList.h) and
 // releases the reference. fn_71009a0104 tracks the owner's (+0x30) stick input (+0x1d8, +0x9ec/+0x9f0) against the
 // values at the start of the hang (+0x1c8) and at the last grab (+0x1d4, taken when the grab at +0x2b0 ends),
-// latching a flag per axis once the input leaves its start value. Names and layouts are placeholders.
+// latching a flag per axis once the input leaves its start value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

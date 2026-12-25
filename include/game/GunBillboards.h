@@ -2,6 +2,7 @@
 
 // What CGun's header needs beyond the reflected types: the billboards a gun draws. No RTTI, reflected type or
 // string names either type; the names are inferred from use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <array>
 
 #include "base/color/CColor4F.h"

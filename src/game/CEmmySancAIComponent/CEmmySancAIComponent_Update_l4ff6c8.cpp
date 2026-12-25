@@ -2,7 +2,7 @@
 // +0x2a728 is on, tests the owner's position against the zone's shape entries; the named entry of the
 // component's list is handed on (fn_710110f744 with the zone on, else fn_710110f8ac), the key
 // "OverridenTimeOutOfCameraToEndChase" is set or cleared by the test, then the base update runs.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

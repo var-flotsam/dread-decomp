@@ -2,7 +2,7 @@
 // container's own handling first (fn_71011d99e4); on an event of kind 2 (+0x20) the composition is
 // hidden (fn_71011cdc30), so is its "EnergyTanksComposition" child when it is a
 // GUI::CDisplayObjectContainer (then refreshed, fn_71011cd5a0), and the composition updates (vf_0x60).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

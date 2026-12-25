@@ -1,6 +1,7 @@
 // CAbilityMultiLockon's unit (431): keeps the lock-on marks on their targets. Each mark is moved to its
 // target's collider; the marks whose target is gone, inactive or off the screen are collected and released
-// afterwards. Names and layouts are placeholders.
+// afterwards.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"

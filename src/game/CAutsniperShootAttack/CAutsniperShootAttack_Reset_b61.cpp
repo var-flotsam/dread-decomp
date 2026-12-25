@@ -1,6 +1,7 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py): after the attack base's reset (fn_71003609b8), removes two ids
 // from the owner's timeline (+0x2e8) and sets a third to the all-flags mask, clears the flag at +0x27248 of the
-// owner's AI component when it is an autsniper's, then runs the two follow-up steps. Names are placeholders.
+// owner's AI component when it is an autsniper's, then runs the two follow-up steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

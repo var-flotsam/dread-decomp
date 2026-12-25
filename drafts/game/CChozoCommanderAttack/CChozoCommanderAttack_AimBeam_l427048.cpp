@@ -1,6 +1,7 @@
 // CChozoCommanderAttack's unit (tools/tu_map.py): aims the commander's beam. Casts a segment 5000 units along the
 // facing of the beam's model node, in the plane, keeps what it hits (or nothing) in `hit`, and places the beam at
-// the node, turned to the end point and stretched to it. Names and layouts are placeholders.
+// the node, turned to the end point and stretched to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/CountedRef.h"

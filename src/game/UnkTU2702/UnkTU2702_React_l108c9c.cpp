@@ -1,6 +1,7 @@
 // Unit 2702 (CAIComponent): the AI reacts to another actor: picks the name of the reaction from where that actor
 // is, sends the owner's animation the action of that name (with the data block's suffix), and turns and pushes the
-// owner's movement. Says whether an action was sent. Names and layouts are placeholders.
+// owner's movement. Says whether an action was sent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

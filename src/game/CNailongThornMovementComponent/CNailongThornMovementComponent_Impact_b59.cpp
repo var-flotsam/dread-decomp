@@ -2,7 +2,8 @@
 // time (flag at +0x5d9), when the owner (+0x30) has its timeline (+0x2e8), each sets the id hashed
 // from "onimpact" to the all-flags mask (as the acid ball's,
 // src/game/CNailuggerAcidBallMovementComponent/CNailuggerAcidBallMovementComponent_Impact_b59.cpp), and
-// answers true. Names are placeholders.
+// answers true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"

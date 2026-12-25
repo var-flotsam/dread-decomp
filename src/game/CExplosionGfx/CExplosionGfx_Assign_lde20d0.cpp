@@ -1,6 +1,6 @@
 // CExplosionGfx's unit: the explosion's copy assignment, as the implicit one does it: runs of plain members whole,
 // colours and 4D vectors through their out-of-line assignments, the paths by reference, the rest member by member.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"

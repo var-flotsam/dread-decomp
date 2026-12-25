@@ -4,6 +4,7 @@
 // settings functions change: flags and values at 0x7101a1d7xx, objects, callbacks and the slot
 // table in .bss (0x716e29xxxx, 0x716e2a9730). All reached through the GOT. Only what the
 // hand-written sources share is declared here; the names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

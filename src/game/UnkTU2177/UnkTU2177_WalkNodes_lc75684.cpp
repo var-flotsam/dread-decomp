@@ -1,6 +1,7 @@
 // Unit 2177: walks the open nodes from a given one while they stay on its layer and no nearer hit ends the
 // walk, keeping the nodes nearest to and farthest from the search's origin, then adds the farthest (and, off the
-// edge, the node where its way meets it) to the path. Names and layouts are placeholders.
+// edge, the node where its way meets it) to the path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"

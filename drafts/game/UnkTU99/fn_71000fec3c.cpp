@@ -1,5 +1,6 @@
 // The sound system of unit 99 (base::snd::CSoundSystemATK): fades the sounds of the second list out
-// and in again. Names and layouts are placeholders.
+// and in again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

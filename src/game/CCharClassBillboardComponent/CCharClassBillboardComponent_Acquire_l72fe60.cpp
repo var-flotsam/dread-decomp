@@ -1,6 +1,7 @@
 // CCharClassBillboardComponent's unit (tools/tu_map.py unit 1154): takes a billboard item out of the pool, the
 // newest one already loaded with `path` at a usable level, else the last one reloaded with `path`, moves it to
-// the active list and switches its toggle on. Names and layouts are placeholders.
+// the active list and switches its toggle on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"

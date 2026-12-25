@@ -1,5 +1,6 @@
 // Unit 2211 of tools/tu_map.py (0x7100c9bf00-0x7100c9c184, no reflected class): a timed screen tint
-// on the render manager's layer 0. Names and layouts are placeholders.
+// on the render manager's layer 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFadeColor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"

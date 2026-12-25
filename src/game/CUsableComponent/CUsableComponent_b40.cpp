@@ -1,7 +1,8 @@
 // CUsableComponent unit (tools/tu_map.py, the name from reflection): a reflected function of the
 // component at 8 of the object that reads a bool flag (default true) from the argument's stream and,
 // when it changes, stores it at +0xfa and runs an update and one of two virtuals; it returns the int 1
-// as a reflected value. Names are placeholders.
+// as a reflected value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

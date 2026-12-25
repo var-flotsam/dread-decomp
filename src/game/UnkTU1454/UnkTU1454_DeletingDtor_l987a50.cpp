@@ -1,6 +1,6 @@
 // Unit 1454: deleting destructor of an event-like object (the member at +0x268 of fn_710099a084's
-// object): five callback slot arrays, two small records, its base, then frees it. Names and layouts
-// are placeholders.
+// object): five callback slot arrays, two small records, its base, then frees it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU1449.h"
 #include "game/UnkTU1454.h"

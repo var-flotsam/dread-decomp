@@ -1,7 +1,8 @@
 // CCentralUnitComponent unit. fn_7100770354: a release step; after the base step (fn_710024fad0) it
 // unregisters the component from the game manager (fn_7100de9730 with its key), resets the render
 // pass colour g_unk_710164aa90 to (0, 0, 0, 0), releases its two members at +0x7f8 and +0x8a8, and
-// sets two render parameters (named by their hashes) to zero. Names and layouts are placeholders.
+// sets two render parameters (named by their hashes) to zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/UnkZeroVector4.h"
 #include "game/CActorComponent.h"

@@ -1,6 +1,6 @@
 // CFXComponent's unit (tools/tu_map.py): stops the overlay effects and models, then re-applies the switch
 // state of every named effect that has one and drops (fn_7101153c6c) every one that has none.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CFXComponent.h"
 #include "game/UnkGameManager.h"

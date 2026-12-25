@@ -1,6 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): looks along the search path it holds and
 // replans it from a step where the E.M.M.I. must turn back, picks another way at random or meets a blocked record.
-// Returns whether the path still wants extending. Names and layouts are placeholders.
+// Returns whether the path still wants extending.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 #include <stdlib.h>

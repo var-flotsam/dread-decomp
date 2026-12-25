@@ -1,7 +1,7 @@
 // CCharClassBaseTriggerComponent's and CTriggerComponent's units: one reflected invoker each with the same code.
 // It stores in its second argument (a value: in place when it already holds a compatible type, else reset and
-// rebuilt) whether a string id of the object at +8 is set (+0x9b0 and +0x1e8), and returns the int 1. Names
-// are placeholders.
+// rebuilt) whether a string id of the object at +8 is set (+0x9b0 and +0x1e8), and returns the int 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

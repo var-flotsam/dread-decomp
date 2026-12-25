@@ -1,5 +1,6 @@
 // Unit 1277 (CGrappleBeamComponent): per-frame advance of the beam. While the owner cannot fire it asks for
-// state 1; otherwise it lengthens the beam and casts it along its direction. Names and layouts are placeholders.
+// state 1; otherwise it lengthens the beam and casts it along its direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"

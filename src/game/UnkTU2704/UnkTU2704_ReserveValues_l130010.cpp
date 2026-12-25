@@ -1,6 +1,7 @@
 // CSpawnPointComponent's unit (unit 2704): reserve of an array of reflected values. A larger block is
 // allocated, each value copied across and destroyed (its payload released through the game manager
-// or deleted), and the old block freed. Names and layouts are placeholders.
+// or deleted), and the old block freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

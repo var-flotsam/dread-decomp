@@ -1,7 +1,7 @@
 // CMenuAnimationChangeComponent's unit (tools/tu_map.py unit 1423): fn_7100932c04, unless the owner's
 // animation (+0x220) is playing "exit", requests one of four animations (g_unk_7101647ce8, picked with
-// rand) with the value 2, as refl_SendActionToTrack (base/reflection/UnkReflStatics.h) written out. Names and layouts
-// are placeholders.
+// rand) with the value 2, as refl_SendActionToTrack (base/reflection/UnkReflStatics.h) written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"

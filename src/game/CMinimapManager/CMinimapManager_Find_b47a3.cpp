@@ -1,5 +1,6 @@
 // CMinimapManager::CTunableMinimapManager unit (tools/tu_map.py): finds the 0x118-byte entry whose key at +8
-// equals the given one in the array at +0xd643f0 (count at +0xd64400). Names and layouts are placeholders.
+// equals the given one in the array at +0xd643f0 (count at +0xd64400).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMinimapEntry_b47a3 {

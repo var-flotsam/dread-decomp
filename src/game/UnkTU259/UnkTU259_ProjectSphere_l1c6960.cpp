@@ -1,5 +1,5 @@
 // Unit 259: projects a sphere to the screen: the pixel its centre falls on and the radius it covers there.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,6 +1,7 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py unit 429): through the life component's handle at +0xe8, hands its
 // +0x10 object the amount clamped to that object's +0x44 value, when the result is above
-// FLT_EPSILON (fn_7100a1feac). Names are placeholders.
+// FLT_EPSILON (fn_7100a1feac).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityLayout.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "types.h"

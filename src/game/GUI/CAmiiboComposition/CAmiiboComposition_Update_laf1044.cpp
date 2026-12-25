@@ -1,6 +1,7 @@
 // GUI::CAmiiboComposition's unit (unit 1650): the composition's update. It runs the amiibo reader and, once a
 // figure is read, plays the scan's sound and rumble and gives its reward; when the reading fails, it opens the
-// message for the error. Names and layouts are placeholders.
+// message for the error.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

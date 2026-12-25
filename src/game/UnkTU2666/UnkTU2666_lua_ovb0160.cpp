@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings (batch ovb0160): each reads its arguments from the script stack (fn_71010c0270)
 // and hands them, as string ids, string keys or hashes, to the game manager, the sound, music or
-// effect singletons (created on first use) or the object a name finds. Names and layouts are placeholders.
+// effect singletons (created on first use) or the object a name finds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
 

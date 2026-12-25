@@ -1,6 +1,7 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): inserts a copy of a {vtable, string id, 4-byte
 // value} element at an index of an array of them, moving the later elements up one place (growing the
-// array first when it is full); appending is fn_7100f62294. Names and layouts are placeholders.
+// array first when it is full); appending is fn_7100f62294.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

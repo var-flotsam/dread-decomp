@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import decl_check  # noqa: E402
 import struct_check  # noqa: E402
+from dread.names import GUESSES  # noqa: E402
 
 
 def span(text: str, name: str, comment: str | None = None) -> tuple[int, int] | None:
@@ -105,7 +106,7 @@ def header_text(header: Path, block: str, needs: list[str], name: str) -> str:
     includes = "".join(f'#include "{n}"\n' for n in [*needs, "types.h"])
     return ("#pragma once\n\n"
             f"// {name.split('::')[-1]}: one definition of a type that several sources had each written out with the same\n"
-            "// text (tools/struct_migrate.py). Names and layouts are placeholders.\n" + includes + "\n" + block + "\n")
+            "// text (tools/struct_migrate.py).\n" + GUESSES + "\n" + includes + "\n" + block + "\n")
 
 
 def main() -> int:

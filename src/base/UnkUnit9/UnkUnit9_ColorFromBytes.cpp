@@ -1,5 +1,6 @@
 // tools/tu_map.py unit 9 (no class hint): unpacks four bytes (x lowest) into a float RGBA colour,
-// each channel scaled by 1/255; the inverse of fn_7100002c40. Names are placeholders.
+// each channel scaled by 1/255; the inverse of fn_7100002c40.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkColorBytes4f {

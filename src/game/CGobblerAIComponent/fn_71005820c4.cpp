@@ -1,6 +1,7 @@
 // Update of a gobbler-style component: runs the base update, nudges the actor's target state
 // unless it is already a gobbler-ignore track change, and scales a value by how far the actor
 // is from the other (clamped, 1 at the near limit).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/CAnimationComponent.h"

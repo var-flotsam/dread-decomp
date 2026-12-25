@@ -1,5 +1,5 @@
 // SLogicPathNode's unit: Begin of a reflected array of 0x20-byte records, an iterator at index 0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

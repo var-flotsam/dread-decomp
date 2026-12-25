@@ -2,6 +2,7 @@
 // declared in src/game/CChangeStageNavMeshItemComponent/fn_71009ba9f0.cpp): the size of a label's
 // source in the frame `frame` names. src/game/GUI/CLabel.cpp lays the source out; names are
 // placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"

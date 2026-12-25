@@ -2,6 +2,7 @@
 // at +0x38 through fn_7100241c78, and (unless assigned to itself) shares the weak handle of what
 // the other one's +0x88 refers to. Near copy of fn_71004963fc
 // (src/game/CChozoWarriorGlaiveWalljumpAttack/fn_71004963fc.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 
 struct UnkMember_710058644c {

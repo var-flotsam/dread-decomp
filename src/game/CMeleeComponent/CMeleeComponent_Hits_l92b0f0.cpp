@@ -1,6 +1,7 @@
 // CMeleeComponent's unit: while the owner plays a melee damage track that checks colliders, queries the
 // collision tree with the melee collider and sends a damage request for every collision component found
-// whose actor was not hit yet. Names and layouts are placeholders.
+// whose actor was not hit yet.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"

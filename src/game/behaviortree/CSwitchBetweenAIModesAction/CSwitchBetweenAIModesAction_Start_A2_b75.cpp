@@ -6,7 +6,8 @@
 // fn_710036c338 (link at +0x98, handle at +0xb0) up to the animation as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, copies the animation name
 // (sAnim, +0x30 -> +0x70) and, when it is empty, asks the AI (slot 0x610) to switch with the two values at +0x48 and
-// the copied name. Names and layouts are placeholders.
+// the copied name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"

@@ -2,8 +2,8 @@
 // camera-rail node (src/game/SCameraRailNode/SCameraRailNode_VectorCopy_b43.cpp): a stored value
 // (kind 1) is moved over, a value given through two pointers (kind 2) is moved from what they point
 // at (the node: its vtable, three words and its callback set, moved with fn_71002458a4); the result
-// is stored (kind 1) or left empty (kind 0). The shape of fn_7100b179f8 (GUI track values). Names
-// and layouts are placeholders.
+// is stored (kind 1) or left empty (kind 0). The shape of fn_7100b179f8 (GUI track values).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/SCameraRailNode.h"

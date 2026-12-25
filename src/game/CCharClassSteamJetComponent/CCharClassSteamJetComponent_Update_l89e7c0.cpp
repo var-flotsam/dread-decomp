@@ -1,6 +1,7 @@
 // CCharClassSteamJetComponent unit (tools/tu_map.py): the steam jet's update. After a start delay it sets the
 // jet up once, then cycles between blowing and stopping (timers +0xbf8, +0xc00), scaling the jet's piece by the
-// fade, and while growing (+0xc98) eases its size in over +0xc88 seconds. Names and layouts are placeholders.
+// fade, and while growing (+0xc98) eases its size in over +0xc88 seconds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"

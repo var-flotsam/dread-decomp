@@ -1,5 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: submits a music request to a slot, either replacing the slot's
-// current request or stacking it, and stops the slot's other nodes as the mask says. Names and layouts are placeholders.
+// current request or stacking it, and stops the slot's other nodes as the mask says.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

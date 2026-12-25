@@ -1,6 +1,7 @@
 // CSaveStationUsableComponent unit (tools/tu_map.py): the constructor on the usable base
 // (fn_7100a9e244): an empty handle at +0x540 (null, id -1), cleared flags and words, 0.5 and 1.0
-// settings, then fn_7100023854 on the object. Names and layouts are placeholders.
+// settings, then fn_7100023854 on the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CUsableComponent.h"
 #include "types.h"

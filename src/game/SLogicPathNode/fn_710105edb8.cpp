@@ -1,5 +1,6 @@
 // SLogicPathNode unit: erases the 0x50-byte element (UnkItem, include/game_s2/UnkItem50.h) of an array
-// at an index: the later elements move down one. Names are placeholders.
+// at an index: the later elements move down one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game_s2/UnkItem50.h"

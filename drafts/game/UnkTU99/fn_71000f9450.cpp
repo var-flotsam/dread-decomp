@@ -1,5 +1,6 @@
 // best draft, differs (see results/b0185.json)
 // Unit 99 (base::snd::CSoundSystemATK, the sound system's): scratch of batch b0185.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <string.h>
 

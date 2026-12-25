@@ -1,6 +1,7 @@
 // Message handlers in the CRotationalPlatformComponent unit (tools/tu_map.py): when the message's
 // type (msg->+0x18->+0x10->+0x20) is either of the two in g_unk_7172740990, run fn_71009d8bcc. The
-// second entry is the same handler reached through the base at +0x40. Names are placeholders.
+// second entry is the same handler reached through the base at +0x40.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRotPlatformMsgType_b49a4 {

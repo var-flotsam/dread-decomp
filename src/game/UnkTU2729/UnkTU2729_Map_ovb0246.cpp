@@ -1,4 +1,5 @@
-// Unit 2729 (no reliable name): a cache of pooled hash maps, its node release and erase. Names and layouts are placeholders.
+// Unit 2729 (no reliable name): a cache of pooled hash maps, its node release and erase.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

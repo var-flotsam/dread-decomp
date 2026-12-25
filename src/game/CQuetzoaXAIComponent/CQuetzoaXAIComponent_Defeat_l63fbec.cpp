@@ -1,6 +1,7 @@
 // CQuetzoaXAIComponent unit: what the component does when the boss is defeated. It posts the "defeated" message,
 // runs the base handler (fn_71003aea40), resolves the linked spawn point and places the actor it spawned at
-// the owner's position. Names and layouts are placeholders.
+// the owner's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "base/CountedRef.h"

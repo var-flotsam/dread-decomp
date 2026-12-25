@@ -1,4 +1,5 @@
 // Moves a 12-byte element into a growable array at the given index, shifting the elements after it up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkItem12Vector.h"
 
 void fn_71003ee274(base::global::CRntVector<UnkItem12>* self, UnkItem12* value, u32 index) {

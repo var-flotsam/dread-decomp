@@ -1,5 +1,6 @@
 // CCharClassRodomithonXAIComponent's unit (unit 987): erases the 16-byte fire pillar config an index iterator
-// names from its reflected vector, moving the later ones down one. Names and layouts are placeholders.
+// names from its reflected vector, moving the later ones down one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflVectorErase.h"
 #include "types.h"
 

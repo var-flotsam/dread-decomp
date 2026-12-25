@@ -1,5 +1,6 @@
 // CCharClassEventScenarioComponent's unit (1251): for each of the links at +0x108, takes a copy of it,
-// resolves the copy, and enables or disables the linked entity. Names and layouts are placeholders.
+// resolves the copy, and enables or disables the linked entity.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackSet_7101a20950.h"

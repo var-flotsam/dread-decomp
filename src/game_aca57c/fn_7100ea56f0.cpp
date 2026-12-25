@@ -1,5 +1,6 @@
 // Sets a record's number and builds its two ids from a base string: the string with the number
 // appended, and then with "_border" appended as well.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkBufferString.h"
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"

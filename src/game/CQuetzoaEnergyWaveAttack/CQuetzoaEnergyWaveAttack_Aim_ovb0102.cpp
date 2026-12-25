@@ -1,7 +1,8 @@
 // CQuetzoaEnergyWaveAttack (tools/tu_map.py unit 968): aiming the energy wave at the owner's target
 // (fn_71006455bc, inlined by the start and the update), the start (the owner's +0x298 sub-object gets a
 // kind-5 parameter block; the spawn point is fn_7100645568's offset) and the update that keeps a new
-// direction when fn_71006457c4 allows it. Names and layouts are placeholders.
+// direction when fn_71006457c4 allows it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

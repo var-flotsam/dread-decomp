@@ -1,8 +1,8 @@
 // The CPoisonFlyDiveAttack unit. fn_7100632ee4: when `actor` is the one the owner (+0x8) acts against
 // (fn_7100d7c990) and the state at +0x54 is 4, it sets the flag at +0x58, sends the owner's sub-object
 // at +0x220 hash 0x81795dc06e33e40a under the usual track kind with mode 0 (UnkSpitSend,
-// src/game_s2/UnkSpitSend.h), and moves to state 5 around two calls of fn_7100631c90. Names are
-// placeholders.
+// src/game_s2/UnkSpitSend.h), and moves to state 5 around two calls of fn_7100631c90.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CPoisonFlyDiveAttack.h"
 #include "game/UnkActor.h"

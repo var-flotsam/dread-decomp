@@ -3,7 +3,8 @@
 // effect sink (+0x218), hands the sink a kind-3 parameter block and has the AI pick a string id for the
 // negated facing x (fn_710049c2f4; the id is dropped). Then hooks the callback fn_7100496570 (link at +0x48,
 // handle at +0x60) up to the object the owner tracks (+0x220), as
-// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and layouts are placeholders.
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // Unit 958: whether an actor's way to a goal is blocked: asks the navigation manager for a path, tests the
 // mover's shape at the actor's position, then tests the path's outline as a polygon against the target's
-// movement shape. Names and layouts are placeholders.
+// movement shape.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

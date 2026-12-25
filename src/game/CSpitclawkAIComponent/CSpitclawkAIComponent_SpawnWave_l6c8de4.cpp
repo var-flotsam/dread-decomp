@@ -1,6 +1,7 @@
 // CSpitclawkAIComponent's unit (tools/tu_map.py unit 1067): spawns a shock wave pool on the edge of the AI's
 // area nearest the owner, while the owner's movement is in mode 1, and keeps the weak handle of what was
-// spawned in the array at +0x146f8. Names and layouts are placeholders.
+// spawned in the array at +0x146f8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdlib.h>
 

@@ -1,6 +1,7 @@
 // CTimelineComponent unit (tools/tu_map.py): calls on the timeline named by two ids: the hash of their
 // strings joined when that names a known resource entry (fn_7100a2c13c), else the first id's own hash.
-// The pooled id data keeps a read counter at +0x44. Names and layouts are placeholders.
+// The pooled id data keeps a read counter at +0x44.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"

@@ -1,6 +1,6 @@
 // Unit 108: projects a 3D point onto its x/y plane, maps it through a held callable
 // (std::function-like, its target at +0x20) and returns the result with z = 0.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkVec3Result.h"

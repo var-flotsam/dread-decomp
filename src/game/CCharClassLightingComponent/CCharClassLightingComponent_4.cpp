@@ -1,6 +1,7 @@
 // CCharClassLightingComponent: two more per-light forwards like those of CCharClassLightingComponent_3.cpp:
 // a flag to each light at +0x60 whose definition (+0x8, +0x8, +0x30) is the given id, through vtable
 // slot 0x38 (fn_71008e7d20) or 0x48 (fn_71008e8018).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkLightDef2 {

@@ -1,6 +1,6 @@
 // CSamusMovement's unit (unit 1501): tracks a stick flick (the stick x past -0.7071 with y at 1.0, then back past
 // +0.7071) in the movement's input state at +0x5190; a flick counts once the stick has been through both ends.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkObjectState_l9eae2c {

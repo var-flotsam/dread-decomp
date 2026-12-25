@@ -2,7 +2,8 @@
 // enemy movement, turns off every door's EMMY effect (when the tunable's +0x28 is set), runs
 // fn_7100511f04, stops layer 10 of the owner's +0x220, clears the EMMY's blackboard id and flag, drops the
 // weak handle at +0x78, hands a default parameter block to the owner's +0x298 and leaves with the base
-// step (fn_710051db44). Names and layouts are placeholders.
+// step (fn_710051db44).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -1,5 +1,5 @@
 // Unit 2744 (gui manager): adds a name to the root's list of names unless it is already listed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

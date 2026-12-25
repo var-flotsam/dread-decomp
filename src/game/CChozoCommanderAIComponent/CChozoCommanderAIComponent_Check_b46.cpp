@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py): while the owner's component at +0x278 is
 // active (fn_7101136308) and its +0x1a0 is the AI's own entry at +0x149a8, clears the output
-// flag. Names and layouts are placeholders.
+// flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttackComponent.h"
 #include "types.h"
 

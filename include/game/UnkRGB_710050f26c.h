@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The effect restart of src/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Tick_b54.cpp in red: the level

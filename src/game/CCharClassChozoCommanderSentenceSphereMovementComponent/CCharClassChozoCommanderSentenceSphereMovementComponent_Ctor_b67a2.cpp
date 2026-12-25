@@ -2,8 +2,8 @@
 // in-place constructor its reflection descriptor points to (fn_0x28). The 0x150-byte object is value-initialised
 // (cleared first), then built on the projectile movement base (fn_7100ac14f8), given its vtable and the default
 // tunables at +0x134..+0x14c (90, pi/2, 30, 90, 200, 1, 4), then runs the class entries (fn_7100023854). Defined
-// under the `void()` symbol the generated reflection file declares (the b64a4 alias pattern). Names and layouts are
-// placeholders.
+// under the `void()` symbol the generated reflection file declares (the b64a4 alias pattern).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "types.h"
 

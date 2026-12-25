@@ -1,7 +1,8 @@
 // Unit 2611's functions (tools/tu_map.py; no class hint, its last function reads "SubareaSetupID"): a
 // record of a sub-area setup (the sub-area names, the six kinds' string ids, a vector of string ids at
 // +0x150) with its copy/move constructor, the kind walkers, the flag setter, the reset that rebuilds
-// the id vector, and the unit's static initialiser. Names and layouts are placeholders.
+// the id vector, and the unit's static initialiser.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s7/UnkStaticInitS7.h"

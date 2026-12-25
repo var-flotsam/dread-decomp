@@ -1,6 +1,7 @@
 // Reflection setter (an invoker) of a pair of f32 at offset 0 of the object: copies the first
 // argument's value in and returns an empty value. Like base::reflection::refl_SetFieldValue, for
 // an 8-byte struct copied member by member. Called only through its function descriptor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

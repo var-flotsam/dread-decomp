@@ -1,5 +1,6 @@
 // Unit 83: erases the file path id an element pointer names from an id array, later ids moved down,
-// and returns the pointer to the element now at that position. Names and layouts are placeholders.
+// and returns the pointer to the element now at that position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -3,7 +3,7 @@
 // scenario's blackboard section, switches the player detector of the rotation's direction and the closed
 // and opened collisions to match, tells the owner's object the initial or finished id, turns a used platform
 // to its end angle, resolves the linked object once and registers in its list, and enables the collision.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"

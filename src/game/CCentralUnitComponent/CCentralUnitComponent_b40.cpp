@@ -4,10 +4,11 @@
 // and copy assignment: reserve the other's capacity, then append a copy of each entry (fn_710077a700).
 // fn_71007788c4 is a constructor: the vtable, a copy of the empty string id at +0x8, the container at
 // +0x10 (base vtable, empty array with step 10 and flags 0xf, final vtable, allocator), cleared fields
-// and the range 0..1 at +0x50, then the member at +0x58 (fn_71002b22ac, the empty id and 0..1). Names
-// and layouts are placeholders. fn_7100779ba4 is an assignment of a record whose word at +0x0 and two
+// and the range 0..1 at +0x50, then the member at +0x58 (fn_71002b22ac, the empty id and 0..1).
+// fn_7100779ba4 is an assignment of a record whose word at +0x0 and two
 // parts at +0x8 are inline, or behind pointers there when its kind (+0x88) is 2; each part copies its
 // handle (+0x38), word (+0x30) and array (+0x8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

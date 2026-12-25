@@ -1,5 +1,6 @@
 // Copies of fn_7100493cd8 (src/game/CChozoWarriorAttack/fn_7100493cd8.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100644f24, fn_7100644f78, fn_7100646314, fn_7100646368.
 // Copy constructor of a layered class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "types.h"
 

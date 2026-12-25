@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 259 (no class hint): clears the counts of a large owner (fn_71001d0ae4):
 // eight 64 KiB buffers (stride 0x10008, counts from +0xa0128), three more counts and two words near
-// the start. Names and layouts are placeholders.
+// the start.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBuffer259_b67a1 {

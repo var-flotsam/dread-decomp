@@ -1,6 +1,7 @@
 // Unit 2596 (tools/tu_map.py): runs fn_7100f17714 on the object, then fn_7100f00714 on the scene state at
 // g_unk_7101d47320 (created on first use, as in src/game/UnkLoadingScreen.cpp), then the object's callback at
-// +0x48 if it has one. Names and layouts are placeholders.
+// +0x48 if it has one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU0.h"
 #include "game/UnkTU2578.h"
 #include "types.h"

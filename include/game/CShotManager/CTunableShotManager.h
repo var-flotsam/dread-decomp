@@ -2,7 +2,7 @@
 
 // CTunableShotManager: functions of this translation unit that other files call (tools/tu_map.py unit 2576,
 // 0x7100ecfb5c-0x7100edf654). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

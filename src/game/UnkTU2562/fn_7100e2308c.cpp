@@ -1,6 +1,7 @@
 // Dropped-item manager (unit 2562, hint CLogicDroppedItemManager::CTunableDroppableBillboard): registers
 // a ten-key billboard record with the billboard manager (fn_7100e1cfec): zero offsets and a scale that
-// swells over half a sine wave. Names and layouts are placeholders.
+// swells over half a sine wave.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

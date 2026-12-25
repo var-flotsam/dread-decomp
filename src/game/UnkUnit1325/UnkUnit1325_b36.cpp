@@ -1,4 +1,5 @@
-// Unit 1325 of tools/tu_map.py. Names and layouts are placeholders.
+// Unit 1325 of tools/tu_map.py.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTimedNode {

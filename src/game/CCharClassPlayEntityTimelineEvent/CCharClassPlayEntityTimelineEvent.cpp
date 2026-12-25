@@ -4,7 +4,7 @@
 // src/game/CCharClassCollisionMaterialFXSetActiveEvent/fn_7100ba22f0.cpp), in
 // CCharClassPlayEntityTimelineEvent's unit and those of CCharClassShowTutorialMessageEvent,
 // CCharClassLogicSoundEvent and CCharClassStaticLUACallback1Event; further down, two more shapes.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

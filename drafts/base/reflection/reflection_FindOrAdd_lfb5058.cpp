@@ -1,6 +1,6 @@
 // base::reflection unit (tools/tu_map.py unit 2613): fn_7100fb5058: finds the owned object of the array at
 // +0x10 whose id (+0x10) is the given one, else builds a 0xd0-byte one, initialises it and appends it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

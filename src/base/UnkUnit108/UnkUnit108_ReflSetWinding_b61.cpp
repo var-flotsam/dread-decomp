@@ -2,7 +2,7 @@
 // a polygon's winding from a bool argument (state at +0x40: 1 one way, 2 the other). When the state
 // changes and the polygon is flagged at +0x2c, the signed area of its 12-byte points (x at +0, y at
 // +4) decides whether they are reversed first (fn_7100118c78). Answers the empty status {0, 0, 2, 1}.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU108.h"

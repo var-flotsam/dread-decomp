@@ -1,8 +1,8 @@
 // From unit 45 of tools/tu_map.py (0x710006b6a4-0x710006d2a0): a timeline's tracks
 // (base::global::timeline::CTrack, its class getter fn_710006ad5c), read from a file. Each track
 // is stored by its class's 64-bit id; the class is looked up, created through its descriptor and
-// read in place. Names and layouts are placeholders.
-// Holds fn_710006b6e4.
+// read in place. Holds fn_710006b6e4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntFile.h"

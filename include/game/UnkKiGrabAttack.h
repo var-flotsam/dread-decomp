@@ -2,7 +2,8 @@
 
 // The Chozo commander's ki grab attack (reflected as CChozoCommanderKiGrabAttack; unit 652 of tools/tu_map.py),
 // as far as the hand-written sources know it: one layout, grown by each source that reads a member it does not
-// have yet, and the hash of the request a kind of grab sends. Names and layouts are placeholders.
+// have yet, and the hash of the request a kind of grab sends.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
 #include "types.h"

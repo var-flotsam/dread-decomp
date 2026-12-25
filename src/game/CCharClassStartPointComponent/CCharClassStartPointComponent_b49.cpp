@@ -1,6 +1,7 @@
 // CCharClassStartPointComponent: after the base step (fn_71010c41bc) succeeds, copies the byte at 0x58 of the
 // object at 0x10 to 0x79 when that object is a CCharClassStartPointComponent (its class descriptor is the
-// static the getter returns). Names are placeholders.
+// static the getter returns).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,6 @@
 // Unit 2200: erases the element at an index from an array of 0x40-byte elements (destroys it, moves the
-// later ones down). Names and layouts are placeholders.
+// later ones down).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2200.h"

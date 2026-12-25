@@ -1,6 +1,7 @@
 // A search in the GUI::CDisplayObjectDef unit: fn_7100b06ba4 walks the pointer array at +0x60 (count at
 // +0x68), bumping the key's lookup counter (+0x44) per entry, and returns the first entry whose id (+0x28)
-// equals the key's (+0x30), or null. Names and layouts are placeholders.
+// equals the key's (+0x30), or null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 typedef u32 a_u32;

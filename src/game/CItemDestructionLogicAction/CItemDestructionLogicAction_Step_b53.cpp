@@ -3,7 +3,8 @@
 // +0x40, handle +0x48) and registers {self, fn_7100c95134} in the +0x198 list of the target's
 // fn_7100a683a4 component (slot +0x90); then resolves the second (source +0x58 through fn_710023b580, state
 // +0x80, handle +0x88) and hands itself to the target's fn_7100a58d88 component (fn_7100cab228). The shape
-// of src/game/CFreeAimTutoLogicAction/CFreeAimTutoLogicAction_b53.cpp. Names and layouts are placeholders.
+// of src/game/CFreeAimTutoLogicAction/CFreeAimTutoLogicAction_b53.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CTriggerLogicAction.h"

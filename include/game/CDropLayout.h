@@ -5,6 +5,7 @@
 // registers none of its members (tools/gen_fields.py --class CDrop), so the names and the layout are
 // placeholders. The dropped-item manager (unit 2562) keeps its drops in arrays and fills each from a table
 // of entries built on the stack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"

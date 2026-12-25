@@ -2,8 +2,8 @@
 // owner's inventory holds the magnet glove (ITEM_MAGNET_GLOVE) and the player's ability from
 // fn_7100df554c is not in state 3 to 6, it builds a request (fn_71009a609c) carrying *value, asks the
 // movement's state of the kind fn_71009a60fc names with the owner's three words at +0x44/+0x54/+0x64
-// (fn_71009a64cc) and, when that holds, passes the request on (fn_710098ae04). Names and layouts are
-// placeholders.
+// (fn_71009a64cc) and, when that holds, passes the request on (fn_710098ae04).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"

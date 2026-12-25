@@ -1,6 +1,6 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): while the aim angles are in range, asks the AI
 // (vf_0x448) whether the shot is clear and either enters state 3 or releases mode 1, then aims at the target.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

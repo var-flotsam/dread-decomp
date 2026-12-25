@@ -1,7 +1,8 @@
 // CStartCentralUnitCombatLogicAction (tools/tu_map.py unit 2597): after the base step (fn_7100a55ac8),
 // resolves the lazily resolved handle at +0x48 (source at +0x18, state at +0x40: 1 until the handle takes
 // its value, 2 after; as src/game/CTutoExitLogicAction/CTutoExitLogicAction_b47.cpp) and, when the actor
-// it names is a central unit (fn_71007d74b0), starts it (fn_710077561c). Names and layouts are placeholders.
+// it names is a central unit (fn_71007d74b0), starts it (fn_710077561c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/CTriggerLogicAction.h"

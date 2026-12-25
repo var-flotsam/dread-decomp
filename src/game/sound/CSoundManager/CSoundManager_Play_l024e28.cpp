@@ -1,6 +1,6 @@
 // sound::CSoundManager's unit (tools/tu_map.py): plays the audio preset a sound source names, once the
 // manager accepts it (fn_710102423c), and registers the playing sound (fn_71010244a8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // A movement component's floor height: from the owner's polygon collection (type 16) when it has
 // the polygon the component refers to, plus the height of the owner's shape; else its own value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkPool_0x48.h"
 #include "game/UnkTU109.h"

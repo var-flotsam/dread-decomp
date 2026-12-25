@@ -1,6 +1,7 @@
 // behaviortree::CShakernautChaseTargetAction: ending the action. After the base step, when the
 // owner's AI component is a CShakernautAIComponent, clears its flag at +0x148a1 and hands its
-// navigation object a default kind-5 parameter block. Names and layouts are placeholders.
+// navigation object a default kind-5 parameter block.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAIComponent.h"

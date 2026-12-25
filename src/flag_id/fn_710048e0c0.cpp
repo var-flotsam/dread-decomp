@@ -1,4 +1,5 @@
 // Deleting-destructor shape: destroy, then tail-call operator delete.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkChozoWarriorXAI_l48de58;

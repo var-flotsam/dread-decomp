@@ -1,7 +1,8 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): the movement's update: after the base step, either
 // finishes (slot 0x358) or, unless the movement stopped or the owner's animation ignores movement, steps the
 // movement, derives the velocity from the launch curve, moves the owner to the new position and turns it
-// to the new angles. Names and layouts are placeholders.
+// to the new angles.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"

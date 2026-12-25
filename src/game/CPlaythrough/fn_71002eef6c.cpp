@@ -2,6 +2,7 @@
 // src/game/CActorComponent/fn_71002519a8.cpp): the value stored for a key, or null (fn_71002eef6c), and the
 // removals of a key's value through an out-of-line function when it is present (fn_7100251934
 // with fn_71002332e0, fn_71002eeef8 with fn_71002ec674).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCloneCalls.h"
 #include "game/CBlackboard.h"

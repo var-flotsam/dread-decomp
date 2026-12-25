@@ -1,5 +1,6 @@
 // Unit 92: appends an entry (a reflected value, its typed pointer and two more values) to a fixed-capacity
-// list, taking over the source entry's values. Names and layouts are placeholders.
+// list, taking over the source entry's values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/reflection.h"

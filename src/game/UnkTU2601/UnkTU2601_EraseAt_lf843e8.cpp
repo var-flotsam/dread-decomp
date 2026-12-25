@@ -1,6 +1,6 @@
 // Unit 2601: erases the entry an index iterator names from an array of {vtable, string id, 16-byte value}
 // elements: destroy it, then copy each later entry down one and destroy the copied-from one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

@@ -1,5 +1,6 @@
 // navmesh::CNavMesh: removes a link from the link list of its cell (+0x3b0); the last entry takes
-// its place. Names and layouts are placeholders.
+// its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "game/navmesh/CNavMesh.h"

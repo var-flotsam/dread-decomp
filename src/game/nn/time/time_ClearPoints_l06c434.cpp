@@ -1,5 +1,6 @@
 // Unit 45 (hint nn::time): empties a list of keyed 2D points and notifies the listeners when the last
-// point (or the default one) was not at the origin. Names are placeholders.
+// point (or the default one) was not at the origin.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkKeyedPointList.h"
 #include "types.h"

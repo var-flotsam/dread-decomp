@@ -1,7 +1,7 @@
 #pragma once
 
-// The AI path follower's side search (fn_710035e8d8) and what it fills. Names and the layout are
-// placeholders.
+// The AI path follower's side search (fn_710035e8d8) and what it fills.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <functional>
 

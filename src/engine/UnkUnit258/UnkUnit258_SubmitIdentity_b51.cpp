@@ -1,7 +1,7 @@
 // Engine unit 258: like fn_71001c4720 (src/engine/UnkUnit258/UnkUnit258.cpp), but stores the
 // identity matrix (g_unk_7101a1a680) in the graphics system and hands over its single item or,
 // without one, the non-null items of a pointer list, first to last, with the last argument set.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"

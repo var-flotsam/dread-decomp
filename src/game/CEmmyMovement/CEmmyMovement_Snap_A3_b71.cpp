@@ -1,7 +1,7 @@
 // CEmmyMovement's unit (tools/tu_map.py unit 814): takes the direction the object at +0x848 reports
 // (vf_0xb0; down when there is none), asks fn_71010cd278 for a result within 30 units and, when it finds one,
-// hands it to vf_0x218. The result holds two counted references, released in reverse order. Names and
-// layouts are placeholders.
+// hands it to vf_0x218. The result holds two counted references, released in reverse order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

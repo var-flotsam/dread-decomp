@@ -2,8 +2,8 @@
 // class is media::CMovieStreamNx): the Switch movie stream over the SDK's movie library. The
 // stream holds a movie::Decoder at +0x50 and two ring queues (64 4-byte entries at +0x2c0 and 64
 // 0x18-byte entries at +0x408, each after a mutex; src/game/media/CMovieStreamNx/fn_7100225ef8.cpp empties
-// them). The names and layouts are placeholders.
-// Holds fn_710022586c (the constructor).
+// them). Holds fn_710022586c (the constructor).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/media/CMovieStreamNx.h"

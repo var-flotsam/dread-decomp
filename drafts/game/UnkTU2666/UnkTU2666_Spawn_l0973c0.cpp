@@ -1,7 +1,8 @@
 // Unit 2666: gets an effect for a path. With layer 0 and a mode, an effect is taken from the pool the
 // cache keeps for the path (mode 1: a free one; otherwise any, which leaves the in-use list) and reset;
 // failing that, unless the mode is 2, a new one is created in the render pool and added to the render
-// manager on the layer. Names and layouts are placeholders.
+// manager on the layer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"

@@ -2,7 +2,8 @@
 // capacity, step, flags and allocator after them; each record starts with a string): its destructor
 // (fn_7100e7a338), move assignment (fn_7100e7c018) and equality (fn_7100e7b980); the minimap cell's
 // neighbour flags (fn_7100e78060); and a run-length text of one row of the minimap grid, one symbol of
-// the character table per cell kind (fn_7100e7a110). Names and layouts are placeholders.
+// the character table per cell kind (fn_7100e7a110).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2565.h"

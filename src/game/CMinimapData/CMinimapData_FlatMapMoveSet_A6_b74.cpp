@@ -1,7 +1,8 @@
 // CMinimapData's unit: a reflected flat map's "set by key" move slot (CCollectionType +0x148;
 // src/reflection_types/collection_types_00.cpp) with 8-byte keys and 0x80-byte records moved in by the
 // record's assignment (fn_7100e51a60, src/game_aca57c/fn_7100e509a4.cpp). The b72 shape
-// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp). Names and layouts are placeholders.
+// (src/game/CNavMeshItemComponent/UnkReflFlatMapSet_A4_b72.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRecord80_7100e509a4;

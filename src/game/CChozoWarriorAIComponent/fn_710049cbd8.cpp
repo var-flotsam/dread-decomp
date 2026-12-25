@@ -3,6 +3,7 @@
 // 0x7101d47310 answering a query; then, when the mode at +0x70 differs from "nonzero and flag clear",
 // the height of the owner above a point computed from the reference at +0x68 (the reference itself
 // in mode 1, else the point 12 bytes in) must reach a tunable (at +0x7fc of the object at +0x149d0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkActor.h"

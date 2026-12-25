@@ -1,5 +1,6 @@
 // Unit 2553 (near CGameManager::CTunableGameManager): the copy assignment of a record holding a weak
-// handle, four strings, four string ids and plain values. Names and layouts are placeholders.
+// handle, four strings, four string ids and plain values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"

@@ -1,7 +1,8 @@
 // Unit 1176 (near CCentralUnitComponent): while the state machine is in state 2 and the event's target is not
 // the one held at +0x530, projects the event's position and looks for a hit among the second target's entries
 // (as src/game_s2/fn_71005528fc.cpp does); when none ends the search, hands the event to the component of the
-// object at +0x6d8 if it is a CEmmyAIComponent. Names and layouts are placeholders.
+// object at +0x6d8 if it is a CEmmyAIComponent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

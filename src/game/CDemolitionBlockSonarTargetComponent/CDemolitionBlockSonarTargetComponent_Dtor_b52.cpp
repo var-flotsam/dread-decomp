@@ -1,7 +1,8 @@
 // CDemolitionBlockSonarTargetComponent unit (tools/tu_map.py unit 1520): a deleting destructor. The
 // vtable, the array of 0x20-byte polymorphic entries at +0x48 (each destroyed through its vtable slot
 // at +0x30, then the array freed), the counted reference at +0x40 dropped, then the base destructor
-// fn_7100a1082c and operator delete. Names and layouts are placeholders.
+// fn_7100a1082c and operator delete.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/CSonarTargetComponent.h"

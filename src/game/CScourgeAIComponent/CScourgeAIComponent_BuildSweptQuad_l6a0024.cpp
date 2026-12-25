@@ -1,6 +1,7 @@
 // CScourgeAIComponent's unit (tools/tu_map.py unit 1035): fills an outline with the quad swept from `origin`
 // along `dir` turned by `angle` degrees (towards `ref`'s side) for `length`, its two sides as wide as the two
-// limits picked by `mode`. Names and layouts are placeholders.
+// limits picked by `mode`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/math/UnkSegment2D.h"

@@ -1,6 +1,7 @@
 // CSwifterSpawnGroupComponent unit (tools/tu_map.py): after the base update (fn_710111bd1c or the
 // bool-returning fn_710111c56c), counts the timer at +0x428 down to zero; when it is (or reaches)
-// zero and the flag at +0x42c is clear, reloads +0x430 from +0x434. Names are placeholders.
+// zero and the flag at +0x42c is clear, reloads +0x430 from +0x434.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSwifterSpawnGroup_b49a4 {

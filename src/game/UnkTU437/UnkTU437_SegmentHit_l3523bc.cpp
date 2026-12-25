@@ -1,7 +1,8 @@
 // Unit 437: whether the segment between two points (projected onto the plane) hits the collision
 // of the object the filter at **self names: false when nothing is hit or the game manager has no
 // tracker, true when the first hit is not on a CCollisionComponent whose +0x30 is that object.
-// Built from the segment query of src/game/CCharacterMovement.cpp. Names are placeholders.
+// Built from the segment query of src/game/CCharacterMovement.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,4 +1,5 @@
-// nn::atk-ish unit 2772: voice pool update pass. Names and layouts are placeholders.
+// nn::atk-ish unit 2772: voice pool update pass.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/audio.h>
 
 #include "types.h"

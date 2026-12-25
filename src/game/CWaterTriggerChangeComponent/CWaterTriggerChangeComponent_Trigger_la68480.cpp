@@ -1,6 +1,6 @@
 // CWaterTriggerChangeComponent's unit (unit 1579): starts a water change. The pools behind two lazily resolved
 // links are filled or drained and take new levels; a third link adds what is left of another change.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"

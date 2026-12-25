@@ -2,7 +2,8 @@
 
 // The table a tunable menu collects (CTunableMenuHelperClass, tools/tu_map.py) and the tunable manager takes:
 // arrays of tunable values and their ids, side by side, laid out as base::global::CRntSmallDictionary. With it go
-// the positions its walk uses (unit 111, base::tunable::CTunable). Names and layouts are placeholders.
+// the positions its walk uses (unit 111, base::tunable::CTunable).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/tunable/CTunable.h"

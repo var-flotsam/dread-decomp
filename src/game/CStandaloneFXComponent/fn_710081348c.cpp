@@ -1,5 +1,6 @@
 // Releases an object: returns the handle at field_0x38 (if any) to a lazily created manager,
 // with an id taken from the description at field_0x0, then releases the path id at field_0x8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CStandaloneFXComponent.h"

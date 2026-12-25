@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: puts the ball into another mode. Stops the rolling sound, sets the mode's
 // flags, timers, direction and speed, hands over the collision the mode moves with, stops the effects of
 // the mode before and starts the sound of mode 3; then looks for the ground again where the mode needs it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAtExit.h"

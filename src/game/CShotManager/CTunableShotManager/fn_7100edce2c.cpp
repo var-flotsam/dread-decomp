@@ -1,5 +1,6 @@
 // Resets each of 15 slots to a freshly constructed value: builds a zeroed temporary,
 // initialises it, move-assigns it into the slot and destroys it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CShotManager/CTunableShotManager.h"
 #include "types.h"
 

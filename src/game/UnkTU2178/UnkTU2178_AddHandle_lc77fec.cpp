@@ -1,5 +1,6 @@
 // Unit 2178: adds a weak handle to a handler list. While the list is being walked, an add cancels
-// a pending removal of the same object or is queued instead. Names and layouts are placeholders.
+// a pending removal of the same object or is queued instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

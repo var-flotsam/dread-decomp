@@ -1,7 +1,8 @@
 ﻿// Unit 399 (tools/tu_map.py, animtree): the constructor of an animation tree instance from its definition.
 // Builds the base and its tables, keeps a reference to the definition, creates the owned object, then walks
 // the definition three times: creates its animated nodes (kept with their ids), its other nodes, and links
-// the nodes its entries pair up; selects the definition's start entry. Names and layouts are placeholders.
+// the nodes its entries pair up; selects the definition's start entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

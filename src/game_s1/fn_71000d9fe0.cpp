@@ -2,6 +2,7 @@
 // string id, naming their own callees and data (the comments are adapted from the original's): fn_71000d9fe0,
 // fn_71000da0c0. The table's Begin and End, which point an iterator value at the first key and value or one past the
 // last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

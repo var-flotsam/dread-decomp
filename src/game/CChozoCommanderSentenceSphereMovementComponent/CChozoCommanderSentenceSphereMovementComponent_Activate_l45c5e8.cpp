@@ -1,6 +1,7 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit: starts the sphere's end once (+0x5e8): sets one of two
 // timeline ids on the owner, takes its colliders out and spawns an effect (one of two paths) at the owner's
-// position, scaled by +0x5dc / +0x5e0. Names and layouts are placeholders.
+// position, scaled by +0x5dc / +0x5e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/Vector3.h"

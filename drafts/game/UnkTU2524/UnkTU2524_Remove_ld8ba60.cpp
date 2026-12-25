@@ -1,5 +1,6 @@
 // Unit 2524: takes an object out of a table of lists, from the main list or else from the first slot list
-// that holds it, and clears the object's flag. Names and layouts are placeholders.
+// that holds it, and clears the object's flag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

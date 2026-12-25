@@ -3,6 +3,7 @@
 // The movie library's buffer (movie::Buffer, 0x40 bytes), whose members are all out of line in the
 // library; the movie stream units hold arrays of them. Only what the hand-written sources call is
 // declared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

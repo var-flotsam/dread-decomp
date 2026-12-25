@@ -3,7 +3,8 @@
 // layout: the pointer at 0x20, the function at 0x30). For each: the destructor (it stores the
 // block's vtable, destroys the function, then runs std::__shared_weak_count's destructor), the
 // deleting destructor, and __on_zero_shared (calls the deleter on the pointer, then destroys the
-// deleter). Each names its own vtable. Names and layouts are placeholders.
+// deleter). Each names its own vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include <memory>
 

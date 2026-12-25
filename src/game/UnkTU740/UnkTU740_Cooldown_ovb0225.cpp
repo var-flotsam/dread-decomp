@@ -1,7 +1,7 @@
 // Unit 740 (hint CCooldownXBossLavaCarpetDef): the lava carpet definition's destructor. Its vtable is
 // restored, the array of owned-object lists at +0x100 is freed (game_s2/UnkOwnedList.h), then the
-// CCharClassCooldownXBossAttack base's destructor (fn_71004a0a10) runs. Names and layouts are
-// placeholders.
+// CCharClassCooldownXBossAttack base's destructor (fn_71004a0a10) runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassCooldownXBossAttack.h"
 #include "game/UnkTU740.h"

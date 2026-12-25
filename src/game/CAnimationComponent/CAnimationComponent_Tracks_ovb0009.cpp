@@ -3,7 +3,7 @@
 // the tracks now playing at +0xf0. Requests to a track go through fn_7101177044 with a mode, a key
 // and time, a blend descriptor and a guarded all-bits mask (the statics of
 // src/game_s2/UnkSpitSend.h). The listener lists at +0x438 are CAnimationComponent_b52.cpp's.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"

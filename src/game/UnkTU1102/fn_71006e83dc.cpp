@@ -1,6 +1,7 @@
 // UnkTU1102 (CXParasiteAIComponent unit): the parasite's per-frame update. It dies early in some states,
 // steps its timer, follows its prey, reports its motion to the animation, runs its state and the base
-// update. Names and layouts are placeholders.
+// update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/math/Matrix44.h"

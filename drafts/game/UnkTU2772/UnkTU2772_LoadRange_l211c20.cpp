@@ -1,5 +1,5 @@
 // nn::atk unit 2772: loads every item of the id range a set id names, by the archive's kind.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkLoader.h"
 #include "types.h"
 

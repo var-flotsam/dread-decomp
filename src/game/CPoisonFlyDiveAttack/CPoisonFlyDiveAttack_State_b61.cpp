@@ -1,7 +1,8 @@
 // The CPoisonFlyDiveAttack unit: sets the state (+0x54). State 2 sends the owner's (+0x8) character
 // class the track of g_unk_71726f98b0 (its +0x30), state 6 track 0x57283d1470fff249, both with mode 0
 // (as src/game_s2/UnkSpitSend.h); state 4 hands the owner's +0x298 a kind-5 block (game_s2/UnkParams.h)
-// carrying the vector at +0x48; state 5 goes on in fn_7100631c90. Names and layouts are placeholders.
+// carrying the vector at +0x48; state 5 goes on in fn_7100631c90.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CPoisonFlyDiveAttack.h"
 #include "game/UnkActor.h"

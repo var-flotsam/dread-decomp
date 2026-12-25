@@ -1,7 +1,8 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py): takes every CAnimatedCameraCtrl out of the camera list
 // at +0x58 (count, head, tail, allocator). When the one removed is the active (front) one, it is stopped
 // first, finished cameras behind it are dropped too, and the next one is started unless both carry the
-// id table's id at +0x1d30 and it has its +0x18 set. Names and layouts are placeholders.
+// id table's id at +0x1d30 and it has its +0x18 set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

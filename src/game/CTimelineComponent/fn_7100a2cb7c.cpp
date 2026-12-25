@@ -2,6 +2,7 @@
 // positive or about zero, it is queued on a timed list (once per id when `unique`); otherwise it is started
 // now, or queued for addition while the table is locked. With `unique`, an id fn_7100a2be94 does not know is
 // ignored on the immediate path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

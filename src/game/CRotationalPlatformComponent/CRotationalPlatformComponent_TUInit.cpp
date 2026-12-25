@@ -1,6 +1,7 @@
 // CRotationalPlatformComponent's static initialiser: the unit header, the ERotationDirection enum
 // with its converters to and from int, the component's id, one bool property, the class's
 // registration and six collider and state names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CRotationalPlatformComponent.h"

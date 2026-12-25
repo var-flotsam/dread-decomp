@@ -1,6 +1,6 @@
 // A function in the CSceneComponent unit: runs fn_71010c4228 on the object, sets the flag at +0x44, then
-// calls virtual slot 45 with the flag at +0x1b3 of the object at +0x18. Names and layouts are
-// placeholders.
+// calls virtual slot 45 with the flag at +0x1b3 of the object at +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "types.h"
 

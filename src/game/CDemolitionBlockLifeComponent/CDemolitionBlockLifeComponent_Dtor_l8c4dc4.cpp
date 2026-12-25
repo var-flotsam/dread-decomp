@@ -1,7 +1,8 @@
 // CDemolitionBlockLifeComponent unit (tools/tu_map.py unit 1374): the destructor. The three arrays at
 // +0x3e8 (the first one's entries point to slots that are cleared), the callback list at +0x3a8, the
 // listeners at +0x330 and +0x310, the three id and path pairs at +0x298, the string-id table at +0x268 and
-// the name at +0x260, then the base destructor fn_710115f91c. Names and layouts are placeholders.
+// the name at +0x260, then the base destructor fn_710115f91c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"

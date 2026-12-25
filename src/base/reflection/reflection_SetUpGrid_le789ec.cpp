@@ -1,6 +1,6 @@
 // Unit 2565: sets the minimap grid up for a scenario: its origin and id, every cell's place, neighbours and whether
 // the map uses it, the area the used cells cover, and an empty visited area; then loads the stored rows.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2565.h"
 #include "types.h"
 

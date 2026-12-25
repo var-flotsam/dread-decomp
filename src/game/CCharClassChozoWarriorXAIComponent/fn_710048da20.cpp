@@ -1,4 +1,5 @@
 // Node routine that calls fn_710047ba88, fn_710047c6b4, fn_710047d830, fn_710047e698, fn_710047f4d4, fn_7100480114, fn_7100497584, sets its vtable and makes a virtual call.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

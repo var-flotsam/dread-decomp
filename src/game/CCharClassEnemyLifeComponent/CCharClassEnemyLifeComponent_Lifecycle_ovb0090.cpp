@@ -2,8 +2,8 @@
 // base constructor fn_71008bca30, the vtable 0x7101a7de00, the member at +0xa8 (fn_71008c2da8), the flag
 // at +0x118, 0.01 at +0x11c, the two empty string ids at +0x120 and +0x128, then cleared words) and the
 // destructor (fn_71008b46cc; the string ids, the member at +0xa8 (fn_71008c2de0), then the base
-// destructor fn_71008bcb3c), as CCharClassItemLifeComponent's and CCharClassEmmyAIComponent's. Names
-// and layouts are placeholders.
+// destructor fn_71008bcb3c), as CCharClassItemLifeComponent's and CCharClassEmmyAIComponent's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassLifeComponent.h"

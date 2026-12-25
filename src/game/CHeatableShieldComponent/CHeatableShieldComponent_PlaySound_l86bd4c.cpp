@@ -1,5 +1,6 @@
 // CHeatableShieldComponent unit: unless the entry's sound still plays, has the owner entity play the
-// shield's sound path with fixed parameters and keeps the handle. Names and layouts are placeholders.
+// shield's sound path with fixed parameters and keeps the handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

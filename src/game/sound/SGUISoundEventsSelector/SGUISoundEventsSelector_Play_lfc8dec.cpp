@@ -1,6 +1,6 @@
 // sound::SGUISoundEventsSelector's unit (tools/tu_map.py unit 2625): plays a sound file through the GUI
 // sound player, unless a sound is already kept for that path, whose handle it returns then.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"

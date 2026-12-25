@@ -1,7 +1,8 @@
 #pragma once
 
 // The tunables object UnkProvider::vf_0xd8 returns: three floats at +0xf4 (fn_7100552d94) and three at +0x108
-// (fn_7100552e3c). Layout and name are placeholders.
+// (fn_7100552e3c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTunables {

@@ -1,7 +1,8 @@
 // CThermalDeviceComponent's unit (tools/tu_map.py unit 1601): after fn_7100aa3234, shows the thermal door
 // pop-up message, moves the heat level from the previous slot to the current one (clearing the old slot's
 // value and setting the two render parameters each time), and stores true under the usable property in the
-// current scenario's blackboard section. Names and layouts are placeholders.
+// current scenario's blackboard section.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

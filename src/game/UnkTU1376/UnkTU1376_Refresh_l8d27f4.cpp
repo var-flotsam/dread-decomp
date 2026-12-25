@@ -1,7 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): refreshes the door from its definition. When the definition says
 // so, takes its open flag, copies the bounds of the named collider and opens the door; then restarts the
 // owner's animation track when the id table's track plays, and resends the next track of the current one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

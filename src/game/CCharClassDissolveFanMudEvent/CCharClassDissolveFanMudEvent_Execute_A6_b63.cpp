@@ -1,7 +1,8 @@
 // CCharClassDissolveFanMudEvent (unit 1835 of tools/tu_map.py, the name from reflection): finds an entity by a
 // fixed hash in the game manager (fn_7100debbc8, kind g_unk_71727bebb8) and, when it has its timeline (+0x2e8),
 // sets a fixed timeline id on it to the all-flags mask (the hashed-at-build-time twin of
-// fn_7100bcda3c, ../CCharClassRestoreFanMudEvent/). Names and layouts are placeholders.
+// fn_7100bcda3c, ../CCharClassRestoreFanMudEvent/).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkActor.h"

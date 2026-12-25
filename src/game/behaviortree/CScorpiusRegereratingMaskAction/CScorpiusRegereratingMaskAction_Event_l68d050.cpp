@@ -1,6 +1,6 @@
 // behaviortree::CScorpiusRegereratingMaskAction unit: the track event handler. A started track event whose name
 // holds a text sets the mode and wakes the AI; a stopped one for the mask track sends the animation request.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

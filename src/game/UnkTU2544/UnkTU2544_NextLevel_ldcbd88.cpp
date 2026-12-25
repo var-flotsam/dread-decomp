@@ -1,6 +1,6 @@
 // CBossRushSurvivalConfiguration's unit (no reliable name): adds the finished level's penalties to the run's
-// time and moves the run on to the next level, or ends it after the last one. Names and layouts are
-// placeholders.
+// time and moves the run on to the next level, or ends it after the last one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"

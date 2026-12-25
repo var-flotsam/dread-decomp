@@ -1,6 +1,7 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py): sets the 0x100-byte record of a key in the
 // global keyed array g_unk_71729ce018: assigns it when the key is there, else appends the key and a copy of the
-// record (growing by the array's step through fn_7100ea9934). Names and layouts are placeholders.
+// record (growing by the array's step through fn_7100ea9934).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"

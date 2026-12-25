@@ -1,7 +1,8 @@
 // CEmmyGrabSamusAttack's unit (tools/tu_map.py): resets the grab timers (+0x6b4 to +0x6c0), runs the
 // setup helper fn_71005068c8 with three fixed distances, then, when the owner's AI component is a
 // CEmmyAIComponent whose value (fn_7100552ee4) is positive, seeds +0x6b8/+0x6bc from its random tunable
-// (fn_7100552d94) and +0x6c8 from both. Names and layouts are placeholders.
+// (fn_7100552d94) and +0x6c8 from both.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEmmyGrabSamusAttack.h"

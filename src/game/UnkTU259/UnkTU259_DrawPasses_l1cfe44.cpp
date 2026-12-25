@@ -1,5 +1,6 @@
 // Engine unit 259: draws the queued instanced items of the current pass, binding each item (or testing its
-// state in the plain path) and issuing one set of indexed draws per matrix. Names and layouts are placeholders.
+// state in the plain path) and issuing one set of indexed draws per matrix.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"

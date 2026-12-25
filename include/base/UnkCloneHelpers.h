@@ -1,8 +1,8 @@
 #pragma once
 
 // Templates for repeated functions matched one family at a time (tools/gen_clones.py reference
-// kinds): each is instantiated once per identical copy with an UnkClone_fn_<addr> tag. Layouts
-// and names are placeholders inferred from the code.
+// kinds): each is instantiated once per identical copy with an UnkClone_fn_<addr> tag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

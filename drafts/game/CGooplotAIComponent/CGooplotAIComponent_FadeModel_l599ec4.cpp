@@ -1,7 +1,7 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): fades the owner's model, setting the first colour
 // component of each of its meshes from the remaining count at +0x147f8 against the tunable's
-// (+0x2c), then reapplies the colour of the "gooplottail" part's first mesh. Names and layouts
-// are placeholders.
+// (+0x2c), then reapplies the colour of the "gooplottail" part's first mesh.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CCharClassGooplotAIComponent.h"

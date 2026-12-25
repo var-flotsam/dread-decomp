@@ -1,6 +1,6 @@
 // Unit 1454: the constructor of the object fn_71009878fc destroys: a state itself (id given), two state
-// machines with three and two states, a few flags, then fn_7100982e34 registers the states. Names and
-// layouts are placeholders.
+// machines with three and two states, a few flags, then fn_7100982e34 registers the states.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1454.h"
 #include "types.h"
 

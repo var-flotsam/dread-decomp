@@ -1,7 +1,7 @@
 // CPowerBombMovement's unit (tools/tu_map.py unit 1612): adds a hit record to a 128-record list (fn_7100ab1de4) or a 64-record one (fn_7100ab2148) unless its
 // collision component is already listed (the "skip" result); a collision component the record names is also
 // added to the list's component pointers. Results: 1 added, 2 full, 3 added and now full.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"

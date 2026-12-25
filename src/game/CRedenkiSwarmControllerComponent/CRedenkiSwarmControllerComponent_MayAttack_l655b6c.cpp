@@ -1,7 +1,7 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): whether the swarm may go for its target.
 // The sub-area manager's current record (+0x3f0) must be among the records at the swarm's position
-// (fn_7100ee2bd8); then the route check fn_7100655390 from the target position decides. Names and layouts are
-// placeholders.
+// (fn_7100ee2bd8); then the route check fn_7100655390 from the target position decides.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"

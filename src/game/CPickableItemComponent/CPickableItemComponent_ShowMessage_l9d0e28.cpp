@@ -2,7 +2,8 @@
 // kind at +0x170 contains "tank") whose item the player already has, by the id its name gives without "_MAX"
 // and "_CURRENT" (else its own ids at +0x98 or +0xa0), shows the item's other message (+0x88); a life shard
 // adds one to the player's shards and shows the message for the shard count. The component's slot 0x1a8 is
-// told whether it was new and the message is shown. Names and layouts are placeholders.
+// told whether it was new and the message is shown.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

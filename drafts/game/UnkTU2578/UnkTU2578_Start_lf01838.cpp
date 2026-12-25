@@ -1,6 +1,6 @@
 // Unit 2578 (no reflected class): starts the sound or video with an id in the sound-id manager. One waiting in the
 // list at +0xb0 is taken out and resumed (false); any other is loaded and played from the start (true).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

@@ -1,6 +1,7 @@
 // CCubeMapComponent's unit (tools/tu_map.py): a reflected setter for the string id at +0x88 (copy-assigned from the
 // argument); it then passes the position of the +0x50 object (words at +0x3c, +0x4c, +0x5c) and the id to the render
-// manager (fn_710021a0f0). Answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// manager (fn_710021a0f0). Answers the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkRenderManager.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 // The side search's result as the functions of behaviortree::CSabotoruIsFarFromCornerCondition's unit hold it.
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

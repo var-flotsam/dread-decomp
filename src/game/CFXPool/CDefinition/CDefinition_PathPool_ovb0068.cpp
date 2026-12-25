@@ -1,8 +1,8 @@
 // The CFXPool::CDefinition unit (tools/tu_map.py): its array of file-path entries (a CFilePathStrId
 // and a word, 0x10 bytes) as the reflected collection uses it (move-assignment, iterator end and
 // iterator-value move, growing access), and the release of a pooled object back to the pool of up
-// to 32 (a bit per object in the mask at +0x38; see fn_710104dc00.cpp). Names and layouts are
-// placeholders.
+// to 32 (a bit per object in the mask at +0x38; see fn_710104dc00.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkClone.h"

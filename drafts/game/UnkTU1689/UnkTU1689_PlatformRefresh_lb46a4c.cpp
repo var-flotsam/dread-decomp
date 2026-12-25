@@ -1,6 +1,6 @@
 // GUI::CMapMenuController's unit (1689): refreshes the map menu's platform-less area id from its
-// target's name and, when the target has an area, points the map composition at it. Names and layouts
-// are placeholders.
+// target's name and, when the target has an area, points the map composition at it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

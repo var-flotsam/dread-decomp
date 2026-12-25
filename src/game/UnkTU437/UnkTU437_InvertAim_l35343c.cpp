@@ -1,6 +1,7 @@
 // Unit 437 (CAimComponent): while the aim angle is between a quarter turn and its limit and the facing
 // differs from the aim's side, plays the animation the owner's CCharClassTweakInvertAnalogAimActionTrack
-// asks for, or else the one the current action's timeline event asks for. Names and layouts are placeholders.
+// asks for, or else the one the current action's timeline event asks for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"

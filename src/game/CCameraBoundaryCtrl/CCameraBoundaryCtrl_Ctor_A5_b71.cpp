@@ -1,8 +1,8 @@
 // CCameraBoundaryCtrl (unit 1169, the name from reflection): the in-place constructor its reflection descriptor
 // points to (fn_0x28). After the camera controller base constructor (fn_71010ed044) it sets the vtable, clears the
 // fields from +0x1d8, sets the pair at +0x25c to (1, 0.01) and the flag at +0x264, then runs the class entries
-// (fn_7100023854). Defined under the `void()` symbol src/reflection/CCameraBoundaryCtrl.cpp declares. Names and
-// layouts are placeholders.
+// (fn_7100023854). Defined under the `void()` symbol src/reflection/CCameraBoundaryCtrl.cpp declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraCtrl.h"

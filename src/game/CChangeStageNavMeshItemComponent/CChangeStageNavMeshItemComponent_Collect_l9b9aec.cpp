@@ -1,6 +1,6 @@
 // CChangeStageNavMeshItemComponent unit (tools/tu_map.py): rebuilds the component's map from sub-area ids to
 // the ids of the scenario objects at the owner's position that belong to the owner.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

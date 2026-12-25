@@ -1,7 +1,7 @@
 // CGobblerSpawnPointComponent unit (tools/tu_map.py, the name from reflection): the component's destructor
 // (fn_7100a1a63c). The class vtable, then the two callback lists (+0x3f8 and +0x3b8, list vtable
 // g_unk_7101a33fa0 over g_unk_7101a20998), then the spawn-point base destructor (fn_7101125c90).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "game/CCentralUnitAIComponent.h"

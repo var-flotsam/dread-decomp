@@ -2,6 +2,7 @@
 // target, a goal at that distance inside the owner's limits, and the owner's state (moving, standing, turning),
 // then asks the owner's navigation to go to the goal at 1 or 0 of its speed, or to stand and look, and keeps
 // what it asked for. Names and layouts are placeholders, but for the reflected class's members.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

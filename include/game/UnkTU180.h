@@ -2,7 +2,7 @@
 
 // UnkTU180: functions and globals of this translation unit that other files use (tools/tu_map.py unit 180,
 // 0x710015c520-0x710015e4ac). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkGfxProgram;

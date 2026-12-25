@@ -1,6 +1,7 @@
 // Unit 27: erases an entry from the factory registry's keyed array of 0x48-byte entries (as
 // src/base/UnkResFactoryRegistry_Reserve_b49.cpp lays them out): the entry is destroyed, its key released,
-// and the last entry and key moved into its place. Names and layouts are placeholders.
+// and the last entry and key moved into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

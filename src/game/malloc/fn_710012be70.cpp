@@ -1,6 +1,7 @@
 // Intersects two 2D segments within a tolerance. Collinear segments (when allowed) intersect
 // at a shared endpoint. On a hit, optionally fills a contact: the point (offset by the first
 // segment's start) and the two segments' normals.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"

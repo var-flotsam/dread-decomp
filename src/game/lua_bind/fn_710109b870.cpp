@@ -1,6 +1,6 @@
 // Unit 2667 (lua_bind): the display object a script argument names: a "__DisplayObjectType"
-// userdata's weak handle target, or a path looked up in the GUI root. Names and layouts are
-// placeholders.
+// userdata's weak handle target, or a path looked up in the GUI root.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/global/CRntString.h"

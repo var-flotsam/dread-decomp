@@ -1,8 +1,8 @@
 #pragma once
 
 // A fixed-capacity array of 0x48-byte targets (two counted slots and 13 words). Its assignment is compiled
-// into CSamusMovement's unit (fn_71009f0c34) and unit 2506's (fn_7100d4a544). Names and layouts are
-// placeholders.
+// into CSamusMovement's unit (fn_71009f0c34) and unit 2506's (fn_7100d4a544).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/CAbilityShinespark.h"

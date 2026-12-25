@@ -1,6 +1,7 @@
 // Unit 83 (base::reflection): erases one reflected function (CFunction, 0xb8 bytes) from a keyed
 // array of functions with their names alongside: the function is destroyed through its virtual
-// destructor and the last function and name moved into its place. Names and layouts are placeholders.
+// destructor and the last function and name moved into its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

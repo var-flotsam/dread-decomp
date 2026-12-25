@@ -2,6 +2,7 @@
 // each sets its vtable and copies its members in order (string ids and file paths with their
 // references, runs of plain bytes as one block, arrays with their settings). Most have two
 // identical copies. Some go through a middle class whose vtable is set first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

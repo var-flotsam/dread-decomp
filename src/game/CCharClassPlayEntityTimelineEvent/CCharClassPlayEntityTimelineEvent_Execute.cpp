@@ -1,7 +1,8 @@
 // CCharClassPlayEntityTimelineEvent (unit 1826 of tools/tu_map.py, the name from reflection): when
 // both of the event's string ids are set (the entity at +0x10, the timeline at +0x18), finds the
 // entity in the game manager by the first id's hash and plays the timeline on it
-// (fn_7100d7c828, by the second id's hash). Names and layouts are placeholders.
+// (fn_7100d7c828, by the second id's hash).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

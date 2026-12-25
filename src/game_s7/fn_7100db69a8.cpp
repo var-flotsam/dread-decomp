@@ -1,6 +1,7 @@
 // Reflection fields of CBossRushManager::CTunableBossRushManager (the boss rush survival
 // configuration): loop and per-boss debug-time members, then the tunable's registration.
 // Written from the refl_attrs draft; the two type getters live in this class's translation unit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkTunableRegistry.h"

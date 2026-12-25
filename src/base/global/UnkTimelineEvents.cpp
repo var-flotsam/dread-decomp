@@ -1,8 +1,7 @@
 // From unit 42 of tools/tu_map.py (0x71000684e4-0x710006a428, no class hint): a timeline object's
 // events read from a file: one list of timed events (a time in tenths and the event, in two parallel
-// arrays) and four lists of untimed ones, each event read by fn_7100067848. Names and layouts are
-// placeholders.
-// Holds fn_7100068f5c.
+// arrays) and four lists of untimed ones, each event read by fn_7100067848. Holds fn_7100068f5c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // CSkeletalAnimation's unit (tools/tu_map.py unit 21): for each 0x30-byte track of the animation's
 // track list (*(+8))->+0x60, looks the track's bone id up among the given matrices (fn_7100015508)
 // and, when there is one, applies the track to it with the weight at +0x18 (fn_7100013be4 ->
-// fn_7100012b60). Names and layouts are placeholders.
+// fn_7100012b60).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAnimTrack_b67a1.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU20.h"

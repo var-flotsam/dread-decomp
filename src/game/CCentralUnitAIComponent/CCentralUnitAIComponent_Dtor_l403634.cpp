@@ -1,6 +1,7 @@
 // CCentralUnitAIComponent's unit (tools/tu_map.py unit 614): the destructor. Its vtable, the two
 // callback lists at +0x14790 and +0x14750, the render item pair at +0x14738, the array of polymorphic
-// entries at +0x146d0, then the base AI component's destructor. Names and layouts are placeholders.
+// entries at +0x146d0, then the base AI component's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/CBehaviorTreeAIComponent.h"

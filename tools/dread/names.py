@@ -28,6 +28,8 @@ from pathlib import Path
 from dread.paths import DATA
 
 PATH = DATA / "names.csv"
+# The line every source carries for its reader, unless it is marked checked as a whole (docs/reference.md, "Names").
+GUESSES = "// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them."
 COLUMNS = ["address", "name", "name_source", "reason"]
 SOURCES = ("inferred",)
 # Names tools/gen_functions_csv.py gives from the binary's own evidence: the map may not replace one.

@@ -1,5 +1,5 @@
 // Rumble manager unit: refills a pooled list of strings with the pieces of `str` split at `separators`.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTextPieceList.h"

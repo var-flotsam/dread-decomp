@@ -1,6 +1,7 @@
 // media::CMoviePlayer's unit (tools/tu_map.py unit 323): drops one reference of the shared object a
 // handle points to (an atomic count at +0x8) and, when the count reads zero afterwards, calls its
-// vtable slot 2. Names are placeholders.
+// vtable slot 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkShared323 {

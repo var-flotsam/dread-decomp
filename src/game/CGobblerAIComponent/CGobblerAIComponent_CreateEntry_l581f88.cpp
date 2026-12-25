@@ -1,4 +1,5 @@
-// CGobblerAIComponent's unit: creates an entry through the owner's entity manager. Names and layouts are placeholders.
+// CGobblerAIComponent's unit: creates an entry through the owner's entity manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGobblerAI_l581de0.h"

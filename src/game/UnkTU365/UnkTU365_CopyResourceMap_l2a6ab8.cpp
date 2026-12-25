@@ -1,5 +1,5 @@
 // Unit 365: copy constructor of a dictionary of string ids to reference-counted resources.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

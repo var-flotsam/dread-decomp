@@ -3,7 +3,7 @@
 // and the flag at +0x360 of the object at +0x2b0 is clear, sends that sub-object the hash of the
 // message's string id (+0x10) with mode 2 and, in place of UnkSpitSend's first descriptor
 // (src/game_s2/UnkSpitSend.h), a block {-1, 0.18f, 1}, unless the id is the pool's empty one.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

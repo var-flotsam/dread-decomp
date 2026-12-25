@@ -1,6 +1,7 @@
 // Unit 2604: CEnvironmentSoundData's copy constructor, as the dictionary of environment sound data constructs
 // its values with it: every member is default-constructed, then the ids and settings are assigned and each
 // sound of the other's map is added to this one. Names past the class's are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

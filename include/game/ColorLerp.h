@@ -5,6 +5,7 @@
 // `target` that elapsed / duration gives, or to `target` once the time is up, and returns `current`.
 // CDemolitionBlockLifeComponent (+0x368) and CItemLifeComponent (+0x350) hold one for the colour of a block that
 // is hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "types.h"
 

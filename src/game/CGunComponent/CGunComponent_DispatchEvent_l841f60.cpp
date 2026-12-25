@@ -1,5 +1,6 @@
 // CGunComponent unit: sends an event to every listener, last first, dropping each listener whose callback
-// returns nonzero, then applies the removals and additions queued meanwhile. Names and layouts are placeholders.
+// returns nonzero, then applies the removals and additions queued meanwhile.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

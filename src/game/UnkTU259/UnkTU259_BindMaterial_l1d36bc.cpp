@@ -1,6 +1,7 @@
 // Unit 259 (the graphics system): binds an object's textures and then, for the current program's pixel stage,
 // every shared constant that the program has: the texture count, the tints, the fog, the depth bias, the decal
-// fades and the four nearest lights. Names and layouts are placeholders.
+// fades and the four nearest lights.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU180.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU230.h"

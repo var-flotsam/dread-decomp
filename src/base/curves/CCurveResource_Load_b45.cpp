@@ -2,7 +2,8 @@
 // (g_unk_7101d4b5a0, created on first use): the id and path pair built from the resource's path
 // (fn_710001ab24) is passed to the registry's vf_0x28 with the size at 0x18 of the request; on
 // success the object replaces the one held at 0x58 (deleted through its vtable) and its vf_0x38
-// is kept at 0x60. Returns whether it loaded. Names and layouts are placeholders.
+// is kept at 0x60. Returns whether it loaded.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // Unit 2636: the destructor of the 0x150-byte entry fn_7100fd10cc constructs (game/UnkEntry_0x150.h): its
 // members release themselves, last to first: the two blocks of settings (each a string id and an array of
-// path records), the two arrays, then the base's reflected value. Names and layouts are placeholders.
+// path records), the two arrays, then the base's reflected value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEntry_0x150.h"
 #include "game/UnkTU2636.h"
 #include "types.h"

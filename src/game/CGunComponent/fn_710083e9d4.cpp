@@ -1,5 +1,6 @@
 // Finds an item with the given id in one of two grouped item lists (chosen by `primary`) that
 // also accepts the query through a virtual check; null if there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CGunComponent.h"
 #include "types.h"

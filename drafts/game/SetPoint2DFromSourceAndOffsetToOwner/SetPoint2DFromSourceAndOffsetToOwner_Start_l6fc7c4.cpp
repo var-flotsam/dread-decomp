@@ -1,6 +1,7 @@
 // Unit 1118 (UnkTU1118.h): starts following a path: picks the part to begin at and, unless the owner is close
 // enough to it, plans a way there over the navigation mesh into the state's own path, which is followed
-// first. Names and layouts are placeholders.
+// first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "game/CCharacterMovement.h"

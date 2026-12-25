@@ -1,6 +1,7 @@
 // Unit 218 of tools/tu_map.py (no class hint): for every node of the list at +0x160 (next at
 // +0x10), the object at +8 of the node keeps its flag at +8 as the previous value at +9; when
-// `clear` is set, the flag is also cleared. Names and layouts are placeholders.
+// `clear` is set, the flag is also cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFlagPair_b46a1 {

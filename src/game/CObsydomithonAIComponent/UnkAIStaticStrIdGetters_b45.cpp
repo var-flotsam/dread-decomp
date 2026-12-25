@@ -1,7 +1,8 @@
 // A family of four getters (one each in the CObsydomithonAIComponent, CQuetzoaXAIComponent,
 // CQuetzoaAIComponent and CSluggerAIComponent units, from tools/tu_map.py; the first is the
 // original): returns a copy of a static string id (base::global::CStrId's data pointer) of its
-// unit, taking a reference unless it is the pool's empty entry. Names are placeholders.
+// unit, taking a reference unless it is the pool's empty entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

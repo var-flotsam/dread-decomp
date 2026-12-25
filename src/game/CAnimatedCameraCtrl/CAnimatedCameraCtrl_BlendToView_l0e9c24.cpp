@@ -1,6 +1,6 @@
 // CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): near the animation's end, moves the view the controller
 // heads for from the animation's to the one of the camera that takes over, by the blend's easing.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

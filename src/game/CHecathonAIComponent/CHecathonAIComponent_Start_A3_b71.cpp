@@ -2,7 +2,8 @@
 // removed from the AI manager's set at +0x2b8 (fn_71005ac994), the flag at +0x147cc is cleared and the two
 // delays are drawn again from the tunable g_tunable_char_class_hecatho_ai_component's ranges (as fn_71005a9eac in
 // CHecathonAIComponent_Timeline_b60.cpp); the HECATHONPLANKTONFX child gets the tunable's value at +0x28
-// (fn_710080c5d4), then the type id is sent (fn_71005aa108, tail call). Names are placeholders.
+// (fn_710080c5d4), then the type id is sent (fn_71005aa108, tail call).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/reflection/ReflectedAttributes.h"

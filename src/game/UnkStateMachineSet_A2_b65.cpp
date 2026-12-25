@@ -3,7 +3,8 @@
 // past the last state or while busy, and otherwise switches state. The units differ (CAbility,
 // CAbilityMultiLockon, CAbilityShinespark, CChozoCommanderKiGrabAttack, CChozoCommanderUltimateGrabAttack,
 // CChozoWarriorXUltimateGrabAttack, CCooldownXBossLavaDropsAttack, CAutoolGoToRepairPointAction); the
-// template is repeated here under this file's own names. Names are placeholders.
+// template is repeated here under this file's own names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"

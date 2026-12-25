@@ -1,6 +1,7 @@
 // Unit 2739: the model manager's destructor. Each of its seven models is released (fn_71011a91c4)
 // and cleared, the rest is torn down (fn_71011a9390), then its members are destroyed in reverse:
-// two pooled lists, a map and the block at +0x38. Names and layouts are placeholders.
+// two pooled lists, a map and the block at +0x38.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2739.h"

@@ -1,6 +1,7 @@
 // Liquid pool (unit 1394, CCharClassLiquidPoolComponent): turns a height into a ratio of the pool's extent and
 // passes it on to the simulation at +0xc88's +0x10. The three virtual getters (slots 0x180 and 0x178) return a
-// vector through x8. Names and layouts are placeholders.
+// vector through x8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLiquidSimulationComponent.h"
 #include "types.h"
 

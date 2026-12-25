@@ -1,7 +1,8 @@
 // CCharClassToRunNearWallTrack unit (tools/tu_map.py unit 2135): a constructor: the class getter
 // (refl_GetClass, run for its side effect), the track base constructor (fn_7100d2a844) given the
 // unit's static descriptor (g_unk_717278e3a8), the vtable, three copies of the empty string id
-// and the defaults -1 and 1. Names and the layout are placeholders.
+// and the defaults -1 and 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

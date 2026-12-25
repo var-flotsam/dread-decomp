@@ -1,6 +1,7 @@
 // CAIManager::CTunableAIManager's unit: resets the record fn_7100dac280 builds. It takes weak references
 // to the camera holder's autofocus-aim and Metroid camera controllers (ids at +0x868 and +0x17e0 of
-// the id table), and drops its other references. Names and layouts are placeholders.
+// the id table), and drops its other references.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"

@@ -2,7 +2,8 @@
 // fn_7101177898 looks the pair of ids at +0x30 of two named objects up
 // in the component's action sets (+0x48, count at +0x50), then sends the result with mode 2 and the
 // track entry of hash 0xf4061ff25a2163d6 (fn_7101177044), first descriptor g_action_blend_time_zero and the
-// all-bits mask. Names and layouts are placeholders.
+// all-bits mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CActionSet.h"

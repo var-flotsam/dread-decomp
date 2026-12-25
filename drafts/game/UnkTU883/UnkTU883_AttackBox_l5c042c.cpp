@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit: the two corners (min, then max) of the box around the owner's position,
-// raised by the owner's height offset. The corners' depth is the player's. Names and layouts are
-// placeholders.
+// raised by the owner's height offset. The corners' depth is the player's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

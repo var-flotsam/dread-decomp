@@ -1,6 +1,7 @@
 // CCharClassTunnelTrapMorphballComponent's unit: closes the trap at once: resets its colliders, lowers the
 // owner's shield, plays the close action, clears the navigation item and stores the "forced opened" flag in
-// the current scenario's blackboard section. Names and layouts are placeholders.
+// the current scenario's blackboard section.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityGhostAura.h"

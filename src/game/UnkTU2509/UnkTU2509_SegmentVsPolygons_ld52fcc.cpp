@@ -1,6 +1,6 @@
 // Unit 2509 (collision contacts): a polygon collection shape against a 2D segment shape. The tree is
-// tried first, then the segment's centre and each polygon's first vertex. Names and layouts are
-// placeholders.
+// tried first, then the segment's centre and each polygon's first vertex.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2517.h"

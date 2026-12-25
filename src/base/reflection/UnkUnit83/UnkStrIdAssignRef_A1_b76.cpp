@@ -2,6 +2,7 @@
 // fn_71000cc800/fn_71000cc890, src/game_s1/fn_71000cc800.cpp, through a handle): the handle's
 // object is retained (count at +0x44), then the id is built from its string at +0x10 and replaces
 // the old one. fn_71000cce60 builds it on the file-path pool, fn_71000ccf08 on the default pool.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"

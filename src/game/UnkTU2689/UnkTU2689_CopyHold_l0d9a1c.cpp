@@ -1,6 +1,6 @@
 // Unit 2689 (the player movement): fn_71010d9a1c copies the hold and held states of another actor's movement
-// into the owner's, then carries over the first of four timeline ids the other has. Names and layouts are
-// placeholders.
+// into the owner's, then carries over the first of four timeline ids the other has.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

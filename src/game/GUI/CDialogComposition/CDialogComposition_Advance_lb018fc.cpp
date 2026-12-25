@@ -1,8 +1,8 @@
 // GUI::CDialogComposition's unit (tools/tu_map.py unit 1665): the dialog's input handler. Unless the event
 // was handled, the dialog is inactive, or (for a confirm, kind 0x12) the in-game or main menu is busy, it
 // either lets the progress label (g_unk_717275db70) take the event or, at the label's end, closes the page
-// and fires the confirm (0x12) or cancel (0x11) script function and callback. Names and layouts are
-// placeholders.
+// and fires the confirm (0x12) or cancel (0x11) script function and callback.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

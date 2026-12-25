@@ -2,7 +2,8 @@
 // +0x2518 is set, the current hit is first copied to the saved one (+0x24d0); when the new hit has the
 // same collider as the current one, it replaces the saved one unless the collider (kind 0x10 by vf_0x18)
 // gives a different entry or index than the cached ones (+0x2430, +0x2438); the flag is then set. Always
-// answers true. Names and layouts are placeholders.
+// answers true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU109.h"
 #include "types.h"

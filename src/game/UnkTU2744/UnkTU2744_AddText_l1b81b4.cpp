@@ -1,5 +1,6 @@
 // Unit 2744 (gui manager): puts a text entry (file path, name, mode, flag) under an id in the root's text
-// map, replacing one already there, then loads the object for the path. Names and layouts are placeholders.
+// map, replacing one already there, then loads the object for the path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "game/UnkTU2744.h"
 

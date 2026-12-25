@@ -1,6 +1,7 @@
 // CCharClassShootActivatorHidrogigaComponent unit (tools/tu_map.py unit 1347): the update. It ends a hit once the
 // cooldown has passed, fades a value, tints the model by the charge and, for a pending shot, restarts the owner's
-// AI and sends the linked part to state 2. Names and layouts are placeholders.
+// AI and sends the linked part to state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "../UnkSmRequest_A5_b73.h"

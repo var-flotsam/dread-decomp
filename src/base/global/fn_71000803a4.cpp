@@ -2,6 +2,7 @@
 // frees the string's heap copy, then finds the string's node in the pool's chained hash set
 // (keyed by the string's CRC-64, fn_7100001570) and erases it (layouts in
 // base/global/StringPool.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

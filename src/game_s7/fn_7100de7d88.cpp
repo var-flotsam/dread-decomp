@@ -1,6 +1,7 @@
 // The destructor of thirteen groups of three pointer arrays (one member of fn_7100de60b0's object):
 // each group first clears the back pointers of the objects in its first array, then empties all
-// three, then frees them. Names and layouts are placeholders.
+// three, then frees them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

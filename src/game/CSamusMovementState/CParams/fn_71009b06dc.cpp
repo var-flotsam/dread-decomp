@@ -1,6 +1,7 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): a constructor (the destructor is
 // fn_71009b0800): an empty reflected value, two groups of three empty arrays and a flag, cleared
-// state and the link at +0x168. Names and layouts are placeholders.
+// state and the link at +0x168.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

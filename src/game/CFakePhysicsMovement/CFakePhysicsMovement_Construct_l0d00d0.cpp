@@ -1,6 +1,6 @@
 // CFakePhysicsMovement unit: constructor of a movement over the character movement base: sets its vtable, empties
-// the list at 0x238, sets its fields (one to a random value up to 3.14), then calls its slot 0x18. Names and
-// layouts are placeholders.
+// the list at 0x238, sets its fields (one to a random value up to 3.14), then calls its slot 0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/UnkVtableList.h"

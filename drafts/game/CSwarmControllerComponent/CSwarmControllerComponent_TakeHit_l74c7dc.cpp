@@ -1,6 +1,7 @@
 // CSwarmControllerComponent's unit: a swarm group takes a hit. By the hit's damage flags it damages the members in an
 // area, on the shot's path or touching a circle, releases members in every group (missiles, melee), or starts an
-// effect on the nearest one, and returns how the hit counts. Names and layouts are placeholders.
+// effect on the nearest one, and returns how the hit counts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

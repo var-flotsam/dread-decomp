@@ -3,8 +3,8 @@
 // swept shape, a collider against a collider and a swept collider; each skips a leaf whose collider is
 // disabled or whose layers miss the query mask, runs the dispatcher on the others and reports whether the query
 // goes on), the box, shape-sweep and set queries over a set of colliders, and the leaf tests of the dispatchers
-// (UnkCollisionWorld.cpp) that bound-check a collider and hand it to the shape tester. Names and layouts are
-// placeholders.
+// (UnkCollisionWorld.cpp) that bound-check a collider and hand it to the shape tester.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"

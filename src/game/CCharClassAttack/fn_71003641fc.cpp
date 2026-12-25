@@ -1,5 +1,6 @@
 // Constructor of an unidentified polymorphic object: sets its vtable, an empty container using the
 // default allocator, several empty string ids and a block of defaults (-1.0f sentinels, flags).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "game/CCharClassAttack.h"

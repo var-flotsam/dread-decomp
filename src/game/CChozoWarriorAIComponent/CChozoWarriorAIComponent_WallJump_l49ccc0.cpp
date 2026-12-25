@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent unit: steers the movement's velocity during the wall jump: towards the jump
 // target at the current speed while two animations play, straight at it once it passes the target, and
-// scaled along x at the jump's end. Names and layouts are placeholders.
+// scaled along x at the jump's end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

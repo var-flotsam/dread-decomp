@@ -1,7 +1,7 @@
 // CBeamBoxComponent's unit (1355): the box is done. Every linked actor plays its entry's action (from the start,
 // or at its end when `animate` is off) and gets its entry's id; then, in a scenario, the owner's two colliders
-// take a new mask and the box is marked done and listed; the owner gets its own id last. Names and layouts are
-// placeholders.
+// take a new mask and the box is marked done and listed; the owner gets its own id last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

@@ -1,6 +1,6 @@
 // Unit 70: the digest of a reflected element's attributes: for each attribute the registry marks as
 // digested, its key's hash and its value's hash go into a hash stream.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkHashStream.h"
 #include "base/animation/CBlendSpaceResource.h"

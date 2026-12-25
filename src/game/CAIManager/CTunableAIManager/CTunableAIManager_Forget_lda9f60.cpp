@@ -1,5 +1,6 @@
 // CAIManager::CTunableAIManager's unit (tools/tu_map.py): forgets `target` everywhere the AI manager keeps it
-// (the held handle, its own list and the member lists that track targets). Names and layouts are placeholders.
+// (the held handle, its own list and the member lists that track targets).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkVtableList.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game_s2/WeakHandle.h"

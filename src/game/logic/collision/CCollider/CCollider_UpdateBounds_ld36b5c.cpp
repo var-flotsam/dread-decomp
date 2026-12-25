@@ -1,5 +1,6 @@
 // game::logic::collision::CCollider unit: rebuilds the collider's 2D bounds from its placed shape (or its
-// position), optionally grown over the old ones, then calls the children. Names and layouts are placeholders.
+// position), optionally grown over the old ones, then calls the children.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"

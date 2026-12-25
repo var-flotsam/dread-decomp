@@ -1,6 +1,7 @@
 // The CDropComponent unit: picks a random distance and direction for one drop. The direction goes into the least
 // used of eight sectors (counts in `slots`, -1 for a closed one), with a random spread and height, and is
-// normalized. Names and layouts are placeholders.
+// normalized.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

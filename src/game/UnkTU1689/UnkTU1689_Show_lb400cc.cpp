@@ -1,6 +1,6 @@
 // Unit 1689 (GUI::CMapMenuController area): shows the map menu panel, with the remaining-emmis counter
 // ("left/7") when the game's blackboard asks for it, highlights the background and plays the open sound.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

@@ -2,6 +2,7 @@
 // is registered under a string id and holds two inline fixed-capacity arrays of records:
 // its constructor, and the resize of the first array (16 records of 0x58 bytes, each starting
 // with a string id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

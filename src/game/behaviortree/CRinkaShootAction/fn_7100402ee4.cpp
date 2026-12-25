@@ -1,5 +1,6 @@
 // Starts the central unit's reaction: -1 request id gives 6, otherwise the central unit AI
 // component of the owner at 0x18 (when it is one) is handed to fn_7100405d58, which gives 5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"

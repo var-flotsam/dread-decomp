@@ -1,8 +1,8 @@
 // Unit 355 (navmesh::CNavMesh's unit): the clear of the outer map of cell record maps
 // (fn_710027e818), a copy of fn_710027f8ac (src/game/navmesh/CNavMesh/UnkNavLoadMapReserve_A1_b75.cpp)
 // whose inner maps are emptied by the clone Clear fn_710027ead8: the keys released, each inner map
-// emptied and its two arrays freed, the count zeroed; the arrays are kept. Names and layouts are
-// placeholders.
+// emptied and its two arrays freed, the count zeroed; the arrays are kept.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

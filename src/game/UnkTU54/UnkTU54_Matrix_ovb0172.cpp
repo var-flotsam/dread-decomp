@@ -1,7 +1,7 @@
 // Unit 54 of tools/tu_map.py (the matrix helpers of src/game_s1/fn_7100078c9c.cpp): a transform's
 // rotation columns scaled to unit length (fn_71000774fc), the matrix to quaternion conversion
 // (fn_71000772fc) and the angle unwrap of a vector of angles towards a target (fn_710007a050).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

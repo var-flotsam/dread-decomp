@@ -3,8 +3,8 @@
 // virtual function. The comparator has internal linkage (an anonymous namespace), so every
 // instantiation is internal too: that is what lets std::__sort inline __insertion_sort_3, its only
 // caller, as the game's copy does. The helpers are mapped with extern "C" aliases, since a
-// declaration using the internal type would be internal and dropped. Names and layouts are
-// placeholders.
+// declaration using the internal type would be internal and dropped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "types.h"
 

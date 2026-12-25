@@ -1,5 +1,6 @@
 // CDoorLifeComponent's unit: opens the door (fn_71008d0ef4) or closes it (fn_71008d498c), as
-// src/game/CDoorLifeComponent/CDoorLifeComponent_b44.cpp does. Names are placeholders.
+// src/game/CDoorLifeComponent/CDoorLifeComponent_b44.cpp does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1376.h"
 #include "types.h"
 

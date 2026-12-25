@@ -4,7 +4,8 @@
 // owner has the component fn_71004067a4 looks for), else on; then the plain use (fn_7100aa2570). On show it
 // picks the loading screen kind (+0x550, when unset), tells the unit's listeners, stores true under the
 // usable's property in the scenario's blackboard section and travels to the three names at +0x558..+0x568,
-// as CTrainUsableComponent_Travel_la99e70.cpp does. Names and layouts are placeholders.
+// as CTrainUsableComponent_Travel_la99e70.cpp does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

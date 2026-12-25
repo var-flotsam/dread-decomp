@@ -1,7 +1,8 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): fn_71007fe090, the pair of points for two targets
 // within a rectangle record: fn_71007fdd80 gives each point directly (0), says the target is inside
 // (2, which sets *hit) or neither; for 0 the point comes from fn_71007fdc30 instead (the record layouts
-// repeat CAreaFXComponent_Pair_A5_b66.cpp's). Names and layouts are placeholders.
+// repeat CAreaFXComponent_Pair_A5_b66.cpp's).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAreaFXComponent.h"
 #include "game/UnkAreaFXPoint_ovb0081.h"
 #include "game/UnkAreaFXResult_A5_b66.h"

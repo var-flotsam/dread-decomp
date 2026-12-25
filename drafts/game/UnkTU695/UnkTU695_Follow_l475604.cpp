@@ -1,6 +1,6 @@
 // Unit 695 (tools/tu_map.py): the update of the set of actors CAIManager keeps for the Chozo robot soldiers
-// (src/game/CAIManager/UnkAIManagerNodeSet_b43.cpp): which of them is the one to follow. Names and layouts are
-// placeholders.
+// (src/game/CAIManager/UnkAIManagerNodeSet_b43.cpp): which of them is the one to follow.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"

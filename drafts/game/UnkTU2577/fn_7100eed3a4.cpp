@@ -2,7 +2,8 @@
 // sub-area named by an id (found in the array at +0x860 by the pooled string's hash), while no change is running
 // (+0x110 clear): fn_7100facf04 sets or clears it; when it was set and the sub-area is the current one (+0x3f0)
 // the mask is applied to it (fn_7100fac120), otherwise it is applied with the current sub-area as the other
-// one. Names and layouts are placeholders.
+// one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2611.h"

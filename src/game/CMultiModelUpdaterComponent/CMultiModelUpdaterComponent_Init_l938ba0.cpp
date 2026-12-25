@@ -1,6 +1,6 @@
 // CMultiModelUpdaterComponent's unit (tools/tu_map.py unit 1426): builds a model map value from
-// a name, a file path and a counted resource; its last word starts at zero. Names and layouts are
-// placeholders.
+// a name, a file path and a counted resource; its last word starts at zero.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

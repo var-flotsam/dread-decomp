@@ -1,6 +1,7 @@
 // Unit 39 of tools/tu_map.py (no reliable name): the identifier spelling of a string, appended to a string value:
 // spaces become '_' and the characters ( ) - [ ] _ become the words __PARI__, __PARD__, __DASH__, __CORI__,
-// __CORD__ and __UNDS__ (fn_710007f564 appends a string, fn_710007f5ac a character). Names are placeholders.
+// __CORD__ and __UNDS__ (fn_710007f564 appends a string, fn_710007f5ac a character).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU57.h"
 #include "types.h"

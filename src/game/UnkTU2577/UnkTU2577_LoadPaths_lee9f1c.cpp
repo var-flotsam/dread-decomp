@@ -1,6 +1,7 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): loads the file paths a sub-area setup still lists, but
 // for the cutscene ones, on the file device and the sound manager, and moves each that both took to the manager's
-// list of loaded paths. Names and layouts are placeholders.
+// list of loaded paths.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResPathVec.h"

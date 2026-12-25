@@ -1,5 +1,6 @@
 // CChozoCommanderXLifeComponent's unit: on entering state 2, unregisters or registers the component, sends the owner's
-// and the player's animations an action and places the "ev_commanderx_rock01" actor. Names and layouts are placeholders.
+// and the player's animations an action and places the "ev_commanderx_rock01" actor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

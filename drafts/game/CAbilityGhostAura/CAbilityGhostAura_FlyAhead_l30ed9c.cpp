@@ -1,6 +1,7 @@
 // CAbilityGhostAura unit: extends the trail over flat ground or through the air: sweeps the shape along the
 // direction, goes over or under what is in the way when the navigation mesh allows it, or follows the ground until
-// it rises. Names and layouts are placeholders.
+// it rises.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

@@ -1,6 +1,6 @@
 // CRockDiverSpawnPointComponent unit: whether the spawn point fires now. The player is in the inner area away
-// from the spawn position, or, once armed, still in the outer one; leaving disarms it. Names and layouts are
-// placeholders.
+// from the spawn position, or, once armed, still in the outer one; leaving disarms it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"

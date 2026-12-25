@@ -1,7 +1,8 @@
 // CSamusHangMovementState::CParams: the reflected copy and move constructors (fn_0x30, fn_0x38; identical), the
 // counterparts of the copy-assignment in fn_71009a3048.cpp. The base part (vtable g_unk_7101a22cb8) is copied
 // first, then the derived vtable (g_unk_7101a22c88) is stored after its first fields and the rest copied; the last word of the segment at
-// +0x84 is not copied but reset to -1. Names and layouts are placeholders.
+// +0x84 is not copied but reset to -1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 

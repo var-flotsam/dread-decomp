@@ -1,6 +1,6 @@
 // The static initialiser of base::tunable::CTunable's unit (helpers in game/UnkTUInit.h): the "sources"
 // and "binaries" ids, the class, and the dictionary of tunables by name with its iterator value types.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

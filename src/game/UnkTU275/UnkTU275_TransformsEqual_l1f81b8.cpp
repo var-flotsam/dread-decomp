@@ -1,5 +1,6 @@
 // Unit 275: whether two transforms are equal: translations within 0.001 per component, then angles
-// and scales within 0.001 when both have the masked parts, else the same matrix. Names are placeholders.
+// and scales within 0.001 when both have the masked parts, else the same matrix.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 #include "types.h"
 

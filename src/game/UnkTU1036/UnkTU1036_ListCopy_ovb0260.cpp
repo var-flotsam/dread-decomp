@@ -1,5 +1,6 @@
 // Unit 1036: the copy constructor of a pooled list of reference-counted values (16-byte nodes; a source without
-// a pool only gives its allocator). Names and layouts are placeholders.
+// a pool only gives its allocator).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU852.h"

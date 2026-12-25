@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): works out where the E.M.M.I. goes for the target it tracks: the ground
 // below it or, when the target's part of the navigation mesh cannot be reached, a point in front of the nearest
-// side that leads there. Names and layouts are placeholders.
+// side that leads there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cfloat>
 #include <math.h>
 

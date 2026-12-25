@@ -1,5 +1,6 @@
 // CBombGun's unit (tools/tu_map.py unit 1299): lays a bomb (game/UnkBombLaying.h). Without a tweak track the
-// bomb is the one the game's id table names at +0x980. Names and layouts are placeholders.
+// bomb is the one the game's id table names at +0x980.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkBombLaying.h"
 #include "game/UnkGameManagerIdTable.h"

@@ -1,7 +1,8 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): starts the cutscene that was asked for
 // once the sub-area manager is idle: finds its actor by id, keeps a weak handle to its component and either puts
 // the player where the cutscene is (dropping them on the floor below when asked) or runs the component. Without
-// one it goes back to the main menu when asked. Names and layouts are placeholders.
+// one it goes back to the main menu when asked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"

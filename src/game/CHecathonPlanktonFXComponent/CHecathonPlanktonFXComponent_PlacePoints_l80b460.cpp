@@ -1,6 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): shows the emitters' points at a size. Hands each
 // used emitter's ends along x to its model's material, then places its shown points, each flatter the closer it
-// is to an end, and hides the others. Names and layouts are placeholders.
+// is to an end, and hides the others.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <new>
 

@@ -1,6 +1,7 @@
 // CShockWavePoolComponent's unit: where the pool's wave reaches along the navigation mesh. From the cell
 // under `point` it walks half the pool's reach each way along the floor's sides, past corners that keep
-// going in `dir`, and records the point where each end stops. Names and layouts are placeholders.
+// going in `dir`, and records the point where each end stops.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

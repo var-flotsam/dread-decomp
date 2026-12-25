@@ -1,7 +1,8 @@
 // Unit 2553 (CGameManager::CTunableGameManager): drops the game manager's actors: releases the object at
 // +0x7e8, then for each of the two actor maps detaches every actor that is not an enabled, visible
 // CActorDef and erases it from the map by name, clears the second map and three lists, and resets the
-// object at +0x2848. Names and layouts are placeholders.
+// object at +0x2848.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

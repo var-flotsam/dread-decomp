@@ -1,6 +1,6 @@
 // CRumbleComponent's unit (tools/tu_map.py): plays the rumble of an audio preset where the preset puts
 // it, filling the rumble's parameters from the preset (fn_71009dae9c) and starting it, named or not.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdint>
 
 #include "base/UnkNoArg.h"

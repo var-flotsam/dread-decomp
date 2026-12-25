@@ -1,6 +1,7 @@
 #pragma once
 
-// One object that 2 files viewed in part (fn_7100b53b44 and fn_7100b53fa0 are declared with it in both; views of 64 and 48 bytes whose shared offsets agree). Names and layouts are placeholders.
+// One object that 2 files viewed in part (fn_7100b53b44 and fn_7100b53fa0 are declared with it in both; views of 64 and 48 bytes whose shared offsets agree).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "base/snd/SoundHandle.h"
 

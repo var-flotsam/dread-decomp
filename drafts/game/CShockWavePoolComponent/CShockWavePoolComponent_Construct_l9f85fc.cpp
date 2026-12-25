@@ -1,6 +1,7 @@
 // CShockWavePoolComponent unit: the component's constructor (base constructor, vtable, the member at
 // 0x40, two node lists with the default allocator, cleared fields and float bounds), then the virtual
-// at slot 3. Names and layouts are placeholders.
+// at slot 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
 #include "game/CShockWavePoolComponent.h"

@@ -1,6 +1,7 @@
 // behaviortree::CComposite's unit (tools/tu_map.py): the composite's destructor: its vtable, each child
 // in the array at +0x30 destroyed through its vf_0x10, the array emptied and freed, then the base
-// node's destructor (fn_7100394ac8). Names and layouts are placeholders.
+// node's destructor (fn_7100394ac8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

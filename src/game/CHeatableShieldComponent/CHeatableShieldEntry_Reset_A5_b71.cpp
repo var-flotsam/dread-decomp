@@ -1,6 +1,7 @@
 // CHeatableShieldComponent unit (unit 1323): resets one 0xd0-byte shield entry. It clears its counters, then for
 // each of its two sound handles (+0xa8, +0xb8) that still names a live sound has the owner entity (+0xc8) stop it
-// (fn_7100d7c510, no fade) and empties the handle. Names and layouts are placeholders.
+// (fn_7100d7c510, no fade) and empties the handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU101.h"
 #include "game/UnkTU1323.h"
 #include "game/UnkTU2523.h"

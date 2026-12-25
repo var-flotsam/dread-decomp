@@ -1,7 +1,7 @@
 // tools/tu_map.py unit 284 (no class hint): looks a float up by its name hash in the part held at
 // +0x108 (fn_71001c32bc, as fn_710020dbd8 does), keeps it at +0x110 with a positive flag at +0xfd
 // (FLT_MAX and on when it is missing), then calls fn_71001c3200 on the part (fn_7100207920).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "game/UnkTU253.h"

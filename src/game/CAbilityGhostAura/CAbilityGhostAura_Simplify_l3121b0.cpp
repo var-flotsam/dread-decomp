@@ -1,6 +1,6 @@
 // CAbilityGhostAura unit: drops the trail points that lie on a straight line between their neighbours, from
-// distance `walked` on, and probes the points that remain, moving those that the probe corrects. Names and
-// layouts are placeholders.
+// distance `walked` on, and probes the points that remain, moving those that the probe corrects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

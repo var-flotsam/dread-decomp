@@ -1,6 +1,7 @@
 // Returns an object to its fixed pool (0x4000 slots): clears it, releases its buffer and its
 // up to 16 child objects (each back to their own pool), then swap-removes it from the pool's
 // list of live objects. Null, an empty pool or an object not in the pool do nothing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU170.h"
 #include "game/UnkTU182.h"
 #include "types.h"

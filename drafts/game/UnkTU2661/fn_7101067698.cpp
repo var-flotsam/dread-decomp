@@ -1,6 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene): loads a cutscene from its file. Reads the CCutSceneDef
 // it holds, then sets up what the definition names: its shot models, sounds, lights, action set,
-// actors and the "streams_cutscenes_<name>_wav" stream path. Names and layouts are placeholders.
+// actors and the "streams_cutscenes_<name>_wav" stream path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"

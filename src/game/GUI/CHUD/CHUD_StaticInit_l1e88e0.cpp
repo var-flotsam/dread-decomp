@@ -1,6 +1,7 @@
 // GUI::CHUD (unit 2751): the unit's static initialiser. Builds the unit header, registers the HUD's
 // reflected classes, the animation vector's iterator and vector types and EForceVisibilityState,
-// then builds two parameter blocks and a handle. Names and layouts are placeholders.
+// then builds two parameter blocks and a handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_aca57c/UnkBufferString.h"
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/UnkAtExit.h"

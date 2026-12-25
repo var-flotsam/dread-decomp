@@ -2,6 +2,7 @@
 // array of reflected functions (0xb8 bytes each, CFunction) and their names: the inlined
 // append of fn_7100097550 (src/base/reflection/fn_7100097550.cpp), with the function moved in from
 // the argument. The types are local views of that file's; names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

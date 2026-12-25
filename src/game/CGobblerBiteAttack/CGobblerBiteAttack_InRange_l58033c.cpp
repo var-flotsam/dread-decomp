@@ -1,6 +1,7 @@
 // CGobblerBiteAttack's unit: whether the actor's target (fn_7100d7c990) is within bite range on x,
 // the range being the CCharClassGobblerAIComponent's +0x618 (400 without one), unless both stand at
-// the origin. Names and layouts are placeholders.
+// the origin.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"

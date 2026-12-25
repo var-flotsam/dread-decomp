@@ -1,7 +1,8 @@
 // base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66), more of the device of
 // src/base/file/CPackManagerDevice.cpp (its packs at +0x30, count at +0x38, the mutex at +0x68): the
 // lookup of a mounted pack by its path id (a pack's id at +0x18), used under the mutex, a setter of a
-// pack's flag, the mount and the unmount. Names and layouts are placeholders.
+// pack's flag, the mount and the unmount.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"

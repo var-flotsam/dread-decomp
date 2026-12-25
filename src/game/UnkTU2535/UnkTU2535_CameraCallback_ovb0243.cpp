@@ -1,7 +1,7 @@
 // Unit 2535 of tools/tu_map.py (no name hint): the copy constructor of a camera callback set's base (the sibling files
 // declare it with the asm label fn_7100da4dcc; Clang 9 ignores the label, so an alias names the definition). Its source
 // is really a pooled path name: "{EMPTY}" gives state 0, "{BROKEN}" state 2, any other is parsed into the callbacks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

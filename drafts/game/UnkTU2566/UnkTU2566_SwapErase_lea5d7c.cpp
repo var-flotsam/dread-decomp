@@ -1,6 +1,7 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): erases a record from the keyed array of 0x118-byte records
 // by u32 key: the record is destroyed (fn_7100ea7034) and the last one, with its key, moved into its place; returns
-// the record now at that place. Names and layouts are placeholders.
+// the record now at that place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"

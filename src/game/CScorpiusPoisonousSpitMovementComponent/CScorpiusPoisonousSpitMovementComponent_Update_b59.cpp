@@ -2,7 +2,8 @@
 // (fn_7100ac3a78), while the flag at +0x5d8 is set the timer at +0x5dc grows by `dt`; once it passes
 // the Scorpius tunable's (g_tunable_char_class_scorpius_poisonous_spit_attack) +0x30 plus +0x34 minus +0x38, the first time (flag at
 // +0x5d9) the owner (+0x30) has a timeline (+0x2e8), the id g_unk_710164a610 is set to the all-flags
-// mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are placeholders.
+// mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"

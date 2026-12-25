@@ -2,7 +2,7 @@
 // CObsydomithonAIComponent and a target; true when the target is in reach (fn_710062ea78) or, when the AI's
 // area (+0x68) has edges, when the point of the area nearest the target lies more than 10 units from the
 // owner and the angle is within the tunable arc (+0x34) around 90 (target above) or 270 (target below).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

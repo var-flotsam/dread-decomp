@@ -1,7 +1,7 @@
 // CSabotoruAIComponent unit (tools/tu_map.py): the damage handler. The base handler (fn_7101105e44)
 // answers unless the state at +0x14770 says otherwise; flagged hits are dropped (answer 2) unless the
 // owner is frozen, and in mode 1 a hit the state rejects sends the owner's animation a fixed request.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"

@@ -5,6 +5,7 @@
 // (the reflected track classes have only plain properties that fill them: the floats fBlendTime and fToFrame,
 // the int iFrame, and bMaintainFrame with its mode). The evidence is in the comments; the functions are in
 // unit 1730 (src/game/UnkAnimTime.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The units a time can be in; fn_7100b8deec converts a time from one to another on an animation's clock.

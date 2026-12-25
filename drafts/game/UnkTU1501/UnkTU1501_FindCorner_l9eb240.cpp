@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement's unit): looks for the corner of a floor and a wall next to a position, where nothing
 // else is in the way: gives the point on the floor, the wall's normal, the point clear of both and, when asked,
-// the two hits. Names and layouts are placeholders.
+// the two hits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/RefCounted.h"

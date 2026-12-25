@@ -1,5 +1,6 @@
 // Unit 82 (base::reflection): assigns a typed pointer to a reflected value, converting into the
-// value's storage when its type allows, else rebuilding it as a copy. Names and layouts are placeholders.
+// value's storage when its type allows, else rebuilding it as a copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

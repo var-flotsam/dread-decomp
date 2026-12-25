@@ -1,5 +1,6 @@
 // CAbilityEnergyWave unit: tints `target` (slot 0xc8) with a colour, then claims the effect with hash
-// 0x6923d83cbb01adc0 in the owner's world and plays it on all its parts. Names and layouts are placeholders.
+// 0x6923d83cbb01adc0 in the owner's world and plays it on all its parts.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/CAbilityLayout.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CAbilitySonar's unit (tools/tu_map.py): clears the word at +0x3d0, calls the virtual at +0x20 of
-// every object in the inline pointer list at +0x3d8 (count at +0x3d4) and empties the list. Names
-// and layouts are placeholders.
+// every object in the inline pointer list at +0x3d8 (count at +0x3d4) and empties the list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "types.h"
 

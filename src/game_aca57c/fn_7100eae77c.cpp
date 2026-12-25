@@ -1,6 +1,7 @@
 // Shrink-to-fit of a container of two parallel arrays (0x118-byte records and u32 values)
 // sharing a count and capacity: both are reallocated to exactly `count`, the records moved over
 // (each source destroyed by fn_7100ea7034, also here), the values copied and the old arrays freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"

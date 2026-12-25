@@ -1,6 +1,7 @@
 // CUsableComponent unit (tools/tu_map.py, unit 1607): takes a weak handle to the user (fn_7100d78378) and, when
 // enabled, records three of its values and either forwards to vf_0x168 or requests state 2 from the component's
-// state machine at +0x100 ("none" 8). Names and layouts are placeholders.
+// state machine at +0x100 ("none" 8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"

@@ -1,5 +1,6 @@
 // nn::atk unit: looks up a sound by name in the archive's info table and, when it is a wave sound,
-// fills the caller's info from its record and up to eight track records. Names and layouts are placeholders.
+// fills the caller's info from its record and up to eight track records.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkNamedTable;

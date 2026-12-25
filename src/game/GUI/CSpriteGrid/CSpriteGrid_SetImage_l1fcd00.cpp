@@ -1,5 +1,6 @@
 // GUI::CSpriteGrid's unit: sets the grid's image from a "sheet/name" id: the sheet is counted, the
-// name looked up in the GUI root and its path and sizes taken. Names and layouts are placeholders.
+// name looked up in the GUI root and its path and sizes taken.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

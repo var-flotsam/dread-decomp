@@ -1,6 +1,6 @@
 // UnkTU2744 (gui/scripts/guimanager.lua). fn_71011b7a80: moves the dragged GUI object to a point and
 // sends it the drag event (0x20) with the new position; if nothing can be dragged, ends the drag (0x1f).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/PropertyBag.h"

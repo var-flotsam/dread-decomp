@@ -1,6 +1,7 @@
 // CThermalDeviceComponent's unit: reflected collection slot 0x128, erase the 0x48-byte entry an index
 // iterator names through fn_7100a95ff0. The index goes through a 64-bit byte offset from the collection and a pointer
-// difference. Names are placeholders.
+// difference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCallbackSetVector_7101a33fa0;

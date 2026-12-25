@@ -1,5 +1,5 @@
 // Unit 2565: lists the indices of the minimap cells of any kind but 0 that a rectangle covers, up to a maximum.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMinimapRect.h"
 #include "game/UnkTU2565.h"
 #include "types.h"

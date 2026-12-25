@@ -1,7 +1,7 @@
 // Unit 1428 (CMorphBallMovement's neighbours): turns the ball's rotation about z by the distance it
 // moved from `from` to `to` over its circumference (six times as fast when flagged), forward or back by
 // the way it moves in its current mode, then adds `step` and normalises the angles.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"

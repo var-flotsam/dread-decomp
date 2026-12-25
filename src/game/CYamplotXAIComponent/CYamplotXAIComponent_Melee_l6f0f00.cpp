@@ -1,6 +1,7 @@
 // CYamplotXAIComponent unit: the melee choice. After the base choice, a pending melee (+0x14760) is
 // consumed; unless the target stands between the two path points while facing back along the path,
-// the request gets "meleesuccess2m". Names and layouts are placeholders.
+// the request gets "meleesuccess2m".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

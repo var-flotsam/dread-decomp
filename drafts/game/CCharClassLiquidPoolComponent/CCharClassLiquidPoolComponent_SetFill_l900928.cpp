@@ -1,6 +1,6 @@
 // CCharClassLiquidPoolComponent (unit 1394): sets the pool's fill ratio, scaling its model and raising
 // its box shape to match, and switches everything off once the pool is empty.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CActorComponent.h"

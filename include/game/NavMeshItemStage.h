@@ -2,6 +2,7 @@
 
 // What CNavMeshItemStage keeps beyond the engine's types (the names are inferred; the script functions of
 // CNavMeshItemComponent, "CreateStage", "AddStageCollider", "SetStageSide" and "ChangeStage", give the words).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/FixedVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

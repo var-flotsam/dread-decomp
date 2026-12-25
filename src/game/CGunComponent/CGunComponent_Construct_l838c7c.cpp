@@ -1,7 +1,7 @@
 // CGunComponent unit (tools/tu_map.py unit 1304): the gun component's constructor. It builds the
 // component base, two callbacks on itself, the "GUN_INPUT" listener, the weapon groups and id lists,
 // the charge settings, the listener lists, an empty sound handle and four animation tracks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNamedRegistry.h"

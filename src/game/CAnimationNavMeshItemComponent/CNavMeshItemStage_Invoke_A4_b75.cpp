@@ -2,7 +2,8 @@
 // (unit 1480, fn_71009bd120) units: take a source descriptor (by pointer) and an argument, look the owner's source up by
 // the descriptor's id (fn_71009c0e24) and, when it is the unit's stage class (CAnimationNavMeshItemStage /
 // CLogicPathNavMeshItemStage), pass it the argument (fn_71009c5ab8, as fn_71009c28b8 in
-// src/game/CNavMeshItemComponent/fn_71009c2d74.cpp). Names and layouts are placeholders.
+// src/game/CNavMeshItemComponent/fn_71009c2d74.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

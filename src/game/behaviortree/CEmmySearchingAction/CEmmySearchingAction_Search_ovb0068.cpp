@@ -1,7 +1,8 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): the search's step over its
 // open list (a min-heap on cost + estimate) and its start, stop and movement-listener handling.
 // The action keeps its search flags from +0x12af1 (stopped, searching, the pending state at +0x12b35)
-// and a callback the movement component calls back (+0x12b40). Names and layouts are placeholders.
+// and a callback the movement component calls back (+0x12b40).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

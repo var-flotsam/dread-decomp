@@ -1,6 +1,6 @@
 // CMultiLockOnBlockComponent's unit: the constructor. Sets up the base component, the listener, the
 // sub-object at +0x70, an empty array at +0xa8 and the dictionary at +0xd0 with 11 buckets.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntDictionary.h"

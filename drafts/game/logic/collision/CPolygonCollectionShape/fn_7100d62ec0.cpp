@@ -1,6 +1,7 @@
 ﻿// game::logic::collision::CPolygonCollectionShape's unit (tools/tu_map.py unit 2515): reads the shape's
 // outlines from a file (a count, then per outline its point count, z, points, closed flag and bounds),
-// then the shape's bounds, and lets the shape update itself. Names and layouts are placeholders.
+// then the shape's bounds, and lets the shape update itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntFile.h"

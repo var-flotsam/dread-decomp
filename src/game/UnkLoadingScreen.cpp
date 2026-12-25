@@ -1,7 +1,7 @@
 // From unit 2557 of tools/tu_map.py (0x7100e0f028-0x7100e140c0, no reflected class; it reflects the
 // ELoadingScreen enum and names "LoadingScreen", "LoadinScreenTip%d" and the loading animations):
-// the loading screen. Names and layouts are placeholders.
-// Holds fn_7100e10aac (closes the loading screen) and fn_7100e0fc00 (the tips' labels).
+// the loading screen. Holds fn_7100e10aac (closes the loading screen) and fn_7100e0fc00 (the tips' labels).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"

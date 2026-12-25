@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 223 (no class hint): stores three parameters (+0xe8, +0xec, +0xf0) and derives
 // the mode at +0x148 from the third and the flag +0x181: 0 or 1 with the flag set, 2 or 3 without
-// (the odd value when the third parameter isn't 1). Names are placeholders.
+// (the odd value when the third parameter isn't 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkParams223 {

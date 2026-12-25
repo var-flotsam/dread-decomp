@@ -1,5 +1,6 @@
 // Unit 2566 (minimap manager): refreshes the map for the shown area, or centres it on the player's
-// record when no area is set. Names and layouts are placeholders.
+// record when no area is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"

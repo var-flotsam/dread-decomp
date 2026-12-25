@@ -1,6 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's constructor. After the music trigger base
 // it builds its strings, its callback and three arrays, clears its state, names itself "INGAME" and registers
-// the callback. Names and layouts are placeholders.
+// the callback.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/DeferredSet.h"

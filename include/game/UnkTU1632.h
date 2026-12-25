@@ -2,7 +2,7 @@
 
 // UnkTU1632: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1632,
 // 0x7100ad2d8c-0x7100ad3ce4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/TypeConverter.h"
 #include "types.h"

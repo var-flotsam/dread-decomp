@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding: returns a table of the player's life: its current energy, the energy in the
 // current tank, and its current and maximum energy tanks.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/PropertyBag.h"
 #include "game/UnkGameManager.h"

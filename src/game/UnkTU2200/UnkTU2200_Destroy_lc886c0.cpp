@@ -1,6 +1,7 @@
 // Unit 2200 (tools/tu_map.py; CCutSceneDef neighbourhood): fn_7100c886c0 is an element's destructor:
 // releases its string ids (two of them file-path ids), clears and frees its table at +0x70 and destroys
-// its keyed ids at +0x28, last member first. Names and layouts are placeholders.
+// its keyed ids at +0x28, last member first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"

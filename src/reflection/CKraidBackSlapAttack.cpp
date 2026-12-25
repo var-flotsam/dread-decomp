@@ -6,6 +6,7 @@
 // them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
 // virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/CKraidBackSlapAttack.h"
 using base::reflection::CClass;

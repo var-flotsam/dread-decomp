@@ -1,6 +1,7 @@
 // CGroundShockerAIComponent: whether the ground under the owner is level (45 to either side it lies no more than
 // 5 higher or lower) and, when the owner has an electrifying area, the point on the ground is inside that area moved
-// there. Names and layouts are placeholders.
+// there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,5 +1,6 @@
 // Unit 1501 (CSamusMovement area): erases a hit from a fixed-capacity array of collision hits, moving the later
-// ones down one place; returns where the next one is. Names and layouts are placeholders.
+// ones down one place; returns where the next one is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkHitArray_l9ebbd8.h"
 #include "types.h"
 

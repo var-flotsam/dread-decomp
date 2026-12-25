@@ -2,6 +2,7 @@
 // dictionaries of file paths to AssetIDs (base/core/AssetTypePaths.h; the dictionary fn_710001810c copies):
 // new storage for the values and the keys, each one moved over and the old one released, then the old
 // storage freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/AssetTypePaths.h"

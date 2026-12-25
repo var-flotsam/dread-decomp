@@ -1,6 +1,7 @@
 // animtree::CLookAtEntityControl unit (tools/tu_map.py): the control's update. Looks up the entity
 // its definition names (fn_7100deba8c), aims at that entity's position (the origin when there is
-// none; fn_71002e6794) and then steps (fn_71002e681c). Names and layouts are placeholders.
+// none; fn_71002e6794) and then steps (fn_71002e681c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"

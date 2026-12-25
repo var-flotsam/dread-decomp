@@ -1,6 +1,7 @@
 // CCentralUnitCannonAIComponent unit (tools/tu_map.py): after the base's part (fn_71010f97ec), when the
 // owner (+0x30) tracks an object (+0x220), hooks the callback fn_71003fe80c (link at +0x14a28, handle at
-// +0x14a40) up to it, dropping any earlier handle first. Names and layouts are placeholders.
+// +0x14a40) up to it, dropping any earlier handle first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game_s2/WeakHandle.h"

@@ -1,5 +1,6 @@
 // CGoliathXAIComponent's unit: on defeat, logs the message, runs the base handler, detonates the burst projection
-// bombs still out, takes the core's handle once and moves the core to the owner. Names and layouts are placeholders.
+// bombs still out, takes the core's handle once and moves the core to the owner.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "base/UnkDestructors.h"

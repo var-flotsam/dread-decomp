@@ -1,5 +1,6 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): the address of the keyed entry that stands for a type id
-// (some ids stand in for others, a few have none); null when there is none. Names and layouts are placeholders.
+// (some ids stand in for others, a few have none); null when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"
 #include "types.h"

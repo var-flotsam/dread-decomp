@@ -1,7 +1,7 @@
 // More releases of the inline-storage arena (copies of fn_710009fef0 in
 // src/base/UnkUnit25/UnkInlineArena_b42.cpp, for 0x100 and 0x200 bytes of storage): when the nesting
 // count drops to zero, the cursor rewinds to the storage start if the pointer lies below it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 template <u32 N>

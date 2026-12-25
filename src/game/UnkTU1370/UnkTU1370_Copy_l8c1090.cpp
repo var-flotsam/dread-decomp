@@ -1,7 +1,7 @@
 // UnkTU1370 (tools/tu_map.py unit 1370): the copy constructor of the damage request that
 // fn_71008c0c74 constructs: the default state, then the value at +0xf8 (rounded to hundredths, as
-// fn_71008c1538 sets it), then every other member copied from `other`. Names and layouts are
-// placeholders.
+// fn_71008c1538 sets it), then every other member copied from `other`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/CountedRef.h"

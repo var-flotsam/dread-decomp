@@ -1,7 +1,8 @@
 // querysystem::CEvaluator's constructor (unit 378 of tools/tu_map.py, the name from reflection): the
 // evaluators' base. Sets the vtable, names the evaluator "XXXX" (a placeholder the derived
 // constructors replace), sets the weight-like value at +0x10 to 100 and copies the empty string id
-// (base::global::CStrId::Empty()) to +0x18. Names and layouts are placeholders.
+// (base::global::CStrId::Empty()) to +0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

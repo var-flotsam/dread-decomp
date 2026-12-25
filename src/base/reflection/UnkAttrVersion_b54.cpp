@@ -1,5 +1,6 @@
 // The "Version" attribute of a registered file type, split into (major, minor) halfwords
-// (called by fn_710000ccd8 in src/base/animation/CBlendSpaceResource.cpp). Names are placeholders.
+// (called by fn_710000ccd8 in src/base/animation/CBlendSpaceResource.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "game/UnkEmmyAI_b0193.h"
 #include "game/UnkEmmyOwner_b0193.h"

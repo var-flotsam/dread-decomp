@@ -1,6 +1,7 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py): runs the base step, drops the two weak handles
 // (unlinking their listeners first), then kills the owner of every sentence sphere, energy-shards sphere
-// and energy-shards fragment in the sphere list. Names and layouts are placeholders.
+// and energy-shards fragment in the sphere list.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"

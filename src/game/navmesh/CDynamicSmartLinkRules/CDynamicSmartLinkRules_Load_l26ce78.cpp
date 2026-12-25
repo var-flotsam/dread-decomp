@@ -1,6 +1,6 @@
 // navmesh::CDynamicSmartLinkRules's unit: reads the set's file. Deletes the old rules, reads the flag byte and
 // kinds text, then creates each rule by class name, names it and lets it read its data.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"

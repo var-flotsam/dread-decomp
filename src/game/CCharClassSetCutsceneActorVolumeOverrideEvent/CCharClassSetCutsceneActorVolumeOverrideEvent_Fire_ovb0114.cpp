@@ -1,7 +1,8 @@
 // CCharClassSetCutsceneActorVolumeOverrideEvent's unit (tools/tu_map.py): the event's fire. The sound group's
 // id (+0x20, the id table's default at +0xd90 when empty) picks a bit (fn_7100106820 of its text), and
 // the cutscene manager (g_unk_7101d47330) gets the actor's name (+0x10), that bit mask, the volume (+0x18) and the
-// fade time (+0x1c) through fn_7101199ac4. Names and layouts are placeholders.
+// fade time (+0x1c) through fn_7101199ac4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

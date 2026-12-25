@@ -1,7 +1,7 @@
 // CEnemyMovement unit: ground check of the movement. Probes down (along the owner's -up axis, from the
 // animation's anchor points when the state is 4, else from the owner's position) for ground; when none is found
 // it falls back to a nav-mesh probe or starts the fall state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

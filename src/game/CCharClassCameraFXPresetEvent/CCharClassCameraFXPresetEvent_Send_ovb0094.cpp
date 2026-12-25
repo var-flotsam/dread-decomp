@@ -1,5 +1,6 @@
 // CCharClassCameraFXPresetEvent's unit (tools/tu_map.py): sending the game manager the event's camera
-// preset (fn_7100cae608). Names and layouts are placeholders.
+// preset (fn_7100cae608).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

@@ -1,4 +1,5 @@
 // Calls a handler for every 4-byte entry of an array (and fn_71002882d0 tests a flag of the rows).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkArray_0x4.h"
 #include "game/UnkEntry_0x4.h"

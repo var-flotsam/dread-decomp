@@ -1,7 +1,7 @@
 // CBreakableTileGroupSonarTargetComponent unit (tools/tu_map.py unit 1517): collects the intact tiles of
 // the target tile group whose centre lies within `range` of a point: each one's marker is taken from the
 // markers already shown, or else made from the pool, and added to the output list (at most 64).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/operator_new.h"

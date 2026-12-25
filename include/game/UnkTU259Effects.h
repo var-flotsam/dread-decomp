@@ -1,7 +1,8 @@
 #pragma once
 
 // UnkTU259: the two timed screen effects' state and the parameters the renderer reads, shared by the
-// unit's files. Names and layouts are placeholders.
+// unit's files.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

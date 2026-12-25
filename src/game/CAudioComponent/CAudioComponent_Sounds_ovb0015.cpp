@@ -4,7 +4,8 @@
 // 0xb0-byte sound links at +0x70 (a handle at +0x0, string and file-path ids at +0x38/+0x40, an id
 // pair at +0x90). This file has the constructor, the slot and link clean-ups, the link array's
 // reserve, a link's copy and its constructor, the stop of every slot, the lookup of a link by handle,
-// the per-group level setter and the save of the group settings. Names and layouts are placeholders.
+// the per-group level setter and the save of the group settings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/core/CAsset.h"

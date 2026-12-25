@@ -2,8 +2,8 @@
 // (fn_710042bb3c) it sets +0x58 and +0x5c to -1; with the owner's (+0x8) animation (+0x220): when one of two
 // tracks is playing it sends, toward the actor the owner acts against, one of two ids with the current track
 // time, otherwise a third id; then raises the CChozoCommanderAIComponent's flag at +0x15f00 and hooks the
-// callback fn_710043ce18 (link at +0x60, handle at +0x78) up to the animation. Names and layouts are
-// placeholders.
+// callback fn_710043ce18 (link at +0x60, handle at +0x78) up to the animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

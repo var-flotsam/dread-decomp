@@ -3,7 +3,8 @@
 // command (at +0x8) names the draw state or item list: the item and mask test with the bound-matrix
 // bookkeeping (fn_71001c5a74, fn_71001c5b74, which also sets the viewport-style uniforms), the two
 // passes that bind a program state and its uniforms (fn_71001c5114, fn_71001c52d4) and the item
-// list submission (fn_71001c4894). Names and layouts are placeholders.
+// list submission (fn_71001c4894).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

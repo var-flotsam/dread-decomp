@@ -2,8 +2,8 @@
 // CBombMovement in the list fn_7100aa9ecc gives that is not yet caught (+0x488), not yet in the fan's list
 // (+0xb80 count, +0xb88 head, +0xb90 tail) and whose owner's position lies in the area (vf_0x50 of the shape's
 // +0x158) gets a node from the fan's allocator (+0xb98, flags +0xba0). The parameter type is that of
-// src/game/CCharClassFanComponent/CFanComponent_Update_A4_b74.cpp's declaration. Names and layouts are
-// placeholders.
+// src/game/CCharClassFanComponent/CFanComponent_Update_A4_b74.cpp's declaration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

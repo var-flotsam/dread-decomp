@@ -1,5 +1,6 @@
 // CMovementComponent unit (tools/tu_map.py unit 2688): turns a rotation, given as angles, so that it
-// stands on the movement's up vector. Names and layouts are placeholders.
+// stands on the movement's up vector.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
 #include "game/CForcedMovementAreaComponent.h"

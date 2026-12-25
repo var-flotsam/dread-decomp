@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent's unit: when the owner is within 200 units of the stored target point and its
 // animation is in a given state, sends it an action; then writes the stored angle (in degrees) to the
-// animation's "Angle" property. Names and layouts are placeholders.
+// animation's "Angle" property.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"

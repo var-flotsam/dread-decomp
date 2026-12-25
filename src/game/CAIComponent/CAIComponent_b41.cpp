@@ -3,8 +3,8 @@
 // count, then up to eight ids, 4-byte aligned), their number at +0x13e0. fn_7101115758 takes a list
 // index and an id: when the object at +0x1610 has more than that many entries (fn_7100413fe0) and
 // fn_7100912674 accepts the id, the lists up to the index are created empty and the id is appended to
-// that list. fn_71011158f8 appends its id to the fourth list. Both return an empty value. Names and
-// layouts are placeholders.
+// that list. fn_71011158f8 appends its id to the fourth list. Both return an empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

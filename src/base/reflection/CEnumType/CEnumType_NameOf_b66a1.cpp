@@ -1,5 +1,6 @@
 // base::reflection::CEnumType: the name id of an enumerator by its value, or the empty id (the
-// list at +0xf0 as in CEnumType_FindValue.cpp). Names are placeholders.
+// list at +0xf0 as in CEnumType_FindValue.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CEnumType.h"
 #include "types.h"

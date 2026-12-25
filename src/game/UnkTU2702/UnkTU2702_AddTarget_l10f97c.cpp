@@ -1,5 +1,6 @@
 // Unit 2702 (CAIComponent): adds a target to the component's list unless it is there, then
-// reports it to the list at +0x1928. Names and layouts are placeholders.
+// reports it to the list at +0x1928.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"
 #include "game/UnkTU2702.h"

@@ -1,7 +1,8 @@
 #pragma once
 
 // Unit 25's pair of a string id and a file-path id, as the functions that build and resolve one use it
-// (tools/tu_map.py unit 25). Names and layouts are placeholders.
+// (tools/tu_map.py unit 25).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

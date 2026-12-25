@@ -1,7 +1,8 @@
 // Unit 209 (a particle-style emitter, no reliable name): advances the emitter's time, updates whether
 // it is active and, once past its duration and its next time (+0x14), adds a randomly varied step to the
 // count at +0x18, emits its whole part through the owner (fn_710016f7f0) and moves the next time on by
-// another varied step. Names and layouts are placeholders.
+// another varied step.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkEmitter.h"
 #include "types.h"
 

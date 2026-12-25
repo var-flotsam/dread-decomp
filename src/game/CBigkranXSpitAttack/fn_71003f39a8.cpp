@@ -1,6 +1,7 @@
 // Destructor of CBigkranXSpitAttack: frees the array at +0x100, releases the ref-counted
 // pointers at +0xf8, +0x90 and +0x88, then destroys the embedded listener (+0x38) and CAttack's
 // part (fn_71003606c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/global/CRntVector.h"
 #include "game/CBigkranXSpitAttack.h"

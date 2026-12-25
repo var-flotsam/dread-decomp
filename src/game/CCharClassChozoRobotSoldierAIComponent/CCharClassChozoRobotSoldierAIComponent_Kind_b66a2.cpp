@@ -1,6 +1,7 @@
 // CCharClassChozoRobotSoldierAIComponent unit (tools/tu_map.py, the name from reflection): picks 2 or 3
 // from bit 15 of the fourth argument's word at +0xb4 (a 32-bit bitfield; a plain byte test compiles to a
-// sign test). Names and layouts are placeholders.
+// sign test).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFlagged_b66a2 {

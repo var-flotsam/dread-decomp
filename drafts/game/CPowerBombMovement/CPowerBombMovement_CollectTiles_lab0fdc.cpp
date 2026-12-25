@@ -1,6 +1,7 @@
 // CPowerBombMovement's unit (tools/tu_map.py unit 1612): queries the collision tree with a circle around the
 // bomb's actor and keeps every breakable tile group it touches, once per id, in the movement's dictionary (a weak
-// handle for each). Names and layouts are placeholders.
+// handle for each).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"

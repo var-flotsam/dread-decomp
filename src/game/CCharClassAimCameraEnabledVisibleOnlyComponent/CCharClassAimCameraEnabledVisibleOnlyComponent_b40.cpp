@@ -1,7 +1,8 @@
 // CCharClassAimCameraEnabledVisibleOnlyComponent unit (tools/tu_map.py unit 1244): fn_71007d68ac shows
 // the owner's object at +0x228 (fn_710024fa0c) while the camera's controller is a CAnimatedCameraCtrl or
 // the player's gun (+0x2a8, a CSamusGunComponent) reports so (fn_71008598c0), and hides it otherwise.
-// Nothing happens without a player or a gun. Names and layouts are placeholders.
+// Nothing happens without a player or a gun.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"

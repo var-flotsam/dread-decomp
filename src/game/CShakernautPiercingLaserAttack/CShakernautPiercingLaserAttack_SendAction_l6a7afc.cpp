@@ -1,6 +1,7 @@
 // CShakernautPiercingLaserAttack's unit: plays an animation id on the attack's animation component (+0x58) in
 // mode 2. With `plain` set the id is sent as it is; otherwise the name of the side the attack is on (+0xb0)
-// goes in front of it and the joined string's key is sent. Names and layouts are placeholders.
+// goes in front of it and the joined string's key is sent.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

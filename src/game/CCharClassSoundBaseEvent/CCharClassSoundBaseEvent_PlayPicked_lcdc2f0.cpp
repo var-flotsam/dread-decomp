@@ -1,6 +1,7 @@
 // CCharClassSoundBaseEvent's unit (tools/tu_map.py unit 2296): plays one of up to eight sound paths, picked
 // at random among those set, on the target's entity from a shared description, then fades the started sound
-// when a fade time is given; returns the sound's handle. Names and layouts are placeholders.
+// when a fade time is given; returns the sound's handle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/global/CFilePathStrId.h"

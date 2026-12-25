@@ -1,6 +1,7 @@
 // CQuetzoaChargeAttack: when the owner's AI component is a (non-X) CQuetzoaAIComponent and the
 // target is on the other side of the way the owner faces, tells the component to turn
-// (fn_710064b3f4). Names and layouts are placeholders.
+// (fn_710064b3f4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

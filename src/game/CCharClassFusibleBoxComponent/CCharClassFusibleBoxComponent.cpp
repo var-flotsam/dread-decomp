@@ -1,5 +1,6 @@
 // In the CCharClassFusibleBoxComponent unit: hands the actor (+0x30) one of two timeline ids
-// (fn_7100d7c828), chosen by `flag`; returns 0. Names and layouts are placeholders.
+// (fn_7100d7c828), chosen by `flag`; returns 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 

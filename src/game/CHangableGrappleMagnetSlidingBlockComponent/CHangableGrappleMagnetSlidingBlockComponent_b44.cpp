@@ -1,7 +1,8 @@
 // CHangableGrappleMagnetSlidingBlockComponent (tools/tu_map.py; the name from reflection): sets the
 // block's state (fn_7100825644), then, when its definition (+0xa0) names a collider (+0x70), sets the
 // same flag on that collider of the owner's collision container (+0x2a0; fn_71008640a4,
-// fn_7100d35a98). Names and layout are placeholders.
+// fn_7100d35a98).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"

@@ -1,7 +1,8 @@
 // CHecathonPlanktonFXComponent's constructor (tools/tu_map.py; the name from reflection): the base
 // constructor (fn_71009f1910), the vtable, a copy of the empty path id at +0x48, a cleared word, the
 // intensity at +0x1294, a list (allocation flags 0xf) and no model (+0x12c0), then the
-// post-construction virtual call (slot 3). Names and layout are placeholders.
+// post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CSamusAirMovementState::CParams unit (tools/tu_map.py, unit 1455): checks whether the air state may start
 // its move (not kind 6, the owner has its +0x2b0 object, moving sideways and falling, none of the movement's
-// blocking checks holds) and then hands on to fn_710098afb0. Names and layouts are placeholders.
+// blocking checks holds) and then hands on to fn_710098afb0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU437.h"

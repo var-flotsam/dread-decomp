@@ -1,5 +1,6 @@
 // CCharacterMovement (unit 1445): the constructor. Runs the movement component's own constructor, then sets
-// the vtable and every member to its start value. Names and layouts are placeholders.
+// the vtable and every member to its start value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkInitRecord_0x5c.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Matrix44.h"

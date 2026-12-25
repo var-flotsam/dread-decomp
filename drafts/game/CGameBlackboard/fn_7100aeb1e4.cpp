@@ -1,6 +1,6 @@
 // CGameBlackboard's unit (1647): brings every property of the sections that have no id set to the type
 // its declaration expects, converting the value where it can and resetting it otherwise.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntSmallDictionary.h"

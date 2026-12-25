@@ -3,6 +3,7 @@
 // Variants of two string ids (state 1; the second at `Second`) or a pair of words (state 2),
 // with the state at `State`: assignment from another variant (taking its state and first 16
 // bytes) and from a pair. Reset releases the second id, then the first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"

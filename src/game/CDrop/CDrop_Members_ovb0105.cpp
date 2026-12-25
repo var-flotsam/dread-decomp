@@ -1,7 +1,7 @@
 // CDrop's unit (tools/tu_map.py): the drop's constructor and destructor bodies (15 entries of two ids at
 // +0x20, two ids, three id/path records), its amount (scaled per item in game mode 3 and rounded away
 // from zero) and the object it is linked to, through its holder or else the game manager's id lookup.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

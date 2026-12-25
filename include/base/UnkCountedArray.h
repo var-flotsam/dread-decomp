@@ -3,7 +3,8 @@
 // A fixed-capacity array stored in place: a u32 count with the raw storage of the elements behind it (4-byte
 // aligned, whatever the element's own alignment is). The elements are only reached through the storage, which is
 // what the original's loops show: they scale the count to bytes, test the byte count for zero and count it down,
-// where an array member of the element type has its count tested instead. Names are placeholders.
+// where an array member of the element type has its count tested instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base {

@@ -1,5 +1,5 @@
 // navmesh::CDynamicSmartLinkRules's unit (tools/tu_map.py): the smart-link kinds parsed from text (as src/game/CCharClassAIComponent/CCharClassAIComponent_DoorKinds_ovb0113.cpp parses the door kinds).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkAtExit.h"

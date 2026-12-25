@@ -6,7 +6,8 @@
 // fn_710110cca4 takes it), it stores "bIsDying" in the blackboard section g_unk_71726b7cb8 (as
 // SetSectionBool in src/game/CActionSwitcherComponent/CActionSwitcherComponent_b48.cpp), turns the actor
 // upright about its y angle (vtable slot 0xd8), switches the +0x1d0 object on (slot 0x168), marks the
-// block and the message and runs fn_71004ec714. Names and layouts are placeholders.
+// block and the message and runs fn_71004ec714.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

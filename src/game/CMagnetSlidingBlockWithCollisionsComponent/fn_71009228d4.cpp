@@ -1,6 +1,7 @@
 // CMagnetSlidingBlockWithCollisionsComponent's unit (tools/tu_map.py unit 1413): a target visitor that keeps
 // the nearest candidate (record at +0x8, flag at +0x70) to the point at +0x78, skipping candidates whose
-// collision body is the ignored one at +0x88 or is attached elsewhere (+0x200). Names and layouts are placeholders.
+// collision body is the ignored one at +0x88 or is attached elsewhere (+0x200).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

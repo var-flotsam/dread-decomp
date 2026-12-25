@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit: the per-frame step of the soldier's attack timers: the countdown at
 // +0x14b18 that starts the attack, and the attack's own timer at +0x14b1c. While the manager's current actor
-// is this one and the attack timer has started, +0x111c is raised to 0.1. Names and layouts are placeholders.
+// is this one and the attack timer has started, +0x111c is raised to 0.1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/reflection/UnkClassGetters.h"

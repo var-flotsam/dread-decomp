@@ -1,6 +1,7 @@
 // Unit 958: finds a mark that an actor can go to: a free, usable one (on the actor's side of its target, if
 // asked) whose point around the player is neither taken nor blocked and lies in the actor's area of interest,
-// when it has one. Names and layouts are placeholders.
+// when it has one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
