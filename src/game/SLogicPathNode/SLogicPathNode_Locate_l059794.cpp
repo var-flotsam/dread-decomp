@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/global/CRntVector.h"
+#include "game/SLogicPathNode.h"
 #include "game/UnkVec3.h"
 #include "types.h"
 
@@ -22,14 +23,17 @@ struct UnkLocatePath {
     base::global::CRntVector<UnkLocateNode> nodes;
 };
 
-void fn_7101059794(UnkLocatePath* self, f32 distance, u32* segment, f32* fraction) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7101059794(f32 distance, UnkDashPath* path, u32* segment, f32* fraction) {
+    const UnkLocatePath* self = reinterpret_cast<const UnkLocatePath*>(path);
     *segment = 0;
     *fraction = 0.0f;
     if (self->nodes.count < 2)
         return;
     f32 target = distance + -1.1920929e-7f;
-    u64 next = 2;  // the node after the segment's end
-    for (f32 walked = 0.0f; walked < target; ++next) {
+    f32 walked = 0.0f;
+    // `next` is the node after the segment's end.
+    for (u32 next = 2; walked < target; ++next) {
         const UnkVec3* to = self->nodes.data[next - 1].vf_0x18();
         const UnkVec3* from = self->nodes.data[next - 2].vf_0x18();
         f32 dx = to->x - from->x;

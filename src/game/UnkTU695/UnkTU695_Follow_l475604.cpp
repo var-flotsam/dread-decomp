@@ -136,6 +136,7 @@ static inline void Follow(UnkActorSet_l475604* self, UnkActor_l475604* actor) {
     self->time = 0.0f;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100475604(void* subsystem, f32 dt) {
     UnkActorSet_l475604* self = static_cast<UnkActorSet_l475604*>(subsystem);
     if (self->target)

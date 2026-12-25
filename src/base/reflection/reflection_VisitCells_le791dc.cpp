@@ -25,6 +25,7 @@ struct UnkCellShape_le791dc {
 
 struct UnkUnit2565Visitor;
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u32 fn_7100e791dc(void* self, UnkUnit2565Visitor* visitor, u8 kind, bool force, void* extra) {
     UnkMapGrid* grid = static_cast<UnkMapGrid*>(self);
     const UnkCellShape_le791dc* shape = reinterpret_cast<const UnkCellShape_le791dc*>(visitor);

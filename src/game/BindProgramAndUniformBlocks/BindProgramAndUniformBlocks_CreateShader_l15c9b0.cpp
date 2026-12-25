@@ -227,11 +227,6 @@ static inline void CallNvn(void (*&fn)(P...), A... args) {
     fn(args...);
 }
 
-// Gives a buffer builder its memory. The size is 64-bit here; the shared declaration has 32 bits.
-static inline void SetBuilderStorage(void* builder, UnkGfxHeap* heap, u64 offset, u64 size) {
-    reinterpret_cast<void (*)(void*, UnkGfxHeap*, u64, u64)>(g_unk_716e29b040)(builder, heap, offset, size);
-}
-
 static inline UnkGfxHeap* CodeHeap() {
     return static_cast<UnkGfxHeap*>(g_unk_716e2a3498);
 }
@@ -256,7 +251,7 @@ static inline bool IsOpaqueType(u32 type) {
 // One of a block's two buffers, in memory of its own from the block heap.
 static inline void CreateBlockBuffer(UnkShaderBlock_l15c9b0* block, u32 k, u64 size) {
     block->memory[k] = fn_7100153a10(BlockHeap(), nullptr, size, 0x1000);
-    SetBuilderStorage(fn_7100153dd0(), BlockHeap(), reinterpret_cast<u64>(block->memory[k]) - BlockHeap()->base,
+    CallNvn(g_unk_716e29b040, fn_7100153dd0(), BlockHeap(), reinterpret_cast<u64>(block->memory[k]) - BlockHeap()->base,
                       block->size);
     CallNvn(g_unk_716e29b068, static_cast<void*>(block->buffers[k]), fn_7100153dd0());
     block->addresses[k] = g_unk_716e29b088(block->buffers[k]);
@@ -323,7 +318,7 @@ void fn_710015c9b0(UnkGfxShader_b0233** out, u32 stage, const void* code, u32 si
             u64 size = fn_710015383c(section->field_0x38 + 0x2000ul, alignment);
             CallNvn(g_unk_716e29b038, fn_7100153dd0());
             rec->memory = fn_7100153a10(CodeHeap(), rec->data, size, 0x1000);
-            SetBuilderStorage(fn_7100153dd0(), CodeHeap(), reinterpret_cast<u64>(rec->memory) - CodeHeap()->base,
+            CallNvn(g_unk_716e29b040, fn_7100153dd0(), CodeHeap(), reinterpret_cast<u64>(rec->memory) - CodeHeap()->base,
                               rec->size);
             CallNvn(g_unk_716e29b068, static_cast<void*>(rec->buffer), fn_7100153dd0());
             break;
@@ -353,8 +348,8 @@ void fn_710015c9b0(UnkGfxShader_b0233** out, u32 stage, const void* code, u32 si
 
             UnkShaderUniformDesc_l15c9b0* uniformDescs =
                 reinterpret_cast<UnkShaderUniformDesc_l15c9b0*>(base + section->field_0x38);
-            u32 uniformCount = 0;
             UnkShaderUniformDesc_l15c9b0* counted = uniformDescs;
+            u32 uniformCount = 0;
             for (u32 k = 0; k < section->field_0x34; k++, counted++) {
                 if (!IsOpaqueType(counted->type)) {
                     uniformCount++;

@@ -99,6 +99,7 @@ static inline void AddCrossing(const UnkSegment2D* seg, const UnkCircle2D* circl
     AddContact(out, point.x, point.y, normal.x, normal.y, outward_x, outward_y);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag) {
     const UnkSegment2D* seg = static_cast<const UnkSegment2D*>(b);
     // A segment of no length hits nothing.

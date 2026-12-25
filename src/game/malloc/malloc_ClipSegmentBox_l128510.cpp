@@ -44,7 +44,7 @@ static_assert(__builtin_offsetof(UnkContactList_l128510, points[1]) == 0x30, "Un
 
 // Whether the crossed part is empty or lies past either end of the segment.
 static inline bool IsOffSegment(f32 enter, f32 leave) {
-    return enter > leave || enter > 1.0f || leave < 0.0f;
+    return leave < 0.0f || (enter > leave || enter > 1.0f);
 }
 
 static inline UnkVec2Result PointAt(const UnkSegment2D* seg, f32 x, f32 y) {

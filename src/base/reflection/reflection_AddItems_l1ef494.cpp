@@ -99,6 +99,7 @@ inline bool AddItems_l1ef494(UnkScene* scene, bool flag, const u64* id) {
     return true;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u32 fn_71001ef494(UnkKeyTarget281* target, bool flag, const u64* first, const u64* second) {
     const UnkTypeTable_l1ef494* table = reinterpret_cast<UnkTypeTable_l1ef494*>(target);
     UnkTypeNode_l1ef494* against = table->Find(*first);

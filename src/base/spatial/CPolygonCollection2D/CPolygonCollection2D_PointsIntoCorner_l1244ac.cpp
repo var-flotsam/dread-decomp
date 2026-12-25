@@ -48,6 +48,7 @@ static inline UnkSegment2D FollowingEdge(UnkPolygon2D* polygon, u32 vertex, cons
     return GetAdjacentPolygonEdgeAlongDirection(polygon, vertex, &dir, &a, &b);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe) {
     u32 index = (handle >> 16) & 0x7fff;
     u32 vertex = handle & 0xffff;
