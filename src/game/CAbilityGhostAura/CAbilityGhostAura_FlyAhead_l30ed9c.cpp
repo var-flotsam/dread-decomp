@@ -1,6 +1,7 @@
 // CAbilityGhostAura unit: extends the trail over flat ground or through the air (fn_710030ed9c) or over a step and up
 // a wall (fn_710030dff4). In one file with fn_7100308a90, since the original's code shows that the compiler saw that
-// both callees only read the position they are given. Names and layouts are placeholders.
+// both callees only read the position they are given.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 
@@ -93,6 +94,8 @@ static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoin
     ++trail->count;
 }
 
+// Appends a position to the trail when it lies more than 0.1 from the last one, adding the step to the distance
+// walked.
 bool fn_7100308a90(const base::math::Vector3* pos, bool flag, f32* walked, UnkGhostAuraTrail_l308a90* trail) {
     if (trail->count == 0)
         return false;
