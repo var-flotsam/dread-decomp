@@ -1121,7 +1121,7 @@ address,size,name,name_source,subsystem,status
 0x71011428bc,108,fn_71011428bc,unknown,game/components?,O
 0x7101142928,96,fn_7101142928,unknown,game/components?,O
 0x7101142988,160,fn_7101142988,unknown,game/components?,O
-0x7101142a28,3476,fn_7101142a28,unknown,game/components?,U
+0x7101142a28,3476,fn_7101142a28,unknown,game/components?,O
 0x71011437bc,124,fn_71011437bc,unknown,game/components?,O
 0x7101143838,604,CInventoryComponent_GetItemIndex,inferred,game/components?,O
 0x7101143a94,796,fn_7101143a94,unknown,game/components?,O

@@ -8,6 +8,10 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkNavNodeHead;
+struct UnkNavSearchState;
+struct UnkTU356Node;
+struct UnkTU356Search;
 struct UnkNavMeshQueryState;
 struct UnkObject_0x100;
 struct UnkNavSearch;
@@ -245,3 +249,6 @@ struct UnkPoint_l284cac {
 UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
 u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent, const UnkObject_0x100* data);
 bool fn_7100283064(UnkNavSearch* self, const UnkNavStep* node);
+u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node);
+u32 fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node);
+bool fn_71002847a4(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent, const UnkObject_0x100* data, u32* result);

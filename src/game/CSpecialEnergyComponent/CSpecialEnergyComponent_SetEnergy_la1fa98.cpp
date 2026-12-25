@@ -122,7 +122,7 @@ void fn_7100a1fa98(UnkLifeComponent* life, bool notify, bool effects, f32 value)
             reinterpret_cast<UnkEnergyActor_la1fa98*>(fn_7100dec788(g_unk_7101d47310));
         if (actor || (actor = self->actor)) {
             if (UnkInventory* inventory = actor->inventory)
-                fn_7101142a28(inventory, ItemId_la1fa98(g_unk_717275a198), true, true, true, self->energy, 0.0f);
+                fn_7101142a28(inventory, ItemId_la1fa98(g_unk_717275a198), self->energy, true, true, true, 0.0f);
         }
         if (self->actor) {
             if (CAbilityComponent* ability = self->actor->ability)

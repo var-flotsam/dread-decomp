@@ -58,7 +58,7 @@ static inline bool SameId_l558394(const base::global::CStrId& a, const base::glo
 
 // Fills the tank to the amount its maximum holds.
 static inline void Refill_l558394(UnkInventory* inventory, UnkPropertyEx<>& current, UnkPropertyEx<>& max) {
-    fn_7101142a28(inventory, ItemId_l558394(current), true, true, true, ItemAmount_l558394(inventory, max), 0.0f);
+    fn_7101142a28(inventory, ItemId_l558394(current), ItemAmount_l558394(inventory, max), true, true, true, 0.0f);
 }
 
 void fn_7100558394(UnkSelf_l558394* self) {
@@ -70,8 +70,8 @@ void fn_7100558394(UnkSelf_l558394* self) {
             Refill_l558394(inventory, g_unk_717275a1d8, g_unk_717275a218);
         if (SameId_l558394(handle.id, ItemId_l558394(g_unk_717275a818).id)) {  // ITEM_WEAPON_POWER_BOMB
             Board()->flag_0x28 = false;
-            fn_7101142a28(inventory, ItemId_l558394(g_unk_717275a298), true, true, true,
-                          ItemAmount_l558394(inventory, g_unk_717275a298) + 2.0f, 0.0f);
+            fn_7101142a28(inventory, ItemId_l558394(g_unk_717275a298), ItemAmount_l558394(inventory, g_unk_717275a298) + 2.0f, true, true,
+                          true, 0.0f);
             Refill_l558394(inventory, g_unk_717275a258, g_unk_717275a298);
             Board()->flag_0x28 = true;
         }

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100283970,2420,drafts/game/UnkTU356/UnkTU356_Start_l283970.cpp,operations,10.4,539,lanea9,98.8% of the opcodes in order: the pool's address is now worked out after the temporary node is built (a named temporary; then nodes + count). Left is spilling: the original spills the mesh at entry and keeps the temporary's address at +0x114 in a stack slot of its own through the loop; ours keeps it in a register. declfile is clean

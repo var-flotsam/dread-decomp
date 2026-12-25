@@ -122,7 +122,7 @@ static inline void GiveItem_l6eac5c(f32 amount, const CGameBBPropID& current_id,
             f32 value = 0.0f;
             if (!(total <= 0.0f))
                 value = clamped;
-            fn_7101142a28(inventory, current_id, true, true, true, value, 0.0f);
+            fn_7101142a28(inventory, current_id, value, true, true, true, 0.0f);
         }
     }
 }

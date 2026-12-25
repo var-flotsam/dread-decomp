@@ -53,7 +53,7 @@ void fn_7100baaf60(UnkFakeDrop_lbaaf60* self) {
             f32 value = 0.0f;
             if (!(total <= 0.0f))
                 value = clamped;
-            fn_7101142a28(inventory, ItemId_lbaaf60(g_unk_717275a1d8), true, true, true, value, 0.0f);
+            fn_7101142a28(inventory, ItemId_lbaaf60(g_unk_717275a1d8), value, true, true, true, 0.0f);
             void* gun = fn_7100bab1e8(player->guns_owner, &GameManagerIdTable().field_0x4c0);
             if (gun)
                 fn_710084f8c4(gun);
