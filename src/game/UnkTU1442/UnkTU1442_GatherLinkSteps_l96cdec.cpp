@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
@@ -20,6 +21,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU376.h"
+#include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
@@ -90,15 +92,8 @@ struct UnkSmartLinkEntry_ovb0128 {
     UnkSmartLinkRef_ovb0128 object;
 };
 
-// Copy-constructs the array of a group's links.
-void fn_71002681a8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self,
-                   const base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* other);
-// The links of a smart-link group.
-const base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* fn_710026626c(void* group);
 // The widths the owner's body needs to pass an opening.
 UnkVec2Result fn_71010fb200(UnkComponent_7100286798* self);
-// Whether the path loops round.
-bool fn_710035e53c(const UnkPath442* self);
 
 // A step of a smart link: the 0x100-byte object of game/UnkObject_0x100.h, read for the cell and side it
 // starts from.
@@ -152,7 +147,7 @@ struct UnkPathPoint_l96cdec {
 // The owner's AI component.
 struct UnkLinkAI_l96cdec : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1e0 - 0x8];
-    void* group;  // 0x1e0: the smart-link group
+    UnkTU356LinkSource* group;  // 0x1e0: the smart-link group
     u8 pad_0x1e8[0x208 - 0x1e8];
     u32 layer_mask;  // 0x208
     u8 pad_0x20c[0x218 - 0x20c];
@@ -273,12 +268,18 @@ static inline bool Passes(const UnkPath442* path, u32 i, const UnkLinkStep_l96cd
     return point->cell == step.cell && point->side == step.side;
 }
 
+// Whether the path loops round.
+static inline bool IsLoop(const UnkPath442* path) {
+    return fn_710035e53c(const_cast<char*>(reinterpret_cast<const char*>(path)));
+}
+
 // 1 when the path passes `step`, or 0. Searches from `start` in the walk's direction and, when the path is a
 // loop, round again from the other end.
-static inline u32 CountPasses(const UnkPath442* path, u32 start, bool forward, const UnkLinkStep_l96cdec& step) {
+static inline u32 CountPasses(const UnkPath442* path, const u32& start, bool forward,
+                              const UnkLinkStep_l96cdec& step) {
     s32 delta = forward ? 1 : -1;
     u32 i = start;
-    if (!fn_710035e53c(path)) {
+    if (!IsLoop(path)) {
         for (; i < path->SegmentCount(); i += delta) {
             if (Passes(path, i, step))
                 return 1;
@@ -314,6 +315,8 @@ static inline bool IsSide(u16 cell, u8 side) {
     return side != 0xff && cell != 0xffff;
 }
 
+// NON_MATCHING(minor): the same instructions with two registers exchanged (the walker, and the AI, manager and
+// search index); proved equivalent by tools/equiv_test.py.
 void fn_710096cdec(char* raw, bool backwards) {
     UnkLinkWalker_l96cdec* self = reinterpret_cast<UnkLinkWalker_l96cdec*>(raw);
 
@@ -324,7 +327,7 @@ void fn_710096cdec(char* raw, bool backwards) {
     UnkLinkAI_l96cdec* ai = mover ? mover->AI() : nullptr;
     if (!ai)
         return;
-    void* group = ai->group;
+    UnkTU356LinkSource* group = ai->group;
     if (!group)
         return;
     const UnkPath442* path = &self->owner->mover->path;

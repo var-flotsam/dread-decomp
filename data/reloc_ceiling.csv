@@ -6155,7 +6155,9 @@ generated:0x71012040c8,unresolved,3,
 0x7100d357d8,unresolved,4,
 0x7100d400b8,unresolved,1,
 0x7100d401bc,unresolved,1,
+0x7100d498fc,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-25; why: claude/lanec17-20261225: every instruction matches; NoColliderResult's s_none and its guard, as in 0x7100d570cc"
 0x7100d4bc00,unresolved,2,"classes: own-static 2; by: Claude; on: 2026-12-24; why: the function's own static list of shape kinds and its guard, built once on first use"
+0x7100d4d054,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-25; why: claude/lanec17-20261225: every instruction matches; NoColliderResult's s_none and its guard, as in 0x7100d570cc, and the shared zero's s_value and its guard, as in 0x71009e2c34"
 0x7100d50d00,unresolved,8,
 0x7100d5283c,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-24; why: claude/lanec14-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard (as 0x710009deb0), NoContact's s_none and its guard (as 0x7100d63a40), the function's own static and guard (as 0x71001087a8), or its own switch jump table"
 0x7100d541c0,unresolved,9,
@@ -6219,6 +6221,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100dd60fc,unresolved,8,
 0x7100dd6328,unresolved,14,"classes: inline-static 14; by: var-flotsam; on: 2026-12-22; why: anyu1222j: byte matches whose only unchecked references are the function's own static locals, inline statics and their guards, or its own jump table"
 0x7100ddbfc4,unresolved,4,"classes: inline-static-dtor 4; by: lane b; on: 2026-12-24; why: lane b batch 12: EnsureStringPool's pool holder (once) and its guard (three times), the inline helper's own statics, in a function that builds strings from literals; every other reference resolves"
+0x7100de4b98,unresolved,7,"classes: inline-static-dtor 7; by: Claude; on: 2026-12-25; why: claude/lanec17-20261225: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0"
 0x7100de70a8,unresolved,25,"classes: own-static 25; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
 0x7100de8f78,unresolved,8,
 0x7100deee9c,unresolved,8,"classes: inline-static 8; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"

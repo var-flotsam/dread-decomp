@@ -408,10 +408,10 @@ static inline bool Overlaps_le9e164(const UnkMinimapRect& a, const UnkMinimapRec
 }
 
 // Whether a usable's kind is one of the stations, whose box is drawn lower.
-static inline bool IsStation_le9e164(const CStrId& kind) {
-    return g_unk_71727c82d8 == kind || g_unk_71727c82e0 == kind || g_unk_71727c82e8 == kind ||
-           g_unk_71727c82f0 == kind || g_unk_71727c82f8 == kind || g_unk_71727c8300 == kind ||
-           g_unk_71727c8308 == kind || g_unk_71727c8310 == kind;
+inline bool IsStation_le9e164(const CStrId& kind) {
+    return kind == g_unk_71727c82d8 || kind == g_unk_71727c82e0 || kind == g_unk_71727c82e8 ||
+           kind == g_unk_71727c82f0 || kind == g_unk_71727c82f8 || kind == g_unk_71727c8300 ||
+           kind == g_unk_71727c8308 || kind == g_unk_71727c8310;
 }
 
 void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind) {
@@ -682,7 +682,7 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
             fn_7100e964fc(reinterpret_cast<UnkMinimapOwner*>(self), reinterpret_cast<UnkMinimapItem*>(&ring), 600.0f);
             fn_7100e964fc(reinterpret_cast<UnkMinimapOwner*>(self), reinterpret_cast<UnkMinimapItem*>(&item), 600.0f);
         }
-        if (((item.icon != nullptr) & shown) && item.icon->field_0xb2 && !active)
+        if (item.icon && item.icon->field_0xb2 && shown && !active)
             self->history.Find(self->scenario)->PushBack(UnkMapVisit_le9e164(marker.kind, marker.pos));
     }
 }

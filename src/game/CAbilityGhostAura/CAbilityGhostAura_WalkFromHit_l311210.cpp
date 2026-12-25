@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
@@ -184,13 +185,15 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
     for (;;) {
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
+        UnkNavMeshSideSegment next;
         if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
             break;
+        const CVector2D& corner = forward ? next.end : next.start;
         cell = CellAt(mesh, next_cell);
         edge = EdgeAt(cell, &next_side);
         if (!TakeStep(step, cell, &edge->index))
             break;
-        UnkNavMeshSideSegment next = {};
+        next = UnkNavMeshSideSegment{};
         next.field_0x10 = -1.0f;
         fn_71002afea8(cell, &next_side, &next);
         if (!(limit <= 0.0f || end.distance + edge->length < limit)) {
@@ -202,13 +205,13 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
             end.side = next_side;
             break;
         }
-        const f32 distance = edge->length + end.distance;
-        end.MoveTo(FarPoint(next, forward));
-        end.cell = next_cell;
-        end.side = next_side;
-        end.distance = distance;
-        at_cell = next_cell;
+        end.distance = edge->length + end.distance;
+        end.point.x = corner.x;
+        end.point.y = corner.y;
         at_side = next_side;
+        at_cell = next_cell;
+        end.cell = at_cell;
+        end.side = at_side;
     }
     return end;
 }
@@ -217,7 +220,7 @@ static inline f32 AtLeastZero(f32 v) {
     return !(v < 0.0f) ? v : 0.0f;
 }
 
-f32 fn_7100311210(void* self, const UnkSweep2D* sweep, f32 range, f32 half_width, f32 max_distance,
+f32 fn_7100311210(UnkNoArg self, const UnkSweep2D* sweep, f32 range, f32 half_width, f32 max_distance,
                   UnkGhostAuraWalk_l31526c* walk, UnkSideWalk_l315658* back_walk) {
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
     if (!mesh)
