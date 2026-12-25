@@ -289,7 +289,7 @@ static inline f32 Sign(f32 v) {
     return static_cast<f32>((v > 0.0f) - (v < 0.0f));
 }
 
-static inline Vector3 Sum(const Vector3& a, const Vector3& b) {
+inline Vector3 Sum(const Vector3& a, const Vector3& b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
@@ -479,66 +479,67 @@ void fn_710098b7e8(UnkAirState_l98b7e8* self) {
         UnkBoxArea_l98b7e8 area(box);
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         UnkHitList_l98b7e8 hits;
-        if (QueryCollisionTreeForTransformedShapeOverlaps(
-                tree, self->movement->mask, reinterpret_cast<UnkShape*>(&area),
-                reinterpret_cast<const UnkMtx44*>(&(const Matrix44&)Identity()), &hits, 1) &&
-            hits.hits.count >= 2) {
-            self->movement->field_0x2308 = false;
-            return;
-        }
-
-        UnkSendAction(self->owner->animation, 0xe89744df5df60463, kActionTrack, 0,
-                      base::global::timeline::AllLayers().bits);
-        Vector3 angles(0.0f, side * -1.57079637f, 0.0f);
-        self->field_0x190 = 0.0f;
-        if (g_tunable_samus_air_movement_state.bWallDoubleJump) {
-            self->jumps = 0;
-            GameModes()->field_0x430 = false;
-        }
-        Vector3 speed = self->movement->speed;
-        speed.x = angles.y > 0.0f ? run_speed : -run_speed;
-        if (boosted)
-            speed.x *= reinterpret_cast<const UnkBoosterTunable_l98b7e8&>(g_tunable_ability_speed_booster).wall_jump_factor;
-        speed.y = space_jump ? space_jump_speed : jump_speed;
-        self->movement->SetSpeed(speed);
-        self->owner->vtable->SetRotation(self->owner, &angles, true);
-        self->movement->field_0x2324 = true;
-        self->movement->field_0x2325 = true;
-
-        const u64 wall_jump = 0x513f480ff302b2eb;
-        const u64 boosted_wall_jump = 0xd194df69ae8d8b03;
-        fn_7100d7c828(self->owner->Actor(), booster && booster->State() == 6 ? &boosted_wall_jump : &wall_jump, false);
-
-        if (char* effects = self->owner->effects) {
-            static CFilePathStrId s_wall_jump("actors/characters/samus/fx/walljump.bcptl", true);
-            static CFilePathStrId s_boosted_wall_jump("actors/characters/samus/fx/speedbooster_jumpwall", true);
-            const bool boosting = booster && booster->State() == 6;
-            char* effect = fn_71011520a8(
-                effects, 0, reinterpret_cast<char*>(boosting ? &s_boosted_wall_jump : &s_wall_jump), true);
-            if (effect) {
-                Vector3 position = self->owner->xform.GetTranslation();
-                const f32 facing = Sign(self->owner->xform.GetMatrix().m[2]);
-                if (boosting)
-                    position = Sum(position, Vector3(-50.0f * facing, -50.0f, 0.0f));
-                else
-                    position = Sum(position, Vector3(-40.0f * facing, -40.0f, 0.0f));
-                Vector3 rotation = self->owner->xform.GetAngle();
-                rotation = Sum(rotation, Vector3(0.0f, 1.57f, 0.0f));
-                if (self->lowest_point.y > position.y)
-                    position.y = self->lowest_point.y;
-                PlaceEffect(effects, effect, position, rotation);
-                UnkFxObject_ovb0041* fx = reinterpret_cast<UnkFxObject_ovb0041*>(effect);
-                const Vector3 scale(1.0f, 1.0f, 1.0f);
-                fx->vtable->set_scale(fx, &scale);
-                CFXComponent_AddNamedEffect(reinterpret_cast<UnkRinkaControl_ovb0090*>(effects), fx,
-                                            reinterpret_cast<UnkRinkaEntry_ruc**>(&CStrId::Empty()), nullptr, 0);
-                fn_7101152c0c(reinterpret_cast<UnkObject*>(effects), effect, true, true);
+        const bool blocked = QueryCollisionTreeForTransformedShapeOverlaps(
+                                 tree, self->movement->mask, reinterpret_cast<UnkShape*>(&area),
+                                 reinterpret_cast<const UnkMtx44*>(&(const Matrix44&)Identity()), &hits, 1) &&
+                             hits.hits.count >= 2;
+        if (!blocked) {
+            UnkSendAction(self->owner->animation, 0xe89744df5df60463, kActionTrack, 0,
+                          base::global::timeline::AllLayers().bits);
+            Vector3 angles(0.0f, side * -1.57079637f, 0.0f);
+            self->field_0x190 = 0.0f;
+            if (g_tunable_samus_air_movement_state.bWallDoubleJump) {
+                self->jumps = 0;
+                GameModes()->field_0x430 = false;
             }
+            Vector3 speed = self->movement->speed;
+            speed.x = angles.y > 0.0f ? run_speed : -run_speed;
+            if (boosted)
+                speed.x *=
+                    reinterpret_cast<const UnkBoosterTunable_l98b7e8&>(g_tunable_ability_speed_booster).wall_jump_factor;
+            speed.y = space_jump ? space_jump_speed : jump_speed;
+            self->movement->SetSpeed(speed);
+            self->owner->vtable->SetRotation(self->owner, &angles, true);
+            self->movement->field_0x2324 = true;
+            self->movement->field_0x2325 = true;
+
+            const u64 wall_jump = 0x513f480ff302b2eb;
+            const u64 boosted_wall_jump = 0xd194df69ae8d8b03;
+            fn_7100d7c828(self->owner->Actor(), booster && booster->State() == 6 ? &boosted_wall_jump : &wall_jump,
+                          false);
+
+            if (char* effects = self->owner->effects) {
+                static CFilePathStrId s_wall_jump("actors/characters/samus/fx/walljump.bcptl", true);
+                static CFilePathStrId s_boosted_wall_jump(
+                    "actors/characters/samus/fx/speedbooster_jumpwall_energy.bcptl", true);
+                const bool boosting = booster && booster->State() == 6;
+                char* effect = fn_71011520a8(
+                    effects, 0, reinterpret_cast<char*>(boosting ? &s_boosted_wall_jump : &s_wall_jump), true);
+                if (effect) {
+                    Vector3 position = self->owner->xform.GetTranslation();
+                    const f32 facing = Sign(self->owner->xform.GetMatrix().m[2]);
+                    if (boosting)
+                        position = Sum(position, Vector3(-50.0f * facing, -50.0f, 0.0f));
+                    else
+                        position = Sum(position, Vector3(-40.0f * facing, -40.0f, 0.0f));
+                    Vector3 rotation = self->owner->xform.GetAngle();
+                    rotation = Sum(rotation, Vector3(0.0f, 1.57f, 0.0f));
+                    if (self->lowest_point.y > position.y)
+                        position.y = self->lowest_point.y;
+                    PlaceEffect(effects, effect, position, rotation);
+                    UnkFxObject_ovb0041* fx = reinterpret_cast<UnkFxObject_ovb0041*>(effect);
+                    const Vector3 scale(1.0f, 1.0f, 1.0f);
+                    fx->vtable->set_scale(fx, &scale);
+                    CFXComponent_AddNamedEffect(reinterpret_cast<UnkRinkaControl_ovb0090*>(effects), fx,
+                                                reinterpret_cast<UnkRinkaEntry_ruc**>(&CStrId::Empty()), nullptr, 0);
+                    fn_7101152c0c(reinterpret_cast<UnkObject*>(effects), effect, true, true);
+                }
+            }
+            if (booster)
+                fn_710033e468(booster->Raw());
+            fn_71009f07d8(reinterpret_cast<char*>(self->movement));
+            self->has_wall = false;
         }
-        if (booster)
-            fn_710033e468(booster->Raw());
-        fn_71009f07d8(reinterpret_cast<char*>(self->movement));
-        self->has_wall = false;
         self->movement->field_0x2308 = false;
         return;
     }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710098b7e8,4804,drafts/game/CSamusAirMovementState/CParams/CParams_JumpInAir_l98b7e8.cpp,registers or order,98.2,22,laneb12,two spots; order and registers only: (1) at 0x710098c5e4 the rotation's x; y; z phis get w9; w10; w8; ours w8;
+0x710098b7e8,4804,drafts/game/CSamusAirMovementState/CParams/CParams_JumpInAir_l98b7e8.cpp,match,100.0,0,laneb16,byte match; not landed yet: CParams_CanJump_l98d5a0.cpp declares g_tunable_samus_air_movement_state with a struct of its own and should take the reflected class
