@@ -273,11 +273,11 @@ void fn_71011697a0(UnkPlayerLife_ovb0049* self, f32 shards) {
         s32 tanks = (s32)(self->life / self->field_0x30c);
         self->field_0x314 = tanks < 0 ? 0 : tanks;
         if (inventory && self->shards <= 0.0f) {
-            fn_7101142a28(inventory, ItemId(g_unk_717275a098), true, true, true, 1.0f, 0.0f);
-            fn_7101142a28(inventory, ItemId(g_unk_717275a098), true, true, true, 0.0f, 0.0f);
+            fn_7101142a28(inventory, ItemId(g_unk_717275a098), 1.0f, true, true, true, 0.0f);
+            fn_7101142a28(inventory, ItemId(g_unk_717275a098), 0.0f, true, true, true, 0.0f);
         }
     } else {
-        fn_7101142a28(inventory, ItemId(g_unk_717275a098), true, true, true, self->shards, 0.0f);
+        fn_7101142a28(inventory, ItemId(g_unk_717275a098), self->shards, true, true, true, 0.0f);
     }
     self->field_0x31c = fn_7101142988(inventory, ItemId(g_unk_717275a0d8), 0.0f) == 16.0f;
 }

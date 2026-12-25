@@ -107,7 +107,7 @@ static inline void TopUp_l14477c(UnkSuppliesInventory_l14477c* items, const CGam
                                  const CGameBBPropID& max) {
     const f32* amount = FindAmount_l14477c(items, max);
     if (amount && *amount > 0.0f)
-        fn_7101142a28(reinterpret_cast<UnkInventory*>(items), current, true, true, true, *amount, 0.0f);
+        fn_7101142a28(reinterpret_cast<UnkInventory*>(items), current, *amount, true, true, true, 0.0f);
 }
 
 void fn_710114477c(UnkSuppliesOwner_l14477c* self, f32 amount) {

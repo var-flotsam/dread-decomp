@@ -12,6 +12,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
+#include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -31,10 +32,6 @@ extern CStrId g_unk_7172a09388 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a09390 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a09398 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a093a0 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093a8 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093b0 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093b8 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093c0 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a093c8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a093d0 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a093d8 __attribute__((visibility("hidden")));
@@ -45,7 +42,8 @@ s64 CInventoryComponent_GetItemIndex(UnkNoArg self, const CStrId& id) __attribut
 
 struct UnkInventory_7101143db0;
 s64 CInventoryComponent_GetTankCount(UnkInventory_7101143db0* self, u64 kind);
-s64 fn_7101143a94(UnkInventory_7101143db0* self, u64 kind);
+struct UnkInventory_l143a94;
+void fn_7101143a94(UnkInventory_l143a94* self, u64 kind);
 
 // As CGunComponent_DispatchEvent_l841f60.cpp declares them.
 struct UnkGunEvent_l841f60 {
@@ -54,7 +52,6 @@ struct UnkGunEvent_l841f60 {
     u8 field_0xc;
 };
 struct UnkGunDispatcher_l841f60;
-void fn_7100841f60(UnkGunDispatcher_l841f60* self, UnkGunEvent_l841f60 event);
 
 struct UnkItemGameManager_l142a28 {
     u8 pad_0x0[0x1ba8];
@@ -138,11 +135,19 @@ static inline u32 FloatBits(f32 value) {
     return bits;
 }
 
+// The event that tells an item's new amount, and whether that is more than before.
+static inline UnkGunEvent_l841f60 AmountEvent(const CStrId& item, f32 old, f32 amount) {
+    UnkGunEvent_l841f60 event{item};
+    event.field_0xc = old < amount;
+    event.field_0x8 = FloatBits(amount);
+    return event;
+}
+
 // Tells the gun's listeners an item's new amount.
 static inline void NotifyAmount(UnkItemGameManager_l142a28* manager, const CGameBBPropID& item, f32 old,
                                 f32 amount) {
-    UnkGunEvent_l841f60 event{item.id, FloatBits(amount), old < amount};
-    fn_7100841f60(reinterpret_cast<UnkGunDispatcher_l841f60*>(&manager->dispatcher), event);
+    CStrId id = item.id;
+    fn_7100841f60(reinterpret_cast<UnkGunDispatcher_l841f60*>(&manager->dispatcher), AmountEvent(id, old, amount));
 }
 
 // A counted copy of an item's id, passed by value to the lookups below.
@@ -188,7 +193,7 @@ static inline s64 TankTotal(UnkItemIdArg_l142a28 id, f32 extra) {
     return -1;
 }
 
-void fn_7101142a28(UnkInventory* inventory, const CGameBBPropID& item, bool a, bool b, bool c, f32 amount, f32 extra) {
+void fn_7101142a28(UnkInventory* inventory, const CGameBBPropID& item, f32 amount, bool a, bool b, bool c, f32 extra) {
     auto* self = reinterpret_cast<UnkInventory_l142a28*>(inventory);
     f32* value = AmountFor(self, item.id);
     f32 old = *value;
@@ -222,7 +227,7 @@ void fn_7101142a28(UnkInventory* inventory, const CGameBBPropID& item, bool a, b
         fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a09388, kind));
         s64 total = TankTotal(item.id, extra);
         fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a09390, total));
-        fn_7101143a94(reinterpret_cast<UnkInventory_7101143db0*>(self), kind);
+        fn_7101143a94(reinterpret_cast<UnkInventory_l143a94*>(self), kind);
         fn_71003af880(&records,
                       UnkRecord_7101147868(g_unk_7172a09398,
                                            CInventoryComponent_GetTankCount(
