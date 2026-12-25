@@ -1,6 +1,7 @@
 // Unit 2506: tests two collision shapes against each other: where the first moves, over the area it sweeps first, then
 // where the shapes stand, then along the move; files each contact under both shapes, tells their handlers whether it
-// is new, and notes that the two touch. Names and layouts are placeholders.
+// is new, and notes that the two touch.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCountedArray.h"

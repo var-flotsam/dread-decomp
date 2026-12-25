@@ -289,6 +289,42 @@ static inline void PlayEffect(UnkModelManager* manager, const base::global::CFil
     fn_71011a9bb4(manager, fx);
 }
 
+// The mean of the hits' normals, the nearer to `point` a hit is the more it counts.
+static inline void WeighNormals(base::UnkCountedArray<UnkCollisionHit_l100e04, 64>& hits, const CVector3D& point,
+                                CVector3D& dir) {
+    UnkScopedVector275<f32> weights(8);
+    const f32 far = 2500.0f;
+    f32 nearest = FLT_MAX;
+    u32 i = 0;
+    for (UnkCollisionHit_l100e04* hit = hits.begin(); hit != hits.end(); ++hit, ++i) {
+        if (i < weights.capacity) {
+            f32 distance = LengthSq(hit->point - point);
+            distance = !(distance >= far) ? distance : far;
+            weights.GrowAt(i) = distance;
+            nearest = distance < nearest ? distance : nearest;
+        }
+    }
+    if (nearest < far) {
+        dir = CVector3D{0.0f, 0.0f, 0.0f};
+        f32 total = 0.0f;
+        i = 0;
+        for (UnkCollisionHit_l100e04* hit = hits.begin(); hit != hits.end(); ++hit, ++i) {
+            if (i < weights.count) {
+                f32 weight = 1.0f - (weights.data[i] - nearest) / (far - nearest);
+                weight = weight * weight;
+                weights.data[i] = weight;
+                total += weight;
+            }
+        }
+        i = 0;
+        for (UnkCollisionHit_l100e04* hit = hits.begin(); hit != hits.end(); ++hit, ++i)
+            dir = dir + hit->normal * (weights.GrowAt(i) / total);
+        dir.x /= total;
+        dir.y /= total;
+        dir.z /= total;
+    }
+}
+
 void fn_7101100e04(UnkHitAnswer* self_, void* actor_, UnkRequest_l100d0c* request_, base::global::CFilePathStrId* path) {
     UnkFxAI_l100e04* self = reinterpret_cast<UnkFxAI_l100e04*>(self_);
     const UnkActor* actor = static_cast<const UnkActor*>(actor_);
@@ -347,7 +383,9 @@ void fn_7101100e04(UnkHitAnswer* self_, void* actor_, UnkRequest_l100d0c* reques
             from = from - way * fn_7100977b20(own_body);
         if (source_body)
             from = from - way * fn_7100977b20(source_body);
-        to = to + way * (collider->Diagonal() * 0.5f);
+        const f32 reach = collider->Diagonal() * 0.5f;
+        to.x += way.x * reach;
+        to.y += way.y * reach;
         CVector2D delta = to - from;
         UnkHitQuery_l100e04 query(CVector3D{from.x, from.y, 0.0f});
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
@@ -393,37 +431,7 @@ void fn_7101100e04(UnkHitAnswer* self_, void* actor_, UnkRequest_l100d0c* reques
                                        reinterpret_cast<UnkSet_58958*>(container->colliders), &delta, 0x100,
                                        &visitor)) {
             point = reinterpret_cast<const Vector3&>(visitor.hits.begin()->point);
-            UnkScopedVector275<f32> weights(8);
-            const f32 far = 2500.0f;
-            f32 nearest = FLT_MAX;
-            u32 i = 0;
-            for (UnkCollisionHit_l100e04* hit = visitor.hits.begin(); hit != visitor.hits.end(); ++hit, ++i) {
-                if (i < weights.capacity) {
-                    f32 distance = LengthSq(hit->point - Plain(point));
-                    distance = !(distance >= far) ? distance : far;
-                    weights.GrowAt(i) = distance;
-                    nearest = distance < nearest ? distance : nearest;
-                }
-            }
-            if (nearest < far) {
-                dir = CVector3D{0.0f, 0.0f, 0.0f};
-                f32 total = 0.0f;
-                i = 0;
-                for (UnkCollisionHit_l100e04* hit = visitor.hits.begin(); hit != visitor.hits.end(); ++hit, ++i) {
-                    if (i < weights.count) {
-                        f32 weight = 1.0f - (weights.data[i] - nearest) / (far - nearest);
-                        weight = weight * weight;
-                        weights.data[i] = weight;
-                        total += weight;
-                    }
-                }
-                i = 0;
-                for (UnkCollisionHit_l100e04* hit = visitor.hits.begin(); hit != visitor.hits.end(); ++hit, ++i)
-                    dir = dir + hit->normal * (weights.GrowAt(i) / total);
-                dir.x /= total;
-                dir.y /= total;
-                dir.z /= total;
-            }
+            WeighNormals(visitor.hits, Plain(point), dir);
         }
         break;
     }

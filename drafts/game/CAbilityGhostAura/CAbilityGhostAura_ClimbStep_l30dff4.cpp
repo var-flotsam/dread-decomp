@@ -242,6 +242,21 @@ static inline bool TakeStep(const UnkClimbStep_l315a18& step, const UnkNavMeshCe
     return fn_7100315a18(&step, cell, reinterpret_cast<const UnkNavMeshEdge*>(edge));
 }
 
+// Whether `limit` is walked, all but a rest too short to matter.
+static inline bool IsSpent(const f32& walked, const f32& limit) {
+    return walked > limit || limit - walked <= 0.1f;
+}
+
+static inline Vector3 ScaledBy(const Vector3& v, const f32& s) {
+    return Vector3(v.x * s, v.y * s, v.z * s);
+}
+
+static inline void SetHit(UnkNavMeshHit& hit, u16 cell, u8 side, const CVector3D& pos) {
+    hit.cell = cell;
+    hit.side = side;
+    fn_710007b444(&hit.point, reinterpret_cast<const UnkVec3*>(&pos));
+}
+
 static inline UnkNavMeshCell* CellAt(UnkNavMesh* mesh, u16 cell) {
     return &reinterpret_cast<UnkWalkMesh_l311210*>(mesh)->cells[cell].cell;
 }
@@ -291,31 +306,34 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
     for (;;) {
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
+        UnkNavMeshSideSegment next;
         if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
             break;
+        const CVector2D& corner = forward ? next.end : next.start;
         cell = CellAt(mesh, next_cell);
         edge = EdgeAt(cell, &next_side);
         if (!TakeStep(step, cell, edge))
             break;
-        UnkNavMeshSideSegment next = {};
+        next = UnkNavMeshSideSegment{};
         next.field_0x10 = -1.0f;
         fn_71002afea8(cell, &next_side, &next);
         if (!(limit <= 0.0f || end.distance + edge->length < limit)) {
-            f32 left = limit - end.distance;
+            const f32 walked = end.distance;
             end.distance = limit;
+            const f32 left = limit - walked;
             const CVector2D delta = {left * edge->direction.x, left * edge->direction.y};
             end.point = forward ? next.start + delta : next.end - delta;
             end.cell = next_cell;
             end.side = next_side;
             break;
         }
-        const f32 distance = edge->length + end.distance;
-        end.MoveTo(FarPoint(next, forward));
-        end.cell = next_cell;
-        end.side = next_side;
-        end.distance = distance;
-        at_cell = next_cell;
+        end.distance = edge->length + end.distance;
+        end.point.x = corner.x;
+        end.point.y = corner.y;
         at_side = next_side;
+        at_cell = next_cell;
+        end.cell = at_cell;
+        end.side = at_side;
     }
     return end;
 }
@@ -365,8 +383,9 @@ static inline bool FollowClimb(const UnkClimbAura_l30dff4* aura, CRntVector<UnkC
         const Vector3 way = target - at;
         if (Length(way) < remaining)
             at = target;
-        else
-            at = at + Normalized(way) * remaining;
+        else {
+            at = at + ScaledBy(Normalized(way), remaining);
+        }
         if (PointAt(points, i).after_wall && trail->count >= 2) {
             at = at - dir * height * 2.0f;
             *walked = trail->data[trail->count - 2].walked;
@@ -409,7 +428,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     auto* trail = static_cast<UnkGhostAuraTrail_l308a90*>(a6);
     if (f <= 0.0f)
         return;
-    if (f - *walked <= 0.1f || *walked > f)
+    if (IsSpent(*walked, f))
         return;
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
     if (!mesh)
@@ -436,9 +455,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     bool landed = false;
     f32 rise = 0.0f;
     UnkNavMeshHit hit;
-    hit.cell = probe.cell;
-    hit.side = probe.side;
-    fn_710007b444(&hit.point, reinterpret_cast<const UnkVec3*>(&probe.pos));
+    SetHit(hit, probe.cell, probe.side, probe.pos);
     const f32 along = fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(&hit), mesh);
     UnkGhostAuraWalkEnd_l311210 end =
         WalkSides(mesh, hit, along, forward, CVector2D{180.0f, 180.0f}, fn_7100d60230(a1) + f, 0,

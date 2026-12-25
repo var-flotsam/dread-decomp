@@ -212,8 +212,11 @@ struct UnkMapRecords_le9e164 {
     u32 count;
     u32 modulus;
 
-    UnkMapRecord_le9e164* Find(const CStrId& id) {
+    // The record of the marker an iterator is at, or null.
+    template <class Iter>
+    UnkMapRecord_le9e164* Find(Iter& it) {
         if (count) {
+            const CStrId& id = it.Index();
             const UnkMapName_le9e164* name = reinterpret_cast<const UnkMapName_le9e164*>(id.data);
             u32 bucket = (name->hash_a ^ name->hash_b) % modulus;
             if (bucket < count) {
@@ -239,12 +242,30 @@ struct UnkMapMarker_le9e164 {
 };
 static_assert(sizeof(UnkMapMarker_le9e164) == 0x28, "UnkMapMarker_le9e164 layout");
 
+// An iterator over a layer's markers: the one it stands at, by reference.
+struct UnkMapMarkerIter_le9e164 {
+    base::UnkIterValue<UnkMapMarker_le9e164, CStrId> current;
+
+    UnkMapMarkerIter_le9e164(const CStrId* key, UnkMapMarker_le9e164* marker) { current.SetRef(key, marker); }
+
+    CStrId& Index() { return current.Index(); }
+    UnkMapMarker_le9e164& Element() { return current.Element(); }
+    UnkMapMarkerIter_le9e164& operator++() {
+        ++current.ref.index;
+        ++current.ref.element;
+        return *this;
+    }
+    bool operator!=(const UnkMapMarkerIter_le9e164& other) const { return current.ref.index != other.current.ref.index; }
+};
+
 struct UnkMapLayer_le9e164 {
     UnkMapMarker_le9e164* values;
     CStrId* keys;
     u32 count;
+
+    UnkMapMarkerIter_le9e164 begin() { return UnkMapMarkerIter_le9e164(keys, values); }
+    UnkMapMarkerIter_le9e164 end() { return UnkMapMarkerIter_le9e164(keys + count, values + count); }
 };
-using UnkMapMarkerIter_le9e164 = base::UnkIterValue<UnkMapMarker_le9e164, CStrId>;
 
 // A string id that can also be moved from.
 struct UnkMovableStrId_le9e164 : base::global::StrIdBase {
@@ -388,9 +409,9 @@ static inline bool Overlaps_le9e164(const UnkMinimapRect& a, const UnkMinimapRec
 
 // Whether a usable's kind is one of the stations, whose box is drawn lower.
 static inline bool IsStation_le9e164(const CStrId& kind) {
-    return kind == g_unk_71727c82d8 || kind == g_unk_71727c82e0 || kind == g_unk_71727c82e8 ||
-           kind == g_unk_71727c82f0 || kind == g_unk_71727c82f8 || kind == g_unk_71727c8300 ||
-           kind == g_unk_71727c8308 || kind == g_unk_71727c8310;
+    return g_unk_71727c82d8 == kind || g_unk_71727c82e0 == kind || g_unk_71727c82e8 == kind ||
+           g_unk_71727c82f0 == kind || g_unk_71727c82f8 == kind || g_unk_71727c8300 == kind ||
+           g_unk_71727c8308 == kind || g_unk_71727c8310 == kind;
 }
 
 void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind) {
@@ -407,9 +428,7 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
     const UnkMinimapVec3& one = reinterpret_cast<const UnkMinimapVec3&>(g_vector3d_one);
     const UnkMinimapVec3& zero = reinterpret_cast<const UnkMinimapVec3&>(g_unk_710164779c);
 
-    UnkMapMarkerIter_le9e164 it;
-    it.SetRef(layer->keys, layer->values);
-    for (; it.ref.index != layer->keys + layer->count; ++it.ref.index, ++it.ref.element) {
+    for (UnkMapMarkerIter_le9e164 it = layer->begin(); it != layer->end(); ++it) {
         UnkMapMarker_le9e164& marker = it.Element();
         UnkMapIcon_le9e164* icon = self->def->icons.FindOrNull(marker.kind);
         if (!icon)
@@ -418,7 +437,7 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
         UnkMinimapRect area = marker.box;
         UnkMapItem_le9e164* old_item = nullptr;
         bool drawn_before = false;
-        if (UnkMapRecord_le9e164* old_record = self->records.Find(it.Index())) {
+        if (UnkMapRecord_le9e164* old_record = self->records.Find(it)) {
             old_item = &old_record->At(0);
             area = old_item->box;
             drawn_before = true;
@@ -663,7 +682,7 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
             fn_7100e964fc(reinterpret_cast<UnkMinimapOwner*>(self), reinterpret_cast<UnkMinimapItem*>(&ring), 600.0f);
             fn_7100e964fc(reinterpret_cast<UnkMinimapOwner*>(self), reinterpret_cast<UnkMinimapItem*>(&item), 600.0f);
         }
-        if (item.icon && shown && item.icon->field_0xb2 && !active)
+        if (((item.icon != nullptr) & shown) && item.icon->field_0xb2 && !active)
             self->history.Find(self->scenario)->PushBack(UnkMapVisit_le9e164(marker.kind, marker.pos));
     }
 }

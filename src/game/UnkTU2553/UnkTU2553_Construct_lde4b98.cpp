@@ -1,5 +1,6 @@
 // CGameManager's unit: the game manager's constructor. It builds every member in place, sizes its tables, and
-// starts the behaviour tree observer. Names and layouts are placeholders.
+// starts the behaviour tree observer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/BlockPool.h"

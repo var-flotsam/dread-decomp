@@ -1,5 +1,6 @@
 // Unit 2508: moves a position by a step's delta: sweeps a shape through up to two collision trees, takes the nearest
-// hit, stops short of it and passes the hits on. Names and layouts are placeholders.
+// hit, stops short of it and passes the hits on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/RefCounted.h"

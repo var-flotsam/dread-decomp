@@ -273,6 +273,33 @@ static inline bool Passes(const UnkPath442* path, u32 i, const UnkLinkStep_l96cd
     return point->cell == step.cell && point->side == step.side;
 }
 
+// 1 when the path passes `step`, or 0. Searches from `start` in the walk's direction and, when the path is a
+// loop, round again from the other end.
+static inline u32 CountPasses(const UnkPath442* path, u32 start, bool forward, const UnkLinkStep_l96cdec& step) {
+    s32 delta = forward ? 1 : -1;
+    u32 i = start;
+    if (!fn_710035e53c(path)) {
+        for (; i < path->SegmentCount(); i += delta) {
+            if (Passes(path, i, step))
+                return 1;
+        }
+        return 0;
+    }
+    u32 found = 0;
+    for (; i < path->SegmentCount(); i += delta) {
+        if (Passes(path, i, step)) {
+            found = 1;
+            break;
+        }
+    }
+    i = forward ? 0 : path->SegmentCount() - 1;
+    for (; found == 0 && i != start; i += delta) {
+        if (Passes(path, i, step))
+            return 1;
+    }
+    return found;
+}
+
 // The cross product of two 2D vectors, b by a.
 static inline f32 Cross(f32 ax, f32 ay, f32 bx, f32 by) {
     return ay * bx - ax * by;
@@ -365,34 +392,7 @@ void fn_710096cdec(char* raw, bool backwards) {
                            fn_71010fb398(reinterpret_cast<UnkComponent_7100286798*>(mover)), &offered,
                            ai->field_0x228, ai->field_0x218);
             for (UnkLinkStep_l96cdec* step = offered.begin(); step != offered.end(); ++step) {
-                // Search the path from the current point in the walk's direction and, when the path is a loop,
-                // round again from the other end.
-                s32 delta = forward ? 1 : -1;
-                bool found = false;
-                u32 i = start;
-                if (!fn_710035e53c(path)) {
-                    for (; i < path->SegmentCount(); i += delta) {
-                        if (Passes(path, i, *step)) {
-                            found = true;
-                            break;
-                        }
-                    }
-                } else {
-                    for (; i < path->SegmentCount(); i += delta) {
-                        if (Passes(path, i, *step)) {
-                            found = true;
-                            break;
-                        }
-                    }
-                    i = forward ? 0 : path->SegmentCount() - 1;
-                    while (!found && i != start) {
-                        if (Passes(path, i, *step))
-                            found = true;
-                        else
-                            i += delta;
-                    }
-                }
-                if (found)
+                if (CountPasses(path, start, forward, *step) != 0)
                     self->steps.PushBack(*step);
             }
         }
