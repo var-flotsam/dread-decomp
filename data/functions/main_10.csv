@@ -4116,7 +4116,7 @@ address,size,name,name_source,subsystem,status
 0x71010c80e0,72,fn_71010c80e0,unknown,game?,O
 0x71010c8128,492,fn_71010c8128,unknown,game?,O
 0x71010c8314,896,fn_71010c8314,unknown,game?,m
-0x71010c8694,2232,fn_71010c8694,unknown,game?,U
+0x71010c8694,2232,fn_71010c8694,unknown,game?,O
 0x71010c8f4c,76,fn_71010c8f4c,unknown,game?,O
 0x71010c8f98,164,fn_71010c8f98,unknown,game?,O
 0x71010c903c,4,fn_71010c903c,unknown,game?,O
@@ -4167,7 +4167,7 @@ address,size,name,name_source,subsystem,status
 0x71010cc9a4,88,fn_71010cc9a4,unknown,game?,O
 0x71010cc9fc,88,fn_71010cc9fc,unknown,game?,O
 0x71010cca54,12,fn_71010cca54,unknown,game?,O
-0x71010cca60,2072,fn_71010cca60,unknown,game?,U
+0x71010cca60,2072,fn_71010cca60,unknown,game?,m
 0x71010cd278,184,CEnemyMovement_ProbeHitAlongDirFromOwnerPos,inferred,game?,O
 0x71010cd330,24,fn_71010cd330,unknown,game?,O
 0x71010cd348,340,fn_71010cd348,unknown,game?,O
@@ -4611,7 +4611,7 @@ address,size,name,name_source,subsystem,status
 0x71010e8c64,916,fn_71010e8c64,unknown,game?,U
 0x71010e8ff8,388,fn_71010e8ff8,unknown,game?,O
 0x71010e917c,424,fn_71010e917c,unknown,game?,O
-0x71010e9324,2304,fn_71010e9324,unknown,game?,U
+0x71010e9324,2304,fn_71010e9324,unknown,game?,O
 0x71010e9c24,1984,fn_71010e9c24,unknown,game?,O
 0x71010ea3e4,264,fn_71010ea3e4,unknown,game?,O
 0x71010ea4ec,16,fn_71010ea4ec,unknown,game?,O

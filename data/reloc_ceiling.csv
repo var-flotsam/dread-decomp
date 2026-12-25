@@ -6188,6 +6188,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100d64088,unresolved,4,
 0x7100d64270,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d644d0,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
+0x7100d64750,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-25; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes, as at 0x7100d63e50"
 0x7100d64d3c,unresolved,4,
 0x7100d64f70,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d65200,unresolved,4,

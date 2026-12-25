@@ -1463,7 +1463,7 @@ address,size,name,name_source,subsystem,status
 0x71008434b8,312,CHyperBeamGun_GetChargeBlockFlags,inferred,game?,O
 0x71008435f0,1028,fn_71008435f0,unknown,game?,O
 0x71008439f4,92,fn_71008439f4,unknown,game?,O
-0x7100843a50,2488,fn_7100843a50,unknown,game?,U
+0x7100843a50,2488,fn_7100843a50,unknown,game?,O
 0x7100844408,1508,fn_7100844408,unknown,game?,O
 0x71008449ec,2036,fn_71008449ec,unknown,game?,m
 0x71008451e0,92,fn_71008451e0,unknown,game?,O
@@ -2223,7 +2223,7 @@ address,size,name,name_source,subsystem,status
 0x7100868ea0,56,fn_7100868ea0,unknown,game?,O
 0x7100868ed8,4,fn_7100868ed8,unknown,game?,O
 0x7100868edc,36,fn_7100868edc,unknown,game?,O
-0x7100868f00,2100,fn_7100868f00,unknown,game?,U
+0x7100868f00,2100,fn_7100868f00,unknown,game?,O
 0x7100869734,200,fn_7100869734,unknown,game?,O
 0x71008697fc,16,fn_71008697fc,unknown,game?,O
 0x710086980c,16,fn_710086980c,unknown,game?,O
@@ -2645,7 +2645,7 @@ address,size,name,name_source,subsystem,status
 0x710087aa64,12,fn_710087aa64,unknown,game?,O
 0x710087aa70,4,fn_710087aa70,unknown,game?,O
 0x710087aa74,1368,fn_710087aa74,unknown,game?,O
-0x710087afcc,2068,fn_710087afcc,unknown,game?,U
+0x710087afcc,2068,fn_710087afcc,unknown,game?,O
 0x710087b7e0,152,fn_710087b7e0,unknown,game?,O
 0x710087b878,152,fn_710087b878,unknown,game?,O
 0x710087b910,28,CThermalRoomConnectionFX::refl_GetDynamicClass,reflection,game,O

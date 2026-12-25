@@ -16,6 +16,7 @@
 #include "game/UnkTU270.h"
 #include "game/UnkTU307.h"
 #include "game/UnkTU58.h"
+#include "base/UnkNoArg.h"
 #include "types.h"
 
 
@@ -171,7 +172,7 @@ struct UnkBoundsNode {
 };
 
 // Sets the sphere to the one around every point of every node in the list (the first parameter is unused).
-void fn_71001eb6b4(void*, UnkBoundsList* list, UnkSphere* sphere) {
+void fn_71001eb6b4(UnkNoArg, UnkBoundsList* list, UnkSphere* sphere) {
     fn_710021693c(sphere, 0.0f);
     u32 count = list->count;
     alignas(8) u8 storage[sizeof(UnkPoolBox)];

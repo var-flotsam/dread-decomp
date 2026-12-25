@@ -9,7 +9,8 @@
 struct UnkPlayerMovement_c4;
 struct UnkMovementTarget_c4;
 // The base reset (not decompiled yet).
-void CCharacterMovement_Reset(UnkPlayerMovement_c4* self, bool flag);
+struct UnkCharacterMovementReset;
+void CCharacterMovement_Reset(UnkCharacterMovementReset* self, bool flag);
 // Sends the id to the target at +0x220 of the owner (not decompiled yet).
 void fn_710117a110(UnkMovementTarget_c4* target, const base::global::CStrId* id);
 
@@ -51,7 +52,7 @@ static inline const base::global::CStrId& ResetId_c4() {
 }
 
 void CPlayerMovement_Reset(UnkPlayerMovement_c4* self, u32 flags) {
-    CCharacterMovement_Reset(self, flags & 1);
+    CCharacterMovement_Reset(reinterpret_cast<UnkCharacterMovementReset*>(self), flags & 1);
     if (UnkMovementFlag_c4* flag = self->owner->flag)
         flag->value = 1;
     self->field_0x7c8 = 0;

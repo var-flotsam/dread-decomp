@@ -2987,7 +2987,7 @@ address,size,name,name_source,subsystem,status
 0x7100d64088,484,fn_7100d64088,unknown,game?,O
 0x7100d64270,596,fn_7100d64270,unknown,game?,O
 0x7100d644d0,636,fn_7100d644d0,unknown,game?,O
-0x7100d64750,1516,fn_7100d64750,unknown,game?,U
+0x7100d64750,1516,fn_7100d64750,unknown,game?,O
 0x7100d64d3c,552,fn_7100d64d3c,unknown,game?,O
 0x7100d64f70,656,fn_7100d64f70,unknown,game?,O
 0x7100d65200,528,fn_7100d65200,unknown,game?,O
@@ -5662,7 +5662,7 @@ address,size,name,name_source,subsystem,status
 0x7100df7fc0,360,fn_7100df7fc0,unknown,unknown,O
 0x7100df8128,212,fn_7100df8128,unknown,script/bindings?,O
 0x7100df81fc,140,fn_7100df81fc,unknown,unknown,O
-0x7100df8288,3812,fn_7100df8288,unknown,engine/reflection?,U
+0x7100df8288,3812,fn_7100df8288,unknown,engine/reflection?,O
 0x7100df916c,492,fn_7100df916c,unknown,script/bindings?,O
 0x7100df9358,124,fn_7100df9358,unknown,script/bindings?,O
 0x7100df93d4,748,fn_7100df93d4,unknown,unknown,O
