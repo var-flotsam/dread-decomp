@@ -2,7 +2,7 @@
 // normal one from "HardModeUnlocked", the hard one from the save slots' rewards), the easy mode pop-up and the rush
 // modes' unlocks; calls fn_7101203854 on the data's owner when a flag was missing.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../src/game_5821e4/UnkStaticInit.h"
+#include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -17,6 +17,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1645.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2768.h"
@@ -43,12 +44,6 @@ struct UnkUserDataIds_ldf8288 {
     CStrId user_data;
 };
 __attribute__((visibility("hidden"))) extern UnkUserDataIds_ldf8288 g_unk_71727bee38;
-
-extern base::global::StrIdBase g_unk_71727bd268;  // "ShowBossRushPopUp"
-extern base::global::StrIdBase g_unk_71727bd280;  // "ShowDreadRushPopUp"
-
-extern UnkPropertyEx<> g_unk_717275ae78;  // "UnlockedRewards"
-extern UnkPropertyEx<> g_unk_717275aeb8;  // "RewardsLocked"
 
 // The rewards read from the archive section are converted to a vector of string ids.
 struct UnkRewardsTag;
@@ -212,7 +207,7 @@ void fn_7100df8288(UnkGameManager* self) {
             bool rewarded = false;
             {
                 UnkRewardList_ldf8288 rewards;
-                ReadArchive<UnkRewardsTag>(archive, g_unk_717275ae78, &rewards);
+                ReadArchive<UnkRewardsTag>(archive, g_unk_717275ae78, &rewards);  // "UnlockedRewards"
                 for (const CStrId* it = rewards.data, *end = it + rewards.count; it != end; ++it) {
                     const bool good = *it == CStrId("1_OK", true) || *it == CStrId("1_GOOD", true) ||
                                       *it == CStrId("1_EXCELLENT", true);
@@ -223,7 +218,7 @@ void fn_7100df8288(UnkGameManager* self) {
             }
             if (!rewarded) {
                 UnkFlagList_ldf8288 locked;
-                ReadArchive<UnkSlotFlagsTag>(archive, g_unk_717275aeb8, &locked);
+                ReadArchive<UnkSlotFlagsTag>(archive, g_unk_717275aeb8, &locked);  // "RewardsLocked"
                 for (u32 i = 3; i < 6 && i < locked.count; ++i) {
                     const bool open = !locked.data[i];
                     rewarded = rewarded || open;

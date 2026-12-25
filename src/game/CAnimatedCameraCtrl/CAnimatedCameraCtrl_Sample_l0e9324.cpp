@@ -102,7 +102,8 @@ enum UnkBlendEasing_l0e9324 : u32 {
     kEasing5 = 5,
 };
 
-struct UnkAnimCamUpdate_l0e9324 {
+// The controller as the update reads it (CAnimatedCameraCtrl_BlendToView_l0e9c24.cpp has the blend's view of it).
+struct UnkAnimCamSample_l0e9324 {
     u8 pad_0x0[0x18];
     UnkCamOwner_l0e9324* owner;  // 0x18
     u8 pad_0x20[0x48];
@@ -141,12 +142,12 @@ struct UnkAnimCamUpdate_l0e9324 {
     Vector3 target_offset;  // 0x584
     f32 fov_offset;         // 0x590
 };
-static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, animation) == 0x2a8, "layout");
-static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, blend_in_time) == 0x2dc, "layout");
-static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, index) == 0x494, "layout");
-static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, target) == 0x4b8, "layout");
-static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, field_0x510) == 0x510, "layout");
-static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, fov_offset) == 0x590, "layout");
+static_assert(__builtin_offsetof(UnkAnimCamSample_l0e9324, animation) == 0x2a8, "layout");
+static_assert(__builtin_offsetof(UnkAnimCamSample_l0e9324, blend_in_time) == 0x2dc, "layout");
+static_assert(__builtin_offsetof(UnkAnimCamSample_l0e9324, index) == 0x494, "layout");
+static_assert(__builtin_offsetof(UnkAnimCamSample_l0e9324, target) == 0x4b8, "layout");
+static_assert(__builtin_offsetof(UnkAnimCamSample_l0e9324, field_0x510) == 0x510, "layout");
+static_assert(__builtin_offsetof(UnkAnimCamSample_l0e9324, fov_offset) == 0x590, "layout");
 
 static const u64 kTrack = 0xf4061ff25a2163d6ull;
 
@@ -196,7 +197,7 @@ static inline f32 EaseParabolas(f32 t) {
     return 4.0f * t + -2.0f * t * t - 1.0f;
 }
 
-void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
+void fn_71010e9324(UnkAnimCamSample_l0e9324* self) {
     fn_7100764388(reinterpret_cast<UnkPureFollowCameraCtrl*>(self));
     if (self->animation) {
         Vector3 position(0.0f, 0.0f, 0.0f);
@@ -286,7 +287,7 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
         const bool ready = fn_7100219c4c(g_unk_7101d47300);
         if (cutscene && ready && !fn_710106cd50(cutscene))
             fn_710106cf10(cutscene);
-        fn_71010e9c24(self);
+        fn_71010e9c24(reinterpret_cast<UnkAnimCamUpdate_l0e9324*>(self));
     } else if (self->blend_in_time > 0.0f && self->blend_in_time >= self->elapsed) {
         f32 t = 1.0f - self->elapsed / self->blend_in_time;
         switch (self->blend_in_easing) {

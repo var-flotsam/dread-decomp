@@ -20,6 +20,7 @@
 #include "game/UnkTimelineCalls.h"
 #include "base/snd/SoundHandle.h"
 #include "reflected/CCharClassMaintainSPRTrack.h"
+#include "game/UnkHyperBeamEffectHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -31,12 +32,6 @@ bool fn_7100dadf20(UnkEmmyRegistry_b55* registry);
 struct UnkSmAbility_A2_b63;
 void fn_71002f8de4(UnkSmAbility_A2_b63* self, f32 dt);
 void fn_7100306498(void* self, const s32* value);
-
-struct UnkHyperBeamEffectRef;
-struct UnkHyperBeamEffectHandle {
-    UnkHyperBeamEffectRef* ref;
-    s64 serial;
-};
 
 extern u64 g_unk_7101648d48;  // the charge-start timeline key
 extern u64 g_unk_7101648d50;  // the charge-full timeline key

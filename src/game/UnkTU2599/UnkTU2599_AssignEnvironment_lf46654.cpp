@@ -1,5 +1,5 @@
 // Unit 2599 (hint 'CEnvironmentData::SFogTransition'): CEnvironmentData's copy assignment: the id, the settings
-// blocks copied whole, then the twelve transition vectors element by element. The field list as
+// blocks copied whole, then the twelve transition vectors element by element. The field list is as in
 // src/game/CEnvironmentData/CEnvironmentData_Move.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
@@ -255,11 +255,8 @@ static_assert(sizeof(CEnvironmentData) == 0x3a8, "CEnvironmentData layout");
 
 }  // namespace env_assign
 
-// The original returns `dst`; src/clones/clones_05.cpp declares it void.
-void* fn_7100f46654(void* dst, const void* src) {
-    using namespace env_assign;
-    CEnvironmentData* self = static_cast<CEnvironmentData*>(dst);
-    const CEnvironmentData* other = static_cast<const CEnvironmentData*>(src);
+env_assign::CEnvironmentData* fn_7100f46654(env_assign::CEnvironmentData* self,
+                                            const env_assign::CEnvironmentData* other) {
     if (self != other) {
         self->sID = other->sID;
         self->tFog = other->tFog;
