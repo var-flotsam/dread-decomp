@@ -21,6 +21,11 @@ struct LanguageKey_l19c41c {
 
 using LanguageTable_l19c41c = CRntSmallDictionary<LanguageKey_l19c41c, s32>;
 
+static inline void CopyKeys_l19c41c(LanguageKey_l19c41c* to, LanguageKey_l19c41c* const& from, const u32& count) {
+    for (u32 i = 0; i < count; ++i)
+        to[i] = from[i];
+}
+
 // Appends an entry, growing both arrays by the table's step when they are full.
 static inline void Add_l19c41c(LanguageTable_l19c41c& table, const LanguageKey_l19c41c& key, const s32& value) {
     if (table.count == table.capacity) {
@@ -35,8 +40,7 @@ static inline void Add_l19c41c(LanguageTable_l19c41c& table, const LanguageKey_l
                 table.allocator->Free(table.values);
             }
             if (table.keys) {
-                for (u32 i = 0; i < table.count; ++i)
-                    keys[i] = table.keys[i];
+                CopyKeys_l19c41c(keys, table.keys, table.count);
                 table.allocator->Free(table.keys);
             }
             table.values = values;
@@ -50,10 +54,7 @@ static inline void Add_l19c41c(LanguageTable_l19c41c& table, const LanguageKey_l
 }
 
 static inline bool Contains_l19c41c(const LanguageTable_l19c41c& table, const LanguageKey_l19c41c& key) {
-    for (u32 i = 0; i < table.count; ++i)
-        if (table.keys[i] == key)
-            return true;
-    return false;
+    return table.Find(key) != table.End();
 }
 
 s32 fn_710119c41c() {
@@ -73,7 +74,8 @@ s32 fn_710119c41c() {
     Add_l19c41c(table, LanguageKey_l19c41c({"zh-Hans"}), 13);
     Add_l19c41c(table, LanguageKey_l19c41c({"ru"}), 14);
 
-    LanguageKey_l19c41c key(nn::oe::GetDesiredLanguage());
+    const nn::settings::LanguageCode code = nn::oe::GetDesiredLanguage();
+    const LanguageKey_l19c41c key(code);
     s32 language = 0x7fffffff;
     if (Contains_l19c41c(table, key))
         language = *table.Find(key);

@@ -1,15 +1,16 @@
-﻿// Unit 399 (tools/tu_map.py, animtree): the constructor of an animation tree instance from its definition.
+// Unit 399 (tools/tu_map.py, animtree): the constructor of an animation tree instance from its definition.
 // Builds the base and its tables, keeps a reference to the definition, creates the owned object, then walks
 // the definition three times: creates its animated nodes (kept with their ids), its other nodes, and links
 // the nodes its entries pair up; selects the definition's start entry.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/core/CAsset.h"
 #include "base/UnkPairArrays.h"
+#include "base/core/CAsset.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/animtree/AnimTreeInstance.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -20,7 +21,7 @@ struct UnkAnimTreeDef401;
 struct UnkEntry401;
 struct UnkAnimNode399;
 struct UnkEntry399;
-struct UnkNodeOwner_b0249;
+struct UnkAnimTreeResRef;
 struct UnkNode_b0249;
 namespace base::reflection {
 struct ReflectedObjectDestructorFirst;
@@ -96,6 +97,25 @@ struct UnkAnimTreeDef_l2d4920 : base::core::CAsset {
 };
 static_assert(__builtin_offsetof(UnkAnimTreeDef_l2d4920, walks.field_0xa8) == 0x100, "layout");
 
+// A counted reference to the definition.
+struct UnkAnimTreeDefRef_l2d4920 {
+    UnkAnimTreeDef_l2d4920* ptr;
+
+    UnkAnimTreeDefRef_l2d4920(const UnkAnimTreeDefRef_l2d4920& other) : ptr(nullptr) { *this = other; }
+    UnkAnimTreeDefRef_l2d4920& operator=(const UnkAnimTreeDefRef_l2d4920& other) {
+        UnkAnimTreeDef_l2d4920* p = other.ptr;
+        if (ptr != p) {
+            if (p)
+                ++p->ref_count;
+            UnkAnimTreeDef_l2d4920* old = ptr;
+            if (old && --old->ref_count == 0)
+                fn_710001737c(old);
+            ptr = p;
+        }
+        return *this;
+    }
+};
+
 // The nodes by id: two arrays sharing a count.
 struct UnkNodeTable_l2d4920 {
     UnkAnimNode_l2d4920** values;
@@ -112,16 +132,19 @@ struct UnkNodeTable_l2d4920 {
 
     UnkAnimNode_l2d4920** Find(const u64& key) {
         for (u64 i = 0; i != count; ++i) {
-            if (keys[i] == key) {
+            if (keys[i] == key)
                 return &values[i];
-            }
         }
-        return values + count;
+        return End();
     }
+
+    UnkAnimNode_l2d4920** End() { return values + count; }
 
     UnkAnimNode_l2d4920* Get(const u64& key) {
         UnkAnimNode_l2d4920** it = Find(key);
-        return it == values + count ? nullptr : *it;
+        if (it == End())
+            return nullptr;
+        return *it;
     }
 };
 
@@ -143,48 +166,39 @@ struct UnkAnimTree_l2d4920 {
     CRntVector<void*> others;           // 0xa0
     base::UnkPairArrays animated;       // 0xc8: the animated nodes and their ids
     base::UnkPairArrays pair_b;         // 0xf0
-    base::core::CAsset* definition;     // 0x118
+    UnkAnimTreeDefRef_l2d4920 definition;  // 0x118
 };
 static_assert(__builtin_offsetof(UnkAnimTree_l2d4920, definition) == 0x118, "layout");
 
 void fn_71002dba08(UnkNode*);
-void fn_71002d4e50(base::UnkPairArrays* self, u32 capacity, u32 flags);
+void fn_71002d4e50(base::UnkPairArrays* self, u32 reserve, u32 flags);
 void fn_710014b810(UnkOwned_l2d4920* self);
 bool CAnimTreeDef_GetNextNode(UnkAnimTreeDefPtrs401* self, void** out);
 bool CAnimTreeDef_NextControl(UnkAnimTreeDefPtrs401* self, void** out);
 bool CAnimTreeDef_GetNextLink(UnkAnimTreeDef401* self, UnkEntry401** out);
 UnkAnimNode_l2d4920* fn_71002d4f58(UnkAnimTree_l2d4920* self, void* node);
-UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::ReflectedObjectDestructorFirst* def);
+UnkNode_b0249* fn_71002d5070(animtree::AnimTreeInstance* self, base::reflection::ReflectedObjectDestructorFirst* def);
 void fn_71002dfa18(UnkAnimNode399* self, UnkEntry399* entry);
 void fn_71002d51d8(UnkAnimNode399* self, const u64& key);
 
 // Adds a node and its id, growing both arrays by the step when they are full.
-static inline void Add(base::UnkPairArrays& pairs, UnkAnimNode_l2d4920* node, u64 id) {
+inline void Add_l2d4920(base::UnkPairArrays& pairs, UnkAnimNode_l2d4920* node, u64 id) {
     if (pairs.count == pairs.capacity) {
-        u32 capacity = pairs.count + pairs.step;
+        const u32 capacity = pairs.count + pairs.step;
         if (pairs.count < capacity) {
             pairs.Grow(capacity);
             pairs.capacity = capacity;
         }
     }
-    // Elements are copied bitwise, as Grow copies them.
-    __builtin_memcpy(&pairs.values[pairs.count], &id, sizeof(u64));
-    __builtin_memcpy(&pairs.keys[pairs.count], &node, sizeof(u64));
+    pairs.values[pairs.count] = id;
+    pairs.keys[pairs.count] = reinterpret_cast<u64>(node);
     ++pairs.count;
 }
 
-// Takes a reference to `resource` and drops the one `slot` held.
-static inline void Assign(base::core::CAsset*& slot, base::core::CAsset* resource) {
-    if (resource)
-        ++resource->ref_count;
-    if (base::core::CAsset* old = slot) {
-        if (--old->ref_count == 0)
-            fn_710001737c(old);
-    }
-    slot = resource;
-}
-
-void fn_71002d4920(UnkAnimTree_l2d4920* self, UnkAnimTreeDef_l2d4920* const& def) {
+void fn_71002d4920(animtree::AnimTreeInstance* instance, const UnkAnimTreeResRef& res) {
+    // The class's own view has the elements typed otherwise and no constructors for its members.
+    UnkAnimTree_l2d4920* self = reinterpret_cast<UnkAnimTree_l2d4920*>(instance);
+    const UnkAnimTreeDefRef_l2d4920& def = reinterpret_cast<const UnkAnimTreeDefRef_l2d4920&>(res);
     fn_71002dba08(reinterpret_cast<UnkNode*>(self));
     self->vtable = g_unk_7101a21948 + 2;
     self->field_0x28 = 0;
@@ -197,19 +211,18 @@ void fn_71002d4920(UnkAnimTree_l2d4920* self, UnkAnimTreeDef_l2d4920* const& def
     self->field_0x64 = 0;
     self->field_0x68 = 0;
     self->owned = nullptr;
-    u32 node_count = def->walks.nodes.count;
+    u32 node_count = def.ptr->walks.nodes.count;
     new (&self->nodes) UnkNodeTable_l2d4920(0x40);
     fn_71002d5af8(&self->nodes, node_count);
-    u32 other_count = def->walks.others.count;
+    u32 other_count = def.ptr->walks.others.count;
     new (&self->others) CRntVector<void*>(0xf);
     self->others.Reserve(other_count);
-    fn_71002d4e50(&self->animated, def->walks.field_0xa8, 0x40);
-    fn_71002d4e50(&self->pair_b, def->walks.field_0xa8, 0x40);
-    self->definition = nullptr;
-    Assign(self->definition, def);
-    self->field_0x10 = &def->walks;
+    fn_71002d4e50(&self->animated, def.ptr->walks.field_0xa8, 0x40);
+    fn_71002d4e50(&self->pair_b, def.ptr->walks.field_0xa8, 0x40);
+    new (&self->definition) UnkAnimTreeDefRef_l2d4920(def);
+    self->field_0x10 = &def.ptr->walks;
 
-    UnkAnimTreeDef_l2d4920* d = def;
+    UnkAnimTreeDef_l2d4920* d = def.ptr;
     UnkAnimTreeDefPtrs401* walks = reinterpret_cast<UnkAnimTreeDefPtrs401*>(&d->walks);
     UnkOwned_l2d4920* owned = static_cast<UnkOwned_l2d4920*>(fn_7100083b60(0x118));
     fn_710014b810(owned);
@@ -224,13 +237,14 @@ void fn_71002d4920(UnkAnimTree_l2d4920* self, UnkAnimTreeDef_l2d4920* const& def
         UnkAnimNode_l2d4920* node = fn_71002d4f58(self, item);
         if (!fn_7100023d00(reinterpret_cast<const UnkCameraCtrl*>(node), fn_71002d2250()))
             continue;
-        Add(self->animated, node, static_cast<UnkDefNode_l2d4920*>(item)->info->field_0x30);
+        Add_l2d4920(self->animated, node, static_cast<UnkDefNode_l2d4920*>(item)->info->field_0x30);
     }
     d->walks.nodes.End();
 
     d->walks.others.Begin();
-    while (CAnimTreeDef_NextControl(walks, &item))
-        fn_71002d5070(reinterpret_cast<UnkNodeOwner_b0249*>(self), static_cast<base::reflection::ReflectedObjectDestructorFirst*>(item));
+    void* control;
+    while (CAnimTreeDef_NextControl(walks, &control))
+        fn_71002d5070(instance, static_cast<base::reflection::ReflectedObjectDestructorFirst*>(control));
     d->walks.others.End();
 
     d->walks.links.Begin();

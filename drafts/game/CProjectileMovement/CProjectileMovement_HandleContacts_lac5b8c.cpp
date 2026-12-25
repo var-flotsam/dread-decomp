@@ -4,17 +4,21 @@
 // contacts flagged for it that the projectile moves into count. True as soon as a handler reports
 // the projectile done.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/CountedRef.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+using base::math::Vector3;
 using base::reflection::CClass;
 
+struct UnkCastMovement_lac4fcc;
+struct UnkSortedHits_lac4fcc;
 struct UnkProjectileMovement5_b46a3;
 bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileMovement5_b46a3* self, WeakHandle** hit);
 s32 fn_710113912c(void* object);
@@ -64,27 +68,30 @@ struct UnkContactEntity {
     UnkContactShape* shape;  // 0x158
 };
 
-struct UnkContactObject : base::RefCounted {
-    UnkContactEntity* entity;  // 0x10
-};
+// A counted reference to a weak handle.
+struct UnkContactRef {
+    WeakHandle* handle;
 
-struct UnkContactTarget : base::RefCounted {
-    void* target;  // 0x10
-};
-
-// A counted reference: copies take a reference, assignment is out of line.
-struct UnkContactRef : base::CountedRef {
-    UnkContactRef(const UnkContactRef& other) {
-        ptr = nullptr;
-        Set(other.ptr);
+    UnkContactRef(const UnkContactRef& other) : handle(nullptr) { Set(other.handle); }
+    ~UnkContactRef() {
+        WeakHandle* p = handle;
+        if (p && --p->ref_count == 0)
+            p->vf_0x10();
     }
     UnkContactRef& operator=(const UnkContactRef& other) {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    ~UnkContactRef() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->Delete();
+    void Set(WeakHandle* p) {
+        if (handle != p) {
+            if (p)
+                ++p->ref_count;
+            if (WeakHandle* old = handle) {
+                if (--old->ref_count == 0)
+                    old->vf_0x10();
+            }
+            handle = p;
+        }
     }
 };
 
@@ -93,9 +100,9 @@ struct UnkContact {
     UnkContactRef object;  // 0x0
     UnkContactRef source;  // 0x8
     s32 field_0x10;
-    base::math::Vector3 position;  // 0x14
-    base::math::Vector3 field_0x20;
-    base::math::Vector3 normal;  // 0x2c
+    Vector3 position;  // 0x14
+    Vector3 field_0x20;
+    Vector3 normal;  // 0x2c
     u32 field_0x38;
     u32 flags;  // 0x3c
     u32 field_0x40;
@@ -119,25 +126,25 @@ struct UnkContact {
         return *this;
     }
 
-    UnkContactEntity* Entity() const { return static_cast<UnkContactObject*>(object.ptr)->entity; }
-    void* SourceTarget() const { return source.ptr ? static_cast<UnkContactTarget*>(source.ptr)->target : nullptr; }
+    UnkContactEntity* Entity() const { return reinterpret_cast<UnkContactEntity*>(object.handle->target); }
+    void* Source() const { return source.handle ? source.handle->target : nullptr; }
 };
 
-static_assert(sizeof(UnkContact) == 0x48, "UnkContact layout");
+static_assert(sizeof(UnkContact) == 0x48, "layout");
 
-struct __attribute__((packed)) UnkContactList {
+struct UnkContactList {
     u8 pad_0x0[0x8];
     u32 count;
-    UnkContact items[1];  // 0xc
+    u8 storage[32 * sizeof(UnkContact)];  // 0xc
 
-    UnkContact* begin() { return items; }
-    UnkContact* end() { return &items[count]; }
+    UnkContact* begin() { return reinterpret_cast<UnkContact*>(storage); }
+    UnkContact* end() { return begin() + count; }
 };
 
 struct UnkContactListener {
     virtual void vf_0x0();
-    void vf_0x158(u32 id, const base::math::Vector3* position, u32 value, void* extra) {
-        reinterpret_cast<void (*)(UnkContactListener*, u32, const base::math::Vector3*, u32, void*)>(
+    void vf_0x158(u32 id, const Vector3* position, u32 value, void* extra) {
+        reinterpret_cast<void (*)(UnkContactListener*, u32, const Vector3*, u32, void*)>(
             (*reinterpret_cast<void***>(this))[0x158 / 8])(this, id, position, value, extra);
     }
 };
@@ -171,12 +178,6 @@ struct UnkProjectileTarget {
     UnkProjectileTargetInfo* info;  // 0x10
 };
 
-// What the hit handlers are passed along with the contact, by value.
-struct UnkHitArgs {
-    void* field_0x0;
-    void* field_0x8;
-};
-
 struct UnkProjectileMovement_lac5b8c {
     void** vtable;
     u8 pad_0x8[0x28];
@@ -193,23 +194,20 @@ struct UnkProjectileMovement_lac5b8c {
     UnkProjectileSettings* settings;  // 0x5c8
 
     // vtable slots 0x320, 0x328 and 0x330: the hit handlers.
-    bool vf_0x320(UnkContactComponent* tiles, UnkHitArgs args, UnkContact* contact, void* source) {
-        return reinterpret_cast<bool (*)(UnkProjectileMovement_lac5b8c*, UnkContactComponent*, UnkHitArgs, UnkContact*,
-                                         void*)>(vtable[0x320 / 8])(this, tiles, args, contact, source);
+    bool vf_0x320(UnkContactComponent* tiles, const Vector3& from, const Vector3& delta, UnkContact* contact, void* source) {
+        return reinterpret_cast<bool (*)(UnkProjectileMovement_lac5b8c*, UnkContactComponent*, const Vector3&, const Vector3&, UnkContact*,
+                                         void*)>(vtable[0x320 / 8])(this, tiles, from, delta, contact, source);
     }
-    bool vf_0x328(UnkHitArgs args, UnkContact* contact, void* source) {
-        return reinterpret_cast<bool (*)(UnkProjectileMovement_lac5b8c*, UnkHitArgs, UnkContact*, void*)>(
-            vtable[0x328 / 8])(this, args, contact, source);
+    bool vf_0x328(const Vector3& from, const Vector3& delta, UnkContact* contact, void* source) {
+        return reinterpret_cast<bool (*)(UnkProjectileMovement_lac5b8c*, const Vector3&, const Vector3&, UnkContact*, void*)>(
+            vtable[0x328 / 8])(this, from, delta, contact, source);
     }
-    bool vf_0x330(UnkContactActor* actor, UnkHitArgs args, UnkContact* contact, void* source) {
-        return reinterpret_cast<bool (*)(UnkProjectileMovement_lac5b8c*, UnkContactActor*, UnkHitArgs, UnkContact*,
-                                         void*)>(vtable[0x330 / 8])(this, actor, args, contact, source);
+    bool vf_0x330(UnkContactActor* actor, const Vector3& from, const Vector3& delta, UnkContact* contact, void* source) {
+        return reinterpret_cast<bool (*)(UnkProjectileMovement_lac5b8c*, UnkContactActor*, const Vector3&, const Vector3&, UnkContact*,
+                                         void*)>(vtable[0x330 / 8])(this, actor, from, delta, contact, source);
     }
 
-    void Notify(UnkContact* contact, u32 value) {
-        if (listener && listener->listener)
-            listener->listener->vf_0x158(field_0x3fc, &contact->position, value, nullptr);
-    }
+    UnkContactListener* Listener() const { return listener ? listener->listener : nullptr; }
 };
 static_assert(__builtin_offsetof(UnkProjectileMovement_lac5b8c, last_contact) == 0x528, "layout");
 static_assert(__builtin_offsetof(UnkProjectileMovement_lac5b8c, settings) == 0x5c8, "layout");
@@ -228,23 +226,21 @@ static inline bool IsNearZero(f32 v, f32 epsilon) {
     return v - epsilon <= 0.0f && v + epsilon >= 0.0f;
 }
 
-static inline f32 Dot(const base::math::Vector3& a, const base::math::Vector3& b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-
-bool fn_7100ac5b8c(UnkProjectileMovement_lac5b8c* self, UnkContactList* contacts, bool facing, const base::math::Vector3* dir,
-                   UnkHitArgs args) {
+bool fn_7100ac5b8c(UnkCastMovement_lac4fcc* movement, UnkSortedHits_lac4fcc* hits, bool facing, const Vector3& dir,
+                   const Vector3& from, const Vector3& delta) {
+    auto* self = reinterpret_cast<UnkProjectileMovement_lac5b8c*>(movement);
+    auto* contacts = reinterpret_cast<UnkContactList*>(hits);
     bool done = false;
     for (UnkContact* it = contacts->begin(); it != contacts->end(); ++it) {
         UnkContact contact = *it;
-        UnkContactComponent* component = nullptr;
-        bool hit_component = false;
         bool solid = false;
+        UnkContactComponent* component = nullptr;
+        bool has_component = false;
         if (UnkContactEntity* entity = it->Entity()) {
             component = entity->component;
             if (component) {
                 solid = IsA<fn_710085fc44>(component) && component->actor->field_0x230 != nullptr;
-                hit_component = true;
+                has_component = true;
             }
         }
         if (it->Entity()->shape->vf_0x18() == 0x10)
@@ -253,21 +249,20 @@ bool fn_7100ac5b8c(UnkProjectileMovement_lac5b8c* self, UnkContactList* contacts
         if (facing) {
             if (!(it->flags & 0x10))
                 continue;
-            if (!(IsNearZero(dir->x, 1e-5f) && IsNearZero(dir->y, 1e-5f) && IsNearZero(dir->z, 1e-5f)) && !solid) {
-                f32 dot = Dot(*dir, it->normal);
-                if (dot > 0.0f || IsNearZero(dot, 0.001f))
+            if (!(IsNearZero(dir.x, 1e-5f) && IsNearZero(dir.y, 1e-5f) && IsNearZero(dir.z, 1e-5f))) {
+                const f32 dot = Dot(it->normal, dir);
+                if (!solid && (dot > 0.0f || IsNearZero(dot, 0.001f)))
                     continue;
             }
         }
 
-        if (hit_component) {
+        if (has_component) {
             self->last_contact = *it;
             if (UnkContactComponent* collision = CastTo<fn_710085fc44>(component)) {
-                UnkProjectileSettings* settings = self->settings;
-                if (!settings->check_life || !collision->actor->life || !fn_7101161088(collision->actor->life)) {
+                if (!self->settings->check_life || !collision->actor->life || !fn_7101161088(collision->actor->life)) {
                     u32 mask = self->settings->hit_mask;
-                    if (void* kind_source = self->owner->field_0x268) {
-                        switch (fn_710113912c(kind_source)) {
+                    if (void* side = self->owner->field_0x268) {
+                        switch (fn_710113912c(side)) {
                         case 1:
                             mask |= 0x81480;
                             break;
@@ -280,33 +275,35 @@ bool fn_7100ac5b8c(UnkProjectileMovement_lac5b8c* self, UnkContactList* contacts
                         }
                     }
                     if (mask & 0x4000000) {
-                        if (!(it->Entity()->vf_0x58() & 0x800000) && !(it->Entity()->vf_0x58() & 0x40) &&
-                            self->vf_0x330(collision->actor, args, &contact, it->SourceTarget()))
-                            return true;
-                    } else if (CProjectileMovement_CheckDestroyOnImpactSpeedBooster(reinterpret_cast<UnkProjectileMovement5_b46a3*>(self),
-                                             reinterpret_cast<WeakHandle**>(&it->object)) ||
-                               self->vf_0x330(collision->actor, args, &contact, it->SourceTarget())) {
-                        return true;
+                        if (!(it->Entity()->vf_0x58() & 0x800000) && !(it->Entity()->vf_0x58() & 0x40))
+                            done = self->vf_0x330(collision->actor, from, delta, &contact, it->Source());
+                    } else {
+                        done = CProjectileMovement_CheckDestroyOnImpactSpeedBooster(
+                                   reinterpret_cast<UnkProjectileMovement5_b46a3*>(self), &it->object.handle) ||
+                               self->vf_0x330(collision->actor, from, delta, &contact, it->Source());
                     }
                 }
             } else if (UnkContactComponent* tiles = CastTo<fn_7100ca0484>(component)) {
-                done = self->vf_0x320(tiles, args, &contact, it->SourceTarget());
-                self->Notify(&contact, 1);
+                done = self->vf_0x320(tiles, from, delta, &contact, it->Source());
+                if (UnkContactListener* listener = self->Listener())
+                    listener->vf_0x158(self->field_0x3fc, &contact.position, 1, nullptr);
             } else {
                 bool scenario = IsA<fn_710119ea84>(component);
                 UnkContactComponent* pool = CastTo<fn_71008fe62c>(component);
                 bool liquid = pool ? pool->vf_0x210() : false;
                 if (scenario || liquid) {
                     UnkProjectileTarget* target = self->field_0x230;
-                    if (!target || !target->info || !target->info->field_0x1f0 || Dot(*dir, contact.normal) <= 0.9f) {
-                        done = self->vf_0x328(args, &contact, it->SourceTarget());
-                        self->Notify(&contact, (contact.flags & 0x40) ? contact.field_0x40 : 0);
+                    if (!target || !target->info || !target->info->field_0x1f0 || !(Dot(dir, contact.normal) > 0.9f)) {
+                        done = self->vf_0x328(from, delta, &contact, it->Source());
+                        if (UnkContactListener* listener = self->Listener())
+                            listener->vf_0x158(self->field_0x3fc, &contact.position,
+                                               (contact.flags & 0x40) ? contact.field_0x40 : 0, nullptr);
                     }
                 }
             }
         }
         if (done)
-            return true;
+            break;
     }
     return done;
 }

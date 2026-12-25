@@ -90,8 +90,8 @@ static inline bool Interpolate(const UnkGhostAuraTrailPoint_l310164& prev, const
     return false;
 }
 
-static inline bool IsWithin(f32 value, f32 low, f32 high) {
-    return low <= value && high >= value;
+static inline bool IsNear(f32 value, f32 center, f32 epsilon) {
+    return center - epsilon <= value && center + epsilon >= value;
 }
 
 // The position between the point at the cursor, which was just moved, and the one before it.
@@ -117,13 +117,21 @@ static inline bool PositionBeforeCursor(UnkTrailWalker_l3139c0* self, Vector3* o
     UnkGhostAuraTrail_l310164* trail = &self->trail;
     const UnkGhostAuraTrailPoint_l310164& at = trail->data[self->cursor];
     self->field_0x496 = at.field_0x10;
-    if (self->cursor == 0 || IsWithin(at.walked, distance - 0.1f, distance + 0.1f)) {
+    if (self->cursor == 0 || IsNear(at.walked, distance, 0.1f)) {
         *out = at.pos;
         return true;
     }
     const UnkGhostAuraTrailPoint_l310164& prev = At(trail, self->cursor - 1);
     const UnkGhostAuraTrailPoint_l310164& next = At(trail, self->cursor);
     return Interpolate(prev, next, distance, out);
+}
+
+// Moves the cursor to the first point at `distance` or beyond, or past the last one.
+static inline void AdvanceCursor(UnkTrailWalker_l3139c0* self, f32 distance) {
+    while (self->trail.data[self->cursor].walked < distance) {
+        if (++self->cursor >= self->trail.count)
+            return;
+    }
 }
 
 bool fn_71003139c0(UnkGhostAura_b0040* aura, UnkGhostAuraPos_b0040* pos, void* passed_mark, void* mark_pos, f32 time) {
@@ -139,10 +147,8 @@ bool fn_71003139c0(UnkGhostAura_b0040* aura, UnkGhostAuraPos_b0040* pos, void* p
     }
 
     f32 distance = self->speed * time;
-    if (!(distance <= trail->data[self->cursor].walked)) {
-        bool at_end = false;
-        while (!at_end && trail->data[self->cursor].walked < distance)
-            at_end = ++self->cursor >= trail->count;
+    if (!(distance <= At(trail, self->cursor).walked)) {
+        AdvanceCursor(self, distance);
         return PositionBehindCursor(self, out, static_cast<bool*>(passed_mark), static_cast<Vector3*>(mark_pos),
                                     distance);
     }

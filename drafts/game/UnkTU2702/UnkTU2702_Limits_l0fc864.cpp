@@ -70,8 +70,8 @@ struct UnkSelf_l0fc864 {
     u8 pad_0x1384[4];
     base::CountedRef logic_path;  // 0x1388
     u8 pad_0x1390[0x30];
-    f32 start_offset;  // 0x13c0
-    f32 end_offset;    // 0x13c4
+    f32 fPathLeftCut;  // 0x13c0
+    f32 fPathRightCut;    // 0x13c4
 
     // The path's points other than a closing one.
     u32 Open() const {
@@ -99,14 +99,16 @@ struct UnkSelf_l0fc864 {
         u32 n = count - Open();
         if (n == 0)
             return base::math::Vector3(0.0f, 0.0f, 0.0f);
-        UnkSegment2D seg(*reinterpret_cast<const CVector2D*>(&points[n - 1]),
-                         *reinterpret_cast<const CVector2D*>(Open() ? &points[n] : &points[0]));
+        const u32 last = n - 1;
+        const CVector3D* path = points;
+        UnkSegment2D seg(*reinterpret_cast<const CVector2D*>(&path[last]),
+                         *reinterpret_cast<const CVector2D*>(Open() ? &path[n] : &path[0]));
         f32 z = owner->z;
         return base::math::Vector3(seg.end.x, seg.end.y, z);
     }
 };
 static_assert(__builtin_offsetof(UnkSelf_l0fc864, logic_path_state) == 0x1380, "UnkSelf_l0fc864 layout");
-static_assert(__builtin_offsetof(UnkSelf_l0fc864, start_offset) == 0x13c0, "UnkSelf_l0fc864 layout");
+static_assert(__builtin_offsetof(UnkSelf_l0fc864, fPathLeftCut) == 0x13c0, "UnkSelf_l0fc864 layout");
 
 // Scales to unit length through the reciprocal, leaving a zero vector as it is.
 static inline void NormalizeRecip(CVector2D& v) {
@@ -172,9 +174,11 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
         return true;
 
     // Move the start along the path by the start offset.
-    f32 offset = self->start_offset;
-    f32 left = offset;
-    for (u32 i = 0; i < n && !(offset <= 0.0f); i++) {
+    f32 left = self->fPathLeftCut;
+    bool cutting = !(left <= 0.0f);
+    for (u32 i = 0; i < n; i++) {
+        if (!cutting)
+            break;
         UnkSegment2D seg = self->Segment(i);
         f32 length = fn_7100125fbc(&seg);
         if (left > length) {
@@ -184,14 +188,14 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
             CVector2D dir = seg.end - seg.start;
             NormalizeRecip(dir);
             *min = base::math::Vector3(origin.x + left * dir.x, origin.y + left * dir.y, 0.0f);
-            break;
+            cutting = false;
         }
     }
 
     // Move the end back along the path by the end offset.
-    offset = self->end_offset;
-    left = offset;
-    for (u32 i = n - 1; i < n && !(offset <= 0.0f); i--) {
+    left = self->fPathRightCut;
+    cutting = !(left <= 0.0f);
+    for (u32 i = n - 1; (i < n) & cutting; i--) {
         UnkSegment2D seg = self->Segment(i);
         f32 length = fn_7100125fbc(&seg);
         if (left > length) {
@@ -201,7 +205,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
             CVector2D dir = seg.end - seg.start;
             NormalizeRecip(dir);
             *max = base::math::Vector3(origin.x - dir.x * left, origin.y - dir.y * left, 0.0f);
-            break;
+            cutting = false;
         }
     }
     return true;
