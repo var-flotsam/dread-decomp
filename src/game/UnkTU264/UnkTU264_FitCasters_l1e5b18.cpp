@@ -110,6 +110,7 @@ struct UnkFitBounds_l1e5b18 {
     }
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001e5b18(UnkLightOwner_l1e54e4* owner, void* data, Vector3* position, f32* near_dist, f32* far_dist,
                    f32* width, f32* height) {
     UnkFitOwner_l1e5b18* self = reinterpret_cast<UnkFitOwner_l1e5b18*>(owner);

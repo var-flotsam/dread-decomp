@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003041c0,2580,drafts/game/CAbilityEnergyWave/CAbilityEnergyWave_Charge_l3041c0.cpp,registers or order,98.4,10,lanec16,One spot left; 0x7100304624-0x7100304640: the constants of the end-of-charge rumble's description. The origina

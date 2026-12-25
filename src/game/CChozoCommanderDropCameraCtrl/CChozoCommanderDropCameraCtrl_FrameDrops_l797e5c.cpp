@@ -173,6 +173,7 @@ static inline f32 Clamp01(f32 t) {
     return !(t >= 1.0f) ? t : 1.0f;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100797e5c(UnkDropCameraCtrl_l797e5c* self) {
     fn_7100764388(reinterpret_cast<UnkPureFollowCameraCtrl*>(self));
     if (!self->source || !self->source->target)
@@ -195,13 +196,15 @@ void fn_7100797e5c(UnkDropCameraCtrl_l797e5c* self) {
             return;
         if (self->has_prev_box) {
             UnkBox_l797e5c next = box;
-            if (self->prev_box.min.x < next.min.x)
+            const f32 min_x = next.min.x;
+            if (self->prev_box.min.x < min_x)
                 Assign_l797e5c(next.min.x, self->prev_box.min.x);
-            if (self->prev_box.min.y < next.min.y)
+            if (next.min.y > self->prev_box.min.y)
                 Assign_l797e5c(next.min.y, self->prev_box.min.y);
             const Vector3 min_step = next.min - self->prev_box.min;
             const Vector3 max_step = next.max - self->prev_box.max;
-            const f32 min_length = Length(min_step);
+            const f32 min_xy = min_step.x * min_step.x + min_step.y * min_step.y;
+            const f32 min_length = sqrtf(min_step.z * min_step.z + min_xy);
             const f32 max_length = Length(max_step);
             if (min_length > kMaxStep)
                 next.min = self->prev_box.min + Normalized(min_step) * kMaxStep;

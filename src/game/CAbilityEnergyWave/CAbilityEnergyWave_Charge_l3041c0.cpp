@@ -2,7 +2,7 @@
 // runs and the owner may charge, the charge fills over the tunable's time, with the charge timeline keys,
 // the charging sounds, the charging-loop rumble and the end-of-charge rumble; else it is dropped. Then the
 // base update (fn_71002f8de4). Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -211,10 +211,10 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
             desc.path = s_endCharge;
             desc.field_0x30 = 0.5f;
             desc.field_0x3c = 1.0f;
-            desc.field_0x40 = true;
             desc.field_0x10 = 0;
             desc.field_0x20[2] = 1.0f;
             desc.field_0x20[3] = 1.0f;
+            desc.field_0x40 = true;
             desc.field_0x20[0] = 5000.0f;
             desc.field_0x20[1] = 500.0f;
             fn_7100d7c614(reinterpret_cast<UnkActor*>(owner), reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc),
@@ -235,11 +235,11 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
                 desc.path = s_chargingLoop;
                 desc.field_0x30 = 0.5f;
                 desc.field_0x3c = 1.0f;
-                desc.field_0x40 = true;
-                desc.field_0x41 = false;
                 desc.field_0x10 = 0;
                 desc.field_0x20[2] = 0.6f;
                 desc.field_0x20[3] = 1.0f;
+                desc.field_0x40 = true;
+                desc.field_0x41 = false;
                 desc.field_0x20[0] = 0.0f;
                 desc.field_0x20[1] = 1.0f;
                 UnkHyperBeamEffectHandle rumble =

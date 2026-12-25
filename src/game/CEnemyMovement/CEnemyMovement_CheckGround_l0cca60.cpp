@@ -235,8 +235,9 @@ static inline Vector3 MovedAlong(const Vector3& point, const Vector3& dir, f32 d
     return Vector3(point.x + distance * dir.x, point.y + distance * dir.y, point.z + distance * dir.z);
 }
 
-static const u64 kCanFallTrack = 0xf4061ff25a2163d6;
+static const u64 kTrack = 0xf4061ff25a2163d6;
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
     UnkGroundHit_l0cca60 hit;
     Vector3 dir(0.0f, -1.0f, 0.0f);
@@ -246,11 +247,11 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
     if (self->InState4()) {
         UnkAnimationComponent* animation = self->actor->animation;
         auto* track =
-            animation ? static_cast<UnkGroundTrack_l0cca60*>(fn_7101177d2c(animation, kCanFallTrack)) : nullptr;
+            animation ? static_cast<UnkGroundTrack_l0cca60*>(fn_7101177d2c(animation, kTrack)) : nullptr;
         if (track) {
             u32 fall = 1;
             bool can_fall = fn_710117b348(animation, CCharClassCanFallTrack::refl_GetClass());
-            f32 time = fn_7101177f58(self->actor->animation, kCanFallTrack);
+            f32 time = fn_7101177f58(self->actor->animation, kTrack);
             if (can_fall || time < track->length * 0.5f) {
                 UnkLink_l0cca60 link;
                 self->ActiveLinkState()->GetLink(link);

@@ -20,6 +20,7 @@ static inline UnkPathSlot* NextSlot(UnkFileDevice* self) {
     return slot;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100089754(UnkFileDevice* self, const CFilePathStrId* path, bool a, u32 b, const UnkFileRequestArgs* args) {
     fn_710006691c(&self->mutex);
     UnkPathSlot* slot = NextSlot(self);

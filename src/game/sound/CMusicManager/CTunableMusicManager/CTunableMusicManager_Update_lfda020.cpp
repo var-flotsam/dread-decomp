@@ -16,10 +16,10 @@
 
 using base::snd::SoundHandle;
 
-struct UnkMusicManager_b49;
 struct UnkEmitterList_b0188;
 
-void fn_7100fd613c(UnkMusicManager_b49* self, u32 track, bool value);
+struct UnkMusicSlots_b0019;
+void fn_7100fd613c(UnkMusicSlots_b0019* self, u32 index, bool immediate);
 void fn_7100108a7c(UnkSoundMgr* self, u32 kind, UnkEmitterList_b0188* out);
 
 typedef base::UnkUpdatedStateMachine<base::UnkUpdatedState, 7, 0x7fffffff> UnkMusicStates_lfda020;
@@ -126,7 +126,7 @@ void fn_7100fda020(UnkTunableMusicManager_lfda020* self, f32 dt) {
             on_restart(Text(GrownPathAt(&entry.paths, 0)));
         ClearPaths(entry.paths);
         entry.state = 0;
-        fn_7100fd613c(reinterpret_cast<UnkMusicManager_b49*>(self), i, !entry.keep);
+        fn_7100fd613c(reinterpret_cast<UnkMusicSlots_b0019*>(self), i, !entry.keep);
     }
 
     UnkSoundList_lfda020 sounds;

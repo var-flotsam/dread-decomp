@@ -99,6 +99,7 @@ static inline bool SamePath(const UnkPathRecord_b0019& a, const UnkPathRecord_b0
     return a.id.data == b.id.data;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100fd7c3c(UnkMgr_0xf18* manager, u32 index, UnkRequest_7100fd16ec* request, f32 time, UnkMask kind,
                    UnkMask mask) {
     UnkMusicMgr_lfd7c3c* self = reinterpret_cast<UnkMusicMgr_lfd7c3c*>(manager);

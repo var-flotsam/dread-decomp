@@ -191,7 +191,7 @@ static inline void RequestState(UnkAnimated_l0c8694* self, UnkAnimMachine_l0c869
     machine->pending = static_cast<u32>(state);
     if (!machine->busy && machine->pending <= 6) {
         SwitchState(self, machine->pending);
-        machine->pending = 0x7fffffff;
+        self->machine.pending = 0x7fffffff;
     }
 }
 

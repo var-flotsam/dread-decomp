@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001e5b18,2472,drafts/game/UnkTU264/UnkTU264_FitCasters_l1e5b18.cpp,registers or order,92.2,48,lanec16,order only; 48 instructions in two places; the draft is attempt 4 (the later attempts were worse). Same 618 in

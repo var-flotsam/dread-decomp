@@ -107,6 +107,7 @@ static inline f32 Largest_l1eb0c0(const Vector3& v) {
     return largest < v.z ? v.z : largest;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71001eb0c0(UnkPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object, Transform* xform, bool add, s32 kind,
                    UnkPoolEntry_l1eb0c0** out) {
     if (!self->disabled && self->slotCount < kPoolSize_l1eb0c0) {

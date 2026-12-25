@@ -1,6 +1,6 @@
 // CHyperBeamGun unit: arms the gun. Releases a charged shot that is held; unless one is held still, sends the owner's
-// animation the action fitting its current one, sets a timeline value, scales a part of the effects component by the charge and restarts the
-// two sounds. Then looks the current fire action track up. Names and layouts are placeholders.
+// animation the action fitting its current one, sets a timeline value, scales a part of the effects component by the
+// charge and restarts the two sounds. Then looks the current fire action track up. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
