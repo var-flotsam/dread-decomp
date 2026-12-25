@@ -752,7 +752,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100f047c8,a3:c4a55e28d2a7b0c2522de20135bd23dd,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas,walk,pass
 0x7100f0588c,a3:a46ac6f4feeeefcfe924ad19d6e89541,tested,13,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor,,
 0x7100f0644c,a3:9fb01ff8b1443b5d782e7514095065af,tested,13,tested (symbolic proof refused: indirect jump: +0xe0 br),,
-0x7100f0bf10,a3:580a4646f59253ca5eea79fe956db453,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100f0c14c,a3:5d595252d6ff8305272bb96398d37d31,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100f16e10,a3:09afcbf60f9351262bc412b804a41b02,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100f5d270,a3:fb1703389ffc860af43038418d2a5072,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass

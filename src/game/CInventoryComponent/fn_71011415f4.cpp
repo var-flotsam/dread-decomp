@@ -71,10 +71,6 @@ struct UnkComponent_71011415f4 {
 };
 
 extern CStrId g_unk_7172a09370 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093a8 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093b0 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093b8 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a093c0 __attribute__((visibility("hidden")));
 
 static inline CBlackboard* Table() {
     return &g_unk_7101d47310->field_0x968;

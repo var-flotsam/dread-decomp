@@ -13,6 +13,7 @@
 #include "game/UnkTU358.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
+#include "game/InitNavQueryFromActor.h"
 
 using base::math::CVector2D;
 
@@ -23,24 +24,15 @@ struct UnkTU356Node;
 struct UnkTU356Search;
 struct UnkUnit357Object;
 
-// The search node's functions (its constructor; the cell, side, kind and position; the costs of a step).
-void fn_71002871cc(UnkNavPathNode* self);
-void fn_7100287298(UnkNavPathNode* self, UnkNavMesh* mesh, u16 cell, u8 side, u32 kind, const UnkNavPathPoint* pos);
 void fn_7100286298(UnkNavMeshQueryState* self, UnkNavPathNode* node, const CVector2D* from, const CVector2D* to);
 
-bool fn_71002847a4(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent,
-                   const UnkObject_0x100* data, u32* result);
-u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node);
-u32 fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node);
 // The point a path crosses a cell side at.
-UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
 
 struct UnkSize2f {
     f32 x, y;
     UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
     UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
 };
-UnkSize2f fn_7100286a0c(UnkUnit357Object* self, u32 arg);
 
 // A node's payload: copied with fn_71002b58c0, destroyed by the node's destructor.
 struct UnkNavNodeData_l283970 {
@@ -138,9 +130,11 @@ static inline UnkNavNode_l283970* NewNode_l283970(UnkNavMeshQueryState* self) {
 // Opens a node reached from the start.
 static inline void OpenNext_l283970(UnkNavMeshQueryState* self, UnkNavNode_l283970* node, UnkNavNode_l283970* parent) {
     node->parent = parent;
-    UnkNavPathPoint from(reinterpret_cast<const UnkNavPathPoint&>(StartOf_l283970(self).point));
-    fn_7100286298(self, node->Node(), reinterpret_cast<const CVector2D*>(&from),
-                  reinterpret_cast<const CVector2D*>(&node->pos));
+    {
+        UnkNavPathPoint from(reinterpret_cast<const UnkNavPathPoint&>(StartOf_l283970(self).point));
+        fn_7100286298(self, node->Node(), reinterpret_cast<const CVector2D*>(&from),
+                      reinterpret_cast<const CVector2D*>(&node->pos));
+    }
     Open_l283970(self).PushBack(node);
     std::push_heap(Open_l283970(self).begin(), Open_l283970(self).end(), IsCostlier_l283970);
 }
@@ -151,7 +145,36 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
         return;
     const UnkNavStart_l283970& start = StartOf_l283970(self);
     UnkUnit357Object* sizer = reinterpret_cast<UnkUnit357Object*>(self->field_0x5dc20);
-    if (start.side != 0xff) {
+    if (start.side == 0xff) {
+        UnkNavNode_l283970* node = NewNode_l283970(self);
+        node->Init(self->mesh, start.cell, 0xff, 1, UnkNavPathPoint(reinterpret_cast<const UnkNavPathPoint&>(start.point)));
+        {
+            CVector2D from = CopyOf_l283970(start.point);
+            CVector2D to = CopyOf_l283970(start.point);
+            fn_7100286298(self, node->Node(), &from, &to);
+        }
+        Closed_l283970(self).PushBack(node);
+
+        UnkNavMeshCell* cell = fn_710027a328(mesh, start.cell);
+        for (u8 side = 0; side < cell->field_0x10; ++side) {
+            UnkNavMeshEdge* edge = fn_71002afbe4(cell, &side);
+            if (!fn_71002afcd8(cell, edge, self->cell_flags))
+                continue;
+            if (u32 result = 0; fn_71002847a4(self, edge->field_0x2, edge->pad_0x4[0], node->Node(), nullptr, &result)) {
+                // The side's ends go unused.
+                UnkNavMeshSidePair ends = fn_71002afe60(cell, &side);
+                CNavMesh_GetVertex(mesh, ends.a);
+                CNavMesh_GetVertex(mesh, ends.b);
+                UnkNavNode_l283970* next = NewNode_l283970(self);
+                next->Init(self->mesh, edge->field_0x2, edge->pad_0x4[0], 1,
+                           reinterpret_cast<const UnkNavPathPoint&>(
+                               static_cast<const UnkPoint_l284cac&>(
+                                   fn_71002860bc(self, edge->field_0x2, edge->pad_0x4[0]))));
+                OpenNext_l283970(self, next, node);
+            }
+        }
+        fn_7100283204(reinterpret_cast<UnkNavSearchState*>(self), reinterpret_cast<UnkNavNodeHead*>(node));
+    } else {
         UnkNavNode_l283970* node = NewNode_l283970(self);
         node->Init(self->mesh, start.cell, start.side, 2, UnkNavPathPoint(reinterpret_cast<const UnkNavPathPoint&>(start.point)));
         {
@@ -190,34 +213,5 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
         }
         fn_7100283204(reinterpret_cast<UnkNavSearchState*>(self), reinterpret_cast<UnkNavNodeHead*>(node));
         fn_71002842e4(reinterpret_cast<UnkTU356Search*>(self), reinterpret_cast<UnkTU356Node*>(node));
-    } else {
-        UnkNavNode_l283970* node = NewNode_l283970(self);
-        node->Init(self->mesh, start.cell, 0xff, 1, UnkNavPathPoint(reinterpret_cast<const UnkNavPathPoint&>(start.point)));
-        {
-            CVector2D from = CopyOf_l283970(start.point);
-            CVector2D to = CopyOf_l283970(start.point);
-            fn_7100286298(self, node->Node(), &from, &to);
-        }
-        Closed_l283970(self).PushBack(node);
-
-        UnkNavMeshCell* cell = fn_710027a328(mesh, start.cell);
-        for (u8 side = 0; side < cell->field_0x10; ++side) {
-            UnkNavMeshEdge* edge = fn_71002afbe4(cell, &side);
-            if (!fn_71002afcd8(cell, edge, self->cell_flags))
-                continue;
-            if (u32 result = 0; fn_71002847a4(self, edge->field_0x2, edge->pad_0x4[0], node->Node(), nullptr, &result)) {
-                // The side's ends go unused.
-                UnkNavMeshSidePair ends = fn_71002afe60(cell, &side);
-                CNavMesh_GetVertex(mesh, ends.a);
-                CNavMesh_GetVertex(mesh, ends.b);
-                UnkNavNode_l283970* next = NewNode_l283970(self);
-                next->Init(self->mesh, edge->field_0x2, edge->pad_0x4[0], 1,
-                           reinterpret_cast<const UnkNavPathPoint&>(
-                               static_cast<const UnkPoint_l284cac&>(
-                                   fn_71002860bc(self, edge->field_0x2, edge->pad_0x4[0]))));
-                OpenNext_l283970(self, next, node);
-            }
-        }
-        fn_7100283204(reinterpret_cast<UnkNavSearchState*>(self), reinterpret_cast<UnkNavNodeHead*>(node));
     }
 }

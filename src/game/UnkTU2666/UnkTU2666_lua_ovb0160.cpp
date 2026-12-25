@@ -659,7 +659,7 @@ s32 SwitchSpaceJump(lua_State*) {
     if (player && player->inventory) {
         UnkInventory* inventory = player->inventory;
         bool has = fn_71011428bc(inventory, GetQualifiedId_b0160(g_unk_717275a958));
-        fn_7101142a28(inventory, GetQualifiedId_b0160(g_unk_717275a958), true, true, true, has ? 0.0f : 1.0f, 0.0f);
+        fn_7101142a28(inventory, GetQualifiedId_b0160(g_unk_717275a958), has ? 0.0f : 1.0f, true, true, true, 0.0f);
     }
     return 0;
 }

@@ -77,7 +77,7 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
 
     if (self->owner && self->owner->inventory) {
         f32 left = fn_7101142928(self->owner->inventory, self->ammo) - 1.0f;
-        fn_7101142a28(self->owner->inventory, self->ammo, true, true, true, left, 0.0f);
+        fn_7101142a28(self->owner->inventory, self->ammo, left, true, true, true, 0.0f);
     }
 
     auto* movement =
