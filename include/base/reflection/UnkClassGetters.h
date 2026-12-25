@@ -8,6 +8,7 @@
 // DREAD_REFL_CLASS_GETTER in base/reflection/CClass.h). Hand-written sources include this instead
 // of declaring the getters they call. CClass is only forward-declared here, so including this is
 // cheap; include "base/reflection/CClass.h" to use the descriptor's members.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 namespace base::reflection {
 class CClass;
@@ -23,6 +24,7 @@ const base::reflection::CClass* fn_7100011a64();  // base::animation::ISkeletalP
 const base::reflection::CClass* fn_7100011e08();  // base::animation::ISkeletonTransformer::refl_GetClass
 const base::reflection::CClass* fn_71000131a8();  // base::animation::CSkeletalAnimation::refl_GetClass
 const base::reflection::CClass* fn_7100016894();  // base::core::CAsset::refl_GetClass
+const base::reflection::CClass* fn_7100023464();  // base::core::CBaseObject::refl_GetClass
 const base::reflection::CClass* fn_7100029a50();  // base::curves::CCurveResource::refl_GetClass
 const base::reflection::CClass* fn_710002da04();  // base::file::nx::CDeviceNX::refl_GetClass
 const base::reflection::CClass* fn_710006ad5c();  // base::global::timeline::CTrack::refl_GetClass
@@ -144,26 +146,13 @@ const base::reflection::CClass* fn_7100400d04();  // CCharClassCentralUnitCannon
 const base::reflection::CClass* fn_71004030f4();  // CCentralUnitAIComponent::refl_GetClass
 const base::reflection::CClass* fn_7100408b2c();  // CCharClassAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004186ec();  // CCharClassBossAIComponent::refl_GetClass
-const base::reflection::CClass* fn_7100424844();  // CChozoCommanderAirAttack::refl_GetClass
-const base::reflection::CClass* fn_7100424de4();  // CChozoCommanderAirChargeAttack::refl_GetClass
 const base::reflection::CClass* fn_7100426484();  // CChozoCommanderAttack::refl_GetClass
-const base::reflection::CClass* fn_7100427814();  // CChozoCommanderAuraScratchAttack::refl_GetClass
-const base::reflection::CClass* fn_71004284bc();  // CChozoCommanderBeamBurstAttack::refl_GetClass
-const base::reflection::CClass* fn_710042a8cc();  // CChozoCommanderEnergyShardsAttack::refl_GetClass
 const base::reflection::CClass* fn_710042b82c();  // CChozoCommanderGroundAttack::refl_GetClass
-const base::reflection::CClass* fn_710042bee4();  // CChozoCommanderHyperDashAttack::refl_GetClass
-const base::reflection::CClass* fn_710042c6b4();  // CChozoCommanderHypersparkAttack::refl_GetClass
 const base::reflection::CClass* fn_710042e3d4();  // CChozoCommanderKiCounterAttack::refl_GetClass
 const base::reflection::CClass* fn_710042fea8();  // CChozoCommanderKiGrabAttack::refl_GetClass
 const base::reflection::CClass* fn_7100434e98();  // CChozoCommanderKiStrikeAttack::refl_GetClass
-const base::reflection::CClass* fn_710043720c();  // CChozoCommanderLandingSlamAttack::refl_GetClass
-const base::reflection::CClass* fn_7100438724();  // CChozoCommanderPowerPulseAttack::refl_GetClass
-const base::reflection::CClass* fn_710043a0bc();  // CChozoCommanderSentenceSphereAttack::refl_GetClass
-const base::reflection::CClass* fn_710043b364();  // CChozoCommanderTriComboAttack::refl_GetClass
 const base::reflection::CClass* fn_710043d5e8();  // CChozoCommanderUltimateGrabAttack::refl_GetClass
 const base::reflection::CClass* fn_710043d868();  // CChozoCommanderUltimateGrabAttack::CTunableCommanderUltimateGrab::refl_GetClass
-const base::reflection::CClass* fn_7100443840();  // CChozoCommanderZeroLaserAttack::refl_GetClass
-const base::reflection::CClass* fn_7100445ef4();  // CChozoCommanderZeroLaserBaseAttack::refl_GetClass
 const base::reflection::CClass* fn_7100446454();  // CChozoCommanderZeroLaserGroundedAttack::refl_GetClass
 const base::reflection::CClass* fn_710044d0c0();  // CCharClassChozoCommanderAIComponent::refl_GetClass
 const base::reflection::CClass* fn_710044e708();  // CChozoCommanderAIComponent::refl_GetClass
@@ -176,6 +165,7 @@ const base::reflection::CClass* fn_710045e2dc();  // CCharClassChozoRobotSoldier
 const base::reflection::CClass* fn_710045eb2c();  // CCharClassChozoRobotSoldierCannonShotAttack::refl_GetClass
 const base::reflection::CClass* fn_710046d9e0();  // CCharClassChozoRobotSoldierAIComponent::refl_GetClass
 const base::reflection::CClass* fn_710046ea2c();  // CChozoRobotSoldierAIComponent::refl_GetClass
+const base::reflection::CClass* fn_71004789e4();  // CCharClassChozoRobotSoldierBeamMovementComponent::refl_GetClass
 const base::reflection::CClass* fn_7100478eb4();  // CChozoRobotSoldierBeamMovementComponent::refl_GetClass
 const base::reflection::CClass* fn_710047a224();  // CChozoWarriorEliteAIComponent::refl_GetClass
 const base::reflection::CClass* fn_710047aa94();  // CChozoWarriorXEliteAIComponent::refl_GetClass
@@ -204,6 +194,7 @@ const base::reflection::CClass* fn_71004d94cc();  // CCoreXAIComponent::refl_Get
 const base::reflection::CClass* fn_71004db91c();  // CCharClassDaivoSpitAttack::refl_GetClass
 const base::reflection::CClass* fn_71004dec74();  // CDaivoAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004e6770();  // CCharClassDredhedAIComponent::refl_GetClass
+const base::reflection::CClass* fn_71004e7354();  // CDredhedAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004eb2d0();  // CCharClassDropterAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004f00b4();  // CEmmyCaveAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004f275c();  // CEmmyForestAIComponent::refl_GetClass
@@ -211,6 +202,7 @@ const base::reflection::CClass* fn_71004f6ddc();  // CEmmyLabAIComponent::refl_G
 const base::reflection::CClass* fn_71004f904c();  // CEmmyMagmaAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004fa488();  // CEmmyProtoAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71004fe8ec();  // CEmmySancAIComponent::refl_GetClass
+const base::reflection::CClass* fn_7100501ea8();  // CCharClassEmmyWaveMovementComponent::refl_GetClass
 const base::reflection::CClass* fn_71005022a4();  // CEmmyWaveMovementComponent::refl_GetClass
 const base::reflection::CClass* fn_710050418c();  // CEmmyShipyardAIComponent::refl_GetClass
 const base::reflection::CClass* fn_7100504d60();  // CEmmyGrabSamusAttack::refl_GetClass
@@ -271,15 +263,6 @@ const base::reflection::CClass* fn_71005df894();  // CCharClassKraidBouncingCrea
 const base::reflection::CClass* fn_71005e742c();  // CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_GetClass
 const base::reflection::CClass* fn_71005e82b4();  // CKraidSpinningNailsDef::refl_GetClass
 const base::reflection::CClass* fn_71005ea79c();  // CCharClassKraidSpinningNailsAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f0f6c();  // CKraidAcidBlobsAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f1d04();  // CKraidAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f2364();  // CKraidBackSlapAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f29c4();  // CKraidBouncingCreaturesAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f3f44();  // CKraidFierceSwipeAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f4dfc();  // CKraidFlyingSpikesAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f597c();  // CKraidShockerSplashAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f6364();  // CKraidSpinningNailsAttack::refl_GetClass
-const base::reflection::CClass* fn_71005f7a4c();  // CKraidTripleFlyingSpikesAttack::refl_GetClass
 const base::reflection::CClass* fn_71005f9734();  // CCharClassKraidAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71005fac74();  // CKraidAIComponent::refl_GetClass
 const base::reflection::CClass* fn_71006023c0();  // CCharClassKraidAcidBlobsMovementComponent::refl_GetClass
@@ -333,14 +316,7 @@ const base::reflection::CClass* fn_71006767d0();  // CCharClassSabotoruAICompone
 const base::reflection::CClass* fn_7100676c10();  // CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent::refl_GetClass
 const base::reflection::CClass* fn_7100677dd4();  // CSabotoruAIComponent::refl_GetClass
 const base::reflection::CClass* fn_710068629c();  // CScorpiusAttack::refl_GetClass
-const base::reflection::CClass* fn_7100686c44();  // CScorpiusDefensiveSpikeBallPrickAttack::refl_GetClass
-const base::reflection::CClass* fn_7100687ab4();  // CScorpiusDraggedBallPrickAttack::refl_GetClass
-const base::reflection::CClass* fn_71006880fc();  // CScorpiusMovingPoisonousGasAttack::refl_GetClass
-const base::reflection::CClass* fn_7100689804();  // CScorpiusPoisonousGasAttack::refl_GetClass
 const base::reflection::CClass* fn_710068aaf4();  // CScorpiusPoisonousSpitAttack::refl_GetClass
-const base::reflection::CClass* fn_710068b574();  // CScorpiusSpikeBallPrickAttack::refl_GetClass
-const base::reflection::CClass* fn_710068bf74();  // CScorpiusTailSmashAttack::refl_GetClass
-const base::reflection::CClass* fn_710068c5a4();  // CScorpiusWhiplashAttack::refl_GetClass
 const base::reflection::CClass* fn_710068e010();  // CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent::refl_GetClass
 const base::reflection::CClass* fn_710068f63c();  // CCharClassScorpiusAIComponent::refl_GetClass
 const base::reflection::CClass* fn_7100690c74();  // CScorpiusAIComponent::refl_GetClass
@@ -453,47 +429,27 @@ const base::reflection::CClass* fn_710081777c();  // CGrappleBeamComponent::refl
 const base::reflection::CClass* fn_7100821fbc();  // CGrapplePointComponent::refl_GetClass
 const base::reflection::CClass* fn_7100824134();  // CHangableGrappleMagnetSlidingBlockComponent::refl_GetClass
 const base::reflection::CClass* fn_71008259c4();  // CActionSwitcherOnPullGrapplePointComponent::refl_GetClass
+const base::reflection::CClass* fn_7100827db4();  // CCharClassAIGrapplePointComponent::refl_GetClass
 const base::reflection::CClass* fn_710082c6ac();  // CPullableGrapplePointComponent::refl_GetClass
 const base::reflection::CClass* fn_710082d5b8();  // CPullOffGrapplePointComponent::refl_GetClass
 const base::reflection::CClass* fn_710082f310();  // CSwingableGrapplePointComponent::refl_GetClass
 const base::reflection::CClass* fn_710082f814();  // CBeamGun::refl_GetClass
 const base::reflection::CClass* fn_710082ff24();  // CBombGun::refl_GetClass
-const base::reflection::CClass* fn_71008301a4();  // CBombGun::CTunableBomb::refl_GetClass
 const base::reflection::CClass* fn_7100832034();  // CGrappleBeamGun::refl_GetClass
 const base::reflection::CClass* fn_71008329cc();  // CGrappleBeamGun::CTunableGrappleBeamGun::refl_GetClass
-const base::reflection::CClass* fn_7100834640();  // CGun::CTunableGun::refl_GetClass
 const base::reflection::CClass* fn_71008351ac();  // CGun::refl_GetClass
 const base::reflection::CClass* fn_7100838154();  // CGunComponent::refl_GetClass
 const base::reflection::CClass* fn_71008424e8();  // CHyperBeamGun::refl_GetClass
-const base::reflection::CClass* fn_7100842744();  // CHyperBeamGun::CTunableHyperBeam::refl_GetClass
-const base::reflection::CClass* fn_71008495a8();  // CIceMissileGun::refl_GetClass
-const base::reflection::CClass* fn_7100849804();  // CIceMissileGun::CTunableIceMissile::refl_GetClass
 const base::reflection::CClass* fn_710084a264();  // CLineBombGun::refl_GetClass
-const base::reflection::CClass* fn_710084a4e4();  // CLineBombGun::CTunableLineBomb::refl_GetClass
 const base::reflection::CClass* fn_710084bb24();  // CLockOnMissileGun::refl_GetClass
-const base::reflection::CClass* fn_710084bd80();  // CLockOnMissileGun::CTunableLockOnMissile::refl_GetClass
 const base::reflection::CClass* fn_710084de80();  // CMissileBaseGun::refl_GetClass
-const base::reflection::CClass* fn_710084e0dc();  // CMissileBaseGun::CTunableSPR::refl_GetClass
 const base::reflection::CClass* fn_710084fd8c();  // CMissileGun::refl_GetClass
-const base::reflection::CClass* fn_710084ffe8();  // CMissileGun::CTunableMissile::refl_GetClass
-const base::reflection::CClass* fn_7100850d34();  // CPlasmaBeamGun::refl_GetClass
-const base::reflection::CClass* fn_7100850fb4();  // CPlasmaBeamGun::CTunablePlasmaBeam::refl_GetClass
-const base::reflection::CClass* fn_7100852928();  // CPowerBeamGun::refl_GetClass
-const base::reflection::CClass* fn_7100852ba8();  // CPowerBeamGun::CTunablePowerBeam::refl_GetClass
 const base::reflection::CClass* fn_71008556fc();  // CPowerBombGun::refl_GetClass
-const base::reflection::CClass* fn_710085597c();  // CPowerBombGun::CTunablePowerBomb::refl_GetClass
 const base::reflection::CClass* fn_71008570a4();  // CPrimaryGun::refl_GetClass
 const base::reflection::CClass* fn_7100857564();  // CSamusGunComponent::refl_GetClass
 const base::reflection::CClass* fn_710085c56c();  // CSecondaryGun::refl_GetClass
-const base::reflection::CClass* fn_710085ced0();  // CSPBGun::refl_GetClass
-const base::reflection::CClass* fn_710085d150();  // CSPBGun::CTunableSPB::refl_GetClass
-const base::reflection::CClass* fn_710085ef4c();  // CSuperMissileGun::refl_GetClass
-const base::reflection::CClass* fn_710085f1a8();  // CSuperMissileGun::CTunableSuperMissile::refl_GetClass
 const base::reflection::CClass* fn_710085fc44();  // CCollisionComponent::refl_GetClass
 const base::reflection::CClass* fn_7100866e88();  // CWaveBeamGun::refl_GetClass
-const base::reflection::CClass* fn_7100867108();  // CWaveBeamGun::CTunableWaveBeam::refl_GetClass
-const base::reflection::CClass* fn_7100868268();  // CWideBeamGun::refl_GetClass
-const base::reflection::CClass* fn_71008684e8();  // CWideBeamGun::CTunableWideBeam::refl_GetClass
 const base::reflection::CClass* fn_710086e570();  // CHydrogigaGrabCameraCtrl::refl_GetClass
 const base::reflection::CClass* fn_7100870440();  // CInputComponent::refl_GetClass
 const base::reflection::CClass* fn_7100877c0c();  // CCharClassActivatableComponent::refl_GetClass
@@ -602,7 +558,6 @@ const base::reflection::CClass* fn_7100a4aaac();  // CDamageTriggerComponent::re
 const base::reflection::CClass* fn_7100a4b7c8();  // CColliderTriggerComponent::refl_GetClass
 const base::reflection::CClass* fn_7100a4d198();  // CEmmyStateOverrideLogicAction::refl_GetClass
 const base::reflection::CClass* fn_7100a4eabc();  // CForbiddenEdgesLogicAction::refl_GetClass
-const base::reflection::CClass* fn_7100a4ffb4();  // CLuaCallsLogicAction::refl_GetClass
 const base::reflection::CClass* fn_7100a50bb0();  // CPerceptionModifierLogicAction::refl_GetClass
 const base::reflection::CClass* fn_7100a51fd4();  // CSPBTutoLogicAction::refl_GetClass
 const base::reflection::CClass* fn_7100a54724();  // CTriggerLogicAction::refl_GetClass
@@ -678,13 +633,16 @@ const base::reflection::CClass* fn_7100b65dc0();  // GUI::CSamusMenuComposition:
 const base::reflection::CClass* fn_7100b79b74();  // GUI::CSlotInfoComposition::refl_GetClass
 const base::reflection::CClass* fn_7100b7bc24();  // GUI::CSlotOptionsComposition::refl_GetClass
 const base::reflection::CClass* fn_7100b7c7d4();  // GUI::CSlotSelectedComposition::refl_GetClass
+const base::reflection::CClass* fn_7100b84da8();  // GUI::CSubtitleComposition::refl_GetClass
 const base::reflection::CClass* fn_7100b8559c();  // GUI::CText::refl_GetClass
+const base::reflection::CClass* fn_7100b88a6c();  // GUI::CTutorialComposition::refl_GetClass
 const base::reflection::CClass* fn_7100b8bbf4();  // CActionSet::refl_GetClass
 const base::reflection::CClass* fn_7100b8ebb8();  // CAIAction::refl_GetClass
 const base::reflection::CClass* fn_7100b8f4e8();  // CAIAimAction::refl_GetClass
 const base::reflection::CClass* fn_7100b90318();  // CAIAimAngToFrameAction::refl_GetClass
 const base::reflection::CClass* fn_7100bce0e4();  // CharClassSakaiModifyShieldEvent::refl_GetClass
 const base::reflection::CClass* fn_7100bdba8c();  // CCharClassSetRelativeCameraAnimationCoolShinesparkEvent::refl_GetClass
+const base::reflection::CClass* fn_7100bef52c();  // CCharClassActiveMeleeIgnorePeacefulEnemyTrack::refl_GetClass
 const base::reflection::CClass* fn_7100befa38();  // CCharClassActiveRumbleOnMagnetSurfaceTrack::refl_GetClass
 const base::reflection::CClass* fn_7100beff48();  // CCharClassAddWeaponTimelineSuffixTrack::refl_GetClass
 const base::reflection::CClass* fn_7100bf0758();  // CCharClassAffectsScrewAttackDamageTrack::refl_GetClass
@@ -730,10 +688,13 @@ const base::reflection::CClass* fn_7100c12238();  // CCharClassCooldownXBossDama
 const base::reflection::CClass* fn_7100c135a8();  // CCharClassDamageSourcesTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c13dd8();  // CCharClassDashMeleeDamageTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c14f2c();  // CCharClassDissipateChargeBeamOnCantFireTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c15438();  // CCharClassEmmyAllowCheckTargetReachableInSmartLinkTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c15948();  // CCharClassEmmyClampPhaseDisplacementFactorTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c15fd8();  // CCharClassEmmyGrabOnlyImpactTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c164e8();  // CCharClassEmmyIgnoreChaseModeReachableTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c16f08();  // CCharClassEmmyIgnoreStaggerTimeTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c18138();  // CCharClassEmmyStopAndSearchTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c18648();  // CCharClassEmmyTunnelTransitionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c19578();  // CCharClassFadeToBlackDeathTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c19a3c();  // CCharClassFallForwardTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c1a458();  // CCharClassFloorSlide26Track::refl_GetClass
@@ -750,8 +711,10 @@ const base::reflection::CClass* fn_7100c20d58();  // CCharClassGobblerIgnorePref
 const base::reflection::CClass* fn_7100c219b8();  // CCharClassGrazeTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c22518();  // CCharClassHydrogigaCancelAttackActionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c25518();  // CCharClassHyperDashTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c26958();  // CCharClassIgnoreAutoLockOnMeleeTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c26e68();  // CCharClassIgnoreBumpFXTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c282c8();  // CCharClassIgnoreCameraUseBoundariesTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c287d8();  // CCharClassIgnoreChangeSegmentOnInpathTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c28ce8();  // CCharClassIgnoreClearNormalizedAnalogInputTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c291f8();  // CCharClassIgnoreCollisionMaskTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c2a89c();  // CCharClassIgnoreConvertToSamusTrack::refl_GetClass
@@ -759,6 +722,7 @@ const base::reflection::CClass* fn_7100c2bcd8();  // CCharClassIgnoreDamageWithF
 const base::reflection::CClass* fn_7100c2c1e8();  // CCharClassIgnoreDefaultDropItemEventTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c2c6f8();  // CCharClassIgnoreEmmySpeedOverrideTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c2d0cc();  // CCharClassIgnoreFloorSlide45Track::refl_GetClass
+const base::reflection::CClass* fn_7100c2da9c();  // CCharClassIgnoreGoingToGrapplePointImpulseTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c2e5d8();  // CCharClassIgnoreGrabSlavePositionInterpolationTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c2eff8();  // CCharClassIgnoreGrazeTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c2f4bc();  // CCharClassIgnoreHangTransitionToShootingPoseTrack::refl_GetClass
@@ -771,6 +735,7 @@ const base::reflection::CClass* fn_7100c34a78();  // CCharClassIgnoreSlopeIKBlen
 const base::reflection::CClass* fn_7100c35498();  // CCharClassIgnoreSpeedBoosterTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c35eb8();  // CCharClassIgnoreStopAndSearchTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c368d8();  // CCharClassGroundShockerIsVulnerableTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c372f8();  // CCharClassImpactedTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c38228();  // CCharClassKraidAllowGhostDashGrabTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c38c48();  // CCharClassKraidBellyGrabTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c39158();  // CCharClassKraidCanAbortFierceSwipeAttackTrack::refl_GetClass
@@ -782,6 +747,7 @@ const base::reflection::CClass* fn_7100c3b9dc();  // CCharClassMagnetCeiling45Up
 const base::reflection::CClass* fn_7100c3d378();  // CCharClassMakingNoiseTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c3d888();  // CCharClassMelee360ActionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c3e258();  // CCharClassMeleeFailActionTrack::refl_GetClass
+const base::reflection::CClass* fn_7100c3eaec();  // CCharClassMeleeHitStopTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c3f0d8();  // CCharClassMeleeSuccessBigAIActionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c3fe78();  // CCharClassModifyForceDamageTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c4041c();  // CCharClassMorphBallLauncherMovementTrack::refl_GetClass
@@ -828,7 +794,6 @@ const base::reflection::CClass* fn_7100c5bb9c();  // CCharClassTweakHangTransiti
 const base::reflection::CClass* fn_7100c5c0fc();  // CCharClassTweakInvertAnalogAimActionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c5c6a8();  // CCharClassTweakJumpImpulseTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c5d5cc();  // CCharClassTweakMagnetCeilingUpToWallActionTrack::refl_GetClass
-const base::reflection::CClass* fn_7100c5db2c();  // CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c5e128();  // CCharClassTweakParkourCloseActionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c5e6c8();  // CCharClassTweakParkourNearActionTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c624f8();  // CCharClassTweakShinesparkImpactActionTrack::refl_GetClass
@@ -925,6 +890,7 @@ const base::reflection::CClass* fn_7100d0ebf8();  // CCharClassIgnoreMeleeTrack:
 const base::reflection::CClass* fn_7100d0f728();  // CCharClassIgnoreMorphballTrack::refl_GetClass
 const base::reflection::CClass* fn_7100d10148();  // CCharClassIgnoreMovementTrack::refl_GetClass
 const base::reflection::CClass* fn_7100d10658();  // CCharClassIgnorePriorityOfFallOnChangeDirTrack::refl_GetClass
+const base::reflection::CClass* fn_7100d10b68();  // CCharClassIgnorePushTrack::refl_GetClass
 const base::reflection::CClass* fn_7100d11078();  // CCharClassIgnoreRailTrack::refl_GetClass
 const base::reflection::CClass* fn_7100d129c8();  // CCharClassIgnoreSlomoInLowWaterTrack::refl_GetClass
 const base::reflection::CClass* fn_7100d138f8();  // CCharClassIgnoreStopGrappleImpulseTrack::refl_GetClass
@@ -997,6 +963,7 @@ const base::reflection::CClass* fn_7100e1413c();  // CArenaManager::CTunableAren
 const base::reflection::CClass* fn_7100e1e360();  // CLogicDroppedItemManager::CTunableDroppableBillboard::refl_GetClass
 const base::reflection::CClass* fn_7100e31c70();  // CMinimapData::refl_GetClass
 const base::reflection::CClass* fn_7100e66250();  // CMinimapDef::refl_GetClass
+const base::reflection::CClass* fn_7100e7f5dc();  // CMinimapManager::CTunableMinimapManager::refl_GetClass
 const base::reflection::CClass* fn_7100ed365c();  // CShotManager::CTunableShotManager::refl_GetClass
 const base::reflection::CClass* fn_7100edf9e4();  // CSubAreaManager::CTunableSubAreaManager::refl_GetClass
 const base::reflection::CClass* fn_7100f03390();  // CHearingSensor::refl_GetClass
