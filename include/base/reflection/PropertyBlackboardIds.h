@@ -7,7 +7,7 @@
 // game blackboard, the value ("owner:group:name", built by fn_71004f1748 from the property and the owner's
 // name). Readers look a property's name up among the keys and use the value at the same index:
 // CActivatableComponent_LoadEnabledFromBlackboard (fn_7100878570) and
-// CActivatableComponent_StoreEnabledToBlackboard (fn_7100878680).
+// CActivatableComponent_StoreEnabledToBlackboard (fn_7100878680), both guessed names.
 //
 // The ids are a base::global::CRntSmallDictionary from property names to CGameBBPropID, the layout the
 // code uses: fn_71007b1528 and fn_7100822ffc construct it (the step 10 and the allocation flags 0xe in one
