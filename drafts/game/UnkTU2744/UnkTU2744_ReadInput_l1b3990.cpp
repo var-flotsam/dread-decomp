@@ -407,151 +407,148 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
     bool vertical = false;
     bool horizontal = false;
     bool held = false;
-    if (!focus.IsNull()) {
-        for (u32 i = 0; i != count; ++i) {
-            if (!focus.Get())
-                break;
-            if (self->Focused() && focus.Get() != self->Focused())
-                break;
-            if (self->IsBlocked())
-                break;
-            const UnkInputEvent_l1b3990& event = input[i];
-            if (event.button == 0x800000)
-                self->left.y = event.value;
-            if (event.button == 0x400000)
-                self->left.x = event.value;
-            if (event.button == 0x2000000)
-                self->right.y = event.value;
-            if (event.button == 0x1000000)
-                self->right.x = event.value;
+    for (u32 i = 0; i != count; ++i) {
+        if (!focus.Get())
+            break;
+        if (self->Focused() && focus.Get() != self->Focused())
+            break;
+        if (self->IsBlocked())
+            break;
+        const UnkInputEvent_l1b3990& event = input[i];
+        if (event.button == 0x800000)
+            self->left.y = event.value;
+        if (event.button == 0x400000)
+            self->left.x = event.value;
+        if (event.button == 0x2000000)
+            self->right.y = event.value;
+        if (event.button == 0x1000000)
+            self->right.x = event.value;
 
-            switch (event.state) {
-            case 2:
-                if (event.button == 0x2000)
-                    held = true;
-                break;
-            case 1: {
-                u32 button = event.button;
-                if (button == self->accept_button) {
-                    if (!accepted) {
+        switch (event.state) {
+        case 2:
+            held |= event.button == 0x2000;
+            break;
+        case 1: {
+            u32 button = event.button;
+            if (button == self->accept_button) {
+                if (!accepted) {
+                    UnkInputSource_l1b3990* source = Inputs()->source;
+                    if (source && source->IsKeyboard()) {
+                        PropertyBag bag;
+                        fn_7100aa3b9c(&bag, g_unk_7172a0d0d8, event.source);
+                        UnkEvent_l1b3990 with_source(focus.Get(), 0x11, &bag);
+                        fn_71011b6e0c(self->Root(), &with_source);
+                    } else {
+                        self->Send(focus.Get(), 0x11);
+                    }
+                    cancelled = true;
+                    accepted = true;
+                }
+            } else if (button == self->cancel_button) {
+                if (!cancelled) {
+                    self->Send(focus.Get(), 0x12);
+                    cancelled = true;
+                    accepted = true;
+                }
+            } else {
+                switch (button) {
+                case 0x4:
+                    if (!accepted && !cancelled) {
                         UnkInputSource_l1b3990* source = Inputs()->source;
                         if (source && source->IsKeyboard()) {
                             PropertyBag bag;
                             fn_7100aa3b9c(&bag, g_unk_7172a0d0d8, event.source);
-                            UnkEvent_l1b3990 with_source(focus.Get(), 0x11, &bag);
+                            UnkEvent_l1b3990 with_source(focus.Get(), 0x22, &bag);
                             fn_71011b6e0c(self->Root(), &with_source);
                         } else {
-                            self->Send(focus.Get(), 0x11);
+                            self->Send(focus.Get(), 0x22);
                         }
-                        cancelled = true;
                         accepted = true;
                     }
-                } else if (button == self->cancel_button) {
-                    if (!cancelled) {
-                        self->Send(focus.Get(), 0x12);
-                        cancelled = true;
+                    break;
+                case 0x8:
+                    if (!accepted && !cancelled) {
+                        UnkInputSource_l1b3990* source = Inputs()->source;
+                        if (source && source->IsKeyboard()) {
+                            PropertyBag bag;
+                            fn_7100aa3b9c(&bag, g_unk_7172a0d0d8, event.source);
+                            UnkEvent_l1b3990 with_source(focus.Get(), 0x21, &bag);
+                            fn_71011b6e0c(self->Root(), &with_source);
+                        } else {
+                            self->Send(focus.Get(), 0x21);
+                        }
                         accepted = true;
                     }
-                } else {
-                    switch (button) {
-                    case 0x4:
-                        if (!accepted && !cancelled) {
-                            UnkInputSource_l1b3990* source = Inputs()->source;
-                            if (source && source->IsKeyboard()) {
-                                PropertyBag bag;
-                                fn_7100aa3b9c(&bag, g_unk_7172a0d0d8, event.source);
-                                UnkEvent_l1b3990 with_source(focus.Get(), 0x22, &bag);
-                                fn_71011b6e0c(self->Root(), &with_source);
-                            } else {
-                                self->Send(focus.Get(), 0x22);
-                            }
-                            accepted = true;
-                        }
-                        break;
-                    case 0x8:
-                        if (!accepted && !cancelled) {
-                            UnkInputSource_l1b3990* source = Inputs()->source;
-                            if (source && source->IsKeyboard()) {
-                                PropertyBag bag;
-                                fn_7100aa3b9c(&bag, g_unk_7172a0d0d8, event.source);
-                                UnkEvent_l1b3990 with_source(focus.Get(), 0x21, &bag);
-                                fn_71011b6e0c(self->Root(), &with_source);
-                            } else {
-                                self->Send(focus.Get(), 0x21);
-                            }
-                            accepted = true;
-                        }
-                        break;
-                    case 0x10:
-                        if (!horizontal)
-                            horizontal = self->SendDirection(focus.Get(), 6);
-                        break;
-                    case 0x20:
-                        if (!horizontal)
-                            horizontal = self->SendDirection(focus.Get(), 5);
-                        break;
-                    case 0x40:
-                        if (!vertical)
-                            vertical = self->SendDirection(focus.Get(), 7);
-                        break;
-                    case 0x80:
-                        if (!vertical)
-                            vertical = self->SendDirection(focus.Get(), 8);
-                        break;
-                    case 0x100:
-                        self->Send(focus.Get(), 0x13);
-                        break;
-                    case 0x200:
-                        self->Send(focus.Get(), 0x14);
-                        break;
-                    case 0x100000:
-                        self->Send(focus.Get(), 0x15);
-                        break;
-                    case 0x200000:
-                        self->Send(focus.Get(), 0x16);
-                        break;
-                    case 0x400:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x17);
-                        break;
-                    case 0x800:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x18);
-                        break;
-                    case 0x2000:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x23);
-                        break;
-                    case 0x1000:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x24);
-                        break;
-                    case 0x10000:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x27);
-                        break;
-                    case 0x20000:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x28);
-                        break;
-                    case 0x40000:
-                        if (!accepted && !cancelled)
-                            self->Send(focus.Get(), 0x29);
-                        break;
-                    }
+                    break;
+                case 0x10:
+                    if (!horizontal)
+                        horizontal = self->SendDirection(focus.Get(), 6);
+                    break;
+                case 0x20:
+                    if (!horizontal)
+                        horizontal = self->SendDirection(focus.Get(), 5);
+                    break;
+                case 0x40:
+                    if (!vertical)
+                        vertical = self->SendDirection(focus.Get(), 7);
+                    break;
+                case 0x80:
+                    if (!vertical)
+                        vertical = self->SendDirection(focus.Get(), 8);
+                    break;
+                case 0x100:
+                    self->Send(focus.Get(), 0x13);
+                    break;
+                case 0x200:
+                    self->Send(focus.Get(), 0x14);
+                    break;
+                case 0x100000:
+                    self->Send(focus.Get(), 0x15);
+                    break;
+                case 0x200000:
+                    self->Send(focus.Get(), 0x16);
+                    break;
+                case 0x400:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x17);
+                    break;
+                case 0x800:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x18);
+                    break;
+                case 0x2000:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x23);
+                    break;
+                case 0x1000:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x24);
+                    break;
+                case 0x10000:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x27);
+                    break;
+                case 0x20000:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x28);
+                    break;
+                case 0x40000:
+                    if (!accepted && !cancelled)
+                        self->Send(focus.Get(), 0x29);
+                    break;
                 }
-                break;
             }
-            case 3: {
-                bool ignored = accepted | (event.button != self->accept_button);
-                if (!ignored) {
-                    self->Send(focus.Get(), 0x2a);
-                    cancelled = true;
-                    accepted = true;
-                }
-                break;
+            break;
+        }
+        case 3: {
+            bool ignored = accepted | (event.button != self->accept_button);
+            if (!ignored) {
+                self->Send(focus.Get(), 0x2a);
+                cancelled = true;
+                accepted = true;
             }
-            }
+            break;
+        }
         }
     }
 
@@ -561,7 +558,7 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
         if (!(self->hold_time >= delay)) {
             self->hold_time += dt;
             if (self->hold_time >= delay)
-                self->Send(focus.Get(), 0x25);
+                self->Send(focus.handle->target, 0x25);
         }
     } else {
         self->hold_time = 0.0f;

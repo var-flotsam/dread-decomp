@@ -223,15 +223,14 @@ struct UnkHitList_lecd1a4 {
     UnkHit_lecd1a4* begin() { return reinterpret_cast<UnkHit_lecd1a4*>(storage); }
     UnkHit_lecd1a4* end() { return begin() + count; }
 
-    // Builds a hit in place when there is room: 1 added, 2 full, 3 added and now full.
+    // Builds a hit in place when there is room.
     template <class... Args>
-    s32 Add(const Args&... args) {
+    void Add(const Args&... args) {
         s32 free = 32 - count;
-        if (free <= 0)
-            return 2;
-        new (&begin()[count]) UnkHit_lecd1a4(args...);
-        ++count;
-        return free == 1 ? 3 : 1;
+        if (free > 0) {
+            new (&begin()[count]) UnkHit_lecd1a4(args...);
+            ++count;
+        }
     }
 };
 
@@ -340,8 +339,7 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
             shield->Refresh();
         f32 width = shield->max_x - shield->min_x;
         Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shield));
-        Vector3 centre;
-        centre = TranslationOf(m);
+        Vector3 centre = TranslationOf(m);
         UnkRefPtr object = MakeRef(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(shield)));
         f32 radius = width * 0.5f;
         Vector3 direction(self->direction.x, self->direction.y, self->direction.z);
@@ -382,15 +380,15 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
                     UnkCollisionClass_lecd1a4* collision_class =
                         IsKind<fn_710079a218>(char_class) ? static_cast<UnkCollisionClass_lecd1a4*>(char_class) : nullptr;
                     if (!collision_class->field_0x89 || it->field_0x38 < 0.5f) {
-                        const bool blocked = fn_7100ecee50(reinterpret_cast<UnkHitAttack_ecee50*>(self), component->actor,
+                        s32 result = fn_7100ecee50(reinterpret_cast<UnkHitAttack_ecee50*>(self), component->actor,
                                                    reinterpret_cast<const u32*>(&from), reinterpret_cast<const u32*>(&delta),
                                                    reinterpret_cast<UnkHitInfo_ecee50*>(&hit),
-                                                   reinterpret_cast<UnkWeakTarget*>(collider)) == 0;
-                        if (blocked) {
+                                                   reinterpret_cast<UnkWeakTarget*>(collider));
+                        if (result == 0) {
                             self->previous_point = self->last_point;
                             self->last_point = self->point;
                         }
-                        stop = blocked;
+                        stop = result == 0;
                     }
                 } else if (IsKind<fn_7100ca0484>(object)) {
                     bool found;

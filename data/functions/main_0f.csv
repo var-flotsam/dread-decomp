@@ -794,7 +794,7 @@ address,size,name,name_source,subsystem,status
 0x7100f44cf0,372,fn_7100f44cf0,unknown,engine/reflection?,O
 0x7100f44e64,372,fn_7100f44e64,unknown,engine/reflection?,O
 0x7100f44fd8,5756,fn_7100f44fd8,unknown,engine/reflection?,M
-0x7100f46654,4428,fn_7100f46654,unknown,engine/reflection?,U
+0x7100f46654,4428,fn_7100f46654,unknown,engine/reflection?,O
 0x7100f477a0,4756,fn_7100f477a0,unknown,engine/reflection?,O
 0x7100f48a34,364,base::reflection::refl_InitType<CEnvironmentData::SFog*>,reflection,engine/reflection,O
 0x7100f48ba0,96,fn_7100f48ba0,unknown,engine/reflection?,O
@@ -4338,7 +4338,7 @@ address,size,name,name_source,subsystem,status
 0x7100fa579c,480,fn_7100fa579c,unknown,engine/reflection?,O
 0x7100fa597c,672,fn_7100fa597c,unknown,engine/reflection?,O
 0x7100fa5c1c,36,fn_7100fa5c1c,unknown,engine/reflection?,O
-0x7100fa5c40,2172,fn_7100fa5c40,unknown,engine/reflection?,U
+0x7100fa5c40,2172,fn_7100fa5c40,unknown,engine/reflection?,O
 0x7100fa64bc,1176,fn_7100fa64bc,unknown,engine/reflection?,O
 0x7100fa6954,380,fn_7100fa6954,unknown,engine/reflection?,O
 0x7100fa6ad0,620,fn_7100fa6ad0,unknown,engine/reflection?,O
@@ -5277,7 +5277,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd7af8,68,fn_7100fd7af8,unknown,audio?,O
 0x7100fd7b3c,8,fn_7100fd7b3c,unknown,audio?,O
 0x7100fd7b44,248,fn_7100fd7b44,unknown,audio?,O
-0x7100fd7c3c,1696,fn_7100fd7c3c,unknown,audio?,U
+0x7100fd7c3c,1696,fn_7100fd7c3c,unknown,audio?,m
 0x7100fd82dc,296,fn_7100fd82dc,unknown,audio?,O
 0x7100fd8404,796,fn_7100fd8404,unknown,audio?,O
 0x7100fd8720,832,fn_7100fd8720,unknown,audio?,O

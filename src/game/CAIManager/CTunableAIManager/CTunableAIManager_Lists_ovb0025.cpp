@@ -407,35 +407,3 @@ bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor) {
     }
     return true;
 }
-
-struct UnkPlayer;
-struct UnkStruct_710117af10;
-struct UnkCls_710117af10;
-
-struct UnkFallMovement_b0025 {
-    virtual void vf_0x0();
-    bool IsBusy() {
-        return reinterpret_cast<bool (*)(UnkFallMovement_b0025*)>((*reinterpret_cast<void***>(this))[0x3b8 / 8])(this);
-    }
-    u8 unk_0x8[0xf1];
-    bool field_0xf9;
-};
-
-struct UnkFallPlayer_b0025 {
-    u8 unk_0x0[0x208];
-    UnkFallMovement_b0025* movement;
-    u8 unk_0x210[0x10];
-    UnkStruct_710117af10* animation;
-};
-
-// Whether the player is in a state where the "fallend" animation could play but its animation
-// does not take it (fn_710117af10).
-bool fn_7100dadf20() {
-    auto* player = reinterpret_cast<UnkFallPlayer_b0025*>(fn_7100dec788(g_unk_7101d47310));
-    UnkFallMovement_b0025* movement = player->movement;
-    if (!movement || movement->field_0xf9 || movement->IsBusy() || fn_71009e12d0(movement))
-        return false;
-    UnkStruct_710117af10* animation = player->animation;
-    CStrId name("fallend", true);
-    return !CAnimationComponent_IsPlayingActionNameContaining(animation, reinterpret_cast<UnkCls_710117af10**>(&name), false);
-}

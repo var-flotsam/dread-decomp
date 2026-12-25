@@ -22,7 +22,7 @@ using base::reflection::ReflectedObject;
 struct UnkGrappleAnswer_b50;
 
 
-// As src/game/CPowerBeamGun/CPowerBeamGun_Fire_ovb0138.cpp declares it.
+// As src/game/CPowerBeamGun/CPowerBeamGun_LaunchShot_l8538e8.cpp declares it.
 
 // The shot being fired: copied whole into the gun, which makes it 6 bytes of data.
 struct UnkSPBShot_l85db1c {

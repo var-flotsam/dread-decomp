@@ -1,6 +1,6 @@
-// CAbilityGhostAura unit: extends the trail over flat ground or through the air: sweeps the shape along the
-// direction, goes over or under what is in the way when the navigation mesh allows it, or follows the ground until
-// it rises.
+// CAbilityGhostAura unit: extends the trail over flat ground or through the air (fn_710030ed9c) or over a step and up
+// a wall (fn_710030dff4). In one file with fn_7100308a90, since the original's code shows that the compiler saw that
+// both callees only read the position they are given.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
@@ -45,9 +45,7 @@ using base::math::Vector3;
 extern void* g_unk_7101a22d68[];  // the ray query's vtable
 
 struct UnkDoorEmmyFX;
-struct UnkRefl_fn_7100311f08;
-template <>
-base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100311f08>(void*);
+base::reflection::ReflectedObject* fn_7100311f08(void* entity);
 bool fn_71007b5da8(UnkDoorEmmyFX* self);
 
 // One recorded position, with the distance walked when it was recorded.
@@ -94,6 +92,8 @@ static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoin
     ++trail->count;
 }
 
+// Appends a position to the trail when it lies more than 0.1 from the last one, adding the step to the distance
+// walked.
 bool fn_7100308a90(const base::math::Vector3* pos, bool flag, f32* walked, UnkGhostAuraTrail_l308a90* trail) {
     if (trail->count == 0)
         return false;
@@ -135,7 +135,7 @@ f32 fn_7100311210(UnkNoArg self, const UnkSweep2D* sweep, f32 range, f32 half_wi
                   UnkGhostAuraWalk_l31526c* walk, UnkSideWalk_l315658* back_walk);
 
 bool fn_710030dda8(UnkSelf_710030c0c0* self, void* a2);
-void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a4, void* a5, void* a6, f32 f);
+void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6);
 
 // The side of what is in the way that the dash takes.
 enum UnkFlySide_l30ed9c {
@@ -299,11 +299,6 @@ static inline void MoveTo(Matrix44& out, const Vector3 v) {
     out.m[11] = v.z;
 }
 
-// Whether `limit` is walked, all but `left` of it.
-static inline bool IsSpent(f32 walked, f32 limit, f32 left) {
-    return walked > limit || left <= 0.1f;
-}
-
 // How much the way between two points goes up: 1 for straight up.
 static inline f32 Rise(const CVector2D& way) {
     return Dot(Normalized(InSpace(way)), Vector3(0.0f, 1.0f, 0.0f));
@@ -329,7 +324,7 @@ static inline UnkDoorEmmyFX* DoorOf(WeakHandle* handle) {
     UnkFlyComponent_l30ed9c* component = collider->component;
     if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_71010c23d0())) {
         if (void* entity = component->entity)
-            return reinterpret_cast<UnkDoorEmmyFX*>(base::reflection::refl_FindTyped<UnkRefl_fn_7100311f08>(entity));
+            return reinterpret_cast<UnkDoorEmmyFX*>(fn_7100311f08(entity));
     }
     return nullptr;
 }
@@ -369,7 +364,7 @@ struct UnkClimbPoints_l30dff4 : CRntVector<UnkClimbPoint_l315a18> {
 struct UnkAuraRecord_l311fe4;
 UnkAuraRecord_l311fe4* fn_7100311fe4(CRntVector<UnkAuraRecord_l311fe4>* self, u32 index);
 
-void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a4, void* a5, void* a6, f32 f);
+void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6);
 
 struct UnkClimbAura_l30dff4 {
     u8 pad_0x0[0x488];
@@ -507,6 +502,12 @@ static inline bool TakeStep(const UnkClimbStep_l315a18& step, const UnkNavMeshCe
     return fn_7100315a18(&step, cell, reinterpret_cast<const UnkNavMeshEdge*>(edge));
 }
 
+static inline void SetHit(UnkNavMeshHit& hit, u16 cell, u8 side, const CVector3D& pos) {
+    hit.cell = cell;
+    hit.side = side;
+    fn_710007b444(&hit.point, reinterpret_cast<const UnkVec3*>(&pos));
+}
+
 static inline UnkNavMeshCell* CellAt(UnkNavMesh* mesh, u16 cell) {
     return &reinterpret_cast<UnkWalkMesh_l311210*>(mesh)->cells[cell].cell;
 }
@@ -556,13 +557,15 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
     for (;;) {
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
+        UnkNavMeshSideSegment next;
         if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
             break;
+        const CVector2D& corner = forward ? next.end : next.start;
         cell = CellAt(mesh, next_cell);
         edge = EdgeAt(cell, &next_side);
         if (!TakeStep(step, cell, edge))
             break;
-        UnkNavMeshSideSegment next = {};
+        next = UnkNavMeshSideSegment{};
         next.field_0x10 = -1.0f;
         fn_71002afea8(cell, &next_side, &next);
         if (!(limit <= 0.0f || end.distance + edge->length < limit)) {
@@ -574,13 +577,13 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
             end.side = next_side;
             break;
         }
-        const f32 distance = edge->length + end.distance;
-        end.MoveTo(FarPoint(next, forward));
-        end.cell = next_cell;
-        end.side = next_side;
-        end.distance = distance;
-        at_cell = next_cell;
+        end.distance = edge->length + end.distance;
+        end.point.x = corner.x;
+        end.point.y = corner.y;
         at_side = next_side;
+        at_cell = next_cell;
+        end.cell = at_cell;
+        end.side = at_side;
     }
     return end;
 }
@@ -648,7 +651,7 @@ static inline bool FollowClimb(const UnkClimbAura_l30dff4* aura, CRntVector<UnkC
     return moved;
 }
 
-void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a4, void* a5, void* a6, f32 f) {
+void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6) {
     auto* aura = reinterpret_cast<UnkClimbAura_l30dff4*>(self);
     const auto* pos = static_cast<const Vector3*>(a2);
     const auto* dir = static_cast<const Vector3*>(a3);
@@ -656,7 +659,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     auto* trail = static_cast<UnkGhostAuraTrail_l308a90*>(a6);
     if (f <= 0.0f)
         return;
-    if (f - *walked <= 0.1f || *walked > f)
+    if (*walked > f || f - *walked <= 0.1f)
         return;
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
     if (!mesh)
@@ -683,9 +686,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     bool landed = false;
     f32 rise = 0.0f;
     UnkNavMeshHit hit;
-    hit.cell = probe.cell;
-    hit.side = probe.side;
-    fn_710007b444(&hit.point, reinterpret_cast<const UnkVec3*>(&probe.pos));
+    SetHit(hit, probe.cell, probe.side, probe.pos);
     const f32 along = fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(&hit), mesh);
     UnkGhostAuraWalkEnd_l311210 end =
         WalkSides(mesh, hit, along, forward, CVector2D{180.0f, 180.0f}, fn_7100d60230(a1) + f, 0,
@@ -732,7 +733,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
 
     const f32 rest = f - *walked;
     if (on_wall && landed && moved) {
-        fn_710030ed9c(self, a1, &at, a3, a4, a5, a6, f);
+        fn_710030ed9c(self, a1, &at, a3, f, a4, a5, a6);
     } else if (done) {
         UnkSweep2D segment;
         const Vector3 back = -*dir;
@@ -750,7 +751,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
                 CVector2D{fraction * segment.delta.x, fraction * segment.delta.y} + segment.start;
             at = Vector3(point.x, point.y, 0.0f) + *dir * 200.0f;
             fn_7100308a90(&at, false, walked, trail);
-            fn_710030dff4(self, a1, &at, a3, a4, a5, a6, f);
+            fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
         } else if (*walked <= aura->half_width) {
             *walked = 0.0f;
             trail->count = 0;
@@ -758,7 +759,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     } else if (falling && (moved || points.count == 0)) {
         if (rest > 0.0f) {
             fn_7100308a90(&at, false, walked, trail);
-            fn_710030ed9c(self, a1, &at, a3, a4, a5, a6, f);
+            fn_710030ed9c(self, a1, &at, a3, f, a4, a5, a6);
         }
     } else if (rest > 0.0f) {
         const Vector3 to = *dir * rest + at;
@@ -766,7 +767,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     }
 }
 
-void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a4, void* a5, void* a6, f32 f) {
+void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6) {
     auto* aura = reinterpret_cast<UnkFlyAura_l30ed9c*>(self);
     auto* shape = static_cast<UnkFlyShape_l30ed9c*>(a1);
     const auto* pos = static_cast<const Vector3*>(a2);
@@ -775,7 +776,7 @@ void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
     auto* trail = static_cast<UnkGhostAuraTrail_l308a90*>(a6);
     if (f <= 0.0f)
         return;
-    if (IsSpent(*walked, f, f - *walked))
+    if (*walked > f || f - *walked <= 0.1f)
         return;
     UnkTree* tree = CollisionTree();
     if (!tree)
@@ -862,7 +863,7 @@ void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
             case kLowSide:
                 if (rise < 0.6f) {
                     fn_7100308a90(&at, true, walked, trail);
-                    fn_710030dff4(self, a1, &at, a3, a4, a5, a6, f);
+                    fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
                     return;
                 }
                 break;
@@ -876,7 +877,7 @@ void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
                     if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&down), &probe, 2)) {
                         at = probe.hit.point + Vector3(0.0f, 1.0f, 0.0f) * aura->height_offset;
                         fn_7100308a90(&at, false, walked, trail);
-                        fn_710030dff4(self, a1, &at, a3, a4, a5, a6, f);
+                        fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
                         return;
                     }
                     fn_7100308a90(&at, false, walked, trail);
@@ -908,7 +909,7 @@ void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
                     if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&down), &probe, 2)) {
                         at = probe.hit.point + Vector3(0.0f, 1.0f, 0.0f) * aura->height_offset;
                         fn_7100308a90(&at, true, walked, trail);
-                        fn_710030dff4(self, a1, &at, a3, a4, a5, a6, f);
+                        fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
                         return;
                     }
                 }
@@ -931,7 +932,7 @@ void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
                 const CVector2D point =
                     CVector2D{fraction * segment.delta.x, fraction * segment.delta.y} + segment.start;
                 at = InSpace(point) + *dir * 200.0f;
-                fn_710030ed9c(self, a1, &at, a3, a4, a5, a6, f);
+                fn_710030ed9c(self, a1, &at, a3, f, a4, a5, a6);
             }
         } else {
             const Vector3 to = *dir * remaining + *pos;

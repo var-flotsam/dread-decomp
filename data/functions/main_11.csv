@@ -2284,7 +2284,7 @@ address,size,name,name_source,subsystem,status
 0x710119f9bc,388,CScenario::CTunableScenario::refl_InitClass,reflection,game/world,O
 0x710119fb40,696,CScenario::CTunableScenario::refl_RegisterTunable,reflection,game/world?,O
 0x710119fdf8,88,fn_710119fdf8,unknown,game/world?,O
-0x710119fe50,4900,fn_710119fe50,unknown,game/world?,U
+0x710119fe50,4900,fn_710119fe50,unknown,game/world?,O
 0x71011a1174,316,fn_71011a1174,unknown,game/world?,O
 0x71011a12b0,1780,fn_71011a12b0,unknown,game/world?,O
 0x71011a19a4,860,fn_71011a19a4,unknown,game/world?,O
@@ -2433,7 +2433,7 @@ address,size,name,name_source,subsystem,status
 0x71011aa5a4,252,fn_71011aa5a4,unknown,unknown,O
 0x71011aa6a0,384,fn_71011aa6a0,unknown,unknown,O
 0x71011aa820,120,fn_71011aa820,unknown,unknown,O
-0x71011aa898,312,fn_71011aa898,unknown,engine/reflection?,U
+0x71011aa898,312,fn_71011aa898,unknown,engine/reflection?,O
 0x71011aa9d0,8,fn_71011aa9d0,unknown,game?,O
 0x71011aa9d8,280,fn_71011aa9d8,unknown,unknown,O
 0x71011aaaf0,604,fn_71011aaaf0,unknown,unknown,O

@@ -153,7 +153,7 @@ static inline bool IsBehindNearestEdge(const UnkPolygon2D* polygon, const CVecto
         } else {
             f32 distance = DistSq_l116de0(hit, *point);
             bool same = IsNear_l116de0(hit, met_point, 0.1f);
-            bool settled = false;
+            bool settled;
             if (same) {
                 // Both edges meet at the corner: the one that turns back more is the nearer.
                 CVector2D along = {0.0f, 0.0f};
@@ -170,17 +170,18 @@ static inline bool IsBehindNearestEdge(const UnkPolygon2D* polygon, const CVecto
                 }
                 if (!(Dot_l116de0(way, along) < Dot_l116de0(way, met_along)))
                     continue;
+                if (met_front)
+                    front = true;
                 settled = front;
             } else {
                 if (!(distance < met_distance))
                     continue;
+                if (met_front)
+                    front = true;
+                settled = met_front;
             }
             // A front edge stays in front; one that turns away counts only when it is met somewhere else.
-            if (met_front)
-                front = true;
-            else if (settled)
-                front = true;
-            else if (!(DistSq_l116de0(hit, met_point) > 0.1f))
+            if (!settled && !(DistSq_l116de0(hit, met_point) > 0.1f))
                 front = false;
             fn_7100125b44(&met, &edge);
             met_distance = distance;
