@@ -2,6 +2,7 @@
 
 // The request CBigkranXSpitAttack's functions send to the sub-object at +0x220 of their owner
 // (fn_7101176690): a mode, two global descriptors and the mask of all timeline layers, whose statics are guarded.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"

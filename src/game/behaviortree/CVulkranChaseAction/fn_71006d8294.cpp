@@ -1,6 +1,7 @@
 // A destructor in the behaviortree::CVulkranChaseAction unit, as CGoliathAttack's
 // (src/game/CGoliathXSlamAttack/fn_7100587280.cpp): its listener (+0x68), its string id (+0x40), then
 // the tree node base's destructor fn_7100393ea0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_5821e4/CAttackDtor.h"
 #include "game/behaviortree/CBaseAction.h"
 

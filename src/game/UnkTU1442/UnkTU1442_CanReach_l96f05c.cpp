@@ -1,6 +1,7 @@
 // Unit 1442: whether the actor may go on toward a point. Never under a push or crazy track; else, while a
 // reach limit is set, runs the path follower's side search and checks the distance it finds against the
-// limit. Names and layouts are placeholders.
+// limit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "base/math/CVector.h"

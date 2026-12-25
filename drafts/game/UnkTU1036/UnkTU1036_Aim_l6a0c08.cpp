@@ -1,5 +1,6 @@
 // Unit 1036 (beside CScourgeAIComponent): fills an aim record for an actor from its position, its AI's
-// tracked point, its Scourge AI's aim point and its target's position. Names and layouts are placeholders.
+// tracked point, its Scourge AI's aim point and its target's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkNoArg.h"
 #include "base/reflection/UnkClassGetters.h"

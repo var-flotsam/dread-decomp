@@ -1,6 +1,7 @@
 // libc++ std::sort helpers instantiated for a container of object pointers (through its own
 // iterator class), sorted by name with strcmp. The comparator is internal, so the helpers take no
-// comparator argument. Names and layouts are placeholders.
+// comparator argument.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cstring>
 #include "types.h"

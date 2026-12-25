@@ -1,6 +1,6 @@
 // UnkTU365 (tools/tu_map.py unit 365, the nav mesh generator): whether a segment leaves a polygon's border:
 // false when either end is outside the polygon, true when either end or the midpoint is off the border.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"

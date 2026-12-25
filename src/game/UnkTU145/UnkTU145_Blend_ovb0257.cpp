@@ -1,8 +1,8 @@
 // Unit 145 of tools/tu_map.py (no name hint). fn_710014ac40: the blend node of
 // src/game/UnkTU141/UnkTU141_Blend_ovb0192.cpp (fn_7100149da4) applying its sub-objects, but with the
 // first one applied before the weight decides: with a weight of 0 only that one; of 1 the second one
-// too; otherwise the second one writes into a copy that is blended in by the weight. Names and
-// layouts are placeholders.
+// too; otherwise the second one writes into a copy that is blended in by the weight.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/render/anim/CSkeletalAnimTree.h"
 #include "game/UnkTU23.h"
 #include "types.h"

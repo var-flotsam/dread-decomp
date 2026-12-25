@@ -1,6 +1,7 @@
 // CInfesterBallAIComponent's unit (tools/tu_map.py unit 898): handles a contact. On an edge of a kind-0x10
 // shape it reacts in one of three ways by the edge's normal, unless the point is where the last one of that way
-// was; on a kind-4 shape by what fn_71005d13f8 says. Names and layouts are placeholders.
+// was; on a kind-4 shape by what fn_71005d13f8 says.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"

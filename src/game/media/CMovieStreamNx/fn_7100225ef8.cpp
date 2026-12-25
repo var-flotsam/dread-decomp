@@ -1,6 +1,7 @@
 // Flush of a movie player: runs fn_7101239de0 on the object at 0x50, then empties its two locked
 // ring queues (64 4-byte entries at 0x2a0, 64 0x18-byte entries at 0x3e0), stepping the read
 // position up to the write position before resetting both to the start.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "types.h"
 

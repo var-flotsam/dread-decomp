@@ -1,6 +1,6 @@
 // CMetroidCameraCtrl unit (tools/tu_map.py unit 1424): resets the camera's tuning and puts its eye and target on the
 // player (morph ball position, else the player's camera point with the eye and target lowered).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 1485 (no class name; it holds fn_71009c734c, the child type that
 // fn_71009b7ddc adds): calls slot 0x210 of the owner's "ACTIVATABLE" component (fn_7100899610)
-// when there is one, then returns what fn_71009c5c84 returns. Names are placeholders.
+// when there is one, then returns what fn_71009c5c84 returns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "types.h"

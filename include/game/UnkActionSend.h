@@ -5,6 +5,7 @@
 // address of the caller's copy, and that copy has a stack slot no other local shares: the compiler marks no
 // lifetime for a by-value argument made in memory. A caller whose original keeps every send's two slots apart
 // calls this; one that lets them share has the send in a helper of its own (game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"

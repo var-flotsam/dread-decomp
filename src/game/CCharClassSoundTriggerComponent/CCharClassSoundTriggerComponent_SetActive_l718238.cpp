@@ -1,5 +1,6 @@
 // CCharClassSoundTriggerComponent's unit: stores the flag and, when it changed, makes two calls to the sound
-// manager for it. Names and layouts are placeholders.
+// manager for it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkSoundHandle_b46a1.h"

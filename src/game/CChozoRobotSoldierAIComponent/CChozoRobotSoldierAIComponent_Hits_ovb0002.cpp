@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): the out-of-line element accessor
 // (base/global/CRntVector.h, GrowAt) of a vector of navigation-mesh hits, the 12-byte records of
 // src/game/navmesh/CNavMesh.cpp (constructed by fn_7100287598, destroyed by fn_710028760c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshHit.h"

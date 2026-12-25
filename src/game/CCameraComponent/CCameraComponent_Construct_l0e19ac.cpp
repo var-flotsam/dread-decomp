@@ -1,6 +1,7 @@
 // CCameraComponent's unit (tools/tu_map.py unit 2691): the component's constructor. Builds the base
 // component, the lists of controllers in play and of playing effects, the controllers by id, the near and far
-// distances set by name and the input listener, then sets the two distances' defaults (100 and 60000). Names and layouts are placeholders.
+// distances set by name and the input listener, then sets the two distances' defaults (100 and 60000).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CCameraComponent.h"
 #include "game/CComponent.h"

@@ -1,7 +1,8 @@
 // CDoorGrapplePointComponent (tools/tu_map.py; the name from reflection): the grapple position.
 // With an attached object (+0x40, its +0x10), the position of that object's actor (+0x30, the
 // translation at +0x44/+0x54/+0x64) goes through fn_710082971c; otherwise it is the owner's
-// (+0x30) position. Names and layout are placeholders.
+// (+0x30) position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

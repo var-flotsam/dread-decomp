@@ -1,6 +1,7 @@
 // CSclawkAIComponent's unit (tools/tu_map.py unit 1005): fn_710067c478 enters a state: it tells the owner's
 // animation, picks a random wait (state 0) or starts or ends the time stored for state 2, and shows the
-// owner's FX part while in state 2. Names and layouts are placeholders.
+// owner's FX part while in state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"

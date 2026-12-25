@@ -1,5 +1,6 @@
 // The string heap's allocate: takes a free block from the first size class whose blocks are
 // larger than the request, and warns when fewer than 10 are left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include "base/global/UnkStringHeap.h"

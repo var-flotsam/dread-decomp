@@ -1,7 +1,8 @@
 // CFootstepPlatformComponent's unit (tools/tu_map.py unit 1255): the update. After the base update, a
 // pending step (+0xc8) waits 3 seconds, then unlocks the door lock of the object the handle at +0x80 names,
 // sets an id on its timeline and the owner's, and runs the step's script (+0xe0) on the owner; a second
-// timer (+0xd4, limit +0xd8) clears both. Names and layouts are placeholders.
+// timer (+0xd4, limit +0xd8) clears both.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFootstepPlatformComponent.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"

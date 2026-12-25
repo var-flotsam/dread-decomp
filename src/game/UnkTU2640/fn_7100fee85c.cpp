@@ -1,3 +1,4 @@
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkIdMap_b0213.h"
 #include "types.h"
 

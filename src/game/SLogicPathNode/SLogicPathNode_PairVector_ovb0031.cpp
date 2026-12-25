@@ -2,7 +2,8 @@
 // elements whose moves copy each word bitwise (the original reloads the count and the array after
 // each element store). fn_71010605cc copy-constructs such an array (the other's capacity reserved,
 // then each element appended); fn_710106099c and fn_7101060bb4 move an element in at `index`,
-// shifting the later ones up. Names and layouts are placeholders.
+// shifting the later ones up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkPathPair.h"
 #include "types.h"

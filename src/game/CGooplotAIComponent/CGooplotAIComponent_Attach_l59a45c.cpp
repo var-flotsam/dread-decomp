@@ -1,6 +1,7 @@
 // CGooplotAIComponent (tools/tu_map.py unit 851): attaches to what a jump hit: works out the place to stand and
 // the angle there from the side of the navigation mesh that was hit (on a door, from the ground below), and keeps
-// both at +0x14874. Names and layouts are placeholders.
+// both at +0x14874.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkDestructors.h"

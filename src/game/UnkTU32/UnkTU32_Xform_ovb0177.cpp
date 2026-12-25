@@ -1,6 +1,7 @@
 // Unit 32 of tools/tu_map.py (0x71000255c4-0x7100027774, see src/base/UnkUnit32/UnkTransformNode.cpp):
 // the transform record every node embeds at +0x28 (base/UnkInitRecord_0x5c.h) and the node's
-// constructor. Names and layouts are placeholders.
+// constructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkInitRecord_0x5c.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"

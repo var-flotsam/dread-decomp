@@ -1,5 +1,6 @@
 // CAbilityGhostAura's unit: picks a side (0 none, 1 or 2) from the owner's movement vector and the ability's
-// direction, and writes the matching sign of the direction as a vector. Names and layouts are placeholders.
+// direction, and writes the matching sign of the direction as a vector.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"

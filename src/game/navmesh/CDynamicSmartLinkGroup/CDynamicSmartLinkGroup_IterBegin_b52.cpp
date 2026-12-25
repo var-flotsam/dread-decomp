@@ -3,7 +3,8 @@
 // collection of 0x10-byte entries (a file-path id and a counted resource reference); copies of
 // fn_710000f164 / fn_710000f244 (CBlendSpaceResource_IterBeginEnd_b49.cpp) with smaller entries. The
 // iterator's constructor and assignment re-point its cached value through fn_7100266c44, kept out of
-// line. Names are placeholders.
+// line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"

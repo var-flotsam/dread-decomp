@@ -1,7 +1,8 @@
 // CCharClassEventScenarioComponent unit (tools/tu_map.py unit 1251): starts the scenario's timers in a
 // mode. For each linked actor whose timer is not already in that mode (unless forced), it looks up the
 // actor's animation for the mode in the entry's id lists (grown on demand) and gives the timer a random
-// phase within that animation's length and a random delay. Names and layouts are placeholders.
+// phase within that animation's length and a random delay.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

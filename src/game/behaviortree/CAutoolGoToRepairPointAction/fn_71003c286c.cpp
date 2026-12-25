@@ -1,5 +1,6 @@
 // Hands a default parameter block (kind 5, with the two bytes at +0x38 set) to fn_71006f4b0c, with the
 // target at +0x298 of the owner (+0x18).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkParams.h"
 
 struct UnkOwner_3c286c {

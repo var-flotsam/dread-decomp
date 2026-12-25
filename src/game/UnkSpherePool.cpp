@@ -2,7 +2,8 @@
 // placed entries (0xe0 bytes each: a transform, a sphere (game/UnkSphere.h) and a box), with a slot
 // table that points at them; fn_71001eaf3c (src/game_s1/fn_71001eaf3c.cpp) places one entry.
 // Holds fn_71001eaa28 (constructor), fn_71001eadd8 (reset) and fn_71001eb7f0 (a box around a list
-// of nodes' points). Names and layouts are placeholders.
+// of nodes' points).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/Matrix44.h"

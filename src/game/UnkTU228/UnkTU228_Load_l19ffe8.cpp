@@ -1,6 +1,6 @@
 // Unit 228: builds the decal resource for a path (the resource type's extension is added when the path has none),
 // or for the error path when there is no such resource and `use_error` is set; null when neither is registered.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkResKey.h"
 #include "base/global/CFilePathStrId.h"

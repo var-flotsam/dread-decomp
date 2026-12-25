@@ -1,6 +1,7 @@
 // CShelmitAIComponent unit (tools/tu_map.py unit 1054). fn_71006bbf5c: unless told to skip, calls
 // fn_71006baa5c(self, false, false) once the value at +0x14790 has reached the value at +0x620 of the target at
-// +0x146c8. Names and layouts are placeholders.
+// +0x146c8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CShelmitAIComponent.h"
 #include "types.h"
 

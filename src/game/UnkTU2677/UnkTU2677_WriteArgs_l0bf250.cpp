@@ -1,5 +1,6 @@
 // Unit 2677: writes the Lua arguments to a file, one per character of a format string
-// ('|' marks the rest as optional). Names and layouts are placeholders.
+// ('|' marks the rest as optional).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "game/UnkTU2676.h"

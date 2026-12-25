@@ -2,7 +2,7 @@
 // player (+0x28) or once it is done (fn_7100c95ed8); while the member at +0xb0 is running
 // (fn_710002fb70) it is advanced instead; otherwise the player's current entry (+0x10) and the value at
 // +0x64 go to fn_710070ddf8, and the player, held by a counted reference, is given the member at +0x38.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionInstance.h"
 #include "game/UnkTU39.h"
 #include "types.h"

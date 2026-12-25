@@ -5,7 +5,8 @@
 // points, its component at +0x2e8 and its two states; locking one (fn_710031a13c) plays its lock
 // timelines and appends its handle; a new mark starts fully visible (fn_710031c7b8); the per-frame
 // update (fn_7100319958) drops faded marks from the back and fades the others (alpha of the mark's
-// model). Names and layouts are placeholders.
+// model).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CScenario.h"
 #include "game/CTimelineComponent.h"

@@ -1,5 +1,6 @@
 // base::snd::CSoundSystem unit (tools/tu_map.py, the name from reflection): calls fn_71000f9700 on
-// the member at +0x8 with (a || b, b, false). Names are placeholders.
+// the member at +0x8 with (a || b, b, false).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 void fn_71000f9700(void* member, bool a, bool b, bool c);

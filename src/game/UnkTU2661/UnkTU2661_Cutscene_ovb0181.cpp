@@ -2,7 +2,8 @@
 // (0x30-byte entries at +0x150, count at +0x158) and the helpers on it: whether every entry is set,
 // creating the entries' objects, finding an entry's object by name (the name's text found inside the
 // entry key's text before its first underscore), a string-id holder's vector appends and moves, and the
-// big settings record's copy assignment. Names and layouts are placeholders.
+// big settings record's copy assignment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

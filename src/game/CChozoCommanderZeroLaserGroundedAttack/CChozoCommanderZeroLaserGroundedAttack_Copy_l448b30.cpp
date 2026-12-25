@@ -1,5 +1,6 @@
 // CChozoCommanderZeroLaserGroundedAttack (tools/tu_map.py): its copy constructor, the implicit copy
-// through CChozoCommanderAttack and CChozoCommanderGroundAttack. Names and layouts are placeholders.
+// through CChozoCommanderAttack and CChozoCommanderGroundAttack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"

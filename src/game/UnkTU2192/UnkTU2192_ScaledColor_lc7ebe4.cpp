@@ -1,5 +1,5 @@
 // Unit 2192: sampler handler that sends a scaled, clamped color to a particle target.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/UnkTU2185.h"

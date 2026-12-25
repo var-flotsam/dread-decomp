@@ -1,6 +1,7 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): the start (fn_71003c8e70): the base start, the facing
 // taken from the owner's matrix, the walk tuning copied in, the movement and the animation told the facing,
-// and the patrol state cleared. Names and layouts are placeholders.
+// and the patrol state cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"

@@ -2,6 +2,7 @@
 // step: the speed is interpolated between two values of the boss attack's tunables by how far
 // the target is (distance over a maximum, capped at 1), scaled by `scale`, and never more than
 // the distance itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

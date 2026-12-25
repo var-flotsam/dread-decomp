@@ -1,7 +1,7 @@
 // Unit 1702 (tools/tu_map.py): sets up a screen from the game manager's string at +0x7f0: copies it into the
 // screen's (+0x288) and, unless the screen's mode (+0x280) is 8, remembers the parent object (+0x270), finds the list
 // "Content.ListComposition" below it and sets its two flags (+0x262 unless the mode is 3, +0x263) before fn_7100b364dc.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

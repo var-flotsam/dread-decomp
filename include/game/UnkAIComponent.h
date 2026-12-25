@@ -5,6 +5,7 @@
 // after CAIComponent) as the hand-written callers see it: a component with its owner actor at
 // +0x30, like the other components of game_s2. Only the members the callers share are spelled
 // out; the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkActor.h"
 #include "game/UnkCopy.h"

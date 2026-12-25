@@ -1,7 +1,8 @@
 // Unit 2568 (tools/tu_map.py): the destructors of an object (vtable 0x7101ca9f90) holding a singly linked list
 // of nodes (count +8, head +0x10, tail +0x18, allocator +0x20); each node's counted reference at +8 is dropped
 // (fn_710001737c on the last one) before the allocator frees the node. fn_7100ec2f58 is the plain form,
-// fn_7100ec2fe4 the deleting one. Names and layouts are placeholders.
+// fn_7100ec2fe4 the deleting one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2568.h"

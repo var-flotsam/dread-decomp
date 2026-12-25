@@ -2,8 +2,8 @@
 // chained hash maps keyed by the CRC-64 of its name (bucket = (high ^ low) % capacity, as in
 // src/base/reflection/UnkUnit271_MapFind_A1_b71.cpp): from the map of all objects (+0x30,
 // fn_71001efc90), then by its kind (vtable slot 0x88): kind 2 from the map at +0x78
-// (fn_71001efddc), kind 0x10 from the one at +0xc0 (fn_71001eff28). Names and layouts are
-// placeholders.
+// (fn_71001efddc), kind 0x10 from the one at +0xc0 (fn_71001eff28).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

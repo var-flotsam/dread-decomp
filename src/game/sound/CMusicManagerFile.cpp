@@ -4,6 +4,7 @@
 // The file reader's types repeat src/game/sound/UnkMusicPresets.cpp's (the same names and
 // layouts); names and layouts are placeholders.
 // Holds fn_7100fd51a0 and fn_7100fd6f74 (whether a music request is already playing).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpaceResource.h"

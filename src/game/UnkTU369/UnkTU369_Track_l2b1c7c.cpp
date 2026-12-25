@@ -1,5 +1,6 @@
 // Unit 369 (tools/tu_map.py): adds an object to the list for its cell unless it is there already,
-// then tells the listeners for added objects. Names and layouts are placeholders.
+// then tells the listeners for added objects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkObjectTracker.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

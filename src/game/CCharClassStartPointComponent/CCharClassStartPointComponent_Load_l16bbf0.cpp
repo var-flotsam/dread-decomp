@@ -1,7 +1,7 @@
 // CCharClassStartPointComponent's unit (tools/tu_map.py unit 2717): loads the start point's settings from
 // a file after the base component's and sets each on its reflected field by name: sOnTeleport, then, while
 // the file has more, sOnTeleportLogicCamera, bOnTeleportLogicCameraRaw, bProjectOnFloor and bMorphballMode.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

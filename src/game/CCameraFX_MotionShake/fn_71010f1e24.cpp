@@ -1,7 +1,8 @@
 // CCameraFX_MotionShake's unit (tools/tu_map.py unit 2698): unless paused, moves the camera position
 // sideways, up and forward along its direction by the amounts at +0x18/+0x1c/+0x20, times the
 // amplitude (+0x58), the curve's value over the elapsed time and the shake's falloff (fn_71010f3f20);
-// then runs the base step. Names and layouts are placeholders.
+// then runs the base step.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "game/CCameraFX_Shake.h"

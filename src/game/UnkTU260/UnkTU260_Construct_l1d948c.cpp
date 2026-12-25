@@ -1,6 +1,7 @@
 // Unit 260 (render passes, no reliable name): the render owner's constructor: five reserved arrays, default
 // colours and factors, the empty bind lists, fourteen pass setups, and the screen size it reads into the unit's
-// globals. Names and layouts are placeholders.
+// globals.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

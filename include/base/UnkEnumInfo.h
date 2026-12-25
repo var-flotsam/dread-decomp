@@ -1,7 +1,8 @@
 #pragma once
 
 // UnkEnumDesc and UnkEnumInfo: one definition of two types that several sources had each written out with the same
-// text (tools/struct_migrate.py). Names and layouts are placeholders.
+// text (tools/struct_migrate.py).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEnumDesc {

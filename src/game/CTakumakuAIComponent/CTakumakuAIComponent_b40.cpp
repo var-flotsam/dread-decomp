@@ -1,7 +1,8 @@
 // CTakumakuAIComponent unit (tools/tu_map.py unit 1079): fn_71006d4304 fills a table (fn_71006d4fdc, one
 // key and one value per call): eight keys taken from +0x30 of entries of this unit's static table
 // (g_unk_7172709b78; entries 4, 5, 15, 16, 18, 19, 0 and 1), then two keys from .rodata, each with its
-// value from .data. Names and layouts are placeholders.
+// value from .data.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkTableEntry_tk {

@@ -1,7 +1,8 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py): clears a flag far into the object
 // (+0xd63d6a) and reads it from the game manager's blackboard: the section named by a global id, the
 // value under the sub-id of the object's own name (+0x110) within a named definition (built on first
-// use, as src/game/UnkSubareaSetupState.cpp's SubId). Names and layouts are placeholders.
+// use, as src/game/UnkSubareaSetupState.cpp's SubId).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"

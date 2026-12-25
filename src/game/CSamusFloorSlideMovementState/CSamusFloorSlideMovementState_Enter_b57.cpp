@@ -3,7 +3,8 @@
 // (UnkSpitSend, src/game_s2/UnkSpitSend.h, written out: its locals keep their own slots), resets the
 // fields at +0x198..+0x1c4, calls virtual slot 3 of the object at +0x158 of the collision object named
 // g_unk_717273b7c0 (fn_71008640a4 on the owner's +0x2a0) and requests state 3 from the transitions at
-// +0x48 (fn_7100997128). Names are placeholders.
+// +0x48 (fn_7100997128).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CMovementComponent.h"

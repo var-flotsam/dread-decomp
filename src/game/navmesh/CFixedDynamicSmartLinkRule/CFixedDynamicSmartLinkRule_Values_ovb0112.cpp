@@ -7,7 +7,8 @@
 // reference (fn_7100272cc4, the shape of fn_7100272bbc.cpp), a value's copy constructor with the array's
 // copy inlined (fn_7100272598), and inserting at an index by copy (fn_71002737b0) or move
 // (fn_7100273940): appending at the end, else moving the tail up one and constructing the value in the
-// hole. Names and layouts are placeholders.
+// hole.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

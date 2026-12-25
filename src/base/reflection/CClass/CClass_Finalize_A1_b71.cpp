@@ -2,7 +2,7 @@
 // step (fn_710009ce10), the parent's part (fn_7100096884, only with a parent), the attribute and
 // member-field functions (CType+0x70, CClass+0xe0), the two arrays shrunk to fit, then every
 // 0xb0-byte record of the array at +0xe8 has its function references resolved against the class.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"

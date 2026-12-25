@@ -1,6 +1,7 @@
 // Unit 2666 Lua bindings (fourth batch): each reads its arguments from the script stack (fn_71010c0270)
 // and forwards them to the game manager, an entity found by the hash or the string id of a name, the
-// music, sound, rumble or item managers, or builds a property bag. Names and layouts are placeholders.
+// music, sound, rumble or item managers, or builds a property bag.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "../../../lib/lua/lauxlib.h"

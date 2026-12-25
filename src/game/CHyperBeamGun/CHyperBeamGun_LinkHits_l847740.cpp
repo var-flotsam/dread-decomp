@@ -1,6 +1,7 @@
 // CHyperBeamGun's unit (tools/tu_map.py unit 1305): collects what a shape overlaps, drops the pairs of hits that
 // lie on each other, and links each hit left to the nearest one after it, adding the path between the two to
-// one list. The list is not used here. Names and layouts are placeholders.
+// one list. The list is not used here.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

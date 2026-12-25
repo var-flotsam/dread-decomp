@@ -1,6 +1,7 @@
 // Picks one of three tunable values at random: the three floats at +0xf4, +0xf8 and +0xfc of the
 // object the owner's accessor (vtable slot 0xd8 of the object at +0x29ee0) returns, chosen by
 // rand() & 0x7fff modulo 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU811.h"
 #include "game_s2/UnkProvider.h"
 #include "game_s2/UnkTunables.h"

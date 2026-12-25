@@ -1,6 +1,7 @@
 // CPickable's unit (tools/tu_map.py unit 2591): the pickable's owner and name setter. With an owner,
 // the owner's weak handle (+0xb0) and the given name (+0xb8) are taken; without one, both are
-// cleared. Names and layouts are placeholders.
+// cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"

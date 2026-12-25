@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit: turns on the colliders under one id, restarts a tunable and a flag, starts
 // two animation actions and listens to the animation, switches the music slots and updates the parts.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"

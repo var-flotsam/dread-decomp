@@ -1,6 +1,6 @@
 // CPlayerInfo unit: a reflected function that reads a name from the argument's stream, makes the slot
 // with that name the Input tunable's current one and returns the int 1 as a reflected value.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"

@@ -1,5 +1,6 @@
 // Makes the slot at +0x14890 refer to the weak handle of `other` (created on first use), or to
 // nothing when `other` is null or has no handle slot, releasing what it referred to before.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/WeakHandle.h"
 
 struct UnkSelf_71004dc590 {

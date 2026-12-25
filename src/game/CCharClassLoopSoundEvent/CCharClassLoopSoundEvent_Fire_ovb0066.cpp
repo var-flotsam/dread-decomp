@@ -1,6 +1,7 @@
 // CCharClassLoopSoundEvent's unit (tools/tu_map.py unit 2262): the event's fire (starts the loop
 // sound through fn_7100cdc910 unless the GUI (g_unk_7101d47330) answers fn_7101198688 or the game
-// manager answers fn_7100deabe4) and its copy-assignment. Names and layouts are placeholders.
+// manager answers fn_7100deabe4) and its copy-assignment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"

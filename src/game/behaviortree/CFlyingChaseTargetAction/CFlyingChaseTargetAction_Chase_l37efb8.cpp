@@ -1,6 +1,7 @@
 // behaviortree::CFlyingChaseTargetAction's unit: the node's update. While the base update keeps running, the
 // chase point's height follows the target but stays above the floor, the speed snaps to 1 once a height change
-// has the owner facing the target, and the navigation is sent to the point. Names and layouts are placeholders.
+// has the owner facing the target, and the navigation is sent to the point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Vector3.h"

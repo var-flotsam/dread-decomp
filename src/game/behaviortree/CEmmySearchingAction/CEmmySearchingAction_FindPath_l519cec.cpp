@@ -1,5 +1,6 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): finds the search path from the
-// EMMI to the player, when the player can be reached. Names and layouts are placeholders.
+// EMMI to the player, when the player can be reached.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

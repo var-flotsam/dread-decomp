@@ -2,6 +2,7 @@
 // polymorphic elements at +0x146c8, then (unless the owner at +0x14908 says otherwise)
 // re-applies each stored value through the linked object (once with the value, once with
 // zero) and marks the object at +0x30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkBehaviorTree.h"

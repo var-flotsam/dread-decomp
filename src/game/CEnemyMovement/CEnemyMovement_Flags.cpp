@@ -1,6 +1,6 @@
 // CEnemyMovement unit (unit 2686 of tools/tu_map.py): sets two flags at 0x19f8, then either notifies the
-// object at 0x848 (slot 0xa0) when the flag at 0x1c11 is set, or marks 0x1c12 pending. Names and layouts are
-// placeholders.
+// object at 0x848 (slot 0xa0) when the flag at 0x1c11 is set, or marks 0x1c12 pending.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkEnemyMovementTarget {

@@ -2,7 +2,8 @@
 // AI component's constructor (fn_710036932c), the class's vtable, its fields from +0x146d8 cleared
 // (the float at +0x14754 set to -1), then the class-entry pass of base::core::CBaseObject
 // (fn_7100023854). The fields are addressed by offset, as in
-// src/game/CCentralUnitAIComponent/fn_71004076e4.cpp. Names and layout are placeholders.
+// src/game/CCentralUnitAIComponent/fn_71004076e4.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "types.h"

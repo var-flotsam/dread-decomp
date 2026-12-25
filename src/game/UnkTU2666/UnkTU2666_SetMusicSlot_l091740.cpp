@@ -1,6 +1,6 @@
 // Unit 2666 Lua binding ("i|fi"): for a music slot index the music manager has, submits an empty
 // request (a fade time, default 0, and a channel bit, default 1) under the full music mask.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"

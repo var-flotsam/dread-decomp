@@ -1,5 +1,6 @@
 // Unit 2566 (minimap): equality of two small dictionaries of string ids to lists of keyed positions: the same keys,
-// and under each the same lists (positions within a tolerance). Names and layouts are placeholders.
+// and under each the same lists (positions within a tolerance).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py): creates a character class and loads the
 // runtime asset of the given name into it, under the "actordef" category; a class that loads goes into
-// the factory's cache by its path. Names and layouts are placeholders.
+// the factory's cache by its path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCache.h"
 #include "base/core/CAsset.h"
 #include "base/UnkResKey.h"

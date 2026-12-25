@@ -2,7 +2,8 @@
 // fn_710066c8f8, the reflection descriptor's slots 0x30 and 0x38): the base part (vtable
 // g_unk_7101a24060, 0x20 bytes at +0x8), then its own vtable g_unk_7101a5da10, the member at +0x28
 // (fn_710066c9d8), 0x12 bytes at +0x58 and the member at +0x70
-// (fn_7100d62b68). Names and layouts are placeholders.
+// (fn_7100d62b68).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/CRodotukSuckAttack.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"

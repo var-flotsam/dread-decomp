@@ -1,5 +1,6 @@
 // CMorphBallMovement's unit (hint only; the unit has no reliable name in tools/tu_map.py): functions of the ball movement.
-// Each function is described above its code. Names and layouts are placeholders.
+// Each function is described above its code.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

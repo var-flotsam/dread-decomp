@@ -1,6 +1,7 @@
 // Two identical constructors in the CCharClassCooldownXBossAttack unit (vtable 0x7101a3de78): the
 // attack base constructor fn_71003641fc, the vtable, a float at +0xec (250) and the string ids
-// "startlava" and "endlava" at +0xf0 and +0xf8. Names and layouts are placeholders.
+// "startlava" and "endlava" at +0xf0 and +0xf8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

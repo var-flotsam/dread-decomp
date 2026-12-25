@@ -1,6 +1,6 @@
 // Unit 2508: moves a mover's shape by one step's delta: sweeps the shape through the mover's collision trees, takes
 // the nearest hit, moves up to it and has the hit resolved (one hit at a time or all of them, by the mover's mode).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

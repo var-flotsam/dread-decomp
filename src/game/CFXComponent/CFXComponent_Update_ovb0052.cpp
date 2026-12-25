@@ -1,7 +1,8 @@
 // CFXComponent's unit (unit 2712 of tools/tu_map.py): the per-frame update of an effect component
 // (fn_710114e8b4), its scene attach step (fn_7101152f88), and two members of the unit's container of
 // string ids over an embedded block pool (base/UnkParentPoolList.h): its destructor (fn_7101157530)
-// and the removal of one node (fn_7101157324). Names and layouts are placeholders.
+// and the removal of one node (fn_7101157324).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParentPoolList.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

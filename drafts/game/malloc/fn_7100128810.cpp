@@ -1,6 +1,7 @@
 // Draft (attempt 2 form; the original copies each contact word by word, this one as a block).
 // malloc's unit (tools/tu_map.py unit 110): an oriented box against another, edge by edge, with a
-// containment fallback. Names and layouts are placeholders.
+// containment fallback.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"

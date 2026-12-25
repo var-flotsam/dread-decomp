@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState::CParams' unit (tools/tu_map.py unit 1466): entering the state. Takes over the
 // surface the state was asked for, stops Samus, plays the action that lands them on a ceiling, a slope or a wall and
-// turns them to it, and tells what the surface belongs to. Names and layouts are placeholders.
+// turns them to it, and tells what the surface belongs to.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <math.h>
 

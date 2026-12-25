@@ -1,6 +1,7 @@
 // Unit 281 (base::reflection): creates a layer's scene and, for a layer of kind 1, fills it from the level's
 // binary scene file (maps/levels/<area>/<level>/<level>.bmssd): the static models, the placed objects, the
-// lights and the groups that switch them. Names and layouts are placeholders.
+// lights and the groups that switch them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkHashStream.h"

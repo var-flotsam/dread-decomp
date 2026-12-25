@@ -1,7 +1,8 @@
 // CCooldownXBossLavaDropsMovementDef's unit (tools/tu_map.py): two identical move helpers
 // (CType+0x38) of the iterator value over a reflected array of 0x18-byte polymorphic elements, as
 // base::refl_IterValueMove: the (index, element) pair a value owns or refers to is copied in, the
-// element's vtable (unk_7101a3e068) set. Names are placeholders.
+// element's vtable (unk_7101a3e068) set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/math/CVector.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"

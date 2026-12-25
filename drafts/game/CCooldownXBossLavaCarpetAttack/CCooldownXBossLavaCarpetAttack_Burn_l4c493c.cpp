@@ -1,6 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit (tools/tu_map.py unit 747): burns the carpet. Runs the damage cooldown
 // down, clears the last outlines, and while a stretch burns, outlines the grown ones, damages the player standing
-// on them and paints up to four spans on the boss's floor model. Names and layouts are placeholders.
+// on them and paints up to four spans on the boss's floor model.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

@@ -2,7 +2,8 @@
 
 // CRntVector's GrowAt for the arrays of callback sets (0x40 bytes: game/UnkCallbackBase.h's base and a counted
 // owner). The set classes differ in their vtable and in their out-of-line move constructor, which are the
-// template arguments. Names are placeholders.
+// template arguments.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/ErasedValueVector.h"
 #include "base/RefCounted.h"

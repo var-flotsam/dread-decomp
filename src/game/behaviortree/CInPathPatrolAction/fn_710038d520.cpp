@@ -2,6 +2,7 @@
 // payload, or the default id), runs fn_710038cd5c when a kind-1 message's id is the one stored at
 // +0x70, or when a kind-2 message arrives while the owner's attack at +0x220 is a graze track.
 // Always returns 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

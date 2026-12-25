@@ -1,5 +1,6 @@
 // Static initialiser of the unit of CEmmyGrabSamusAttack: the header ids, then the unit's own
 // statics (path ids, ids, strings, small-buffer strings, floats) and the class registration.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"

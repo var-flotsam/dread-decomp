@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): the AI starts playing: joins the team manager, runs the owner's
 // "<name>.BeginPlay" script, resets its state, hooks the owner's +0x2c8 object, sets up the sight
-// collider and registers with the sub-area manager. Names and layouts are placeholders.
+// collider and registers with the sub-area manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

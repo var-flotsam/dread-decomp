@@ -1,6 +1,6 @@
 // UnkTU1501 (CSamusMovement's unit): during a melee limits track, walks the navigation mesh ahead of the player,
-// and holds a movement step back from every enemy along that walk that would block it. Names and layouts are
-// placeholders.
+// and holds a movement step back from every enemy along that walk that would block it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include <algorithm>

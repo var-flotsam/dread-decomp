@@ -1,5 +1,5 @@
 // Unit 2567: destroys an array of 0x100-byte records holding two inline-storage strings and frees both arrays.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntString.h"
 #include "types.h"

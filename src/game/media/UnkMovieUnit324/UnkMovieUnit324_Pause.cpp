@@ -2,7 +2,8 @@
 // locks at +0x940 and +0x960): moving a playing (6) or finished (9) instance to state 7, keeping
 // the state it left at +0x30, and telling its listeners (+0x720, count +0x728: a context and a
 // callback each) under the inner lock. Answers 0 when it did, 2 when already in state 7 and 3
-// otherwise. Names and layouts are placeholders.
+// otherwise.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "game/UnkTU324.h"
 #include "game/media/UnkMedia324.h"

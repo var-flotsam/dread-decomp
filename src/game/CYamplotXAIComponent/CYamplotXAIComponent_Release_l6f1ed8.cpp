@@ -1,6 +1,7 @@
 // CYamplotXAIComponent's unit: when the owner's animation component is playing the usual track kind, checks
 // the id of the track and clears or acts on the pending flags, calling the movement routine with the
-// target's own vector (x zeroed). Names and layouts are placeholders.
+// target's own vector (x zeroed).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"

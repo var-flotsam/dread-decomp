@@ -1,5 +1,6 @@
 // Sets an angle (wrapped into (-pi, pi]) and rebuilds the 2x2 rotation for the angle plus a
 // stored offset (base::spatial::COBox2D's axes).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/spatial/COBox2D.h"

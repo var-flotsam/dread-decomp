@@ -1,8 +1,8 @@
 // CThermalDeviceComponent's unit (tools/tu_map.py unit 1601): after the base update (fn_7100aa3264),
 // places the actor's scenario object (fn_7100774014) relative to the player: the player's position minus
 // the actor's and the difference of their y angles; as a checkpoint under the actor's name, 166.5 units
-// further along x, when the flag at +0x59c is set (fn_710116c388), else directly (fn_710116c128). Names
-// and layouts are placeholders.
+// further along x, when the flag at +0x59c is set (fn_710116c388), else directly (fn_710116c128).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassStartPointComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"

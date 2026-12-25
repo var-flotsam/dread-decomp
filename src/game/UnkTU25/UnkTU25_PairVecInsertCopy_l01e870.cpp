@@ -1,6 +1,7 @@
 // Unit 25: copies a string id and file-path id pair in at an index of an array of them
 // (base::global::CRntVector's layout), moving the later pairs up one place; appending grows like
-// PushBack, including its hang. Names and layouts are placeholders.
+// PushBack, including its hang.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

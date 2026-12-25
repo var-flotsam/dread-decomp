@@ -1,6 +1,7 @@
 // Unit 2754 of tools/tu_map.py (no reflected class): setting the flag at +0xc and, when it turns
 // on and a scene object is attached (+0x18), handing that object to the render manager's pass list
-// on the layer at +0x8 (fn_7100219bb4). Names and layouts are placeholders.
+// on the layer at +0x8 (fn_7100219bb4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
 

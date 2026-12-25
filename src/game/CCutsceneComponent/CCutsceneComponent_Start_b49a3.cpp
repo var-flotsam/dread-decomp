@@ -1,6 +1,6 @@
 // CCutsceneComponent unit (tools/tu_map.py unit 1208). fn_71007a9e30: with no player (+0x200) and the
-// byte at +0x20c clear, calls fn_71007a6758 unless the id at +0x148 is the empty id. Names and layouts
-// are placeholders.
+// byte at +0x20c clear, calls fn_71007a6758 unless the id at +0x148 is the empty id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCutsceneComponent.h"
 #include "types.h"

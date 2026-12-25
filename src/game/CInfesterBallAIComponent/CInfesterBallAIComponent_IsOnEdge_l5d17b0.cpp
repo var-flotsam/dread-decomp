@@ -1,6 +1,6 @@
 // Unit 898 (CInfesterBallAIComponent): whether the ball sits over a gap: nothing below it, but something 100
-// units ahead of and behind the point below it, the two hits 100 units apart. Names and layouts are
-// placeholders.
+// units ahead of and behind the point below it, the two hits 100 units apart.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

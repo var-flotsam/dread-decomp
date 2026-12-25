@@ -2,7 +2,7 @@
 // map of resources by index points at (fn_710000e0e0). The value under the key (found or added by
 // fn_710000efe0) is assigned (or moved, fn_710000e1b8) member by member: a word, a file-path id and a counted resource
 // reference (the members of src/base/animation/CBlendSpaceResource/CBlendSpaceResource_Assign.cpp).
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"

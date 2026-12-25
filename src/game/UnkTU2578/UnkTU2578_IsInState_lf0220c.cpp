@@ -1,5 +1,6 @@
 // Unit 2578 (no reflected class): the sound-id manager's check of the state of the instance playing under an id
-// (the list at +0x80), read while the instance is held. Names and layouts are placeholders.
+// (the list at +0x80), read while the instance is held.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSoundIdInstance.h"
 #include "game/UnkSoundIdListNode.h"
 #include "game/UnkSoundIdRef.h"

@@ -1,5 +1,6 @@
 // Unit 1118: finds the item a step away from `index`, wrapping or bouncing at the ends of the list as
-// the state's mode says, and reports the index it settled on. Names and layouts are placeholders.
+// the state's mode says, and reports the index it settled on.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkListObject_b0169.h"
 #include "game/UnkReadyObject_b0169.h"
 #include "types.h"

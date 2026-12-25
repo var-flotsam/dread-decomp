@@ -1,7 +1,7 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): on an item change, a change of the current
 // missile runs fn_7100859938, and each of eleven item ids makes the gun refresh one of two states
 // (its virtual 0x170 or 0x178). fn_710085befc is the callback that hands it a copy of the message.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CSamusGunComponent.h"
 #include "game/UnkGameBlackboard.h"

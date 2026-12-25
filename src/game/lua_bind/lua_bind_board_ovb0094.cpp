@@ -1,6 +1,7 @@
 // lua_bind's unit (unit 2674 of tools/tu_map.py): script bindings over the blackboard embedded in the
 // game manager at +0x820: whether it has a section (fn_710109f3e0) or a section's name (fn_710109f4b0),
-// as src/game/lua_bind/lua_bind_blackboard_ovb0073.cpp's do for +0x968. Names and layouts are placeholders.
+// as src/game/lua_bind/lua_bind_blackboard_ovb0073.cpp's do for +0x968.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

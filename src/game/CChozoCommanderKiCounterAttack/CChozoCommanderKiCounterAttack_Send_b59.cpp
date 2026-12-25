@@ -3,7 +3,8 @@
 // when the owner (+0x8) faces the actor (the sign of its matrix element 2 is the sign of the x offset to
 // the actor), the actor faces the other way and their x distance is within +0x100 of the tunables at
 // +0x50, sends the actor's class a request (descriptors as UnkSpitSend) and sets the flags at +0x58 and
-// +0x5b. Returns false. Names are placeholders.
+// +0x5b. Returns false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"

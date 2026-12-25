@@ -1,6 +1,7 @@
 // CWaterPlatformUsableComponent unit (tools/tu_map.py): sinks the platform's bone-control entry by the
 // fraction `t` of its full depth, raises the owner's collider to follow the water line when it lags behind,
-// and reports how deep it went to the owner's nav-mesh item. Names and layouts are placeholders.
+// and reports how deep it went to the owner's nav-mesh item.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"

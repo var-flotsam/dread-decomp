@@ -1,5 +1,6 @@
 // Removes a 64-bit key from the hash set at +8 (buckets indexed by the key's low 32 bits modulo
 // the bucket capacity) and appends it to the array at +0x90. Returns whether the key was there.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "engine/UnkKeyNode.h"
 #include "game/UnkKeySet.h"

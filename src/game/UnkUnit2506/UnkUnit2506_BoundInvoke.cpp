@@ -1,5 +1,6 @@
 // Unit 2506: the invoker of a std::function holding a bound member-function pointer called on an
-// object with a flag and a float. Names and layouts are placeholders.
+// object with a flag and a float.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 #include "UnkArmMemberFn.h"
 

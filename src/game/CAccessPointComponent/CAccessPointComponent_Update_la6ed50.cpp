@@ -1,8 +1,8 @@
 // CAccessPointComponent's unit (tools/tu_map.py, unit 1581): the update while the access point is in use,
 // as CMapAcquisitionComponent's fn_7100a876fc: counts the time (+0x914); unless the char class's music
 // (+0x698) is still playing and the tunable wait is set and not over, has g_unk_7101d47368 run
-// fn_7100d8e0a0, plays two timeline ids on the user (+0xe8) and calls its own slot 0x2b8. Names and
-// layouts are placeholders.
+// fn_7100d8e0a0, plays two timeline ids on the user (+0xe8) and calls its own slot 0x2b8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"

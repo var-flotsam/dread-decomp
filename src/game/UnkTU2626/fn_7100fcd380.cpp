@@ -1,6 +1,7 @@
 // Unit 2626: builds the lower-case file-path id of a sound stream: "streams/localization/", then the
 // current language's code (language 7 when fn_710119c9fc says so) or "common", then "/", the stream's
-// name, and ".wav" unless the name has it. Names and layouts are placeholders.
+// name, and ".wav" unless the name has it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

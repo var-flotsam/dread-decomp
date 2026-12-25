@@ -1,6 +1,6 @@
 // sound::CSoundManager unit: whether a preset may start another sound. Its playing sounds must all be
-// loud enough, and at the preset's limit the loudest one is faded out and dropped. Names and layouts
-// are placeholders.
+// loud enough, and at the preset's limit the loudest one is faded out and dropped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,6 @@
 // Unit 442 (the path an AI component follows): the distance along the path from a point on one edge
 // to a point on another. A closed path gives the shorter of the two ways round.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <float.h>
 
 #include "types.h"

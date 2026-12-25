@@ -1,6 +1,7 @@
 // sound::CMusicManager::CTunableMusicManager's unit: starts a request on slot `index`: plays its file paths
 // through the sound system (or, with sound off, hands the first path to the request's callback), then stores
-// the request in the slot. Names and layouts are placeholders.
+// the request in the slot.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../../game_aca57c/UnkBufferString.h"

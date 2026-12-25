@@ -1,6 +1,7 @@
 // Copy-assignment of a callback slot (four identical copies): copies the id and the target,
 // drops what the slot held (kind 1 owns an object, deleted through vtable slot 1; kind 2 is a
 // plain binding), then binds the slot to the new target (kind 2) if there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkOwnedCallable {

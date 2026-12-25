@@ -1,6 +1,7 @@
 // CRinkaUnitComponent's unit (tools/tu_map.py): advances the spawn timer and slides the spawned Rinka out of
 // the unit along its up axis; once the spawn time is up, aims it, plays the spawn effect and asks the state
-// machine for state 1. Names and layouts are placeholders.
+// machine for state 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkFxObject_ovb0041.h"

@@ -1,5 +1,6 @@
 // CPlayerInfo unit (tools/tu_map.py unit 2592): records whether the player owns the gravity suit and clamps
-// the current missile and power bomb counts to their maximums. Names and layouts are placeholders.
+// the current missile and power bomb counts to their maximums.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkActor.h"

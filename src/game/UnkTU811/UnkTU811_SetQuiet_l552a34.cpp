@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent): stores a flag, refreshes the reach and barrier state, ramps sound channel 6
-// by it, and resets a timer when the flag is cleared. Names and layouts are placeholders.
+// by it, and resets a timer when the flag is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU23.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTU99.h"

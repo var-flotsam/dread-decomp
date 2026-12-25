@@ -3,7 +3,8 @@
 // it is ready; fn_7100fc36d4 ends a save operation (the user data's owner or the registry, then the
 // caller's callback); fn_7100fc38e0 runs a save command by its kind; fn_7100fc3b00 reads every file of a
 // directory walk into the loader and fn_7100fc44b4 copies them across; fn_7100fc6fc0 and fn_7100fc6e20 copy
-// and append a 0x208-byte request entry. Names and layouts are placeholders.
+// and append a 0x208-byte request entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkRegistry.h"
 #include "base/global/CRntVector.h"

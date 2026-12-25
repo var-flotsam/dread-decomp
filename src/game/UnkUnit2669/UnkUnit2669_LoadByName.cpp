@@ -1,6 +1,7 @@
 // Unit 2669 (tools/tu_map.py): builds a string with 0x100 bytes of inline storage, fills it from
 // `source` (fn_710109e0a0, whose first argument is an empty tag) and, when the result is not empty,
-// runs fn_710109dd6c with it and the two flags. Names and layouts are placeholders.
+// runs fn_710109dd6c with it and the two flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU2669.h"
 #include "game/UnkUnit2669Tag.h"

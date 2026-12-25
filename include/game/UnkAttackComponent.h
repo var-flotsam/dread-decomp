@@ -6,6 +6,7 @@
 // +0x1a0 is the attack it runs now (the CBigFistAIComponent sources test its class). The AI actors'
 // is a CAIAttackComponent (0x348 bytes). Only the members the callers share are spelled out; the
 // names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

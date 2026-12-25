@@ -1,13 +1,13 @@
 // libc++ std::sort helpers instantiated for a list of 8-byte entries (through its own iterator
 // class), ordered by a float key and then by id. The comparator has internal linkage, so
-// std::__sort inlines __insertion_sort_3 as the game's copy does. Names and layouts are
-// placeholders.
+// std::__sort inlines __insertion_sort_3 as the game's copy does.
 //
 // The key is a union member: its access type is then char, which may alias the id, so the key is
 // read again after a store as in the game. The swap assigns the two members in turn.
 //
 // std::__sort is one instruction off: in its partition loop the original advances the pointer and
 // then loads the key, where ours loads with a pre-indexed address. Same behaviour.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "types.h"

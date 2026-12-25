@@ -1,7 +1,8 @@
 // CEmmyOverrideDeathPositionDef's unit (tools/tu_map.py unit 810): the destructor of a class without a
 // base destructor call (vtable 0x7101a48248) holding two callback lists (base::UnkCallbackListShort, with
 // the vtables src/clones/clones_00.cpp gives fn_710023ac4c's copy) at +8 and +0x48, destroyed in reverse
-// order. Names are placeholders.
+// order.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"

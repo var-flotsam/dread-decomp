@@ -1,6 +1,7 @@
 // CTunableAIManager's unit (unit 2540): records a named position in the manager's lists, one list per
 // key: every entry with the name is updated, else one is appended (the list is made first when the key
-// has none). Names and layouts are placeholders.
+// has none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

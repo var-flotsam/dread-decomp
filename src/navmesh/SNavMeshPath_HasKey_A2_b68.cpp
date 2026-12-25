@@ -1,6 +1,7 @@
 // navmesh::SNavMeshPath's unit (unit 366 of tools/tu_map.py, the name from reflection): when vtable slot 0x20
 // answers true, tells whether one of the path's entries (count at +0x18, 0x120-byte entries from +0x20) has the
-// key {u16, u8} `key` names (at +0x4 and +0x6 of an entry). Names and layouts are placeholders.
+// key {u16, u8} `key` names (at +0x4 and +0x6 of an entry).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkNavKey_A2_b68 {

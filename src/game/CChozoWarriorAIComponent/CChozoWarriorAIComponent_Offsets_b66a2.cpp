@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py, the name from reflection): two positions along one axis,
 // a base value (fn_71010fc284 / fn_71010fc31c) plus or minus the component's vf_0x3c8 less half the
-// tracked object's reach radius (fn_7100977b90). Names and layouts are placeholders.
+// tracked object's reach radius (fn_7100977b90).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkTU2702.h"

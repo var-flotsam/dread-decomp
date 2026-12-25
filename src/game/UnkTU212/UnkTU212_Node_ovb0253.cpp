@@ -1,5 +1,6 @@
 // Unit 212 (a node with a transform and an id list, no reliable name): its default and move
-// constructors, and the refresh of its matrices from the parent's. Names and layouts are placeholders.
+// constructors, and the refresh of its matrices from the parent's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

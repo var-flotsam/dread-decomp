@@ -1,5 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): switches the game manager from blackboard slot `slot` to slot
-// `mode`, unless (without `c`) the slot's stored name is already `a`. Names and layouts are placeholders.
+// `mode`, unless (without `c`) the slot's stored name is already `a`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

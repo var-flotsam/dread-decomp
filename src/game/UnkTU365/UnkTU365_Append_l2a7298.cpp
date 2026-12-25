@@ -1,5 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): appends a 48-byte element to a fixed array of 128 and
-// reports whether it fitted, and whether it is now full. Names and layouts are placeholders.
+// reports whether it fitted, and whether it is now full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkElem_0x30 {

@@ -1,7 +1,8 @@
 // CCharacterMovement's unit: finds the navigation hit for `pos` (virtual 0x2e0 of the owner's movement at
 // +0x1f8) and, when its edge faces down enough, fills the two requested results: from one of the lists at
 // +0x428/+0x4d8/+0x588/+0x638 by the owner's facing when `use_lists` is set and the list is not empty,
-// otherwise by the probe fn_710097a1fc. Names and layouts are placeholders.
+// otherwise by the probe fn_710097a1fc.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

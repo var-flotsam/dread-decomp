@@ -1,5 +1,6 @@
 // Unit 260 (render passes): runs a repeated two-pass filter over the targets of one slot pair, shrinking
-// the pass parameters each round. Names and layouts are placeholders.
+// the pass parameters each round.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU259.h"

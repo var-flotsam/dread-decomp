@@ -1,6 +1,7 @@
 // CCameraFX_CrossShake's unit (tools/tu_map.py unit 2697): moves the camera position around a cross
 // shape (a square with its diagonals) at the shake's phase, sideways and up from the view direction,
-// then runs the base shake. Names and layouts are placeholders.
+// then runs the base shake.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/CCameraFX_Shake.h"
 #include "types.h"

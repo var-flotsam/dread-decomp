@@ -2,7 +2,8 @@
 // repeats at other addresses: fn_71004a8988, fn_71004be4e0, fn_71004be9a0, fn_71005da2ac, fn_71004a84c8,
 // fn_7100d43390, fn_71005e306c, fn_71005e352c and fn_71005ee558.
 // Equality of two reflected values holding an id and a list of 64-bit ids, each member inline or
-// (mode 2) through a pointer, used as a type descriptor's compare. Names are placeholders.
+// (mode 2) through a pointer, used as a type descriptor's compare.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkIdVec.h"
 #include "types.h"
 

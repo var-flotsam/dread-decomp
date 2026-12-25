@@ -2,7 +2,8 @@
 // with their keys in parallel arrays (adding fn_71009d4940, growing fn_71009d4a10, removing
 // fn_71009d42e8, dropping those whose objects are flagged fn_71009cf780, dropping one by key
 // fn_71009d2be0), placing the item on a breakable tile (fn_71009d0404), its timer (fn_71009d0570) and
-// marking it picked in the blackboard (fn_71009d383c). Names and layouts are placeholders.
+// marking it picked in the blackboard (fn_71009d383c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

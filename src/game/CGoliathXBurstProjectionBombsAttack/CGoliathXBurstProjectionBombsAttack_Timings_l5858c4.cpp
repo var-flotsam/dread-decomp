@@ -1,6 +1,7 @@
 // CGoliathXBurstProjectionBombsAttack's unit (tools/tu_map.py, unit 835): when the owner (+0x8) has
 // actions (+0x220), reads the motion's end (+0x2c) of the timelines named by g_unk_71726e55b8 and
-// g_unk_71726e55c0 into +0x30 and +0x34. Names and layouts are placeholders.
+// g_unk_71726e55c0 into +0x30 and +0x34.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CGoliathXBurstProjectionBombsAttack.h"
 #include "game/UnkMotionRule.h"

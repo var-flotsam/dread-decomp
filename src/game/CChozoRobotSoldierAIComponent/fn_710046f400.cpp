@@ -3,6 +3,7 @@
 // (with its handler fn_7100474f24), initialises three embedded blocks at 0x27628, 0x27690 and
 // 0x276f8 from the actor and registers four embedded entries in the list at 0x161c, each initialised
 // from its own fixed offset into the actor. Returns bit 0 of the first step's result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

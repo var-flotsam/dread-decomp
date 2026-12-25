@@ -1,7 +1,7 @@
 // CDoorShieldLifeComponent's unit (tools/tu_map.py unit 1377): a reflected function's invoker (fn_71008dc34c) that
 // passes four string arguments by address, with the object at +8, to fn_71008d3cb4 (the door's four kind masks,
 // src/game/CDoorLifeComponent/CDoorLifeComponent_Kinds_b51.cpp) and answers the empty status {0, 0, 2, 1}.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1376.h"

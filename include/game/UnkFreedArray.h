@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 
 // A table of 0x60-byte records holding two arrays (base::global::CRntVector's layout, freed when

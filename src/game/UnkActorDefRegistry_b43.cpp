@@ -2,8 +2,8 @@
 // (CActorDef at actor +0x28, key at +0x98, hashed by the xor of its two words at +0x30 into a
 // chained bucket array). Activating an actor finds its node and its entry; an entry not yet active is
 // marked active, its word cleared, the node's active count raised, and the actor is shut down
-// (fn_7100232a48) and handed to fn_7100232654 with the entry's payload. Names and layouts are
-// placeholders.
+// (fn_7100232a48) and handed to fn_7100232654 with the entry's payload.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

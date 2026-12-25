@@ -1,7 +1,8 @@
 // CFlockingSwarmControllerComponent unit: extends the swarm's path to a goal. The members first agree on one
 // group's path; the leader's place on it, or the way it heads, starts the target path, a route over the navigation
 // mesh to the goal is added to it, and points are put in where the way for the swarm's width is blocked. Then every
-// member is placed on the target path. Names and layouts are placeholders.
+// member is placed on the target path.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

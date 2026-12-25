@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit: a jump of the ball. Slow motion scales the jump's speed; off the ground it
 // is refused while the timer at +0x200 is over its limit. Rolling freely the ball jumps straight up, or
 // along the surface it holds on to; on a contact it jumps away from it, weaker to the sides and downwards.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkGameManager.h"

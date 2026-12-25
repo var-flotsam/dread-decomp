@@ -1,6 +1,6 @@
 // CDaivoSwarmControllerComponent unit (tools/tu_map.py, the name from reflection): a distance for an angle:
-// 1000 in mode 2 (+0x390); otherwise the angle over pi, clamped to [0, 1], blends 300 into 600. Names and
-// layouts are placeholders.
+// 1000 in mode 2 (+0x390); otherwise the angle over pi, clamped to [0, 1], blends 300 into 600.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkDaivoSwarmController_b67a2 {

@@ -1,7 +1,8 @@
 // From unit 174 of tools/tu_map.py (0x7100153f40-0x7100154538, no reflected class): writing `count`
 // elements at byte `offset` of a buffer whose element size comes from its format (the table
 // g_unk_7101647e48 for formats 0 to 2, else 0), when the buffer is enabled, has storage and the
-// range fits. Names are placeholders.
+// range fits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "game/UnkTU174.h"

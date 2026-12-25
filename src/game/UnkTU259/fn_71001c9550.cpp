@@ -1,6 +1,6 @@
 // UnkTU259 unit: sets up the renderer's camera state for the current screen size: the view rectangle (centred,
-// or from the top when full), a render target of the scaled size and the quad's four texture corners. Names and
-// layouts are placeholders.
+// or from the top when full), a render target of the scaled size and the quad's four texture corners.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU179.h"

@@ -1,5 +1,6 @@
 // Move assignment of a record of two string ids (each released, then taking the other's; the source keeps
 // the empty id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

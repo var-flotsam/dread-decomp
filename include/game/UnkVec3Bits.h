@@ -2,7 +2,7 @@
 
 // A position of three floats that functions return in memory: its copy constructor is user-provided, so
 // it is not trivially copyable and comes back through x8 (fn_7100979a60, fn_710045bd10, fn_71008db1d8).
-// The name is a placeholder.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkVec3Bits {

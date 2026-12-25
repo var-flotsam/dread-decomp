@@ -4,6 +4,7 @@
 // enemy's: arrays of owned patterns, arrays of such arrays, and two arrays that hold their elements in place
 // (CCooldownXBossFireWallDef's tFireBalls, CCooldownXBossLavaDropsDef's tActions). The arrays of owned tentacles and
 // of owned bone lists of the enemies are here too. A member of one needs no more of the element's class than its name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/global/CRntVector.h"

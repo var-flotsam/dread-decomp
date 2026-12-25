@@ -2,6 +2,7 @@
 // 0x280: the objects the first one points to have their first word cleared, the three are
 // emptied and freed, then the base destructor (fn_71011d8e90 for the first
 // two) runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "game/CMissileBaseGun.h"

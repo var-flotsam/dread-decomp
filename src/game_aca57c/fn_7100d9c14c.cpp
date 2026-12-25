@@ -1,5 +1,6 @@
 // Getters building a value of kind 2 that holds a word of the object at +0x8 of their argument
 // (fn_71000a18d4 fills in the rest from the global descriptor of the word's type).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU1601.h"
 #include "game/UnkTU2176.h"

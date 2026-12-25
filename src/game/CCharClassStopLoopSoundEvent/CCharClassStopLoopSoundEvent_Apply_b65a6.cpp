@@ -1,5 +1,6 @@
 // CCharClassStopLoopSoundEvent's unit: when the target is set, passes the event's name (+0x10) and two
-// values (+0x18, +0x1c) to fn_7100d7c48c. Names are placeholders.
+// values (+0x18, +0x1c) to fn_7100d7c48c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2523.h"
 #include "types.h"
 

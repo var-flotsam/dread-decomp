@@ -1,6 +1,7 @@
 // Unit 2667 (tools/tu_map.py, "lua_bind"): a GUI script call that finds the debug tunable button named
 // by the second argument in the list at the first, and hands it the third argument's name
-// (fn_7100b00370). Names and layouts are placeholders.
+// (fn_7100b00370).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

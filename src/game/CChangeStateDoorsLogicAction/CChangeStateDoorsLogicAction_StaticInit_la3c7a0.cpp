@@ -1,7 +1,8 @@
 // Static initialiser of CChangeStateDoorsLogicAction's unit (tools/tu_map.py unit 1547): the header
 // statics, the reflected eDoorStateLogicAction enum with its conversions to and from int, DoorStateInfo,
 // the CollectionTypeMapper<CRntVector<DoorStateInfo>> iterator value types, the vector type, then the
-// logic action's class. Names and layouts are placeholders.
+// logic action's class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"

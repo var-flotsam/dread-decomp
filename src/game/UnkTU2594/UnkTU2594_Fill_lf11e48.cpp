@@ -1,5 +1,6 @@
 // Unit 2594: names a pool, then fills it with sixteen fresh entries, each holding the eight
-// handler objects of units 1117 to 1125. Names and layouts are placeholders.
+// handler objects of units 1117 to 1125.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <new>
 #include "base/global/CRntVector.h"

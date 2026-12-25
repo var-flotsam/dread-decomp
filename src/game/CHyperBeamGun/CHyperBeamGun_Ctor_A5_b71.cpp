@@ -2,8 +2,8 @@
 // (fn_0x28). After the wave beam gun base constructor (fn_7100867aa0) it sets the vtable, clears its fields,
 // copies the empty sound handle into three slots, sets two empty weak references (-1 serials), assigns the
 // base's colour at +0x1854 (0, 1, 0, 1) and the base's kind at +0x1874, then runs the class entries
-// (fn_7100023854). Defined under the `void()` symbol src/reflection/CHyperBeamGun.cpp declares. Names and
-// layouts are placeholders.
+// (fn_7100023854). Defined under the `void()` symbol src/reflection/CHyperBeamGun.cpp declares.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/core/CBaseObject.h"
 #include "game/UnkTU101.h"

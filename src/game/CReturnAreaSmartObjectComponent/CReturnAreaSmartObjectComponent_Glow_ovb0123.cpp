@@ -3,7 +3,8 @@
 // one of the id table's two glow parameters (+0x18e8 or +0x18f0) on or off over the given time
 // (values at +0x148 and +0x158); fn_7100a05ec8 fades it out when the component is busy and the glow is full;
 // fn_7100a05fec hands the player's grabber (+0x260) the grab request of the component (named by the
-// argument, or by +0x68 with the glow on). Names and layouts are placeholders.
+// argument, or by +0x68 with the glow on).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "game/CGrabComponent.h"

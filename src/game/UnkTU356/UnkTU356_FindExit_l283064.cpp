@@ -1,6 +1,6 @@
 // Unit 356 (navigation-mesh query state): whether a search node reaches the query's goal (its cell, one of the
 // goal's sides, or a side its link touches); the point it reaches it at goes into the state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU356.h"
 #include "types.h"
 

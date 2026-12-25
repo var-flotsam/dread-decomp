@@ -6,6 +6,7 @@
 // array at 0x68, above a base whose destructor is fn_7100016f88: fn_710026cd30, fn_710026cdcc.
 // And a class (vtable unk_7101a1e4d8) with the id at 8 and an allocator-owned block at 0x30,
 // above a base whose destructor is fn_710002384c: fn_71001a98dc, fn_71001a9978.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"

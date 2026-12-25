@@ -1,7 +1,7 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): pops the last entry of a ring of 64 16-byte entries
 // (storage at +0x20, end pointer at +0x10, count at +0x18) and returns it: the entry's string id is moved
 // out (the slot keeps the empty id), its three bytes at +0x8 are copied, then the slot's id is released.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

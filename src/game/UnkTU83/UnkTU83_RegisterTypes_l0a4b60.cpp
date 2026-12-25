@@ -1,6 +1,7 @@
 // Unit 83 (base::reflection): the registry's pass over every registered type at start-up: each type is
 // added to the registry's name set and to its parent's list of derived types (types without a parent are
-// gathered, sorted and walked into the registry's list). Names and layouts are placeholders.
+// gathered, sorted and walked into the registry's list).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/file/UnkFileCacheSet.h"

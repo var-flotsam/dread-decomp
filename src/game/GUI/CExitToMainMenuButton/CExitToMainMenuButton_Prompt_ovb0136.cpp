@@ -1,8 +1,8 @@
 // GUI::CExitToMainMenuButton's unit (tools/tu_map.py unit 1675): fn_7100b1ebf0 hides the in-game menu
 // (fn_71011cf2a4) and asks "#GUI_OPTIONS_PROMPT_QUIT" ("#GUI_BOSSRUSH_PROMPT_QUIT_BOSSRUSH" in boss rush)
 // through the GUI composition with accept and back texts and two callbacks on the button, as
-// src/game/GUI/CLoadCheckPointButton/CLoadCheckPointButton_Prompt_ovb0118.cpp. Names and layouts are
-// placeholders.
+// src/game/GUI/CLoadCheckPointButton/CLoadCheckPointButton_Prompt_ovb0118.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CPopUpComposition.h"

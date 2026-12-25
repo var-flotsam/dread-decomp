@@ -2,6 +2,7 @@
 
 // What CPickableItemComponent holds of the breakable vignettes in front of the item, and the callbacks told when an item
 // is picked up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 

@@ -1,5 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: fills two requests from the music definitions of the
-// current scenario and area for one kind of music. Names and layouts are placeholders.
+// current scenario and area for one kind of music.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

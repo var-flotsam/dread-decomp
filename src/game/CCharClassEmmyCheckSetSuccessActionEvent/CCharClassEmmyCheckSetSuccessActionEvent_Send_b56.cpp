@@ -1,7 +1,8 @@
 // CCharClassEmmyCheckSetSuccessActionEvent unit (tools/tu_map.py): when the actor's component at +0x240
 // is of the class fn_710053b934 describes, the actor has its +0x220 sub-object and its +0x278 object
 // passes fn_7101136308, sends that sub-object the hash at +0x30 of the event's +0x10 object with mode 0
-// (UnkSpitSend, src/game_s2/UnkSpitSend.h). Names are placeholders.
+// (UnkSpitSend, src/game_s2/UnkSpitSend.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

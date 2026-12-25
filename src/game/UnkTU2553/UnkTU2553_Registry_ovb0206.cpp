@@ -1,6 +1,7 @@
 
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): the game manager's registries, load and start-up
-// steps (batch b0206). Each function is introduced by a comment. Names and layouts are placeholders.
+// steps (batch b0206). Each function is introduced by a comment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <stdlib.h>
 

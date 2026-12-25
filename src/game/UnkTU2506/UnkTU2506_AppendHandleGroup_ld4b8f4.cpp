@@ -1,5 +1,6 @@
 // Unit 2506: appends a group of refcounted handles and one refcounted handle to the paired arrays of the
-// group container, growing it first when full, and returns the new group. Names and layouts are placeholders.
+// group container, growing it first when full, and returns the new group.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGroupArray_ovb0244.h"

@@ -1,6 +1,6 @@
 // In the CGrapplePointComponent unit: fn_71008223f8 hands the member at +0x48 a counted copy of the owner's (+0x18)
 // name id at +0x30 (fn_710082248c), a copy of fn_710090f4a8 with another member offset (CLogicActionTriggerComponent.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): the warrior's damage check. After the boss base's answer
 // it handles shinespark hits (a timeline and a 2.5 s wait), impacts (the tweaked impact track's name) and
-// glaive hits, which it may block with an animation. Names and layouts are placeholders.
+// glaive hits, which it may block with an animation.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"

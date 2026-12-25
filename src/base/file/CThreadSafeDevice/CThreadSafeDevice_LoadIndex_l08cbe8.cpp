@@ -1,7 +1,7 @@
 // CThreadSafeDevice (unit 68): loads a pack's index from its file: two header words and a count,
 // then that many entries (a 64-bit key and the begin and end offsets of its data), each put into
-// the reader's chained set. On a short file the set is emptied again and the result is false. Names and layouts are
-// placeholders.
+// the reader's chained set. On a short file the set is emptied again and the result is false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkHashMap.h"

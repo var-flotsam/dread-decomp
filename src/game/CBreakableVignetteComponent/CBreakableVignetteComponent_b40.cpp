@@ -2,7 +2,7 @@
 // enable or disable the vignette's scene group (fn_7100219c6c) until it no longer answers 2, tells the map
 // (fn_7100e8d8b0, fn_7100e95130) about it when enabled and flagged (+0x3c), then moves the callback link at
 // +0x48 to the manager g_unk_7101d47360 (created on first use; its list at +0xa60).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"

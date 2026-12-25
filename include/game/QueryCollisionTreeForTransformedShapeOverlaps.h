@@ -2,7 +2,7 @@
 
 // QueryCollisionTreeForTransformedShapeOverlaps: functions of this translation unit that other files call (tools/tu_map.py unit 2510,
 // 0x7100d5761c-0x7100d5d23c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "base/math/CVector.h"

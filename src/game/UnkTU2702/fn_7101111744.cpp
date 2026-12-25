@@ -1,6 +1,7 @@
 // Unit 2702: an AI component's event handler: events of kind 1 and 2 clear a stored pair of floats while a flag
 // is set; an event of kind 1 named with one id drops the weak handle, any other one tells a push track
-// to act. Always reports handled. Names and layouts are placeholders.
+// to act. Always reports handled.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkAnimationComponent.h"
 #include "game_s2/WeakHandle.h"

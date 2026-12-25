@@ -3,8 +3,8 @@
 // layer 6, hooks the callback fn_71005c7824 (link at +0x38, handle at +0x50) up to it, as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp, then hands the owner's navigation object
 // (+0x298) a kind-5 parameter block (game_s2/UnkParams.h, fn_71006f4b0c with 1) facing along the owner's
-// CEnemyMovement (+0x1f0) vf_0x210 direction, negated when fn_71005c6458 says so. Names and layouts are
-// placeholders.
+// CEnemyMovement (+0x1f0) vf_0x210 direction, negated when fn_71005c6458 says so.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"

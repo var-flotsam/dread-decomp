@@ -1,5 +1,6 @@
 // Unit 2562 of tools/tu_map.py: builds a smooth path through at least three points: control points along the tangent
-// between each point's neighbours (scaled by `tension`), and the path's length. Names and layouts are placeholders.
+// between each point's neighbours (scaled by `tension`), and the path's length.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

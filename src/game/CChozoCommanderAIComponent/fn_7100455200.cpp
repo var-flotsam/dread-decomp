@@ -2,7 +2,8 @@
 // usual track kind raises the send flag at +0x15f00 unless the animation is on that track and its name
 // contains g_unk_71726c9540's text; a kind-1 event raises it for its own track kind, otherwise runs slot
 // 0x208 for two ids and, for a third, sends the animation a fixed request with mode 1 (descriptors as
-// UnkSpitSend, src/game_s2/UnkSpitSend.h). Always returns true. Names and layouts are placeholders.
+// UnkSpitSend, src/game_s2/UnkSpitSend.h). Always returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

@@ -2,8 +2,8 @@
 // definition's qualified id in a section (a key from the id table) of one of the sets, after
 // being reset. A few values are combined: a difference of two floats, flags read only when the
 // previous one is set, two enum values read under named sub-ids of one definition, and flags
-// set only when the first set has them and the second doesn't. Names and layouts are
-// placeholders.
+// set only when the first set has them and the second doesn't.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkPropS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

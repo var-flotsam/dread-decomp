@@ -7,9 +7,10 @@
 // around them: oriented shapes (fn_7100d5337c to fn_7100d538fc), shapes against polygon
 // collections (fn_7100d54a08 to fn_7100d54d78) and the other pairs (fn_7100d54f28 to fn_7100d5635c).
 // Shape types: 1 segment (UnkSegment2D), 2 circle, 4 axis-aligned box, 8 a shape with a position and
-// two more words, 0x10 polygon collection, 0x40 oriented shape. Names and layouts are placeholders.
+// two more words, 0x10 polygon collection, 0x40 oriented shape.
 // Definitions stay in address order: the dead-argument pass works through them in that order, which
 // decides which unused first arguments callers still pass.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"

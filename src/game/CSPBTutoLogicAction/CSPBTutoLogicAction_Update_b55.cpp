@@ -5,8 +5,8 @@
 // shows "#CAVE_CENTRALUNIT_TUTO_CAMERA" the first time, and once input 0x200 (sound holder
 // g_unk_7101d47340) is pressed with the autofocus aim camera active, closes it, shows
 // "#CAVE_CENTRALUNIT_TUTO_HEATING" and logs "#MLOG_TUTO_OMEGA_STREAM" (kind 2) to the game manager's
-// +0x2128. Then, with +0x190 set, runs the inner action at +0xa0 (fn_7100a5377c). Names and layouts are
-// placeholders.
+// +0x2128. Then, with +0x190 set, runs the inner action at +0xa0 (fn_7100a5377c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

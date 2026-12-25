@@ -1,5 +1,6 @@
 // CCharClassCollisionComponent (unit 1205): looks a u32 value up by u64 key in the component's table, with a
-// default value when the key is missing. Names and layouts are placeholders.
+// default value when the key is missing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCharClassCollision_ovb0107;

@@ -1,6 +1,7 @@
 // Constructor of an object that holds two string ids (left as the empty string, creating the pool
 // first when there is none), an inline string at +0x18 whose storage is the sub-object at +0x48, a
 // third empty-string id at +0xa0 and a growable array at +0xa8 (flags 0xf).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

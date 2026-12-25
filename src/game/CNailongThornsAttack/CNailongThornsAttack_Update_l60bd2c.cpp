@@ -1,6 +1,7 @@
 // CNailongThornsAttack's unit: fn_710060b344 picks the thorn node to attack from; fn_710060bd2c is the attack's
 // update, by state. The two share a file as in the original: the update's calls after the pick are tail calls only
-// where the compiler sees that the pick does not keep its result's address. Names and layouts are placeholders.
+// where the compiler sees that the pick does not keep its result's address.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/UnkDestructors.h"

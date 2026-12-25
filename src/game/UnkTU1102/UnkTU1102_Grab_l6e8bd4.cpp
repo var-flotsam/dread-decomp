@@ -1,6 +1,7 @@
 // CXParasiteAIComponent's unit (tools/tu_map.py 1102): refreshes the parasite's flag from the blackboard and,
 // when the parasite is free and its target's bounds reach the owner, drops its effect part, sends the owner
-// a fixed request and switches to mode 7. Names and layouts are placeholders.
+// a fixed request and switches to mode 7.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBlackboard.h"

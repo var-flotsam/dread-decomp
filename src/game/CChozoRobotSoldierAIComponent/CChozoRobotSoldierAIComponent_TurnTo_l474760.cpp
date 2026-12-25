@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit: the direction the robot soldier has to turn to: towards the first point of
 // its path that is not at its own x, else the direction it moves in. False when it faces that way already; out
-// then holds the direction it faces. Names and layouts are placeholders.
+// then holds the direction it faces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "types.h"

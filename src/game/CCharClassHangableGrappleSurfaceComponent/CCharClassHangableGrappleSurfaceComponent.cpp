@@ -1,6 +1,7 @@
 // CCharClassHangableGrappleSurfaceComponent: its constructor (fn_7100823fe4). The base constructor
 // fn_7100816b28, the class vtable, the float 0.5 at +0x68, an empty string id at +0x70 and the
-// float 100 at +0x78, then the object's own vf_0x18. Names and layouts are placeholders.
+// float 100 at +0x78, then the object's own vf_0x18.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

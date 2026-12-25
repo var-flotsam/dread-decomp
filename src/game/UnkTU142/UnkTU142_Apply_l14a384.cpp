@@ -1,6 +1,6 @@
 // Unit 142: looks up the keyed pose matrix of the applier, brings the applier's matrix into the
 // bone's parent space and/or the pose's space, then applies it (fn_710014a5c4).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkTU23.h"

@@ -1,5 +1,6 @@
 // Unit 182 of tools/tu_map.py, beside fn_7100160990: setters of one value of a per-group graphics slot
-// (include/game/UnkGraphicsState.h) that flag the slot dirty on a change. Names are placeholders.
+// (include/game/UnkGraphicsState.h) that flag the slot dirty on a change.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGraphicsState.h"
 #include "types.h"
 

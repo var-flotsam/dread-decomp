@@ -6,7 +6,8 @@
 // normalisation is the reciprocal square-root estimate refined by two Newton steps. Written with
 // Clang's vector extensions so that every target compiles it; on AArch64 the estimate and the
 // steps are the NEON instructions (frsqrte/frsqrts), elsewhere 1/sqrt and its exact step, which
-// can differ from the original in the last bits. Names are placeholders.
+// can differ from the original in the last bits.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

@@ -2,6 +2,7 @@
 // object; otherwise, over the registered objects other than this one (looked up by key through the
 // global at 0x7101d47310), true for one at nearly the same height (within 10) whose x lies between
 // the two.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "types.h"

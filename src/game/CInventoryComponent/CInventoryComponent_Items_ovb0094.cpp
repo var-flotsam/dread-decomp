@@ -2,7 +2,8 @@
 // owned values by id at +0x40 with 11 buckets, an empty id at +0x88 and a list after it), deleting the
 // map's values and clearing it (fn_7101141378), its release (fn_71011423c4), reading an item amount from
 // a stream (fn_7101144178), applying the blackboard section an id names (fn_7101149354) and writing the
-// missile amounts to the blackboard (fn_71011406cc). Names and layouts are placeholders.
+// missile amounts to the blackboard (fn_71011406cc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"

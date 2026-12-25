@@ -1,5 +1,6 @@
 // Unit 2666 (lua_bind): reads a frame rate from the script and stores 1000 / rate as the frame timer's
-// interval. Names and layouts are placeholders.
+// interval.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU0.h"
 #include "game/UnkTU2677.h"
 #include "types.h"

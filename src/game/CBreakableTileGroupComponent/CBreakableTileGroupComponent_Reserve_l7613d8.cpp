@@ -1,6 +1,7 @@
 // CBreakableTileGroupComponent unit (tools/tu_map.py unit 1167): Reserve of the array of 0x48-byte records
 // (base::global::CRntVector's layout): the records are moved to the new storage one by one and the old ones
-// destroyed (their entry arrays freed, their string ids released). Names and layouts are placeholders.
+// destroyed (their entry arrays freed, their string ids released).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTileEntry_bt.h"

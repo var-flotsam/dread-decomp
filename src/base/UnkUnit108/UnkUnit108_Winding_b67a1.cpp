@@ -1,7 +1,8 @@
 // tools/tu_map.py unit 108 (no class hint): whether a polyline's points (12 bytes each, x and y used)
 // wind one way: the trapezoid sum of (x1 - x0) / 2 * (y0 + y1) over its edges is not negative. The
 // edge back to the first point counts only when the flag at +0x2c (closed) is set; an empty one
-// counts as true (fn_7100118be8). Names and layouts are placeholders.
+// counts as true (fn_7100118be8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

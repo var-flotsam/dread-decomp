@@ -2,8 +2,8 @@
 // (state at +0x78, handle at +0x80) and returns when it names nothing. When what it names has a door lock,
 // runs fn_71008d0ef4 on it and sets an id on the timeline of the owner's part (fn_71003c6c3c on +0x30) to the
 // all-flags mask. Then, when the owner has its collision container (+0x2a0), turns on one of the two unit
-// statics' collision objects by which side of the owner (x, +0x44) the named object stands. Names and layouts
-// are placeholders.
+// statics' collision objects by which side of the owner (x, +0x44) the named object stands.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/CountedRef.h"
 #include "game/CAutoolAIComponent.h"

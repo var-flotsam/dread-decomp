@@ -1,7 +1,8 @@
 // Unit 2672 of tools/tu_map.py (no reflected class): a script event handler, as fn_71011d3568
 // (CDisplayObject_AddHandler_b44.cpp) builds one: its constructor (its vtable, the Lua state and a
 // copy of the handler's name) and its call (the script function of that name, when there is one, with
-// the arguments `fmt` describes; whether the call succeeded). Names and layouts are placeholders.
+// the arguments `fmt` describes; whether the call succeeded).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdarg>
 #include <new>
 

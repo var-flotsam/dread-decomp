@@ -1,7 +1,8 @@
 // Unit 248 of tools/tu_map.py (0x71001bc2dc-0x71001bcb3c): restarts the animation of the model at 0x78
 // (fn_7100193350), marks the byte at 0x82, then looks up the unit's key g_unk_716e5547c0 in the model
 // (fn_710019190c) and steps the model (fn_7100192f6c, by its step at +0x80) as many times as the first
-// value of the pair found divided by the second. Names and layouts are placeholders.
+// value of the pair found divided by the second.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU211.h"
 #include "types.h"
 

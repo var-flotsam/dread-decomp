@@ -3,7 +3,7 @@
 // +0x14ba0, plus the angle between the owner's x axis and the world's, and the entry's two other values) and
 // the pattern update (fn_71003f49a8: takes the pattern fn_71003f62a8 picks, notes whether the owner's y
 // angle is negative, and when the timer at +0x14b4c runs out tries the next entry with fn_71003f50d0).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"

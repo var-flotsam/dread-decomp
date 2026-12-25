@@ -2,7 +2,8 @@
 // perception feedback is on. False when bPerceptionFeedbackEnabled (+0x14779) is clear,
 // when fn_710002fb70 holds for the object at +0x29350, or when the
 // owner's +0x260 slot passes fn_710113d83c; otherwise true unless the owner's character class
-// (+0x220) is playing a CCharClassIgnorePerceptionTrack. Names and layouts are placeholders.
+// (+0x220) is playing a CCharClassIgnorePerceptionTrack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"

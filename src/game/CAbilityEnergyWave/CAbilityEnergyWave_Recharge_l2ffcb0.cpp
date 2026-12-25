@@ -1,6 +1,7 @@
 // CAbilityEnergyWave unit: decides whether the life component's energy may recharge. Unless it is already
 // blocked (+0x49), the owner's state, its tracks, its melee, the player part and the multi-lockon ability can
-// block it; when nothing does the HUD is told to recharge. Names and layouts are placeholders.
+// block it; when nothing does the HUD is told to recharge.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"

@@ -1,5 +1,6 @@
 // CDoorCentralUnitLifeComponent unit (tools/tu_map.py, the name from reflection): whether `part` is
-// named "eye" (its string id at +0x20 against a function-local static id). Names are placeholders.
+// named "eye" (its string id at +0x20 against a function-local static id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

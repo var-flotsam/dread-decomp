@@ -1,7 +1,8 @@
 // CGrappleBeamComponent unit (tools/tu_map.py unit 1277): places the beam's effects between its start (the point
 // fn_710081b920 answers) and its end (the owner's position plus the beam's length along its direction): the beam
 // part is moved there, turned to the beam's angle and has the alpha of its "init", "core" and "edge" colours set to
-// the length over fMaxLength; the start and end parts are moved to either end. Names and layouts are placeholders.
+// the length over fMaxLength; the start and end parts are moved to either end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/color/CColor4F.h"

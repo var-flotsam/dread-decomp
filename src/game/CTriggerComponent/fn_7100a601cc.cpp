@@ -1,6 +1,7 @@
 // CTriggerComponent's unit: moves the component's key (+0x30) from the previous target's list to the
 // new target's, points the slot that held the previous target at the new one and copies the new
-// target's name. Names and layouts are placeholders.
+// target's name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/UnkSList.h"

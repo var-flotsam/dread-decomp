@@ -2,7 +2,8 @@
 
 // What the hit queries of a breakable tile group (CBreakableTileGroup's unit, 2213 of tools/tu_map.py) work
 // on: the group's tiles, the square a tile covers, the contact points of a shape pair test and the hits
-// written out. Names and layouts are placeholders.
+// written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

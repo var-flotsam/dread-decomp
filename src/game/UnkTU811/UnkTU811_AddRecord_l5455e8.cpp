@@ -1,5 +1,6 @@
 // UnkTU811 (CEmmyAIComponent's unit): adds the transform of the object at +0x30, with the id
-// fn_7100976588 gives for it, to a ring of 100 records (+0x27724). Names and layouts are placeholders.
+// fn_7100976588 gives for it, to a ring of 100 records (+0x27724).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

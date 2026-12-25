@@ -1,7 +1,8 @@
 // From unit 2216 of tools/tu_map.py (0x7100ca6844-0x7100cab490), named after the
 // CBTObserverComponent reflection data it registers: the constructor of an observer object
 // (fn_7100ca6844, called by fn_7100de4b98) with a pooled hash map, two pairs of parallel arrays and
-// three callbacks on itself. Names and layouts are placeholders.
+// three callbacks on itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"

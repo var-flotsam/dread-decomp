@@ -1,6 +1,7 @@
 // More per-TU static initialisers (helpers in game/UnkTUInit.h; see also fn_7100b04900.cpp):
 // some TUs' data has function records after the header, and collection and vector types are
 // registered for the reflected containers.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkArray_71729ce018.h"
 #include "base/UnkPair16.h"
 #include "base/UnkStrIdRegistry.h"

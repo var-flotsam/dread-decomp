@@ -1,6 +1,7 @@
 // UnkTU437's unit (CAimComponent): the update. Advances three timers, hands the aim over from the old
 // target to the new one, reads the angle limits from the animation's track and runs the state machine
-// at +0x40. Names and layouts are placeholders.
+// at +0x40.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"

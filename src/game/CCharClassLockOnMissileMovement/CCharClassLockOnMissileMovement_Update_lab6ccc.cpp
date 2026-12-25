@@ -1,6 +1,7 @@
 // CCharClassLockOnMissileMovement's unit (tools/tu_map.py unit 1616): the movement's update. It releases the
 // lock-on item, updates the state machine at +0x760 (at most ten times while a state asks for another) and works
-// out the velocity since the last update. Names and layouts are placeholders.
+// out the velocity since the last update.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkUpdatedStateMachine.h"

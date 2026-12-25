@@ -2,7 +2,7 @@
 
 // CDeviceNX: functions and globals of this translation unit that other files use (tools/tu_map.py unit 38,
 // 0x710002da00-0x710002f4e4). One declaration per function: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 s32 fn_710002eec8(void* table, void* path, void* data, u64 size, bool commit, bool create);

@@ -1,7 +1,7 @@
 // Unit 1454 (tools/tu_map.py): fn_7100984928 switches the state machine at +0xe0 to state 2 when the target is
 // out of reach (fn_7100984d24), else to state 1, sends the owner's animation component the matching id and
 // resets the values at +0x3c0 (a switch on the result: each case's send arguments keep their own stack slots).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1450.h"

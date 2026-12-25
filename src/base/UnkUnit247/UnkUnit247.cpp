@@ -1,6 +1,6 @@
 // Unit 247 of tools/tu_map.py (0x71001bbb3c-0x71001bc2dc): an object's rotation as a quaternion:
-// its own (+0xb8) in mode 1, the identity otherwise; always answers true. Names and layouts are
-// placeholders.
+// its own (+0xb8) in mode 1, the identity otherwise; always answers true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"

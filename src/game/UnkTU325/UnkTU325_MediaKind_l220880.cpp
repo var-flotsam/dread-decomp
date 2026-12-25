@@ -1,5 +1,6 @@
 // Unit 325: the kind of a movie file by its name's extension: 0 for .mp4 and .m4a, 1 for .mkv,
-// 2 for .webm, 0x7fffffff for anything else. Names and layouts are placeholders.
+// 2 for .webm, 0x7fffffff for anything else.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"

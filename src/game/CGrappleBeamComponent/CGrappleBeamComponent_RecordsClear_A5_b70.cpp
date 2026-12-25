@@ -1,7 +1,7 @@
 // CGrappleBeamComponent unit (1277): the destructors (complete and deleting) of a fixed-capacity list (vtable g_unk_7101a75548): a u32
 // count at +0x8 followed directly by 0x48-byte records (4-byte aligned), each holding two intrusive references
-// (count at +0x8, released through slot 0x10). The second reference of a record goes first. Names and layouts
-// are placeholders.
+// (count at +0x8, released through slot 0x10). The second reference of a record goes first.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGrappleBeamComponent.h"
 #include "types.h"
 

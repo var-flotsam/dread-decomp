@@ -1,8 +1,8 @@
 // behaviortree::CSetAnimDependsOnDirAction's unit (tools/tu_map.py, unit 452): the node's update. With its flag
 // at +0x88 it waits for the animation it started (as CSetAnimAction does, with a second name unless +0x1e1 is set);
 // otherwise it waits while the owner is in a smart link (its enemy movement in state 4) or turns (its animation on
-// a turn track) and chooses and sends the animation (fn_710036f938) once neither holds. Names and layouts are
-// placeholders.
+// a turn track) and chooses and sends the animation (fn_710036f938) once neither holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

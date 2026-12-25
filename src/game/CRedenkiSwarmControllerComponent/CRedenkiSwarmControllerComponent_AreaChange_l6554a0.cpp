@@ -1,8 +1,8 @@
 // CRedenkiSwarmControllerComponent's unit (tools/tu_map.py unit 977): the sub-area change. Whether `area` is among
 // the sub-areas at the swarm's position (fn_7100ee2bd8) is written into every member's +0x25; when it is, the swarm
 // goes for its target (state 1) or else spreads its groups along the path between two nodes (fn_7100749e44), each
-// group taking its direction, distance and side offset (state 0); otherwise mode 2 becomes state 3. Names and
-// layouts are placeholders.
+// group taking its direction, distance and side offset (state 0); otherwise mode 2 becomes state 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

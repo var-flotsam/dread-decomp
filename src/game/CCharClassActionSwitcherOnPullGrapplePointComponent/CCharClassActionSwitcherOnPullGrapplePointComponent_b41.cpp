@@ -1,7 +1,7 @@
 // CCharClassActionSwitcherOnPullGrapplePointComponent unit (tools/tu_map.py unit 1285).
 // fn_71008274dc: the constructor; runs the base constructor (fn_7100828940), sets the vtable, starts
 // the five ids at +0x78 empty and the word at +0xa0 at zero, then calls its own vtable slot 0x18.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

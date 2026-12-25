@@ -1,5 +1,6 @@
 // Unit 85: returns a copy of the value under a key's name in the flat map at +0x38 of the object (a member
-// field's attributes, by the offsets), or the empty value. Names and layouts are placeholders.
+// field's attributes, by the offsets), or the empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

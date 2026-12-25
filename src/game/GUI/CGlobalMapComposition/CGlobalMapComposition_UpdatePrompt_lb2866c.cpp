@@ -1,6 +1,6 @@
 // GUI::CGlobalMapComposition's unit: counts down the delay of a travel; then the world takes the selected area, and
 // after another delay the accept/back prompt is placed beside that area's marker and shown.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntSmallDictionary.h"

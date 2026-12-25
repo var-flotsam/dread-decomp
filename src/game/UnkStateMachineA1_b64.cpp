@@ -2,7 +2,8 @@
 // template of src/game/UnkStateMachineUpdateA5_b62.cpp, copied: applies the pending state, then updates the
 // current state and applies what it asked for, at most ten times, while marked busy) and requests (the
 // template of src/game/UnkStateMachineSet_b60.cpp). A machine far into its owner (+0x14978) reads its states
-// array from the owner (UnkSmStatesAt_A1_b64), as the original does. Names are placeholders.
+// array from the owner (UnkSmStatesAt_A1_b64), as the original does.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CAbility.h"
 #include "game/CAbilityMultiLockon.h"

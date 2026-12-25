@@ -1,7 +1,8 @@
 // From unit 211 of tools/tu_map.py, beside UnkUnit211Scale.cpp and UnkUnit211Accumulate.cpp: a pass
 // over a list of indices that sets each 8-byte entry of the values' table (+0x18) to the pair held at
 // +0x10 of the pass, word by word as raw copies (each word reread after
-// every store, as in the original). Names and layouts are placeholders.
+// every store, as in the original).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkUnit211AssignPair {

@@ -1,6 +1,5 @@
 // base::reflection's unit (tools/tu_map.py unit 346): the slots and special members of two reflected types and
-// their containers. Names and layouts are placeholders.
-// - A 0x60-byte polymorphic record (vtable g_unk_7101a20c98; destroyed by fn_7100262dd4, moved by
+// their containers. - A 0x60-byte polymorphic record (vtable g_unk_7101a20c98; destroyed by fn_7100262dd4, moved by
 //   fn_7100262f74): its constructor from a name and an owner (fn_710025bc80) builds the string id at +8, an
 //   allocator handle and eleven zeroed words, as fn_710025f17c (src/base/reflection/fn_710025f17c.cpp).
 // - The map of string ids to those records (values, keys, count, capacity, step, flags, allocator; the
@@ -13,6 +12,7 @@
 //   its constructors (fn_710025b068, fn_7100260718: a list and two word sets, their allocation flags 5 or
 //   0xe) and the insert into its hashed node map at +0x30 (fn_710025c1a4: the key's node is erased as in
 //   CActor_PtrMapErase_b61.cpp, then a node with an empty vector is chained in and appended to the list).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game/CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h"

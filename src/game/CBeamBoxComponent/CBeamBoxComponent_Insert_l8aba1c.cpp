@@ -1,6 +1,7 @@
 // CBeamBoxComponent's unit (tools/tu_map.py unit 1355): inserts a copy of an entry (a callback set and a
 // string id, 0x48 bytes) at an index of the entry array, moving the later entries up one place after growing
-// the array (fn_71008ab4e0); at the end it appends (fn_71008ab6b4). Names and layouts are placeholders.
+// the array (fn_71008ab4e0); at the end it appends (fn_71008ab6b4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

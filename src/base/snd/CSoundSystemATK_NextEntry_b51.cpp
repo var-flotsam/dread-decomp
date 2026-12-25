@@ -3,6 +3,7 @@
 // stored start parameters (fn_71000f4ebc); past the last, the sound and the player are stopped,
 // the entry reset to -1 and two flags (+0x16f, +0x170) set. The layout is UnkSoundStart's
 // (src/base/snd/CSoundSystemATK.cpp); names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"

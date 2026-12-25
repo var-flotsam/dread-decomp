@@ -1,7 +1,7 @@
 #pragma once
 
 // CPlayerLifeComponent (tools/tu_map.py unit 2716) as its life, timing and death functions read it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

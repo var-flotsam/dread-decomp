@@ -1,6 +1,7 @@
 // CBatalloonAIComponent's unit (unit 583): while the owner stays where it was in state 4 and its movement's
 // animation plays (not kind 11), a timer runs and past 0.5 resets the state's path; then the owner's position
-// is stored. Names and layouts are placeholders.
+// is stored.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,7 @@
 // CAnimationComponent's unit (tools/tu_map.py): a constructor of the component's state (the
 // component base, lists, streams, two empty string ids, the listener lists at +0x430 and a pool
-// list at +0x4c0). Names and layouts are placeholders.
+// list at +0x4c0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

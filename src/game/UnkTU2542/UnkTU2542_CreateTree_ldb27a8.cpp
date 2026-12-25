@@ -1,6 +1,6 @@
 // Unit 2542: loads the animation tree resource (animtree::CAnimTreeRes) a file path names and builds a
 // running tree (animtree::AnimTreeInstance) from it; null when the resource is missing or of another class.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssetResRef.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/core/CAsset.h"

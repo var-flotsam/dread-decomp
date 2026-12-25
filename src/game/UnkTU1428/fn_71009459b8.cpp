@@ -1,7 +1,8 @@
 // Unit 1428 (CMorphBallMovement's neighbours): keeps the ball's rolling loop sound for its mode. When
 // the owner can play sounds and that loop is not playing, all four loops are stopped and cleared; while
 // it plays, it is faded in, its pitch drops with time once the speed is high enough, and it follows
-// the owner's position. Names and layouts are placeholders.
+// the owner's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU101.h"

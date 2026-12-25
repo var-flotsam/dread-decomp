@@ -1,6 +1,7 @@
 // The static initialiser of unit 2595 (helpers in game/UnkTUInit.h): the unit's header data with two scales and
 // a flag after it, the enum CPrologueMode::SState with its converters to and from the integer type, and the
-// string "SamusStory". Names and layouts are placeholders.
+// string "SamusStory".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntString.h"

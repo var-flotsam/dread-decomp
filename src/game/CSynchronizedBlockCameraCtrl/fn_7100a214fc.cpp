@@ -1,6 +1,7 @@
 // CSynchronizedBlockCameraCtrl's unit (tools/tu_map.py unit 1536): yes when the controller is off (+0x10
 // clear) or held (+0x2e8); otherwise, with a player, yes when the player faces against the direction at
-// +0x31c and stands on the far side of the line at +0x314. Names and layouts are placeholders.
+// +0x31c and stands on the far side of the line at +0x314.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"

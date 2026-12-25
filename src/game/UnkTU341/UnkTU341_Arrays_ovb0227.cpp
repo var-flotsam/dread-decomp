@@ -3,7 +3,8 @@
 // sets (vtable 0x7101a20950, 0x40 bytes; Insert, GrowAt and the copying insert fn_7100246eb8 grow in place,
 // moving elements with the set's move constructor fn_71002458a4 and destroying them through its first
 // virtual function), and the string list a reflected default value holds, built from an initializer list
-// (fn_7100228ca0). Names and layouts are placeholders.
+// (fn_7100228ca0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/ErasedValueVector.h"

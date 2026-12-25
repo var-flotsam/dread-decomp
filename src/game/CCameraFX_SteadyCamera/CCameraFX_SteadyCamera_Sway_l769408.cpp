@@ -1,6 +1,7 @@
 // CCameraFX_SteadyCamera's unit (tools/tu_map.py unit 1173): sways a direction twice, by a random
 // amount within the ranges at +0x34/+0x38 and +0x3c/+0x40, each scaled by the curve at +0x48 at a
-// random point, and normalizes it after each sway. Names and layouts are placeholders.
+// random point, and normalizes it after each sway.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

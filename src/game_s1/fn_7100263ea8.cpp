@@ -2,6 +2,7 @@
 // (base::refl_PushPair) does: the getter's result, then a descriptor held in data. CStrId's type
 // and g_unk_7101d4ec50: fn_7100263ea8; the unsigned integer type and g_unk_7108b6da30:
 // fn_710011e050.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU108.h"

@@ -2,6 +2,7 @@
 // from the current scale by more than 0.001: marks the node dirty, caches the angles from the
 // matrix if only the matrix is valid, stores the scale, clears the matrix-valid bit and passes a
 // copy of the new scale to the target (fn_71001c1f9c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkXformNode.h"
 
 void SetScaleRescalingSphereAndHolderMatrix(UnkXformTarget* target, const base::math::Vector3* scale);

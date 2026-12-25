@@ -1,5 +1,5 @@
 // CEntity unit: copy of fn_7100248338 (src/game/CActor/CActor_PtrMapErase_b61.cpp), releasing through fn_7100d89f0c.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkNodeMap_7100d89b9c;

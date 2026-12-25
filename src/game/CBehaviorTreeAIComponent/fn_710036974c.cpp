@@ -1,5 +1,6 @@
 // Runs the base handler, then, when the owner's AI is a CCharClassCrazyTrack, either
 // notifies it (flag set in the message) or updates and resets a pending timer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBehaviorTreeAIComponent.h"

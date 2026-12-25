@@ -4,7 +4,8 @@
 // vtable, an owned type-erased array of callbacks and a count; 0x38 bytes). The set classes derive
 // from it: UnkCallbackSet_7101a20950 (game/UnkCallbackSet_7101a20950.h), UnkCallbackSet_7101a33fa0
 // (game/UnkCallbackSet_7101a33fa0.h) and the classes that the files using them still define for
-// themselves (UnkCallbackSet_7101cb2880 in src/game_s7/fn_7101132350.cpp). Names are placeholders.
+// themselves (UnkCallbackSet_7101cb2880 in src/game_s7/fn_7101132350.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/ErasedValueVector.h"
 

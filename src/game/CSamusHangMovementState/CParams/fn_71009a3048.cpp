@@ -1,5 +1,6 @@
 // Copy-assignment of a polymorphic record of plain fields (the vtable is kept). fn_71009a3140 is
 // an identical copy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSub_0x14 {

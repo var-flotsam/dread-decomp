@@ -1,5 +1,6 @@
 // Unit 2563: fills a minimap icon's box and string id from its object's position and facing (the id
-// picked by the icon's kind and by which way it faces). Names and layouts are placeholders.
+// picked by the icon's kind and by which way it faces).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"

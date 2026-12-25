@@ -1,6 +1,7 @@
 // Unit 2177: looks for the next place along the ray from the search's origin through a point: first an outline
 // touched just around the point, then the first one a small circle meets when it is swept on to the end of the
-// search's reach. An empty node when there is none. Names and layouts are placeholders.
+// search's reach. An empty node when there is none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/RefCounted.h"

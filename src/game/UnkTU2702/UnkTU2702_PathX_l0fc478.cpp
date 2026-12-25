@@ -1,5 +1,6 @@
 // Unit 2702 (hint CAIComponent): an AI component's x of the path's first point when its transform's
-// m[2] is positive, else of its last segment's end. Names and layouts are placeholders.
+// m[2] is positive, else of its last segment's end.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU2702.h"

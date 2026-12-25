@@ -1,5 +1,6 @@
 // Unit 2661 (CCutscene::CTunableCutscene): sets the 3-float position at +0x4d0 when any component differs by more than 0.001,
-// copies it into the target object and calls virtual slot 0xd0 on each listed entry. Names and layouts are placeholders.
+// copies it into the target object and calls virtual slot 0xd0 on each listed entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2661.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

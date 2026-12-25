@@ -1,7 +1,8 @@
 // CRumbleComponent's unit (tools/tu_map.py unit 1500): placing the rumbles marked for it. Each one
 // takes the point the owner's component at +0x228 gives for the rumble's name (when the name is set
 // and is not one of two ids of the game's table), or else the owner's position, and its rumble is
-// moved there (fn_7100072484). Names and layouts are placeholders.
+// moved there (fn_7100072484).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,4 +1,5 @@
 // True when every 0xd0-byte element has field_0xa1 == 1 (vacuously true when empty).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkStruct_0xd0 {

@@ -1,6 +1,7 @@
 // base::reflection unit 1634 (tools/tu_map.py): a constructor: cleared flags, three empty strings,
 // four empty string ids, another empty string, and a mask of all thirteen bits taken from a
-// guarded static. Names and layouts are placeholders.
+// guarded static.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU57.h"

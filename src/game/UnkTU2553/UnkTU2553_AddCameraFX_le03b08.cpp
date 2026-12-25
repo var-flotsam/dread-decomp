@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): creates a camera effect by its reflected class name, names
-// it, reads its properties from a bag and adds it to the game manager's effects by name. Names and layouts
-// are placeholders.
+// it, reads its properties from a bag and adds it to the game manager's effects by name.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/animation/CBlendSpaceResource.h"

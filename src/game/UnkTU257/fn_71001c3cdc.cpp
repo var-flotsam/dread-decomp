@@ -2,6 +2,7 @@
 // 245's (src/base/UnkUnit245/UnkUnit245_Ctor_b40.cpp) with a sphere (+0x20, fn_710021685c), zeroed
 // words and scales of 1, a text (+0xb0, fn_7100066a14) and 1-scales after it. Names and layouts are
 // placeholders; fields are written by offset in the order the original stores them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU308.h"
 #include "types.h"
 

@@ -1,5 +1,6 @@
 // Unit 83: inserts a byte into an array of bytes at the given index (CRntVector<T>::Insert
-// written out), shifting the later ones up. Names and layouts are placeholders.
+// written out), shifting the later ones up.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

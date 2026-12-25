@@ -1,5 +1,6 @@
 // The element at an index of an array of 0x30-byte records (three string ids and three
 // 8-byte values), growing the array to cover the index first (CRntVector::GrowAt).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
 

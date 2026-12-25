@@ -1,6 +1,6 @@
 // The clone of a callable a std::function wraps in the CSkeletalAnimation unit (a vtable and one
 // captured word, allocated with operator new), as in src/game/GUI/UnkFunctionHolderMethods.cpp.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

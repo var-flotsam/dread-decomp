@@ -1,6 +1,7 @@
 // Unit 259 of tools/tu_map.py (0x71001c6960-0x71001d948c): setting the counted resource held at
 // +0x317ac98 of a large engine object, and caching it at +0x317aca0 converted by fn_71001b363c when
-// it is of the class fn_71001b122c describes (null otherwise). Names and layouts are placeholders.
+// it is of the class fn_71001b122c describes (null otherwise).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

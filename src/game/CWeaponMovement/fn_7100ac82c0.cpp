@@ -1,6 +1,7 @@
 // CWeaponMovement unit: hits `other`. A target boosting (speed booster or shinespark in state 6) is
 // asked first through vf_0x2a0; otherwise a copy of the weapon's damage request goes to the owner's
-// damage handler (+0x258) or, failing that, to the target's life component. Names and layouts are placeholders.
+// damage handler (+0x258) or, failing that, to the target's life component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"

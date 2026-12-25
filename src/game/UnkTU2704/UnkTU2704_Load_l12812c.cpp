@@ -1,6 +1,6 @@
 // UnkTU2704 (CSpawnPointComponent's unit): loads the spawn point's settings from a file after the base
 // component's and sets each on its reflected field by name; the later groups only while the file has more.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

@@ -4,7 +4,8 @@
 // shrink, copy, append and swap-erase; an object owning one (destroyed by fn_710102796c) and an array of
 // owning pointers to such objects; iterators and value pairs over them; the sound events definition's
 // constructors and creation; the preset lookups of the sound manager's playback; and reading a reflected
-// resource from its file. Names and layouts are placeholders.
+// resource from its file.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../CMinimapData/UnkStrIdIterBeginEnd_A6_b75.h"

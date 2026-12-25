@@ -1,5 +1,5 @@
 // nn::atk unit: takes the next free 256-byte slot from a pool and resets it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkSlot {

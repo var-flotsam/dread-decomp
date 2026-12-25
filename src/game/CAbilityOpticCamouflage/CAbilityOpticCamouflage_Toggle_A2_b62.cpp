@@ -1,7 +1,8 @@
 // CAbilityOpticCamouflage's unit (tools/tu_map.py): in state 6 (state 7 defers to the ability at +0x20) or when
 // turning off, on the player's timeline (+0x2e8) removes the id vf_0xd0 returns when it is there, then sets the id
 // vf_0xe0 (`on`) or vf_0xe8 returns to the all-flags mask; in every case ends with fn_71002f9460(self, 0). The
-// shape of fn_71002fa078 (src/game/CAbility/CAbility_Toggle_A2_b62.cpp). Names are placeholders.
+// shape of fn_71002fa078 (src/game/CAbility/CAbility_Toggle_A2_b62.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAbility.h"
 #include "game/UnkActor.h"

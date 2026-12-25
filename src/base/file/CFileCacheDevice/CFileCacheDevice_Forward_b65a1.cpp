@@ -1,6 +1,6 @@
 // base::file::CFileCacheDevice unit (tools/tu_map.py, the name from reflection): passes its five
 // arguments (two of them bools) on to the virtual at slot 0x80 of the device held at +0x10.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCachedDevice_b65a1 {

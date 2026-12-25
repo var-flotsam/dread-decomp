@@ -1,6 +1,7 @@
 // The CBehaviorTreeAIComponent unit. fn_71003697f0 runs once (flag at +0x146b0): when the owner's (+0x30)
 // object at +0x240 names an id, sends that id to the owner's sub-object at +0x220 with mode 1; otherwise
-// sends the id table's slot 0xc90 and, if that is not taken, slot 0x1d78. Names and layouts are placeholders.
+// sends the id table's slot 0xc90 and, if that is not taken, slot 0x1d78.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

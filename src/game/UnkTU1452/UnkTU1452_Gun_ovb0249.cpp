@@ -1,7 +1,7 @@
 // Unit 1452 (tools/tu_map.py): a step that sets its flag (+0xe0), looks up the owner's gun named by
 // the id at +0x1240 of the reflection singleton (fn_710030c5fc) and caps two of its target's floats
-// (+0x538, +0x540) at 350, then continues with the object's vf_0x70. Names and layouts are
-// placeholders.
+// (+0x538, +0x540) at 350, then continues with the object's vf_0x70.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"

@@ -1,7 +1,8 @@
 // CEmmyLabAIComponent's unit (tools/tu_map.py): a state change from `from` to `to`. Staying in a state
 // restarts fn_71004f7570 unless the record at +0x2a700 is marked; entering state 1 clears the mark and
 // restarts; any other state marks the record once and saves the owner's (+0x30) position in it. Then the
-// base fn_710054b93c. Names and layouts are placeholders.
+// base fn_710054b93c.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkEmmyLabAI_A2_b70.h"
 #include "game/UnkEmmyLabMark_A2_b70.h"

@@ -1,6 +1,7 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): a target visitor that keeps up to two
 // targets in a fixed list at +0x8 (a count, then the records). Results: 1 added, 2 full, 3 added and now
-// full. Names and layouts are placeholders.
+// full.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAimComponent.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "types.h"

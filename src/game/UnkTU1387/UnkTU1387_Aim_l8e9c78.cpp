@@ -1,6 +1,7 @@
 // Unit 1387: aims the light's direction. Takes the object's rotation (its world matrix with the translation
 // dropped and the scale divided out), or the named model frame's, turns its angles through fn_71008e62b8 and
-// points the light at a position rotated by them and the offset. Names and layouts are placeholders.
+// points the light at a position rotated by them and the offset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"

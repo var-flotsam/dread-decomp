@@ -1,6 +1,6 @@
 // Unit 1115 (tools/tu_map.py): takes a list of object ids out of the record filed under a key. The objects of
 // those ids lose the key, and the key is dropped once its record has no lists left.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"

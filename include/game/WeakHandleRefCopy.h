@@ -1,6 +1,7 @@
 #pragma once
 
 // The copies of a WeakHandleRef, which need the handle's own layout (game_s2/WeakHandle.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/WeakHandleRef.h"
 #include "game_s2/WeakHandle.h"
 

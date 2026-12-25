@@ -1,6 +1,7 @@
 // CAIManager::CTunableAIManager's unit (tools/tu_map.py unit 2540): the destructor of a large tunable-AI
 // record: its member objects in reverse order, two counted references, six fixed arrays and a node list over a
-// block pool. Names and layouts are placeholders.
+// block pool.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
 #include "base/RefCounted.h"
 #include "game/UnkTU604.h"

@@ -1,5 +1,6 @@
 // Unit 2634 (tools/tu_map.py): a callback that starts the music manager's playback (fn_7100fdb9e0)
-// while its state is 3. Names and layouts are placeholders.
+// while its state is 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkMusicMgr_b0217.h"

@@ -1,6 +1,7 @@
 // GUI::CHUD's unit (tools/tu_map.py unit 2751): refreshes the Aeion gauge from the player's inventory,
 // rehooks the HUD's listener to the player's current item set and, when an Aeion id is held, updates the
-// item display. Names and layouts are placeholders.
+// item display.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"

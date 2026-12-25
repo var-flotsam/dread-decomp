@@ -1,6 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): after the base step, while the Emmy is in state 5
 // or 6, casts a 650-unit probe across each listed navigation-mesh edge that is nearly vertical and
-// appends what the probe hits, when the caller's filter accepts it. Names and layouts are placeholders.
+// appends what the probe hits, when the caller's filter accepts it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

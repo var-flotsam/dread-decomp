@@ -1,7 +1,8 @@
 // Unit 83 of tools/tu_map.py (base::reflection names): erasing from a chained hash map from string
 // ids to reflected values (bucket = the string's 64-bit hash at +0x30, halves xored, modulo
 // the bucket capacity). A node holds the id, the value (released by fn_71000a1c60), the list
-// links (next +0x20, prev +0x28) and the bucket chain (+0x30). Names and layouts are placeholders.
+// links (next +0x20, prev +0x28) and the bucket chain (+0x30).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

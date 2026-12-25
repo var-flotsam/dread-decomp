@@ -2,7 +2,8 @@
 // with two string ids at +0x8 and +0x10 (src/game/CLightsDef/CLightsDef_b42.cpp has its setters):
 // its reallocation (fn_7100da1508), its shrinking resize (fn_7100da0870) and the move-insert
 // (fn_7100da18e4), base::global::CRntVector's code with the record moved by fn_7100d9b18c and its ids released
-// in two steps. Names and layouts are placeholders.
+// in two steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

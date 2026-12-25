@@ -10,6 +10,7 @@
 //   the root motion track; both scale the time they are given by frame_count;
 // - CSkeletalAnimation's unit (tools/tu_map.py unit 21): fn_7100013be4 applies every track to the skeleton's
 //   matrices, and fn_7100013a4c and fn_7100013b6c read wrap_mode.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/animation/AnimationTrack.h"
 #include "types.h"

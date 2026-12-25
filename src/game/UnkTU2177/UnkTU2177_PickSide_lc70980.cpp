@@ -1,6 +1,7 @@
 // Unit 2177: decides on which side of a path a mover passes, from how two edges point along the mover's axes;
 // when both run straight along it, walks the path until an edge turns away. Sets one of two flags and returns
-// true, or returns false when neither side is taken. Names and layouts are placeholders.
+// true, or returns false when neither side is taken.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,7 +1,7 @@
 // Unit 1703 (title screen of src/game/UnkUnit1703/UnkUnit1703_TitleLabels_b49.cpp): once the music mode 0x49 is on, the
 // sound group answers and the target has changed its word, a screen whose delay has run below zero shows its
 // "PressALabel" (when it is a visible one), plays the GUI's sound, flashes the effect player and goes on to state 3.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/GUI/CAmiiboComposition.h"

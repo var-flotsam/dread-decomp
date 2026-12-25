@@ -1,6 +1,7 @@
 // CCharClassShakernautAIComponent's unit (tools/tu_map.py unit 1046): a constructor on the base
 // fn_710041b118: the vtable, the members at +0x520 (fn_71006a2c4c) and +0x620 (fn_71006a3390), then
-// the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// the post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern void* g_unk_7101a62e70[];  // the component's vtable

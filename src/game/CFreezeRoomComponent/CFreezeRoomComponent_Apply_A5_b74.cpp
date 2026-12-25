@@ -1,7 +1,8 @@
 // fn_7100a23ae8 (CFreezeRoomComponent unit 1537) and its copy fn_7100a27380 (CHeatRoomComponent unit 1538):
 // the owner's object at +0x28 is cast to the class of fn_71011abbd4 (null when it is not one), then
 // fn_7100f0e4e4 runs on the game manager's +0x38, the cast object's +0x98, the owner's +0x30 and the
-// argument's +0x30. Names and layouts are placeholders.
+// argument's +0x30.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"

@@ -10,6 +10,7 @@
 // hands an object to the pool and fn_7100219bb4 one to the pass list. Only the members the
 // hand-written files touch are spelled out; the names and the layout are placeholders, and the
 // object's size is unknown (0x268 is the largest offset read so far).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

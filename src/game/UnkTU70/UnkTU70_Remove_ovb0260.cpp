@@ -1,6 +1,6 @@
 // Unit 70: removing an entry from a pair of parallel arrays (24-byte values and their string ids): the
-// entry's value is destroyed and its id released, the last entry takes its place. Names and layouts
-// are placeholders.
+// entry's value is destroyed and its id released, the last entry takes its place.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,5 +1,6 @@
 // Unit 48 (the vibration player): fades the rumble by the listener's distance from its source and
-// spreads it over the two modulations by direction. Names and layouts are placeholders.
+// spreads it over the two modulations by direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include "base/input/UnkHidVibration.h"
 #include "base/math/CVector.h"

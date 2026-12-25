@@ -1,6 +1,7 @@
 // CAutclastChargeAttack's unit (tools/tu_map.py, unit 555): walks the navigation mesh's sides from where the
 // autclast stands, one way or the other, and tells whether a turned stretch long enough begins before the walk
-// runs out. Names and layouts are placeholders.
+// runs out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

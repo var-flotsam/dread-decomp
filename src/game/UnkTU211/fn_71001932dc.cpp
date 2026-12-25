@@ -1,5 +1,5 @@
 // UnkTU211: true when any child in the first list, or else any in the second list, is flagged.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFlagChildA {

@@ -1,5 +1,6 @@
 // CPlayerMovement unit (2689 in tools/tu_map.py): setting the flag at +0x7e4 and, when it changed,
-// notifying the object through its vtable slot 0x3f8. Names are placeholders.
+// notifying the object through its vtable slot 0x3f8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkPlayerMovement {

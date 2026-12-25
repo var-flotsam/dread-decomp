@@ -1,8 +1,8 @@
 // CAccessPointComponent's unit (tools/tu_map.py unit 1581): the access point's leave step. Fades the game
 // manager's effect player with the char class's two times; outside the main menu the char class's music is
 // requested again in the main menu (kind 4), the sound system's first group is switched on, the user's
-// timeline id is played and the two counters are cleared; elsewhere the component's own slot 0x2b8 runs. Names and
-// layouts are placeholders.
+// timeline id is played and the two counters are cleared; elsewhere the component's own slot 0x2b8 runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

@@ -2,8 +2,8 @@
 // CBlendSpaceResource's unit with the variant's id at +0x20, two in the flag-id unit with it at
 // +0x18): the variant is reset (state 1 holds a file-path id and a counted reference, released;
 // state 2 a pair of pointers) and, when the value at +8 is set, takes state 2 with the holder and
-// that value. The reset is that of src/base/animation/CBlendSpaceResource/fn_710000c2c0.cpp. Names and
-// layouts are placeholders.
+// that value. The reset is that of src/base/animation/CBlendSpaceResource/fn_710000c2c0.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

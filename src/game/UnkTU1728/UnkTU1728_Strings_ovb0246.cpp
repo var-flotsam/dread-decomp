@@ -1,4 +1,5 @@
-// Unit 1728 (no reliable name): string ids read from a file, a vector growth and a destructor. Names and layouts are placeholders.
+// Unit 1728 (no reliable name): string ids read from a file, a vector growth and a destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

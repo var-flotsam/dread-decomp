@@ -1,7 +1,7 @@
 // Unit 604 (no name hint): takes an actor out of the registry's group for its AI group. The group goes when it
 // has no member left; otherwise, unless the actor was the group's first member, the members from its old place on
-// are refreshed (fn_71003f9fe0). The lists are those of UnkTU604_Lists_ovb0256.cpp. Names and layouts are
-// placeholders.
+// are refreshed (fn_71003f9fe0). The lists are those of UnkTU604_Lists_ovb0256.cpp.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockPool.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"

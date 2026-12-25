@@ -1,6 +1,6 @@
 // CFXComponent's unit (unit 2712 of tools/tu_map.py): follows the owner's FX control track. When the
 // track record changes, the effects it no longer names are turned off and the newly named ones on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParentPoolList.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"

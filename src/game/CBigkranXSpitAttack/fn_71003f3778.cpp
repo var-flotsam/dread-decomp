@@ -1,6 +1,7 @@
 // CBigkranXSpitAttack's event handler: always reports the event handled. When it is a type-1
 // event named like the first id of the unit initialiser (fn_71003f4220), and the attack's owner has
 // the sub-object at +0x220, forwards a request to that.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CBigkranXSpitAttack.h"

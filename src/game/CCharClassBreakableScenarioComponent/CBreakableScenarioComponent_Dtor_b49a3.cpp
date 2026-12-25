@@ -1,8 +1,8 @@
 // CBreakableScenarioComponent's destructors (tools/tu_map.py unit 1165): the vtable, the link at +0x70
 // taken out of its list (fn_71002aeb9c) and the words at +0x78 and +0x80 cleared, the array of 0x40-byte
 // polymorphic entries at +0x48 (each destroyed through its vtable, then the array freed), then the
-// component destructor fn_71010c4194; fn_7100751708 also frees the object. Names and layouts are
-// placeholders.
+// component destructor fn_71010c4194; fn_7100751708 also frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkComponent.h"
 #include "game/navmesh/SNavMeshPath.h"

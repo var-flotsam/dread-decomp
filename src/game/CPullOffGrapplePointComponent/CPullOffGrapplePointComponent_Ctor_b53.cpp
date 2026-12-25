@@ -1,7 +1,8 @@
 // Constructor of a component in the CPullOffGrapplePointComponent unit: the base constructor
 // fn_710082ca34, the vtable, the member at +0x90 (fn_710082eba4), an allocator-backed container at
 // +0xc8 (base vtable, then its own), two cleared words, a listener at +0x110 (vtable and cleared
-// words), then the post-construction virtual call (slot 3). Names and layouts are placeholders.
+// words), then the post-construction virtual call (slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/UnkTU341.h"

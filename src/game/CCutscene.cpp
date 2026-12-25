@@ -2,7 +2,8 @@
 // CCutscene::CTunableCutscene reflection data it registers. Holds the cutscene's screen fade
 // (fn_710106b2bc): the CFadeScreenTrack event playing at the current frame tints the fade layer
 // of the global GUI object; and the choice of a node name two objects share under their
-// "DC_Root" nodes (fn_7101065450). Names and layouts are placeholders inferred from the code.
+// "DC_Root" nodes (fn_7101065450).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
 #include "base/global/CRntVector.h"

@@ -1,7 +1,7 @@
 // CMapAcquisitionComponent's unit: the start of the map acquisition. Plays the game manager's fade with the
 // char class's two times; in the main menu mode starts the char class's music, sets the sound system's mask,
 // resets the times and plays a timeline id on the user (+0xe8), elsewhere calls its own slot 0x2b8.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

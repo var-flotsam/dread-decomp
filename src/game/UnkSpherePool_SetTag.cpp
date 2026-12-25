@@ -1,6 +1,7 @@
 // Unit 270 (tools/tu_map.py), beside src/game/UnkSpherePool.cpp: sets the word +0xdc of a pool entry
 // when `entry` lies inside the pool's 25000 entries (from +0x30d48, 0xe0 bytes each) and the pool's
-// word at +0x5e9b74 is set. Names and layouts are placeholders.
+// word at +0x5e9b74 is set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkSpherePoolTagEntry {

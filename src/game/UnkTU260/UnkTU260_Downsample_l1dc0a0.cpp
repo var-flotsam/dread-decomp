@@ -1,5 +1,6 @@
 // Unit 260 (render passes): sets up the three passes of one slot triple (screen-size constants on the
-// first pass, a half-texel offset on the other two) and runs them. Names and layouts are placeholders.
+// first pass, a half-texel offset on the other two) and runs them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"

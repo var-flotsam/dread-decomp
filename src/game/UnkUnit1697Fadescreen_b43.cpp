@@ -1,7 +1,8 @@
 // Unit 1697 (tools/tu_map.py, no name hint): sets up a screen fade: the target gets state 3 (+0x27c)
 // and the composition's root object (+0x268; the composition is built on first use, its vf_0x10), the
 // root's "Fadescreen" child is switched off (fn_71011cdce8), and the render manager's three fade
-// settings are reset. Names and layouts are placeholders.
+// settings are reset.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkRenderManager.h"

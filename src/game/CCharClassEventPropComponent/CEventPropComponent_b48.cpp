@@ -3,8 +3,8 @@
 // property in the blackboard section of the current scenario unless the blackboard is locked (the name
 // looked up in the key list at +0x58, count +0x60, values at +0x50, as in CEventScenarioComponent_b46.cpp;
 // the setter as in CDoorLifeComponent.cpp). The first then calls vtable slot 0x170 when the owner (+0x30)
-// is ready (+0x1b4) and, if it needs one (+0x1b0), has its object (+0x1a8). Names and layouts are
-// placeholders.
+// is ready (+0x1b4) and, if it needs one (+0x1b0), has its object (+0x1a8).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

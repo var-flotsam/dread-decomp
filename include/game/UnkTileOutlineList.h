@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The polygon list it builds at +0xa8 (constructed by fn_7100123eb4, as src/game/CBreakableTileGroup.cpp's

@@ -1,5 +1,6 @@
 // CLineBombGun's unit (tools/tu_map.py unit 1307): lays a line bomb (game/UnkBombLaying.h). Without a tweak
-// track the bomb is the one the game's id table names at +0x1638. Names and layouts are placeholders.
+// track the bomb is the one the game's id table names at +0x1638.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkBombLaying.h"
 #include "game/UnkGameManagerIdTable.h"

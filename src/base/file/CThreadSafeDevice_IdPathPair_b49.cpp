@@ -2,8 +2,8 @@
 // id and file-path id pair (base/UnkStrIdPathPair.h), as fn_710008d680
 // (src/base/file/CThreadSafeDevice.cpp): both ids start empty, then fn_710008d99c fills them from
 // a file-path id built from the text. fn_710008d2ec takes the text of a file-path id (counting a
-// use in its pool entry, +0x44), fn_710008d4c0 a string whose text is its first word. Names and
-// layouts are placeholders.
+// use in its pool entry, +0x44), fn_710008d4c0 a string whose text is its first word.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // Unit 260 (render passes): takes the next of its three targets in turn and runs six passes: one that gets the
 // inverse view and projection matrices, two run twice each, and one into the target taken, with the matrices
-// again. Names and layouts are placeholders.
+// again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"

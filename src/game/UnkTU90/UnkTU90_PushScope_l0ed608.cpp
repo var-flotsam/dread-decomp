@@ -1,5 +1,6 @@
 // Unit 90: pushes a new scope entry for a type onto a fixed list, carrying the previous entry's
-// value over; the void type is refused. Names and layouts are placeholders.
+// value over; the void type is refused.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CType.h"
 #include "base/reflection/TypeObject.h"
 #include "types.h"

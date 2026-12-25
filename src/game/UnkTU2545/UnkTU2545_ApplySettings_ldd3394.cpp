@@ -1,5 +1,6 @@
 // Unit 2545: stores a block of settings into the object, then hands the loading screen (created on first
-// use) the parameters derived from them. Names and layouts are placeholders.
+// use) the parameters derived from them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2557.h"

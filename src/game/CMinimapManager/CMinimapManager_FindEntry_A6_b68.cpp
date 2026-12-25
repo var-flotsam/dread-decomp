@@ -1,5 +1,6 @@
 // CMinimapManager::CTunableMinimapManager's unit: find the 0x118-byte entry of the list at +0xd643f0 whose key
-// (+0x18) and kind (+0x20) are the given ones; null when none is. Names are placeholders.
+// (+0x18) and kind (+0x20) are the given ones; null when none is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkMinimapEntry_A6_b68 {

@@ -1,6 +1,6 @@
 // UnkTU811 (CEmmyAIComponent): whether the E.M.M.I. leaves a point alone (out of reach, not ahead, behind the
 // target, or busy); otherwise it sends the owner's animation one of three requests and returns the result.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../game_s2/UnkSpitSend.h"

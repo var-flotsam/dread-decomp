@@ -1,6 +1,7 @@
 // behaviortree::CSwitchBetweenAIModesAction: the message handler. A message whose source's id matches the
 // current mode name either starts the mode (kind 1: applies the two animation settings once) or flags it
-// (kind 2). Always returns true. Names and layouts are placeholders.
+// (kind 2). Always returns true.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "types.h"

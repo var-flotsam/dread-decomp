@@ -1,5 +1,6 @@
 // Unit 2619 (a Lua table walker, no reliable name): a cursor over the tables on a script stack that
-// keeps the string ids of the keys it has passed. Names and layouts are placeholders.
+// keeps the string ids of the keys it has passed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"

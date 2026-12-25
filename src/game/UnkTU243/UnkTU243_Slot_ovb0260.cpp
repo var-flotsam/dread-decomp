@@ -1,5 +1,6 @@
 // Unit 243: an object with per-slot owned buffers and a counted resource that selects the loaded
-// decal. Names and layouts are placeholders.
+// decal.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

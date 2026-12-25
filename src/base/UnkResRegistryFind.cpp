@@ -3,7 +3,8 @@
 // counted, or null. The registry keeps, per type name, a chained map of paths to resources (+0x60);
 // both levels hash an id by the two words of its key (+0x30 and +0x34). When the type is known but
 // the path isn't, the path map at +0x10 is searched too, and its answer isn't used, as in the
-// original. Names and layouts are placeholders.
+// original.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "game/UnkTU88.h"
 #include "types.h"

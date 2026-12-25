@@ -1,6 +1,7 @@
 // CAIManager::CTunableAIManager's unit: destructor of the record fn_7100dac280 builds (vtable
 // g_unk_7101aa9328). Fades out its two sounds, lifts the sound manager's mutes it set, then drops its
-// counted references. Names and layouts are placeholders.
+// counted references.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
 #include "game/CAIManager/CTunableAIManager.h"

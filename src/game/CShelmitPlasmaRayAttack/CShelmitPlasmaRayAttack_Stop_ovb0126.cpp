@@ -5,8 +5,8 @@
 // (fn_71006b4900) when the flag at +0x72 is set; in state 7 (+0x30), with the owner's navigation object
 // (+0x298) and its +0x218 object, the navigation gets a kind-5 parameter block carrying that object's vector
 // at +0x70 (game_s2/UnkParams.h) and the object a kind-3 block (vtable g_unk_7101a2e208, fn_71010c7e6c), and
-// the object's flag at +0xf9 is cleared through its slot 0x260. The state ends at 0x7fffffff. Names and
-// layouts are placeholders.
+// the object's flag at +0xf9 is cleared through its slot 0x260. The state ends at 0x7fffffff.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"

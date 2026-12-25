@@ -1,6 +1,6 @@
 // CAbility's unit (tools/tu_map.py unit 427): sets up the ability's state machine, registering each of its six
 // states once by id and binding their callbacks to the ability, then calls fn_71002f8848.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbility.h"
 #include "types.h"
 

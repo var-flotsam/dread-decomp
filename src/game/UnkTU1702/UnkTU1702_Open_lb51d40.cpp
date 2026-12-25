@@ -1,7 +1,8 @@
 // Unit 1702 (tools/tu_map.py): opens the file screen. Hands the screen its root, and when the scenario
 // differs from the screen's, starts the new-item pop-up timer if the profile asks for it and refreshes
 // three of the screen's items; then fills the slot info and the title ("#GUI_FILEMENU_HEADER_" and the
-// slot number). Names and layouts are placeholders.
+// slot number).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

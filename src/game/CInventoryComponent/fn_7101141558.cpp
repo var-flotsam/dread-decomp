@@ -1,6 +1,7 @@
 // Deleting destructor: restores the vtable, runs the class's cleanup (fn_7101141378), destroys
 // the member at 0x90 (fn_71009168e0), the string id at 0x88 and the member at 0x40
 // (fn_7101141468), runs the base destructor (fn_71010c4194) and frees the object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CInventoryComponent.h"

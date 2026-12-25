@@ -1,6 +1,6 @@
 // Unit 46 of tools/tu_map.py: registers the controller buttons the owner reports for an id (0xfd meaning the current
-// one at +8) in that id's binding entry of the flat map, adding the entry when missing. Names and layouts
-// are placeholders.
+// one at +8) in that id's binding entry of the flat map, adding the entry when missing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/global/CRntVector.h"
 #include "types.h"

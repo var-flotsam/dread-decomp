@@ -2,6 +2,7 @@
 // its bucket and fills its StringPoolEntry (reference count 1). With `copy` the pool keeps its
 // own heap copy of the string; otherwise it points at the caller's. Layouts in
 // base/global/StringPool.h.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntVector.h"

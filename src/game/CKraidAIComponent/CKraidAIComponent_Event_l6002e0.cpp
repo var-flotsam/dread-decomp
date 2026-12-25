@@ -1,7 +1,8 @@
 // CKraidAIComponent unit (tools/tu_map.py unit 921): handles an event. While the component holds events back it
 // keeps this one for later; otherwise the base handler runs first, and on the STAGE_2 id the component
 // registers with the lazily created AI manager and hands it the linked target; when the manager does not take
-// it, it unregisters and calls the stage's activation script. Names and layouts are placeholders.
+// it, it unregisters and calls the stage's activation script.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

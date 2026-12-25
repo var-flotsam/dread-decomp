@@ -1,6 +1,7 @@
 // behaviortree::CInFuryPatrolAction's unit (tools/tu_map.py unit 486): the update step. Returns 3 while the actor's
 // movement is in state 4 or it plays a turn track; otherwise sends the track named at +0x90, returns 3 when that
-// track stopped, clears the owner's blackboard flag and returns 7. Names and layouts are placeholders.
+// track stopped, clears the owner's blackboard flag and returns 7.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"

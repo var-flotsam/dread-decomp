@@ -1,6 +1,6 @@
 // Unit 1728 (tools/tu_map.py, hint CAction): reads an action's definition from a file: its class, its settings,
-// the resource it plays, its keys, its named tracks, its timeline and its curves. Names and layouts are
-// placeholders.
+// the resource it plays, its keys, its named tracks, its timeline and its curves.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAssetResRef.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/animation/CBlendSpace1D.h"

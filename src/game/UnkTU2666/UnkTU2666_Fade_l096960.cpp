@@ -1,5 +1,6 @@
 // UnkTU2666 (lua bindings): reads three floats from Lua and plays a white fade out then in on the game
-// manager's second effect player. Names and layouts are placeholders.
+// manager's second effect player.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2656.h"

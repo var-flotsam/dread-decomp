@@ -1,6 +1,7 @@
 // Unit 32 (tools/tu_map.py): refreshes a transform-hierarchy node and then its children. A node with
 // a parent updates through fn_7100025bd0 (stopping when that fails); a root with negative-slot
-// children asks its listener for its transform and resets its scale. Names and layouts are placeholders.
+// children asks its listener for its transform and resets its scale.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU32.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

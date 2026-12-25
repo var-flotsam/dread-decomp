@@ -1,6 +1,7 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): sets the amount of one item. It stores the amount, writes it to
 // the game blackboard, tells the player's gun listeners, and, for an amount above zero, reports an item that
-// item_is_ability (+0x90) holds (ITEM_METROIDNIZATION aside) to the report board. Names and layouts are placeholders.
+// item_is_ability (+0x90) holds (ITEM_METROIDNIZATION aside) to the report board.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkNoArg.h"

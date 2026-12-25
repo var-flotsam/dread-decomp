@@ -4,6 +4,7 @@
 // string names it): a singly linked list with its own virtual table (the original's object at 0x7101a6f558), laid out as
 // the start of base::global::CPooledList, without the pool of nodes. fn_71007906cc empties and fills it; each node
 // is a GrabDescription and then the next node (+0x88), allocated with `flags`.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/GrabDescription.h"
 #include "types.h"

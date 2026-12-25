@@ -3,7 +3,8 @@
 // the root with "<area>_<current>-<map>" and, for the sky base, centres the root. Then the open step once the
 // timer runs out (the map shown, or the state machine's next state), the room's area timer, and the start of a
 // travel between two transports: shows both, plays their animations and sound, draws the line between them. The four
-// share the file with the map name's lookup, which their matches need to see. Names and layouts are placeholders.
+// share the file with the map name's lookup, which their matches need to see.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"

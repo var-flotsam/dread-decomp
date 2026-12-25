@@ -1,6 +1,7 @@
 // Constructor of a three-level object (each level sets its own vtable): clears the words at
 // 0x10..0x3f, copies the default string id into the one at 0x8 and makes the id at 0x10 the empty
 // string (creating the pool first when there is none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

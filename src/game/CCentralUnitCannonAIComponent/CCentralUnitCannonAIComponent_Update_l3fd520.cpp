@@ -1,6 +1,6 @@
 // CCentralUnitCannonAIComponent's unit: turns the cannon's aim towards the target, then counts its timer up
 // to the tunable at 0x2c; once there and aimed within the tunable at 0x28, asks the state machine for state 5.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAim.h"
 #include "base/UnkCountedArray.h"
 #include "base/reflection/UnkClassGetters.h"

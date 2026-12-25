@@ -1,7 +1,7 @@
 // Unit 1322 of tools/tu_map.py (CHeatableShieldComponent): the reserve of a pair of attribute
 // arrays (CBlackboard.h's UnkPropertyArrays) whose values are this unit's own 0xd0-byte type,
 // copied with fn_710086dbb0 and destroyed with fn_710086e0ac; a copy of fn_7100093dd0.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CHeatableShieldComponent.h"

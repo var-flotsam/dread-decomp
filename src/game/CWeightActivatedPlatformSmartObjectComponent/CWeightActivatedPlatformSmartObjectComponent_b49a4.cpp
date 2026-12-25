@@ -1,6 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py): when the platform is one a nearby EMMY disables
 // (+0x558), runs fn_7100a0a2dc when an EMMY comes near and the object at +0x190 is not in state 6, or
-// fn_7100a09cd4 when it is gone and there is no object or it is in state 6. Names are placeholders.
+// fn_7100a09cd4 when it is gone and there is no object or it is in state 6.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "types.h"
 

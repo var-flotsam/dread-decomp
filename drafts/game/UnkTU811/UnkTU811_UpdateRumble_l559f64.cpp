@@ -1,5 +1,6 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): keeps the Emmy's controller rumble in step with its
-// state, starting, retuning or stopping one of four vibration files. Names and layouts are placeholders.
+// state, starting, retuning or stopping one of four vibration files.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"

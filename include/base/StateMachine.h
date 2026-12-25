@@ -3,6 +3,7 @@
 // StateMachine and CallbackState (inferred names; no reflection type, RTTI or string names either): the engine's
 // small state machine as components hold it by value (CUsableComponent's at +0x100), and a state of it whose steps
 // are callbacks into its owner. base/UnkUpdatedStateMachine.h writes out the update every unit instantiates.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <array>
 
 #include "base/reflection/CTypedValue.h"

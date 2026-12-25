@@ -1,6 +1,7 @@
 // Whether the object's target is within the radius at 0x38: false without a position object or
 // with a radius that isn't positive, otherwise the squared distance between the two positions
 // (values at 0x44, 0x54, 0x64) against the squared radius.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "types.h"
 

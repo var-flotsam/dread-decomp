@@ -4,7 +4,7 @@
 // candidate without a live target (+0x50) is infinitely far; distances within 0.001 count as equal)
 // and the launch setup (fn_71009fa098: resets the launch state (fn_71009f9dc0), stores the three
 // vectors, two flags, a value, the current frame word g_unk_7101d58e48 and the owner; returns true).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CShotLaunchConfig.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU58.h"

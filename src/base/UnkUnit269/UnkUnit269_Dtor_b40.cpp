@@ -1,6 +1,7 @@
 // Unit 269 of tools/tu_map.py (0x71001ea42c-0x71001ea85c, no reflected class): the destructor of an
 // object with an array of 256 entries of 0xa0 bytes at 0x858, each with a member destroyed by
-// fn_7100216934 (in reverse order), and its deleting form. Names and layouts are placeholders.
+// fn_7100216934 (in reverse order), and its deleting form.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU269.h"

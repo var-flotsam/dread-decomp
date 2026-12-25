@@ -1,7 +1,8 @@
 // Unit 211 (tools/tu_map.py): the destructor of the object fn_7100192994 constructs. It deletes the
 // objects of its four pointer arrays (giving the decal resources back to their manager) and frees the
 // arrays, releases the counted resources, then destroys the holder at +0x210 and the resource vector
-// and runs the base destructor. Names and layouts are placeholders.
+// and runs the base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU211.h"

@@ -1,7 +1,7 @@
 // Unit 83 of tools/tu_map.py (base::reflection): the copy assignment of an array of reflected values
 // (the vector of src/base/reflection/UnkReflValueVectorCopy.cpp, fn_7100095acc): the values destroyed,
-// room made for the other's capacity, then each of the other's values appended (fn_7100095e98). Names
-// are placeholders.
+// room made for the other's capacity, then each of the other's values appended (fn_7100095e98).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkReflValueElem_7100095acc.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

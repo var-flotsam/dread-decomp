@@ -1,6 +1,6 @@
 // CAutclastChargeAttack (tools/tu_map.py unit 555): its copy constructor, the implicit one with the list of
 // charge entries at +0x90 copied entry by entry; the descriptor's copy and move constructors branch to it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
 #include "game/UnkChargeEntry_ovb0016.h"
 #include "types.h"

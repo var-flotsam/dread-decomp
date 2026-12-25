@@ -1,7 +1,7 @@
 // CGoliathAIComponent's unit (tools/tu_map.py unit 844): after fn_71003e5a70, measures how far the
 // animation picked by the id at +0x149b8 moves sideways (the motion's translation turned by the
-// rotation from g_unk_710164a030 to straight up) and adds it to the reach at +0x14a28. Names and
-// layouts are placeholders.
+// rotation from g_unk_710164a030 to straight up) and adds it to the reach at +0x14a28.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

@@ -1,6 +1,7 @@
 // CCharClassSetRelativeCameraAnimationWithDirectionEvent's unit (tools/tu_map.py unit 1859): the
 // animation to play for the actor's facing, the first set direction path (right, left, up, down) the
-// actor's forward axis points along, else the base event's. Names and layouts are placeholders.
+// actor's forward axis points along, else the base event's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

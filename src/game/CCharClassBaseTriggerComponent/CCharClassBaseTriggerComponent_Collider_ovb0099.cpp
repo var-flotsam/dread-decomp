@@ -1,6 +1,7 @@
 // CCharClassBaseTriggerComponent unit (tools/tu_map.py): the trigger's constructors, rebuilding its
 // collider from a logic shape, a margin test against the collider's box, and the copy-assignment of
-// its weak-reference records. Names and layouts are placeholders.
+// its weak-reference records.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"

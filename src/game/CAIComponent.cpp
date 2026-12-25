@@ -1,7 +1,8 @@
 // Translation unit 2702 of data/tu_map.csv (0x71010f41a0-0x71011173fc), named after the
 // CAIComponent reflection data it registers: an AI component's path request toward its target
 // (fn_7101103080). The navigation query and its types repeat the ones of src/game/UnkNavQuery.cpp
-// and src/game/navmesh/CNavMesh.cpp (the same definitions). Names and layouts are placeholders.
+// and src/game/navmesh/CNavMesh.cpp (the same definitions).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 #include <math.h>
 #include <new>

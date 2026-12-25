@@ -1,7 +1,7 @@
 #pragma once
 
 // A display object track (GUI::IDisplayObjectTrack unit) whose keys are strings, and the function that samples it.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "types.h"
 

@@ -12,7 +12,7 @@
 // - fn_7100901dd4, fn_7100901fe8, fn_710090219c: an actor entering / touching the surface, with the
 //   splash ratio of fn_7100901900 (CLiquidPool_SetLevelRatio_A5_b70.cpp) inlined;
 // - fn_710090248c, fn_7100902334: setting the level (moved over time when fn_710024fb2c holds).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCollectionIter.h"

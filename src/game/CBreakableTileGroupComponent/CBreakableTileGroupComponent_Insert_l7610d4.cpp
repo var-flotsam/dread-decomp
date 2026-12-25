@@ -1,6 +1,6 @@
 // CBreakableTileGroupComponent unit: moves a record in at an index of the array of 0x48-byte records,
 // moving the later records up one place; at the end it appends (fn_71007615e8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

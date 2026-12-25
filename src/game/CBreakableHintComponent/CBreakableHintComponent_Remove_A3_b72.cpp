@@ -1,7 +1,8 @@
 // CBreakableHintComponent unit (tools/tu_map.py, the name from reflection): fn_710075312c removes the entry
 // stored under a key from the flat map at +0x48 (0x18-byte values, 8-byte keys at +0x50, count at +0x58,
 // erase fn_7100752a78); once the map is empty it sets the flag at +0x41 and calls fn_71007523e8. Always
-// returns false. Names and layouts are placeholders.
+// returns false.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntSmallDictionary.h"
 #include "game/CBreakableHintComponent.h"
 #include "types.h"

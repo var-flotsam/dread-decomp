@@ -5,7 +5,8 @@
 // one. fn_7100846ca0 (same unit) clears bit 4 of those flags and goes on while any bit is left:
 // without input 0x800 (mask 0xfd) from the sound holder's input it clears the flag at +0x18fa;
 // otherwise, unless bit 8 of the flags is set, it does the same call, lookup and send (UnkSpitSend
-// written out, its mode declared above the query). Names are placeholders.
+// written out, its mode declared above the query).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CHyperBeamGun.h"

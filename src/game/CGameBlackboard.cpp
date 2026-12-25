@@ -1,5 +1,6 @@
 // Builds a blackboard property definition's qualified name as a string (the counterpart of
 // fn_7100ae9a10, which interns it as an id).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkStringUse.h"

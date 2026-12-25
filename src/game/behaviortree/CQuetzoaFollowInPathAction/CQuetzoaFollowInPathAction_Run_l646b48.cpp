@@ -1,6 +1,7 @@
 // behaviortree::CQuetzoaFollowInPathAction's unit (tools/tu_map.py, unit 969): runs the node. Before the path is
 // followed it only turns the owner to face the target; while following, it keeps a timer of how long the owner
-// has faced one way and hands the navigation object the path's next point. Names and layouts are placeholders.
+// has faced one way and hands the navigation object the path's next point.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

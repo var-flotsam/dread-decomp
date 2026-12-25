@@ -1,6 +1,7 @@
 // Move assignment of a record: a first word, a string id (released, then taking the other's), 28 bytes of
 // other data, an owning pointer (the old object is destroyed through its vtable slot at +0x10) and a last
 // word.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"

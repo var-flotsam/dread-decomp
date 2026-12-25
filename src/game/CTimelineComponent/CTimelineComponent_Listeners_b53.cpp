@@ -1,5 +1,6 @@
 // CTimelineComponent unit (tools/tu_map.py, the name from reflection): a copy of fn_710117eb1c
-// (src/game/CAnimationComponent/CAnimationComponent_b52.cpp). Names and layouts are placeholders.
+// (src/game/CAnimationComponent/CAnimationComponent_b52.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

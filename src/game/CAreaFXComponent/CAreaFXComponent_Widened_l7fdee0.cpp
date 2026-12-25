@@ -1,6 +1,6 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): fn_71007fdee0, the pair of points for two targets
 // against a rectangle record widened by a small margin (fn_71007fdd80, else fn_71007fdc30 for each).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAreaFXComponent.h"
 #include "game/UnkAreaFXPoint_ovb0081.h"
 #include "game/UnkAreaFXResult_A5_b66.h"

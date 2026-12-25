@@ -1,6 +1,6 @@
 // sound::CSoundManager unit (tools/tu_map.py, unit 2646): moves an owning pointer into an array of them
 // at the given index, growing the array to reach it and freeing the object the place held.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

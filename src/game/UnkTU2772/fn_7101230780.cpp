@@ -1,5 +1,6 @@
 // UnkTU2772 (nn::atk): returns the object an index names in the holder's third reference table, if the index is in
-// range and the reference's type is 0x4902, else null. Names and layouts are placeholders.
+// range and the reference's type is 0x4902, else null.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkHolder.h"
 #include "game/UnkAtkRef.h"
 #include "game/UnkAtkRefTable.h"

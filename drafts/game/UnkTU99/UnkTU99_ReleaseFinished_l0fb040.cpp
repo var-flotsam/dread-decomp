@@ -1,6 +1,6 @@
 // Unit 99 (CTunableSoundSystemATK): updates every sound of the id map by the frame time, collects the
 // ones that are done (each sound and id once), releases them and tells the sound thread their ids.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "base/global/CRntDictionary.h"

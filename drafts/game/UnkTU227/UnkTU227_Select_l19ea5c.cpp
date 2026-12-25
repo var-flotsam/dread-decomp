@@ -1,6 +1,6 @@
 // Unit 227, fn_710019ea5c: picks the entry named by the owner's id from a list held by its source
-// object (the first entry when the id is empty) and hands it to fn_710019ebb4. Names and layouts are
-// placeholders.
+// object (the first entry when the id is empty) and hands it to fn_710019ebb4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "types.h"

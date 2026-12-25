@@ -1,7 +1,8 @@
 // CCooldownXBossFireBallMovementComponent (tools/tu_map.py): after the base movement update
 // (fn_7100ac3a78, src/game/CNailongThornMovementComponent/CNailongThornMovementComponent.cpp) turns the
 // owner (+0x30) to the angles (0, -pi/2, 0) through its transform (+0x38, game/UnkXformNode.h) and its
-// slot 0x118 (with mode 2), then sets its +0x3c0. Names and layouts are placeholders.
+// slot 0x118 (with mode 2), then sets its +0x3c0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -1,4 +1,5 @@
 // Destructor of a string id followed by an array of string ids (four copies).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/UnkTwoStepStrId.h"

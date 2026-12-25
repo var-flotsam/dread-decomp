@@ -1,6 +1,7 @@
 // CPickableItemComponent's static initialiser (unit 1493): the unit header, the component's id, its
 // "Unveiled" and "PickedUp" properties, its registration, the ids the game manager lists the items
-// under, three names and two sets of lists. Names and layouts are placeholders.
+// under, three names and two sets of lists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkStrIdRegistry.h"

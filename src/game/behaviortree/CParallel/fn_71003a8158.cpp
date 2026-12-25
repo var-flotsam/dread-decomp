@@ -1,6 +1,7 @@
 // behaviortree::CParallel's unit: the node's abort. With children still running (+0x70) and none pending
 // yet (+0xe0), the running children the tree drops (fn_71003aad48) are removed and those it keeps are
-// counted as pending; the node then waits (4, its state 7) or is done (7). Names and layouts are placeholders.
+// counted as pending; the node then waits (4, its state 7) or is done (7).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBehaviorTree.h"
 #include "types.h"

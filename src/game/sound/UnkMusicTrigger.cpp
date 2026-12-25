@@ -1,6 +1,7 @@
 // An unidentified polymorphic base (vtable unk_7101cb5030) naming a music entry: its unit
 // constructs it, destroys it (fn_71011867d4) and passes the name to the music manager's
 // singleton (fn_71011867ec, which then runs an optional callback). Seven classes build on it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkTU2725.h"
 #include "game/UnkTU57.h"

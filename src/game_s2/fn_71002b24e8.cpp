@@ -1,4 +1,5 @@
 // Node routine that calls fn_71002b2558 and releases the string id at +0x0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

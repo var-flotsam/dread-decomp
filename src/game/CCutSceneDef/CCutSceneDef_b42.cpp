@@ -2,7 +2,7 @@
 // (base::global::CRntVector's layout) of 0x40-byte elements, through the unit's out-of-line Reserve
 // (fn_7100c8b758) and push-back (fn_7100c8b894); the assignment destroys the old elements one by one
 // (fn_7100c8a490) first. The shape of fn_71010012d4 (src/game/GUI/CMissionLog/fn_7100b5bfdc.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkElem40Array_b42a3.h"
 #include "game/UnkElem40_b42a3.h"

@@ -1,5 +1,6 @@
 // Unit 36 of tools/tu_map.py: a state handler of the NFP worker's machine. Once the worker's event fired it
-// picks the next state and result code from the request's word at +0x2e4. Names and layouts are placeholders.
+// picks the next state and result code from the request's word at +0x2e4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "../../../src/base/UnkUnit36/UnkUnit36_Nfp.h"

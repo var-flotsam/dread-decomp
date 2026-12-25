@@ -1,7 +1,7 @@
 // UnkTU285 (tools/tu_map.py unit 285): sets a scene item's flag at 0xf9. When it changes, the item's
 // target (+0x108) is moved to the item's translation when turned on, the owner is told (as
-// fn_71001f3224 does), and the object at the target's +0x78 is enabled or notified. Names and layouts
-// are placeholders.
+// fn_71001f3224 does), and the object at the target's +0x78 is enabled or notified.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkTU211.h"
 #include "game/UnkTU248.h"

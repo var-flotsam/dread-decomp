@@ -1,7 +1,7 @@
 // In the CDroppableMissileComponent unit: tops up an item in the inventory of `owner` (+0x270):
 // the current amount of the item at +0xb8 plus 5, capped by the item at +0xa8 and never below
-// zero, through fn_7101142a28 (as lua_bind::GainAllItemsAndPowerUps calls it). Names and layouts
-// are placeholders.
+// zero, through fn_7101142a28 (as lua_bind::GainAllItemsAndPowerUps calls it).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 

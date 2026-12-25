@@ -1,5 +1,6 @@
 // UnkTU180: copies up to `count` words of `data` into a sub-range of one uniform block's current frame
-// buffer, marking the block, its table and the global flag changed. Names and layouts are placeholders.
+// buffer, marking the block, its table and the global flag changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU172.h"
 #include "game/UnkTU180.h"
 #include "types.h"

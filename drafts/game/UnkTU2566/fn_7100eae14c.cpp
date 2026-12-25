@@ -1,6 +1,7 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py): the copy constructor of the reflected keyed
 // array of 0x118-byte records by u32 key: takes the other's settings, reserves its count (fn_7100eae334), copies
-// each record and then the keys. Names and layouts are placeholders.
+// each record and then the keys.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

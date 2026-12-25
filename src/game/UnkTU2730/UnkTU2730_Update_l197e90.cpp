@@ -1,6 +1,6 @@
 // Unit 2730 (tools/tu_map.py): the cutscene manager's step: copies the current camera's position, direction
-// and field of view, steps the player at +0x58, then runs the tracked targets twice. Names and layouts are
-// placeholders.
+// and field of view, steps the player at +0x58, then runs the tracked targets twice.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"

@@ -1,6 +1,7 @@
 // Unit 2565: raises (or, forced, sets) the kind of the minimap cells a visitor accepts among those its rectangle
 // covers, notes when they were visited and revealed, marks them and their neighbours, and stores the changed rows.
-// Lists every covered cell when asked; returns how many it listed. Names and layouts are placeholders.
+// Lists every covered cell when asked; returns how many it listed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMinimapRect.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2565.h"

@@ -1,7 +1,8 @@
 // base::snd::CSoundSystemATK::CTunableSoundSystemATK's unit (tools/tu_map.py): the destructor of an
 // object holding mutexes, three locked lists (a base with one mutex, extended by two more) and a
 // list with only the base, and a system event at +0x90 destroyed when it was set up. The vtables
-// are the original's (reached through the GOT). Names and layouts are placeholders.
+// are the original's (reached through the GOT).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
 #include "types.h"

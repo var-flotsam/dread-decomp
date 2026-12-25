@@ -1,8 +1,8 @@
 // CCharacterMovement unit (tools/tu_map.py, reflection hint). fn_7100977bec: how far the shape's
 // bounds reach below its origin: the shape comes from +0x3c0, else +0x3b8, else the owner's virtual
 // slot 0x2a8 (none: 0); its collider (+0x158) gives a 3D box (slot 0x28, with the collider's data at
-// +0x8), projected to 2D with fn_710007b430; the result is 0 minus the 2D minimum's y. Names and
-// layouts are placeholders.
+// +0x8), projected to 2D with fn_710007b430; the result is 0 minus the 2D minimum's y.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "types.h"

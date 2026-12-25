@@ -2,6 +2,7 @@
 // passes it on to every child (virtual slot 0x48), the children array (+0x30, count +0x38) re-read after each
 // call. fn_710039672c does the same for the entity at +0x18 (CBehavior::entity) and slot 0x50. The views'
 // other names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 class CEntity;

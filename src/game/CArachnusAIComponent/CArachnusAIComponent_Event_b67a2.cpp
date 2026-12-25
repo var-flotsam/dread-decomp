@@ -1,7 +1,8 @@
 // CArachnusAIComponent unit (tools/tu_map.py, the name from reflection): an event result. The base handler's
 // (fn_7101105e44) when non-zero; else 2 when the event's flags (+0xb4) have none of bits 1-3; else, with the
 // owner's (+0x30) collision container (+0x2a0), 2 when the id it maps the event's +0x60 to is the one at
-// 0x71726bca40, otherwise 0. Names and layouts are placeholders.
+// 0x71726bca40, otherwise 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkTU2702.h"

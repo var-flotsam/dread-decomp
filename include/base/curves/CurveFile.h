@@ -11,6 +11,7 @@
 //   fn_7100c79a80.cpp) evaluate every curve at one value, through the resource a record keeps at its +0x58
 //   (set by fn_7100c7ab58);
 // - CScorpiusAIComponent's fn_7100695900 evaluates the first curve and, when there are at least two, the second.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "types.h"
 

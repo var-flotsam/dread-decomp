@@ -1,5 +1,6 @@
 // Unit 2545 of tools/tu_map.py: a timer panel (see UnkTU2545_Counter_ovb0232.cpp): its time text and hiding
-// its children, and its per-frame input poll. Names and layouts are placeholders.
+// its children, and its per-frame input poll.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 #include <new>
 

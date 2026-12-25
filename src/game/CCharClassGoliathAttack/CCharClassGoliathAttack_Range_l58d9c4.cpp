@@ -1,6 +1,7 @@
 // CCharClassGoliathAttack unit: fn_710058d9c4, a distance the attack wants to keep from its target.
 // Zero unless the actor's AI component is a CGoliathAIComponent with a value; the attack's own
-// distance (or the tunable's fallback) bounds the result. Names and layouts are placeholders.
+// distance (or the tunable's fallback) bounds the result.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassGoliathAttack.h"

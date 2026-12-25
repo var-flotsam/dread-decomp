@@ -1,6 +1,7 @@
 // behaviortree::CComputeTargetPositionAction: drops a probe straight down from the target onto the navigation
 // mesh and stores the floor point it hits (or a point 200 units to one side) under the name at +0x30; without a
-// hit, reports whether a non-zero position is stored there already. Names and layouts are placeholders.
+// hit, reports whether a non-zero position is stored there already.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

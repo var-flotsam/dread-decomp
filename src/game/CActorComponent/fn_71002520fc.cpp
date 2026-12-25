@@ -6,6 +6,7 @@
 // themselves are kept.
 // Also the tables' Begin and End, which point an iterator value at the first key and value or
 // one past the last.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkKeyedStrIds.h"

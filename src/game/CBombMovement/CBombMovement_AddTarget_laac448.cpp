@@ -1,6 +1,7 @@
 // CBombMovement's unit (tools/tu_map.py unit 1610): adds a target to a 32-entry list, one entry per owner: a
 // listed owner's entry is replaced when the target lies nearer to the list's point, else skipped. Results: 1 added
-// or replaced, 2 full, 3 added and now full, or the guarded "skip". Names and layouts are placeholders.
+// or replaced, 2 full, 3 added and now full, or the guarded "skip".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

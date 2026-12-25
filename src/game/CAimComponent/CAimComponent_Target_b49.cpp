@@ -1,7 +1,8 @@
 // CAimComponent (tools/tu_map.py): the point to aim at on `actor` (zero without one): its translation,
 // replaced by the position of its collision object named by its AI's (+0x240, +0x10; a
 // CCharClassAIComponent) aim name (+0x150), or, when it has none, of the object named
-// g_unk_71726b16e0 in the component's own target (+0x5c8, +0x10). Names and layouts are placeholders.
+// g_unk_71726b16e0 in the component's own target (+0x5c8, +0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

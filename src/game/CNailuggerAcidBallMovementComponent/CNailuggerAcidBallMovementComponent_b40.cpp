@@ -1,7 +1,8 @@
 // CNailuggerAcidBallMovementComponent unit (tools/tu_map.py unit 943): the constructor (fn_71006263dc).
 // The projectile movement's base constructor (fn_7100ac2c5c), the vtable, then two empty string ids at
 // +0x5e0 and +0x5e8 (cleared, then pointed at the pool's empty string, creating the pool first when there
-// is none). Names and layouts are placeholders.
+// is none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CProjectileMovement.h"
 #include "types.h"

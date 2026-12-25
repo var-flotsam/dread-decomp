@@ -1,6 +1,6 @@
 // Copy constructors and assignments of a 0x24-byte record in CEnvironmentData::SFogTransition's unit
-// (two identical copies of each): a word, then 28 bytes copied as raw bytes. Names and layouts are
-// placeholders.
+// (two identical copies of each): a word, then 28 bytes copied as raw bytes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkFogRecord_0x24 {

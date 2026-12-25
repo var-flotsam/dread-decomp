@@ -1,8 +1,8 @@
 // In CFrozenComponent's unit (unit 1260 of tools/tu_map.py, the name from reflection): whether the
 // component counts as frozen. Its state is the word at +0x10 of the object at +0x238 (5 without
 // one): states 2 and 3 count, and state 4 does unless the owner's animation (the owner at +0x30,
-// its animation component at +0x220) is playing a CCharClassIgnoreRecoveryFrozenTrack. Names and
-// layouts are placeholders.
+// its animation component at +0x220) is playing a CCharClassIgnoreRecoveryFrozenTrack.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkAnimationComponent.h"

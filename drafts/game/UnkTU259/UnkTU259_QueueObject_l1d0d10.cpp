@@ -1,5 +1,6 @@
 // Unit 259 (the graphics system): queues the draw entries of one scene object, by the kind of object it is,
-// and sorts each entry into the pass lists its material asks for. Names and layouts are placeholders.
+// and sorts each entry into the pass lists its material asks for.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU258.h"
 #include "game/UnkTU259.h"

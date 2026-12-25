@@ -1,5 +1,6 @@
 // CGroundShockerAIComponent's unit (tools/tu_map.py): when fn_71005a514c accepts the target's +0x98,
-// the target's id (+0xb8) is set to g_unk_71726e88f8 (CStrId assignment). Names are placeholders.
+// the target's id (+0xb8) is set to g_unk_71726e88f8 (CStrId assignment).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
 

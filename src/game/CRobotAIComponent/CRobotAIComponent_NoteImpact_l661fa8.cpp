@@ -1,6 +1,6 @@
 // CRobotAIComponent's unit: after the base step, when the player lies in front of the owner, stores true under
-// "bImpacted" in the owner's blackboard section g_unk_71726fd2f8 unless the blackboard is locked. Names and layouts
-// are placeholders.
+// "bImpacted" in the owner's blackboard section g_unk_71726fd2f8 unless the blackboard is locked.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/ReflectedAttributes.h"

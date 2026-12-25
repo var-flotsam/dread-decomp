@@ -1,6 +1,7 @@
 // Update of a GUI screen that starts a new game when asked (flag at 0x2ac): unless
 // fn_7101053a98 vetoes it, the screen's GUI key is dropped and the script function
 // Init.CreateAndInitNewGame is called for the cave start point, then the request is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"

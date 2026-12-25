@@ -1,5 +1,6 @@
 // UnkTU1501 (CSamusMovement): whether a contact counts as a ledge, probing the contact's polygon
-// collection both ways along the wall. Names and layouts are placeholders.
+// collection both ways along the wall.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,7 +1,7 @@
 // Unit 1102 (hint CXParasiteAIComponent): state 7 of the X parasite, its flight into the target. For three
 // quarters of a second it moves the owner to the point the dropped-item manager gives, shrinks its model, starts
-// the timelines of the current binding on both actors, and turns or fades the model by the distance left. Names
-// and layouts are placeholders.
+// the timelines of the current binding on both actors, and turns or fades the model by the distance left.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CName.h"

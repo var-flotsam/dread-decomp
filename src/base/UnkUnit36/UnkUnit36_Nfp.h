@@ -1,6 +1,7 @@
 // Unit 36 of tools/tu_map.py (the NFP worker): the globals its state handlers share. The state
 // machine g_unk_7101a19948 is declared as UnkUnit36_State.cpp declares it (an identical copy of its
-// head); UnkUnit36Machine is a wider view of the same words. Names and layouts are placeholders.
+// head); UnkUnit36Machine is a wider view of the same words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #pragma once
 
 #include <nn/os.h>

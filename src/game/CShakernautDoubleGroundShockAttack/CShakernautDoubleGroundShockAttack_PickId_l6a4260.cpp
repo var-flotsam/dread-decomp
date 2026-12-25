@@ -1,7 +1,8 @@
 // CShakernautDoubleGroundShockAttack's unit: picks the id of the next animation. While the owner's
 // usual track kind plays the id g_unk_7172705848, one of two ids by whether the AI component's
 // facing points along +x; otherwise the id of the CCharClassShakernautInitAttackTrack record now
-// playing, or the empty id. Names and layouts are placeholders.
+// playing, or the empty id.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CShakernautDoubleGroundShockAttack.h"
 #include "base/reflection/UnkClassGetters.h"

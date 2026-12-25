@@ -1,5 +1,6 @@
 // CCharClassBaseTriggerComponent unit (tools/tu_map.py unit 1562): collects what touches the trigger. Without the
-// world flag only the player is tested; with it, every entity of the scene. Names and layouts are placeholders.
+// world flag only the player is tested; with it, every entity of the scene.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

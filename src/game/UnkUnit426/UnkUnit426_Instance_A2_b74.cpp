@@ -2,7 +2,8 @@
 // destroys; the global is the resource manager fn_7100b2de48 loads through). Creates it on first use (0x98 bytes:
 // the first base's vtable, the second base at +0x8 with its member at +0x10 (fn_71002f75ac) and a cleared
 // word, then the final vtables, the cleared buffer pair at +0x68, +0x78, growth 10 / flags 14, the default
-// allocator and an empty resource), then hands it to fn_71002f66c8. Names and layouts are placeholders.
+// allocator and an empty resource), then hands it to fn_71002f66c8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU426.h"
 #include "types.h"

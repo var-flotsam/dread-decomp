@@ -1,7 +1,7 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): fn_71008d1604 runs the item life
 // setup, hands the game manager's blackboard to the door (vtable slot 0x140), attaches each of its two linked
-// entities' shield or demolition block list to the door, then refreshes its state. Names and layouts are
-// placeholders.
+// entities' shield or demolition block list to the door, then refreshes its state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

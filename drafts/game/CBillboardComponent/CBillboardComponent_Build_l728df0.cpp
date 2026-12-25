@@ -2,7 +2,7 @@
 // names a first image and has counts, it allocates the groups, gives each one a circle collider in the owner's
 // collision component (with the component's three callbacks), joined in one collider group, lists the
 // owner with the scene's billboard owners and asks the billboard manager for the billboards of both images.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include <new>

@@ -1,6 +1,6 @@
 // Unit 1246 (CEvacuationCountDown's): finds the escape composition under the in-game menu, or loads and
 // sets it up and adds it to the menu, keeps a weak reference to it at +0x80 and sends it "OnHide".
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,6 +1,7 @@
 // CRodotukSuckAttack unit: sets the attack's state. State 3 stops a pending player-info effect and runs
 // the attack's reset; state 1 clears the effect flag and a counter; state 0 sends the owner's animation
-// (+0x220) a request chosen by the CRodotukAIComponent's mode. Names and layouts are placeholders.
+// (+0x220) a request chosen by the CRodotukAIComponent's mode.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

@@ -1,6 +1,7 @@
 // Unit 259 (the graphics system's unit): submits a run of model instances for drawing. Instances that
 // share a model are grouped; each part of the model goes as one draw entry per instance into the
-// list its material picks, or as one instanced batch. Names and layouts are placeholders.
+// list its material picks, or as one instanced batch.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU259.h"
 #include "types.h"
 

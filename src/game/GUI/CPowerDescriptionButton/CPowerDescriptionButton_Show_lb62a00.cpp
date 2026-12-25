@@ -1,6 +1,7 @@
 // GUI::CPowerDescriptionButton's unit (tools/tu_map.py unit 1710): shows the button's power on the
 // in-game menu's power description composition: its two texts on the composition's labels, the
-// music chosen by the power's id, then the composition itself. Names and layouts are placeholders.
+// music chosen by the power's id, then the composition itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

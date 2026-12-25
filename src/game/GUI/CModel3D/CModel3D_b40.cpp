@@ -1,6 +1,7 @@
 // GUI::CModel3D unit (tools/tu_map.py, the name from reflection): a reflected setter of the string
 // id at +0x1a0 of the object at 8. A non-empty id that differs clears the word at +0x198, is stored
-// and runs the virtual at 0x88. Returns the empty value. Names are placeholders.
+// and runs the virtual at 0x88. Returns the empty value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"

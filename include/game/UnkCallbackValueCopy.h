@@ -3,6 +3,7 @@
 // Copy-constructs the (index, element) value of an iterator over an array of callback sets
 // (fn_710090c7dc, fn_7100a3b0c4, fn_7100a94e9c and fn_7101113b40, one per array type). The copy owns
 // its pair whether the other value owns one or refers to the array's.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

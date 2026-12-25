@@ -1,6 +1,7 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): a constructor of a small message:
 // its vtable, a default ActionInsertRequest (no action, the default time and start, the all-flags mask),
-// a kind of 3 and cleared words. Names and layouts are placeholders.
+// a kind of 3 and cleared words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../game_s2/UnkSpitSend.h"

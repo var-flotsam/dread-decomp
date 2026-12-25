@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAcidBlobDef_ovb0135.h"
 #include "game/UnkAcidBlobOwner_ovb0135.h"
 #include "game/UnkAcidBlobTarget_ovb0135.h"

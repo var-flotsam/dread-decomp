@@ -1,7 +1,7 @@
 // Unit 1493 (CPickableItemComponent): records that the item was picked up: stores the flag in the current
 // scenario's section, counts the pickup per scenario and in total, and when the scenario's tanks are all
 // found and its archive is locked, flags the new-item pop-up and adds the scenario to the profile's list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_5821e4/UnkStaticInit.h"

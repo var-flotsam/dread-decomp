@@ -1,6 +1,7 @@
 // base::reflection's unit: the move constructor of the 0xc8-byte value of the reflected fixed arrays: an empty
 // value (as fn_710025b068 builds it), into which every record of the other's id map and every node of the
-// other's node map are then moved (as fn_710025b7f4 does). Names and layouts are placeholders.
+// other's node map are then moved (as fn_710025b7f4 does).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneHelpers.h"

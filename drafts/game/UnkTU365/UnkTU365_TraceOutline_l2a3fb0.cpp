@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator area): walks outline segments from one end of an edge to the
 // other, following the edges the step function hands back, and collects the corners into an outline.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"

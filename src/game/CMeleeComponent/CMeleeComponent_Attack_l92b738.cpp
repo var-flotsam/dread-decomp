@@ -1,7 +1,7 @@
 // CMeleeComponent unit: clears the pending flag (+0x90) and resets the owner's collision container, then,
 // when the hit has a linked actor, picks the collider to attack with (the hit's own when its flags have
 // 0x100, else the container's by mask or by two table names), builds a request and passes it on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CMeleeComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"

@@ -3,6 +3,7 @@
 // from a given file. Names and layouts are placeholders; the records
 // are the ones src/game/CRumbleComponent.cpp fills (UnkRumbleRecord there), seen here with their
 // default values and the two string ids released in two steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

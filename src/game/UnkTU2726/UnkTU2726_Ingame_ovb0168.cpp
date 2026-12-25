@@ -1,6 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's set-up, leave and quit steps, its quit prompt, its
 // highlight, and the helpers beside them (saved rumble setting, GUI packs, whether the menu may open, adding an
-// object to the GUI root), with the unit's statics they share. Names and layouts are placeholders.
+// object to the GUI root), with the unit's statics they share.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s7/PropertyBagS7.h"

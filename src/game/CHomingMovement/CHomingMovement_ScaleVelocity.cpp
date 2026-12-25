@@ -1,5 +1,6 @@
 // CHomingMovement unit: scales the direction at +0x40 by a speed from the tunable at +0x5f8 into the
-// velocity at +0x4b8, then hands over to fn_7100ac41e0. Names and layouts are placeholders.
+// velocity at +0x4b8, then hands over to fn_7100ac41e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkHomingTunable {

@@ -1,5 +1,5 @@
 // Unit 302: the mean squared distance from a point of the positions of a range of 0x40-byte view boxes, growing the box array on demand.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"

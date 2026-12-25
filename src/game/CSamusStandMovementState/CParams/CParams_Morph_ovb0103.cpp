@@ -1,8 +1,8 @@
 // CSamusStandMovementState::CParams' unit (tools/tu_map.py): whether standing turns into the morph ball
 // (fn_71009b45a8: the inventory holds ITEM_MORPH_BALL and fn_71009b49dc or fn_71009b4b50 allows it; the kind
 // from fn_71009b4de0) and the transition it drives (fn_71009b4490), plus the reposition step (fn_71009b3bfc)
-// that moves the target by the remaining offset, spread over the reposition track when one plays. Names and
-// layouts are placeholders.
+// that moves the target by the remaining offset, spread over the reposition track when one plays.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/math/Matrix44.h"
 #include "game/CInventoryComponent.h"

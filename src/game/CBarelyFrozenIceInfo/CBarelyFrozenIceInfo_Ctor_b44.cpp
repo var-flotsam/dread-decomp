@@ -1,7 +1,8 @@
 // CBarelyFrozenIceInfo (tools/tu_map.py; the name from reflection): the constructor. The base
 // constructor fn_71007ee4c8, the vtable, cleared fields, two copies of the empty string id
 // (base::global::CStrId::Empty()) at +0xb0 and +0xb8, an empty array at +0xc8 (capacity 10, flags 0xf, the
-// default allocator), then the vtable's slot at +0x18 on itself. Names and layout are placeholders.
+// default allocator), then the vtable's slot at +0x18 on itself.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBarelyFrozenIceInfo.h"

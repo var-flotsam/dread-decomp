@@ -1,7 +1,7 @@
 // CSegmentLightComponent's unit (tools/tu_map.py): after the base update, hands the owner's position to the
 // component (its virtual at +0x168) when it moved by more than 0.001, and when the owner's angles moved by as
-// much, points the light's segment along x rotated by them, keeping its length (at least 1). Names and
-// layouts are placeholders.
+// much, points the light's segment along x rotated by them, keeping its length (at least 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CComponent.h"
 #include "game/UnkTU251.h"

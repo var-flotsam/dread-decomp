@@ -1,6 +1,7 @@
 // CCharClassEmmyValveComponent unit (tools/tu_map.py, unit 1212): fn_71007b26bc caches the owner's two valve
 // collision objects and animation component, starts the valve's animation for its current state and then
-// restores the valve from the game manager's blackboard. Names and layouts are placeholders.
+// restores the valve from the game manager's blackboard.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkActionSend.h"
 #include "game/CAnimationComponent.h"

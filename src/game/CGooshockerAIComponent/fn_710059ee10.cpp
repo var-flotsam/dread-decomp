@@ -1,7 +1,8 @@
 // CGooshockerAIComponent unit (tools/tu_map.py unit 854): on a hit (any of the flags 0x20e of the
 // info's +0xb4) while the owner's attack (+0x278) is active and its movement (+0x218) is in state 3,
 // sets a pending move and sends the owner away from its target (fn_710059b0c0 with the normalised
-// direction). Names and layouts are placeholders.
+// direction).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

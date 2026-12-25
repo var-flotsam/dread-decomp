@@ -1,7 +1,8 @@
 // Equality of two reflected values holding an id and a list of 64-bit ids, each member inline or
 // (mode 2) through a pointer. Used as a type descriptor's compare (fn_71004a84c8, in
 // class_descriptors_00.cpp, matched by hand stream 2); these are its two identical copies for
-// other types. Names are placeholders.
+// other types.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkIdVec.h"
 #include "types.h"
 

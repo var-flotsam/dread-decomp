@@ -1,7 +1,7 @@
 // Unit 2702 (CAIComponent): when the component allows it (its virtual at +0x440 and its settings' flag) and the
 // owner's navigation follows a target of kind 2 or 4, sets the component's flag, switches the owner's animation
-// channels and hands the navigation a request of that kind. Undone by fn_71011113d8. Names and layouts are
-// placeholders.
+// channels and hands the navigation a request of that kind. Undone by fn_71011113d8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
 #include "base/CountedRef.h"

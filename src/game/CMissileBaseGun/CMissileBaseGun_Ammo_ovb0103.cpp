@@ -2,7 +2,8 @@
 // the owner's inventory, telling the HUD "OnMissileEmpty" when none is left, and passes the gun's value
 // (vf_0x1e0) on to +0x18a0; fn_710084eb44 is whether the gun can fire: not while the current ability is in
 // state 6 below full charge (+0x3d8), only with ammunition, when fn_7100835a14 holds and the sub-area GUI cache
-// counts the gun's name (+0x10). Names and layouts are placeholders.
+// counts the gun's name (+0x10).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBombGun.h"
 #include "game/CGun.h"
 #include "game/CInventoryComponent.h"

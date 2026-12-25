@@ -1,7 +1,8 @@
 // CHearingSensor unit (unit 2580 of tools/tu_map.py): growing the sensor's array of 0x18-byte holders (a
 // word and a counted shared object, as fn_7100f03818 destroys them): each holder is copied into the new
 // storage (base vtable g_unk_7101caa330, then the holder's g_unk_7101caa308) and the old one destroyed through
-// its vtable. Names and layouts are placeholders.
+// its vtable.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

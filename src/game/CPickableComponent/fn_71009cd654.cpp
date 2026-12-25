@@ -1,5 +1,6 @@
 // CPickableComponent's unit (tools/tu_map.py unit 1492): starts the pickable's ammo loop sound unless
-// it is already playing. Names and layouts are placeholders.
+// it is already playing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2523.h"

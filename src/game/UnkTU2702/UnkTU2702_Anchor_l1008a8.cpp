@@ -1,6 +1,7 @@
 // Unit 2702 (hint CAIComponent): the point others aim at: the owner's position, the one its linked component
 // keeps when asked for, or, when the settings or a CCharClassUseDCCenterTrack say so, the point the owner's
-// component at +0x228 gives for the id table's key at +0xd60. Names and layouts are placeholders.
+// component at +0x228 gives for the id table's key at +0xd60.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"

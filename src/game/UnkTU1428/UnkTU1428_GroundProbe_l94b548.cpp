@@ -3,7 +3,8 @@
 // probes from the owner's position along the stored direction (+0x198 while the handle at +0x178 is
 // alive, else down) with fn_7100977e50. A hit the base handler (fn_71010d9638) does not take is kept
 // (slot 0x218) with +0x2540 telling whether it has no target; otherwise +0x2540 is set, the base
-// contact (fn_710097a664) gets an empty hit and fn_710093ed64 runs. Names and layouts are placeholders.
+// contact (fn_710097a664) gets an empty hit and fn_710093ed64 runs.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2689.h"

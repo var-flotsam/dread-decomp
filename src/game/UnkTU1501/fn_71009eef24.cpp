@@ -1,6 +1,7 @@
 // Unit 1501 (CSamusMovement area): fn_71009eef24 gives the signed angle, in units of 0.4636476 rad,
 // between the owner's facing (the transform's third column, in the xy plane) and the direction from
-// `from` to `to`, or 0 when either has about no x. Names and layouts are placeholders.
+// `from` to `to`, or 0 when either has about no x.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

@@ -2,7 +2,8 @@
 // vtables, the link at +0xd0 taken out of its list (fn_71002aeb9c) and its two words cleared, the
 // string-id table at +0xa8 reset and freed, the string id at +0xa0 released, the callback list at +0x48
 // (its counted reference dropped, its callbacks destroyed), then the component's base destructor
-// (fn_71010c4194). Names and layouts are placeholders.
+// (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

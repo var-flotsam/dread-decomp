@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): draws the Emmy's fading diamond marker. Advances
 // its timer by dt up to two seconds, rebuilds the diamond's vertices, colours and indices into the
 // other of two draw slots, places it 20 units below its position, scales it in and switches it on.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"

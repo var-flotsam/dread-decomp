@@ -1,6 +1,6 @@
 // Unit 1686: passes a GUI event to a Lua handler. Pushes the event's display object, calls the
 // handler with the event's name and property bag, and marks the event handled on success.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

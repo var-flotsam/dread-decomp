@@ -1,6 +1,7 @@
 // nn::atk unit: copies a voice's output parameters into its current set (a non-negative level, a mode, the
 // values only that mode uses and four common values), marking the voice dirty (bit 3) for each value that
-// changes. Names and layouts are placeholders.
+// changes.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkOutputParams_l22d8d8 {

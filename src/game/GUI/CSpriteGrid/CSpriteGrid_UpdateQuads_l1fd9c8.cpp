@@ -1,5 +1,6 @@
 // GUI::CSpriteGrid (unit 2757): pushes the grid's cell size, tint, texture rectangle (mirrored when asked)
-// and column and row counts to its sprite node's renderer. Names and layouts are placeholders.
+// and column and row counts to its sprite node's renderer.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkGuiDisplayObject.h"

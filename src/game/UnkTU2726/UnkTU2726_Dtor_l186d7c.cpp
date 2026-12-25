@@ -1,6 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's destructor. It unregisters the two
 // render items the menu put on layer 2, unmounts its packs, drops its handles, empties its three arrays and
-// its callback, and destroys its strings before the music trigger base. Names and layouts are placeholders.
+// its callback, and destroys its strings before the music trigger base.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

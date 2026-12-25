@@ -1,5 +1,6 @@
 // Unit 665 (CChozoCommanderAIComponent's neighbours): calls a bound handler with a copy of a message
-// (a word, a string id and a list of string ids) passed by value. Names and layouts are placeholders.
+// (a word, a string id and a list of string ids) passed by value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkPooledStrId.h"

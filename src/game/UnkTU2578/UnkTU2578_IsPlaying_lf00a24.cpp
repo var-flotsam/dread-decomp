@@ -1,5 +1,5 @@
 // Unit 2578: the sound-id manager's test for whether the instance playing under an id has not finished yet.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkLinkedList.h"
 #include "game/UnkSoundIdListNode.h"
 #include "game/UnkSoundIdRef.h"

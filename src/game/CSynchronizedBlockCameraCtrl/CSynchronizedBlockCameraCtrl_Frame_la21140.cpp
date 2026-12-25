@@ -1,5 +1,6 @@
 // CSynchronizedBlockCameraCtrl unit: grows the player's box (widened by the margins behind and ahead of it)
-// to hold the block's bounds and derives the look-at offset and distance. Names and layouts are placeholders.
+// to hold the block's bounds and derives the look-at offset and distance.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

@@ -1,5 +1,6 @@
 // CAIAttackComponent unit: per-frame update. Counts down two timers, lets the component react to its attack and
-// forwards the time step to it unless the frozen owner's attack still holds. Names and layouts are placeholders.
+// forwards the time step to it unless the frozen owner's attack still holds.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
 #include "types.h"
 

@@ -2,7 +2,8 @@
 // copies, one per GUI composition unit), and the functions their vtables hold next to them: the
 // destructor (it stores the holder's vtable, then destroys the std::function), the deleting
 // destructor, and the clone of the callable the std::function wraps (a vtable and three words,
-// allocated with operator new). Each copy names its own vtables. Names and layouts are placeholders.
+// allocated with operator new). Each copy names its own vtables.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <functional>
 
 #include "types.h"

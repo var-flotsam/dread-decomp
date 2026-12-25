@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): the shinespark's flags for the energy wave. While the
 // sub-state (+0x6b0) is in mode 4 and the queried object's state (fn_7100c9e960) is 1 or 9, flags 1 and 2 are
-// set; otherwise none. Names and layouts are placeholders.
+// set; otherwise none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityLayout.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkEnergyWaveFlags_ovb22.h"

@@ -1,6 +1,7 @@
 // A unit whose only code is its static initialiser: the guarded initialiser of an inline variable
 // holding four angles in degrees (45, 135, 315, 225). Its guard and object are reached through the
 // GOT.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1094.h"
 #include "types.h"
 

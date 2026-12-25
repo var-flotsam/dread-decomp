@@ -1,7 +1,8 @@
 // CWideBeamGun's unit (tools/tu_map.py): firing a wide shot. Like the power beam, it starts at the owner's
 // position and goes along the animation bone's direction, but it probes the collision tree along three
 // parallel segments (centre and both sides) and fires one shot per side, flagged when the probe ends on
-// something solid. Names and layouts are placeholders.
+// something solid.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/UnkDestructors.h"
 #include "base/reflection/UnkClassGetters.h"

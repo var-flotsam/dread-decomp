@@ -1,6 +1,7 @@
 // Unit 2553 (CGameManager::CTunableGameManager): the save slot's summary line: the localized text of
 // "#GUI_MISC003", the play time as hh:mm:ss and the game progress in percent that the script's
-// Scenario.GetGameProgressPctInTable returns. Names and layouts are placeholders.
+// Scenario.GetGameProgressPctInTable returns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
 #include <algorithm>

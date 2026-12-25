@@ -1,6 +1,7 @@
 // Unit 109 (base::spatial::CPolygonCollection2D's): whether a point lies inside the collection's closed
 // polygons. A ray from the point towards (1, 1) is cut with every edge near it; the nearest crossing
-// decides, by which way that edge faces. Names and layouts are placeholders.
+// decides, by which way that edge faces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

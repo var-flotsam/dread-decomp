@@ -1,7 +1,8 @@
 // behaviortree::CSwitchBetweenAIModesAction's unit (tools/tu_map.py, unit 449): the node's destructor. Its vtable
 // (0x7101a24aa8), the listener at +0x98 (vtable 0x7101a22d48) unlinked from the watched object behind the
 // weak handle at +0xb0 and the handle released, the string ids at +0x70, +0x60, +0x58, +0x40, +0x38 and +0x30
-// released, then the base's destructor fn_7100393ea0. Names are placeholders.
+// released, then the base's destructor fn_7100393ea0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/behaviortree/CBaseAction.h"

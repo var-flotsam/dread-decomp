@@ -1,5 +1,6 @@
 // Unit 2666 (lua_bind): a script binding that asks the music manager to play a music file as a script
-// stream ("LuaStream"), with a direction flag and two values. Names and layouts are placeholders.
+// stream ("LuaStream"), with a direction flag and two values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCopyVec_b56.h"
 #include "base/global/CFilePathStrId.h"

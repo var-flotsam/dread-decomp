@@ -2,8 +2,8 @@
 // With the actor's AI component flagged (+0x15d8), the drop position is the player's position
 // (z from the target actor), moved to the drop component's node when it names one and the shape
 // has it, and handed on with the AI component's own position (+0x15dc); otherwise the item is
-// dropped through fn_71007c1fb0 unless the character class has the ignore track. Names and
-// layouts are placeholders.
+// dropped through fn_71007c1fb0 unless the character class has the ignore track.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"

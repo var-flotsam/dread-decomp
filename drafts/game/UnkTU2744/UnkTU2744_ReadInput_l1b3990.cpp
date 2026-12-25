@@ -1,6 +1,7 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root's input for the frame: the pointer hovers, presses, drags and
 // clicks objects, a touch clicks or cancels, and the queued button events and the two sticks are sent on to the
-// focused object as GUI events. Names and layouts are placeholders.
+// focused object as GUI events.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"

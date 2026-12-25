@@ -1,5 +1,5 @@
 // Unit 265: sets up and renders the shadowmap point light pass of a light owner.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU177.h"

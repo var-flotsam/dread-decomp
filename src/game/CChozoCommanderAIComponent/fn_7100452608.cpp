@@ -3,6 +3,7 @@
 // is 1 the handle at 0x15df0 first takes a new value and the state becomes 2. The answer is then
 // whether the object found for the handle has its byte at +0x212 other than 1 (true when there is
 // no such object).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkAnimationComponent.h"

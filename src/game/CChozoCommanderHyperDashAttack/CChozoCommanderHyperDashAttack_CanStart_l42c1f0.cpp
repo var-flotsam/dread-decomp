@@ -2,7 +2,7 @@
 // (fn_710042bb38) must hold; with a CChozoCommanderAIComponent, a target and its state (+0x1f0), and the
 // AI's flag at +0x15ed0 clear, the target's flag at +0xf9 must be clear, the AI's flag at +0x15ed1 set, and
 // the AI's distance (fn_71010fc68c) less the horizontal gap to the target at least the tunable's +0x100.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"

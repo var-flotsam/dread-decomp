@@ -1,7 +1,7 @@
 // game::logic::collision::CAABoxShape2D (unit 2511 of tools/tu_map.py, the name from reflection):
 // scales the box (+0xa8 min, +0xb0 max) by a 2D factor about its centre, then lets the shape
 // update (vtable slot 0x80). The factor is read as plain floats, so it is reread after each store.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBoxVec2.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CCreditsMode::CTunableCredits's unit (tools/tu_map.py unit 2724): scrolls the credits by whole pixels. Moves
 // each shown line and its shadow up, stops the scrolling when the last line reaches its place, and hides the
-// lines that left the screen, asking for the next one. Names and layouts are placeholders.
+// lines that left the screen, asking for the next one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "game/UnkGuiDisplayObject.h"

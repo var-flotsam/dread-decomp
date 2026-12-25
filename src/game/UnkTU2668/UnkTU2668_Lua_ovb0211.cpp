@@ -2,7 +2,8 @@
 // the scratch-array stack the script runs push (clearing it, a load wrapped in a scratch array, appending a word
 // to the top array), the console's line output (fn_710109d450 and its copy fn_710109d4f0), a name resolved into a
 // string with inline storage (fn_710109c6d0) and the Lua start-up that creates the state and the script manager
-// (fn_710109cc50). Names and layouts are placeholders.
+// (fn_710109cc50).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <stdarg.h>
 #include <stdio.h>

@@ -1,6 +1,7 @@
 // UnkTU1376 (the door unit; CDoorLifeComponent is a hint): when an armed door is idle and the player is at
 // least the configured distance away (in x and y), sends the door's animation the id table's slot 0xb08 and
-// moves the door's state machine to state 2. Names and layouts are placeholders.
+// moves the door's state machine to state 2.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "../../game_s2/UnkSpitSend.h"

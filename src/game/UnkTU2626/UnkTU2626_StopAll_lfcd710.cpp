@@ -1,5 +1,5 @@
 // UnkTU2626: stops every sound handle in the list that refers to a sound, then empties the list.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"

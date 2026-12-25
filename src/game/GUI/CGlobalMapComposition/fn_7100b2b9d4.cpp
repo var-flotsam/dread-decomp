@@ -1,4 +1,5 @@
 // Releases two string ids of an object, in the given order. Three objects.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "types.h"
 

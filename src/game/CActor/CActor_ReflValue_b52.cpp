@@ -1,7 +1,8 @@
 // Copy of fn_7100407018 (src/game/CCentralUnitAIComponent/CCentralUnitAIComponent_Value_b49.cpp) in
 // CActor's unit: reads the object behind the lazily resolved handle at +0x38 of the holder (source
 // +0x8, state +0x30) as a reflected value of the type fn_7100229688 describes, holding a counted
-// reference to it. Names and layouts are placeholders.
+// reference to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game_s2/WeakHandle.h"

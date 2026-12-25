@@ -1,6 +1,7 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): starts the scenario named at +0x4e8: shows
 // the loading screen with its localized name, quiets the previous one, loads its .bmssd file and runs the start-up
-// step after loading. Names and layouts are placeholders.
+// step after loading.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"

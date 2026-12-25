@@ -2,7 +2,7 @@
 // +0x14730 when it is a CCharClassObsydomithonAIComponent (null otherwise), registers the embedded
 // entry at +0x146c8 in the list at 0x161c (initialised from +0x510 of that object) and clamps the
 // angle at g_unk_71726f9404 to [0, 90]. Returns bit 0 of the base step's result.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CObsydomithonAIComponent.h"

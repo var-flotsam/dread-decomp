@@ -1,6 +1,7 @@
 // Getters of the 0x10-byte TAnimTreeLinkDef behind a collection iterator value, as a value of kind 2
 // (as in fn_7100c8e85c, src/game_aca57c/fn_7100ad4b54.cpp): the value is stored inline at 8, or
 // through the pointer there when the state after it is 2. fn_71002d9bdc, fn_71002d9e50.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkArgument.h"

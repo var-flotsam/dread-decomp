@@ -1,7 +1,8 @@
 // Unit 2734 (tools/tu_map.py; the sub-area GUI cache, game/UnkSubAreaGuiCache.h): marking entries by id
 // and sweeping the marked ones. The cache keeps its nodes in a hash table on the id (+0x10) and in a
 // list (+0x40); each node's entry (+0x8) names an actor definition the factory (g_unk_71726a0220)
-// resolves. Names and layouts are placeholders.
+// resolves.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "base/reflection/UnkReflValue.h"

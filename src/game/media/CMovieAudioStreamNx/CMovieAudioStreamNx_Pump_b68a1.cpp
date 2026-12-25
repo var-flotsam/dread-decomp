@@ -1,7 +1,8 @@
 // media::CMovieAudioStreamNx (unit 326): fn_710022162c, a worker loop: until the owner's state at
 // +0x1e4 reads 3 (acquire load), feeds the stream (fn_7100221d48) while it is stopping (+0xc28) and
 // bit 2 of its flags at +0x40 is clear, then calls fn_71000810b0 with the stream's word at +0xcc8
-// (a wait). Names and layouts are placeholders.
+// (a wait).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU58.h"
 #include "types.h"
 

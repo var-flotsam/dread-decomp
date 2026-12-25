@@ -1,6 +1,6 @@
 // Unit 2506: removes the entry stored under a string id from the collision manager's list at +0x8
 // (count, head, tail, allocator): releases and deletes the entry, then frees its node.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // The music volume overrides (sound::CMusicVolumeOverride::CTunableMusicVolumeOverride, the
 // tunable at g_tunable_music_volume_override; the class name comes from reflection) looked up by a music
 // stream's id: the switch is on the id's CRC-64. The strings of most stream paths aren't in the
-// binary; the comments name the ones that are. Field names are placeholders.
+// binary; the comments name the ones that are.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // The string behind an id; its CRC-64 is compared signed.

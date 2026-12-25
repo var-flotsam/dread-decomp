@@ -1,6 +1,6 @@
 // base::file::nx::CDeviceNX's unit (tools/tu_map.py unit 38): lists a directory of the device into a string
 // list (directories, files or both, as asked), descending `depth` levels; 1 when the directory does not open.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include <string.h>
 

@@ -1,5 +1,6 @@
 // Sorts a list of render entries into five pointer lists by entry type (the lists are emptied
 // first; null entries are skipped).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -7,6 +7,7 @@
 // base/input/UnkHidVibration.h) and
 // two hash maps. Only what the constructor fn_71000733e4 initialises is spelled out; names and
 // layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"

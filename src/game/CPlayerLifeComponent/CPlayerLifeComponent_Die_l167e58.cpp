@@ -1,6 +1,7 @@
 // CPlayerLifeComponent's unit (tools/tu_map.py unit 2716): the player's death. It ends what the player was doing, plays
 // the death action, runs the death scripts, opens the game over screen and reports to the board what the player died
-// against (an Emmy, a Central Unit, a boss or neither). Names and layouts are placeholders.
+// against (an Emmy, a Central Unit, a boss or neither).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

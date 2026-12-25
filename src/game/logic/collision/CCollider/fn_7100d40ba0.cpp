@@ -1,6 +1,7 @@
 // The reflected collection functions Begin, End and Erase of arrays of reference-counted pointers
 // (base::refl_Begin/refl_End; the iterator's cached value releases an owned pointer), and the
 // move constructor of an iterator value over a map of such pointers keyed by string ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"

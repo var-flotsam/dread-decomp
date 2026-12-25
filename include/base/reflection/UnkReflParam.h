@@ -1,7 +1,7 @@
 #pragma once
 
 // A reflected function's parameter list, returned in memory by fn_710009b050: each parameter's name and type.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CType.h"

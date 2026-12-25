@@ -1,5 +1,6 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): paces a smart link's motion against the distance left, or
-// sends the next action of the invalid zone track. Names and layouts are placeholders.
+// sends the next action of the invalid zone track.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/ActionInsertRequest.h"

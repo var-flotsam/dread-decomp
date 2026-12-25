@@ -1,7 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): turns the scene into the death scene. It moves the camera back,
 // ducks and mutes the sounds, plays the short death timeline, puts the death plane behind the player, makes the
 // mirror cube map entity and places it on the player, and fades the environment and the screen.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

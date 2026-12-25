@@ -1,6 +1,6 @@
 // behaviortree::CEmmyChaseAction's unit: when the owner's EMMI AI component accepts, sends its navigation object a
 // go-to-point request for the AI's chase point, with this action as the callback's context.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

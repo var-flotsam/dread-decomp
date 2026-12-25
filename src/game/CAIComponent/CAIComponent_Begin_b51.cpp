@@ -1,6 +1,7 @@
 // From unit 2702 of tools/tu_map.py (CAIComponent): starts something once: not while one is held at
 // +0x1148, nor while the object at +0x30's +0x278 reports busy (fn_7101136308); otherwise takes the
-// one vf_0x218 gives and clears the two flags after it. Names and layouts are placeholders.
+// one vf_0x218 gives and clears the two flags after it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttackComponent.h"
 #include "types.h"
 

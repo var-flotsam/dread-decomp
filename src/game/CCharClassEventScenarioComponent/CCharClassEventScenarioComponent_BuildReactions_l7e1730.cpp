@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent unit (tools/tu_map.py unit 1251): rebuilds the lists of actions the scenario
 // plays. For each linked actor the class's actions are sorted by their prefix (relax, relax2react, react,
-// react2relax) and those with the same ending are grouped. Names and layouts are placeholders.
+// react2relax) and those with the same ending are grouped.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/UnkDestructors.h"

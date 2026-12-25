@@ -1,5 +1,6 @@
 // Unit 2666 Lua binding: pushes a property bag holding four zeroed values ("LR", "LF", "RR", "RF")
-// as a table. Names and layouts are placeholders.
+// as a table.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/global/CRntVector.h"

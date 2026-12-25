@@ -1,5 +1,6 @@
 // Destructor of a plain object: frees the blocks at 0x60 and 0x58, then its members, an array of
 // words at 0x70 and a string id at 0x68. fn_710019e82c is a relative.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <new>
 

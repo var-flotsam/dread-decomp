@@ -7,6 +7,7 @@
 // estimate to the goal and its parent; its constructor, destructor and setters live in the node's
 // own unit (fn_71002871cc and after). This file holds the step that opens or improves a node
 // (fn_710028340c) and the cost update of a node from two points (fn_7100286298).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <new>
 

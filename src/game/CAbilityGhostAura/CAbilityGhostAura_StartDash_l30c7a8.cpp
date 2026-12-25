@@ -1,7 +1,7 @@
 // CAbilityGhostAura's unit: starts the dash along the recorded trail. When the owner plays an "ignore ghost aura"
 // track it only arms the retry delay; otherwise sets the dash's speed and blend, sends the dash action, turns the
 // owner, listens to its animation and asks the movement for the matching state.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"

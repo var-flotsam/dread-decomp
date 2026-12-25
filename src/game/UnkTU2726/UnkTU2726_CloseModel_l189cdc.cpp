@@ -1,6 +1,7 @@
 // UnkTU2726 (gui/scripts/msemenu_ingame.lua): closes the in-game menu's model (fn_7101189cdc): the team
 // manager's current actor stops showing its marker, the model at +0x2b0 goes back to the model manager
-// and the state at +0x260 is cleared. Names and layouts are placeholders.
+// and the state at +0x260 is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkModelManager.h"

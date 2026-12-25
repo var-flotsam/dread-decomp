@@ -5,7 +5,8 @@
 // Also the substring from `start` to `end` (-1: the end; note it copies `end - start` bytes, not
 // characters, then terminates at that many characters), and the append of `length` characters
 // (through a 16 KiB stack copy for short texts, else through a concatenated temporary assigned with
-// the vtable's slot 3). Names and layouts are placeholders.
+// the vtable's slot 3).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stddef.h>
 
 #include "base/global/CRntVector.h"

@@ -2,6 +2,7 @@
 // list of streams (+0x60, count at +0x68) and pass each media::CMovieStreamNx among them (its
 // part at +0x60) to fn_7100222cc8 with the list at +0x68 of their own object (flag set in the first, clear in
 // the second).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkMediaCollector.h"

@@ -2,7 +2,7 @@
 // counters at +0x9e0/+0x9e8 and the value at +0x3c of every entry of the list at +0xab0, clears the
 // five flags from +0xb04 when any is set, then registers the component's member at +0x40 with the
 // item list singleton (g_unk_7172729910, built on first use; src/game/UnkItemListSingleton.cpp).
-// Names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"

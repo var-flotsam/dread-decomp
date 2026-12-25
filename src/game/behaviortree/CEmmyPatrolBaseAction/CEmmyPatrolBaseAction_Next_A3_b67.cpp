@@ -1,7 +1,8 @@
 // behaviortree::CEmmyPatrolBaseAction unit (tools/tu_map.py unit 803): clears the flag at +0x11c; when
 // the owner's AI component is a CEmmyAIComponent with a patrol path (+0x14708), counts one more step
 // (+0xf0), empties the component's node list at +0x14728, and while the count is within the path's limit
-// (fn_71006fa894) moves on (fn_710051564c(self, 1)). Names and layouts are placeholders.
+// (fn_71006fa894) moves on (fn_710051564c(self, 1)).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"

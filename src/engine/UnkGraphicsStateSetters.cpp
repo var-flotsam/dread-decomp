@@ -2,6 +2,7 @@
 // neighbours src/game_lo/fn_710015a3e0.cpp and fn_710015a500.cpp are the same kind): each keeps
 // the current value in a global, and only when it changes marks the state dirty and passes the new
 // value to the NVN entry point that fn_71001587f0 loaded.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkGraphicsState.h"
 #include "game/UnkTU176.h"

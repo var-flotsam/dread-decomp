@@ -1,8 +1,8 @@
 // From unit 244 of tools/tu_map.py (0x71001b76ec-0x71001bb60c, no reflected class): a view
 // frustum's six planes (at +0x178 of the view object) tested against a bounding sphere. The sphere
 // remembers the plane that last rejected it and the test starts there, walking the planes in the
-// order a next-plane table gives. Names and layouts are placeholders.
-// Holds fn_71001bab30 and the frustum's update, fn_71001b83f8.
+// order a next-plane table gives. Holds fn_71001bab30 and the frustum's update, fn_71001b83f8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPlane.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkTU204.h"

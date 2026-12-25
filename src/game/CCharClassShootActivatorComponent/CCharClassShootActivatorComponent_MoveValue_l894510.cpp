@@ -1,6 +1,6 @@
 // CCharClassShootActivatorComponent unit: moves the (index, entry) pair an iterator value holds or
 // refers to into another, for an array of callback sets each with a string id.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"

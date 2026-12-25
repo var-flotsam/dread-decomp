@@ -1,5 +1,6 @@
 // The resource type's constructor (base/UnkResType.h): its name, a copy of each of its formats,
 // each format's extension when it has one, and every format's source extensions.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResFormatMembers.h"

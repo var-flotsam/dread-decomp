@@ -1,5 +1,5 @@
 // Unit 2564 (CMinimapDef hint): copy constructor of a keyed array of 0x18-byte id records.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

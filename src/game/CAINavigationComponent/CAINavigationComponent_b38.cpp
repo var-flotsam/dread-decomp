@@ -1,6 +1,7 @@
 // Navigation component handler: when the flags allow it and the current target value holds an
 // object of the expected class with its flag at +0x14 set, sends the navigation target a query
 // whose direction is the third column of the argument's matrix.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

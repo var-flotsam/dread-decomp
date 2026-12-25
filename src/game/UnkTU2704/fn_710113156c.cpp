@@ -1,6 +1,6 @@
 // CSpawnPointComponent unit (2704): erases the entry at the given index from the 0x40-byte entry array
 // (CRntVector::EraseAt): destroys it, moves the later entries down one place, destroying each moved-from one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 #include "game/CSpawnGroupComponent.h"

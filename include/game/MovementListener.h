@@ -5,6 +5,7 @@
 // original's object at 0x7101a2aef8). CAIAttackComponent_RefetchHandleAndRelink takes the owner's enemy
 // movement's weak handle (fn_71006f552c) and adds the registration to its list (fn_71010cb2f4); fn_71010cb2fc
 // takes it off.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct WeakHandle;

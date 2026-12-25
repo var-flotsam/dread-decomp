@@ -1,5 +1,5 @@
 // Unit 2668: formats a message and prints it to the console unless it starts with a newline.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cstdarg>
 
 #include "base/UnkFormat.h"

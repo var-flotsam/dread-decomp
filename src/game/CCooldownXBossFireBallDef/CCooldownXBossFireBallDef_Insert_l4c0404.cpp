@@ -1,6 +1,7 @@
 // CCooldownXBossFireBallDef's unit (tools/tu_map.py): copies an element into its array of 0x18-byte
 // polymorphic elements (base/global/CRntVector.h) at an index, shifting the later ones up one place
 // and growing the array first when it is full: CRntVector::InsertCopy written out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

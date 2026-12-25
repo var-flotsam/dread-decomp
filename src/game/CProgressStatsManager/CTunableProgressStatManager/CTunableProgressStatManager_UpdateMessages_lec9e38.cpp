@@ -1,6 +1,7 @@
 // Unit 2571 of tools/tu_map.py (CTunableProgressStatManager's): steps the list of messages of
 // src/game/UnkTU2571/UnkTU2571_Advance_lec9b60.cpp by `dt`: the background and the text fade in, the arrow blinks until
-// a button is pressed, both fade out, and the list goes on to its next entry. Names and layouts are placeholders.
+// a button is pressed, both fade out, and the list goes on to its next entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"

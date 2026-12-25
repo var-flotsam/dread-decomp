@@ -1,6 +1,7 @@
 // CScenario unit: fn_71011a2fd0 makes the scenario collider named by `id` the active one (weak reference
 // at +0x850), swapping it in the collision tracker and, if asked, recording its name in the game blackboard
-// under ScenarioActiveCollider. Names and layouts are placeholders.
+// under ScenarioActiveCollider.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"

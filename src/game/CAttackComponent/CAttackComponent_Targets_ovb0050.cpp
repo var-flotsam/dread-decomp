@@ -3,7 +3,8 @@
 // removed and takes it out of the added ones; otherwise it takes it out of the set. fn_710113831c
 // ends a walk: once the count is back to zero, the removed entries leave the set and the added ones
 // join it, and both records are emptied. Elements are read through the array's out-of-line accessor
-// fn_71011384e0. Names and layouts are placeholders.
+// fn_71011384e0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game/CAttackComponent.h"

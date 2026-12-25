@@ -5,7 +5,7 @@
 // passed as false by fn_71005a9eac). fn_71005a9eac resets the attack: turns it off, clears the
 // HECATHONPLANKTONFX child's intensity (fn_710080c9bc) unless +0x147c8 was set, removes the id
 // g_unk_710164a0b8 once (+0x147d3), and draws two delays from the tunable g_tunable_char_class_hecatho_ai_component's ranges.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"

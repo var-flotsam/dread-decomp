@@ -1,7 +1,7 @@
 // libc++ std::sort helpers instantiated for 0x48-byte entries holding two handles and 13 words,
 // sorted by the float at +0x38 in ascending order. The swaps are inlined in the game's copy despite
-// their size, so the entry has its own always-inline swap with std::swap's steps. Names and layouts
-// are placeholders.
+// their size, so the entry has its own always-inline swap with std::swap's steps.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "types.h"
 

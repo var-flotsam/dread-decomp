@@ -2,7 +2,8 @@
 // the base check (fn_7100857344), then the sub-area GUI cache's count for the bomb tweak track's id (or the
 // id table's id at +0x980 when the owner's animation has no such track), less the Kraid fight's count
 // (+0x149f0 of the Kraid AI the global behaviour-tree manager's actor reports), is above zero and the
-// inventory has ITEM_WEAPON_BOMB. Names and layouts are placeholders.
+// inventory has ITEM_WEAPON_BOMB.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

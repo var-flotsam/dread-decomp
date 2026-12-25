@@ -7,6 +7,7 @@
 // registration to the component's set at +0xf8 (fn_7100a2d4c8); the destructor (fn_710082dad4) takes it off that
 // set (fn_7100a2d4d0) while the component is alive and drops the handle's count. The component calls the callback
 // with each message about a timeline (kind 1 when it is over).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct WeakHandle;

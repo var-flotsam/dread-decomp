@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 // A 0x48-byte pool slot: an array of 12-byte entries, then bytes no source names yet.

@@ -6,6 +6,7 @@
 // (fn_7100ea585c, fn_7100e9b6ac). Names and layouts are placeholders; the owner is declared by
 // src/game/CMinimapManager.cpp as UnkMinimapOwner, so the layouts here carry their own names and
 // are cast to it at the call sites.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

@@ -1,6 +1,7 @@
 // Find the item with a given id in an array of pointers and forward it with two flags and an
 // argument to a handler, false without an item (as in fn_71001fd2ec, src/game_s1/fn_71001fcd4c.cpp):
 // fn_71001fd540 (handler fn_7100202d9c), fn_71001fd584 (fn_7100202dd4).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkItem_71001fd540 {

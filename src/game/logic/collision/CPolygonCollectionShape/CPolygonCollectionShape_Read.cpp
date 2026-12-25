@@ -2,7 +2,8 @@
 // reflection): reads the shape from a file. Two readers of the shape's other parts run first
 // (fn_7100d6c288, fn_7100d62ec0), then a flag byte says whether a bounding-box tree (+0xf0,
 // read by fn_710010ddc4) follows; last the shape refreshes itself (virtual slot 0x80). Returns
-// whether the tree read succeeded (true without one). Names and layouts are placeholders.
+// whether the tree read succeeded (true without one).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "game/UnkTU107.h"
 #include "game/logic/collision/CShape.h"

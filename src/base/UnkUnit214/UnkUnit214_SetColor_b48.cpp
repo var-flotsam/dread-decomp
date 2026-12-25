@@ -1,5 +1,6 @@
 // Unit 214 (tools/tu_map.py): sets the colour at +0xe0 (fn_7100030728, clamped) and keeps its
-// 8-bit form at +0x138 (each component times 255, truncated). Names and layouts are placeholders.
+// 8-bit form at +0x138 (each component times 255, truncated).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 
 using base::color::CColor4F;

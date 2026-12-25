@@ -2,8 +2,8 @@
 
 // One 0xa8-byte tile of a breakable tile group (CBreakableTileGroup's unit, 2213 of tools/tu_map.py), as far
 // as the hand-written sources know it: the group keeps an array of them at +0x48 (new[] with the count in
-// front). Its constructor (fn_7100c9db18) and destructor (fn_7100c9dd20) are out of line. Names and layouts
-// are placeholders.
+// front). Its constructor (fn_7100c9db18) and destructor (fn_7100c9dd20) are out of line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/UnkStaticStrId.h"
 #include "base/UnkStrIdPathPair.h"

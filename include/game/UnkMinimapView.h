@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU287.h"
 
 // The map's on-screen viewport: a node at 0x18 (fn_710020a5a0 scales it, fn_710020a4c4 places it), a

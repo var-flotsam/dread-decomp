@@ -2,7 +2,7 @@
 // (fn_71004e25a0), a pass over every group's members (fn_71004e10dc), the move along the target's
 // heading (fn_71004e2494), the members' colour fades (fn_71004e081c), the destructor (fn_71004e2630) and a
 // navigation-mesh probe (fn_71004e05d8).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"

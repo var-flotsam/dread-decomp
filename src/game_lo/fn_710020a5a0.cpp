@@ -1,5 +1,6 @@
 // Sets an object's 2D scale: stores the scale matrix built from it (z scale 1), the scale
 // itself twice, and two dirty flags.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"

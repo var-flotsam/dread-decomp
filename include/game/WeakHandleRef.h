@@ -4,6 +4,7 @@
 // weak handle, held by value. A copy starts null and takes the source's handle, counting it, only when there is
 // one (the copy constructor of CScorpiusMovingPoisonousGasAttack, fn_7100688f90, has it inline). What drops the
 // count when the owner goes is not part of this type here: the owners' destructors do it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct WeakHandle;

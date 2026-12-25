@@ -1,5 +1,6 @@
 #pragma once
 
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU54.h"
 
 // The object tracked: a position source with a virtual 0x188 that gives a position.

@@ -1,5 +1,6 @@
 // CPlaythrough's unit: its copy of the keyed-array equality (u64 values) a reflected collection slot
-// compares two arrays with (base/UnkKeyedVals.h). Names and layouts are placeholders.
+// compares two arrays with (base/UnkKeyedVals.h).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkKeyedVals.h"
 #include "types.h"
 

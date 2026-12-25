@@ -1,7 +1,8 @@
 // Unit 2640 of tools/tu_map.py: the end of an array of 0x18-byte elements led by a file path id,
 // next to its begin fn_7100ffc2c0 (src/base/reflection/UnkIdArrayBegin.cpp) and with its types: the
 // iterator past the last element, copied to the output unless it is the output and synced out of line
-// (fn_7100fefde0), the temporary's id released. Names are placeholders.
+// (fn_7100fefde0), the temporary's id released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntVector.h"

@@ -3,7 +3,8 @@
 // a string (+0x578), two callback lists (+0x5a8 and +0x5e8; vtable g_unk_7101a33fa0 over
 // g_unk_7101a20998), a listener (+0x628, vtable g_unk_7101a22d48) and a flag (+0x650); the constructor
 // ends with the post-construction virtual call (slot 3). The constructor sees the lists field by field,
-// the destructor as the shared list type. Names and layouts are placeholders.
+// the destructor as the shared list type.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"

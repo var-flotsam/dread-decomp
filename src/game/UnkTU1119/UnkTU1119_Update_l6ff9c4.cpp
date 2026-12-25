@@ -2,7 +2,7 @@
 // overrides (+0x12cb0) hold; while the override's followed object is active (and the owner's character
 // class is not one that ignores following a path) runs the path follow, otherwise aims at the owner; then,
 // when the owner's effect sink is in mode 3, sends it a kind-3 parameter block (vtable g_unk_7101a2e208).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

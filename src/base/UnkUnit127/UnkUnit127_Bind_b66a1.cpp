@@ -1,6 +1,6 @@
 // tools/tu_map.py unit 127 (no class hint): binds the receiver's link at +0x140 to what a source's
-// virtual returns, once (nothing when the link is already bound or there is no source). Names and
-// layouts are placeholders.
+// virtual returns, once (nothing when the link is already bound or there is no source).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU32.h"
 #include "types.h"
 

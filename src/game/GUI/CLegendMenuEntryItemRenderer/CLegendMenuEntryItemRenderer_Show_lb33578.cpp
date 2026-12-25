@@ -1,7 +1,7 @@
 // GUI::CLegendMenuEntryItemRenderer's unit (tools/tu_map.py, unit 1684): shows an entry of the legend. An entry
 // out of range (or no data) gets the id table's style at +0xe10 on the label's text; one in range gets the style
 // at +0xf00, the entry's text on the label (+0x230) and the image its name at +0x30 names on the sprite (+0x238).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkClone.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

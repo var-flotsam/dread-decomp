@@ -1,6 +1,6 @@
 // Unit 82 (base::reflection): converts a reflected value to another type: builds a typed reference to
 // the value (fn_71000a1710) and hands it, with the value's type and the target type, to fn_710009da40.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 #include "base/UnkCloneHelpers.h"

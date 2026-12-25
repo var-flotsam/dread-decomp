@@ -5,6 +5,7 @@
 // fn_71001c2764 reorders after a request on the table succeeds. The request is blocked while the
 // flag of game/UnkGlobal_710b372a98.h is set. The object is defined in src/game_lo/; only the
 // members the callers share are spelled out, and the names and the layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"

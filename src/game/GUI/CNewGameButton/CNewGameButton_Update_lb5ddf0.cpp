@@ -1,7 +1,8 @@
 // GUI::CNewGameButton's unit (tools/tu_map.py unit 1707): the button's update. When a new game was asked for
 // (flag at 0x2a1) and fn_7101053a98 does not veto it, the main menu is disabled, the GUI key dropped, the
 // script function Init.CreateAndInitNewGame called for the cave start point, and a fresh UUID string stored
-// in the game manager's second blackboard. Names and layouts are placeholders.
+// in the game manager's second blackboard.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

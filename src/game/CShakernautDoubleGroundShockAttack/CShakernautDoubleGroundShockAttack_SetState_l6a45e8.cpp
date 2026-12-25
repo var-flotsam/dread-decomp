@@ -1,6 +1,7 @@
 // CShakernautDoubleGroundShockAttack unit (tools/tu_map.py unit 1041): switches the attack to a state and plays the
 // state's animation. State 12, on a walking enemy, also turns the navigation along the enemy's ground segment and
-// flips the direction the AI faces. Names and layouts are placeholders.
+// flips the direction the AI faces.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CStrId.h"

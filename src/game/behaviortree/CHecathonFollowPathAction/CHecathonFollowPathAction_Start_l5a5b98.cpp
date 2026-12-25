@@ -1,6 +1,7 @@
 // behaviortree::CHecathonFollowPathAction unit (862): the action's start. After the base start it sends the
 // navigation a follow-path request (kind 2) towards the target of the Hecathon AI's path state, and marks
-// the state started. Names and layouts are placeholders.
+// the state started.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

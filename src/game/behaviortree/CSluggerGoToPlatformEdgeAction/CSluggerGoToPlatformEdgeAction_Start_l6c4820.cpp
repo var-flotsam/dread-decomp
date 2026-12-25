@@ -1,7 +1,8 @@
 // behaviortree::CSluggerGoToPlatformEdgeAction's unit: picks the end of the AI's range on the target's side, keeps
 // it as the goal and sends a go-to-point request with it to the navigation. While the way to the target is not clear
 // the action keeps the offset from the AI's last known position to the target, and goes the other way when the target
-// is higher. Names and layouts are placeholders.
+// is higher.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"

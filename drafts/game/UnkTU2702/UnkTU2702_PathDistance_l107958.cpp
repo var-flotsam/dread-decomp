@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): the distance along an AI component's path from one point to another,
 // walking the segments forwards or backwards (FLT_MAX when an open path cannot be walked that way).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"

@@ -1,6 +1,7 @@
 // CCutsceneComponent's unit: a reflected function's invoker with two u32 arguments: looks up the entry
 // the first names (fn_710106b284 on the object at +0x200 of the target) and stores the second in it
-// (+8); answers the empty status {0, 0, 2, 1}. Names are placeholders.
+// (+8); answers the empty status {0, 0, 2, 1}.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU2661.h"

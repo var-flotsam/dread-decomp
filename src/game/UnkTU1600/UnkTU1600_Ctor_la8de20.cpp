@@ -1,6 +1,6 @@
 // CTeleporterUsableComponent's unit (tools/tu_map.py unit 1600): a usable component's constructor: the
 // usable base, the vtable, three empty string ids, a pair of ids, a listener and a callback set.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

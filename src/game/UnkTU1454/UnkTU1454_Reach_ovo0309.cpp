@@ -1,5 +1,6 @@
 // Unit 1454: whether the tracked target is out of reach: 50 units away in x, or 50 along the plan direction
-// through the owner's rotation; then asks fn_7100985a08. Names and layouts are placeholders.
+// through the owner's rotation; then asks fn_7100985a08.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNpc_b0248.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU54.h"

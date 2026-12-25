@@ -1,7 +1,8 @@
 // CHydrogigaAIComponent unit: fn_71005c1a64 checks the level of the two linked parts; above 0.75 it clears the
 // flag at +0x149c0 (taking a value off the owner's timeline) and sends the owner's animation two requests when
 // a name's key matches. Once the delay at +0x149bc runs out (and the owner's attack object allows it) it asks
-// the state machine at +0x14ca8 for state 2, then nudges a tentacle. Names and layouts are placeholders.
+// the state machine at +0x14ca8 for state 2, then nudges a tentacle.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

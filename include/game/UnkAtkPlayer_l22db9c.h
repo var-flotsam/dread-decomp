@@ -1,6 +1,7 @@
 #pragma once
 
-// nn::atk unit: a player as the functions that apply its output parameters see it. Names and layouts are placeholders.
+// nn::atk unit: a player as the functions that apply its output parameters see it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkAtkVoice_l22db9c;

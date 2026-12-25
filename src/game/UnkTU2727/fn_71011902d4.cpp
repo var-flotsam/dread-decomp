@@ -1,6 +1,7 @@
 // UnkTU2727 (main menu script unit): the main menu object's constructor (fn_71011902d4): the music
 // trigger base (fn_7101186780), the menu's vtable, its three 0x140-byte entries (a property bag, flags
-// and a string each), an empty sound handle and the name "MAINMENU". Names and layouts are placeholders.
+// and a string each), an empty sound handle and the name "MAINMENU".
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s7/PropertyBagS7.h"

@@ -1,7 +1,8 @@
 // Deleting destructors of one small class shape found in the CAbilityOpticCamouflage,
 // CAbilityShinespark and CAbilitySpeedBooster units (tools/tu_map.py units 432, 433 and 435): the
 // members at +0x30..+0x60 are cleared, the class's vtable (g_unk_<addr> + 0x10) is set back, the
-// reflected value at +0x18 is destroyed (fn_71000a1c60) and the object freed. Names are placeholders.
+// reflected value at +0x18 is destroyed (fn_71000a1c60) and the object freed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/reflection/UnkReflCast.h"

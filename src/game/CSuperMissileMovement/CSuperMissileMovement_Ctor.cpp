@@ -1,6 +1,7 @@
 // CSuperMissileMovement: its constructor. The missile-movement base constructor fn_7100aba0c0, 0x18 at
 // +0x448, the vtable, the colour at +0x4d8 set to (0, 1, 0.1, 1) through the colour's assignment, a set
-// flag at +0x4e8, then virtual slot 3. Names and layouts are placeholders.
+// flag at +0x4e8, then virtual slot 3.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/CMissileMovement.h"
 #include "types.h"

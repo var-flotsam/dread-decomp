@@ -1,6 +1,6 @@
 // Unit 2566 (minimap manager): draws the nav-mesh occluders an entity's properties list, waking each
-// group's actor in the current scenario and adding the occluders that overlap the view. Names and layouts
-// are placeholders.
+// group's actor in the current scenario and adding the occluders that overlap the view.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

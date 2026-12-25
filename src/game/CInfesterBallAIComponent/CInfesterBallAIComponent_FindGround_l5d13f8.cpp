@@ -1,6 +1,6 @@
 // Unit 898 (CInfesterBallAIComponent): looks ahead from the owner's projected position towards its facing side
-// (or along its roll direction on a slope) and hands what it meets to fn_71005d1ff0. Names and layouts are
-// placeholders.
+// (or along its roll direction on a slope) and hands what it meets to fn_71005d1ff0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

@@ -2,7 +2,8 @@
 
 // A 2D polygon of 0x48 bytes (units 108 and 109 of tools/tu_map.py, next to
 // base::spatial::CPolygonCollection2D) and the pool of them that handles address (bits 16 to 30 the
-// polygon, the low 16 bits a vertex). Names and layouts are placeholders.
+// polygon, the low 16 bits a vertex).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"

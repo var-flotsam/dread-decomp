@@ -1,5 +1,6 @@
 // CShotManager::CTunableShotManager unit: clears the reset flag, marks every shot dead, zeroes the
-// per-frame draw counts and runs the update with no time. Names and layouts are placeholders.
+// per-frame draw counts and runs the update with no time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkShot_ed6bc4 {

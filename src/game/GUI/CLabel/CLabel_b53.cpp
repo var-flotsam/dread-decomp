@@ -1,4 +1,5 @@
-// GUI::CLabel unit (tools/tu_map.py, the name from reflection). Names and layouts are placeholders.
+// GUI::CLabel unit (tools/tu_map.py, the name from reflection).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"

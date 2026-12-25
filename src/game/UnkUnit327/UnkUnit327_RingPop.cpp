@@ -1,6 +1,7 @@
 // tools/tu_map.py unit 327 (no class hint): a ring of 64 two-word entries stored inline at +0x20
 // (head +0x8, tail +0x10, count +0x18); pops an entry from the front or from the back and answers
-// it. Names are placeholders.
+// it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkRingEntry327 {

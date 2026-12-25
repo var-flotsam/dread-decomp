@@ -1,5 +1,6 @@
 // CAbilityGhostAura unit: whether the aura can be used now, given the owner's animation tracks, grab and
-// the player's movement state. Names and layouts are placeholders.
+// the player's movement state.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"

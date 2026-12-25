@@ -1,6 +1,7 @@
 // CPullOffGrapplePointComponent's unit (tools/tu_map.py): the destructor. The listener at +0x110,
 // the callback list at +0xc8, the string-id table at +0xa0 and the name at +0x98, then the base
-// destructor fn_710082ca68. Names and layouts are placeholders.
+// destructor fn_710082ca68.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"

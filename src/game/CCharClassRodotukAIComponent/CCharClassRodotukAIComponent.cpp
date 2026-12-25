@@ -1,5 +1,6 @@
 // The reflected End of an array of 0x30-byte records: an iterator at the element count. Near copy
 // of fn_71000d4c68 (src/game_s7/fn_71000d2e54.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassBehaviorTreeAIComponent.h"

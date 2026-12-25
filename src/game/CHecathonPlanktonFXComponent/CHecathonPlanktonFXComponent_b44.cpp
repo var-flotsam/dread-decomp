@@ -1,7 +1,8 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271; the name from reflection): clears the
 // intensity at +0x1294 and, with a model (+0x12c0), writes (intensity, 0, 0, 1) to the parameter at
 // +0x14c of the model's instance (fn_71001be428 of its +0x130; fn_710007b518) and to its material
-// block (+0x1f0, its +0x30) when there is one. Names and layout are placeholders.
+// block (+0x1f0, its +0x30) when there is one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkPlanktonInstance_b44a2.h"

@@ -1,6 +1,7 @@
 // Unit 424 (CPlaythrough): makes sure there is a record per checkpoint of the playthrough definition,
 // checks each record against the definition and its save file, and drops the records whose
-// checkpoint is gone. Names and layouts are placeholders.
+// checkpoint is gone.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneCalls.h"

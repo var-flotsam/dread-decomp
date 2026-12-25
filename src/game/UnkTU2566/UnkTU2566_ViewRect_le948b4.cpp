@@ -1,7 +1,8 @@
 // Unit 2566 (CMinimapManager::CTunableMinimapManager): the minimap's view rectangle: the camera's
 // position (less the map's offset unless it is kept) with the screen-scaled view size around it; the
 // rectangle saved last when the timer's state differs from `flag`, and a new one saved when neither is
-// set. Names and layouts are placeholders.
+// set.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

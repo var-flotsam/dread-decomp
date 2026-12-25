@@ -2,7 +2,8 @@
 // (fn_71011647b0) and destructor body (fn_7101164904), the reset (fn_7101164a78) and the takeover of
 // another actor's state (fn_7101164b24), the update (fn_7101164e40), the low-life timeline ids
 // (fn_7101167de4), the death message (fn_7101169a18), the life shards (fn_71011697a0) and whether the
-// AI manager blocks damage (fn_7101165e74). Names and layouts are placeholders.
+// AI manager blocks damage (fn_7101165e74).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

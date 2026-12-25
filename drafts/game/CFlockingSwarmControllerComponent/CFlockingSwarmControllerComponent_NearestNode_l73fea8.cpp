@@ -1,7 +1,7 @@
 // CFlockingSwarmControllerComponent unit (tools/tu_map.py unit 1158): fn_710073fea8, the nearest free swarm
 // point to `pos`: the groups sorted by how far `pos` lies outside their bounds, then in each the member
 // nearest `pos` (farther than `range` when it is not negative), the first one the controller accepts.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game_s7/UnkIter.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"

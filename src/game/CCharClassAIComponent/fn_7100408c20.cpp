@@ -4,6 +4,7 @@
 // of the four SDeathImpactDisplacement fields; those were added by hand), in its typed lambda
 // form: typed values call their type getter after the value is stored (AddTyped), and each
 // function registration sits in its own immediately called lambda.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/UnkClassGetters.h"

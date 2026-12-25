@@ -1,6 +1,6 @@
 // Unit 2752 (GUI::CLabel by reflection): sets the label's text and builds the text it shows, each
 // localization key between '#' and '#' (or '+') replaced by the language's text for it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

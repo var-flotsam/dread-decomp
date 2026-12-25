@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit (tools/tu_map.py): runs once (flag at +0x441): starts the game manager's fade
 // (fn_7100df6c78) with the given target and duration, then adds four key/value words to the keyed list at
-// +0x400 (fn_710033140c): 3 and 2 with 1, 7 and 6 with 8. Names and layouts are placeholders.
+// +0x400 (fn_710033140c): 3 and 2 with 1, 7 and 6 with 8.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"

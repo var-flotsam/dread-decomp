@@ -1,8 +1,8 @@
 #pragma once
 
 // A reflected field as the tunables read it (fn_71000e76dc, fn_710013ab54): the byte offset of its
-// value in the object, its type, and an optional accessor that reads the value instead. Names and
-// layout are placeholders inferred from the code.
+// value in the object, its type, and an optional accessor that reads the value instead.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 namespace base::reflection {

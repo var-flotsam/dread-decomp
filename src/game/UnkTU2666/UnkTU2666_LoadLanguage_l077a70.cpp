@@ -1,5 +1,6 @@
 // Unit 2666 (Lua bindings): loads the language text file "system/localization/<name>.txt" (in lower
-// case) into the language singleton, creating it on first use. Names and layouts are placeholders.
+// case) into the language singleton, creating it on first use.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"

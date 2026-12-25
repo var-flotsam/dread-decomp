@@ -1,6 +1,7 @@
 // CScorpiusAIComponent unit: the owner's bounds: the base bounds (fn_71011061d0), grown to take in points
 // ahead of, behind and above the owner, further ahead when a linked object points back at the
-// component, and higher while the owner plays one of the mask tracks. Names and layouts are placeholders.
+// component, and higher while the owner plays one of the mask tracks.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAabb.h"

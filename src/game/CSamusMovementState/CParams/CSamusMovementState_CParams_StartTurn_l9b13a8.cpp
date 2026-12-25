@@ -1,6 +1,7 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): starts a movement state's turn. When the owner's
 // animation has a tweak-turn track, the track fills a transition that is played; otherwise the state's own
-// action is sent with mode 2 (or 0). Names and layouts are placeholders.
+// action is sent with mode 2 (or 0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"

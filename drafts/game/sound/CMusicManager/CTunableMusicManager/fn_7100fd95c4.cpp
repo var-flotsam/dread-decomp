@@ -1,6 +1,6 @@
 // sound::CMusicManager::CTunableMusicManager's unit: builds a request for each of a music definition's
 // parts that plays on slot 0 or 1 and hands it to that slot, optionally stopping every slot first.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"

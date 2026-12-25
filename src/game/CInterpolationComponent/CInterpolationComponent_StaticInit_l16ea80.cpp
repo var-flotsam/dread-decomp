@@ -1,6 +1,7 @@
 // CInterpolationComponent's unit (tools/tu_map.py unit 2718): its static initialiser. Builds the unit's
 // header, notes the class, and registers the EInterpDirection and EInterpolationType enums with their
-// integer converters. Names and layouts are placeholders.
+// integer converters.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"

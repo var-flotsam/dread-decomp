@@ -3,6 +3,7 @@
 // A growable array of owned objects (each destroyed through its vtable slot at +0x10) and the
 // element type of the arrays of such lists. The list has CRntVector's layout. Neither name is
 // known; both keep placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

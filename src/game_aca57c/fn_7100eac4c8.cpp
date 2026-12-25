@@ -2,6 +2,7 @@
 // leaving the pool's empty string), plain values copied as blocks, an object copied or moved out
 // of line (fn_710007ea60, fn_710007eab4) and a string with 0x20 bytes of inline storage (always
 // copied). Also a word/record pair's constructors.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "UnkBufferString.h"

@@ -1,6 +1,6 @@
 // CHydrogigaAIComponent's unit: fn_71005c4494 adds a key and a copy of its 0x58-byte entry to the end of
 // the keyed table (growing it by its step when full) and returns the entry added.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

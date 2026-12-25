@@ -2,7 +2,7 @@
 // the animation ignores character-player collision, it first sweeps against the player's collision
 // object; then, after the movement's own step (vf_0x398), it sweeps against the world with the
 // character class's settings. Each sweep updates the target transform and the contact vectors.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"

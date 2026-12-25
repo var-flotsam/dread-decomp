@@ -1,6 +1,7 @@
 // CWeightActivatedPlatformSmartObjectComponent unit (tools/tu_map.py, unit 1516): fn_7100a0c60c sends the owner's
 // animation the id table's slot 0x1c80 with mode 2, resets the linked object's colour (+0x174) when there is one
-// and stops the effect named at +0x178 while the linked object's user is busy. Names and layouts are placeholders.
+// and stops the effect named at +0x178 while the linked object's user is busy.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"

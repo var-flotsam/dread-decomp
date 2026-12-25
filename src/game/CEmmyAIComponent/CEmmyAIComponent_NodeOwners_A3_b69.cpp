@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): the destructor of a record of a word and three node
 // owners (base/UnkNodeOwner.h; next link at +8, nothing to destroy per node) at +8, +0x78 and +0xe8, whose
 // vtables are 0x7101a48be0/0x7101a21030, 0x7101a48c00/0x7101a1bdf8 and 0x7101a48be0/0x7101a21030.
-// Names are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 #include "game/UnkTU365.h"
 #include "game/malloc.h"

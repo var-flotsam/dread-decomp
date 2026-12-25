@@ -3,6 +3,7 @@
 // A pair's move constructor and its constructor from a moved key and a vector: the string id
 // key is taken over (the source is left holding the empty id) and the vector of string ids is
 // copied (base::UnkStrIdVec). Also the equality of iterator values over such entries.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkCloneRecords.h"

@@ -1,6 +1,7 @@
 // Unit 1428 (CMorphBallMovement neighbourhood): fn_7100949b7c picks the direction the morph ball is pushed
 // along: a segment's stored direction when the owner touches it, else away from a segment end or a point, else
-// the reversed stored normal (up when nothing applies). Names and layouts are placeholders.
+// the reversed stored normal (up when nothing applies).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"

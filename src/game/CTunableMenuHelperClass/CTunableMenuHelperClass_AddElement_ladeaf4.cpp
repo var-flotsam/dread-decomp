@@ -1,5 +1,6 @@
 // CTunableMenuHelperClass's unit: the reflected function AddElement. It appends a default-constructed item
-// to the helper's child items and returns the new item by reference. Names and layouts are placeholders.
+// to the helper's child items and returns the new item by reference.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CTunableMenuHelperClass.h"

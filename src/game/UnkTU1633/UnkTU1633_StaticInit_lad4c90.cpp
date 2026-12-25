@@ -1,6 +1,7 @@
 // UnkTU1633: the unit's static initialiser (gameeditor::CGameModelQueryBoard's unit): the header data,
 // the class type, an empty callback set, and five named string-id values ("ActorLnk" and the four
-// number type names). Names and layouts are placeholders.
+// number type names).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

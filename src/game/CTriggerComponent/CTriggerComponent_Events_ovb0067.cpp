@@ -4,8 +4,8 @@
 // vector without a target); fn_7100a5f7a8 first switches the component's sound off (fn_7100a5f3b0) and
 // fn_7100a5f62c afterwards on, after handing the game manager the scenario's name followed by the
 // owner's (fn_7100dfaf88) when +0x205 is set. fn_7100a5f210 removes the entries, runs the owner's
-// script "OnDisable" and its "<scenario>.<name>" function, and sends event 5. Names and layouts are
-// placeholders.
+// script "OnDisable" and its "<scenario>.<name>" function, and sends event 5.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"

@@ -1,6 +1,6 @@
 // Unit 2569: an array of 32-byte entries (two string ids, a u64 and a u32): its reserve, copy-assign and the append of
 // another array's entries to a record's array at +0x18; and the index of an id among nine globals.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2569.h"

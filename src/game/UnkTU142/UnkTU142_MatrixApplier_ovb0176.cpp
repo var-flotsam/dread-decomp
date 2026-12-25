@@ -1,5 +1,5 @@
-// Unit 142 (no reflected class): an object that applies a matrix to a keyed pose entry. Names and
-// layouts are placeholders.
+// Unit 142 (no reflected class): an object that applies a matrix to a keyed pose entry.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "types.h"

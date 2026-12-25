@@ -2,8 +2,8 @@
 // +0x98 is set on every registered controller; a controller not on top yet has it cleared when the
 // change is immediate, and is (re)inserted into the
 // component's stack by priority, the one it displaces is suspended (and dropped when it asks to
-// be), and when the change is immediate the scene camera takes the new top's settings. Names and
-// layouts are placeholders.
+// be), and when the change is immediate the scene camera takes the new top's settings.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManager.h"

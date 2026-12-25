@@ -1,5 +1,6 @@
 // UnkTU180: copies up to `maxSize` bytes of `data` into the current frame's buffer of one uniform block
-// and marks it changed. Names and layouts are placeholders.
+// and marks it changed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU172.h"
 #include "game/UnkTU180.h"
 #include "game/UnkUniformTables.h"

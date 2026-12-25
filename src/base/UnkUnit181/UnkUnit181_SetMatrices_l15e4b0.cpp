@@ -1,6 +1,6 @@
 // Unit 181: copies `count` matrices for each of `arrayCount` array elements into the current frame's
 // buffer of the uniform at `location` of one stage's table, and marks it changed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "game/UnkTU172.h"

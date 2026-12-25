@@ -1,6 +1,6 @@
 // Unit 2553 (CGameManager::CTunableGameManager): reads three option values from the game manager's
 // blackboard and applies them: the sound volume, the music manager's level and the rumble switch.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

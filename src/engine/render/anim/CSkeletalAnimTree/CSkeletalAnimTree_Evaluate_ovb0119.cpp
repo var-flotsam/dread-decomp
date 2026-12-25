@@ -4,7 +4,8 @@
 // bone of the skeleton reached through +0x68/+0x70 (its +0x80), then marked full; the root node
 // (first of the array at +0x10/+0x18) is evaluated into it (slot 0x38) with the busy flag at
 // +0x60/+0x68 set, then every child of the array at +0xe8/+0xf0 whose weight (+0x8) is above zero
-// (slot 0x10); last the skeleton's dirty flag (+0x30) is cleared. Names and layouts are placeholders.
+// (slot 0x10); last the skeleton's dirty flag (+0x30) is cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "types.h"

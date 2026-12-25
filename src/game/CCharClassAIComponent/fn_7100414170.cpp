@@ -1,6 +1,7 @@
 // CCharClassAIComponent's unit: picks one of the component's two ids by where the actor faces. When the
 // target exists, the second id is set and the actor faces away from the target, answers the second id and
-// clears the flag; else answers the first and sets it. Names and layouts are placeholders.
+// clears the flag; else answers the first and sets it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/UnkXformNode.h"

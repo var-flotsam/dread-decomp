@@ -1,5 +1,6 @@
 // base::reflection's unit (tools/tu_map.py): a 32-bit key from a typed value: for a string id, the two
-// halves of its hash xored; for an unsigned int, the value itself; else 0. Names and layouts are placeholders.
+// halves of its hash xored; for an unsigned int, the value itself; else 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"

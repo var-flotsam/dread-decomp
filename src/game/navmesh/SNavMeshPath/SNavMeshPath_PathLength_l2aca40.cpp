@@ -1,5 +1,6 @@
 // SNavMeshPath unit: the path length up to segment `segment` (whole segments before it) plus the given
-// fraction of that segment. Names and layouts are placeholders.
+// fraction of that segment.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "types.h"
 

@@ -1,7 +1,8 @@
 // Unit 204 (tools/tu_map.py, no reliable name): erasure from a chained hash map keyed by string id
 // (the layout of src/base/UnkUnit122/UnkChainedMapErase_b54.cpp with the list ends the other way
 // round): the node is unlinked from its bucket and from the list of all nodes, its id released and the
-// node freed; returns the node that followed it. Names and layouts are placeholders.
+// node freed; returns the node that followed it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"

@@ -1,6 +1,6 @@
 // CBreakableTileGroup unit: a broken tile's per-frame update, counting down its respawn time and
 // bringing it back (state 1) when it runs out, then refreshing its render layer and render object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

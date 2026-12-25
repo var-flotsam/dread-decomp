@@ -1,6 +1,7 @@
 // CAutsniperShootAttack (tools/tu_map.py): the destructor. The vtable, the path member at +0xd0
 // (fn_71002ad0dc), the listener at +0x30 (its own vtable and unregister function fn_71010cb2fc;
-// game_5821e4/CAttackDtor.h), then CAttack's destructor. Names and layouts are placeholders.
+// game_5821e4/CAttackDtor.h), then CAttack's destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CAutsniperShootAttack.h"

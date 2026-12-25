@@ -1,6 +1,7 @@
 // The static initialiser of CBeamBoxComponent's unit (helpers in game/UnkTUInit.h): the unit header, the
 // component's id, its "Pos" property, the SBeamBoxActivatable class and the vector of them with its iterator
-// value types, the component's class, then two more ids. Names and layouts are placeholders.
+// value types, the component's class, then two more ids.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

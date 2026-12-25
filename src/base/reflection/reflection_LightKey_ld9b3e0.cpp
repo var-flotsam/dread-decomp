@@ -1,6 +1,6 @@
 // Unit 2528: the file path id for a path's name: the name lower-cased, with backslashes made slashes and then
 // slashes made '#', its extension (from the last '.') and anything up to the last ':' dropped.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"

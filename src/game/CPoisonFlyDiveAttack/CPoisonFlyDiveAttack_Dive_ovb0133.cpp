@@ -1,4 +1,4 @@
-// The CPoisonFlyDiveAttack unit (tools/tu_map.py). Names and layouts are placeholders.
+// The CPoisonFlyDiveAttack unit (tools/tu_map.py).
 // fn_710063208c, the attack's start: after the base (fn_71003608ac) the direction (+0x48) is cleared,
 //   state 1 (+0x54) set with the flag at +0x58, the word at +0x5c cleared and the owner's (+0x8) AI
 //   (+0x240, as a CPoisonFlyAIComponent) given value 1 (fn_710111094c); then the side (+0x60) and the
@@ -14,6 +14,7 @@
 //   than 1.5 times its body reach the dive starts (fn_71006314b4) in state 3, otherwise it gives up
 //   (state 6, fn_7100632204); state 3 moves to state 4 as fn_7100632204 does (a kind-5 block carrying
 //   the vector at +0x48 for the owner's +0x298).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"

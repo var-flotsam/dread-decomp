@@ -1,6 +1,7 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): ends the area effect. Unregisters its ids from the owner's
 // collision container, plays the end key on the linked actor, turns a side or char-class enemy owner to face along
-// its movement and hands it a kind-5 parameter block, then releases the colliders. Names and layouts are placeholders.
+// its movement and hands it a kind-5 parameter block, then releases the colliders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"

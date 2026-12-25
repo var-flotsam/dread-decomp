@@ -1,7 +1,7 @@
 // Unit 1102 (CXParasiteAIComponent hint): what the player gets for absorbing this X. A core X reports to its
 // core; any other gives life, missiles or power bombs by its color (field_0x14724), less in easy mode's scale,
 // except what the smart object the player is in blocks. Then the X's actor is removed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CLifeComponent.h"

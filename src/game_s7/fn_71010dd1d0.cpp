@@ -1,7 +1,8 @@
 // libc++ std::sort helpers instantiated for a container of entry pointers (through its own
 // iterator class), ordered by depth (the float at +0x38): of two entries within 1e-5 of each other, one that isn't in a breakable tile group
 // goes before one that is; any other pair compares equal. The game's __sort3 and __sort5
-// (fn_71010dde80, fn_71010de570) are defined in src/game_hi/. Names and layouts are placeholders.
+// (fn_71010dde80, fn_71010de570) are defined in src/game_hi/.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"

@@ -1,5 +1,6 @@
 // The static initialiser of engine::scene::sceneItems::CSceneGroup's unit (helpers in game/UnkTUInit.h): the item
 // type enum with its converters, the group's item class and the group class.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CStrId.h"

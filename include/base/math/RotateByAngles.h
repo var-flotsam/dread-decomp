@@ -3,6 +3,7 @@
 // A vector turned by three angles (radians): about z, then x, then y, the z and x turns skipped when their
 // angles are zero. The engine has it twice, once returning a base::math::Vector3 (fn_710007a450) and once
 // storing a base::math::CVector3D (fn_710007a620). Names are inferred.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <math.h>
 

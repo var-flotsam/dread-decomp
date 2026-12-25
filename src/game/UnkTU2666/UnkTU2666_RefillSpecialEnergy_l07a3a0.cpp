@@ -1,7 +1,7 @@
 // Unit 2666 Lua binding: refills the player's special energy. Reads ITEM_MAX_SPECIAL_ENERGY from the
 // game blackboard's PLAYER_INVENTORY section and writes it to ITEM_CURRENT_SPECIAL_ENERGY (unless the
 // blackboard is locked), then lets the player's component (fn_7100303054) update (fn_7100a1f8cc).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityEnergyWave.h"

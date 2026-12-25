@@ -1,6 +1,7 @@
 // Unit 252 (hint PassXformTranslationToSphereOnMatrixChange): hands a mesh (vertices, colours, texture coordinates and indices) to a slot
 // of the object: one colour or coordinate is spread over all vertices, missing indices are generated from the primitive kind, and
-// the slot's holder and pass object are made when it has none. Names and layouts are placeholders.
+// the slot's holder and pass object are made when it has none.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"

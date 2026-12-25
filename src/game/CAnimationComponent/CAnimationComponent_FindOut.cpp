@@ -1,5 +1,6 @@
 // CAnimationComponent unit: looks an entry up by key with fn_7101176d34 and stores it through `out` when
-// asked; says whether it was found. Names and layouts are placeholders.
+// asked; says whether it was found.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "types.h"
 

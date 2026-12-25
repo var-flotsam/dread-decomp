@@ -1,6 +1,6 @@
 // GUI::CButton's set-up of its children: creates the "Background" sprite (white square, grey) and the "Label"
 // label (digital_medium font) when missing, takes the weak handle of its owner and runs vtable slot 0x230.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CButton.h"

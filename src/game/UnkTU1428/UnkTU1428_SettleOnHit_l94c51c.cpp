@@ -1,6 +1,7 @@
 // CMorphBallMovement's unit: takes a new hit. While the velocity is not zero, the shape is tested along it
 // against the hit object's and a hit within 30 units replaces the new one; then writes the position one radius
-// off the hit and keeps a copy of the current hit. Names and layouts are placeholders.
+// off the hit and keeps a copy of the current hit.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"

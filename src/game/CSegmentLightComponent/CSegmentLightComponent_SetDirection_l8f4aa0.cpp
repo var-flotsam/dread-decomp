@@ -1,5 +1,6 @@
 // CSegmentLightComponent's unit: points the light's direction along a given vector, scaled by the
-// light's current direction length (at least 1), marks it dirty and updates it. Names and layouts are placeholders.
+// light's current direction length (at least 1), marks it dirty and updates it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVectorOps.h"

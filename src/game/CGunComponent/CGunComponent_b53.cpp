@@ -1,4 +1,5 @@
-// CGunComponent unit (tools/tu_map.py, the name from reflection). Names and layouts are placeholders.
+// CGunComponent unit (tools/tu_map.py, the name from reflection).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

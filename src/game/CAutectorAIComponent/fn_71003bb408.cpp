@@ -1,6 +1,7 @@
 // Looks up two entries by key in the owner's collision component (the object at +0x2a0 of the
 // owner when it is of that class) and, when both exist, runs fn_7100d35a98 on the second with 0 and
 // on the first with 1.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAutectorAIComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "base/reflection/UnkClassGetters.h"

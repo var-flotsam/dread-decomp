@@ -1,5 +1,6 @@
 // base::file::CDeviceQueue: its destructors, adding a device, and the calls it forwards to its
 // devices.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CDeviceQueue.h"
 
 using base::file::CDeviceQueue;

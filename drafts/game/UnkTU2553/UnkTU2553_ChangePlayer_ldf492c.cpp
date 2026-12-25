@@ -1,6 +1,6 @@
 // UnkTU2553 (the game manager): makes `actor` the player. The old player hands its components of the
 // shared kinds over to the new one, and the new one is placed at `pos` (and turned to `dir`).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <initializer_list>
 
 #include "base/global/CStrId.h"

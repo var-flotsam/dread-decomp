@@ -1,6 +1,7 @@
 // Unit 1452 (tools/tu_map.py): plays the animation whose key is the id table's (fn_7100031894) string id at
 // +0x12a0 on the owner's (fn_710097f1b8) animation (+0x220) through fn_7101176ea8, with the default time and
-// blend, flags 0x10 (bit 0 from the caller's flag) and the all-bits mask. Names and layouts are placeholders.
+// blend, flags 0x10 (bit 0 from the caller's flag) and the all-bits mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"

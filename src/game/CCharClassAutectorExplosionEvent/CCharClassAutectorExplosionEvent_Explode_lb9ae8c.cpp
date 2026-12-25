@@ -1,6 +1,7 @@
 // CCharClassAutectorExplosionEvent's unit (1745): the explosion. A shock wave description is filled from
 // the Autector's tunables, the actor's position and the explosion's effect and damage, spawned for the
-// actor and destroyed. Names and layouts are placeholders.
+// actor and destroyed.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassAttackComponent.h"

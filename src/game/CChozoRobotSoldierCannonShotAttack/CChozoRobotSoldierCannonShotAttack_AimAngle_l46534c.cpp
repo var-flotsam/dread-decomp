@@ -1,6 +1,7 @@
 // CChozoRobotSoldierCannonShotAttack unit: asks the owner's aim action for the cannon's angle towards the
 // target position, with the "init" animation (when playing) held at its last frame meanwhile; returns the
-// angle in radians, or 0. Names and layouts are placeholders.
+// angle in radians, or 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionInstance.h"
 #include "game/CAIAimAction.h"
 #include "types.h"

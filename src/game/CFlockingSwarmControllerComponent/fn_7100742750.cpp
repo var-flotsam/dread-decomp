@@ -1,7 +1,8 @@
 // libc++ std::sort helpers instantiated for a list of object pointers (through its own iterator
 // class) with a plain function-pointer comparator. With an external comparator type std::__sort
 // keeps __insertion_sort_3 out of line, as the game's copy does; the game's __sort3 and __sort5
-// were folded into other copies. Names are placeholders.
+// were folded into other copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "../../game_s7/UnkIter.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // CShelmitAIComponent's unit (tools/tu_map.py), fn_71006ba194: by the sign of the owner's (+0x30) transform
 // angle y (+0x38, derived lazily), unless the controller (+0x220) already has flag 3 (or 2 when negative,
 // fn_7101178524), sets id 4 and clears 8 (or the other way round) as CShakernautAIComponent_Flip_b53.cpp sends
-// them. Names and layouts are placeholders.
+// them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CShelmitAIComponent.h"
 #include "game/UnkXformNode.h"

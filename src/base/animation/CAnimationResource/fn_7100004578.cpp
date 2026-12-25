@@ -1,5 +1,6 @@
 // The resource format's constructor (base/UnkResType.h): its class name and extension as string
 // ids, and its source extensions as a vector of string ids filled from a list of names.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkResFormatMembers.h"

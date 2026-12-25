@@ -24,6 +24,7 @@
 //   - the destructor sets the pool's flag (+0x6c, ignore_frees) before freeing the nodes, and frees the
 //     buffer through the pool's parent (+0x38).
 // The layout is base/UnkCloneHelpers.h's UnkPoolList. The member names are inferred from those uses.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockPool.h"
 #include "base/global/CRntVector.h"
 #include "types.h"

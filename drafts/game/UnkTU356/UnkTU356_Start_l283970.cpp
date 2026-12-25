@@ -1,6 +1,7 @@
 // Unit 356 (tools/tu_map.py; the navigation-mesh query state, src/game/navmesh/UnkNavMeshQueryState.cpp): starts
 // a search: closes the node it starts from and opens the ones next to it, along the side it starts on, or through
-// every side of the cell when it starts inside one. Names and layouts are placeholders.
+// every side of the cell when it starts inside one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <new>
 

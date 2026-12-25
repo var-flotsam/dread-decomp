@@ -1,6 +1,6 @@
 // Unit 56 (base::global::CRntFile): removes up to `count` bytes at the position from the contents,
 // moving the rest down into a smaller block (or freeing the block when nothing is left).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
 #include "base/global/CRntFile.h"

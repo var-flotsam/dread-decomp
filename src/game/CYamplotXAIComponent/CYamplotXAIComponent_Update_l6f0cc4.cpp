@@ -1,6 +1,7 @@
 // CYamplotXAIComponent's unit (tools/tu_map.py unit 1109): a step of the Yamplot X while its movement is in
 // state 4 (riding a smart link on an air track: lands it, or leaves it when the link is gone) or, otherwise,
-// when the animation's track is one of two ids; then the base step. Names and layouts are placeholders.
+// when the animation's track is one of two ids; then the base step.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"

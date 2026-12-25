@@ -1,7 +1,7 @@
 // CSwifterSpawnGroupComponent's unit (tools/tu_map.py): after the base step (fn_710111b64c), turns off
 // (fn_710024fa0c) every spawned member's component whose definition is named `name` and that is on
-// (fn_710024fbc8); then counts the step up to 3, clearing the flag at +0x42c on reaching it. Names and
-// layouts are placeholders.
+// (fn_710024fbc8); then counts the step up to 3, clearing the flag at +0x42c on reaching it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/CActorComponent.h"
 #include "game/CBatalloonAIComponent.h"

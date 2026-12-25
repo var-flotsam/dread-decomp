@@ -1,6 +1,6 @@
 // CPlayerInfo unit: removes a key from the key list stored under two ids in a two-level flat map, drops
 // the inner entry once its list no longer reports set, and marks an emptied outer entry.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkGuiRoot.h"

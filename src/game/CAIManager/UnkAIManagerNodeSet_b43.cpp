@@ -3,7 +3,8 @@
 // one): a vtable, then a pooled list of {value, next} nodes (base/UnkNodeOwner.h's layout, with
 // the node list vtables g_unk_7101a32660/g_unk_7101a32680). Each unit has the destructors and an
 // add that skips values already present (the removes, fn_710057a2c4 and fn_71005ac994, are not
-// matched yet). Names and layouts are placeholders.
+// matched yet).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNodeOwner.h"
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"

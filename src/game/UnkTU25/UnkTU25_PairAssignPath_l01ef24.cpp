@@ -1,5 +1,6 @@
 // Unit 25: assigns a string id and file-path id pair from path text (unless it is the pair itself): the ids
-// are built from the text (fn_710001f074) and moved into the pair. Names and layouts are placeholders.
+// are built from the text (fn_710001f074) and moved into the pair.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkPathIdsFromText.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

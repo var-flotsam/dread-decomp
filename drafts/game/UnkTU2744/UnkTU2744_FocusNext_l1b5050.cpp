@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): moves the GUI root's focus to the next object of its focus ring
-// that can take it, after the focused one and wrapping round to the head. Names and layouts are
-// placeholders.
+// that can take it, after the focused one and wrapping round to the head.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"

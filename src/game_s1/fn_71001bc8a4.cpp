@@ -2,6 +2,7 @@
 // rotation angles when the object is active (+0x81); fn_71001bc740 moves it, first turning it
 // to face the new position when +0x80 is set (direction to angles by fn_710007a7f0, plus 1.57
 // on x). Both mark it dirty (+0x82).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 

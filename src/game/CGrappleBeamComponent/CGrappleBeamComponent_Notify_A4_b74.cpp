@@ -1,7 +1,8 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): classifies the current state (fn_7100ac82bc) and tells
 // the listener at +0x530 about it through one of three vtable slots (0x160 for 1 and 7, 0x168 for 2, none for 11,
 // 0x170 otherwise), passing the id at +0x3fc, the owner's (+0x30) position (the translation column of its
-// transform at +0x38) and the owner. Returns the classification. Names and layouts are placeholders.
+// transform at +0x38) and the owner. Returns the classification.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

@@ -1,6 +1,7 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): when the owner is the player, shows the amount on the
 // HUD and the reserve tank; then tops up the current missiles and power bombs from their maxima and refreshes
-// the owner's missile guns. Names and layouts are placeholders.
+// the owner's missile guns.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"

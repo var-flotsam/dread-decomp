@@ -2,7 +2,7 @@
 // record holding a string id and an array (base::global::CRntVector's layout) of 0x78-byte elements, through
 // the unit's out-of-line Reserve (fn_710100147c), push-back (fn_7101001694) and clear
 // (fn_71010017f4), the ones fn_71010012d4 (src/game/GUI/CMissionLog/fn_7100b5bfdc.cpp) copies with.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

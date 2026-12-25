@@ -1,6 +1,7 @@
 // Unit 1134 (CanAnimationTrackAcceptRequest), fn_710070dc8c: samples the motion a track's playing action made
 // since the last step, for the motion parts the action has, and adds it to the track's motion; then keeps the
-// action's time. Names and layouts are placeholders.
+// action's time.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"

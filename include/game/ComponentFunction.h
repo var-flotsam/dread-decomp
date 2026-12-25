@@ -7,6 +7,7 @@
 // and `params`; the class's name and the other members' names are inferred. Read from the file by
 // fn_71011ad60c (in CCharClassComponent's unit), made empty by fn_71011ad29c and destroyed by fn_71011ad580
 // (src/game/UnkTU2742/UnkTU2742_CharEntry_ovb0216.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/ComponentMessage.h"
 #include "types.h"

@@ -2,7 +2,8 @@
 // owner's transform angles (+0x1c28), sets the direction (+0x70) from the side (+0x1c34) and, when the
 // config allows turning, turns the owner round when it faces the other way; then sets one of the two
 // flag bits the config names (+0x160, +0x164) and clears the other by which way the owner's forward axis
-// points along that direction. Names and layouts are placeholders.
+// points along that direction.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkXformNode.h"

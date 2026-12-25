@@ -1,6 +1,7 @@
 // behaviortree::CIgnorePlayerCondition's unit (tools/tu_map.py): whether the player is ignored, from a
 // tunable's mode (+0x24 of g_tunable_ai_manager): mode 1 always, mode 2 while the player's (fn_7100dec788)
-// +0x200 object has its flag at +0x7e4 set, otherwise never. Names and layouts are placeholders.
+// +0x200 object has its flag at +0x7e4 set, otherwise never.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"

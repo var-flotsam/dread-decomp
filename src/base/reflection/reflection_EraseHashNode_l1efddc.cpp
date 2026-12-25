@@ -1,5 +1,6 @@
 // Unit base::reflection: removes the node with a given 64-bit key from a chained hash table, unlinks it from
-// the table's ordered list, frees it and returns the neighbouring node. Names and layouts are placeholders.
+// the table's ordered list, frees it and returns the neighbouring node.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 extern "C" __attribute__((noreturn)) void __assert_fail(const char*, const char*, unsigned, const char*);

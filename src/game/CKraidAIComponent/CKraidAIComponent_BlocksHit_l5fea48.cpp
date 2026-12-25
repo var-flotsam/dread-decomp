@@ -1,7 +1,8 @@
 // CKraidAIComponent's unit (tools/tu_map.py 921): whether a hit is blocked. With the mouth open (the
 // timer at +0x1499c running or the mouth-opened track playing) a hit is blocked when it lies behind
 // one node's facing and in front of the other's; otherwise when the part hit is the one with the given
-// name. Hits that are not blocked in mode 1 go on to fn_71005feca4. Names and layouts are placeholders.
+// name. Hits that are not blocked in mode 1 go on to fn_71005feca4.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"

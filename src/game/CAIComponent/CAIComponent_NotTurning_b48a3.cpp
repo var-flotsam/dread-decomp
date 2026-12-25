@@ -1,5 +1,6 @@
 // CAIComponent unit (tools/tu_map.py): true when the owner (+0x30) has an animation component (+0x220)
-// that is not playing a CCharClassTurnTrack; false without one. Names and layout are placeholders.
+// that is not playing a CCharClassTurnTrack; false without one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // Unit 94 (base::serialization::CTypedRefWriter's unit): begins an element of the innermost context's collection:
 // opens a context for the element's value and points it at the element under the key, at the arguments of the
 // function that creates elements, or at a new value. Answers 1 to read the element and 2, with the context closed
-// again, to skip it. Names and layouts are placeholders.
+// again, to skip it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNoArg.h"
 #include "base/reflection.h"

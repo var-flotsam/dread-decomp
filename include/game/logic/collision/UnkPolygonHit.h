@@ -1,8 +1,8 @@
 #pragma once
 
 // What a polygon collection shape's queries (src/game/logic/collision/CPolygonCollectionShape*) pass
-// to their sink (UnkLocalQuery::vf_0x10) and collect from the pair tests. Names and layouts are
-// placeholders.
+// to their sink (UnkLocalQuery::vf_0x10) and collect from the pair tests.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 

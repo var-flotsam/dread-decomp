@@ -5,6 +5,7 @@
 // fn_7100087388 and the names are placeholders: an allocator and flags word (0xe), a pointer
 // vector (base/global/CRntVector.h, flags 0xe, reserved to 11 entries through its own allocator) and six
 // zeroed words.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

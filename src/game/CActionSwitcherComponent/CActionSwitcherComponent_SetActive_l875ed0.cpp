@@ -1,5 +1,6 @@
 // CActionSwitcherComponent's unit: switches it on or off, tells the owner's weak target and sends the owner's
-// animation the char class's activate or deactivate action. Names and layouts are placeholders.
+// animation the char class's activate or deactivate action.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkTU1730.h"

@@ -1,5 +1,6 @@
 // CBreakableTileGroup's unit: the tile at a point, unless it is in state 2. A point on a cell boundary also looks in the cell
-// before it along that axis, then in the cell before it along both. Names and layouts are placeholders.
+// before it along that axis, then in the cell before it along both.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkTileCells.h"

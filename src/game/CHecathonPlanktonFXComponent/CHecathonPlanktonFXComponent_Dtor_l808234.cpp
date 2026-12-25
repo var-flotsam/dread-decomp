@@ -1,6 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): the destructor. It drops the model at
 // +0x12c0, takes every emitter's model off the render manager, clears the emitters, frees the list
-// at +0x1298 and releases the path id before the base destructor. Names and layouts are placeholders.
+// at +0x1298 and releases the path id before the base destructor.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/FixedVector.h"

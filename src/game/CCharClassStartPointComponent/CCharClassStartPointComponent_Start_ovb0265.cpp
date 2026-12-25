@@ -3,8 +3,8 @@
 // 0x258). When the owner has the object at +0x1e0 and the name at +0x40 is not empty, the script function it
 // names ("<scenario>.<name>" unless the name already holds a ".") is run with the owner and the argument.
 // Then the id at +0x70 is applied (flag +0x78) and, when the argument is the game manager's player (after
-// fn_7100e01fc8 if it was already), the argument is handed to the global at g_unk_71726bee10. Names and
-// layouts are placeholders.
+// fn_7100e01fc8 if it was already), the argument is handed to the global at g_unk_71726bee10.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

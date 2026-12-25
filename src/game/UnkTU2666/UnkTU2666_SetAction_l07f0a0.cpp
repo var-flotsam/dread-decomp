@@ -1,5 +1,6 @@
 // Unit 2666 Lua binding ("ssf"): sends the named entity's animation component an action, and, for a value
-// above 0, moves it to that fraction (at most 1) of the found entry's +0x28. Names and layouts are placeholders.
+// above 0, moves it to that fraction (at most 1) of the found entry's +0x28.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"

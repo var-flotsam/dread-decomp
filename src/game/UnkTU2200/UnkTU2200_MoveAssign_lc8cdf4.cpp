@@ -1,6 +1,6 @@
 // Unit 2200 (hint CCutSceneDef): the move assignment of the record fn_7100c8c7b4 copy-assigns: its ids are
 // taken over and its four arrays (takes, shots, path ids, path entries) take over the other's storage.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

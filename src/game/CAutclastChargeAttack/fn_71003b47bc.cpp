@@ -3,7 +3,7 @@
 // along its facing axis must lie near the middle of a 100-unit cell (within twice g_unk_7101a2adf8 of
 // 40), and both of the attack's own checks must pass; then the owner's position, moved to the middle of
 // its cell along the axis it moves on, must have a clear path along its up axis (fn_71003b514c).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"

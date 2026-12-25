@@ -1,5 +1,6 @@
 // CAIAttackComponent unit (unit 2705): picks the force-damage mode of a hit on a target, hands the hit on, and
-// on results 1 and 10 tells the AI and flags the component. Names and layouts are placeholders.
+// on results 1 and 10 tells the AI and flags the component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

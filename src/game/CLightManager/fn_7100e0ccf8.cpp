@@ -2,6 +2,7 @@
 // the object restores its vtable, clears (fn_7100da0870) and frees its array, releases its own
 // file-path id and runs the base destructor; then the outer id is released. Three identical
 // copies.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CLightsDef.h"

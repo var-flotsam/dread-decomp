@@ -1,5 +1,5 @@
 // Unit 71 of tools/tu_map.py: encodes an owned-or-borrowed block as base64 text, appended to a string.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "game/UnkBlob_u71.h"
 #include "types.h"

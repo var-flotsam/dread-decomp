@@ -1,5 +1,6 @@
 // CAbilityGhostAura unit: the point a given distance back along the ability's trail of recorded positions,
-// starting from the owner's position. Names and layouts are placeholders.
+// starting from the owner's position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/UnkVec3fOps.h"

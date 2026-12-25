@@ -1,5 +1,6 @@
 // msapi::res::CRenderRes's unit: after the base load, makes the data object for the four-character tag in the
-// stream's header, stores its kind and answers whether data exists. Names and layouts are placeholders.
+// stream's header, stores its kind and answers whether data exists.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"

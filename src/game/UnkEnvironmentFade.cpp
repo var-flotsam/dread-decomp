@@ -3,10 +3,11 @@
 // the values the render manager has now to new ones over a time, one channel at a time. Each
 // channel has its duration, its progress (0 while it runs, 1 when it is done at once) and a flag,
 // in three arrays of 29; the values faded live before them. fn_7100d8e398 applies a preset with
-// these setters (the object at +0x28 of its first argument). Names and layouts are placeholders.
+// these setters (the object at +0x28 of its first argument).
 // Holds fn_7100f97f64, fn_7100f9800c, fn_7100f98094, fn_7100f9819c, fn_7100f98244, fn_7100f98370,
 // fn_7100f98410, fn_7100f98d24, fn_7100f98dc4 and fn_7100f990e0 (start a channel's fade) and
 // fn_7100f989f0 (sets the texture by its path).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"

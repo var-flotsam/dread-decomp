@@ -2,6 +2,7 @@
 // constructors of iterator values whose elements are moved out of line (tail calls).
 // 0xb0-byte elements: fn_71000dbc34 (fn_7100097d18), fn_71000dbd7c (fn_71000e6fd8).
 // 0xc8-byte elements: fn_7100260bd0 (fn_710025b278), fn_7100260df8 (fn_7100260718).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
 #include "game/UnkTU2647.h"
 #include "game/UnkTU85.h"

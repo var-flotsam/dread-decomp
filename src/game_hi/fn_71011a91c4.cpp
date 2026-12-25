@@ -1,6 +1,7 @@
 // Handles a resource-backed item: unless deferring, looks up its resource's handler and queues
 // the handler when it is idle; otherwise (or when nothing is queued) resets the item and
 // forwards it to the global manager.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXPool/CDefinition.h"

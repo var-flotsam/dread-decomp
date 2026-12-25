@@ -1,6 +1,6 @@
 // navmesh::CFixedDynamicSmartLinkRule's unit (unit 354): applies the rule to a link between two points that
 // are the rule's own (forward) or their mirror images (reverse, only when the rule goes both ways).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"

@@ -1,7 +1,8 @@
 // game::logic::collision::CAABoxShape2D's unit (tools/tu_map.py): the box read from a file. After the
 // shape's transform (fn_7100d6c288), its width and height (both zero once the file is exhausted)
 // give the corners at +0xa8 and +0xb0, centred on the origin; then the shape updates itself (slot
-// 0x80). Names and layouts are placeholders.
+// 0x80).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntFile.h"
 #include "game/logic/collision/CShape.h"
 #include "types.h"

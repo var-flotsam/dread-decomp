@@ -1,5 +1,6 @@
 // State checksum of an object: tag 0xc, a 64-bit value reached through its first pointer, the
 // hash of one reference and the hash of an embedded sub-object.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkHashStream.h"
 #include "game/UnkTU70.h"
 

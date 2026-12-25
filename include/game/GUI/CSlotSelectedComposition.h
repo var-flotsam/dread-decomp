@@ -2,7 +2,7 @@
 
 // CSlotSelectedComposition: functions of this translation unit that other files call (tools/tu_map.py unit 1720,
 // 0x7100b7c7d0-0x7100b7d05c). One declaration per symbol: include this instead of declaring one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/CClass.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"

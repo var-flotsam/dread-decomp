@@ -1,7 +1,8 @@
 // CActor's unit (tools/tu_map.py unit 341): End of a reflected array of callback lists
 // (base::UnkCallbackListShort, 0x40 bytes, with the vtables src/clones/clones_00.cpp gives
 // fn_710023ac4c's copy). The iterator's constructor and assignment re-point its cached value
-// through fn_710023ac4c, kept out of line. Names are placeholders.
+// through fn_710023ac4c, kept out of line.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"

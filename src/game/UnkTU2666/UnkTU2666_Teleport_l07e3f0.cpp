@@ -1,7 +1,8 @@
 // Unit 2666 (lua_bind): moves the entity named by argument 1 to the entity or landmark named by
 // argument 2 (onto the ground below it when argument 3 is set or the target stands on ground),
 // turns it the same way and tells its movement and animation. Returns 1 when there is no such
-// entity. Names and layouts are placeholders.
+// entity.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"

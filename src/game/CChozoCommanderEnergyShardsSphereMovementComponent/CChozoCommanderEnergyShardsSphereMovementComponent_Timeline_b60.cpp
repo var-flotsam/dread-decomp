@@ -1,7 +1,8 @@
 // CChozoCommanderEnergyShardsSphereMovementComponent's unit (tools/tu_map.py): after the base call
 // (fn_71010d1a90), when the owner's (+0x30) +0x1b8 object is in state 2 (+0x70) and the owner has a
 // timeline (+0x2e8) that does not know the fixed id 0x793b324db7dc1890 yet, sets g_unk_7101649720 to
-// the all-flags mask. Names are placeholders.
+// the all-flags mask.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"

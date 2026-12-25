@@ -1,6 +1,7 @@
 // Unit 2640's unit: reflected collection slot 0x128, erase the 0x50-byte entry an index iterator names through
 // fn_7100ffdac8. The index goes through a 64-bit byte offset from the collection and a pointer difference, which keeps
-// the original's unfolded exact division. Names are placeholders.
+// the original's unfolded exact division.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkCollection_U2640x50_A6_b67;

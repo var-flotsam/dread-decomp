@@ -4,6 +4,7 @@
 // a state value at +0x244, a busy flag at +0x240, and an owner at +0x160 whose member at +0x78
 // receives the flag. The callers pass components found by hash or entries of a component list.
 // Only the members the definition touches are spelled out; names and layout are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/UnkCloneCalls.h"
 #include "base/global/CStrId.h"

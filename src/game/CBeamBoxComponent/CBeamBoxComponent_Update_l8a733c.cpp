@@ -1,7 +1,7 @@
 // CBeamBoxComponent's unit (1355): the update. Until it has started, it either plays the named track on the
 // owner and listens to the animation, or moves the owner between two points by a clamped progress; then,
-// while a count or one of three timeline ids is set, it runs a timer that clears them. Names and layouts are
-// placeholders.
+// while a count or one of three timeline ids is set, it runs a timer that clears them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/IsNear.h"

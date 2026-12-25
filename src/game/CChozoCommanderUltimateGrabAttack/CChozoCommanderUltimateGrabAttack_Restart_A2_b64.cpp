@@ -2,8 +2,8 @@
 // fn_71004432b8's reset (src/game/CChozoCommanderUltimateGrabAttack/fn_71004432b8.cpp) followed by
 // setting the flag at +0x13a. With the flag at +0x13d set the time is the owner's animation float for a
 // fixed name hash, otherwise -1.0; the four floats at +0x140 become (0, -1, -1, -1) and the unit's
-// timing function runs with the id of the object at +0x98 (0x7fffffff when there is none). Names and
-// layouts are placeholders.
+// timing function runs with the id of the object at +0x98 (0x7fffffff when there is none).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoCommanderUltimateGrabAttack.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkAnimationComponent.h"

@@ -1,6 +1,6 @@
 // Unit 259 of tools/tu_map.py (the graphics system's unit): sets a colour from its four float
 // components (stored at +0x40-0x4c) and its packed 8-bit RGBA form at +0x50 (red in the top byte).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU259.h"
 #include "types.h"
 

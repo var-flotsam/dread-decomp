@@ -1,7 +1,8 @@
 // In the CPickableItemComponent unit (unit 1493, name from reflection): fn_71009d0184 runs the base
 // step (fn_71009cd5c4), clears +0x1b4, registers the object with the game manager under the id
 // g_unk_717273ffc0 (fn_7100de9540) and hands the member at +0x168 a counted copy of the owner's
-// (+0x18) name id at +0x30 (fn_71009d023c). Names and layouts are placeholders.
+// (+0x18) name id at +0x30 (fn_71009d023c).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"

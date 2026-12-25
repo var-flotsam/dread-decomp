@@ -1,7 +1,8 @@
 // game::logic::collision::CPolygonCollectionShape's unit: one polygon collection against another placed at
 // an offset. Every pair of polygons whose bounds meet is tested edge against edge; with the flag set and no
 // edge contact, a polygon holding the other's first vertex is reported too. Hits go to the query's sink
-// until it asks to stop (bit 1). Names and layouts are placeholders.
+// until it asks to stop (bit 1).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBox2D.h"

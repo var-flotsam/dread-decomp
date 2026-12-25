@@ -1,7 +1,7 @@
 // game::logic::collision::CAABoxShape2D's unit: moves the box's two corners (+0xa8 and +0xb0) by `delta`, then lets it update
 // (vf_0x80), as the capsule shape does; the delta is read as plain floats, so it is reread after
 // each store (src/game/logic/collision/CCapsuleShape2D/fn_7100d6025c.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkBoxShape2D_7100d5e570 {

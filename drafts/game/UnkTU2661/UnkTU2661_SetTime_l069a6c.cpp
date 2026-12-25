@@ -1,6 +1,7 @@
 // Unit 2661 (CCutscene::CTunableCutscene): moves a cutscene to a time, snapped to a whole frame: either straight
 // there, or from take to take, looping or holding the takes that ask for it; then tells the camera how far into
-// the take it is. Names and layouts are placeholders.
+// the take it is.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "game/CAnimationComponent.h"

@@ -1,6 +1,7 @@
 // Static initialiser of unit 2566 (CMinimapManager): the header ids, the map's saved properties, the unit's
 // reflected types (its classes, enums and collections), its string ids, the lists the map's quads are gathered in,
-// how each kind of icon pulses and the fade times. Names and layouts are placeholders.
+// how each kind of icon pulses and the fade times.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../game_s7/UnkStaticInitS7.h"

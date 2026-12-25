@@ -2,8 +2,8 @@
 // owner's (+0x8) AI component (+0x240) is a CChozoCommanderAIComponent and the actor the owner acts against
 // has a character class (+0x220): picks one of the component's two heights at +0x15d1c/+0x15d24 by the
 // sign of the owner's matrix element 2 and, when the actor's x is within half its reach (fn_7100977b90 of
-// its +0x1f8) plus 5 of it, sends the class a request with mode 1 (descriptors as UnkSpitSend). Names are
-// placeholders.
+// its +0x1f8) plus 5 of it, sends the class a request with mode 1 (descriptors as UnkSpitSend).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

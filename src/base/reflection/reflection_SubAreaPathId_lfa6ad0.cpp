@@ -1,5 +1,6 @@
 // base::reflection's unit (tools/tu_map.py, unit 2610): builds the lower-case file-path id
-// "subarea_<a>_<b>[_<c>]" from three named ids (fn_7100fa6ad0). Names and layouts are placeholders.
+// "subarea_<a>_<b>[_<c>]" from three named ids (fn_7100fa6ad0).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/UnkPathId_lfa6ad0.h"
 #include "base/global/CFilePathStrId.h"

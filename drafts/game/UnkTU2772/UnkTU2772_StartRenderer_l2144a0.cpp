@@ -1,6 +1,7 @@
 // nn::atk unit 2772: starts the sound system: opens the audio renderer with the settings, carves its buffers out of
 // the caller's memory, adds the sinks, the voice pool and the sub mixes the settings ask for, and routes the
-// mixes to the final one. Names and layouts are placeholders.
+// mixes to the final one.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/audio.h>
 #include <nn/nn_Result.h>
 #include <nn/os.h>

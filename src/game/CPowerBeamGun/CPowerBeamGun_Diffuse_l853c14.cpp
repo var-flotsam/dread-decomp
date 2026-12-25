@@ -1,6 +1,7 @@
 // CPowerBeamGun's unit (tools/tu_map.py unit 1312): the diffusion beam's impact. After the shot's sound
 // (fn_7100836340), a shot with the diffusion flag damages every actor within fDiffusionRadius of the impact, one
-// entry per actor name, and breaks the tiles there that the beam can break. Names and layouts are placeholders.
+// entry per actor name, and breaks the tiles there that the beam can break.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"

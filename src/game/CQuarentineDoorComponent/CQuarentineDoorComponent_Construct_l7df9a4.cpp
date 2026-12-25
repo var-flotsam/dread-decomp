@@ -1,6 +1,7 @@
 // CQuarentineDoorComponent: its constructor. The component base, the string-id list at +0x40, its own vtable,
 // default flags and values, its state machine with three numbered states, then the class-entry pass of
-// CBaseObject. Names and layouts are placeholders.
+// CBaseObject.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"

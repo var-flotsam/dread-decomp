@@ -1,8 +1,8 @@
 // Unit 688 (behaviortree::CChozoRobotSoldierGotoShootingPositionAction): the action's update. With the
 // robot soldier's shooting point near its navigation side, it turns to face the target (and resets the
 // soldier when its navigation is not in a kind-5 record); otherwise, while moves are pending, it sends the
-// navigation to the target's position; with neither, it only faces the target. Names and layouts are
-// placeholders.
+// navigation to the target's position; with neither, it only faces the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

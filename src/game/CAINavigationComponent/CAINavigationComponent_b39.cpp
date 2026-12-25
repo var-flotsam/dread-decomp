@@ -1,7 +1,8 @@
 // CAINavigationComponent unit (tools/tu_map.py unit 1113): a destructor. It stores its vtable, detaches
 // itself from the owner of the counted link at +0x18 (fn_7101137c84) and drops the link's reference
 // (released through vtable slot 0x10 at zero); fn_71006f538c is the deleting form, freeing the object with
-// fn_7100083c00. Names and layouts are placeholders.
+// fn_7100083c00.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAINavigationComponent.h"
 #include "game/CAttackComponent.h"

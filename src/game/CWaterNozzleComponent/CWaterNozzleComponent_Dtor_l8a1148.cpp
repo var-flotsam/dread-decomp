@@ -1,7 +1,8 @@
 // CWaterNozzleComponent's unit (tools/tu_map.py): its destructor (fn_71008a1148): the callback list at
 // +0x2b0 drops its counted reference and frees its callbacks, four value holders from +0x240 down to
 // +0xf0 and the member at +0x40 are destroyed, then the component's base destructor runs
-// (fn_71010c4194). Names and layouts are placeholders.
+// (fn_71010c4194).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"

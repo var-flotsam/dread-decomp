@@ -4,7 +4,8 @@
 // 0x50 bytes. The dictionary has base::global::CRntDictionary's layout (base/global/CRntDictionary.h): its
 // allocator, flags and count, the buckets, then the list's two ends; its nodes are a key, a value, the list
 // links and the next node of the key's bucket. One map's values are themselves id maps, so the same layout
-// serves the outer maps and their values. Names and layouts are placeholders.
+// serves the outer maps and their values.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

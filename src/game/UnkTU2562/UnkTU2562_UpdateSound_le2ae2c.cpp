@@ -1,6 +1,7 @@
 // CLogicDroppedItemManager's unit (2562): keeps one sound playing at the mean position of a group of
 // dropped items, picking one of three audio presets by how many there are; a sound of another preset, or of
-// a group that is now empty, is faded out. Names and layouts are placeholders.
+// a group that is now empty, is faded out.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

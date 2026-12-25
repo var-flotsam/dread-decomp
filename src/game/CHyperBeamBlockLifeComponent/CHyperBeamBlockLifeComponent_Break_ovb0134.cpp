@@ -3,7 +3,8 @@
 // with the mask of all timeline layers (base/global/timeline/TLayers.h), and the component's listener
 // (+0x3a0) is moved onto the timeline (fn_7100a2d4d0 detaches it, fn_710082efe8 hands out the timeline's
 // link, fn_7100a2d4c8 attaches it) to call fn_71008dfe04. Then the owner's action switcher
-// (fn_71002b3b84) gets the hash 0xa6a4b8f65b760be7. Returns 0. Names and layouts are placeholders.
+// (fn_71002b3b84) gets the hash 0xa6a4b8f65b760be7. Returns 0.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"

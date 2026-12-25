@@ -1,6 +1,7 @@
 // CSamusAnalogAimMovementState::CParams unit: after the base update, unless skipped, still moving or the target is
 // not in state 15, sends a movement request that the tweak-fall track fills in: to the owner's animation while its
-// +0x2b0 object is in state 2 or 3, else to the target. Names and layouts are placeholders.
+// +0x2b0 object is in state 2 or 3, else to the target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"

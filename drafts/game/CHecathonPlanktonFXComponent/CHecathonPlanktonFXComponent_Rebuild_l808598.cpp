@@ -1,7 +1,7 @@
 // CHecathonPlanktonFXComponent (tools/tu_map.py unit 1271): rebuilds the effect for the area's polygon. Each
 // floor edge gets an emitter whose points stand a tile apart along it, emitters without an edge are put back,
 // and the polygon's outline, seen from `position`, becomes the strip's triangles.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
 

@@ -1,6 +1,7 @@
 // Unit base::reflection: looks two ids up in the target's chained hash map; with both found, merges the
 // second's scene group items into the first's sorted list, with only the second, passes the flag on to
-// each of its items. Names and layouts are placeholders.
+// each of its items.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "engine/UnkSceneGroupItem.h"
 #include "types.h"
 

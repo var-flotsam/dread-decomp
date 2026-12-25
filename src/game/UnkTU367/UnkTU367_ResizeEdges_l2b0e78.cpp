@@ -1,5 +1,5 @@
 // Unit 367: resizes a navigation-mesh cell's edge table, constructing the new records as unset edges.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavEdgeRecord.h"
 #include "types.h"
 

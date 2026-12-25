@@ -2,7 +2,8 @@
 // src/game/CYamplotXBiteAttack/CYamplotXAttack_Damage_b65a4.cpp with one string id: unless the owner's
 // (+0x8) component at +0x2c8 is frozen (fn_71007f9f20), the request's id at +0xb8 becomes the unit's
 // static id, its value (fn_71008c1538) is what fn_7100789f5c gives for that id, the word at +0xc8 is set
-// to 1 and the byte at +0xd4 cleared. Names and layouts are placeholders.
+// to 1 and the byte at +0xd4 cleared.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CFrozenComponent.h"

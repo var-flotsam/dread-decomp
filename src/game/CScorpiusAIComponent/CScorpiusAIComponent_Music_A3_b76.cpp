@@ -1,6 +1,7 @@
 // CScorpiusAIComponent's unit (tools/tu_map.py), fn_7100698200: makes two calls of fn_7100fdcf2c on the music
 // manager (game/sound/CMusicManager.h) with 0.2, their flags set by the flag at +0x14c28, then sets the flag at
-// +0x14d80. Names and layouts are placeholders.
+// +0x14d80.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBossAIComponent.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"

@@ -5,6 +5,7 @@
 // fn_71000d12a4). Also equality of a 4-byte value and a float vector compared within a tolerance:
 // two components and a global tolerance (fn_7100121508, fn_710012187c), three components and 0.001
 // (fn_71000cb0c8, fn_71000cb4dc).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkValuePairRef.h"
 #include "types.h"

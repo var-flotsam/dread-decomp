@@ -1,6 +1,7 @@
 // behaviortree::CWasImpacted's unit (tools/tu_map.py): holds when the AI's last impact time (+0x112c, -1 for
 // none) is below the limit at +0x38; with the flag at +0x3c set, the impact must also not be blocked (vf_0x170 of
-// the object at +0x218) and the actor must face away from its target. Names and layouts are placeholders.
+// the object at +0x218) and the actor must face away from its target.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "types.h"

@@ -1,7 +1,8 @@
 // CSwarmControllerComponent unit (tools/tu_map.py unit 1163): fn_7100747f74 releases the pending
 // callback object at +0x260 (fn_71005c4828), then fades out (0.2, fn_7100105a80) every sound still
 // alive among the weak references of the array at +0x230 (fn_7100748064 gives reference i, as in
-// src/game/CShotManager.cpp). Names and layouts are placeholders.
+// src/game/CShotManager.cpp).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSound.h"
 #include "game/CSwarmControllerComponent.h"

@@ -1,6 +1,7 @@
 // CAutoolAIComponent's unit (tools/tu_map.py unit 570): after the base step, when the owner has a partner
 // with a smart object, places the owner at the partner's first link target (its translation, then its
-// angles) and records the smart object's value. Names and layouts are placeholders.
+// angles) and records the smart object's value.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/ErasedValueVector.h"
 #include "base/reflection/UnkReflStatics.h"

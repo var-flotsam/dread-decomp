@@ -1,5 +1,6 @@
 // UnkTU437 (the CAimComponent unit): drives the actor's aim animation actions and its facing angle, then
-// keeps the aim state in step with what the movement object is doing. Names and layouts are placeholders.
+// keeps the aim state in step with what the movement object is doing.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Vector3.h"

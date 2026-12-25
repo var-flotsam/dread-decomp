@@ -1,6 +1,6 @@
 // Unit 129 of tools/tu_map.py (no reliable name): copies the 23 words at +0x20 of a secondary base
 // (the primary object's block at +0x40) to an output block unless it is that block, and returns true.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
 struct UnkWords_a4a2c {

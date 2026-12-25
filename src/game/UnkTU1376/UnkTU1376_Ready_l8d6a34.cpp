@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): whether the door is ready: both linked lights (when present)
 // report their flag at +0x490, and the value fn_71008d1b4c reads equals the door's non-zero id at +0xa14.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/UnkTU437.h"

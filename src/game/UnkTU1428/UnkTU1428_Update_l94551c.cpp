@@ -2,7 +2,7 @@
 // (fn_710093fab8 when nearly still or the sub-area manager says so, else the ground or air step),
 // counts down the timers at +0x23d0 and +0x2648, runs the mode's own step (in mode 3 the spin part's
 // position and angle and the interpolator's time) and scales the rolling sound by the speed.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"

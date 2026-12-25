@@ -1,6 +1,6 @@
 // CFlockingSwarmControllerComponent unit: removes the swarm's tile blockers from the owner's collision
 // container (fn_7100863e04) and empties the list, then clears a counter in each swarm entry.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCollisionComponent.h"
 #include "types.h"
 

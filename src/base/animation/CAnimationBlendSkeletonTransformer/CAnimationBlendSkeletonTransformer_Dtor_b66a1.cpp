@@ -2,7 +2,7 @@
 // destructor (the layout of UnkBlendTransformerCtor.cpp): the vtable, the shared pointer at 0xd0,
 // the two members at 0x98 and 0x60 (destroyed out of line by fn_7100014e88), then the base part
 // (fn_7100005ab0, CAnimationSkeletonTransformer_Dtor_b66a1.cpp); also the shared pointer's setter.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
 #include "base/global/CRntVector.h"

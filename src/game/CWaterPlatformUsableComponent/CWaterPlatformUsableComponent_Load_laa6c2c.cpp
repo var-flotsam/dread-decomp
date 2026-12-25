@@ -1,6 +1,6 @@
 // CWaterPlatformUsableComponent's unit: reads "Completed" from the blackboard section; a completed platform
 // is marked used, raised, runs "OnUseCompleted" and lights the guide, else the guide light is off.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,6 @@
 // Copy of fn_71010cc9a4 (CEnemyMovement_MaskedFlags.cpp) reached through the secondary base at +0x6e8:
-// the this-adjusting entry with the body repeated. Names and layouts are placeholders.
+// the this-adjusting entry with the body repeated.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 struct UnkEnemyMovementOther2 {
     void** vtable;

@@ -1,6 +1,6 @@
 // CMissileMovement unit: after the movement's update (fn_7100ac3880), the velocity at +0x4b8 is the
-// direction at +0x40 scaled by the speed of the tunable data at +0x5f0 (its +0x134). Names and
-// layouts are placeholders.
+// direction at +0x40 scaled by the speed of the tunable data at +0x5f0 (its +0x134).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CProjectileMovement.h"
 #include "types.h"

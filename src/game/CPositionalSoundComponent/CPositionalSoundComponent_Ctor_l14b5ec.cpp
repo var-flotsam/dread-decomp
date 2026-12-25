@@ -1,6 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py, the name from reflection): the constructor. The
 // component base, the vtables, four empty sound paths, two empty sound handles, an empty id and the
-// defaults; then every path in use is set empty again. Names and layouts are placeholders.
+// defaults; then every path in use is set empty again.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"

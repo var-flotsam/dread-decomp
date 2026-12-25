@@ -1,5 +1,5 @@
 // behaviortree::CGoToPointAction unit: forwards to the virtual at slot 0x570 of the object.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/behaviortree/CGoToPointAction.h"
 #include "types.h"
 

@@ -1,6 +1,6 @@
 // Unit 72 of tools/tu_map.py (base::reflection::CClass's unit): the values a reflected function is called
 // with: a copy of its parameters' defaults, with each given value put, in order, into the next empty slot.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkReflValueElem_7100095acc.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"

@@ -1,6 +1,7 @@
 // base::tunable::CTunable's unit: erases one 0x160-byte record of an array (three string ids and a
 // string with inline storage): the record is destroyed and each later one moved down one. Returns the
-// slot the iterator named. Names and layouts are placeholders.
+// slot the iterator named.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkTunableLine.h"

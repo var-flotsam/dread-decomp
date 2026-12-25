@@ -1,6 +1,7 @@
 // CChozoCommanderUltimateGrabAttack unit (658): begins the grab. Works out where the grab happens, picks the action
 // both actors are sent, turns (and, when asked, moves) the commander there, puts the player in place and hands the
-// grab to the player's grab component. Names and layouts are placeholders.
+// grab to the player's grab component.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

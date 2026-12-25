@@ -2,6 +2,7 @@
 
 // A value with a u32 at +8 and a string id at +0x10, copy-assigned member by member
 // (fn_7100b96dec and its copies). What the first 8 bytes hold is unknown (not assigned).
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
 #include "types.h"

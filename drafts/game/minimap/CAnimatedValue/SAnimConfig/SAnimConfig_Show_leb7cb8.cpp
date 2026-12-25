@@ -1,5 +1,6 @@
 // Unit 2567 (the minimap's animated values): creates an item's modifier on first use, with the settings
-// of kind 1, and refreshes it. Names and layouts are placeholders.
+// of kind 1, and refreshes it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "../../../../../src/game_aca57c/UnkBufferString.h"

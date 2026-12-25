@@ -1,6 +1,6 @@
 // Unit 2200 (CCutSceneDef neighbourhood): erases the 0xa0-byte entry an index iterator names from a
 // vector: destroys it, moves each later entry down one and destroys the moved-from one.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/UnkDestructors.h"

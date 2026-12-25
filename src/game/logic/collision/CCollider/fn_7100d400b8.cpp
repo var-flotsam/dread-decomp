@@ -3,6 +3,7 @@
 // it reserves (rounded up to the step), then exactly enough, fills the new slots with nulls and
 // takes the new count; the slot is then assigned (out of line). Two array types (one Reserve and
 // one slot assignment each), two copies each.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CRntVector.h"

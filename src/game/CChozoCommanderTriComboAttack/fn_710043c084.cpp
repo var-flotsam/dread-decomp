@@ -3,6 +3,7 @@
 // +0x228 hits, the sign of the owner's facing is compared with the sign of the overlap along x; if
 // they agree and the owner is past the edge of the hit shape, the offset is added to both of two
 // fields of the output.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/CModelUpdaterComponent.h"

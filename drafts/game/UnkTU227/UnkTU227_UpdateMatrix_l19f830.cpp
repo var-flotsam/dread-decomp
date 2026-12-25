@@ -1,5 +1,6 @@
 // Unit 227: rebuilds an object's view-projection matrix from its position, direction, distance and angle ranges
-// when it is marked dirty, and returns it. Names and layouts are placeholders.
+// when it is marked dirty, and returns it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkMat4f.h"

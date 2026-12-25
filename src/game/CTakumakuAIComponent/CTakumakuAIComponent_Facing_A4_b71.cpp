@@ -1,7 +1,7 @@
 // CTakumakuAIComponent's unit (tools/tu_map.py): when the owner (+0x30) has a controller (+0x220), takes the
 // x of the owner's transform (+0x38) applied to (1, 0, 0) and, past +-0.001, sends ids 4 and 8 (swapped by
 // sign) through fn_71011785a8 and fn_7101178564 (as CShakernautAIComponent_Flip_b53.cpp).
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "types.h"

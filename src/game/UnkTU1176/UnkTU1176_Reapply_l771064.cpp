@@ -1,6 +1,7 @@
 // Unit 1176 (near CCentralUnitComponent): once the component is not in state 3, finds the navigation mesh
 // groups named by its two handles (+0x578 and each 0x40-byte element of the list at +0x5e8) and re-applies
-// the entries the mesh keeps for them. Names and layouts are placeholders.
+// the entries the mesh keeps for them.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/UnkParallelFind.h"
 #include "base/global/CStrId.h"

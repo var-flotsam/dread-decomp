@@ -1,6 +1,7 @@
 // CSwarmControllerComponent's unit: launches the valid swarm members near a point, each away from it (or along a
 // given direction) at a random speed, releasing some and starting the billboard effect on the others; returns
-// how many it released. Names and layouts are placeholders.
+// how many it released.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <stdlib.h>
 

@@ -1,5 +1,5 @@
 // Unit 893: removes the first node holding `value` from a singly linked list and frees it.
-// Names and layouts are placeholders.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "types.h"
 

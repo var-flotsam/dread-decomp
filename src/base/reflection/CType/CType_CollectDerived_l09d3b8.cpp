@@ -1,5 +1,6 @@
 // base::reflection::CType's unit: appends the types derived directly from a type, then those of each
-// of them in turn. Names and layouts are placeholders.
+// of them in turn.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CType.h"
 #include "types.h"

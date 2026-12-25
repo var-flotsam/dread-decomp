@@ -1,7 +1,8 @@
 // CFlockingSwarmControllerComponent unit: the rank a swarm member takes next, from the leader's (found
 // with fn_7100739c64 when none is given). Inside the leader's own group, the lowest rank of the active
 // members, raising *order to the highest order among them; in another group, the member rank farthest
-// ahead of *order, counting round the group's rank count. Names and layouts are placeholders.
+// ahead of *order, counting round the group's rank count.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"
 

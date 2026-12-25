@@ -1,5 +1,6 @@
 // CAbilityGhostAura unit: tests a shape against the actors' collision and, when one it touches is nearer than
-// `*distance` along the direction, shortens `*distance` to it. Names and layouts are placeholders.
+// `*distance` along the direction, shortens `*distance` to it.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/Matrix44.h"
