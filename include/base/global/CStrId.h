@@ -32,6 +32,7 @@ base::global::StringPoolEntry* StringPool_Find(base::global::StringPool* pool, u
 base::global::StringPoolEntry* StringPool_Insert(base::global::StringPool* pool, u64 hash, const char* str,
                                            u32 length, bool flag);  // insert
 // The string pool's size, buckets and nodes alike (45,000).
+// The name is a guess.
 u32 StringPool_Capacity();
 void StringPool_InitHeap();
 // A string id's destructor, out of line: what static initialisers register with the atexit stub.
