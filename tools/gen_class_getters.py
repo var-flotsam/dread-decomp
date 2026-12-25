@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dread import functions  # noqa: E402
+from dread.names import GUESSES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "include" / "base" / "reflection" / "UnkClassGetters.h"
@@ -50,6 +51,7 @@ HEADER = """\
 // DREAD_REFL_CLASS_GETTER in base/reflection/CClass.h). Hand-written sources include this instead
 // of declaring the getters they call. CClass is only forward-declared here, so including this is
 // cheap; include "base/reflection/CClass.h" to use the descriptor's members.
+""" + GUESSES + """
 
 namespace base::reflection {
 class CClass;
