@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010cb9c0,1876,drafts/game/CEnemyMovement/fn_71010cb9c0.cpp,build fails,,,lean-sib3,store order in the query constructor: down (0;-1;0) words must come before field_0x88 and kind; draft reads id

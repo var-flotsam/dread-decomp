@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710107b500,1392,drafts/game/UnkTU2666/UnkTU2666_GunInfo_l07b500.cpp,operations,29.6,243,lean-p,2 instructions short (opcodes 99.7% in order): original keeps count+1 and count in separate registers in both

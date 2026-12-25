@@ -5862,6 +5862,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100586310,unresolved,2,
 0x71005873d0,unresolved,3,
 0x71005874e8,unresolved,3,
+0x710058c040,unresolved,7,"classes: own-static 7; by: Claude; on: 2026-12-25; why: lane c's byte matches held on a ceiling: every instruction matches; each reference counted is one of the function's own two guarded statics (across and down in 0x710058c040, sounds and ids in 0x71000fb040) or its guard"
 0x710058f3d4,unresolved,2,
 0x710058f4cc,unresolved,2,
 0x7100596080,unresolved,1,

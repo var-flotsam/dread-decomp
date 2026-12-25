@@ -4184,7 +4184,7 @@ address,size,name,name_source,subsystem,status
 0x7100aaa120,4,fn_7100aaa120,unknown,game?,O
 0x7100aaa124,56,fn_7100aaa124,unknown,game?,O
 0x7100aaa15c,68,fn_7100aaa15c,unknown,game?,O
-0x7100aaa1a0,1328,fn_7100aaa1a0,unknown,game?,U
+0x7100aaa1a0,1328,fn_7100aaa1a0,unknown,game?,O
 0x7100aaa6d0,264,fn_7100aaa6d0,unknown,game?,O
 0x7100aaa7d8,316,fn_7100aaa7d8,unknown,game?,O
 0x7100aaa914,480,CBombMovement_QueryHits,inferred,game?,O
@@ -5535,7 +5535,7 @@ address,size,name,name_source,subsystem,status
 0x7100aead8c,388,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::refl_InitClass",reflection,engine/reflection,O
 0x7100aeaf10,220,fn_7100aeaf10,unknown,game/core?,O
 0x7100aeafec,504,"base::reflection::refl_InitType<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>",reflection,engine/reflection,O
-0x7100aeb1e4,1448,fn_7100aeb1e4,unknown,engine/reflection?,U
+0x7100aeb1e4,1448,fn_7100aeb1e4,unknown,engine/reflection?,O
 0x7100aeb78c,744,fn_7100aeb78c,unknown,unknown,O
 0x7100aeba74,448,fn_7100aeba74,unknown,engine/reflection?,O
 0x7100aebc34,152,fn_7100aebc34,unknown,unknown,O

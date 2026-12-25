@@ -2966,7 +2966,7 @@ address,size,name,name_source,subsystem,status
 0x7100d62d40,196,fn_7100d62d40,unknown,game?,O
 0x7100d62e04,56,fn_7100d62e04,unknown,game?,O
 0x7100d62e3c,132,fn_7100d62e3c,unknown,game?,O
-0x7100d62ec0,1324,fn_7100d62ec0,unknown,game?,U
+0x7100d62ec0,1324,fn_7100d62ec0,unknown,game?,O
 0x7100d633ec,164,fn_7100d633ec,unknown,game?,O
 0x7100d63490,116,CPolygonCollectionShape_GetTranslatedBoundingBox,inferred,game?,O
 0x7100d63504,4,fn_7100d63504,unknown,game?,O
@@ -4194,7 +4194,7 @@ address,size,name,name_source,subsystem,status
 0x7100d8ba60,272,fn_7100d8ba60,unknown,unknown,U
 0x7100d8bb70,60,fn_7100d8bb70,unknown,unknown,O
 0x7100d8bbac,652,fn_7100d8bbac,unknown,unknown,U
-0x7100d8be38,1680,fn_7100d8be38,unknown,unknown,U
+0x7100d8be38,1680,fn_7100d8be38,unknown,unknown,O
 0x7100d8c4d0,12,fn_7100d8c4d0,unknown,unknown,O
 0x7100d8c4e0,140,fn_7100d8c4e0,unknown,unknown,O
 0x7100d8c56c,1248,fn_7100d8c56c,unknown,engine/reflection?,O
@@ -5703,7 +5703,7 @@ address,size,name,name_source,subsystem,status
 0x7100dfedd0,72,fn_7100dfedd0,unknown,script/bindings?,O
 0x7100dfee18,244,fn_7100dfee18,unknown,unknown,O
 0x7100dfef0c,668,fn_7100dfef0c,unknown,unknown,O
-0x7100dff1a8,1940,fn_7100dff1a8,unknown,script/bindings?,U
+0x7100dff1a8,1940,fn_7100dff1a8,unknown,script/bindings?,O
 0x7100dff93c,12,fn_7100dff93c,unknown,unknown,O
 0x7100dff948,756,fn_7100dff948,unknown,unknown,O
 0x7100dffc3c,8,fn_7100dffc3c,unknown,script/bindings?,O

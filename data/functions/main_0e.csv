@@ -3419,7 +3419,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed4024,184,fn_7100ed4024,unknown,game?,O
 0x7100ed40dc,192,fn_7100ed40dc,unknown,game?,O
 0x7100ed419c,696,CShotManager::CTunableShotManager::refl_RegisterTunable,reflection,game?,O
-0x7100ed4454,1672,fn_7100ed4454,unknown,game?,U
+0x7100ed4454,1672,fn_7100ed4454,unknown,game?,O
 0x7100ed4adc,140,fn_7100ed4adc,unknown,game?,O
 0x7100ed4b68,336,fn_7100ed4b68,unknown,unknown,O
 0x7100ed4cb8,2116,CShotManager_LoadProjectileModels,inferred,game/components?,O

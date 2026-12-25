@@ -2818,7 +2818,7 @@ address,size,name,name_source,subsystem,status
 0x710107a3a0,620,lua_bind::RecoverSpecialEnergy,string,script/bindings,O
 0x710107a610,620,lua_bind::GetPlayerEnergyStatus,string,script/bindings,O
 0x710107a880,3200,lua_bind::GainAllItemsAndPowerUps,string,script/bindings,O
-0x710107b500,1392,lua_bind::GetPlayerCurrentModeGuns,string,script/bindings,U
+0x710107b500,1392,lua_bind::GetPlayerCurrentModeGuns,string,script/bindings,O
 0x710107ba70,412,lua_bind::GetPlayerSpecialEnergyStatus,string,script/bindings,O
 0x710107bc10,68,lua_bind::SetPlayerMaxLifeOverride,string,script/bindings,O
 0x710107bc60,400,lua_bind::SetPlayerMaxLife,string,script/bindings,O
@@ -4139,7 +4139,7 @@ address,size,name,name_source,subsystem,status
 0x71010c9eec,60,fn_71010c9eec,unknown,game?,O
 0x71010c9f28,1652,fn_71010c9f28,unknown,game?,U
 0x71010ca59c,60,fn_71010ca59c,unknown,game?,O
-0x71010ca5d8,1164,fn_71010ca5d8,unknown,game?,U
+0x71010ca5d8,1164,fn_71010ca5d8,unknown,game?,O
 0x71010caa64,168,fn_71010caa64,unknown,game?,O
 0x71010cab0c,64,fn_71010cab0c,unknown,game?,O
 0x71010cab4c,1436,fn_71010cab4c,unknown,game?,U
@@ -4154,7 +4154,7 @@ address,size,name,name_source,subsystem,status
 0x71010cb518,40,fn_71010cb518,unknown,game?,O
 0x71010cb540,760,fn_71010cb540,unknown,game?,O
 0x71010cb838,392,fn_71010cb838,unknown,game?,O
-0x71010cb9c0,1876,fn_71010cb9c0,unknown,game?,U
+0x71010cb9c0,1876,fn_71010cb9c0,unknown,game?,O
 0x71010cc114,256,fn_71010cc114,unknown,game?,O
 0x71010cc214,376,fn_71010cc214,unknown,game?,O
 0x71010cc38c,24,fn_71010cc38c,unknown,game?,O
@@ -4676,7 +4676,7 @@ address,size,name,name_source,subsystem,status
 0x71010ef41c,392,fn_71010ef41c,unknown,game?,O
 0x71010ef5a4,532,fn_71010ef5a4,unknown,game?,O
 0x71010ef7b8,672,fn_71010ef7b8,unknown,game?,O
-0x71010efa58,1688,fn_71010efa58,unknown,game?,U
+0x71010efa58,1688,fn_71010efa58,unknown,game?,O
 0x71010f00f0,52,fn_71010f00f0,unknown,game?,O
 0x71010f0124,40,fn_71010f0124,unknown,game?,O
 0x71010f014c,136,fn_71010f014c,unknown,game?,O
