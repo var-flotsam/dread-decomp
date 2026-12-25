@@ -10,21 +10,22 @@
 
 // A tracked object's record: the object it stands for is `key`.
 struct UnkTrackedEntry { void* vt; u32 refCount; u32 pad; void* key; };
-struct UnkSet_ld5ac50 {
+struct UnkSet {
     void* vt;
     UnkTrackedEntry** slots;
     u32 count;
     UnkIter<UnkTrackedEntry*> begin() { return UnkIter<UnkTrackedEntry*>{slots}; }
     UnkIter<UnkTrackedEntry*> end() { return UnkIter<UnkTrackedEntry*>{slots + count}; }
-    // The record of `key`, or the end.
-    UnkIter<UnkTrackedEntry*> Find(void* const& key) {
-        for (UnkIter<UnkTrackedEntry*> it = begin(); it != end(); ++it)
-            if (*it && (*it)->key == key)
-                return it;
-        return end();
-    }
 };
-void fn_7100d5a9e4(UnkSet_ld5ac50* self, UnkTrackedEntry** it);
+
+// The record of `key` in the set, or the end.
+static inline UnkIter<UnkTrackedEntry*> FindRecord(UnkSet& set, void* const& key) {
+    for (UnkIter<UnkTrackedEntry*> it = set.begin(); it != set.end(); ++it)
+        if (*it && (*it)->key == key)
+            return it;
+    return set.end();
+}
+void fn_7100d5a9e4(UnkSet* self, UnkTrackedEntry** it);
 
 struct UnkCollider_ld5ac50 : UnkWeakTarget {
     virtual void vf_0x30();
@@ -117,10 +118,10 @@ static_assert(__builtin_offsetof(UnkOwner_ld5ac50, field_0xb8) == 0xb8, "layout"
 void fn_7100d5ac50(void* owner, UnkStruct_7100861148_Collider* collider) {
     UnkOwner_ld5ac50* self = static_cast<UnkOwner_ld5ac50*>(owner);
     UnkCollider_ld5ac50* object = reinterpret_cast<UnkCollider_ld5ac50*>(collider);
-    UnkSet_ld5ac50* set = static_cast<UnkSet_ld5ac50*>(owner);
+    UnkSet* set = static_cast<UnkSet*>(owner);
 
     for (void** item = object->field_0x124.begin(); item != object->field_0x124.end(); ++item) {
-        UnkIter<UnkTrackedEntry*> record = set->Find(*item);
+        UnkIter<UnkTrackedEntry*> record = FindRecord(*set, *item);
         if (set->end() != record)
             fn_7100d5a9e4(set, record.p);
     }
