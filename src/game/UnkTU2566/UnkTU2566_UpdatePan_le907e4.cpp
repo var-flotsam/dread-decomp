@@ -152,7 +152,9 @@ static inline bool Glide(UnkMinimapManager_le907e4* self, UnkPlayer* player) {
     const UnkMinimapTunableView_le907e4& tunable =
         reinterpret_cast<const UnkMinimapTunableView_le907e4&>(g_tunable_minimap_manager);
     const f32 scale = tunable.glide_scale * self->glide_speed;
-    const base::math::CVector2D target = dir * ease * scale + pan->velocity;
+    dir.y = dir.y * ease * scale;
+    dir.x = dir.x * ease * scale;
+    const base::math::CVector2D target = dir + pan->velocity;
     fn_7100e9405c(reinterpret_cast<UnkMinimapOwner*>(self), &target);
     return true;
 }
@@ -183,6 +185,7 @@ static inline void SetFrameColors(UnkMinimapPan_le907e4* pan) {
     fn_710007b518(&pan->Frame()->edge_color, &edge);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt) {
     UnkMinimapPan_le907e4* pan = &self->pan;
     if (!fn_7100decc5c(g_unk_7101d47310) && !fn_7100deabe4(g_unk_7101d47310) && pan->enabled) {

@@ -119,7 +119,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71001843a0,a3:5b12928ec124ba4450c815e3448bb06f,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)
 0x7100185370,a3:77c27329b6af976412d882e950667ad5,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710018f654,a3:46a0bc8a83e037d2e963de495acc800a,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)
-0x71001932dc,a3:ede2f0082f532cb68ae4392481d33f84,behaves,13,8 of 8 mutants rejected; similarity 16.1%; control; mutants 25 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x71001934e0,a3:9d06a712eae52a4161bd9c6b4fc28159,behaves,13,8 of 8 mutants rejected; similarity 29.8%; operations; mutants 34 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7100194760,a3:1d3dd025ec669f25522bd3939f98288a,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100195680,a3:d7b0ff7fe3c7e5af3fb1e91d09b3178e,behaves,13,8 of 8 mutants rejected; similarity 15.6%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
@@ -731,6 +730,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100e8bd74,a3:1b1cd322bceb37f1268df54c238a1e32,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100e8f6bc,a3:0d0130fc9d14bf5720fc6f1dabb37618,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100e906bc,a3:47f74dab7c6970af62639e5861655047,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
+0x7100e907e4,a3:bcee5250dd19d33286053e4700c6e25e,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x7100e90e6c,a3:f4b8f18d8ad784ae16bc96239ca349b2,tested,13,tested (renaming not proved: +0xd4 fadd: reads v1 where ours reads v8; which does not hold its value) (symboli,,
 0x7100e91018,a3:2250e8a1deefccc2fae9200c16b2fb35,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e91d68,a3:de5d4ab01d5ffb71eca4242b6d51fa66,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass

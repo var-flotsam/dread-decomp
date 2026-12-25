@@ -1,6 +1,5 @@
 // Unit 110 (2D geometry): an oriented box against an aligned one: every side of the first against the second,
 // and with `inside` a single point when one box holds the other.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/math/CVector.h"
@@ -38,8 +37,10 @@ struct UnkContactPoint_l127fc0 {
           param(o.param),
           flags(o.flags) {}
 
-    void SetPoint(const CVector3D& p) {
-        point = p;
+    void SetPoint(f32 x, f32 y) {
+        point.x = x;
+        point.y = y;
+        point.z = 0.0f;
         flags |= 8;
     }
 
@@ -142,16 +143,17 @@ bool fn_7100127fc0(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* 
         if (Contains(box, oriented->center)) {
             if (contacts->count == 0)
                 contacts->AddFirst();
-            contacts->Begin()->SetPoint(CVector3D{oriented->center.x, oriented->center.y, 0.0f});
+            contacts->Begin()->SetPoint(oriented->center.x, oriented->center.y);
         } else {
             CVector2D corner = {box->x0, box->y0};
             if (fn_7100110794(oriented, corner)) {
                 if (contacts->count == 0)
                     contacts->AddFirst();
-                contacts->Begin()->SetPoint(CVector3D{(box->x0 + box->x1) * 0.5f, (box->y0 + box->y1) * 0.5f, 0.0f});
+                contacts->Begin()->SetPoint((box->x0 + box->x1) * 0.5f, (box->y0 + box->y1) * 0.5f);
             }
         }
         hit = contacts->count != 0;
     }
     return hit;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

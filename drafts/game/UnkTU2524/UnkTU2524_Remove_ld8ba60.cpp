@@ -38,17 +38,17 @@ inline void SwapErase_ld8ba60(base::global::CRntVector<void*>& list, u32 index) 
 
 void fn_7100d8ba60(UnkSlotTable_ld8ba60* table, UnkSlotted_ld8ba60* object) {
     void** found = Find_ld8ba60(table->all, object);
-    if (found == table->all.end()) {
-        for (base::global::CRntVector<void*>& slot : table->slots) {
-            void** entry = Find_ld8ba60(slot, object);
-            if (entry != slot.end()) {
-                SwapErase_ld8ba60(slot, entry - slot.begin());
-                object->field_0x3a4 = false;
-                return;
-            }
-        }
+    if (found != table->all.end()) {
+        SwapErase_ld8ba60(table->all, found - table->all.begin());
+        object->field_0x3a4 = false;
         return;
     }
-    SwapErase_ld8ba60(table->all, found - table->all.begin());
-    object->field_0x3a4 = false;
+    for (base::global::CRntVector<void*>& slot : table->slots) {
+        void** entry = Find_ld8ba60(slot, object);
+        if (entry != slot.end()) {
+            SwapErase_ld8ba60(slot, entry - slot.begin());
+            object->field_0x3a4 = false;
+            return;
+        }
+    }
 }
