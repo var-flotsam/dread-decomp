@@ -9,22 +9,18 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
-#include "base/math/Vector3.h"
 #include "game/UnkTU109.h"
 #include "game/malloc.h"
 #include "types.h"
 
-// A 2D vector that copies word by word, as base::math::Vector3 does.
+// A 2D vector whose copies are not trivial.
 struct UnkVec2_lc6e8c4 {
     UnkVec2_lc6e8c4() {}
     UnkVec2_lc6e8c4(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2_lc6e8c4(const UnkVec2_lc6e8c4& o) {
-        reinterpret_cast<a_u32&>(x) = reinterpret_cast<const a_u32&>(o.x);
-        reinterpret_cast<a_u32&>(y) = reinterpret_cast<const a_u32&>(o.y);
-    }
+    UnkVec2_lc6e8c4(const UnkVec2_lc6e8c4& o) : x(o.x), y(o.y) {}
     UnkVec2_lc6e8c4& operator=(const UnkVec2_lc6e8c4& o) {
-        reinterpret_cast<a_u32&>(x) = reinterpret_cast<const a_u32&>(o.x);
-        reinterpret_cast<a_u32&>(y) = reinterpret_cast<const a_u32&>(o.y);
+        x = o.x;
+        y = o.y;
         return *this;
     }
 
@@ -260,6 +256,18 @@ static inline void MoveAllFromBack(UnkInPlaceArray_lc6e8c4<T, N>* to, UnkInPlace
         to->AddUnique(from.PopBack());
 }
 
+// Adds a corner's record, and its point when the record was not there yet.
+static inline void AddCorner(UnkVec2_lc6e8c4 p, f32 angle, const UnkOutline_lc6e8c4* outline, u32 edge,
+                             UnkRecords_lc6e8c4* records, UnkPoints_lc6e8c4* points) {
+    if (records->AddUnique(UnkRecord_lc6e8c4(p, angle, outline, edge)))
+        points->AddUnique(p);
+}
+static inline void AddNewCorner(UnkVec2_lc6e8c4 p, f32 angle, const UnkOutline_lc6e8c4* outline, u32 edge,
+                                UnkRecords_lc6e8c4* records, UnkPoints_lc6e8c4* points) {
+    if (records->AddUnique(UnkRecord_lc6e8c4(p, angle, outline, edge)))
+        points->Add(p);
+}
+
 // Marks a node as used, and adds its record and point unless it was used already or its record is there.
 static inline void AddNode(UnkNodes_lc6e8c4* nodes, u32 node, const UnkRecord_lc6e8c4& record, const UnkVec2_lc6e8c4& p,
                            UnkRecords_lc6e8c4* records, UnkPoints_lc6e8c4* points) {
@@ -298,10 +306,8 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
 
         if (whole) {
             if (facing < 0.0f || IsNear(facing, 0.0f, 0.001f)) {
-                if (records->AddUnique(UnkRecord_lc6e8c4(start, start_angle, outline, edge)))
-                    points->AddUnique(start);
-                if (records->AddUnique(UnkRecord_lc6e8c4(end, end_angle, outline, edge)))
-                    points->AddUnique(end);
+                AddCorner(start, start_angle, outline, edge, records, points);
+                AddCorner(end, end_angle, outline, edge, records, points);
             } else {
                 points->AddUnique(start);
                 points->AddUnique(end);
@@ -319,8 +325,7 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
                 AddNode(nodes, node, record, p, &front_records, &front_points);
                 break;
             }
-            if (front_records.AddUnique(UnkRecord_lc6e8c4(end, end_angle, outline, edge)))
-                front_points.Add(end);
+            AddNewCorner(end, end_angle, outline, edge, &front_records, &front_points);
             if (!outline->closed && edge == outline->LastEdge()) {
                 cut_short = true;
                 break;
@@ -336,8 +341,7 @@ bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const U
                 AddNode(nodes, node, record, p, &back_records, &back_points);
                 break;
             }
-            if (back_records.AddUnique(UnkRecord_lc6e8c4(start, start_angle, outline, edge)))
-                back_points.Add(start);
+            AddNewCorner(start, start_angle, outline, edge, &back_records, &back_points);
             if (!outline->closed && edge == 0) {
                 cut_short = true;
                 break;

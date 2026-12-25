@@ -58,36 +58,36 @@ inline bool IsNearZero(const Vector3& v, f32 tolerance) {
     return IsNearZero(v.x, tolerance) && IsNearZero(v.y, tolerance) && IsNearZero(v.z, tolerance);
 }
 
-// The owner's movement: the way it faces, and the way it goes (slot 0x370).
+// The owner's movement: a direction, which is set here to the opposite of the one slot 0x370 returns.
 struct UnkMovement_l971ee8 {
     void** vtable;
     u8 pad_0x8[0x68];
-    Vector3 facing;  // 0x70
+    Vector3 field_0x70;
 
-    // Faces `direction`, unless it is no direction at all.
-    void SetFacing(const Vector3& direction) {
+    // Takes `direction`, unless it is no direction at all.
+    void SetDirection(const Vector3& direction) {
         if (!IsNearZero(direction, 0.001f))
-            facing = direction;
+            field_0x70 = direction;
     }
-    Vector3 Direction() { return reinterpret_cast<Vector3 (*)(UnkMovement_l971ee8*)>(vtable[0x370 / 8])(this); }
+    Vector3 vf_0x370() { return reinterpret_cast<Vector3 (*)(UnkMovement_l971ee8*)>(vtable[0x370 / 8])(this); }
     bool vf_0x340(bool flag) {
         return reinterpret_cast<bool (*)(UnkMovement_l971ee8*, bool)>(vtable[0x340 / 8])(this, flag);
     }
 };
-static_assert(__builtin_offsetof(UnkMovement_l971ee8, facing) == 0x70, "layout");
+static_assert(__builtin_offsetof(UnkMovement_l971ee8, field_0x70) == 0x70, "layout");
 
 struct UnkAI_l971ee8 {
     void** vtable;
     u8 pad_0x8[0x16de];
-    u8 snap;  // 0x16e6
+    u8 field_0x16e6;
 
-    // How far from the link the owner stands for a link of `kind`.
-    f32 Offset(u32 kind) { return reinterpret_cast<f32 (*)(UnkAI_l971ee8*, u32)>(vtable[0x178 / 8])(this, kind); }
-    bool vf_0x278(bool* refuse) {
-        return reinterpret_cast<bool (*)(UnkAI_l971ee8*, bool*)>(vtable[0x278 / 8])(this, refuse);
+    // A distance from the link's end; its argument is one of the link's words (0x18, 0x34).
+    f32 vf_0x178(u32 word) { return reinterpret_cast<f32 (*)(UnkAI_l971ee8*, u32)>(vtable[0x178 / 8])(this, word); }
+    bool vf_0x278(bool* out) {
+        return reinterpret_cast<bool (*)(UnkAI_l971ee8*, bool*)>(vtable[0x278 / 8])(this, out);
     }
 };
-static_assert(__builtin_offsetof(UnkAI_l971ee8, snap) == 0x16e6, "layout");
+static_assert(__builtin_offsetof(UnkAI_l971ee8, field_0x16e6) == 0x16e6, "layout");
 
 struct UnkOwner_l971ee8 {
     void** vtable;
@@ -109,21 +109,21 @@ struct UnkOwner_l971ee8 {
 };
 static_assert(__builtin_offsetof(UnkOwner_l971ee8, field_0x298) == 0x298, "layout");
 
-// The stored link's working copy (fn_71002b57bc builds it, fn_71002b6094 destroys it): the cell, the side, the
-// point and the kind at either end, the angles to use it at and its action's name.
+// The stored link's working copy (fn_71002b57bc builds it, fn_71002b6094 destroys it): the cell, the side and
+// the point at either end, the angles the owner is turned to and its action's name.
 struct UnkLink_l971ee8 {
     u8 field_0x0;
     u8 side;    // 0x1
     u16 cell;   // 0x2
     CVector2D start;  // 0x4
     Vector3 angles;   // 0xc
-    u32 kind;         // 0x18
-    u8 end_side;      // 0x1c
+    u32 field_0x18;
+    u8 field_0x1c;
     u8 pad_0x1d;
     u16 end_cell;     // 0x1e
     CVector2D end;    // 0x20
     u8 pad_0x28[0xc];
-    u32 end_kind;  // 0x34
+    u32 field_0x34;
     base::global::StringPoolEntry* name;  // 0x38
     bool field_0x40;
     u8 pad_0x41[0xbf];
@@ -143,20 +143,20 @@ struct UnkState_l971ee8 {
     u8 pad_0x40[0x90];
     UnkObject_0x100 stored;  // 0xd0
     bool has_stored;         // 0x1d0
-    u8 in_place;             // 0x1d1
-    bool has_in_place;       // 0x1d2
-    u8 snap;                 // 0x1d3
-    bool has_snap;           // 0x1d4
+    u8 field_0x1d1;
+    bool field_0x1d2;
+    u8 field_0x1d3;
+    bool field_0x1d4;
     u8 pad_0x1d5[3];
     Vector3 start_offset;  // 0x1d8
     Vector3 end_offset;    // 0x1e4
     u8 pad_0x1f0[0xc];
-    bool turned;  // 0x1fc
+    bool field_0x1fc;
     bool field_0x1fd;
     u8 pad_0x1fe[6];
-    bool starting;  // 0x204
+    bool field_0x204;
 };
-static_assert(__builtin_offsetof(UnkState_l971ee8, starting) == 0x204, "layout");
+static_assert(__builtin_offsetof(UnkState_l971ee8, field_0x204) == 0x204, "layout");
 
 // Set for as long as it lives.
 struct UnkScopedFlag_l971ee8 {
@@ -248,9 +248,9 @@ inline bool IsSideMovement(base::reflection::ReflectedObject* movement) {
     return movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71009b57c4());
 }
 
-// Whether the movement goes the way it faces.
-inline bool GoesForward(UnkMovement_l971ee8* movement) {
-    return Dot(movement->facing, movement->Direction()) > 0.9f;
+// Whether the movement's two directions agree.
+inline bool DirectionsAgree(UnkMovement_l971ee8* movement) {
+    return Dot(movement->field_0x70, movement->vf_0x370()) > 0.9f;
 }
 
 inline Matrix44 Identity() {
@@ -322,7 +322,7 @@ inline Matrix44 RotationOf(const UnkStruct_71007142e8& motion) {
 
 bool fn_7100971ee8(UnkUnit1444_Event* state) {
     UnkState_l971ee8* self = reinterpret_cast<UnkState_l971ee8*>(state);
-    UnkScopedFlag_l971ee8 starting(self->starting);
+    UnkScopedFlag_l971ee8 running(self->field_0x204);
     if (!fn_71011782ec(self->owner->animation, kTrack_l971ee8) ||
         static_cast<UnkAction_l971ee8*>(fn_7101177d2c(self->owner->animation, kTrack_l971ee8))->field_0x14 != 0) {
         UnkTrackQuery query;
@@ -340,10 +340,10 @@ bool fn_7100971ee8(UnkUnit1444_Event* state) {
     if (!self->has_stored || !link.IsComplete())
         return false;
 
-    u8 snap = self->has_snap ? self->snap : 0;
-    // The link's angles as seen from the way the movement goes.
+    u8 flag = self->field_0x1d4 ? self->field_0x1d3 : 0;
+    // The link's angles as seen from the movement's direction (slot 0x370).
     UnkMat4f frame =
-        fn_7100079c60(&static_cast<const Vector3&>(self->movement->Direction()),
+        fn_7100079c60(&static_cast<const Vector3&>(self->movement->vf_0x370()),
                       &static_cast<const Vector3&>(Column(self->owner->transform.GetMatrix(), 1)));
     fn_7100077bbc(&frame);
     Matrix44 relative =
@@ -352,42 +352,41 @@ bool fn_7100971ee8(UnkUnit1444_Event* state) {
 
     bool turning = false;
     if (!IsNearZero(turn, 0.1f) && !fn_71010caa64(reinterpret_cast<UnkEnemyMovement_f*>(self->movement))) {
-        if (self->turned) {
-            self->owner->ai->snap = snap;
+        if (self->field_0x1fc) {
+            self->owner->ai->field_0x16e6 = flag;
             self->owner->SetAngles(Vector3(link.angles), true);
         } else {
             UnkBufferString<0x100, g_inline_string_256_allocator_vtable> name;
             CRntString_AssignStrId(name.Str(), &link.name);
             CRntString_AppendCString(name.Str(), "_startturn");
             CStrId id(*name.Str(), true);
-            UnkAnimationComponent* animation = self->owner->animation;
-            if (animation && fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
-                                           reinterpret_cast<void*>(id.data->Key()), nullptr)) {
+            auto* animation = reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation);
+            if (animation && fn_7101176e78(animation, reinterpret_cast<void*>(id.data->Key()), nullptr)) {
                 turning = Play(self, id, false);
-                if (GoesForward(self->movement)) {
+                if (DirectionsAgree(self->movement)) {
                     void* target = self->owner->field_0x298;
                     UnkTurnParams_l971ee8 params;
-                    params.SetDirection(-self->movement->Direction());
+                    params.SetDirection(-self->movement->vf_0x370());
                     fn_71006f4b0c(target, &params, 0);
-                    self->movement->SetFacing(-self->movement->Direction());
+                    self->movement->SetDirection(-self->movement->vf_0x370());
                 }
             } else {
                 UnkAction_l971ee8* action = FindAction(self->owner->animation, link.name->Key());
-                u8 in_place = self->has_in_place ? self->in_place : 0;
+                u8 alternate = self->field_0x1d2 ? self->field_0x1d1 : 0;
                 UnkVariant_l971ee8* variant = nullptr;
-                if (in_place && action)
+                if (alternate && action)
                     variant = action->Get(0x4f403ef0516a1314);
                 if (variant || (action && action->Get(0x812f56e120664fcf))) {
                     turning = Play(self, link.Name(), true);
                 } else if (fabsf(turn.y) > 3.1f) {
-                    if (GoesForward(self->movement)) {
+                    if (DirectionsAgree(self->movement)) {
                         void* target = self->owner->field_0x298;
                         UnkTurnParams_l971ee8 params;
-                        params.SetDirection(-self->movement->Direction());
+                        params.SetDirection(-self->movement->vf_0x370());
                         fn_71006f4b0c(target, &params, 0);
-                        self->movement->SetFacing(-self->movement->Direction());
+                        self->movement->SetDirection(-self->movement->vf_0x370());
                     }
-                    self->turned = self->movement->vf_0x340(false);
+                    self->field_0x1fc = self->movement->vf_0x340(false);
                 } else {
                     self->field_0x1fd = true;
                 }
@@ -429,10 +428,10 @@ bool fn_7100971ee8(UnkUnit1444_Event* state) {
                     Vector3 front = -Column(rotation, 2);
                     fn_71000769f0(&opposite, &side, &up, &front, g_unk_710164b31c);
                 }
-                self->owner->ai->snap = snap;
+                self->owner->ai->field_0x16e6 = flag;
                 self->owner->SetAngles(fn_7100076acc(reinterpret_cast<const Transform*>(&opposite)), true);
             } else {
-                self->owner->ai->snap = snap;
+                self->owner->ai->field_0x16e6 = flag;
                 self->owner->SetAngles(Vector3(link.angles), true);
             }
         }
@@ -442,8 +441,8 @@ bool fn_7100971ee8(UnkUnit1444_Event* state) {
             f32 start_distance = 0.0f;
             f32 end_distance = 0.0f;
             if (self->owner->field_0x218) {
-                start_distance = self->owner->ai->Offset(link.kind);
-                end_distance = self->owner->ai->Offset(link.end_kind);
+                start_distance = self->owner->ai->vf_0x178(link.field_0x18);
+                end_distance = self->owner->ai->vf_0x178(link.field_0x34);
             }
             UnkSegment2D path(link.start, link.end);
             Vector3 normal = SideNormal(mesh, link);
@@ -486,7 +485,7 @@ bool fn_7100971ee8(UnkUnit1444_Event* state) {
         if (!link.field_0x40) {
             if (UnkNavMesh* mesh = NavMeshManager()->navmesh) {
                 SideNormal(mesh, link);
-                self->owner->ai->Offset(link.kind);
+                self->owner->ai->vf_0x178(link.field_0x18);
             }
         }
     }

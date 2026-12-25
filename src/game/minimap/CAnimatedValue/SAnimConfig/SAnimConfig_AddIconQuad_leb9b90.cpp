@@ -7,85 +7,16 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/math/CVector4D.h"
 #include "game/UnkDashMesh.h"
+#include "game/UnkMinimapDraw.h"
+#include "game/UnkMinimapManagerView.h"
+#include "game/UnkTU2564.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
 
-// The vectors and the colour copy word by word; their user-provided copy constructors make
-// by-value arguments go through a temporary passed by address.
-struct UnkMinimapVec2 {
-    f32 x;
-    f32 y;
-    UnkMinimapVec2() {}
-    UnkMinimapVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkMinimapVec2(const UnkMinimapVec2& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-    }
-};
-
-struct UnkMinimapVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkMinimapVec3() {}
-    UnkMinimapVec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkMinimapVec3& operator=(const UnkMinimapVec3& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        return *this;
-    }
-    UnkMinimapVec3 operator*(f32 s) const { return UnkMinimapVec3(x * s, y * s, z * s); }
-    UnkMinimapVec3(const UnkMinimapVec3& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-    }
-};
-
-// The colour is a vector (its assignment is the vector's, fn_710007b518).
-struct UnkMinimapColor : base::math::CVector4D {
-    UnkMinimapColor() {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        w = 0.0f;
-    }
-    UnkMinimapColor(const UnkMinimapVec3& rgb, f32 a_) {
-        x = rgb.x;
-        y = rgb.y;
-        z = rgb.z;
-        w = a_;
-    }
-    UnkMinimapColor(const UnkMinimapColor& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-    }
-};
-
-// An item's icon definition: whether it is sized from the item's box (0xb0), which of the
-// owner's two scales it uses (0xb1), and four margins that must all be positive for the boxed
-// drawing.
-struct UnkMinimapIconDef {
-    u8 unk_0x0[0xb0];
-    bool sized_by_box;
-    bool alt_scale;
-    u8 unk_0xb2[0x2];
-    f32 margins[4];
-};
-
-// A draw list (0x28 bytes): its entries and their count, reset at the start of each pass.
-struct UnkMinimapDrawList {
-    void* data;
-    u32 count;
-    u8 unk_0xc[0x1c];
-};
+struct UnkMinimapIconDef;
 
 // What this function reads of an icon definition: its kind, its cell in the atlas (8 rows of 16
 // columns) and its pivot.
@@ -94,15 +25,11 @@ struct UnkMinimapIconView_leb9b90 {
     u32 row;     // 0x8
     u32 column;  // 0xc
     u8 pad_0x10[0x98];
-    f32 pivot_x;  // 0xa8
-    f32 pivot_y;  // 0xac
+    UnkMinimapVec2 pivot;  // 0xa8
 };
-static_assert(__builtin_offsetof(UnkMinimapIconView_leb9b90, pivot_x) == 0xa8, "layout");
+static_assert(__builtin_offsetof(UnkMinimapIconView_leb9b90, pivot) == 0xa8, "layout");
 
 extern CStrId g_unk_71727c8070;
-extern CStrId g_unk_71727c8390;
-
-// Appends a vertex (the vertex array's out-of-line PushBack).
 
 // Appends a copy of `value`, growing as CRntVector::PushBackCopy does (including its hang).
 template <class T>
@@ -120,6 +47,12 @@ inline void Append(CRntVector<T>* array, const T& value) {
     ++array->count;
 }
 
+// Appends the vertex (x, y) away from `pos`.
+inline void AddIconCorner(CRntVector<UnkMeshVertex>* positions, const UnkMinimapVec3& pos, f32 x, f32 y) {
+    UnkMeshVertex vertex(x + pos.x, y + pos.y, 0.0f + pos.z);
+    fn_7100149810(positions, &vertex);
+}
+
 void fn_7100eb9b90(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
                    UnkMinimapDrawList* lists2, const UnkMinimapIconDef* icon, UnkMinimapVec3 pos,
                    f32 size, UnkMinimapColor color, f32 angle, bool flip_u, bool flipped) {
@@ -130,14 +63,14 @@ void fn_7100eb9b90(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
     const auto* view = reinterpret_cast<const UnkMinimapIconView_leb9b90*>(icon);
 
     u16 first = positions->count;
-    indices->PushBack(first);
-    indices->PushBack(first + 3);
-    indices->PushBack(first + 1);
-    indices->PushBack(first + 1);
-    indices->PushBack(first + 3);
-    indices->PushBack(first + 2);
+    indices->PushBackCopy(first);
+    indices->PushBackCopy(first + 3);
+    indices->PushBackCopy(first + 1);
+    indices->PushBackCopy(first + 1);
+    indices->PushBackCopy(first + 3);
+    indices->PushBackCopy(first + 2);
 
-    UnkMinimapVec2 pivot(view->pivot_x, view->pivot_y);
+    UnkMinimapVec2 pivot(view->pivot.x, view->pivot.y);
     if (flipped)
         pivot.y = -pivot.y;
     f32 center_x = pivot.x * size;
@@ -149,8 +82,8 @@ void fn_7100eb9b90(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
 
     f32 y0 = top, x0 = left;
     f32 y1 = top, x1 = right;
-    f32 y2 = bottom, x2 = right;
     f32 y3 = bottom, x3 = left;
+    f32 y2 = bottom, x2 = right;
     if (angle != 0.0f) {
         f32 s = sinf(angle);
         f32 c = cosf(angle);
@@ -158,20 +91,15 @@ void fn_7100eb9b90(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
         y0 = left * s + top * c;
         x1 = right * c - top * s;
         y1 = right * s + top * c;
-        x2 = right * c - bottom * s;
-        y2 = right * s + bottom * c;
         x3 = left * c - bottom * s;
         y3 = left * s + bottom * c;
+        x2 = right * c - bottom * s;
+        y2 = right * s + bottom * c;
     }
-
-    auto add_corner = [&](f32 x, f32 y) {
-        UnkMeshVertex corner(x + pos.x, y + pos.y, 0.0f + pos.z);
-        fn_7100149810(positions, &corner);
-    };
-    add_corner(x0, y0);
-    add_corner(x1, y1);
-    add_corner(x2, y2);
-    add_corner(x3, y3);
+    AddIconCorner(positions, pos, x0, y0);
+    AddIconCorner(positions, pos, x1, y1);
+    AddIconCorner(positions, pos, x2, y2);
+    AddIconCorner(positions, pos, x3, y3);
 
     Append(colors, color);
     Append(colors, color);

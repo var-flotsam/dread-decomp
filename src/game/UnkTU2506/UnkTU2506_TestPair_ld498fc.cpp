@@ -5,6 +5,7 @@
 #include <new>
 
 #include "base/UnkCountedArray.h"
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -84,8 +85,8 @@ struct UnkContact_ld498fc {
 #pragma pack(pop)
 static_assert(sizeof(UnkContact_ld498fc) == 0x48, "UnkContact_ld498fc layout");
 
-// The same contact as the other shape sees it.
-UnkContact_ld498fc fn_7100d4a138(const UnkContact_ld498fc& contact);
+// The same contact as the other shape sees it. The first argument is not passed.
+UnkContact_ld498fc fn_7100d4a138(UnkNoArg self, const UnkContact_ld498fc& contact);
 
 struct UnkContactList_ld498fc : base::UnkCountedArray<UnkContact_ld498fc, 16> {
     UnkContactList_ld498fc() { count = 0; }
@@ -128,6 +129,8 @@ struct UnkContactWorld_ld498fc {
     u8 groups[0xb8];                    // 0xf0, by owner (UnkGroupMap_ld481bc)
     UnkClosestContact_ld498fc closest;  // 0x1a8
     UnkAllContacts_ld498fc all;         // 0x218
+
+    void ClearAll() { all.contacts.Clear(); }
 };
 static_assert(__builtin_offsetof(UnkContactWorld_ld498fc, all.origin) == 0x6a4, "UnkContactWorld_ld498fc layout");
 
@@ -207,12 +210,12 @@ static inline UnkCollider_ld498fc* AsCollider(UnkShape_ld47a40* shape) {
     return reinterpret_cast<UnkCollider_ld498fc*>(shape);
 }
 
-static inline bool NearlyEqual(f32 a, f32 b, f32 margin) {
+inline bool NearlyEqual_ld498fc(f32 a, f32 b, f32 margin) {
     return a - margin <= b && a + margin >= b;
 }
 
-static inline bool IsZero(const CVector2D& v) {
-    return NearlyEqual(v.x, 0.0f, 0.001f) && NearlyEqual(v.y, 0.0f, 0.001f);
+inline bool IsZero_ld498fc(const CVector2D& v) {
+    return NearlyEqual_ld498fc(v.x, 0.0f, 0.001f) && NearlyEqual_ld498fc(v.y, 0.0f, 0.001f);
 }
 
 // An area as four plain sides.
@@ -258,11 +261,12 @@ static inline bool CanTouch(UnkCollider_ld498fc* shape, UnkCollider_ld498fc* oth
     if (!shape->moving)
         return true;
     SetMove(move, shape);
-    if (IsZero(move))
+    if (IsZero_ld498fc(move))
         return true;
-    const UnkBounds_ld47a40& at = shape->Bounds();
-    const CVector2D old_min = {at.min_x - move.x, at.min_y - move.y};
-    const CVector2D old_max = {at.max_x - move.x, at.max_y - move.y};
+    const UnkBounds_ld47a40 at = shape->Bounds();
+    const CVector2D step = move;
+    const CVector2D old_min = {at.min_x - step.x, at.min_y - step.y};
+    const CVector2D old_max = {at.max_x - step.x, at.max_y - step.y};
     UnkArea_ld498fc swept;
     swept.min_x = at.min_x < old_min.x ? at.min_x : old_min.x;
     swept.min_y = at.min_y < old_min.y ? at.min_y : old_min.y;
@@ -287,7 +291,6 @@ void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* shape) {
     const Vector3 origin(place->m[0][3], place->m[1][3], place->m[2][3]);
     UnkCollider_ld498fc* a = AsCollider(test->shape);
     UnkCollider_ld498fc* b = other;
-    void* contacts;
     bool all = false;
     if (KeepsAllContacts(other)) {
         all = true;
@@ -296,8 +299,9 @@ void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* shape) {
         b = AsCollider(test->shape);
         all = true;
     }
+    void* contacts;
     if (all) {
-        world->all.contacts.Clear();
+        world->ClearAll();
         world->all.origin = origin;
         contacts = &world->all;
     } else {
@@ -311,7 +315,7 @@ void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* shape) {
         const UnkBounds_ld47a40& area = test->bounds;
         if (Overlaps(b->Bounds(), area))
             result.bits = fn_7100d5761c(a, b, test->layers, test->value, contacts, test->flags).bits;
-        if (!(result.bits & 1) && !IsZero(move))
+        if (!(result.bits & 1) && !IsZero_ld498fc(move))
             result.bits = fn_7100d5823c(a, b, &move, test->layers, test->value, contacts, true).bits;
     }
     if (!(result.bits & 1))
@@ -323,7 +327,7 @@ void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* shape) {
     else
         found.Add(world->closest.contact);
     for (const UnkContact_ld498fc& contact : found) {
-        const UnkContact_ld498fc flipped = fn_7100d4a138(contact);
+        const UnkContact_ld498fc flipped = fn_7100d4a138(UnkNoArg(), contact);
         UnkPair_ld498fc pair(a, b, contact, test->layers, test->value);
         UnkPair_ld498fc back(b, a, flipped, test->value, test->layers);
         if (fn_7100d48698(reinterpret_cast<UnkOwner_ld48698*>(world), a->Target(), b->Target())) {

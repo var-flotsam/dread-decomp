@@ -186,7 +186,7 @@ inline f32 LengthSq_l943f3c(const Vector3& v) {
     return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 // Whether a corner is within a tenth of a unit of (x, y) along each axis.
-inline bool IsAt_l943f3c(const CVector2D& corner, f32 x, f32 y) {
+inline bool IsAt_l943f3c(CVector2D corner, f32 x, f32 y) {
     return fabsf(corner.x - x) < 0.1f && fabsf(corner.y - y) < 0.1f;
 }
 

@@ -146,10 +146,11 @@ asm(".globl fn_7100d4f130\n.set fn_7100d4f130, _ZNSt3__17__sort3IRN12_GLOBAL__N_
 asm(".globl fn_7100d4fc80\n.set fn_7100d4fc80, _ZNSt3__17__sort4IRN12_GLOBAL__N_117UnkCmp_7100d4de00EP19UnkEntry_7100d4de00EEjT0_S6_S6_S6_T_");
 asm(".globl fn_7100d503a0\n.set fn_7100d503a0, _ZNSt3__17__sort5IRN12_GLOBAL__N_117UnkCmp_7100d4de00EP19UnkEntry_7100d4de00EEjT0_S6_S6_S6_S6_T_");
 asm(".globl fn_7100d50d00\n.set fn_7100d50d00, _ZNSt3__127__insertion_sort_incompleteIRN12_GLOBAL__N_117UnkCmp_7100d4de00EP19UnkEntry_7100d4de00EEbT0_S6_T_");
+struct UnkHit_ld4d054;  // the caller's name for the entry
 extern "C" {
 // NON_MATCHING(minor): libc++ 9.0.1's std::__sort; the original keeps the division's magic
 // constant in x28 through the loop, so every register after it differs. Same behaviour.
-void fn_7100d4de00()
+void fn_7100d4de00(UnkHit_ld4d054* first, UnkHit_ld4d054* last)
     ;
 // NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
 // registers, so fewer tails are merged. Same behaviour.

@@ -41,7 +41,7 @@ struct UnkAmiiboSingleton_laf0d38;
 struct UnkUnit36Head_b65a1;
 struct UnkEntryMap_lde4b98;
 struct UnkEntityMap_lde4b98;
-struct UnkEntityPoolList_lde4b98;
+struct UnkPoolList_deb914;
 struct UnkPooledMap_lde4b98;
 
 void fn_7100f086c8(UnkPlayerInfo* self);
@@ -58,8 +58,8 @@ void fn_7100de58e4(UnkSlotTable_lde58e4* self);
 void fn_7100e05cf0(UnkPooledMap_lde4b98* self, u32 buckets, u32 nodes);
 char* fn_7100de5d90(char* p0);
 void fn_7100de5e48(UnkEntityMap_lde4b98* self, u32 capacity, base::IAllocator* allocator, u32 flags);
-void fn_7100de5f98(UnkEntityPoolList_lde4b98* self, u32 capacity, u32 unused, u32 flags, base::IAllocator* allocator);
-char* fn_7100d8b794(char* p0);
+void fn_7100de5f98(UnkPoolList_deb914* self, u32 capacity, u32 unused, u32 flags, base::IAllocator* allocator);
+void fn_7100d8b794(char* p0);
 void fn_7100d8b888(UnkSlotTable_ld8b888* self, u32 id, u32 count);
 void fn_7100ca6844(UnkBTObserver* self);
 extern UnkAmiiboSingleton_laf0d38* g_unk_717275c378;
@@ -285,7 +285,9 @@ struct UnkEntityMap_lde4b98 {
 struct UnkEntityPoolList_lde4b98 {
     alignas(8) u8 storage[0x70];
 
-    explicit UnkEntityPoolList_lde4b98(u32 capacity) { fn_7100de5f98(this, capacity, 0, 5, nullptr); }
+    explicit UnkEntityPoolList_lde4b98(u32 capacity) {
+        fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(this), capacity, 0, 5, nullptr);
+    }
 };
 
 struct UnkCharClassTable_lde4b98 {

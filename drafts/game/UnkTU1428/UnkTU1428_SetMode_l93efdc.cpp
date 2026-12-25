@@ -372,15 +372,6 @@ static inline f32 SnapNearAxis(f32 d) {
     return (d < 0.995f && d > -0.995f) ? 0.0f : d;
 }
 
-// `axis` scaled, written component by component.
-inline Vector3 Scaled_l94aab8(const Vector3& axis, f32 scale) {
-    Vector3 out;
-    out.x = axis.x * scale;
-    out.y = axis.y * scale;
-    out.z = axis.z * scale;
-    return out;
-}
-
 // The nearest of the four axes to a direction, with the direction's sign along it.
 base::math::Vector3 fn_710094aab8(UnkMorphBall_aab8* self, base::math::Vector3 dir) {
     const f32 kDiagonal = 0x1.6a0358p-1f;  // about 1/sqrt(2)
@@ -403,13 +394,34 @@ base::math::Vector3 fn_710094aab8(UnkMorphBall_aab8* self, base::math::Vector3 d
     best = best < abs_diagonal ? abs_diagonal : best;
     best = best < abs_antidiagonal ? abs_antidiagonal : best;
 
-    if (abs_up == best)
-        return Scaled_l94aab8(up, Sign(dot_up));
-    if (abs_right == best)
-        return Scaled_l94aab8(right, Sign(dot_right));
-    if (abs_diagonal == best)
-        return Scaled_l94aab8(diagonal, Sign(dot_diagonal));
-    if (abs_antidiagonal == best)
-        return Scaled_l94aab8(antidiagonal, Sign(dot_antidiagonal));
-    return up;
+    Vector3 axis;
+    f32 z;
+    if (abs_up == best) {
+        f32 sign = Sign(dot_up);
+        axis.x = up.x * sign;
+        axis.y = up.y * sign;
+        z = up.z * sign;
+    } else if (abs_right == best) {
+        f32 sign = Sign(dot_right);
+        axis.x = right.x * sign;
+        axis.y = right.y * sign;
+        z = right.z * sign;
+    } else if (abs_diagonal == best) {
+        f32 sign = Sign(dot_diagonal);
+        axis.x = diagonal.x * sign;
+        axis.y = diagonal.y * sign;
+        z = diagonal.z * sign;
+    } else if (!(abs_antidiagonal == best)) {
+        // A direction that is not a number.
+        axis = up;
+        return axis;
+    } else {
+        f32 sign = Sign(dot_antidiagonal);
+        axis.x = antidiagonal.x * sign;
+        axis.y = antidiagonal.y * sign;
+        axis.z = antidiagonal.z * sign;
+        return axis;
+    }
+    axis.z = z;
+    return axis;
 }

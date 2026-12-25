@@ -4,8 +4,7 @@
 #include <algorithm>
 #include <cstdio>
 
-#include "../../../src/game_aca57c/UnkBufferString.h"
-#include "../../../src/game_s7/UnkIter.h"
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -15,6 +14,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkBlob_u71.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkRecordLookup.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
@@ -45,7 +45,7 @@ struct UnkCustomData_le03f50 {
 
 static inline const char* Text(const CRntString& str) { return str.data ? str.data : g_empty_text; }
 
-// A record as the searches see it.
+// A record as the searches for the key itself and for the numbers see it (the same layout as PropertyRecord).
 struct UnkKeyedRecord_le03f50 {
     u64 position;
     u64 key;
@@ -53,33 +53,51 @@ struct UnkKeyedRecord_le03f50 {
 };
 using KeyedIter = UnkIter<UnkKeyedRecord_le03f50>;
 
-// CLEANUP(steering): the iterators are of another record type of the same layout than the bag's array.
 static inline KeyedIter Iter(PropertyRecord* record) {
     return KeyedIter{reinterpret_cast<UnkKeyedRecord_le03f50*>(record)};
 }
 static inline KeyedIter End(PropertyBag* bag) { return Iter(bag->records.end()); }
 
+// The record of the value written under `key`, or the end of the records.
 static inline KeyedIter Find(PropertyBag* bag, const u64& key) {
     KeyedIter begin = Iter(bag->records.begin());
     KeyedIter end = Iter(bag->records.end());
     return std::find_if(begin, end, [&key](const UnkKeyedRecord_le03f50& r) { return r.key == key; });
 }
 
-// Reads the value under `key` if it is there and of the type `kind` stands for. Otherwise it is left as it was.
-template <char kind, class T>
-static inline void Get(PropertyBag* bag, const u64& key, T* value) {
+// Moves the bag's stream to the value under `key`; false when the bag has none of that kind.
+static inline bool Seek(PropertyBag& bag, const u64& key, u32 kind) {
+    RecordIter end{bag.records.end()};
+    RecordIter found = FindKeyRecord(RecordIter{bag.records.begin()}, end, key);
+    if (found != end && (*found).kind == kind) {
+        const u64 position = (*found).position;
+        CRntFile_Seek(&bag.stream, position, 0);
+        return true;
+    }
+    return false;
+}
+
+// The same, for the numbers and vectors. Kept apart: the original searches for them in another form than for the
+// text and the custom data.
+static inline bool SeekNumber(PropertyBag* bag, const u64& key, u32 kind) {
     KeyedIter record = Find(bag, key);
     if (record != End(bag) && (*record).kind == kind) {
         CRntFile_Seek(&bag->stream, (*record).position, 0);
-        fn_710007c70c(&bag->stream, value, sizeof(T));
+        return true;
     }
+    return false;
+}
+
+// Reads the value under `key` if it is there and of the type `kind` stands for. Otherwise it is left as it was.
+template <char kind, class T>
+static inline void Get(PropertyBag* bag, const u64& key, T* value) {
+    if (SeekNumber(bag, key, kind))
+        fn_710007c70c(&bag->stream, value, sizeof(T));
 }
 
 static inline void Get(PropertyBag* bag, const u64& key, UnkPropertyText_le03f50* value) {
-    KeyedIter record = Find(bag, key);
-    if (record != End(bag) && (*record).kind == 's') {
+    if (Seek(*bag, key, 's')) {
         char text[0x100];
-        CRntFile_Seek(&bag->stream, (*record).position, 0);
         fn_710007ca94(&bag->stream, text);
         CRntString_AssignCString(value->Str(), text);
     }
@@ -87,9 +105,7 @@ static inline void Get(PropertyBag* bag, const u64& key, UnkPropertyText_le03f50
 
 // The block is not copied: it points into the bag's stream.
 static inline void Get(PropertyBag* bag, const u64& key, UnkBlob_u71* value) {
-    KeyedIter record = Find(bag, key);
-    if (record != End(bag) && (*record).kind == 'c') {
-        CRntFile_Seek(&bag->stream, (*record).position, 0);
+    if (Seek(*bag, key, 'c')) {
         fn_710007c70c(&bag->stream, &value->size, sizeof(value->size));
         value->data = bag->stream.data + bag->stream.position;
         CRntFile_Seek(&bag->stream, value->size, 1);
@@ -97,6 +113,7 @@ static inline void Get(PropertyBag* bag, const u64& key, UnkBlob_u71* value) {
 }
 
 // Returns whether the bag has the key. Faithful: a value of a type with no case here leaves the text unset.
+// CLEANUP(steering): cast: the searches walk the bag's records as another record type of the same layout
 bool fn_7100e03f50(PropertyBag* bag, const u64* key, UnkInlineString_e01680* out, bool flag) {
     KeyedIter record = Find(bag, *key);
     if (record == End(bag))
@@ -111,16 +128,16 @@ bool fn_7100e03f50(PropertyBag* bag, const u64* key, UnkInlineString_e01680* out
         std::sprintf(text, "%s", Text(*value.Str()));
         break;
     }
-    case 'I': {
-        s64 value;
-        Get<'I'>(bag, (*record).key, &value);
-        std::sprintf(text, "%ld", value);
-        break;
-    }
     case 'U': {
         u64 value;
         Get<'U'>(bag, (*record).key, &value);
         std::sprintf(text, "%lu", value);
+        break;
+    }
+    case 'I': {
+        s64 value;
+        Get<'I'>(bag, (*record).key, &value);
+        std::sprintf(text, "%ld", value);
         break;
     }
     case 'b': {

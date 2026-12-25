@@ -111,15 +111,22 @@ static inline Vector3 Scaled(f32 scale, const Vector3& v) {
 // Adds a position at the end, growing the list by its step when it is full.
 inline void AddPosition_lab81bc(CRntVector<Vector3>& positions, const Vector3& position) {
     u32 n = positions.count;
-    u32 capacity = positions.capacity;
-    if (capacity <= n && positions.step != 0)
+    const u32 old_capacity = positions.capacity;
+    u32 capacity = old_capacity;
+    if (old_capacity <= n && positions.step != 0)
         capacity = positions.GrownCapacity(n);
     if ((s32)n >= (s32)capacity)
         for (;;) {
         }
-    positions.Reserve(capacity);
-    n = positions.count;
-    new (&positions.data[n]) Vector3(position);
+    Vector3* data;
+    if (old_capacity < capacity) {
+        positions.Reserve(capacity);
+        data = positions.data;
+        n = positions.count;
+    } else {
+        data = positions.data;
+    }
+    new (&data[n]) Vector3(position);
     ++positions.count;
 }
 

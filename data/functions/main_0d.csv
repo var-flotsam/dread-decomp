@@ -2611,7 +2611,7 @@ address,size,name,name_source,subsystem,status
 0x7100d49144,964,fn_7100d49144,unknown,game/components?,O
 0x7100d49508,680,fn_7100d49508,unknown,unknown,U
 0x7100d497b0,332,fn_7100d497b0,unknown,unknown,O
-0x7100d498fc,2108,fn_7100d498fc,unknown,unknown,U
+0x7100d498fc,2108,fn_7100d498fc,unknown,unknown,O
 0x7100d4a138,220,fn_7100d4a138,unknown,game/ai?,U
 0x7100d4a214,208,fn_7100d4a214,unknown,ai/navmesh?,O
 0x7100d4a2e4,308,fn_7100d4a2e4,unknown,unknown,O
@@ -2650,7 +2650,7 @@ address,size,name,name_source,subsystem,status
 0x7100d4c198,2980,fn_7100d4c198,unknown,unknown,U
 0x7100d4cd3c,456,fn_7100d4cd3c,unknown,unknown,U
 0x7100d4cf04,336,fn_7100d4cf04,unknown,unknown,O
-0x7100d4d054,2256,fn_7100d4d054,unknown,unknown,U
+0x7100d4d054,2256,fn_7100d4d054,unknown,unknown,O
 0x7100d4d924,476,fn_7100d4d924,unknown,game?,U
 0x7100d4db00,484,fn_7100d4db00,unknown,ai/navmesh?,O
 0x7100d4dce4,204,fn_7100d4dce4,unknown,game/player?,m
@@ -5508,7 +5508,7 @@ address,size,name,name_source,subsystem,status
 0x7100de4928,164,fn_7100de4928,unknown,unknown,O
 0x7100de49cc,144,fn_7100de49cc,unknown,unknown,O
 0x7100de4a60,312,fn_7100de4a60,unknown,unknown,O
-0x7100de4b98,2736,fn_7100de4b98,unknown,unknown,U
+0x7100de4b98,2736,fn_7100de4b98,unknown,unknown,O
 0x7100de5648,332,CGameManager_ConstructLockedStringList,inferred,unknown,O
 0x7100de5794,336,fn_7100de5794,unknown,unknown,O
 0x7100de58e4,1196,fn_7100de58e4,unknown,unknown,O

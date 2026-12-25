@@ -11,6 +11,9 @@ using base::global::CRntVector;
 
 struct UnkMinimapIconDef;
 
+// The four edges and the middle: quads over the corners' sixteen vertices, four of their indices each.
+extern const u16 g_unk_710164be68[5][4] __attribute__((visibility("hidden")));
+
 namespace {
 
 // Where the icon's cell is in the 16 by 8 atlas, and how much of the cell each border takes.
@@ -30,11 +33,6 @@ const f32 kIconSize = 500.0f;
 const f32 kCellWidth = 0.0625f;
 const f32 kCellHeight = 0.125f;
 
-// The four edges and the middle: quads over the corners' vertices.
-const u16 kJoints[5][4] = {
-    {1, 4, 7, 2}, {6, 9, 8, 7}, {11, 14, 13, 8}, {12, 3, 2, 13}, {2, 7, 8, 13},
-};
-
 inline void PushVertex(CRntVector<UnkMeshVertex>* vertices, const UnkMeshVertex& v) {
     fn_7100149810(vertices, &v);
 }
@@ -46,6 +44,8 @@ inline UnkMeshVertex Offset(const UnkMinimapVec3& v, f32 x, f32 y) {
 
 }  // namespace
 
+// NON_MATCHING(minor): the same instructions, but in an index push of the second loop the grown capacity and the
+// pushed value have other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100ebaaa0(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
                    UnkMinimapDrawList* lists2, const UnkMinimapIconDef* icon, UnkMinimapVec3 pos,
                    UnkMinimapVec2 half_size, f32 size, UnkMinimapColor color) {
@@ -124,7 +124,7 @@ void fn_7100ebaaa0(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
         indices->PushBackCopy(corner + 2);
     }
     for (u64 i = 0; i < 5; ++i) {
-        const u16* joint = kJoints[i];
+        const u16* joint = g_unk_710164be68[i];
         indices->PushBackCopy(joint[0] + first);
         indices->PushBackCopy(joint[3] + first);
         indices->PushBackCopy(joint[1] + first);
