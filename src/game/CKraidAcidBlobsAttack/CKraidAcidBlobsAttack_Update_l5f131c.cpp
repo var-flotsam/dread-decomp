@@ -236,9 +236,7 @@ void fn_71005f131c(UnkAcidBlobsAttack_l5f131c* self, f32 dt) {
 
                     blob->vf_0xd0(&position, true);
                     {
-                        // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-                        const Vector3 angles =
-                            reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+                        const Vector3 angles = fn_710007a7f0(direction);
                         SetAngles(blob, &angles, true);
                     }
                     movement->field_0x570 = false;

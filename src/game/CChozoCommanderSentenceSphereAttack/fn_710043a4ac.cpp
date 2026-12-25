@@ -234,8 +234,7 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     pos.z = 0.0f;
     reinterpret_cast<UnkActor*>(self->sphere->target)->vf_0xd0(&pos, true);
     f32 angle = RandomRange(0.0f, 6.2831855f);
-    // Taken by reference here, as the other callers do.
-    base::math::Vector3 rot = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(base::math::Vector3(cosf(angle), sinf(angle), 0.0f));
+    base::math::Vector3 rot = fn_710007a7f0(base::math::Vector3(cosf(angle), sinf(angle), 0.0f));
     SetRotation(reinterpret_cast<UnkActor*>(self->sphere->target), &rot, true);
 
     auto* logic = reinterpret_cast<UnkSphereLogic_l43a4ac*>(fn_710043abd8(Sphere(self)));

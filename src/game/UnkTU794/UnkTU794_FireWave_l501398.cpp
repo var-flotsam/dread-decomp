@@ -268,8 +268,7 @@ void fn_7100501398(UnkWaveShooter* self) {
     eye.z = 0.0f;
     Vector3 direction(target.x - eye.x, target.y - eye.y, 0.0f);
     Normalize(direction);
-    // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-    const Vector3 rotation = reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+    const Vector3 rotation = fn_710007a7f0(direction);
     wave->vf_0xd0(&eye, true);
     SetRotation(wave, &rotation, true);
 

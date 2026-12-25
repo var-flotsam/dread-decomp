@@ -180,7 +180,7 @@ static inline UnkBombEntity* LoadActorDef(UnkActorDefFactory* factory, CStrId& i
 
 // The angles of a direction. The caller's vector is passed as it is, so the callee takes it by reference.
 static inline Vector3 AnglesOf(const Vector3& direction) {
-    return reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+    return fn_710007a7f0(direction);
 }
 
 bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShot_l84ec4c* shot) {

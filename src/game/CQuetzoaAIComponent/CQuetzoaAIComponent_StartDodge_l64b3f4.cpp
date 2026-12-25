@@ -77,9 +77,9 @@ static inline void SetAngles(UnkActor* actor, const base::math::Vector3& angles,
     reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(actor->vtable[0xd8 / 8])(actor, &angles, flag);
 }
 
-// The rotation that faces `dir`; fn_710007a7f0 reads it in place (UnkTU54.h declares it by value).
+// The rotation that faces `dir`.
 static inline base::math::Vector3 Angles(const base::math::Vector3& dir) {
-    return reinterpret_cast<base::math::Vector3 (*)(const base::math::Vector3&)>(fn_710007a7f0)(dir);
+    return fn_710007a7f0(dir);
 }
 
 static inline ActionBlendTime BlendInSeconds(f32 seconds) {

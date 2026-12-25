@@ -409,8 +409,7 @@ void fn_7100465d98(UnkCannonShotAttack_l465598* attack, f32 dt) {
         position = Vector3(muzzle.m[3], muzzle.m[7], muzzle.m[11]);
         direction = Vector3(muzzle.m[0], muzzle.m[4], muzzle.m[8]);
     }
-    // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-    Vector3 angle = reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(direction);
+    Vector3 angle = fn_710007a7f0(direction);
     auto* beam = reinterpret_cast<UnkCannonBeam_l465d98*>(spawned);
     beam->SetPosition(position, true);
     beam->SetAngle(angle, true);

@@ -97,7 +97,7 @@ struct UnkProjectileHit_lac4864 {
                                                                                                        angle);
     }
 
-    base::math::Vector3 Angles() { return ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(direction); }
+    base::math::Vector3 Angles() { return fn_710007a7f0(direction); }
 
     void SyncOwner() {
         if (!def->sync_owner)

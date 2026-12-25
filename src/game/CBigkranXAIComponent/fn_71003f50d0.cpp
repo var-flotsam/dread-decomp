@@ -109,9 +109,8 @@ static inline bool IsA_l3f50d0(T* object) {
     return fn_710009d50c(type, Getter());
 }
 
-// fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
 static inline base::math::Vector3 Angles_l3f50d0(const base::math::Vector3& direction) {
-    return reinterpret_cast<base::math::Vector3 (*)(const base::math::Vector3&)>(fn_710007a7f0)(direction);
+    return fn_710007a7f0(direction);
 }
 
 static inline CStrId* BallDef_l3f50d0(UnkBigkranXAI_l3f50d0* self) {

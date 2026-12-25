@@ -265,9 +265,9 @@ static inline UnkSegment2D HeldSegment(const UnkMagnetState_l9a8ba4* self) {
     return fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(polygons->polygons), self->segment);
 }
 
-// The rotation that faces `dir`; fn_710007a7f0 reads it in place (UnkTU54.h declares it by value).
+// The rotation that faces `dir`.
 static inline Vector3 DirectionAngles(const Vector3& dir) {
-    return reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(dir);
+    return fn_710007a7f0(dir);
 }
 
 static inline void SetDirectionAngles(Vector3& out, const Vector3& dir) {

@@ -254,7 +254,6 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
     else
         stick = CVector3D{0.0f, 0.0f, 0.0f};
 
-    // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
     Vector3 angles = reinterpret_cast<Vector3 (*)(const CVector3D&)>(fn_710007a7f0)(self->direction);
     bool holding = !self->released && self->link && self->link->object;
     f32 push = Sign(self->movement->push);

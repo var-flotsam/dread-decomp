@@ -24,6 +24,10 @@ void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const base::math::V
     }
 }
 
+inline base::math::Vector3 AnglesAlong_l1bc740(base::math::Vector3 dir) {
+    return fn_710007a7f0(dir);
+}
+
 void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const base::math::Vector3* v) {
     if (self->face_0x80) {
         Transform* x = &self->xform;
@@ -32,7 +36,7 @@ void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const base:
         f32 dy = v->y - t.y;
         f32 dz = v->z - t.z;
         f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-        base::math::Vector3 angle = fn_710007a7f0(base::math::Vector3(dx * inv, dy * inv, dz * inv));
+        base::math::Vector3 angle = AnglesAlong_l1bc740(base::math::Vector3(dx * inv, dy * inv, dz * inv));
         if (self->active_0x81) {
             x->SetAngle(base::math::Vector3(angle.x + 1.57f, angle.y + 0.0f, angle.z + 0.0f));
             self->dirty_0x82 = 1;

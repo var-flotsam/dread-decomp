@@ -32,7 +32,7 @@ static inline UnkXformNodeVtbl2_ovo0303* Vtbl2_ovo0303(UnkXformNode* self) {
 }
 
 inline void FaceDirection_ovo0303(UnkXformNode* self, const base::math::Vector3& dir) {
-    base::math::Vector3 angles = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
+    base::math::Vector3 angles = fn_710007a7f0(dir);
     Vtbl2_ovo0303(self)->vf_0x38(self, &angles);
 }
 

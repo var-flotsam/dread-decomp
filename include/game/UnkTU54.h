@@ -22,7 +22,7 @@ void fn_71000774fc(Transform* x);
 base::math::Matrix44 fn_7100078834(const UnkKeyedEntry* entry, const base::math::Matrix44* matrix, f32 weight);
 base::math::Matrix44 fn_71000791a8(const base::math::Vector3& translation, const base::math::Vector3& angle, const base::math::Vector3& scale);
 base::math::Vector3 fn_7100076acc(const Transform* x);  // The rotation angles of a transform.
-base::math::Vector3 fn_710007a7f0(base::math::Vector3 dir);  // Direction to rotation angles.
+base::math::Vector3 fn_710007a7f0(const base::math::Vector3& dir);  // Direction to rotation angles.
 UnkMatrix44_7100078c9c BuildTranslationMatrixFromVec3(const base::math::Vector3& t);
 base::math::Vector3 WrapAngles3ToPi(const base::math::Vector3* v);
 base::math::Vector3 TransformDirectionByMatrix3x3(const base::math::Matrix44& m, const base::math::Vector3& v);

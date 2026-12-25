@@ -140,8 +140,7 @@ bool fn_71006ddafc(UnkVulkranAI_l6ddafc* self, f32 speed, f32 angle, f32 field_0
                 actor->SetPosition(&pos, true);
 
                 base::math::Vector3 dir(cosf(angle), sinf(angle), 0.0f);
-                base::math::Vector3 angles =
-                    reinterpret_cast<base::math::Vector3 (*)(const base::math::Vector3&)>(&fn_710007a7f0)(dir);
+                base::math::Vector3 angles = fn_710007a7f0(dir);
                 actor->SetAngles(&angles, true);
 
                 (*out_ball)->field_0x570 = false;

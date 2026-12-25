@@ -223,7 +223,7 @@ void fn_710060c720(UnkThornsAttack_l60c720* self) {
     }
     if (!thorn)
         return;
-    base::math::Vector3 angle = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
+    base::math::Vector3 angle = fn_710007a7f0(dir);
     thorn->vf_0xd0(&pos, true);
     thorn->vf_0xd8(&angle, true);
 

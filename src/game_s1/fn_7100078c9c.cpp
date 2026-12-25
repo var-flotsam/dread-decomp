@@ -67,7 +67,7 @@ UnkVec2Result RotateVec2ByAngle(const UnkVec2Result& v, f32 angle) {
 
 
 // The rotation angles that turn the z axis to `dir`: the yaw about y, the pitch about x, no roll.
-base::math::Vector3 fn_710007a7f0(base::math::Vector3 dir) {
+base::math::Vector3 fn_710007a7f0(const base::math::Vector3& dir) {
     base::math::Vector3 r;
     r.z = 0.0f;
     r.y = atan2f(dir.x, dir.z);

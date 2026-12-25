@@ -17,5 +17,5 @@ void fn_7100ac437c(UnkProjectileMovement_ac437c* self, base::math::Vector3* out)
     __builtin_memcpy(&dir, &w, sizeof(w));
     if (dir.x == 0.0f)
         dir.x = 1e-5f;
-    *out = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
+    *out = fn_710007a7f0(dir);
 }

@@ -61,7 +61,7 @@ static_assert(__builtin_offsetof(UnkPickState_l6ff05c, offset) == 0x12c90, "offs
 
 // fn_710007a7f0 takes its direction by reference (the original passes the caller's own vector).
 static inline base::math::Vector3 DirectionToAngle(const base::math::Vector3& dir) {
-    return ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
+    return fn_710007a7f0(dir);
 }
 
 constexpr s32 kNoItem = -0x7fffffff;

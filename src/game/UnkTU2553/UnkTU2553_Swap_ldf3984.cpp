@@ -416,8 +416,7 @@ void fn_7100df3984(UnkGameManager* self, const UnkSwapPosition* position, bool* 
                 fn_7101176a88(static_cast<UnkActorTarget*>(player->animation), true);
             }
 
-            // fn_710007a7f0 takes its direction by value; here the original passes the movement's own.
-            Vector3 angles = reinterpret_cast<Vector3 (*)(const Vector3&)>(fn_710007a7f0)(from->direction);
+            Vector3 angles = fn_710007a7f0(from->direction);
             fn_7100df492c(g_unk_7101d47310, player, &place, &angles);
             fn_71009e0160(reinterpret_cast<UnkSamusMovement*>(movement), true, 0.0f);
             if (player->field_0x1d8)

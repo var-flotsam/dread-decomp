@@ -177,7 +177,7 @@ void fn_710044a010(UnkHyperDashAttackAction_l449e48* action) {
         fn_71006f4b0c(navigation, &query, 0);
         {
             UnkActor* actor = self->owner;
-            const Vector3 angles = ((Vector3(*)(const Vector3&))fn_710007a7f0)(dir);
+            const Vector3 angles = fn_710007a7f0(dir);
             reinterpret_cast<void (*)(UnkActor*, const Vector3*, bool)>(actor->vtable[0xd8 / 8])(actor, &angles, true);
         }
 
