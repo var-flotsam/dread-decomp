@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011b5050,372,drafts/game/UnkTU2744/UnkTU2744_FocusNext_l1b5050.cpp,conditions,64.9,32,lanec2,everything matches but the loop's end: the original tests the target before 'it != found'; ours the other way

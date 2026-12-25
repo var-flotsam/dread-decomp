@@ -2203,7 +2203,7 @@ address,size,name,name_source,subsystem,status
 0x7100e789ec,796,fn_7100e789ec,unknown,unknown,O
 0x7100e78d08,1180,fn_7100e78d08,unknown,unknown,O
 0x7100e791a4,56,fn_7100e791a4,unknown,unknown,O
-0x7100e791dc,1144,fn_7100e791dc,unknown,unknown,U
+0x7100e791dc,1144,fn_7100e791dc,unknown,unknown,m
 0x7100e79654,84,fn_7100e79654,unknown,unknown,O
 0x7100e796a8,28,fn_7100e796a8,unknown,unknown,O
 0x7100e796c4,1440,fn_7100e796c4,unknown,unknown,U
@@ -2445,7 +2445,7 @@ address,size,name,name_source,subsystem,status
 0x7100e903ec,340,fn_7100e903ec,unknown,unknown,O
 0x7100e90540,380,fn_7100e90540,unknown,engine/reflection?,O
 0x7100e906bc,296,fn_7100e906bc,unknown,game/characters?,m
-0x7100e907e4,1092,fn_7100e907e4,unknown,unknown,U
+0x7100e907e4,1092,fn_7100e907e4,unknown,unknown,m
 0x7100e90c28,580,fn_7100e90c28,unknown,unknown,O
 0x7100e90e6c,428,fn_7100e90e6c,unknown,unknown,m
 0x7100e91018,228,fn_7100e91018,unknown,engine/reflection?,m
@@ -2461,7 +2461,7 @@ address,size,name,name_source,subsystem,status
 0x7100e93848,1468,fn_7100e93848,unknown,engine/reflection?,O
 0x7100e93e04,592,fn_7100e93e04,unknown,unknown,O
 0x7100e94054,8,fn_7100e94054,unknown,unknown,O
-0x7100e9405c,440,fn_7100e9405c,unknown,unknown,U
+0x7100e9405c,440,fn_7100e9405c,unknown,unknown,O
 0x7100e94214,64,fn_7100e94214,unknown,unknown,O
 0x7100e94254,332,fn_7100e94254,unknown,unknown,O
 0x7100e943a0,136,fn_7100e943a0,unknown,engine/reflection?,O
@@ -3188,7 +3188,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,O
 0x7100eb7680,128,fn_7100eb7680,unknown,engine/reflection?,O
 0x7100eb7700,1464,fn_7100eb7700,unknown,engine/reflection?,O
-0x7100eb7cb8,548,fn_7100eb7cb8,unknown,engine/reflection?,U
+0x7100eb7cb8,548,fn_7100eb7cb8,unknown,engine/reflection?,O
 0x7100eb7edc,44,fn_7100eb7edc,unknown,engine/reflection?,O
 0x7100eb7f08,100,fn_7100eb7f08,unknown,engine/reflection?,m
 0x7100eb7f6c,132,IsMinimapItemDrawable,inferred,engine/reflection?,O
@@ -3345,7 +3345,7 @@ address,size,name,name_source,subsystem,status
 0x7100ecdf00,548,fn_7100ecdf00,unknown,unknown,O
 0x7100ece124,1328,fn_7100ece124,unknown,unknown,U
 0x7100ece654,424,fn_7100ece654,unknown,unknown,O
-0x7100ece7fc,1016,fn_7100ece7fc,unknown,unknown,U
+0x7100ece7fc,1016,fn_7100ece7fc,unknown,unknown,O
 0x7100ecebf4,604,fn_7100ecebf4,unknown,unknown,O
 0x7100ecee50,924,fn_7100ecee50,unknown,unknown,O
 0x7100ecf1ec,488,fn_7100ecf1ec,unknown,unknown,m

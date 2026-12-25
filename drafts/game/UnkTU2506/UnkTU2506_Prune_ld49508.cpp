@@ -1,11 +1,10 @@
 // Unit 2506: prunes the group array: drops records whose object is gone, notifies and drops records whose
 // value differs from the given one, and removes groups whose object is gone or that end up empty.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkCountedArray.h"
+#include "base/CountedRef.h"
 #include "game/UnkGroupArray_ovb0244.h"
+#include "game/UnkHitArray_l9ebbd8.h"
 #include "game/UnkTU2506.h"
-#include "game/UnkTU365.h"
-#include "game/UnkTargetArray_l9f0c34.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -13,52 +12,58 @@ struct UnkDispatcher;
 struct UnkEvent_d35cfc;
 
 s32 fn_7100d35e34(UnkDispatcher* self, UnkEvent_d35cfc* event);
-char* fn_7100d4a2e4(char*, char*);
 void fn_7100d4b4b0(UnkSlotGroup_ovb0244* self);
 UnkSlotGroup_ovb0244* fn_7100d47434(UnkGroupArray_ovb0244* self, UnkSlotGroup_ovb0244* group);
 
-// A counted reference assigned through fn_7100d4a2e4.
-struct UnkHandleRef_d49508 {
-    void* ptr;
+// A counted reference to a weak handle, assigned out of line.
+struct UnkHandleRef_d49508 : base::CountedRef {
+    UnkHandleRef_d49508& operator=(const UnkHandleRef_d49508& other) asm("fn_7100d4a2e4");
+};
 
-    UnkHandleRef_d49508& operator=(const UnkHandleRef_d49508& other) {
-        fn_7100d4a2e4(reinterpret_cast<char*>(this), reinterpret_cast<char*>(const_cast<UnkHandleRef_d49508*>(&other)));
+// What the listeners are told: two counted references, the hit and two words (fn_7100d4b638 is its assignment).
+struct UnkLinkEvent_d49508 {
+    UnkHandleRef_d49508 ref_0x0;
+    UnkHandleRef_d49508 ref_0x8;
+    UnkHitEntry_l9ebbd8 hit;  // 0x10
+    u32 field_0x58;
+    u32 field_0x5c;
+
+    UnkLinkEvent_d49508& operator=(const UnkLinkEvent_d49508& other) {
+        ref_0x0 = other.ref_0x0;
+        ref_0x8 = other.ref_0x8;
+        hit = other.hit;
+        field_0x58 = other.field_0x58;
+        field_0x5c = other.field_0x5c;
         return *this;
     }
 };
 
-// A record: three counted references, the target, two masks and the time it was last seen.
-#pragma pack(push, 4)
+// A record: the weak handle of the linked object, the event and the time it was last seen.
 struct UnkLinkRecord_d49508 {
-    UnkHandleRef_d49508 handle;  // the weak handle of the linked object
-    UnkHandleRef_d49508 ref_0x8;
-    UnkHandleRef_d49508 ref_0x10;
-    UnkTarget_l9f0c34 target;  // 0x18
-    u32 field_0x60;
-    u32 field_0x64;
-    f32 value;  // 0x68
-    u32 pad_0x6c;
+    UnkHandleRef_d49508 handle;
+    UnkLinkEvent_d49508 event;  // 0x8
+    f32 value;                  // 0x68
 
     UnkLinkRecord_d49508& operator=(const UnkLinkRecord_d49508& other) {
         handle = other.handle;
-        ref_0x8 = other.ref_0x8;
-        ref_0x10 = other.ref_0x10;
-        target = other.target;
-        field_0x60 = other.field_0x60;
-        field_0x64 = other.field_0x64;
+        event = other.event;
         value = other.value;
         return *this;
     }
 };
-#pragma pack(pop)
 static_assert(sizeof(UnkLinkRecord_d49508) == 0x70, "record size");
 
 // Up to 128 records, stored in place after their count.
-struct UnkLinkGroup_d49508 : base::UnkCountedArray<UnkLinkRecord_d49508, 128> {
+struct UnkLinkGroup_d49508 {
+    u32 count;
+    u8 storage[128 * sizeof(UnkLinkRecord_d49508)];  // 0x4
+
+    UnkLinkRecord_d49508* begin() { return reinterpret_cast<UnkLinkRecord_d49508*>(storage); }
+    UnkLinkRecord_d49508* end() { return begin() + count; }
     // Removes `it`, moving the records after it down by one.
     void Erase(UnkLinkRecord_d49508* it) {
-        for (; it + 1 != end(); ++it)
-            it[0] = it[1];
+        for (UnkLinkRecord_d49508* next = it + 1; next != end(); ++next)
+            next[-1] = *next;
         fn_7100d4b4b0(reinterpret_cast<UnkSlotGroup_ovb0244*>(this));
     }
 };
@@ -103,7 +108,7 @@ void fn_7100d49508(UnkWorld_ld47a40* world, f32 time) {
                 } else {
                     if (it->value != time) {
                         fn_7100d35e34(reinterpret_cast<UnkDispatcher*>(target),
-                                      reinterpret_cast<UnkEvent_d35cfc*>(&it->ref_0x8));
+                                      reinterpret_cast<UnkEvent_d35cfc*>(&it->event));
                         group->Erase(it);
                         if (it == group->end())
                             break;

@@ -22,7 +22,6 @@ struct UnkMinimapManager_e9336c;
 
 struct UnkMinimapSelf_le96824;
 void fn_7100e96824(UnkMinimapSelf_le96824* self, bool add, CStrId* key);
-void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 void fn_7100e9336c(UnkMinimapManager_e9336c* self);
 void fn_7100e9867c(void* world, const CStrId& area);
 void fn_7100b44e88(UnkMapMenuController_ovb0203* self, bool keep);
@@ -88,7 +87,7 @@ void fn_7100e9b1f8(void* target, bool value) {
     }
     if (self->area.data != &g_string_pool->empty) {
         fn_7100e9867c(target, self->area);
-        fn_7100e9405c(owner, &self->areaCenter);
+        fn_7100e9405c(static_cast<UnkMinimapOwner_le9405c*>(target),&self->areaCenter);
     } else {
         UnkGameManagerIdTable& table = GameManagerIdTable();
         UnkMinimapKey_le9b1f8* key = reinterpret_cast<UnkMinimapKey_le9b1f8*>(table.field_0x1f00.data);
@@ -114,7 +113,7 @@ void fn_7100e9b1f8(void* target, bool value) {
         f32 eyeY = eye.y - self->offset.y;
         {
             CVector2D scroll = {centerX - eyeX, centerY - eyeY};
-            fn_7100e9405c(owner, &scroll);
+            fn_7100e9405c(static_cast<UnkMinimapOwner_le9405c*>(target),&scroll);
         }
         fn_7100e90e6c(owner);
         UnkMinimapRect view = fn_7100e948b4(owner, fn_710002fb70(self->timer));

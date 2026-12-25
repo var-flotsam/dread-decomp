@@ -170,7 +170,6 @@ void fn_7100ea6234(UnkMmIds_b0199* self, const CStrId* id) {
 void fn_7100b44f08(void* target);
 struct UnkMinimapSelf_le96824;
 void fn_7100e96824(UnkMinimapSelf_le96824* self, bool add, CStrId* key);
-void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 extern u8 g_unk_71729cdb08[] HIDDEN;
 extern u8 g_unk_710164be60[] HIDDEN;
 
@@ -196,7 +195,7 @@ void fn_7100e9b4b0(void* self_) {
         self->ids.data[i].Reset();
     self->ids.count = 0;
     fn_7100e96824((UnkMinimapSelf_le96824*)self, false, (CStrId*)g_unk_71729cdb08);
-    fn_7100e9405c((UnkMinimapOwner*)self, g_unk_710164be60);
+    fn_7100e9405c((UnkMinimapOwner_le9405c*)self,g_unk_710164be60);
     if (self->ref && self->ref->target)
         fn_7100b44f08(self->ref->target);
 }
@@ -299,7 +298,7 @@ void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
     {
         base::math::CVector2D p = *(const base::math::CVector2D*)pos;
         base::math::CVector2D out = {p.x - dx, p.y - dy};
-        fn_7100e9405c((UnkMinimapOwner*)self, &out);
+        fn_7100e9405c((UnkMinimapOwner_le9405c*)self,&out);
     }
     fn_7100e90e6c((UnkMinimapOwner*)self);
     UnkMinimapRect rect = fn_7100e948b4((UnkMinimapOwner*)self, fn_710002fb70((u8*)self + 0xd63e40));

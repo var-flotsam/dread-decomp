@@ -8,6 +8,7 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkPoint2D_d52bd0.h"
+#include "game/UnkPolygonEdges.h"
 #include "game/UnkTU108.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -58,10 +59,6 @@ static_assert(sizeof(UnkSegmentPoints_l1247c8) == sizeof(UnkSegment2D), "layout"
 // The ray's direction in x and in y.
 static const f32 kRay = 0.70710677f;
 
-inline u32 EdgeCount_l1247c8(const UnkPolygon2D* p) {
-    return p->count - (!p->closed & (p->count != 0));
-}
-
 inline bool IsNearWithin_l1247c8(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
@@ -80,7 +77,10 @@ inline f32 DistanceSq_l1247c8(const UnkPoint2_l1247c8& a, const UnkPoint2_l1247c
     return dx * dx + dy * dy;
 }
 
-inline void Normalize_l1247c8(f32& x, f32& y) {
+// The unit vector from one point to another.
+inline void Direction_l1247c8(f32& x, f32& y, const UnkPoint2_l1247c8& from, const UnkPoint2_l1247c8& to) {
+    x = to.x - from.x;
+    y = to.y - from.y;
     f32 length = sqrtf(x * x + y * y);
     if (length != 0.0f) {
         f32 inverse = 1.0f / length;
@@ -94,13 +94,14 @@ inline f32 AlongRay_l1247c8(const UnkVec2Result& v) {
     return v.x * kRay + v.y * kRay;
 }
 
-// Which way a crossing as near as the last one counts: as the last one if that faced away.
-inline void SettleTie_l1247c8(bool& facing, const bool& away, const UnkPoint2_l1247c8& hit,
-                              const UnkPoint2_l1247c8& last) {
-    if (away)
-        facing = true;
-    else if (!facing && !(DistanceSq_l1247c8(hit, last) > 0.1f))
-        facing = false;
+// Whether the nearest crossing faces away after a new one: as before, or, when the new one is settled or lies apart
+// from the last one, as the new one does.
+inline bool FacesAwayAfter_l1247c8(bool away, bool facing, bool settled, const UnkPoint2_l1247c8& hit,
+                                   const UnkPoint2_l1247c8& last) {
+    bool result = away;
+    if (!away && (settled || DistanceSq_l1247c8(hit, last) > 0.1f))
+        result = facing;
+    return result;
 }
 
 bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* point_) {
@@ -116,9 +117,13 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
             continue;
         if (polygon->box_dirty)
             fn_7100119b88(polygon);
-        if (IsOutside_l1247c8(point->x, polygon->box_max.x + 0.1f, polygon->box_min.x - 0.1f))
+        const f32 max_x = polygon->box_max.x + 0.1f;
+        const f32 min_x = polygon->box_min.x - 0.1f;
+        if (IsOutside_l1247c8(point->x, max_x, min_x))
             continue;
-        if (IsOutside_l1247c8(point->y, polygon->box_max.y + 0.1f, polygon->box_min.y - 0.1f))
+        const f32 min_y = polygon->box_min.y - 0.1f;
+        const f32 max_y = polygon->box_max.y + 0.1f;
+        if (IsOutside_l1247c8(point->y, max_y, min_y))
             continue;
 
         // The polygon's crossings count only if the nearest of them faces away.
@@ -126,9 +131,8 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
         const f32 saved_distance = best_distance;
         bool away = true;
         UnkPoint2_l1247c8 last(0.0f, 0.0f);
-        for (u32 i = EdgeCount_l1247c8(polygon); i != 0; --i) {
-            const UnkPolygonVertex* v = polygon->vertices;
-            const UnkSegment2D segment(v[i - 1].pos, (i == polygon->count ? v : &v[i])->pos);
+        for (u32 i = polygon_edges::EdgeCount(polygon); i != 0; --i) {
+            const UnkSegment2D segment = polygon_edges::EdgeAt(polygon, i - 1);
             const UnkPoint2_l1247c8 start(reinterpret_cast<const UnkSegmentPoints_l1247c8&>(segment).start);
             const UnkPoint2_l1247c8 end(reinterpret_cast<const UnkSegmentPoints_l1247c8&>(segment).end);
             if (IsNearPoint_l1247c8(*point, start) || IsNearPoint_l1247c8(*point, end))
@@ -138,8 +142,9 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
                 continue;
             UnkPoint2_l1247c8 hit;
             fn_710007b430(reinterpret_cast<CVector2D*>(&hit), &contact.point);
-            bool facing = !(IsNearPoint_l1247c8(hit, start) || IsNearPoint_l1247c8(hit, end)) ||
-                          !(AlongRay_l1247c8(fn_7100125e78(&segment)) > 0.0f);
+            bool facing = true;
+            if (IsNearPoint_l1247c8(hit, start) || IsNearPoint_l1247c8(hit, end))
+                facing = !(AlongRay_l1247c8(fn_7100125e78(&segment)) > 0.0f);
 
             if (best_distance < 0.0f) {
                 fn_7100125b44(best.Segment(), &segment);
@@ -156,25 +161,18 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
                 const UnkPoint2_l1247c8 best_end(best.end);
                 f32 ax, ay, bx, by;
                 if (IsNearPoint_l1247c8(start, best_end)) {
-                    ax = end.x - start.x;
-                    ay = end.y - start.y;
-                    Normalize_l1247c8(ax, ay);
-                    bx = best_start.x - best_end.x;
-                    by = best_start.y - best_end.y;
+                    Direction_l1247c8(ax, ay, start, end);
+                    Direction_l1247c8(bx, by, best_end, best_start);
                 } else {
-                    ax = start.x - end.x;
-                    ay = start.y - end.y;
-                    Normalize_l1247c8(ax, ay);
-                    bx = best_end.x - best_start.x;
-                    by = best_end.y - best_start.y;
+                    Direction_l1247c8(ax, ay, end, start);
+                    Direction_l1247c8(bx, by, best_start, best_end);
                 }
-                Normalize_l1247c8(bx, by);
                 const f32 along = AlongRay_l1247c8(UnkVec2Result(ax, ay));
                 const f32 best_along = AlongRay_l1247c8(UnkVec2Result(bx, by));
                 if (along < best_along)
-                    SettleTie_l1247c8(facing, away, hit, last);
+                    facing = FacesAwayAfter_l1247c8(away, facing, facing, hit, last);
                 else if (along == best_along && AlongRay_l1247c8(fn_7100125e78(best.Segment())) >= 0.0f)
-                    SettleTie_l1247c8(facing, away, hit, last);
+                    facing = FacesAwayAfter_l1247c8(away, facing, facing, hit, last);
                 else
                     continue;
             } else {
@@ -195,7 +193,7 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
             best_distance = saved_distance;
         }
     }
-    if (!(best_distance < 0.0f) && AlongRay_l1247c8(fn_7100125e78(best.Segment())) < 0.0f)
-        return true;
-    return false;
+    if (!(best_distance >= 0.0f) || !(AlongRay_l1247c8(fn_7100125e78(best.Segment())) < 0.0f))
+        return false;
+    return true;
 }

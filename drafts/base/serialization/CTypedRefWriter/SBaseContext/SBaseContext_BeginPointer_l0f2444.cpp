@@ -42,27 +42,11 @@ struct UnkPointerWriter_l0f2444 {
 
 // A reflected value that owns what it holds.
 struct UnkOwnedValue_l0f2444 : UnkReflValue {
-    UnkOwnedValue_l0f2444& operator=(const UnkOwnedValue_l0f2444& other) {
+    void Assign(const UnkOwnedValue_l0f2444& other) {
         fn_71000a1ba4(reinterpret_cast<UnkAssignedRecord_a1ba4*>(this),
                       reinterpret_cast<const UnkAssignedRecord_a1ba4*>(&other));
-        return *this;
     }
     ~UnkOwnedValue_l0f2444() { fn_71000a1c60(this); }
-};
-
-// An object that is made once its constructor's arguments are read.
-struct UnkPendingObject_l0f2444 {
-    UnkOwnedValue_l0f2444 target;
-    void* constructor;                            // 0x18
-    CRntVector<UnkOwnedValue_l0f2444> arguments;  // 0x20
-    u32 field_0x48;
-
-    void Take(UnkPendingObject_l0f2444& other) {
-        target = other.target;
-        constructor = other.constructor;
-        arguments = static_cast<CRntVector<UnkOwnedValue_l0f2444>&&>(other.arguments);
-        field_0x48 = other.field_0x48;
-    }
 };
 
 // What every context of the writer has: the value being read and the context it belongs to.
@@ -72,11 +56,22 @@ struct UnkContextBase_l0f2444 {
     UnkContextBase_l0f2444* parent;
 };
 
-// The context of an object.
+// The context of an object, which may be made only once its constructor's arguments are read.
 struct UnkPointerContext_l0f2444 : UnkContextBase_l0f2444 {
-    UnkPendingObject_l0f2444 pending;  // 0x28
+    UnkOwnedValue_l0f2444 constructor_owner;      // 0x28
+    void* constructor;                            // 0x40
+    CRntVector<UnkOwnedValue_l0f2444> arguments;  // 0x48
+    u32 field_0x70;
+
+    // Takes over the object that `other` has still to make.
+    void TakeConstructor(UnkPointerContext_l0f2444& other) {
+        constructor_owner.Assign(other.constructor_owner);
+        constructor = other.constructor;
+        arguments = static_cast<CRntVector<UnkOwnedValue_l0f2444>&&>(other.arguments);
+        field_0x70 = other.field_0x70;
+    }
 };
-static_assert(__builtin_offsetof(UnkPointerContext_l0f2444, pending.field_0x48) == 0x70, "context layout");
+static_assert(__builtin_offsetof(UnkPointerContext_l0f2444, field_0x70) == 0x70, "context layout");
 
 // Sets the number of contexts: the ones dropped have their held storage destroyed, the ones added
 // start empty.
@@ -106,25 +101,28 @@ static inline void* ValueAddress(UnkReflValue& value) {
 }
 
 // The object that the pointer of type `type` at `data` points to; empty when `type` is not `pointer`.
-static inline UnkReflTypedPtr PointeeOf(const CType* pointer, const char* type, void* data) {
-    if (type == reinterpret_cast<const char*>(pointer) && static_cast<const CPointerType*>(pointer)->m_get)
-        return reinterpret_cast<UnkReflTypedPtr (*)(void*)>(static_cast<const CPointerType*>(pointer)->m_get)(data);
-    UnkReflTypedPtr none;
-    none.type = nullptr;
-    none.ptr = nullptr;
-    return none;
+static inline UnkReflTypedPtr PointeeOf(const CPointerType* pointer, const char* type, void* data) {
+    if (type != reinterpret_cast<const char*>(pointer) || !pointer->m_get) {
+        UnkReflTypedPtr none;
+        none.type = nullptr;
+        none.ptr = nullptr;
+        return none;
+    }
+    return reinterpret_cast<UnkReflTypedPtr (*)(void*)>(pointer->m_get)(data);
 }
 
 // Points the pointer of type `type` at `data` at `object`.
-static inline void SetPointee(const CType* pointer, const char* type, void* data, const UnkReflTypedPtr& object) {
-    if (type == reinterpret_cast<const char*>(pointer) && static_cast<const CPointerType*>(pointer)->m_set)
-        reinterpret_cast<void (*)(void*, const UnkReflTypedPtr*)>(static_cast<const CPointerType*>(pointer)->m_set)(
-            data, &object);
+static inline void SetPointee(const CPointerType* pointer, const char* type, void* data,
+                              const UnkReflTypedPtr& object) {
+    if (type == reinterpret_cast<const char*>(pointer) && pointer->m_set)
+        reinterpret_cast<void (*)(void*, const UnkReflTypedPtr*)>(pointer->m_set)(data, &object);
 }
 
 static inline void Assign(UnkReflTypedPtr& to, const UnkReflTypedPtr& from) {
-    to.type = from.type;
-    to.ptr = from.ptr;
+    if (&to != &from) {
+        to.type = from.type;
+        to.ptr = from.ptr;
+    }
 }
 
 // Follows the pointer value of type `value_type` at `data` until it reaches an object of `type` or no pointer. With
@@ -135,27 +133,26 @@ static inline UnkReflTypedPtr FollowPointers(UnkPointerWriter_l0f2444* self, con
     UnkReflTypedPtr object;
     object.type = value_name;
     object.ptr = data;
-    const CType* pointer = value_type;
-    bool is_pointer = base::reflection::IsPointerType(pointer);
-    if (type != pointer && is_pointer && pointer) {
-        do {
-            UnkReflTypedPtr pointee = PointeeOf(pointer, fn_710009dcd8(object.type, object.ptr), object.ptr);
-            if (create && !(pointee.type == reinterpret_cast<const char*>(type) && pointee.type && pointee.ptr)) {
-                if (type->m_flags & 1) {
-                    // An abstract type has no object to make.
-                    object.type = nullptr;
-                    object.ptr = nullptr;
-                } else if (static_cast<const CPointerType*>(pointer)->m_owned) {
-                    SetPointee(pointer, value_name, data, fn_710009d6d0(type, self->allocation_flags));
-                    Assign(pointee, PointeeOf(pointer, value_name, data));
-                }
+    const CType* current = value_type;
+    bool is_pointer = base::reflection::IsPointerType(current);
+    while (type != current && is_pointer && current) {
+        auto* pointer = static_cast<const CPointerType*>(current);
+        UnkReflTypedPtr pointee = PointeeOf(pointer, fn_710009dcd8(object.type, object.ptr), object.ptr);
+        if (create && !(pointee.type == reinterpret_cast<const char*>(type) && pointee.type && pointee.ptr)) {
+            if (type->m_flags & 1) {
+                // An abstract type has no object to make.
+                object.type = nullptr;
+                object.ptr = nullptr;
+            } else if (pointer->m_owned) {
+                SetPointee(pointer, value_name, data, fn_710009d6d0(type, self->allocation_flags));
+                Assign(pointee, PointeeOf(pointer, value_name, data));
             }
-            if (!pointee.type || !pointee.ptr)
-                break;
-            Assign(object, pointee);
-            pointer = static_cast<const CPointerType*>(pointer)->m_pointee;
-            is_pointer = base::reflection::IsPointerType(pointer);
-        } while (type != pointer && is_pointer && pointer);
+        }
+        if (!(pointee.type && pointee.ptr))
+            break;
+        Assign(object, pointee);
+        current = pointer->m_pointee;
+        is_pointer = base::reflection::IsPointerType(current);
     }
     return object;
 }
@@ -181,8 +178,8 @@ s32 fn_71000f2444(UnkReadTarget* target, const CType* pointer_type, const CType*
     }
 
     auto* object_context = static_cast<UnkPointerContext_l0f2444*>(context);
-    if (object_context->pending.constructor) {
-        child->pending.Take(object_context->pending);
+    if (object_context->constructor) {
+        child->TakeConstructor(*object_context);
         return 1;
     }
 

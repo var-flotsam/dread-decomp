@@ -45,11 +45,13 @@ void fn_7100e950b4(void* world, void* object);
 void fn_7100e951d4(UnkMinimapOwner* self, u32 count, void* items, bool by_kind);
 void fn_7100e957a8(UnkMinimapOwner* self);
 struct UnkMinimapOwner_le8efac;  // each file's own view of the owner
+struct UnkMinimapOwner_le9405c;
 struct UnkMinimapOwner_le94a6c;
 struct UnkMinimapOwner_le96c60;
 struct UnkMinimapOwner_le9748c;
 void fn_7100e8efac(UnkMinimapOwner_le8efac* self);                                        // takes the map down
-void fn_7100e94a6c(UnkMinimapOwner_le94a6c* self);                                        // updates the bounds
+void fn_7100e9405c(UnkMinimapOwner_le9405c* self, const void* v);
+void fn_7100e94a6c(UnkMinimapOwner_le94a6c* self);                                      // updates the bounds
 void fn_7100e96c60(UnkMinimapOwner_le96c60* self, const base::global::CStrId* scenario);  // shows a scenario
 void fn_7100e9748c(UnkMinimapOwner_le9748c* self);                                        // builds the tiles
 // Grows the cell list (the 0x90-byte cells and their ids) to `capacity`.

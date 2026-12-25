@@ -10,6 +10,7 @@
 
 #include "base/AudioOut.h"
 #include "base/AudioOutParameter.h"
+#include "base/UnkAtExit.h"
 #include "base/UnkAtkHeap.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/animation/CBlendSpace1D.h"
@@ -2406,4 +2407,80 @@ SoundHandle fn_71000fc98c(void* member, const UnkSoundVoiceDesc* desc) {
     if (!faded && desc->fade_level != 0)
         fn_7100105f94(reinterpret_cast<UnkInterp_7100105f94*>(voice), desc->fade_level, 0.0f);
     return SlotHandle(self, voice);
+}
+
+// ---- stopping the idle voices ----
+
+struct UnkSoundSystemVoices_b56;
+bool fn_71000fbf2c(UnkSoundSystemVoices_b56* self, UnkSoundVoice2_b56* voice, bool flag);
+bool fn_71000fc074(UnkSoundSystemVoices_b56* self, UnkSoundVoice2_b56* voice);
+void fn_71000f76d4(char* p0);
+
+// Whether the voice's flag at +0x119 is set and its countdown is over.
+static inline bool IsIdle(const UnkSoundVoice* voice) { return voice->field_0x119 && voice->countdown <= 0.0f; }
+
+using UnkVoiceList_l0f9700 = CRntVector<UnkSoundVoice*>;
+
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+// The function-local static (the scratch list of voices to stop) and its guard.
+struct UnkStoppedStatic_l0f9700 {
+    u64 guard;
+    u8 pad_0x8[0x40];
+    UnkVoiceList_l0f9700 stopped;  // 0x48
+};
+extern UnkStoppedStatic_l0f9700 g_unk_7108b6ab98 __attribute__((visibility("hidden")));
+
+// Stops the voices of the two lists that are idle, or all of a list, and with `release` queues command 5 for
+// every file key and empties their list.
+void fn_71000f9700(void* member, bool all_flagged, bool release, bool all_plain) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemATK* atk = static_cast<UnkSoundSystemATK*>(member);
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    UnkSoundSystemVoices_b56* voices = static_cast<UnkSoundSystemVoices_b56*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    fn_71000f9e84(atk);
+
+    UnkStoppedStatic_l0f9700* state = &g_unk_7108b6ab98;
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&state->guard), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&state->guard)) {
+            new (&state->stopped) UnkVoiceList_l0f9700(0xf);
+            fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_71000f76d4), &state->stopped, g_unk_7101a19000);
+            __cxa_guard_release(&state->guard);
+        }
+    }
+    UnkVoiceList_l0f9700& stopped = state->stopped;
+
+    stopped.Clear();
+    for (UnkSoundVoice* const& voice : self->flagged) {
+        if (all_flagged || IsIdle(voice))
+            stopped.PushBack(voice);
+    }
+    for (UnkSoundVoice* voice : stopped)
+        fn_71000fbf2c(voices, reinterpret_cast<UnkSoundVoice2_b56*>(voice), release);
+
+    stopped.Clear();
+    for (UnkSoundVoice* const& voice : self->plain) {
+        if (all_plain || IsIdle(voice))
+            stopped.PushBack(voice);
+    }
+    for (UnkSoundVoice* voice : stopped)
+        fn_71000fc074(voices, reinterpret_cast<UnkSoundVoice2_b56*>(voice));
+
+    if (release) {
+        for (u64* it = self->file_keys.begin(); self->file_keys.end() != it;) {
+            u64 key = *it;
+            UnkFileReleasePayload payload = {key, 1};
+            fn_71000faac4(atk, 5, &payload);
+            u32 index = static_cast<u32>(it - self->file_keys.data);
+            self->file_keys.EraseAt(index);
+            it = self->file_keys.data + index;
+            if (UnkSoundFile* file = self->files.Find(key))
+                file->users = 0;
+        }
+        self->file_keys.Clear();
+    }
 }

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d5ac50,852,drafts/game/QueryCollisionTreeForTransformedShapeOverlaps/QueryCollisionTreeForTransformedShapeOverlaps_RemoveGroup_ld5ac50.cpp,control flow,80.3,41,lanec2,block layout only; one branch short: the original tests the handle's null flag twice (after the erase and on t

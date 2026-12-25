@@ -199,7 +199,7 @@ address,size,name,name_source,subsystem,status
 0x71003139c0,1868,fn_71003139c0,unknown,game?,U
 0x710031410c,380,fn_710031410c,unknown,game?,O
 0x7100314288,180,fn_7100314288,unknown,game?,O
-0x710031433c,456,fn_710031433c,unknown,game?,U
+0x710031433c,456,fn_710031433c,unknown,game?,O
 0x7100314504,4,fn_7100314504,unknown,game?,O
 0x7100314508,324,fn_7100314508,unknown,game?,O
 0x710031464c,28,CAbilityGhostAura::refl_GetDynamicClass,reflection,game,O

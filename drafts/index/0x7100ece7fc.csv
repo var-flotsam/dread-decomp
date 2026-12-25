@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ece7fc,1016,drafts/game/UnkTU2573/UnkTU2573_Impact_lece7fc.cpp,registers or order,87.0,33,lanec3,33 instructions in the floor-push block only: scheduling and float registers of the distance and velocity term
